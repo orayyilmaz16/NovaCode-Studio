@@ -715,6 +715,9 @@ export interface ElectronBridge {
   templates?: {
     list: () => Promise<{ id: string; files: number }[]>;
     create: (id: string, name: string) => Promise<{ ok: true; workspace: { rootPath: string; rootName: string; trusted?: boolean; tree: FileItem[] } } | { ok: false; error: string }>;
+    /** Yerel şablon paketi (.json): seçip doğrular (önizleme), sonra ad + üst klasörle oluşturur. */
+    packPick: () => Promise<{ ok: true; title: string; files: { path: string; size: number }[] } | { ok: false; error: string }>;
+    packCreate: (name: string) => Promise<{ ok: true; workspace: { rootPath: string; rootName: string; trusted?: boolean; tree: FileItem[] } } | { ok: false; error: string }>;
   };
   /** .http istemcisi: istek ana süreçte korumalı gider (netguard); yanıt boyutu/süre sınırlı. */
   httpClient?: {

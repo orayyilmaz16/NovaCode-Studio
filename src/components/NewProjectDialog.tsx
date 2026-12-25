@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Atom, FileCode2, FlaskConical, Globe, Notebook, NotebookText, Send, Server, SquareTerminal, X } from 'lucide-react';
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextTemplates';
+import '../i18n/uiTextEditor';
 import { useFocusTrap } from '../services/useFocusTrap';
 import { onRadioKeyDown, radioTab } from '../services/radioNav';
 import type { FileItem } from '../types';
@@ -29,6 +30,7 @@ export const NewProjectDialog: React.FC<{ onClose: () => void; onCreated: (w: Wo
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+  const [pack, setPack] = useState<{ title: string; files: { path: string; size: number }[] } | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const dlg = useRef<HTMLDivElement>(null);
 
@@ -42,7 +44,7 @@ export const NewProjectDialog: React.FC<{ onClose: () => void; onCreated: (w: Wo
     if (!valid) { setErr(t('tplErrName')); return; }
     setBusy(true); setErr('');
     try {
-      const r = await api.create(tpl, name);
+      const r = pack ? await api.packCreate(name) : await api.create(tpl, name);
       if (r.ok) { onClose(); onCreated(r.workspace); return; }
       if (r.error === 'canceled') return;
       setErr(r.error === 'exists' ? t('tplErrExists') : r.error === 'bad-name' ? t('tplErrName') : t('tplErrFail').replace('{e}', r.error));
@@ -51,6 +53,14 @@ export const NewProjectDialog: React.FC<{ onClose: () => void; onCreated: (w: Wo
     } finally {
       setBusy(false);
     }
+  };
+  const pickPack = async () => {
+    const api = window.electronAPI?.templates;
+    if (!api || busy) return;
+    setErr('');
+    const r = await api.packPick();
+    if (r.ok) { setPack({ title: r.title, files: r.files }); return; }
+    if (r.error !== 'canceled') setErr(t('tplPackErr').replace('{e}', r.error));
   };
   const btn = 'h-8 px-3 rounded-md text-[12.5px] flex items-center justify-center gap-1.5 whitespace-nowrap motion-press';
   return (
@@ -63,7 +73,7 @@ export const NewProjectDialog: React.FC<{ onClose: () => void; onCreated: (w: Wo
         <div className="p-4 min-h-0 overflow-y-auto">
           <div role="radiogroup" aria-label={t('tplTemplates')} onKeyDown={onRadioKeyDown} className="grid gap-1.5">
             {TEMPLATES.map((x, ix) => (
-              <button key={x.id} role="radio" aria-checked={tpl === x.id} tabIndex={radioTab(ix, TEMPLATES.findIndex((y) => y.id === tpl))} onClick={() => setTpl(x.id)}
+              <button key={x.id} role="radio" aria-checked={tpl === x.id} tabIndex={radioTab(ix, TEMPLATES.findIndex((y) => y.id === tpl))} onClick={() => { setTpl(x.id); setPack(null); }}
                 className={`flex items-start gap-3 p-2.5 rounded-lg text-start border motion-press ${tpl === x.id ? 'border-indigo-400/60 bg-nv-active' : 'border-transparent hover:bg-white/[0.04]'}`}>
                 <span className="mt-0.5 text-indigo-300 shrink-0">{x.icon}</span>
                 <span className="min-w-0">
@@ -72,6 +82,20 @@ export const NewProjectDialog: React.FC<{ onClose: () => void; onCreated: (w: Wo
                 </span>
               </button>
             ))}
+          </div>
+          <div className="mt-3">
+            <button type="button" data-tpl-pack onClick={() => void pickPack()} disabled={busy} className={`${btn} border border-nv-border text-zinc-200 hover:bg-white/[0.06] disabled:opacity-50`}>{t('tplPackBtn')}</button>
+            {pack && (
+              <div data-tpl-pack-info className="mt-2 rounded-lg border border-indigo-400/40 bg-nv-active p-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[13px] text-zinc-100 truncate">{pack.title}</span>
+                  <button type="button" onClick={() => setPack(null)} aria-label={t('wcClose')} title={t('wcClose')} className="size-6 shrink-0 rounded text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06] flex items-center justify-center"><X size={13} /></button>
+                </div>
+                <p className="text-[11.5px] text-zinc-400">{t('tplPackFiles').replace('{n}', String(pack.files.length)).replace('{kb}', String(Math.max(1, Math.round(pack.files.reduce((n, f) => n + f.size, 0) / 1024))))}</p>
+                <ul dir="ltr" className="mt-1 max-h-28 overflow-auto font-mono text-[11.5px] text-zinc-300">{pack.files.map((f) => <li key={f.path} className="truncate">{f.path}</li>)}</ul>
+                <p className="mt-1 text-[11.5px] text-amber-300">{t('tplPackNote')}</p>
+              </div>
+            )}
           </div>
           <label className="block mt-4 text-[12px] text-zinc-300" htmlFor="tpl-name">{t('tplName')}</label>
           <input id="tpl-name" ref={input} value={name} maxLength={64} dir="ltr" spellCheck={false} autoComplete="off"

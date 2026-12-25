@@ -155,7 +155,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
   },
   templates: {
     list: () => ipcRenderer.invoke('tpl:list'),
-    create: (id, name) => ipcRenderer.invoke('tpl:create', String(id), String(name))
+    create: (id, name) => ipcRenderer.invoke('tpl:create', String(id), String(name)),
+    packPick: () => ipcRenderer.invoke('tpl:packPick'),
+    packCreate: (name) => ipcRenderer.invoke('tpl:packCreate', String(name))
   },
   httpClient: {
     send: (req) => ipcRenderer.invoke('http:send', req)

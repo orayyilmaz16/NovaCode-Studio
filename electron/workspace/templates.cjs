@@ -7,6 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const { isValidPath } = require('../security/paths.cjs');
+const pack = require('./template-pack.cjs');
 
 const NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 const RESERVED = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?$/i; // Windows aygıt adları
@@ -138,6 +139,43 @@ async function writeTemplate(id, target, name) {
  */
 function register({ ipcMain, dialog, getWindow, openWorkspace }) {
   ipcMain.handle('tpl:list', () => TEMPLATES.map((t) => ({ id: t.id, files: Object.keys(t.files).length })));
+
+  // Yerel şablon paketi: önce dosya seçilir ve doğrulanır (önizleme), sonra ad verilip üst klasör seçilir. Bekleyen paket yalnız ana süreçte tutulur.
+  let pending = null;
+  ipcMain.handle('tpl:packPick', async () => {
+    pending = null;
+    const pick = await dialog.showOpenDialog(getWindow() || undefined, { properties: ['openFile'], filters: [{ name: 'NovaCode template', extensions: ['json'] }] });
+    if (pick.canceled || !pick.filePaths.length) return { ok: false, error: 'canceled' };
+    const file = pick.filePaths[0];
+    if (!isValidPath(file)) return { ok: false, error: 'bad-path' };
+    let raw;
+    try {
+      const st = await fs.promises.stat(file);
+      if (!st.isFile() || st.size > pack.MAX_PACK) return { ok: false, error: 'too-large' };
+      raw = await fs.promises.readFile(file, 'utf8');
+    } catch { return { ok: false, error: 'read-failed' }; }
+    const r = pack.parsePack(raw);
+    if (!r.ok) return r;
+    pending = r;
+    return { ok: true, title: r.title, files: r.files.map((f) => ({ path: f.path, size: f.size })) };
+  });
+  ipcMain.handle('tpl:packCreate', async (_event, name) => {
+    if (!pending) return { ok: false, error: 'no-pack' };
+    if (!validName(name)) return { ok: false, error: 'bad-name' };
+    const pick = await dialog.showOpenDialog(getWindow() || undefined, { properties: ['openDirectory', 'createDirectory'] });
+    if (pick.canceled || !pick.filePaths.length) return { ok: false, error: 'canceled' };
+    const parent = pick.filePaths[0];
+    if (!isValidPath(parent)) return { ok: false, error: 'bad-parent' };
+    const target = path.join(parent, name);
+    try {
+      await pack.writePack(pending, target, name);
+    } catch (e) {
+      if (e && e.code === 'EEXIST') return { ok: false, error: 'exists' };
+      return { ok: false, error: (e && e.message) || 'write-failed' };
+    }
+    pending = null;
+    try { return { ok: true, workspace: await openWorkspace(target) }; } catch (e) { return { ok: false, error: (e && e.message) || 'open-failed' }; }
+  });
 
   ipcMain.handle('tpl:create', async (_event, id, name) => {
     if (typeof id !== 'string' || !byId.has(id)) return { ok: false, error: 'bad-template' };

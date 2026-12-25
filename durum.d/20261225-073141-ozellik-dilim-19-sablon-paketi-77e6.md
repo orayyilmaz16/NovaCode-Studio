@@ -1,0 +1,1 @@
+- 25.12.2026: 6. iş yükü dilim 19: yerel şablon paketi (F36 yerel biçim). Açık: mağaza barındırma ve yayıncı imzası kurucu kararı bekliyor; F11 (işbirliği yorumu) KVKK kararı bekliyor. <!-- alan: templates -->

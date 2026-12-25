@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **256** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **257** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -463,7 +463,7 @@
 		{
 			"id": "t-templates",
 			"type": "text",
-			"text": "## templates (2 test)\n\n[[templates]]\n\n`templates` · `template-fresh`",
+			"text": "## templates (3 test)\n\n[[templates]]\n\n`template-pack` · `templates` · `template-fresh`",
 			"x": 1560,
 			"y": 1460,
 			"width": 440,
