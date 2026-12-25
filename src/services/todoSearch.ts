@@ -13,7 +13,7 @@ export interface TodoInfo { tag: TodoTag; owner?: string; note: string }
 export function parseTodo(line: string): TodoInfo | null {
   const m = /\b(TODO|FIXME|HACK|XXX)\b(?:\(([^)\s]{1,40})\))?[:\s-]*(.*)$/.exec(line);
   if (!m) return null;
-  return { tag: m[1] as TodoTag, owner: m[2] || undefined, note: m[3].replace(/(\*\/|-->)\s*$/, '').trim().slice(0, 300) };
+  return { tag: m[1] as TodoTag, owner: m[2] || undefined, note: m[3].replace(/(\*\/|--!?>)\s*$/, '').trim().slice(0, 300) };
 }
 
 /** Etikete ve (varsa) sahibe göre süzer; sahip büyük/küçük harf duyarsız tam eşleşir. Çözülemeyen satırlar elenir. */

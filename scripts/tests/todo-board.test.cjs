@@ -13,6 +13,7 @@ const root = path.join(__dirname, '..', '..');
     ok(JSON.stringify(p('  // TODO(ayse): önbelleği temizle')) === '{"tag":"TODO","owner":"ayse","note":"önbelleği temizle"}', 'sahipli TODO çözülür');
     ok(p('# FIXME bozuk').tag === 'FIXME' && p('# FIXME bozuk').owner === undefined && p('# FIXME bozuk').note === 'bozuk', 'sahipsiz FIXME');
     ok(p('/* HACK - geçici */').note === 'geçici' && p('<!-- XXX: sil -->').note === 'sil', 'HACK/XXX ve kapanış işaretleri temizlenir');
+    ok(p('<!-- TODO: x --!>').note === 'x', 'HTML yorumu --!> ile de kapanır')
     ok(p('const todoList = []') === null && p('TODOS') === null && p('') === null, 'küçük harf / ek harfli / boş satır TODO değil');
     ok(p('TODO ' + 'x'.repeat(900)).note.length === 300, 'not 300 karakterle sınırlı');
     const hits = [{ text: 'TODO(a): bir' }, { text: 'FIXME iki' }, { text: 'TODO(B): üç' }, { text: 'düz satır' }, { text: 'HACK(a) dört' }];

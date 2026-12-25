@@ -927,7 +927,7 @@
 | `scripts/tests/theme-edit.test.cjs` | 49 |
 | `scripts/tests/theme-io.test.cjs` | 92 |
 | `scripts/tests/theme-slots.test.cjs` | 73 |
-| `scripts/tests/todo-board.test.cjs` | 31 |
+| `scripts/tests/todo-board.test.cjs` | 32 |
 | `scripts/tests/todo-search.test.cjs` | 22 |
 | `scripts/tests/token-guides.test.cjs` | 53 |
 | `scripts/tests/topdocs.test.cjs` | 157 |
