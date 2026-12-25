@@ -63,7 +63,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 
 ## 6. Sohbet deneyimi
 - [ ] **G40 · Sohbet dalları (S):** bir iletiden dal oluştur (alternatif yanıt dene), dallar arasında geçiş; saklama mevcut oturum deposunda. *Risk düşük.*
-- [ ] **G41 · İletiyi düzenle ve yeniden çalıştır (S):** eski kullanıcı iletisini düzenleyip oradan yeniden üret (sonraki iletiler dala taşınır). *Risk düşük.*
+- [x] **G41 · İletiyi düzenle ve yeniden çalıştır (S):** eski kullanıcı iletisini düzenleyip oradan yeniden üret (sonraki iletiler dala taşınır). *Risk düşük.*
 - [ ] **G42 · Yanıt karşılaştırma (M):** aynı istemi iki yerel modelle yan yana çalıştır, farkı göster; seç ve devam et. *Risk düşük.*
 - [x] **G43 · Sohbeti dışa aktar/içe aktar (S):** Markdown ve JSON; sır maskesi (varsayılan açık); içe aktarma yalnız yerel dosyadan, biçim doğrulamalı. KVKK: dosya kullanıcının seçtiği yere yazılır. *Risk düşük.*
 - [x] **G44 · Sesli yanıt okuma (S):** tarayıcıya yerleşik konuşma sentezi (yerel), açılıp kapanır; ağ yok. *Risk düşük.*

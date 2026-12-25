@@ -170,3 +170,6 @@ Yanıttan önce düşünen modellerde (`<think>` blokları) akıl yürütme katl
 
 ## Yanıtı sesli oku
 Biten yanıtın altındaki hoparlör düğmesini kullan. Yalnız cihazının kendi ses sentezini kullanır; dilin için yerel ses yoksa okumaz (bulut sesi kullanılmaz). Kod blokları ve bağlantılar atlanır.
+
+## İletiyi düzenle ve yeniden üret
+İletinin üzerine gelip kaleme tıkla: sohbet o iletinin öncesine kısalır, metnin giriş kutusuna döner ve eski hâli "(önceki sürüm)" adlı ayrı bir sohbet olarak kalır.

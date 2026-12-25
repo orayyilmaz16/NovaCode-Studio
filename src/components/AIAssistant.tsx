@@ -1,6 +1,7 @@
 import { PlanApproval } from './PlanApproval';
 import { announce } from '../services/announcer';
 import { SpeakMsg } from './SpeakMsg';
+import { editFromMessage } from '../services/chatBranch';
 import { hasThink, splitThink, stripThink } from '../services/thinkTrace';
 import { MAX_IMPORT_BYTES, exportJson, parseImport } from '../services/chatTransfer';
 import { contextState, lastPromptTokens, trimHistory } from '../services/contextMeter';
@@ -519,6 +520,16 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hasWorkspace, mode, busy]);
 
+  // İletiyi düzenle ve oradan yeniden üret (G41): eski hâl ayrı sohbet olarak kalır, etkin sohbet o iletinin öncesine kısalır
+  const editMessage = (msgId: string) => {
+    if (busy) return;
+    const r = editFromMessage(session, msgId, t('aiBranchOld'));
+    if (!r) return;
+    setSessions((all) => all.flatMap((s) => (s.id === session.id ? [r.current, r.branch] : [s])));
+    setInput(r.text); setImages([]);
+    taRef.current?.focus();
+    announce(t('aiEditedFrom').replace('{title}', r.branch.title));
+  };
   const startNew = () => {
     // Etkin sohbet zaten boşsa yenisini açma: boş sohbet birikmez
     if (!session.messages.length) { setInput(''); setImages([]); taRef.current?.focus(); return; }
@@ -960,6 +971,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         {session?.messages.map((m, mi, allMsgs) =>
           m.role === 'user' ? (
             <div key={m.id} data-msg-id={m.id} className="ai-msg group/msg relative flex justify-end items-start gap-1 min-w-0">
+              <button type="button" data-edit-msg disabled={busy} onClick={() => editMessage(m.id)} title={t('aiEditMsg')} aria-label={t('aiEditMsg')} className="mt-1 w-5 h-4 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-200 hover:bg-white/10 opacity-0 group-hover/msg:opacity-100 focus-visible:opacity-100 disabled:hidden"><Pencil size={11} /></button>
               <SaveAsTemplate text={m.text} hasWorkspace={hasWorkspace} btnClass="mt-1" />
               <CopyMsg text={stripThink(m.text)} className="mt-1" />
               <div className="ai-user-bubble max-w-[88%] rounded-2xl rounded-ee-md bg-nv-active text-zinc-50 px-3 py-2 leading-relaxed min-w-0">
