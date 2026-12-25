@@ -89,3 +89,6 @@ Commit grafiği ilk 150 commit'i gösterir. Altındaki **Daha fazla yükle** esk
 
 ## Git HEAD ile karşılaştır
 Gezginde bir dosyaya sağ tıklayıp **Git HEAD ile karşılaştır**'ı seç: HEAD sürümü solda, çalışma ağacındaki güncel dosya sağda açılır. **Dosya geçmişini göster** listesinde her commit'in yanındaki karşılaştır düğmesi o sürümü güncel dosyayla karşılaştırır.
+
+## Pull request'ler (salt okunur)
+GitHub hesabın bağlıyken Git panelindeki **Pull request'ler** bölümü açık PR'ları listeler; birini seçince değişen dosya sayısı, kontrol durumu, açıklama ve son yorumlar görünür. Birleştirme ve yorum yazma GitHub'da kalır.

@@ -89,3 +89,6 @@ The commit graph shows the first 150 commits. **Load more** below it adds older 
 
 ## Compare with Git HEAD
 Right-click a file in the explorer and choose **Compare with Git HEAD**: the HEAD version opens on the left, the current working-tree file on the right. In the **Show file history** list, the compare button next to each commit compares that version with the current file.
+
+## Pull requests (read-only)
+With a connected GitHub account, the Git panel's **Pull requests** section lists open PRs; pick one to see changed-file counts, check status, the description and the latest comments. Merging and commenting stay on GitHub.

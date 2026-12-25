@@ -1,0 +1,1 @@
+- 25.12.2026: 6. iş yükü dilim 16: bağlam penceresi göstergesi (F15). Açık: otomatik kısaltma yok (etkin num_ctx bilinemiyor). <!-- alan: ai-assistant -->

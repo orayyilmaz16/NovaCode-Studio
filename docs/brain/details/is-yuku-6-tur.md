@@ -19,7 +19,7 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 
 ## 2. Git ve işbirliği
 - [ ] **F7 · Etkileşimli rebase arayüzü (L):** commit sırala/birleştir/düzenle (squash/fixup/reword); işlem öncesi yedek dal adı gösterilir, çakışmada çözücüye geçer. Geri alınması zor: onay + `reflog` ipucu.
-- [ ] **F8 · Pull request paneli (L):** açık PR listesi, durum kontrolleri, yorum okuma (GitHub oturumu varsa; belirteç yapıştırılmaz).
+- [x] **F8 · Pull request paneli (L):** açık PR listesi, durum kontrolleri, yorum okuma (GitHub oturumu varsa; belirteç yapıştırılmaz).
 - [x] **F9 · Commit mesajı kalite denetimi (S):** Conventional Commits uyarısı, 72 karakter satır sınırı (yerel, ağ yok).
 - [x] **F10 · Çalışma ağacı (worktree) yöneticisi (M):** liste/aç/kaldır; kaldırma onaylı.
 - [ ] **F11 · Canlı işbirliğinde imleç sohbeti/yorum (L):** satır yorumu (yalnız aynı oda katılımcıları); **varlık odası KVKK kararına bağlı**.
@@ -28,7 +28,7 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 - [x] **F12 · Proje hafızası dosyası (M):** `NOVA.md` benzeri çalışma alanı notu ajan bağlamına otomatik girer; hangi dosyanın gönderildiği başlıkta görünür (KVKK: kullanıcı içeriği 3. partiye gider, önizleme + onay).
 - [x] **F13 · Ajan planı onay ekranı (M):** çok adımlı değişikliklerde önce plan, adım adım onay/atlama.
 - [x] **F14 · Test üretme eylemi (M):** seçili fonksiyon → ilgili test dosyasına taslak; çalıştır, kırmızıysa ajana geri bildir.
-- [ ] **F15 · Yerel model için bağlam penceresi göstergesi + otomatik kısaltma (S).**
+- [~] **F15 · Yerel model için bağlam penceresi göstergesi + otomatik kısaltma (S).**
 - [x] **F16 · Sohbet Markdown dışa aktarma:** zaten vardı; eksik olan sır maskeleme eklendi (`secretMask.ts`).
 - [~] **F17 · Token sayacı (oturum toplamı yapıldı; sağlayıcı bazlı/maliyet bekliyor) (M):** yalnız sayı, yerelde; istem içeriği saklanmaz.
 

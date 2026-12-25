@@ -112,3 +112,6 @@ The chip above the chat box shows the active file that will go to the AI and its
 
 ## Plan first and test generation (Agent mode)
 `/plan <task>` makes the agent write a numbered plan only; tick the steps you approve and press "Apply selected" — unticked steps are skipped. `/tests` writes, runs and fixes tests for the selected code (or the active file).
+
+## Context meter
+Above the chat box, "Context: 3.2k / 32k" shows the last prompt's tokens against the model's reported maximum context (local Ollama). It turns amber above 80%. The effective window can be smaller; nothing is trimmed automatically.

@@ -7,6 +7,7 @@ const { app, clipboard, ipcMain, safeStorage, shell } = require('electron');
 const path = require('path');
 const { safeHttpsUrl } = require('../security/external-url.cjs');
 const fs = require('fs');
+const prFmt = require('./github-pr.cjs');
 
 // Kapsam notu (S-18): 'repo', özel depolara git push/clone (HTTPS) ve özel depo listesi için GitHub OAuth'unun sunduğu TEK kapsamdır;
 // 'public_repo' özel depoları bozar. Daha dar yetki yalnız ince ayarlı GitHub App kurulumuyla mümkündür (ayrı bir ürün kararı), bu yüzden düşürülmedi.
@@ -525,6 +526,38 @@ function register({ getWindow, getWindows, runGit, isValidPath }) {
       const c = await api(`${repoBase(repo)}/commits/${sha}`);
       return { ok: true, files: (Array.isArray(c.files) ? c.files : []).slice(0, 100).map((f) => ({ name: str(f.filename, 300), status: str(f.status, 20), add: num(f.additions), del: num(f.deletions) })) };
     } catch { return { ok: false, error: 'failed' }; }
+  });
+
+  // Pull request paneli (salt okunur): açık PR'lar ve seçilen PR'ın ayrıntısı (gövde, kontroller, son yorumlar). Belirteç renderer'a gitmez.
+  const prBase = async (repoPath) => {
+    if (!isValidPath(repoPath)) return null;
+    const remote = await runGit(['remote', 'get-url', 'origin'], repoPath);
+    const parsed = remote.success ? parseRemote(remote.stdout) : null;
+    return parsed ? `/repos/${encodeURIComponent(parsed.owner)}/${encodeURIComponent(parsed.repo)}` : null;
+  };
+  ipcMain.handle('github:prList', async (_e, repoPath) => {
+    if (!session.token) return NOT_CONNECTED;
+    const base = await prBase(repoPath);
+    if (!base) return { success: false, error: 'no-remote' };
+    try {
+      const raw = await api(`${base}/pulls?state=open&per_page=${prFmt.CAP.prs}&sort=updated&direction=desc`);
+      return { success: true, pulls: prFmt.normalizePulls(raw) };
+    } catch (err) { return { success: false, error: 'api-failed', detail: String(err.message).slice(0, 200) }; }
+  });
+  ipcMain.handle('github:prDetail', async (_e, repoPath, number) => {
+    if (!session.token) return NOT_CONNECTED;
+    if (!Number.isInteger(number) || number < 1 || number > 1e9) return { success: false, error: 'invalid-input' };
+    const base = await prBase(repoPath);
+    if (!base) return { success: false, error: 'no-remote' };
+    try {
+      const pr = await api(`${base}/pulls/${number}`);
+      const sha = pr && pr.head && /^[0-9a-f]{7,64}$/i.test(String(pr.head.sha)) ? pr.head.sha : '';
+      const [checks, comments] = await Promise.all([
+        sha ? api(`${base}/commits/${sha}/check-runs?per_page=${prFmt.CAP.checks}`).catch(() => null) : null,
+        api(`${base}/issues/${number}/comments?per_page=${prFmt.CAP.comments}`).catch(() => [])
+      ]);
+      return { success: true, detail: prFmt.normalizeDetail(pr, checks, comments) };
+    } catch (err) { return { success: false, error: 'api-failed', detail: String(err.message).slice(0, 200) }; }
   });
 
   ipcMain.handle('github:repoInfo', async (_e, repoPath) => {

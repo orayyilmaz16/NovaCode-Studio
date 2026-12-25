@@ -160,6 +160,8 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 25.12.2026: 6. iş yükü dilim 16: bağlam penceresi göstergesi (F15). Açık: otomatik kısaltma yok (etkin num_ctx bilinemiyor). <!-- alan: ai-assistant -->
+- 25.12.2026: 6. iş yükü dilim 16: GitHub PR paneli (F8, salt okunur). Açık: PR birleştirme/yorum yazma yok (onaylı ayrı iş). <!-- alan: git-github -->
 - 25.12.2026: 6. iş yükü dilim 15: Parquet önizleme (F23, hyparquet). Açık: zstd/lz4 kodek desteği yok; uzak (ssh) parquet açılmaz. <!-- alan: data-viewers -->
 - 25.12.2026: 6. iş yükü dilim 14: terminal oturum kaydı .cast (F19). Açık: uygulama içi oynatıcı yok (harici asciinema oynatıcısı). <!-- alan: terminal -->
 - 25.12.2026: 6. iş yükü dilim 14: /plan adım onayı (F13) ve /tests test üretme (F14). Açık: yok. <!-- alan: ai-assistant -->
@@ -168,6 +170,4 @@ Kurallar:
 - 24.12.2026: 6. iş yükü dilim 11: Yenilikler nova-try bağlantıları (F37), sabit eylem listesi. Açık: yok. <!-- alan: updates -->
 - 24.12.2026: 6. iş yükü dilim 11: port → uygulama içi önizleme (F21). Açık: yok. <!-- alan: terminal -->
 - 24.12.2026: 6. iş yükü dilim 10: gezinti izi klasör/simge menüsü (F2). Açık: yok. <!-- alan: editor-tools -->
-- 24.12.2026: 6. iş yükü dilim 9: tema canlı düzenleyici (F34), yerel renk girdisi, ortak kontrast denetimi. Açık: yok. <!-- alan: settings -->
-- 24.12.2026: 6. iş yükü dilim 8: OpenAPI/Swagger önizleme + .http üretimi (F25); js-yaml doğrudan bağımlılık (DECISIONS). Açık: yok. <!-- alan: data-viewers -->
 <!-- durum:end -->

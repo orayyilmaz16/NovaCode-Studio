@@ -1,4 +1,5 @@
 import { PlanApproval } from './PlanApproval';
+import { contextState, lastPromptTokens } from '../services/contextMeter';
 import { planPrompt, testGenPrompt } from '../services/agentPlan';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -261,6 +262,14 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   // Model: panelden seçilir (Sohbet ve Ajan için ayrı, Ayarlar'da yok); liste yerel Ollama'da kurulu modellerdir. Dikte modeli kurulu Whisper dosyalarından seçilir.
   const modelRaw = String((isAgent ? values.aiAgentModel : values.aiAskModel) || '').trim();
   const model = modelRaw || DEFAULT_CHAT_MODEL;
+  const [modelCtx, setModelCtx] = useState<number | null>(null); // modelin bildirdiği en büyük bağlam (yerel Ollama /api/show)
+  useEffect(() => {
+    let live = true;
+    setModelCtx(null);
+    void window.electronAPI?.ai?.modelContext?.(model).then((r) => { if (live && r.success) setModelCtx(r.context); }).catch(() => undefined);
+    return () => { live = false; };
+  }, [model]);
+  const ctxMeter = useMemo(() => contextState(lastPromptTokens(session?.messages), modelCtx), [session?.messages, modelCtx]);
   const dictModel = String(values.aiDictationModel || '');
   const thinkingRaw = String(isAgent ? values.aiAgentThinking : values.aiAskThinking);
   const thinkingLevel: ThinkingLevel = (['fast', 'balanced', 'deep'] as const).find((x) => x === thinkingRaw) ?? 'balanced';
@@ -964,6 +973,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
             ))}
           </ChipSlider>
         )}
+        {ctxMeter && <div data-ai-ctx-meter role="status" title={t('aiCtxMeterTip')} className={`px-1 pb-0.5 text-[10px] tabular-nums ${ctxMeter.level === 'ok' ? 'text-zinc-500' : 'text-amber-300'}`}>{t('aiCtxMeter').replace('{used}', compactCount(ctxMeter.used)).replace('{max}', compactCount(ctxMeter.max)).replace('{pct}', String(ctxMeter.pct))}{ctxMeter.level !== 'ok' && ` · ${t('aiCtxMeterWarn')}`}</div>}
         {usageTotal.n > 0 && <div data-ai-usage-total className="px-1 pb-1 text-[10px] text-zinc-500 tabular-nums">{t('aiUsageTotal').replace('{in}', compactCount(usageTotal.in)).replace('{out}', compactCount(usageTotal.out))}</div>}
         <div className={`relative rounded-xl border border-zinc-700/80 bg-nv-input/50 ${isAgent ? 'focus-within:border-indigo-500' : 'focus-within:border-indigo-500'}`}>
           {images.length > 0 && (

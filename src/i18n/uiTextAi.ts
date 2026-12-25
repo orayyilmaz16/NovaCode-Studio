@@ -818,6 +818,15 @@ export const AI_TEXT = {
   aiPlanSent: {
     tr: "Onaylanan adımlar gönderildi", en: "Approved steps sent", de: "Freigegebene Schritte gesendet", ru: "Одобренные шаги отправлены", ar: "أُرسلت الخطوات المعتمدة", es: "Pasos aprobados enviados", fr: "Étapes approuvées envoyées", az: "Təsdiqlənmiş addımlar göndərildi",
   },
+  aiCtxMeter: {
+    tr: "Bağlam: {used} / {max} (%{pct})", en: "Context: {used} / {max} ({pct}%)", de: "Kontext: {used} / {max} ({pct} %)", ru: "Контекст: {used} / {max} ({pct}%)", ar: "السياق: {used} / {max} ({pct}%)", es: "Contexto: {used} / {max} ({pct}%)", fr: "Contexte : {used} / {max} ({pct} %)", az: "Kontekst: {used} / {max} ({pct}%)",
+  },
+  aiCtxMeterTip: {
+    tr: "Son istemin token sayısı / modelin bildirdiği en büyük bağlam. Etkin pencere daha küçük olabilir.", en: "Tokens of the last prompt / the model's reported maximum context. The effective window may be smaller.", de: "Tokens der letzten Anfrage / vom Modell gemeldeter maximaler Kontext. Das effektive Fenster kann kleiner sein.", ru: "Токены последнего запроса / максимальный контекст модели. Фактическое окно может быть меньше.", ar: "رموز آخر طلب / أقصى سياق يعلنه النموذج. قد تكون النافذة الفعلية أصغر.", es: "Tokens de la última petición / contexto máximo del modelo. La ventana efectiva puede ser menor.", fr: "Tokens de la dernière requête / contexte maximal du modèle. La fenêtre effective peut être plus petite.", az: "Son sorğunun token sayı / modelin bildirdiyi maksimum kontekst. Effektiv pəncərə daha kiçik ola bilər.",
+  },
+  aiCtxMeterWarn: {
+    tr: "Bağlam dolmak üzere: yeni sohbet aç ya da eski iletileri sil.", en: "Context is nearly full: start a new chat or delete old messages.", de: "Kontext fast voll: neuen Chat starten oder alte Nachrichten löschen.", ru: "Контекст почти заполнен: начните новый чат или удалите старые сообщения.", ar: "السياق يكاد يمتلئ: ابدأ محادثة جديدة أو احذف الرسائل القديمة.", es: "El contexto casi está lleno: abre un chat nuevo o borra mensajes antiguos.", fr: "Le contexte est presque plein : ouvre un nouveau chat ou supprime d’anciens messages.", az: "Kontekst dolmaq üzrədir: yeni söhbət aç və ya köhnə mesajları sil.",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;
