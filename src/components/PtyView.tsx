@@ -5,6 +5,7 @@ import { FitAddon } from '@xterm/addon-fit';
 import '@xterm/xterm/css/xterm.css';
 import { attachPty } from '../services/ptyBus';
 import { pickCommandLine } from '../services/terminalMenu';
+import { nlRequestOf } from '../services/terminalNl';
 import { TerminalSearchBar } from './TerminalSearchBar';
 import { logicalIndexOfRow, toBufferSpan, type LogicalLine, type FindMatch } from '../services/terminalSearch';
 import { bufferText, logicalAt, rangeText, readLogical, type BufferLike } from '../services/terminalBuffer';
@@ -72,6 +73,8 @@ interface Props {
   onBlocks?: (id: string, info: { failedExit: number | null }) => void;
   /** Alt+Ok: komşu bölmeye geç. Geçildiyse true (tuş kabuğa gitmez), komşu yoksa false. */
   onNavigate?: (id: string, dir: NavDir) => boolean;
+  /** Ayar açıksa: satır "# istek" ile bittiyse çağrılır (G71). */
+  onNlCommand?: (id: string, request: string) => void;
 }
 
 const cssVar = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -99,7 +102,8 @@ const paletteFromCss = (): HtmlPalette => ({
   fg: resolveHex(cssVar('--color-zinc-300'), '#d4d4d4'), bg: resolveHex(cssVar('--color-nv-side'), '#1e1e1e'),
 });
 
-export const PtyView: React.FC<Props> = ({ id, cwd, active, rect, label, shown, onFocusPane, fontSize, lineHeight, cursor, scrollback, onReady, integration, onBlocks, onNavigate }) => {
+export const PtyView: React.FC<Props> = ({ id, cwd, active, rect, label, shown, onFocusPane, fontSize, lineHeight, cursor, scrollback, onReady, integration, onBlocks, onNavigate, onNlCommand }) => {
+  const nlRef = useRef(onNlCommand); nlRef.current = onNlCommand;
   const visible = shown ?? active;
   const logical = useRef<LogicalLine[]>([]); // son aramanın mantıksal satırları (sonucu tampon konumuna çevirmek için)
   const focusRef = useRef(onFocusPane); focusRef.current = onFocusPane;
@@ -172,6 +176,8 @@ export const PtyView: React.FC<Props> = ({ id, cwd, active, rect, label, shown, 
       if (enter) {
         const b = x.buffer.active, cur = b.baseY + b.cursorY;
         const lineText = b.getLine(cur)?.translateToString(true) ?? '';
+        const nl = nlRef.current ? nlRequestOf(lineText) : null;
+        if (nl) nlRef.current?.(id, nl); // "# istek": kabuk satırı yorum olarak yutar; öneri sonradan satıra yazılır
         if (shouldMarkEnter(typed, lineText)) {
           if (tracker?.active) tracker.onEnter();
           else {

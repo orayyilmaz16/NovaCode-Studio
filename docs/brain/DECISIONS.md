@@ -21,6 +21,11 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[docs/brain/actions/audit|audit]] (2): [[DECISIONS#24.12.2026 — Küçük işler + erişilebilirlik turu ortak onay köprüsü, roving tabindex, kontrast/açık tema AA, Agent Window "hatayı yapay zekâya sor", textbuffer son satır sonu, a11y-audit genişletme (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Küçük işler + erişilebilirlik turu…]] · [[DECISIONS#24.12.2026 — Erişilebilirlik denetimi (a11y audit), özellik e2e'si, odak tuzağı sağlamlaştırma|24.12.2026 — Erişilebilirlik denetimi (a11y:aud…]]
 <!-- vault:topics:end -->
 
+### 25.12.2026 — Terminalde "# istek" komut önerisi varsayılan kapalı
+- **Karar:** `termNlCommand` ayarı kapalı gelir. Açılınca yazılan istek yalnız yerel Ollama'ya gider; öneri komut satırına yazılır, asla otomatik çalıştırılmaz ve risk etiketi (agent-guard) gösterilir.
+- **Gerekçe:** kullanıcının metni modele gideceği için açık eylem ve ayar şart (KVKK: amaç sınırlı, saklama yok, yurt dışı aktarım yok); komutun çalıştırılması her zaman kullanıcının Enter'ına bağlı.
+- **Geri dönüş:** ayarı kapatmak yeter; kod `electron/ai/ai-shell.cjs` ve `src/services/terminalNl.ts` ayrı modüllerdir, silinebilir.
+
 ### 25.12.2026 — Parquet önizleme için `hyparquet` doğrudan bağımlılık
 - **Karar:** Parquet önizlemesi (F23) için `hyparquet@^1` (MIT, ücretsiz, açık kaynak, sıfır bağımlılık) doğrudan bağımlılık yapıldı.
 - **Gerekçe:** Parquet ikili sütunlu biçimdir; elle ayrıştırmak güvensiz ve kırılgan, mevcut hiçbir paket okumuyor. Yalnız `.parquet` açılınca tembel parça olarak yüklenir (ana pakete girmez, bütçe içinde). Dosya cihazdan çıkmaz (KVKK etkisi yok). Elenenler: DuckDB-WASM (çok ağır), ana süreçte Python (kurulum gerektirir).

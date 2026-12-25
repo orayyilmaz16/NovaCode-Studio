@@ -134,6 +134,7 @@
       "options": [{ "value": "pty", "labelKey": "optTermFull" }, { "value": "classic", "labelKey": "optTermClassic" }] },
     { "id": "defaultShell", "category": "terminal", "group": "grpTermShell", "type": "select", "default": "powershell",
       "options": [{ "value": "powershell", "label": "PowerShell" }, { "value": "cmd", "label": "CMD" }, { "value": "gitbash", "label": "Git Bash" }] },
+    { "id": "termNlCommand", "category": "terminal", "group": "grpTermShell", "type": "toggle", "default": false, "desc": true },
     { "id": "terminalScrollback", "category": "terminal", "group": "grpTermShell", "type": "select", "default": 200000,
       "options": [{ "value": 50000, "label": "50 K" }, { "value": 100000, "label": "100 K" }, { "value": 200000, "label": "200 K" }, { "value": 500000, "label": "500 K" }] },
     { "id": "terminalShellIntegration", "category": "terminal", "group": "grpTermShell", "type": "toggle", "default": false, "desc": true },

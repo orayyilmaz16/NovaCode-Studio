@@ -25,6 +25,7 @@ import { addPane, canAddPane, equalize, folderLayout, loadFolderStore, loadStore
 import '../i18n/uiTextShellInt'; // kabuk entegrasyonu, hatayı yapay zekâya sor, renkli HTML kopyası metinleri
 import { rerunBlock, runBlockAction, toggleRecording } from '../services/terminalBlockOps';
 import { blockLabelKey, buildBlockMenu, buildRerunMenu, rerunLabelKey, type BlockMode, type BlockWhich } from '../services/terminalMenu';
+import { riskKey, safeSuggestion } from '../services/terminalNl';
 import { buildAskPayload, extractErrors, isFailure, recipientFor, type AskPayload } from '../services/terminalAsk';
 import { TerminalAskDialog } from './TerminalAskDialog';
 import { askAssistant } from '../services/aiBridge';
@@ -179,6 +180,7 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
   const ptyHandles = useRef(new Map<string, PtyHandle>());
 
   const api = typeof window !== 'undefined' ? window.electronAPI : undefined;
+  const nlOn = useSettingValue('termNlCommand') === true; // "# istek" komut önerisi (varsayılan kapalı)
   const hasShell = !!api?.termStart;
   // Varsayılan tür: gerçek terminal (PTY) kullanılabilirse ve ayar 'klasik' değilse o
   const defaultKind: 'pipe' | 'pty' = terminalMode === 'classic' || !ptyOk ? 'pipe' : 'pty';
@@ -544,6 +546,17 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
     if (!f) { flash(t('tsAskNone')); return; }
     setAsk({ payload: buildAskPayload({ command: f.command, output: f.output, exit: f.exit, shell: shellLabel(active.shell), intro: t('tsAskIntro'), cmdLabel: t('tsAskCmdLabel'), outLabel: t('tsAskOutLabel') }) });
   };
+  /** "# istek" (G71): yerel modelden tek satırlık komut ister, satıra YAZAR (Enter göndermez); risk etiketini bildirir. */
+  const nlSuggest = (pid: string, request: string) => {
+    const shell = sessions.find((s) => s.id === pid)?.shell ?? '';
+    flash(t('tsNlThinking'));
+    void api?.ai?.shellSuggest?.(request, shellLabel(shell)).then((r) => {
+      const cmd = r?.success ? safeSuggestion(r.command) : '';
+      if (!cmd) { flash(t('tsNlFailed'), true); return; }
+      window.setTimeout(() => { void api?.pty?.write(pid, cmd); }, 250); // kabuk yorum satırını bitirip yeni istemi çizsin
+      flash(t('tsNlReady').replace('{risk}', t(riskKey(r?.risk?.level))), r?.risk?.level === 'destructive' || r?.risk?.level === 'privileged');
+    }, () => flash(t('tsNlFailed'), true));
+  };
   /** Başarısız komut çıktısından hata satırlarını panoya kopyalar (G72): tamamen yerel. */
   const copyErrors = () => {
     if (!active || active.kind !== 'pty') return;
@@ -751,6 +764,7 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
                 integration={x.integration}
                 onBlocks={(pid, info) => setFailed((p) => (p[pid] === info.failedExit ? p : { ...p, [pid]: info.failedExit }))}
                 onNavigate={navigatePane}
+                onNlCommand={nlOn ? nlSuggest : undefined}
               />
             </Suspense>
           ))}

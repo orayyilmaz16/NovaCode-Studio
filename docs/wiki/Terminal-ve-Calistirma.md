@@ -42,3 +42,6 @@ Bir `.cast` kaydını (asciicast v2) editörde aç; uygulama içinde oynar: oyna
 
 ## Hataları kopyala
 Başarısız komuttan sonra **Hataları kopyala** yalnız hata satırlarını (bir satır bağlamla) panoya alır. Yerelde çalışır, hiçbir yere gönderilmez.
+
+## Doğal dilden komut
+Ayarlar → Terminal'de *'# istek' ile komut öner* seçeneğini aç. İstemde `# büyük dosyaları bul` yazıp Enter'a bas: yerel model tek bir komut önerir, satıra yazar ve riskini etiketler. Sen Enter'a basmadıkça çalışmaz. İsteğin yalnız bu bilgisayardaki Ollama'ya gider.
