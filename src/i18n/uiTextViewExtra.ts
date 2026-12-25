@@ -128,6 +128,15 @@ export const VIEWEXTRA_TEXT = {
   vxCsvNote: {
     tr: "= + - @ ile başlayan metin hücrelerinin başına ' eklenir (Excel formül enjeksiyonu önlemi); sayılar bozulmaz. Kayıt yeri senin seçtiğin konumdur.", en: "Text cells starting with = + - @ get a leading ' (protection against spreadsheet formula injection); numbers are left intact. The file goes where you choose.", de: "Textzellen, die mit = + - @ beginnen, erhalten ein vorangestelltes ' (Schutz vor Formelinjektion); Zahlen bleiben unverändert. Die Datei wird dort gespeichert, wo du es wählst.", ru: "К текстовым ячейкам, начинающимся с = + - @, добавляется ' (защита от инъекции формул); числа не меняются. Файл сохраняется туда, куда ты укажешь.", ar: "تُضاف علامة ' في بداية الخلايا النصية التي تبدأ بـ = + - @ (حماية من حقن الصيغ)؛ ولا تتغير الأرقام. يُحفظ الملف في المكان الذي تختاره.", es: "A las celdas de texto que empiezan por = + - @ se les antepone ' (protección contra inyección de fórmulas); los números no cambian. El archivo se guarda donde elijas.", fr: "Les cellules de texte commençant par = + - @ reçoivent un ' devant (protection contre l'injection de formules) ; les nombres restent intacts. Le fichier est enregistré où tu le choisis.", az: "= + - @ ilə başlayan mətn xanalarının əvvəlinə ' əlavə olunur (düstur inyeksiyasından qoruma); rəqəmlər dəyişmir. Fayl sənin seçdiyin yerə yazılır.",
   },
+  vxJsGoto: {
+    tr: "Yola git: $.a.b[3]", en: "Go to path: $.a.b[3]", de: "Zu Pfad springen: $.a.b[3]", ru: "Перейти к пути: $.a.b[3]", ar: "انتقل إلى المسار: $.a.b[3]", es: "Ir a la ruta: $.a.b[3]", fr: "Aller au chemin : $.a.b[3]", az: "Yola keç: $.a.b[3]",
+  },
+  vxJsGotoBad: {
+    tr: "Yalnız anahtar ve sıra yolu desteklenir ($.a.b[3]); joker ve süzgeç yok.", en: "Only key and index paths are supported ($.a.b[3]); no wildcards or filters.", de: "Nur Schlüssel- und Indexpfade werden unterstützt ($.a.b[3]); keine Platzhalter oder Filter.", ru: "Поддерживаются только пути из ключей и индексов ($.a.b[3]); без подстановок и фильтров.", ar: "يُدعم مسار المفاتيح والفهارس فقط ($.a.b[3])؛ بلا رموز بدل أو مرشحات.", es: "Solo se admiten rutas de claves e índices ($.a.b[3]); sin comodines ni filtros.", fr: "Seuls les chemins de clés et d’index sont pris en charge ($.a.b[3]) ; pas de jokers ni de filtres.", az: "Yalnız açar və indeks yolu dəstəklənir ($.a.b[3]); joker və süzgəc yoxdur.",
+  },
+  vxJsGotoMiss: {
+    tr: "Yol bulunamadı: {p}", en: "Path not found: {p}", de: "Pfad nicht gefunden: {p}", ru: "Путь не найден: {p}", ar: "المسار غير موجود: {p}", es: "Ruta no encontrada: {p}", fr: "Chemin introuvable : {p}", az: "Yol tapılmadı: {p}",
+  },
 } satisfies Record<string, Dict>;
 
 export type VxTextKey = keyof typeof VIEWEXTRA_TEXT;

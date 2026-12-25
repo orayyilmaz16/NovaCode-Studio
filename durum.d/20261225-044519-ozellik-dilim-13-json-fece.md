@@ -1,0 +1,1 @@
+- 25.12.2026: 6. iş yükü dilim 13: akışlı JSON yola git (F22 kısmen; içerik araması yok). Açık: akışlı JSON'da değer içeriği araması (ana süreçte tarama gerekir). <!-- alan: data-viewers -->

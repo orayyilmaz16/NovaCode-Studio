@@ -233,7 +233,7 @@
 | `src/components/HoverTip.tsx` | 49 |
 | `src/components/ImageCompare.tsx` | 130 |
 | `src/components/ImageView.tsx` | 160 |
-| `src/components/JsonStreamView.tsx` | 172 |
+| `src/components/JsonStreamView.tsx` | 220 |
 | `src/components/JsonTreeView.tsx` | 128 |
 | `src/components/KeybindingsEditor.tsx` | 159 |
 | `src/components/LandingPage.tsx` | 211 |
@@ -409,7 +409,7 @@
 | `src/services/imageInfo.ts` | 27 |
 | `src/services/indentTools.ts` | 13 |
 | `src/services/indentUndo.ts` | 33 |
-| `src/services/jsonStream.ts` | 71 |
+| `src/services/jsonStream.ts` | 92 |
 | `src/services/jsonTree.ts` | 79 |
 | `src/services/keybindings.ts` | 315 |
 | `src/services/lang.ts` | 26 |
@@ -580,7 +580,7 @@
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTerm.ts` | 105 |
 | `src/i18n/uiTextTheme.ts` | 1484 |
-| `src/i18n/uiTextViewExtra.ts` | 135 |
+| `src/i18n/uiTextViewExtra.ts` | 144 |
 | `src/i18n/uiTextViewTools.ts` | 158 |
 | `src/i18n/uiTextViewers.ts` | 191 |
 | `src/i18n/uiTextWorkflow.ts` | 42 |
@@ -774,6 +774,7 @@
 | `scripts/tests/ipc-guard.test.cjs` | 53 |
 | `scripts/tests/ipc-input-report.test.cjs` | 39 |
 | `scripts/tests/json-index.test.cjs` | 271 |
+| `scripts/tests/json-stream-goto.test.cjs` | 28 |
 | `scripts/tests/kasa-bekci.test.cjs` | 78 |
 | `scripts/tests/keybinding-presets.test.cjs` | 34 |
 | `scripts/tests/keybindings.test.cjs` | 154 |

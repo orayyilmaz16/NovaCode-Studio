@@ -39,7 +39,7 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 - [x] **F21 · Port yönlendirme: bulunan yerel portu tek tıkla tünele/önizlemeye aç (S).**
 
 ## 5. Görüntüleyiciler ve veri
-- [ ] **F22 · Akışlı JSON'da arama ve JSONPath (L).**
+- [~] **F22 · Akışlı JSON'da arama ve JSONPath (L).**
 - [ ] **F23 · Parquet/Arrow salt okunur önizleme (L):** şema + ilk N satır; yeni bağımlılık gerekçesi gerekir.
 - [x] **F24 · SQLite'ta sorgu geçmişi ve sonucu CSV/JSON dışa aktarma (S).**
 - [x] **F25 · OpenAPI/Swagger önizleme + `.http` isteği üretme (M).**
