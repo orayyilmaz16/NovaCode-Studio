@@ -77,7 +77,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 554 |
-| `electron-preload.cjs` | 528 |
+| `electron-preload.cjs` | 530 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 155 |
 | `electron/ai/ai-provider.cjs` | 202 |
@@ -108,10 +108,11 @@
 | `electron/git/git-hunks.cjs` | 127 |
 | `electron/git/git-lines.cjs` | 154 |
 | `electron/git/git-parse.cjs` | 213 |
-| `electron/git/git.cjs` | 947 |
+| `electron/git/git.cjs` | 1009 |
 | `electron/git/github-pr.cjs` | 56 |
 | `electron/git/github.cjs` | 595 |
 | `electron/git/gitignore.cjs` | 65 |
+| `electron/git/rebase.cjs` | 68 |
 | `electron/git/worktree.cjs` | 54 |
 | `electron/mcp/mcp-config.cjs` | 110 |
 | `electron/mcp/mcp-host.cjs` | 203 |
@@ -163,7 +164,7 @@
 |---|---|
 | `src/App.tsx` | 2006 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 1061 |
+| `src/types.ts` | 1063 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -224,9 +225,10 @@
 | `src/components/GitFileHistory.tsx` | 55 |
 | `src/components/GitHistory.tsx` | 366 |
 | `src/components/GitHistoryFilter.tsx` | 76 |
-| `src/components/GitPanel.tsx` | 1226 |
+| `src/components/GitPanel.tsx` | 1232 |
 | `src/components/GitPrPanel.tsx` | 71 |
 | `src/components/GitPrimaryButton.tsx` | 52 |
+| `src/components/GitRebasePanel.tsx` | 80 |
 | `src/components/GitStashPanel.tsx` | 125 |
 | `src/components/GitWorktreePanel.tsx` | 77 |
 | `src/components/GithubAccount.tsx` | 162 |
@@ -403,6 +405,7 @@
 | `src/services/gitFormatOnly.ts` | 92 |
 | `src/services/gitGraph.ts` | 58 |
 | `src/services/gitPrimaryAction.ts` | 72 |
+| `src/services/gitRebase.ts` | 40 |
 | `src/services/gitScope.ts` | 37 |
 | `src/services/gitStash.ts` | 15 |
 | `src/services/gitVirtual.ts` | 56 |
@@ -584,7 +587,7 @@
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextRemoteIo.ts` | 167 |
 | `src/i18n/uiTextRemoteXfer.ts` | 71 |
-| `src/i18n/uiTextScm.ts` | 681 |
+| `src/i18n/uiTextScm.ts` | 753 |
 | `src/i18n/uiTextShellInt.ts` | 100 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTerm.ts` | 123 |
@@ -766,6 +769,8 @@
 | `scripts/tests/git-numstat.test.cjs` | 68 |
 | `scripts/tests/git-paging.test.cjs` | 118 |
 | `scripts/tests/git-primary.test.cjs` | 151 |
+| `scripts/tests/git-rebase-ui.test.cjs` | 44 |
+| `scripts/tests/git-rebase.test.cjs` | 104 |
 | `scripts/tests/git-scope.test.cjs` | 70 |
 | `scripts/tests/git-ui-actions.test.cjs` | 77 |
 | `scripts/tests/git-whole.test.cjs` | 106 |
@@ -943,7 +948,7 @@
 | ext | `ext:checkUpdates`, `ext:details`, `ext:install`, `ext:list`, `ext:search`, `ext:uninstall` |
 | extsb | `extsb:approve`, `extsb:canRead`, `extsb:enable`, `extsb:init`, `extsb:load`, `extsb:metrics`, `extsb:revoke`, `extsb:scan`, `extsb:search`, `extsb:setLimits`, `extsb:watch` |
 | fs | `fs:copyItem`, `fs:createFile`, `fs:createFolder`, `fs:deleteItem`, `fs:importFiles`, `fs:readChunk`, `fs:readDataUrl`, `fs:readDir`, `fs:readFile`, `fs:renameItem`, `fs:statItem`, `fs:statMany`, `fs:unzip`, `fs:writeFile`, `fs:zipItems` |
-| git | `git:amend`, `git:applyHunks`, `git:applyLines`, `git:bisectMark`, `git:bisectReset`, `git:bisectStart`, `git:bisectState`, `git:blameLine`, `git:branches`, `git:checkout`, `git:checkoutRef`, `git:cherryPick`, `git:commit`, `git:commitAll`, `git:commitFiles`, `git:commitTemplate`, `git:compare`, `git:conflictAbort`, `git:conflictContinue`, `git:conflictList`, `git:conflictRead`, `git:conflictResolve`, `git:conflictUndo`, `git:copyHash`, `git:createBranch`, `git:createBranchFrom`, `git:createTag`, `git:deleteBranch`, `git:deleteTag`, `git:diffFile`, `git:discard`, `git:fetch`, `git:fileLog`, `git:hunkLines`, `git:hunks`, `git:init`, `git:log`, `git:merge`, `git:mergeAbort`, `git:mergeContinue`, `git:numstat`, `git:publishBranch`, `git:pull`, `git:push`, `git:pushTag`, `git:refs`, `git:resolve`, `git:revert`, `git:stage`, `git:stageAll`, `git:stashApply`, `git:stashDrop`, `git:stashFiles`, `git:stashList`, `git:stashPop`, `git:stashPush`, `git:stashRename`, `git:status`, `git:sync`, `git:undoCommit`, `git:unstage`, `git:worktreeAdd`, `git:worktreeList`, `git:worktreeRemove` |
+| git | `git:amend`, `git:applyHunks`, `git:applyLines`, `git:bisectMark`, `git:bisectReset`, `git:bisectStart`, `git:bisectState`, `git:blameLine`, `git:branches`, `git:checkout`, `git:checkoutRef`, `git:cherryPick`, `git:commit`, `git:commitAll`, `git:commitFiles`, `git:commitTemplate`, `git:compare`, `git:conflictAbort`, `git:conflictContinue`, `git:conflictList`, `git:conflictRead`, `git:conflictResolve`, `git:conflictUndo`, `git:copyHash`, `git:createBranch`, `git:createBranchFrom`, `git:createTag`, `git:deleteBranch`, `git:deleteTag`, `git:diffFile`, `git:discard`, `git:fetch`, `git:fileLog`, `git:hunkLines`, `git:hunks`, `git:init`, `git:log`, `git:merge`, `git:mergeAbort`, `git:mergeContinue`, `git:numstat`, `git:publishBranch`, `git:pull`, `git:push`, `git:pushTag`, `git:rebaseList`, `git:rebaseRun`, `git:refs`, `git:resolve`, `git:revert`, `git:stage`, `git:stageAll`, `git:stashApply`, `git:stashDrop`, `git:stashFiles`, `git:stashList`, `git:stashPop`, `git:stashPush`, `git:stashRename`, `git:status`, `git:sync`, `git:undoCommit`, `git:unstage`, `git:worktreeAdd`, `git:worktreeList`, `git:worktreeRemove` |
 | github | `github:cancel`, `github:collabProof`, `github:commitAuthor`, `github:copyCode`, `github:createPr`, `github:listRepos`, `github:login`, `github:logout`, `github:openExternal`, `github:prDetail`, `github:prList`, `github:publishRepo`, `github:repoBrowse`, `github:repoCommit`, `github:repoFile`, `github:repoInfo`, `github:status` |
 | history | `history:clear`, `history:config`, `history:deleted`, `history:list`, `history:read` |
 | http | `http:send` |
@@ -973,7 +978,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1723 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1744 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 149 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

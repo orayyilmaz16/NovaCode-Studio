@@ -455,6 +455,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   gitDeleteTag: (repoPath, name) => ipcRenderer.invoke('git:deleteTag', repoPath, name),
   gitPushTag: (repoPath, name) => ipcRenderer.invoke('git:pushTag', repoPath, name),
   gitStashList: (repoPath) => ipcRenderer.invoke('git:stashList', repoPath),
+  gitRebaseList: (repoPath, count) => ipcRenderer.invoke('git:rebaseList', repoPath, count),
+  gitRebaseRun: (repoPath, plan) => ipcRenderer.invoke('git:rebaseRun', repoPath, plan),
   gitWorktreeList: (repoPath) => ipcRenderer.invoke('git:worktreeList', repoPath),
   gitWorktreeAdd: (repoPath, dir, branch, create) => ipcRenderer.invoke('git:worktreeAdd', repoPath, dir, branch, create),
   gitWorktreeRemove: (repoPath, dir) => ipcRenderer.invoke('git:worktreeRemove', repoPath, dir),

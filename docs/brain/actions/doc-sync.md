@@ -76,7 +76,6 @@ Devir notlarındaki `Açık: …` maddeleri elle "yok"a çevriliyordu; bu yüzde
 - **Yazar:** [[DECISIONS]] · [[AGENT]] · [[LOG]] · [[PROJECT]]
 - **Denetleyen testler:** `docsync.test.cjs`, `open-items.test.cjs`, `error-loop.test.cjs`
 - **İzlediği kod:** `scripts/doc-sync.mjs`, `scripts/draft-notes.mjs`, `scripts/error-loop.mjs`, `.claude/settings.json` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Son devir notları:** [[20261221-073337-agent-sahiplik-src-kapsam-6daf|21.12.2026 · agent-sahiplik-src-kapsam]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]] · [[karar-2026-12#16.12.2026 — App/Landing memo, SEC-SRV-PATH kuralı, IPC girdi raporu, kararsız test geçmişi|16.12.2026 — App/Landing memo, SEC-SRV-PATH kuralı, IPC…]] · [[karar-2026-12#13.12.2026 — Kasa senkron (sync main), koddaki belge yolu denetimi, wiki kayması, açık işler, kural→test bağı, taslak|13.12.2026 — Kasa: senkron (sync:main), koddaki belge y…]] · [[karar-2026-12#03.12.2026 — Üst belgeler tutarlılık denetimiyle bağlandı|03.12.2026 — Üst belgeler tutarlılık denetimiyle bağlan…]] · [[karar-2026-11#17.11.2026 (Sürümleme otomasyonu ve main koruması)|17.11.2026 (Sürümleme otomasyonu ve main koruması)]]
 - **Son sürümler (tahmini):** [[v1.27.3]] · [[v1.27.1]] · [[v1.19.2]]
 - **Harita:** [[MAP]]
