@@ -1,1 +1,0 @@
-- 24.12.2026: Git: yeni/silinen/izlenmeyen dosyada satır seçimi, CRLF uyarısı, kalıcı başarı mesajı yapıldı (git-whole.test.cjs). Açık: Monaco fark editöründe gutter satır seçimi, commit grafiği süzgeç/arama/sanallaştırma, iki sürüm karşılaştırma, çakışma çözücü, stash UI + bisect rehberi, gerçek Electron'da elle deneme. <!-- alan: git-github -->

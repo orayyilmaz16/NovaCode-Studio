@@ -41,6 +41,7 @@
 | `durum:add` | `node scripts/durum-add.mjs` |
 | `durum:dogrula` | `node scripts/open-items.mjs` |
 | `changelog:add` | `node scripts/changelog-add.mjs` |
+| `release:draft` | `node scripts/release-draft.mjs` |
 | `brain` | `node scripts/brain.mjs` |
 | `brain:check` | `node scripts/brain.mjs --check` |
 | `links:check` | `node scripts/check-links.mjs` |
@@ -685,6 +686,7 @@
 | `scripts/pre-push.mjs` | 34 |
 | `scripts/project-sync.mjs` | 75 |
 | `scripts/qa-sweep.mjs` | 104 |
+| `scripts/release-draft.mjs` | 62 |
 | `scripts/release-verify.mjs` | 52 |
 | `scripts/release.mjs` | 391 |
 | `scripts/render-bench.mjs` | 238 |
@@ -905,6 +907,7 @@
 | `scripts/tests/recent-files.test.cjs` | 37 |
 | `scripts/tests/recent-forget.test.cjs` | 64 |
 | `scripts/tests/release-beta.test.cjs` | 157 |
+| `scripts/tests/release-draft.test.cjs` | 36 |
 | `scripts/tests/release-verify.test.cjs` | 18 |
 | `scripts/tests/release.test.cjs` | 161 |
 | `scripts/tests/render-bench.test.cjs` | 32 |

@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 25.12.2026: 7. iş yükü dilim 31: G57 sürüm notu taslağı (release:draft). Açık: parçasız eski aralıklar boş çıkar. <!-- alan: versioning -->
 - 25.12.2026: 7. iş yükü dilim 30: G40 sohbet dalları. Açık: dallar arası fark görünümü yok; G41 eski dalı köke bağlı değil. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 29: G33 yorumdan kod üretme. Açık: çok satırlı yorum için seçim gerekir; çevre dosya bağlamı gönderilmez. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 28: G36 belge yorumu üretici (kısmi). Açık: toplu belgesiz dışa aktarımlar listesi yok. <!-- alan: ai-assistant -->
@@ -169,5 +170,4 @@ Kurallar:
 - 25.12.2026: 7. iş yükü dilim 24: G47 yer imleri. Açık: bölüm başlığı içindekiler yok; arayüzde elle denenmedi. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 23: G41 iletiyi düzenle. Açık: görseller taşınmaz; dallar arası ağaç/geçiş yok (G40). <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 22: G44 sesli okuma. Açık: hız/ses seçimi yok; ses listesi geç yüklenebilir; gerçek cihazda elle denenmedi. <!-- alan: ai-assistant -->
-- 25.12.2026: 7. iş yükü dilim 21: G74 görev geçmişi (kısmi). Açık: çıkış kodu ve süre yok (görevler ortak terminalde, kabuk blokları eşleştirilmedi). <!-- alan: search-palette -->
 <!-- durum:end -->

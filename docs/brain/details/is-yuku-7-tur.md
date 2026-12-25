@@ -83,7 +83,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 - [x] **G54 · PR açıklaması ve değişiklik özeti (S):** dal farkından PR başlığı/gövdesi/test planı taslağı; kullanıcı düzenler, yayınlama **yine kullanıcıdan** (dışa dönük işlem onayı). *Risk düşük.*
 - [ ] **G55 · Çakışma çözümü önerisi (M):** birleştirme çakışmasında iki tarafın amacını özetleyip önerilen çözümü fark olarak sunar; kabul edilmeden yazılmaz. Çakışma çözücü (mevcut) üzerine. *Risk düşük.*
 - [ ] **G56 · Commit geçmişi soru-cevap (M):** "bu satırı kim neden değiştirdi?" blame + commit iletisi + fark üzerinden yerel model yanıtı. *Risk düşük.*
-- [ ] **G57 · Sürüm notu taslağı (S):** iki etiket arası commit/PR listesinden TR+EN sürüm notu taslağı (`changelog:add` komutu çıktısıyla uyumlu), insan onayıyla. *Risk düşük.*
+- [x] **G57 · Sürüm notu taslağı (S):** iki etiket arası commit/PR listesinden TR+EN sürüm notu taslağı (`changelog:add` komutu çıktısıyla uyumlu), insan onayıyla. *Risk düşük.*
 - [ ] **G58 · Commit bölme önerisi (M):** büyük çalışma ağacı değişikliğini mantıksal commit'lere bölme önerisi (blok sahneleme altyapısıyla): dosya/parça gruplarını önerir, kullanıcı onaylar. *Risk düşük.*
 
 ## 9. MCP, eklentiler ve araçlar

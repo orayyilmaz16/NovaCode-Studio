@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **287** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **288** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -387,7 +387,7 @@
 			"x": 1536,
 			"y": -64,
 			"width": 488,
-			"height": 3180,
+			"height": 3204,
 			"color": "5"
 		},
 		{
@@ -523,11 +523,11 @@
 		{
 			"id": "t-versioning",
 			"type": "text",
-			"text": "## versioning (3 test)\n\n[[versioning]]\n\n`release` · `changelog-fragments` · `release-beta`",
+			"text": "## versioning (4 test)\n\n[[versioning]]\n\n`release-draft` · `release` · `changelog-fragments` · `release-beta`",
 			"x": 1560,
 			"y": 2756,
 			"width": 440,
-			"height": 148,
+			"height": 172,
 			"color": "5"
 		},
 		{
@@ -535,7 +535,7 @@
 			"type": "text",
 			"text": "## wiki (2 test)\n\n[[wiki]]\n\n`wiki` · `obsidian`",
 			"x": 1560,
-			"y": 2944,
+			"y": 2968,
 			"width": 440,
 			"height": 148,
 			"color": "5"
