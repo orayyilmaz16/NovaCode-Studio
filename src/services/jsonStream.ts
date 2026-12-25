@@ -36,6 +36,54 @@ export function findChild(items: readonly JsonIndexChild[], step: JumpStep): Jso
   return null;
 }
 
+/** Çocuk, sorguyla eşleşiyor mu: anahtar ya da skaler değer metni (büyük/küçük harf duyarsız). Kırpılmış dizelerde yalnız görünen kısım aranır. */
+export function matchesQuery(c: Pick<JsonIndexChild, 'key' | 'kind' | 'preview'>, q: string): boolean {
+  if (!q) return false;
+  if (c.key !== undefined && c.key.toLowerCase().includes(q)) return true;
+  return SCALAR.has(c.kind) && c.preview !== undefined && c.preview.toLowerCase().includes(q);
+}
+
+export interface SearchHit { steps: JumpStep[]; where: 'key' | 'value' }
+export interface SearchLimits { maxHits: number; maxScanned: number; maxPages: number }
+export const SEARCH_LIMITS: SearchLimits = { maxHits: 50, maxScanned: 100_000, maxPages: 400 };
+/**
+ * Belge sırasıyla (derinlik öncelikli) anahtar ve değer araması. fetch(düğüm, atlanan) bir sayfa çocuk döndürür (null = hata/iptal).
+ * Sınırlar aşılırsa truncated=true. Bellek: yalnız eşleşme yolları tutulur, sayfalar işlenip bırakılır.
+ */
+export async function searchStream(
+  root: StreamNode, query: string,
+  fetchPage: (n: { start: number; end: number }, skip: number) => Promise<{ children: JsonIndexChild[]; hasMore: boolean } | null>,
+  isCancelled: () => boolean, limits: SearchLimits = SEARCH_LIMITS
+): Promise<{ hits: SearchHit[]; scanned: number; truncated: boolean; failed: boolean }> {
+  const q = query.trim().toLowerCase();
+  const hits: SearchHit[] = [];
+  let scanned = 0, pages = 0, truncated = false, failed = false;
+  if (!q) return { hits, scanned, truncated, failed };
+  const walk = async (node: { start: number; end: number }, steps: JumpStep[]): Promise<boolean> => {
+    let skip = 0;
+    for (;;) {
+      if (isCancelled()) return false;
+      if (pages++ >= limits.maxPages) { truncated = true; return false; }
+      const r = await fetchPage(node, skip);
+      if (!r) { failed = true; return false; }
+      for (const c of r.children) {
+        if (++scanned > limits.maxScanned) { truncated = true; return false; }
+        const step: JumpStep = c.key !== undefined ? c.key : c.i;
+        const here = [...steps, step];
+        if (matchesQuery(c, q)) {
+          hits.push({ steps: here, where: c.key !== undefined && c.key.toLowerCase().includes(q) ? 'key' : 'value' });
+          if (hits.length >= limits.maxHits) { truncated = true; return false; }
+        }
+        if (isContainer(c.kind) && c.count && here.length < 64 && !(await walk(c, here))) return false;
+      }
+      if (!r.hasMore) return true;
+      skip += r.children.length;
+    }
+  };
+  await walk(root, []);
+  return { hits, scanned, truncated, failed };
+}
+
 export const isContainer = (k: JsonKind): boolean => k === 'object' || k === 'array';
 
 /** Satırda gösterilen kısa değer: kapsayıcıda {n} / [n], dizede tırnaklı (kırpıldıysa …), diğerlerinde ham metin. */

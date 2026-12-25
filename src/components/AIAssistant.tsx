@@ -1,5 +1,6 @@
 import { PlanApproval } from './PlanApproval';
-import { contextState, lastPromptTokens } from '../services/contextMeter';
+import { announce } from '../services/announcer';
+import { contextState, lastPromptTokens, trimHistory } from '../services/contextMeter';
 import { planPrompt, testGenPrompt } from '../services/agentPlan';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -205,7 +206,7 @@ const AgentSummary: React.FC<{ tools: ToolCard[]; rootPath?: string | null; onOp
 
 // ---------- Ana bileşen ----------
 // Panel yalnız bu ayarlar değişince çizilir (P-13); değerler anlık görüntüdür, yalnız bu anahtarlar güvenilirdir.
-const AI_PANEL_KEYS: readonly string[] = ['aiAgentAutonomy', 'aiAgentIncludeContext', 'aiAgentInstructions', 'aiAgentMaxSteps', 'aiAgentMaxTokens', 'aiAgentModel', 'aiAgentThinking', 'aiAllowCommands', 'aiAskInstructions', 'aiAskModel', 'aiAskThinking', 'aiDefaultMode', 'aiDictationAutoSend', 'aiDictationLang', 'aiDictationModel', 'aiIncludeContext', 'aiMaxTokens', 'aiPersonaStyle', 'aiPersonaTone', 'aiPersonaLevel', 'aiPersonaProfile', 'aiPersonaLangNotes', 'aiSmartInsight', 'aiContextPreview'];
+const AI_PANEL_KEYS: readonly string[] = ['aiAgentAutonomy', 'aiAgentIncludeContext', 'aiAgentInstructions', 'aiAgentMaxSteps', 'aiAgentMaxTokens', 'aiAgentModel', 'aiAgentThinking', 'aiAllowCommands', 'aiAskInstructions', 'aiAskModel', 'aiAskThinking', 'aiDefaultMode', 'aiDictationAutoSend', 'aiDictationLang', 'aiDictationModel', 'aiIncludeContext', 'aiMaxTokens', 'aiCtxBudget', 'aiPersonaStyle', 'aiPersonaTone', 'aiPersonaLevel', 'aiPersonaProfile', 'aiPersonaLangNotes', 'aiSmartInsight', 'aiContextPreview'];
 const pickSettings = (v: SettingsValues) => v;
 
 export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspace, rootPath, onOpenFile, onOpenSettings, preferAgent, llm, onPickFolder, onOpenRecent, onOpenRemote, onOpenWsl, onOpenRepo, onConnectGithub }) => {
@@ -659,7 +660,9 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     setBusy(true);
     setRunStart(Date.now());
 
-    const messages = history.filter((m) => m.text).map((m, i, arr) => {
+    const trimmed = trimHistory(history.filter((m) => m.text), Number(values.aiCtxBudget) || 0);
+    if (trimmed.dropped) announce(t('aiCtxTrimmed').replace('{n}', String(trimmed.dropped)));
+    const messages = trimmed.messages.map((m, i, arr) => {
       const last = i === arr.length - 1;
       return {
         role: m.role,

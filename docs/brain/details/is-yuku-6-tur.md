@@ -28,18 +28,18 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 - [x] **F12 · Proje hafızası dosyası (M):** `NOVA.md` benzeri çalışma alanı notu ajan bağlamına otomatik girer; hangi dosyanın gönderildiği başlıkta görünür (KVKK: kullanıcı içeriği 3. partiye gider, önizleme + onay).
 - [x] **F13 · Ajan planı onay ekranı (M):** çok adımlı değişikliklerde önce plan, adım adım onay/atlama.
 - [x] **F14 · Test üretme eylemi (M):** seçili fonksiyon → ilgili test dosyasına taslak; çalıştır, kırmızıysa ajana geri bildir.
-- [~] **F15 · Yerel model için bağlam penceresi göstergesi + otomatik kısaltma (S).**
+- [x] **F15 · Yerel model için bağlam penceresi göstergesi + otomatik kısaltma (S).**
 - [x] **F16 · Sohbet Markdown dışa aktarma:** zaten vardı; eksik olan sır maskeleme eklendi (`secretMask.ts`).
 - [~] **F17 · Token sayacı (oturum toplamı yapıldı; sağlayıcı bazlı/maliyet bekliyor) (M):** yalnız sayı, yerelde; istem içeriği saklanmaz.
 
 ## 4. Terminal ve çalıştırma
 - [x] **F18 · Görev (task) çalıştırıcı: `package.json`/Makefile/just betiklerini listele ve çalıştır (M).**
-- [~] **F19 · Terminal oturumu kaydet/yeniden oynat (M):** yalnız yerel, kullanıcı başlatırsa; sır içeren satırlar maskeli.
+- [x] **F19 · Terminal oturumu kaydet/yeniden oynat (M):** yalnız yerel, kullanıcı başlatırsa; sır içeren satırlar maskeli.
 - [x] **F20 · Çoklu komut blokları: OSC 133 bloklarını kopyala/paylaş/yeniden çalıştır (M).**
 - [x] **F21 · Port yönlendirme: bulunan yerel portu tek tıkla tünele/önizlemeye aç (S).**
 
 ## 5. Görüntüleyiciler ve veri
-- [~] **F22 · Akışlı JSON'da arama ve JSONPath (L).**
+- [x] **F22 · Akışlı JSON'da arama ve JSONPath (L).**
 - [x] **F23 · Parquet/Arrow salt okunur önizleme (L):** şema + ilk N satır; yeni bağımlılık gerekçesi gerekir.
 - [x] **F24 · SQLite'ta sorgu geçmişi ve sonucu CSV/JSON dışa aktarma (S).**
 - [x] **F25 · OpenAPI/Swagger önizleme + `.http` isteği üretme (M).**

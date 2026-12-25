@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **257** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **259** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -47,7 +47,7 @@
 			"x": 496,
 			"y": -64,
 			"width": 488,
-			"height": 3320,
+			"height": 3344,
 			"color": "4"
 		},
 		{
@@ -133,11 +133,11 @@
 		{
 			"id": "t-data-viewers",
 			"type": "text",
-			"text": "## data-viewers (7 test)\n\n[[data-viewers]]\n\n`parquet-view` · `json-stream-goto` · `openapi-spec` · `viewers` · `viewer-tools` · `viewers-extra` · +1",
+			"text": "## data-viewers (8 test)\n\n[[data-viewers]]\n\n`json-stream-search` · `parquet-view` · `json-stream-goto` · `openapi-spec` · `viewers` · `viewer-tools` · +2",
 			"x": 520,
 			"y": 1600,
 			"width": 440,
-			"height": 172,
+			"height": 196,
 			"color": "4"
 		},
 		{
@@ -145,7 +145,7 @@
 			"type": "text",
 			"text": "## debugging (2 test)\n\n[[debugging]]\n\n`debug` · `debug-ai`",
 			"x": 520,
-			"y": 1812,
+			"y": 1836,
 			"width": 440,
 			"height": 148,
 			"color": "4"
@@ -155,7 +155,7 @@
 			"type": "text",
 			"text": "## devcontainer (1 test)\n\n[[devcontainer]]\n\n`devcontainer`",
 			"x": 520,
-			"y": 2000,
+			"y": 2024,
 			"width": 440,
 			"height": 148,
 			"color": "4"
@@ -165,7 +165,7 @@
 			"type": "text",
 			"text": "## doc-sync (3 test)\n\n[[doc-sync]]\n\n`docsync` · `open-items` · `error-loop`",
 			"x": 520,
-			"y": 2188,
+			"y": 2212,
 			"width": 440,
 			"height": 148,
 			"color": "4"
@@ -175,7 +175,7 @@
 			"type": "text",
 			"text": "## editor-tools (9 test)\n\n[[editor-tools]]\n\n`lsp-rename` · `breadcrumb-menu` · `scroll-sync` · `bookmarks` · `pinned-tabs` · `editor-menus` · +3",
 			"x": 520,
-			"y": 2376,
+			"y": 2400,
 			"width": 440,
 			"height": 172,
 			"color": "4"
@@ -185,7 +185,7 @@
 			"type": "text",
 			"text": "## explorer (12 test)\n\n[[explorer]]\n\n`recent-forget` · `file-tree-utils` · `explorer-smart` · `tree-visibility` · `fs-handlers` · `file-ops` · +6",
 			"x": 520,
-			"y": 2588,
+			"y": 2612,
 			"width": 440,
 			"height": 196,
 			"color": "4"
@@ -195,7 +195,7 @@
 			"type": "text",
 			"text": "## extensions (7 test)\n\n[[extensions]]\n\n`ext-health-summary` · `ext-search-modes` · `extensions` · `ext-sandbox` · `ext-sandbox-host` · `ext-signature` · +1",
 			"x": 520,
-			"y": 2824,
+			"y": 2848,
 			"width": 440,
 			"height": 196,
 			"color": "4"
@@ -205,7 +205,7 @@
 			"type": "text",
 			"text": "## git-github (25 test)\n\n[[git-github]]\n\n`git-rebase` · `git-rebase-ui` · `github-pr` · `git-worktree` · `git-worktree-ui` · `git` · +19",
 			"x": 520,
-			"y": 3060,
+			"y": 3084,
 			"width": 440,
 			"height": 172,
 			"color": "4"
@@ -473,7 +473,7 @@
 		{
 			"id": "t-terminal",
 			"type": "text",
-			"text": "## terminal (14 test)\n\n[[terminal]]\n\n`terminal-record` · `block-rerun` · `port-preview` · `term` · `terminal-menu` · `pty` · +8",
+			"text": "## terminal (15 test)\n\n[[terminal]]\n\n`cast-player` · `terminal-record` · `block-rerun` · `port-preview` · `term` · `terminal-menu` · +9",
 			"x": 1560,
 			"y": 1648,
 			"width": 440,
