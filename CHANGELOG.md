@@ -6,6 +6,100 @@
 
 ### en
 
+## 1.40.0 - 25.12.2026
+<!-- level: minor -->
+### Türkçe
+#### Yeni özellikler
+- **Pull request paneli:** Git panelinde açık PR'lar, kontrol durumu, açıklama ve son yorumlar (salt okunur, GitHub oturumuyla).
+- **Etkileşimli rebase:** Git panelinde son commit'leri sırala, birleştir, iletisini değiştir ya da sil; işlemden önce otomatik yedek dal açılır.
+- **Önizlemeli yeniden adlandırma:** dil sunucusu olan dillerde simgeyi tüm projede yeniden adlandırmadan önce dosya dosya değişiklikleri gör, seçerek uygula.
+- **Şablon paketi:** Yeni proje penceresinde kendi .json şablon paketini aç, dosya listesini gör ve projeye dönüştür (komut çalıştırılmaz, ağ yok).
+- **Üç iyileştirme:** büyük JSON'da anahtar/değer araması, isteğe bağlı otomatik bağlam kısaltma (ayar, varsayılan kapalı) ve .cast terminal kayıtları için uygulama içi oynatıcı.
+- **Ajan güvenliği:** onay kartında risk etiketi, Danış (salt okunur) / tek klasör / yalnız test profilleri, gizli bilgi bekçisi, tekrar eden hatada durma ve "Ajan ne yaptı?" eylem günlüğü.
+- **Ajan akışı:** tek adım kipi, bitirmeden önce otomatik doğrulama (isteğe bağlı), düzenleme araçları için oturum izinleri ve tekrar eden okumalarda önbellek.
+- **@ bağlam anmaları:** sohbette @diff, @errors, @selection ve @klasör/ ile değişiklikleri, hataları, seçimi ve klasör içeriğini (yerelde, sırlar maskeli) bağlama ekle.
+- **Sorunlar panelinde yapay zekâ:** hata ya da uyarıyı tek tıkla yerel modele açıklat veya ajana düzelttir (gizli dosyalar okunmaz, sırlar maskelenir).
+- **Sürükle-bırak:** gezgindeki dosya/klasörü ya da sekmeyi sohbet kutusuna bırak, @anma olarak eklensin.
+- **Gerekçeli ret:** ajanın düzenlemesini 'Reddet + neden' ile reddet; notun ajana döner.
+- **TODO panosu:** TODO aramasında etiket/sahip süzgeci ve her satırda 'Ajanla çöz'.
+- **Ajan değişiklik rozetleri:** son ajan turunda değişen dosyalar gezginde işaretlenir; 'sıradakini incele' çubuğu hepsini sırayla açar.
+- **Hataları kopyala:** başarısız komutun çıktısından yalnız hata satırlarını ayıklayıp panoya alır (yerelde).
+- **Doğal dilden komut:** terminalde '# istek' yaz, yerel model tek komut önersin; satıra yazılır, risk etiketlenir, Enter'a basmadıkça çalışmaz (ayar, varsayılan kapalı).
+- **Seçili kod için yapay zekâ kartı:** sağ tıkla açıkla, basitleştir, performansı yorumla, güvenlik açığı sor; yanıt küçük kartta (yerel model, gizli dosyalar gönderilmez).
+- **PR taslağı:** dalın commit edilmiş farkından yerel modelle PR başlığı ve açıklaması yaz, düzenle, kopyala (yayınlama sende, gizli dosyalar gönderilmez).
+- **Görev şablonları:** /task-fix, /task-test, /task-refactor, /task-docs, /task-deps ile hazır ajan görevleri (doğrulama adımlı; /task-deps yalnız inceler).
+- **Ajan görev panosu:** /plan adımlarını ekle, sil, sırala; ajan çalışırken her adım yapılacak/sürüyor/bitti/engelli görünür.
+- **Satır içi düzenleme:** kodu seç, Ctrl+K Ctrl+I ile talimat yaz; fark olarak gör, kabul et/reddet/yeniden dene (Ctrl+Z geri alır).
+- **Prompt-enjeksiyon uyarısı:** ajanın okuduğu içerikte modele yönelik talimat kalıbı varsa uyarı çıkar ve o çalıştırmada otomatik onay kapanır.
+- **Sohbet JSON dışa/içe aktarma:** sohbeti JSON olarak dışa aktar (sırlar maskeli), doğrulanmış JSON dosyasını yeni sohbet olarak içe aktar.
+- **Bağlam setleri:** /ctx-save ad ile dosya anmaları + talimatı kaydet, başka sohbette /ctx ad ile yükle.
+- **Görev geçmişi:** Görevi Çalıştır penceresinde son çalıştırılan görevler listelenir; tek tıkla yeniden çalışır.
+- **Sesli yanıt okuma:** biten yanıtı cihazın yerel ses sentezi ile oku/durdur; yerel ses yoksa okumaz, kod blokları atlanır.
+- **İletiyi düzenle:** kullanıcı iletisini düzenleyip oradan yeniden üret; eski sohbet ayrı kayıt olarak saklanır.
+- **Sohbet yer imleri:** önemli iletiyi işaretle, başlıktaki listeden ona atla.
+- **İstem sürümleme:** istem şablonunu güncelleyince eski metin saklanır; önceki sürümleri düzenleme kutusuna geri yükleyebilirsin.
+- **Yerel kullanım istatistikleri:** Ayarlar'da ajan çalıştırma sayısı, ortalama süre, token ve kabul oranları; yalnız sayaç, cihazda kalır, sıfırlanabilir.
+- **Çökme günlüğü analizi:** Hakkında'da yerel modelle 'ne olmuş olabilir?' analizi; sırlar ve kullanıcı adı yolları önce gizlenir.
+- **Belge yorumu üretici:** seçili işlev/sınıflara eksikse yapay zekâyla belge yorumu ekle; fark onayıyla uygulanır.
+- **Yorumdan kod üret:** yorum satırından yerel modelle uygulama üretir; yorum korunur, fark onayıyla eklenir.
+- **Sohbet dalları:** yanıttan dal oluştur, dal çubuğuyla ana sohbet ve dallar arasında geç.
+- **Sürüm notu taslağı:** `npm run release:draft` iki etiket arası TR+EN taslağı üretir; dosya yazmaz, onay sende.
+
+#### İyileştirmeler
+- **Bağımlılıklar güncellendi:** lucide-react 1.94.0 → 1.95.0.
+- **Bağlam göstergesi:** sohbette son istemin token sayısı / modelin en büyük bağlamı; %80'den sonra uyarır.
+- **Test kurtarma döngüsü:** 'Yapay zekâ ile düzelt' ilgili test dosyalarını ve yeniden çalıştırma komutunu verir; aynı testler 3 denemede düzelmezse durur.
+- **Düşünme izi:** akıl yürüten modellerin düşünme bloğu katlı ve soluk gösterilir; kopyalama, dışa aktarma ve model geçmişinde yer almaz.
+
+#### Belgeler
+- **CodeQL:** sohbete giren maskeli metin için yansız adlı maskeleme işlevi (redactText); ad tabanlı yanlış uyarı giderildi.
+
+### English
+#### New features
+- **Pull request panel:** open PRs, check status, description and latest comments in the Git panel (read-only, with your GitHub session).
+- **Interactive rebase:** reorder, squash, reword or drop recent commits from the Git panel; a backup branch is created automatically first.
+- **Rename with preview:** for languages with a language server, review every file's changes before renaming a symbol across the project and apply only what you select.
+- **Template packs:** open your own .json template pack from the new-project dialog, review its file list and turn it into a project (no commands run, no network).
+- **Three improvements:** key/value search in huge JSON, optional automatic context trimming (setting, off by default) and an in-app player for .cast terminal recordings.
+- **Agent safety:** risk labels on approval cards, Consult (read-only) / one-folder / tests-only profiles, a secret guard, stop on repeated failures and a "What did the agent do?" action log.
+- **Agent flow:** step-by-step mode, optional automatic verification before finishing, per-session permissions for edit tools and a cache for repeated reads.
+- **@ context mentions:** add changes, errors, the selection and folder contents (local, secrets masked) to the chat context with @diff, @errors, @selection and @folder/.
+- **AI in the Problems panel:** explain an error or warning with one click or have the agent fix it (secret files are not read, secrets are masked).
+- **Drag and drop:** drop a file, folder or tab from the explorer onto the chat box to add it as an @ mention.
+- **Deny with a reason:** reject an agent edit with 'Deny + reason'; your note goes back to the agent.
+- **TODO board:** tag/owner filters on TODO search and a 'Solve with agent' action on each line.
+- **Agent change badges:** files changed in the last agent run are marked in the explorer; a 'review next' bar opens them one by one.
+- **Copy errors:** extracts only the error lines from a failed command's output to the clipboard (local).
+- **Commands from plain language:** type '# request' in the terminal and a local model suggests one command; it is typed on the line, risk-labelled and never runs until you press Enter (setting, off by default).
+- **AI card for selected code:** right-click to explain, simplify, review performance or check security; the answer shows in a small card (local model, secret files never sent).
+- **PR draft:** write a PR title and description from your branch's committed diff with the local model, edit and copy it (publishing is up to you, secret files never sent).
+- **Task templates:** ready-made agent tasks with /task-fix, /task-test, /task-refactor, /task-docs, /task-deps (with a verify step; /task-deps only reviews).
+- **Agent task board:** add, remove and reorder /plan steps; each step shows to do/in progress/done/blocked while the agent works.
+- **Inline edit:** select code, press Ctrl+K Ctrl+I and describe the change; review the diff, accept/reject/retry (Ctrl+Z undoes).
+- **Prompt-injection warning:** if content the agent reads contains instructions aimed at the model, a warning is shown and auto-approval is turned off for that run.
+- **Chat JSON export/import:** export a chat as JSON (secrets masked) and import a validated JSON file as a new chat.
+- **Context sets:** save file mentions + instruction with /ctx-save name and load them in another chat with /ctx name.
+- **Task history:** the Run Task window lists recently run tasks; one click runs them again.
+- **Read replies aloud:** read/stop a finished reply with the device's local speech voices; nothing is read if there is no local voice, code blocks are skipped.
+- **Edit a message:** edit a user message and regenerate from there; the old chat is kept as a separate entry.
+- **Chat bookmarks:** mark an important message and jump to it from the header list.
+- **Prompt versioning:** updating a prompt template keeps the old text; restore previous versions into the editor.
+- **Local usage statistics:** Settings shows agent run count, average time, tokens and acceptance rates; counters only, kept on device, resettable.
+- **Crash log analysis:** a local-model 'what may have happened?' analysis in About; secrets and user-name paths are hidden first.
+- **Doc comment generator:** add missing doc comments to selected functions/classes with AI; applied after you review the diff.
+- **Generate code from comment:** a local model writes the implementation below a comment; the comment stays, applied after you review the diff.
+- **Chat branches:** branch from a reply and switch between the main chat and branches with the branch bar.
+- **Release notes draft:** `npm run release:draft` builds a TR+EN draft between two tags; it writes no files, you approve it.
+
+#### Improvements
+- **Dependencies updated:** lucide-react 1.94.0 → 1.95.0.
+- **Context meter:** last prompt tokens / the model's maximum context in chat; warns above 80%.
+- **Test recovery loop:** 'Fix with AI' passes related test files and the re-run command; it stops when the same tests still fail after 3 attempts.
+- **Reasoning trace:** a thinking model's reasoning block is shown folded and dimmed; excluded from copy, export and the history sent to the model.
+
+#### Documentation
+- **CodeQL:** neutral-named redaction function (redactText) for masked text entering chats; name-based false alert removed.
+
 ## 1.39.0 - 25.12.2026
 <!-- level: minor -->
 ### Türkçe
