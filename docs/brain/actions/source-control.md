@@ -81,6 +81,6 @@ Dosya listesi `GitHistory`'de `grid-template-rows 0fr↔1fr` + opaklık (`--dur-
 - **İzlediği kod:** `src/services/lineDiff.ts`, `src/services/problems.ts`, `src/components/DiffHunks.tsx`, `src/components/ProblemsPanel.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[git-github]] (kod ×1, test ×4)
 - **İlgili kararlar (tahmini):** [[DECISIONS#24.12.2026 — Çakışma çözücü, fark editörü kenar çubuğundan satır seçimi, büyük blok sayfalama, yürütme biti, ortak onay penceresi (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Çakışma çözücü, fark editörü kenar çubuğun…]] · [[karar-2026-12#10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etiketi)|10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etik…]] · [[karar-2026-12#06.12.2026 — Biçim-farkı denetimi sınırı|06.12.2026 — Biçim-farkı denetimi sınırı]] · [[karar-2026-12#06.12.2026 — Depo About ve etiketleri (kurucu isteği)|06.12.2026 — Depo About ve etiketleri (kurucu isteği)]] · [[karar-2026-12#04.12.2026 — Yalnız biçim farkı Git değişikliği sayılmaz; CI sağlamlaştırma|04.12.2026 — Yalnız biçim farkı Git değişikliği sayılma…]]
-- **Son sürümler (tahmini):** [[v1.23.2]] · [[v1.13.4]] · [[v1.12.4]]
+- **Son sürümler (tahmini):** [[v1.40.0]] · [[v1.23.2]] · [[v1.13.4]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
