@@ -3,8 +3,8 @@ action: testing
 purpose: Değişikliği doğrulamak: tip, derleme, birim ve entegrasyon testleri, uygulamayı çalıştırma
 reads: [CLAUDE, AGENT, STATE]
 writes: [AGENT]
-watches: [scripts/run-tests.mjs]
-enforcedBy: [scripts/tests/run-tests.test.cjs, scripts/tests/testrun.test.cjs, scripts/tests/testparse.test.cjs, scripts/tests/boot-check.test.cjs]
+watches: [src/services/testFix.ts, scripts/run-tests.mjs]
+enforcedBy: [scripts/tests/test-fix.test.cjs, scripts/tests/run-tests.test.cjs, scripts/tests/testrun.test.cjs, scripts/tests/testparse.test.cjs, scripts/tests/boot-check.test.cjs]
 triggers: ["test", "doğrula", "build", "tsc"]
 type: aksiyon
 ---
@@ -55,6 +55,9 @@ Tarihli denetim düzeltmeleri, Test sekmesi, #168 ana süreç modülleri, render
 ## Geçmiş ayrıntılar
 Eski tarihli bölümler [[docs/brain/details/testing-gecmis|testing-gecmis]] notuna taşındı (içerik değişmedi). Kurallar ve güncel kararlar bu notta kalır.
 
+## Test kurtarma döngüsü (G48, 25.12.2026)
+Test sekmesindeki **Yapay zekâ ile düzelt** artık: (1) **deneme sınırı** (`testFix.ts`): aynı başarısız test kümesi 3 denemede düzelmediyse uyarı çıkar, düğmeye tekrar basmak sayacı sıfırlayıp zorlar; küme değişince (ilerleme) ya da testler geçince sayaç sıfırlanır; (2) çıktıdan **ilgili test dosyalarını** (en çok 5) istemde "önce bunları oku" diye verir; (3) **aynı testi yeniden çalıştırma komutunu** istemde belirtir. Ajan kipi, onay ve izin kuralları aynen geçerli; veri yalnız yerel modele gider. Test: `test-fix.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -62,8 +65,9 @@ Eski tarihli bölümler [[docs/brain/details/testing-gecmis|testing-gecmis]] not
 - **Yazar:** [[AGENT]]
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
 - **Ayrıntı notları:** [[elle-test-rehberi]] · [[testing-gecmis]]
-- **Denetleyen testler:** `run-tests.test.cjs`, `testrun.test.cjs`, `testparse.test.cjs`, `boot-check.test.cjs`
-- **İzlediği kod:** `scripts/run-tests.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `test-fix.test.cjs`, `run-tests.test.cjs`, `testrun.test.cjs`, `testparse.test.cjs`, `boot-check.test.cjs`
+- **İzlediği kod:** `src/services/testFix.ts`, `scripts/run-tests.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Son devir notları:** [[20261225-152226-is-yuku-7-dilim-13-d4ec|25.12.2026 · is-yuku-7-dilim-13]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#24.12.2026 — Eklenti imzası yerel doğrulama çekirdeği + yerel TOFU + `nova-ext` aracı; mağaza ertelendi, geliştirici modu kalır (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Eklenti imzası: yerel doğrulama çekirdeği …]] · [[DECISIONS#24.12.2026 — Git geçmişi arama/süzgeç, sanallaştırma, stash ve bisect (yerel, ana süreçte doğrulanmış)|24.12.2026 — Git geçmişi: arama/süzgeç, sanallaştırma, …]] · [[DECISIONS#24.12.2026 — Uzak çalışma SFTP klasör aktarımı, kesileni sürdürme, ağ dönüşü, uzak görsel, sahte sunucu CI testi (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Uzak çalışma: SFTP klasör aktarımı, kesile…]] · [[karar-2026-12#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tem…]] · [[karar-2026-12#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar]]
 - **Son sürümler (tahmini):** [[v1.18.3]] · [[v1.18.2]] · [[v1.18.1]]
 - **Harita:** [[MAP]]

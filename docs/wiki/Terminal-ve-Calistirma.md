@@ -45,3 +45,6 @@ Başarısız komuttan sonra **Hataları kopyala** yalnız hata satırlarını (b
 
 ## Doğal dilden komut
 Ayarlar → Terminal'de *'# istek' ile komut öner* seçeneğini aç. İstemde `# büyük dosyaları bul` yazıp Enter'a bas: yerel model tek bir komut önerir, satıra yazar ve riskini etiketler. Sen Enter'a basmadıkça çalışmaz. İsteğin yalnız bu bilgisayardaki Ollama'ya gider.
+
+## Başarısız testleri yapay zekâyla düzelt
+Test sekmesinde **Yapay zekâ ile düzelt**, ajana hataları, ilgili test dosyalarını ve yeniden çalıştırma komutunu verir. Aynı testler 3 denemede düzelmezse durur ve elle bakmanı ister (yine de denemek için tekrar bas).
