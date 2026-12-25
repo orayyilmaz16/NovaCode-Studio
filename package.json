@@ -41,6 +41,7 @@
     "durum:add": "node scripts/durum-add.mjs",
     "durum:dogrula": "node scripts/open-items.mjs",
     "changelog:add": "node scripts/changelog-add.mjs",
+    "release:draft": "node scripts/release-draft.mjs",
     "brain": "node scripts/brain.mjs",
     "brain:check": "node scripts/brain.mjs --check",
     "links:check": "node scripts/check-links.mjs",
