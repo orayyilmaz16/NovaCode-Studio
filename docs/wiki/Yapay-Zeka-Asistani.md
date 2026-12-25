@@ -152,3 +152,6 @@ Editörde kodu seçip sağ tıkla: **Yapay zekâ: bunu açıkla / basitleştir /
 
 ## Görev şablonları
 Klasör açıkken `/task-fix`, `/task-test`, `/task-refactor`, `/task-docs` ya da `/task-deps` yaz (istersen ardından ayrıntı). Ajan hazır yönergeyle başlar ve projenin kendi komutlarıyla doğrular; `/task-deps` yalnız inceler, hiçbir şey kurmaz. Kendi şablonlarını `.nova/commands/` içine yazabilirsin.
+
+## Görev panosu
+`/plan` ile gelen plan artık canlı bir pano: uygulamadan önce adım ekleyebilir, silebilir, sırasını değiştirebilirsin. Ajan çalışırken her adım yapılacak, sürüyor, bitti ya da engelli olarak görünür.
