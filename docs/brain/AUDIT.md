@@ -32,7 +32,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:152` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-prompts.cjs:26` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-tools.cjs:129,134,137…(+6)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (9×) |
-| düşük | PERF-SYNC-FS | `electron/ai/ai.cjs:222,273,583…(+1)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (4×) |
+| düşük | PERF-SYNC-FS | `electron/ai/ai.cjs:224,275,595…(+1)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (4×) |
 | düşük | PERF-SYNC-FS | `electron/ai/command-file.cjs:50,53,88…(+1)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (4×) |
 | düşük | PERF-SYNC-FS | `electron/ai/run-history.cjs:30,40` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/ai/whisper.cjs:30,33,36…(+2)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (5×) |
@@ -104,7 +104,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 0 not): yok
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): analytics, doc-sync, lsp, merge-conflicts, sync-deploy, testing
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/273
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/274
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 

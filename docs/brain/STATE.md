@@ -87,9 +87,10 @@
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
 | `electron/ai/ai-tools.cjs` | 269 |
-| `electron/ai/ai.cjs` | 671 |
+| `electron/ai/ai.cjs` | 683 |
 | `electron/ai/command-file.cjs` | 127 |
 | `electron/ai/completion.cjs` | 182 |
+| `electron/ai/injection-scan.cjs` | 35 |
 | `electron/ai/model-info.cjs` | 27 |
 | `electron/ai/ollama-manager.cjs` | 114 |
 | `electron/ai/partial-edit.cjs` | 111 |
@@ -817,6 +818,7 @@
 | `scripts/tests/i18n-chunks.test.cjs` | 24 |
 | `scripts/tests/i18n-split.test.cjs` | 121 |
 | `scripts/tests/i18n.test.cjs` | 107 |
+| `scripts/tests/injection-scan.test.cjs` | 84 |
 | `scripts/tests/inline-edit.test.cjs` | 49 |
 | `scripts/tests/ipc-contract.test.cjs` | 114 |
 | `scripts/tests/ipc-guard.test.cjs` | 53 |

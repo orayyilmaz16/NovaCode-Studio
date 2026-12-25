@@ -20,6 +20,7 @@ const { SECRET_FILE } = require('../security/secret-files.cjs');
 const whisper = require('./whisper.cjs');
 const { ensureWhisper, stopWhisper, listWhisperModels, DEFAULT_WHISPER } = whisper;
 // Ajan araçları ve yol/komut güvenliği · sağlayıcı bağdaştırıcısı · istem yardımcıları (ayrı modüller, bu dosya IPC ve durumu tutar)
+const injection = require('./injection-scan.cjs');
 const { TOOLS, FILE_EDIT_TOOLS, killTree, scrubSecrets, resolveInRoot, isSafeCommand, isRiskyPath, clip, runTool } = require('./ai-tools.cjs');
 const { PROVIDERS, isLoopback, safeBase, callOpenAI, extractToolCalls, setStall } = require('./ai-provider.cjs');
 const {
@@ -74,6 +75,7 @@ const MSG = {
     az: 'Etibarlı qovluqda agent təhlükəsiz build/test əmrlərini (npm run build, pytest və s.) soruşmadan icra edir. Layihədəki skriptlər kompüterində kod işlədə bilər; yalnız mənbəyinə etibar etdiyin qovluqlara icazə ver. Seçim bu kompüterdə saxlanır.'
   },
   repeatFail: { tr: 'Aynı işlem {n} kez başarısız oldu; döngüye girmemek için durdum. Ne denendiğini ve olası nedenleri yukarıda görebilirsin; yönlendirirsen devam ederim.', en: 'The same action failed {n} times; I stopped to avoid a loop. You can see what was tried above; tell me how to proceed and I will continue.', de: 'Dieselbe Aktion ist {n}-mal fehlgeschlagen; ich habe angehalten, um eine Schleife zu vermeiden. Sag mir, wie es weitergehen soll.', ru: 'Одно и то же действие не удалось {n} раз; я остановился, чтобы не зациклиться. Подскажите, как продолжить.', ar: 'فشل الإجراء نفسه {n} مرات؛ توقفت لتجنب الحلقة. أخبرني كيف أتابع.', es: 'La misma acción falló {n} veces; me detuve para evitar un bucle. Dime cómo continuar.', fr: 'La même action a échoué {n} fois ; je me suis arrêté pour éviter une boucle. Dis-moi comment continuer.', az: 'Eyni əməliyyat {n} dəfə uğursuz oldu; dövrədən qaçmaq üçün dayandım. Necə davam edəcəyimi söylə.' },
+  injNote: { tr: '\n\n⚠ Okunan içerik yapay zekâya yönelik talimat içeriyor olabilir. Bu turdan sonra yazma ve komut işlemleri otomatik onaylanmaz; kartları dikkatle oku.\n\n', en: '\n\n⚠ The content that was read may contain instructions aimed at the AI. From now on in this run, edits and commands are no longer auto-approved; read each card carefully.\n\n', de: '\n\n⚠ Der gelesene Inhalt enthält möglicherweise Anweisungen an die KI. Ab jetzt werden Änderungen und Befehle in diesem Lauf nicht mehr automatisch freigegeben; lies jede Karte sorgfältig.\n\n', ru: '\n\n⚠ Прочитанный контент может содержать инструкции для ИИ. Далее в этом запуске правки и команды не одобряются автоматически; внимательно читайте каждую карточку.\n\n', ar: '\n\n⚠ قد يحتوي المحتوى المقروء على تعليمات موجّهة للذكاء الاصطناعي. من الآن لن تُعتمد التعديلات والأوامر تلقائيًا في هذه الجولة؛ اقرأ كل بطاقة بعناية.\n\n', es: '\n\n⚠ El contenido leído puede incluir instrucciones dirigidas a la IA. A partir de ahora en esta ejecución, las ediciones y comandos no se aprueban automáticamente; lee cada tarjeta con atención.\n\n', fr: '\n\n⚠ Le contenu lu peut contenir des instructions destinées à l’IA. Désormais, dans cette exécution, les modifications et commandes ne sont plus approuvées automatiquement ; lis chaque carte attentivement.\n\n', az: '\n\n⚠ Oxunan məzmun süni intellektə yönəlmiş göstərişlər ola bilər. Bundan sonra bu icrada redaktələr və əmrlər avtomatik təsdiqlənmir; hər kartı diqqətlə oxu.\n\n' },
   repeatWarn: { tr: '\n[Uyarı: bu işlem aynı girdiyle tekrar başarısız oldu. Bir kez daha aynısını deneme; farklı bir yol seç ya da kullanıcıya sor.]', en: '\n[Warning: this action failed again with the same input. Do not retry it unchanged; take a different approach or ask the user.]', de: '\n[Warnung: Diese Aktion ist mit derselben Eingabe erneut fehlgeschlagen. Nicht unverändert wiederholen; anderen Weg wählen oder nachfragen.]', ru: '\n[Предупреждение: действие снова не удалось с теми же входными данными. Не повторяйте без изменений; выберите другой путь или спросите пользователя.]', ar: '\n[تحذير: فشل الإجراء مجددًا بالمدخلات نفسها. لا تكرره دون تغيير؛ اختر نهجًا آخر أو اسأل المستخدم.]', es: '\n[Aviso: la acción falló de nuevo con la misma entrada. No la repitas igual; elige otro enfoque o pregunta al usuario.]', fr: '\n[Avertissement : l’action a encore échoué avec la même entrée. Ne la répète pas telle quelle ; change d’approche ou demande à l’utilisateur.]', az: '\n[Xəbərdarlıq: əməliyyat eyni girişlə yenə uğursuz oldu. Eynisini təkrarlama; başqa yol seç və ya istifadəçidən soruş.]' },
   stepAsk: { tr: 'Tek adım kipi: sonraki adıma geçilsin mi?', en: 'Step mode: continue to the next step?', de: 'Einzelschritt-Modus: zum nächsten Schritt?', ru: 'Пошаговый режим: перейти к следующему шагу?', ar: 'وضع الخطوة الواحدة: المتابعة إلى الخطوة التالية؟', es: 'Modo paso a paso: ¿continuar con el siguiente paso?', fr: 'Mode pas à pas : passer à l’étape suivante ?', az: 'Addım-addım rejim: növbəti addıma keçilsin?' },
   stepStopped: { tr: '\n\n_(Tek adım kipinde durdurdun.)_', en: '\n\n_(You stopped it in step mode.)_', de: '\n\n_(Im Einzelschritt-Modus angehalten.)_', ru: '\n\n_(Остановлено в пошаговом режиме.)_', ar: '\n\n_(أوقفتَه في وضع الخطوة الواحدة.)_', es: '\n\n_(Lo detuviste en modo paso a paso.)_', fr: '\n\n_(Arrêté en mode pas à pas.)_', az: '\n\n_(Addım-addım rejimdə dayandırdın.)_' },
@@ -170,7 +172,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
       const id = Math.random().toString(36).slice(2, 10);
       run.pending.set(id, (v) => { board.setStatus(runId, 'running'); send('ai:runs', board.snapshot()); resolve(v); });
       board.setStatus(runId, 'approval'); send('ai:runs', board.snapshot());
-      emit({ type: 'approval', id, ...info });
+      emit({ type: 'approval', id, ...info, ...(run.tainted ? { tainted: true } : {}) });
     });
     const uiLang = typeof req.lang === 'string' ? req.lang : 'tr';
     try {
@@ -312,6 +314,16 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
           const cmdFailed = u.name === 'run_command' && /^çıkış hatası:/.test(out);
           if (u.name === 'run_command') lastCmdFailed = cmdFailed; // başarısız komuttan sonra model durursa "düzelt" uyarısı gider
           else if (FILE_EDIT_TOOLS.has(u.name) && !isError) lastCmdFailed = false;
+          // Prompt-enjeksiyon (G15): dış içerikte modele yönelik talimat kalıbı varsa uyar, o turdan sonra otomatik onayı kapat (sezgi; içerik değişmez)
+          if (!FILE_EDIT_TOOLS.has(u.name) && !held && typeof out === 'string') {
+            const inj = injection.scanInjection(out);
+            if (inj.length) {
+              out = injection.MODEL_NOTE + out;
+              if (!run.tainted) { run.tainted = true; ctx.autoApproveEdits = false; ctx.autoSafeCommands = false; emit({ type: 'text', text: tx('injNote', uiLang) }); }
+              emit({ type: 'injection', id: u.id, kinds: inj });
+              actionLog.add(runId, { at: toolT0 - runT0, tool: 'injection-warn', target: inj.join(','), risk: 'read', ok: true, ms: 0 });
+            }
+          }
           const rep = tracker.record(u.name, u.input, isError || cmdFailed);
           if (rep === 'warn') out += tx('repeatWarn', uiLang);
           if (rep === 'stop') halted = true;

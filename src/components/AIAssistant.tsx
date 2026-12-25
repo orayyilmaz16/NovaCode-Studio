@@ -418,8 +418,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       else if (ev.type === 'tool_result') patchMsg(sessionId, msgId, (m) => ({ ...m, tools: (m.tools ?? []).map((c) => (c.id === ev.id ? { ...c, status: ev.ok ? 'ok' : 'error', result: ev.text } : c)) }));
       else if (ev.type === 'approval') {
         // Oturum izni verilmiş yıkıcı olmayan MCP aracı: kullanıcıya sorulmadan onaylanır, kartta "otomatik" yazar ve izin geri alınabilir
-        const auto = (ev.tool === 'mcp' && !!ev.server && !!ev.mcpTool && !ev.destructive && sessionAllowHas(sessionId, ev.server, ev.mcpTool))
-          || (EDIT_TOOLS.has(ev.tool) && !ev.risk && sessionAllowHas(sessionId, NOVA, ev.tool)); // gizli bilgi izi/risk varsa oturum izni geçmez
+        const auto = (ev.tool === 'mcp' && !!ev.server && !!ev.mcpTool && !ev.destructive && !ev.tainted && sessionAllowHas(sessionId, ev.server, ev.mcpTool))
+          || (EDIT_TOOLS.has(ev.tool) && !ev.risk && !ev.tainted && sessionAllowHas(sessionId, NOVA, ev.tool)); // gizli bilgi izi/risk varsa oturum izni geçmez
         if (auto && runRef.current) void api?.approve(runRef.current.runId, ev.id, true);
         patchMsg(sessionId, msgId, (m) => ({ ...m, approvals: [...(m.approvals ?? []), { id: ev.id, tool: ev.tool, summary: ev.summary, preview: ev.preview, server: ev.server, mcpTool: ev.mcpTool, destructive: ev.destructive, risk: typeof ev.risk === 'string' ? ev.risk.slice(0, 20) : undefined, riskReasons: Array.isArray(ev.riskReasons) ? ev.riskReasons.slice(0, 6).map((x) => String(x).slice(0, 40)) : undefined, ...(ev.tool === 'edit_lines' || ev.tool === 'replace_in_file' ? { ops: sanitizeOps(ev.ops), total: Number.isInteger(ev.total) ? ev.total : undefined } : {}), ...(auto ? { decided: 'allow' as const, auto: true } : {}) }] }));
       }

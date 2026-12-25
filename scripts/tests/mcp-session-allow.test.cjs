@@ -32,7 +32,7 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
   ok(/destructive: !!\(tdef && \(tdef\.destructive \|\| tdef\.unannotated\)\)/.test(mcp) && /mcpTool: tool/.test(mcp) && /server: def\.name/.test(mcp), 'ana süreç onay bilgisine sunucu, araç ve yıkıcı bayrağını ekler');
   const ui = read('src', 'components', 'AIAssistant.tsx');
   ok(/a\.tool === 'mcp' && a\.server && a\.mcpTool && !a\.destructive/.test(ui), 'oturum izni düğmesi yalnız yıkıcı olmayan MCP araçlarında');
-  ok(/ev\.tool === 'mcp' && !!ev\.server && !!ev\.mcpTool && !ev\.destructive && sessionAllowHas/.test(ui), 'otomatik onay yalnız izin verilmiş yıkıcı olmayan MCP aracı için');
+  ok(/ev\.tool === 'mcp' && !!ev\.server && !!ev\.mcpTool && !ev\.destructive && !ev\.tainted && sessionAllowHas/.test(ui), 'otomatik onay yalnız izin verilmiş, yıkıcı olmayan ve enjeksiyon şüphesi taşımayan MCP aracı için');
   ok(!/localStorage[^;]*sessionAllow|sessionAllow[^;]*localStorage/.test(read('src', 'services', 'mcpSessionAllow.ts')), 'izin depolamaya yazılmaz');
   ok(/aiRevokeSession/.test(ui), 'otomatik onaylanan çağrıda "izni kaldır" var');
   const ai = read('electron', 'ai', 'ai-tools.cjs'); // runTool ajan araçları modülünde (ai.cjs'den ayrıldı)
