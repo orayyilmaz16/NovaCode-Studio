@@ -8,7 +8,7 @@ Son tarama: 25.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 |---|---|
 | Güvenlik | kritik 0 · yüksek 0 · orta 0 · düşük 0 |
 | Performans | kritik 0 · yüksek 0 · orta 4 · düşük 103 |
-| Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 13 |
+| Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 16 |
 
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
@@ -29,7 +29,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | orta | PERF-BIGFILE | `src/components/GitPanel.tsx:1` | 1233 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1485 satır: bölünmeli / memo ile ayrıştırılmalı |
 | düşük | PERF-DYN-RE | `src/components/Markdown.tsx:31` | Döngüde dinamik RegExp üretimi olabilir |
-| düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:151` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et |
+| düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:152` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-prompts.cjs:26` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-tools.cjs:129,134,137…(+6)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (9×) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai.cjs:220,271,544…(+1)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (4×) |
@@ -74,7 +74,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | Q-TODO | `electron/workspace/ext-sandbox.cjs:309,328,329` | Açık TODO/FIXME (3×) |
 | düşük | Q-TODO | `src/i18n/uiText.ts:354` | Açık TODO/FIXME |
 | düşük | Q-TODO | `src/i18n/uiTextExtApi.ts:75` | Açık TODO/FIXME |
-| düşük | Q-TODO | `src/services/todoSearch.ts:2` | Açık TODO/FIXME |
+| düşük | Q-TODO | `src/services/todoSearch.ts:2,8,9…(+1)` | Açık TODO/FIXME (4×) |
 
 ## Doğrulanmış yanlış pozitifler (elle incelendi, sayıma girmez)
 - `SEC-EVAL` `electron/dev/notebook-kernel.cjs` (18.12.2026): eval JavaScript'te değil, çekirdeğe gömülü Python metnindedir (hücrenin son ifadesinin değerini hesaplar). Çalıştırma yalnız kullanıcı "Çalıştır"a tıklayınca ve GÜVENİLEN klasörde olur; hücre kodu zaten kullanıcı kodudur (terminal ile aynı güven modeli, notebook.md)
@@ -103,7 +103,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 0 not): yok
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): analytics, doc-sync, lsp, merge-conflicts, sync-deploy, testing
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/263
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/264
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 

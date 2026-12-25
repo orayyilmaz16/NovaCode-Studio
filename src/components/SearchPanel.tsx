@@ -8,7 +8,8 @@ import { NO_MATCH_INCLUDE, changedAvailability, presetInclude, presetSource, typ
 import { changedRelPaths } from '../services/changedNav';
 import { analyzeQuery, buildMatcher, buildTermMatcher, expandTerms, rankResults, suggestRecent, type HintId, type RankedGroup } from '../services/searchSmart';
 import { frecency, loadHistory as loadOpenHistory } from '../services/explorerSmart';
-import type { SearchSeed } from '../services/todoSearch';
+import { TODO_QUERY, TODO_TAGS, buildTodoPrompt, filterTodos, parseTodo, type SearchSeed, type TodoTag } from '../services/todoSearch';
+import { askAssistant } from '../services/aiBridge';
 import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
 import '../i18n/uiTextExplorerNav'; // dosya kapsamı metinleri (gecikmeli sözlük)
@@ -269,11 +270,16 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
   const hints = mode === 'exact' && !regex && !wholeWord ? analysis.hints.filter((h) => !(h === 'regex' && regex) && !(h === 'word' && wholeWord)).slice(0, 2) : [];
   const suggestions = useMemo(() => suggestRecent(query, recent, 3), [query, recent]);
 
+  // TODO panosu (G66): sorgu TODO araması ise etiket/sahip süzgeci ve "ajanla çöz" eylemi açılır
+  const isTodo = regex && query === TODO_QUERY;
+  const [todoTags, setTodoTags] = useState<Set<TodoTag>>(new Set());
+  const [todoOwner, setTodoOwner] = useState('');
+  const shown = useMemo(() => (isTodo ? filterTodos(results, todoTags, todoOwner) : results), [isTodo, results, todoTags, todoOwner]);
   const groups = useMemo(() => {
     const m = new Map<string, SearchHit[]>();
-    for (const r of results) m.set(r.rel, [...(m.get(r.rel) ?? []), r]);
+    for (const r of shown) m.set(r.rel, [...(m.get(r.rel) ?? []), r]);
     return [...m.entries()];
-  }, [results]);
+  }, [shown]);
   const matcher = useMemo(() => buildMatcher(query, regex, wholeWord, caseSensitive), [query, regex, wholeWord, caseSensitive]);
 
   const pvGroups = useMemo(() => {
@@ -655,6 +661,14 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
           </div>
         ) : hasQuery ? (
           <>
+            {isTodo && (
+              <div className="flex flex-wrap items-center gap-1 px-1.5 pb-1" data-todo-filter>
+                {TODO_TAGS.map((tag) => (
+                  <button key={tag} type="button" aria-pressed={todoTags.has(tag)} onClick={() => setTodoTags((s) => { const n = new Set(s); if (n.has(tag)) n.delete(tag); else n.add(tag); return n; })} className={`h-5 px-1.5 rounded-full text-[10.5px] motion-press ${todoTags.has(tag) ? 'bg-indigo-500/30 text-indigo-200' : 'bg-zinc-800 text-zinc-400 hover:text-zinc-200'}`}>{tag}</button>
+                ))}
+                <input value={todoOwner} onChange={(e) => setTodoOwner(e.target.value)} placeholder={t('srTodoOwner')} aria-label={t('srTodoOwner')} maxLength={40} className="h-5 min-w-0 flex-1 rounded bg-black/30 px-1.5 text-[10.5px] text-zinc-200 outline-none" />
+              </div>
+            )}
             {groups.map(([rel, hits], gi) => {
               const shut = closed.has(rel);
               const slash = rel.lastIndexOf('/');
@@ -678,16 +692,18 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
                   </button>
                   <Collapse open={!shut}>
                     {!shut && hits.map((h) => (
+                      <div key={`${h.line}-${h.text}`} className="group flex items-center">
                       <button
-                        key={`${h.line}-${h.text}`}
                         data-hit
-                        className="w-full flex items-center gap-1.5 @min-[240px]/sp:gap-2 ps-4 @min-[240px]/sp:ps-6 pe-1.5 h-6 @min-[420px]/sp:h-auto @min-[420px]/sp:min-h-6 @min-[420px]/sp:py-0.5 min-w-0 text-start rounded-(--r-md) motion-press hover:bg-nv-hover focus-visible:bg-nv-active focus-visible:outline-none focus-visible:shadow-[inset_2px_0_0_var(--color-indigo-500)]"
+                        className="min-w-0 flex-1 flex items-center gap-1.5 @min-[240px]/sp:gap-2 ps-4 @min-[240px]/sp:ps-6 pe-1.5 h-6 @min-[420px]/sp:h-auto @min-[420px]/sp:min-h-6 @min-[420px]/sp:py-0.5 min-w-0 text-start rounded-(--r-md) motion-press hover:bg-nv-hover focus-visible:bg-nv-active focus-visible:outline-none focus-visible:shadow-[inset_2px_0_0_var(--color-indigo-500)]"
                         onClick={() => open(h.path, h.line)}
                         title={`${rel}:${h.line}`}
                       >
                         <span className="text-zinc-500 shrink-0 w-6 @min-[240px]/sp:w-7 text-end tabular-nums">{h.line}</span>
                         <span className="truncate @min-[420px]/sp:whitespace-normal @min-[420px]/sp:[text-overflow:clip] @min-[420px]/sp:line-clamp-2 @min-[420px]/sp:break-all min-w-0 text-zinc-400 font-mono">{renderHit(h.text, matcher)}</span>
                       </button>
+                      {isTodo && (() => { const p = parseTodo(h.text); return p ? <button type="button" data-todo-solve className="shrink-0 px-1.5 h-5 mx-1 rounded text-[10.5px] bg-zinc-800 text-indigo-300 hover:bg-zinc-700 opacity-0 group-hover:opacity-100 focus:opacity-100" onClick={() => askAssistant(buildTodoPrompt(t('srTodoPrompt'), rel, h.line, p), 'agent')}>{t('srTodoSolve')}</button> : null; })()}
+                      </div>
                     ))}
                   </Collapse>
                 </div>

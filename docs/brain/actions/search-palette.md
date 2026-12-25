@@ -4,7 +4,7 @@ purpose: Komut paleti (Ctrl+P / >), proje araması, satıra git
 reads: [CLAUDE, PROJECT, STATE, i18n, settings, editor-tools, explorer]
 writes: [CHANGELOG, STATE]
 watches: [src/services/quickOpenQuery.ts, electron/workspace/search-glob.cjs, src/i18n/uiTextExplorerNav.ts, src/services/recentCommands.ts, src/services/todoSearch.ts, src/components/CommandPalette.tsx, electron/workspace/search.cjs, electron/workspace/search-rules.cjs, src/components/SearchPanel.tsx, src/services/searchSmart.ts, src/services/recentFiles.ts, src/services/searchPresets.ts]
-enforcedBy: [scripts/tests/search-scope.test.cjs, scripts/tests/quick-open-query.test.cjs, scripts/tests/recent-commands.test.cjs, scripts/tests/todo-search.test.cjs, scripts/tests/search-panel.test.cjs, scripts/tests/search-redos.test.cjs, scripts/tests/search-smart.test.cjs, scripts/tests/replace.test.cjs, scripts/tests/recent-files.test.cjs, scripts/tests/tasks.test.cjs, scripts/tests/editor-explorer.test.cjs]
+enforcedBy: [scripts/tests/todo-board.test.cjs, scripts/tests/search-scope.test.cjs, scripts/tests/quick-open-query.test.cjs, scripts/tests/recent-commands.test.cjs, scripts/tests/todo-search.test.cjs, scripts/tests/search-panel.test.cjs, scripts/tests/search-redos.test.cjs, scripts/tests/search-smart.test.cjs, scripts/tests/replace.test.cjs, scripts/tests/recent-files.test.cjs, scripts/tests/tasks.test.cjs, scripts/tests/editor-explorer.test.cjs]
 triggers: ["palet", "komut paleti", "ara", "arama", "ctrl+p", "satıra git", "hızlı aç"]
 type: aksiyon
 ---
@@ -60,6 +60,9 @@ Dosya kapsamı alanının üstünde **Hızlı kapsam**: **Yalnız açık sekmele
 - **Git ile değişenler:** App'in tuttuğu yerel `gitStatus` (yeni IPC yok). `git:status` GitHub oturumu istiyor (`locked`); oturum yoksa, depo değilse ya da değişiklik yoksa düğme **gri** ve altında nedeni yazar (`eeChangedLocked` / `eeChangedNoRepo` / `eeChangedNone`). Kilide dokunulmadı; başka bir ajan kaldırırsa önayar kendiliğinden açılır.
 - **KVKK:** yeni veri yok; yollar yalnız yerelde glob dizgesine çevrilir ve mevcut arama IPC'sine (yerel) gider. Test: `editor-explorer.test.cjs`, `search-scope.test.cjs`. Elle denenmedi: gerçek Electron'da önayarla arama ve SSH çalışma alanında önayar.
 
+## TODO panosu (G66, 25.12.2026)
+Sorgu TODO araması (`TODO_QUERY`, regex) iken Arama panelinde etiket çipleri (TODO/FIXME/HACK/XXX) ve sahip kutusu (`TODO(ad)`) çıkar; süzme istemcide (`filterTodos`). Her satırda **Ajanla çöz**: `buildTodoPrompt` yalnız yer + notu ajana bırakır (kod içeriği taşınmaz). Test: `todo-board.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -67,10 +70,11 @@ Dosya kapsamı alanının üstünde **Hızlı kapsam**: **Yalnız açık sekmele
 - **Yazar:** [[CHANGELOG]] · [[STATE]]
 - **Kullanıcı belgesi:** [[Kisayollar]] · [[docs/wiki/Shortcuts|Shortcuts]]
 - **Ayrıntı notları:** [[search-akilli-ai-gecmis]]
-- **Denetleyen testler:** `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs`, `editor-explorer.test.cjs`
+- **Denetleyen testler:** `todo-board.test.cjs`, `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs`, `editor-explorer.test.cjs`
 - **İzlediği kod:** `src/services/quickOpenQuery.ts`, `electron/workspace/search-glob.cjs`, `src/i18n/uiTextExplorerNav.ts`, `src/services/recentCommands.ts`, `src/services/todoSearch.ts`, `src/components/CommandPalette.tsx`, `electron/workspace/search.cjs`, `electron/workspace/search-rules.cjs`, `src/components/SearchPanel.tsx`, `src/services/searchSmart.ts`, `src/services/recentFiles.ts`, `src/services/searchPresets.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[editor-tools]] (test ×1) · [[explorer]] (test ×1) · [[i18n]] (kod ×1)
 - **Açık işler:** [[20261223-163954-gezinti-uc-ozellik-7b46|23.12.2026 · gezinti-uc-ozellik]]: SSH aramada dahil/hariç kapsamı gerçek bir SSH sunucusunda denenmedi (birim testli). Kaps…
+- **Son devir notları:** [[20261225-124300-is-yuku-7-dilim-7-8d4a|25.12.2026 · is-yuku-7-dilim-7]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#24.12.2026 — Git geçmişi arama/süzgeç, sanallaştırma, stash ve bisect (yerel, ana süreçte doğrulanmış)|24.12.2026 — Git geçmişi: arama/süzgeç, sanallaştırma, …]] · [[DECISIONS#23.12.2026 — Editör + gezgin üçüncü tur tür süzgeci, sekme grupları, "Kaydedilmedi" geri alınca kalkar, girinti geri alma, arama önayarları, kalıcı "yalnız değişenler" (yeni bağımlılık/IPC yok, veri cihazdan çıkmaz)|23.12.2026 — Editör + gezgin üçüncü tur: tür süzgeci, s…]] · [[DECISIONS#23.12.2026 — Açık işlerin kapatılması gerçek Electron senaryosu (newui), kapsam her arama kipinde, eklenti kod-değişim algısı, terminal bölme|23.12.2026 — Açık işlerin kapatılması: gerçek Electron …]] · [[DECISIONS#23.12.2026 — Gezinti arama dosya kapsamı, palette dosya satır, son klasörleri unutma|23.12.2026 — Gezinti: arama dosya kapsamı, palette dosy…]] · [[karar-2026-12#15.12.2026 — App.tsx bölme (menü, palet, oturum) ve açılış sözlüğü bölünmesinin ertelenmesi|15.12.2026 — App.tsx bölme (menü, palet, oturum) ve açı…]]
 - **Son sürümler (tahmini):** [[v1.32.0]] · [[v1.30.4]] · [[v1.27.0]]
 - **Harita:** [[MAP]]

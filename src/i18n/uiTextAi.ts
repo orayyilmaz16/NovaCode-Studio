@@ -941,6 +941,15 @@ export const AI_TEXT = {
   aiDenySend: {
     tr: "Reddet ve gönder", en: "Deny and send", de: "Ablehnen und senden", ru: "Отклонить и отправить", ar: "ارفض وأرسل", es: "Rechazar y enviar", fr: "Refuser et envoyer", az: "Rədd et və göndər",
   },
+  srTodoSolve: {
+    tr: "Ajanla çöz", en: "Solve with agent", de: "Mit Agent lösen", ru: "Решить с агентом", ar: "حلّ بالوكيل", es: "Resolver con el agente", fr: "Résoudre avec l’agent", az: "Agentlə həll et",
+  },
+  srTodoPrompt: {
+    tr: "Bu TODO/FIXME notunu çöz: ilgili kodu oku, gerekli en küçük değişikliği yap, işareti kaldır ve doğrula.", en: "Resolve this TODO/FIXME note: read the code, make the smallest necessary change, remove the marker and verify.", de: "Löse diese TODO/FIXME-Notiz: Code lesen, kleinste nötige Änderung machen, Markierung entfernen und prüfen.", ru: "Решите эту заметку TODO/FIXME: прочитайте код, внесите минимальное нужное изменение, удалите маркер и проверьте.", ar: "حلّ ملاحظة TODO/FIXME هذه: اقرأ الشيفرة وأجرِ أصغر تغيير لازم وأزل العلامة وتحقق.", es: "Resuelve esta nota TODO/FIXME: lee el código, haz el cambio mínimo necesario, quita la marca y verifica.", fr: "Résous cette note TODO/FIXME : lis le code, fais le plus petit changement nécessaire, retire le marqueur et vérifie.", az: "Bu TODO/FIXME qeydini həll et: kodu oxu, lazımi ən kiçik dəyişikliyi et, işarəni sil və yoxla.",
+  },
+  srTodoOwner: {
+    tr: "Sahip (TODO(ad))", en: "Owner (TODO(name))", de: "Besitzer (TODO(name))", ru: "Владелец (TODO(имя))", ar: "المالك (TODO(الاسم))", es: "Responsable (TODO(nombre))", fr: "Responsable (TODO(nom))", az: "Sahib (TODO(ad))",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;
