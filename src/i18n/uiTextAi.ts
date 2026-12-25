@@ -989,6 +989,21 @@ export const AI_TEXT = {
   cakCut: {
     tr: "Seçim uzundu; ilk 5000 karakter gönderildi.", en: "The selection was long; the first 5000 characters were sent.", de: "Die Auswahl war lang; die ersten 5000 Zeichen wurden gesendet.", ru: "Выделение было длинным; отправлены первые 5000 символов.", ar: "كان التحديد طويلًا؛ أُرسلت أول 5000 حرف.", es: "La selección era larga; se enviaron los primeros 5000 caracteres.", fr: "La sélection était longue ; les 5000 premiers caractères ont été envoyés.", az: "Seçim uzun idi; ilk 5000 simvol göndərildi.",
   },
+  aiTplFix: {
+    tr: "Hata düzelt: kök nedeni bul, düzelt, doğrula (ajan)", en: "Fix a bug: find the cause, fix, verify (agent)", de: "Fehler beheben: Ursache finden, beheben, prüfen (Agent)", ru: "Исправить ошибку: найти причину, исправить, проверить (агент)", ar: "إصلاح خطأ: ابحث عن السبب وأصلحه وتحقق (وكيل)", es: "Corregir un error: hallar la causa, corregir, verificar (agente)", fr: "Corriger un bug : trouver la cause, corriger, vérifier (agent)", az: "Xətanı düzəlt: səbəbi tap, düzəlt, yoxla (agent)",
+  },
+  aiTplTest: {
+    tr: "Test ekle: mevcut çerçeveye uygun testler yaz (ajan)", en: "Add tests in the project's framework (agent)", de: "Tests im Framework des Projekts ergänzen (Agent)", ru: "Добавить тесты в фреймворке проекта (агент)", ar: "أضف اختبارات وفق إطار المشروع (وكيل)", es: "Añadir pruebas con el framework del proyecto (agente)", fr: "Ajouter des tests dans le framework du projet (agent)", az: "Layihənin çərçivəsində test əlavə et (agent)",
+  },
+  aiTplRefactor: {
+    tr: "Yeniden düzenle: davranışı değiştirmeden sadeleştir (ajan)", en: "Refactor without changing behavior (agent)", de: "Refactoring ohne Verhaltensänderung (Agent)", ru: "Рефакторинг без изменения поведения (агент)", ar: "إعادة هيكلة دون تغيير السلوك (وكيل)", es: "Refactorizar sin cambiar el comportamiento (agente)", fr: "Refactoriser sans changer le comportement (agent)", az: "Davranışı dəyişmədən yenidən qur (agent)",
+  },
+  aiTplDocs: {
+    tr: "Belge yaz: kullanım ve örnekle belgele (ajan)", en: "Write docs with usage and an example (agent)", de: "Doku mit Nutzung und Beispiel schreiben (Agent)", ru: "Написать документацию с примером (агент)", ar: "اكتب توثيقًا مع مثال (وكيل)", es: "Escribir documentación con uso y ejemplo (agente)", fr: "Écrire la doc avec usage et exemple (agent)", az: "İstifadə və nümunə ilə sənədləşdir (agent)",
+  },
+  aiTplDeps: {
+    tr: "Bağımlılık incele: güncelleme önerisi, hiçbir şey kurmaz (ajan)", en: "Review dependencies: suggestions only, installs nothing (agent)", de: "Abhängigkeiten prüfen: nur Vorschläge, installiert nichts (Agent)", ru: "Проверить зависимости: только советы, ничего не ставит (агент)", ar: "مراجعة الاعتماديات: اقتراحات فقط، لا يثبّت شيئًا (وكيل)", es: "Revisar dependencias: solo sugerencias, no instala nada (agente)", fr: "Examiner les dépendances : suggestions seulement, n’installe rien (agent)", az: "Asılılıqları yoxla: yalnız təkliflər, heç nə qurmur (agent)",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

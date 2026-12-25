@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261225-153138-gorev-sablonlari-d4ae|feat · Görev şablonları]] → [[templates]] · [[testing]] · [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261225-152225-test-kurtarma-04d2|improve · Test kurtarma döngüsü]] → [[preview]] · [[testing]]
 - [[20261225-143253-pr-taslagi-6517|feat · PR taslağı]] → [[source-control]] · [[explorer]] · [[git-github]]
 - [[20261225-135418-kod-ai-karti-1a80|feat · Seçili kod için yapay zekâ kartı]] → [[docs/brain/actions/audit|audit]] · [[performance]] · [[explorer]]
