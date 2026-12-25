@@ -932,6 +932,15 @@ export const AI_TEXT = {
   aiPickFolderHint: {
     tr: "Klasör (dosya adları bağlama girer)", en: "Folder (file names go into the context)", de: "Ordner (Dateinamen gehen in den Kontext)", ru: "Папка (имена файлов попадают в контекст)", ar: "مجلد (تدخل أسماء الملفات في السياق)", es: "Carpeta (los nombres de archivo entran en el contexto)", fr: "Dossier (les noms de fichiers entrent dans le contexte)", az: "Qovluq (fayl adları kontekstə düşür)",
   },
+  aiDenyWhy: {
+    tr: "Reddet + neden", en: "Deny + reason", de: "Ablehnen + Grund", ru: "Отклонить + причина", ar: "رفض + سبب", es: "Rechazar + motivo", fr: "Refuser + motif", az: "Rədd et + səbəb",
+  },
+  aiDenyWhyPh: {
+    tr: "Neden reddettin? (ajana iletilir)", en: "Why deny? (sent to the agent)", de: "Warum ablehnen? (geht an den Agenten)", ru: "Почему отклонено? (передаётся агенту)", ar: "لماذا رفضت؟ (يُرسل إلى الوكيل)", es: "¿Por qué lo rechazas? (se envía al agente)", fr: "Pourquoi refuser ? (transmis à l’agent)", az: "Niyə rədd etdin? (agentə göndərilir)",
+  },
+  aiDenySend: {
+    tr: "Reddet ve gönder", en: "Deny and send", de: "Ablehnen und senden", ru: "Отклонить и отправить", ar: "ارفض وأرسل", es: "Rechazar y enviar", fr: "Refuser et envoyer", az: "Rədd et və göndər",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

@@ -140,3 +140,6 @@ Hover an error or warning in the Problems panel: **explain** (chat, no changes) 
 
 ## Drag and drop
 Drag a file, folder or tab from the explorer onto the chat box to add it as an `@` mention (secret files and paths outside the workspace are refused).
+
+## Deny with a reason
+On an edit approval card choose **Deny + reason**; your note (max 300 characters) goes back to the agent so it does not repeat the change.

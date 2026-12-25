@@ -740,9 +740,12 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     patchMsg(session.id, msgId, (m) => ({ ...m, approvals: (m.approvals ?? []).map((x) => (x.id === a.id ? { ...x, auto: false } : x)) }));
   };
   // allow: hepsi / reddet / satır satır kabulde seçilen sıra numaraları (ana süreç yalnız onları yazar)
-  const decide = (msgId: string, approvalId: string, allow: boolean | number[]) => {
+  const [denyFor, setDenyFor] = useState<string | null>(null);
+  const [denyText, setDenyText] = useState('');
+  const decide = (msgId: string, approvalId: string, allow: boolean | number[], reason?: string) => {
     if (!runRef.current) return;
-    void api?.approve(runRef.current.runId, approvalId, allow);
+    setDenyFor(null); setDenyText('');
+    void api?.approve(runRef.current.runId, approvalId, allow, reason);
     patchMsg(session.id, msgId, (m) => ({ ...m, approvals: (m.approvals ?? []).map((a) => (a.id === approvalId ? { ...a, decided: allow ? 'allow' : 'deny', ops: undefined, ...(Array.isArray(allow) ? { picked: allow.length } : {}) } : a)) }));
   };
 
@@ -943,7 +946,14 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
                           <button className="min-h-6 px-3 rounded bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-100 text-start" title={t('aiApproveSessionTip')} onClick={() => decideSession(m.id, a)}>{t('aiApproveSession')}</button>
                         )}
                         <button className="min-h-6 px-3 rounded bg-zinc-700 hover:bg-zinc-600" onClick={() => decide(m.id, a.id, false)}>{t('aiDeny')}</button>
+                        {EDIT_TOOLS.has(a.tool) && <button className="min-h-6 px-3 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300" data-deny-why onClick={() => { setDenyFor(a.id); setDenyText(''); }}>{t('aiDenyWhy')}</button>}
                       </div>
+                    )}
+                    {!a.decided && denyFor === a.id && (
+                      <form className="mt-1.5 flex gap-1.5" onSubmit={(e) => { e.preventDefault(); decide(m.id, a.id, false, denyText); }}>
+                        <input autoFocus maxLength={300} value={denyText} onChange={(e) => setDenyText(e.target.value)} placeholder={t('aiDenyWhyPh')} aria-label={t('aiDenyWhyPh')} className="min-w-0 flex-1 rounded bg-black/30 px-2 py-1 text-[11px] text-zinc-200 outline-none" />
+                        <button type="submit" className="min-h-6 px-3 rounded bg-zinc-700 hover:bg-zinc-600">{t('aiDenySend')}</button>
+                      </form>
                     )}
                     {!a.decided && a.ops && (
                       <ApprovalLines ops={a.ops} onApply={(d) => decide(m.id, a.id, d)} />

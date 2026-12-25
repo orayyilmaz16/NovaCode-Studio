@@ -140,3 +140,6 @@ Sorunlar panelinde bir hata ya da uyarının üstüne gel: **açıkla** (sohbet,
 
 ## Sürükle-bırak
 Gezgindeki dosya, klasör ya da sekmeyi sohbet kutusuna sürükle: `@` anması olarak eklenir (gizli dosyalar ve çalışma klasörü dışı reddedilir).
+
+## Gerekçeli ret
+Düzenleme onay kartında **Reddet + neden** seç; yazdığın not (en çok 300 karakter) ajana döner, aynı değişikliği tekrarlamaz.

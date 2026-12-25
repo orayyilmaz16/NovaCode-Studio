@@ -28,3 +28,6 @@ Düzenleme araçları (`write_file`, `replace_in_file`, `edit_lines`) için onay
 - **Kardeş notlar:** [[ai-agent-modu]] · [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-ajan-guvenligi]] · [[ai-ayar-onizleme-uc]] · [[ai-baglam-anmalari]] · [[ai-baglam-kisaltma]] · [[ai-chat]] · [[ai-completion]] · [[ai-dikte-komutlar-baglam]] · [[ai-karar-tek-saglayici]] · [[ai-sablonlar-ve-plan]] · [[ai-saglayici-ve-secici]] · [[ai-sohbet-arama-sablon]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Ret gerekçesi (G12, kısmi)
+Düzenleme onay kartında **Reddet + neden**: kullanıcı kısa bir gerekçe yazar (en çok 300 karakter; denetim karakterleri atılır, `cleanReason`). `ai:approve` 4. argüman olarak alır, yalnız ret kararında saklar; araç sonucu `Kullanıcı reddetti. Gerekçe (kullanıcı): …` olarak modele döner, ajan aynı değişikliği tekrarlamaz. Kabulde gerekçe yok sayılır. Gerekçe yalnız kullanıcının yerel modeline gider. Satır/parça bazlı kabul (`ApprovalLines`) ve oturum izni zaten vardı; dosyalar arası "değişiklik seti" toplu görünümü (G12'nin kalanı) açık.

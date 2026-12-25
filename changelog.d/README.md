@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261225-123534-ret-gerekcesi-32df|feat · Gerekçeli ret]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261225-122644-surukle-birak-anma-1494|feat · Sürükle-bırak]] → [[explorer]]
 - [[20261225-121859-codeql-maskeli-metin-4409|docs · CodeQL]]
 - [[20261225-121110-sorun-ai-acikla-384e|feat · Sorunlar panelinde yapay zekâ]] → [[source-control]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[explorer]]

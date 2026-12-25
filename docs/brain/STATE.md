@@ -85,12 +85,12 @@
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-tools.cjs` | 269 |
-| `electron/ai/ai.cjs` | 630 |
+| `electron/ai/ai.cjs` | 632 |
 | `electron/ai/command-file.cjs` | 127 |
 | `electron/ai/completion.cjs` | 182 |
 | `electron/ai/model-info.cjs` | 27 |
 | `electron/ai/ollama-manager.cjs` | 114 |
-| `electron/ai/partial-edit.cjs` | 105 |
+| `electron/ai/partial-edit.cjs` | 111 |
 | `electron/ai/run-board.cjs` | 90 |
 | `electron/ai/run-history.cjs` | 74 |
 | `electron/ai/whisper.cjs` | 90 |
@@ -174,7 +174,7 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1096 |
+| `src/components/AIAssistant.tsx` | 1106 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActionLog.tsx` | 42 |
 | `src/components/ActivityBar.tsx` | 86 |
@@ -563,7 +563,7 @@
 | `src/i18n/uiText.ts` | 1008 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 939 |
+| `src/i18n/uiTextAi.ts` | 948 |
 | `src/i18n/uiTextAiChat.ts` | 203 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
@@ -687,7 +687,7 @@
 | `scripts/tests/a11y-audit.test.cjs` | 88 |
 | `scripts/tests/accept-review.test.cjs` | 30 |
 | `scripts/tests/agent-board.test.cjs` | 81 |
-| `scripts/tests/agent-flow.test.cjs` | 113 |
+| `scripts/tests/agent-flow.test.cjs` | 128 |
 | `scripts/tests/agent-guard.test.cjs` | 116 |
 | `scripts/tests/agent-plan.test.cjs` | 37 |
 | `scripts/tests/agent-steps.test.cjs` | 85 |
@@ -998,7 +998,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1784 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1787 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 155 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
