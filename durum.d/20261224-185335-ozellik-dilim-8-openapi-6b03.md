@@ -1,1 +1,0 @@
-- 24.12.2026: 6. iş yükü dilim 8: OpenAPI/Swagger önizleme + .http üretimi (F25); js-yaml doğrudan bağımlılık (DECISIONS). Açık: yok. <!-- alan: data-viewers -->

@@ -8,6 +8,7 @@ import { cancelTestRun, clearTestRun, loadTestTasks, setTestWatch, startTestRun,
 import { buildTestContext } from '../services/debugAi';
 import { AiExplain } from './AiExplain';
 import { askAssistant } from '../services/aiBridge';
+import { MAX_FIX_ATTEMPTS, buildFixPrompt, failSignature, fixLimiter, testFilesOf } from '../services/testFix';
 
 // Alt panel "Test" sekmesi: test betiğini ana süreçte çalıştırır (terminale yazılmaz) ve çıktıyı gerçek zamanlı gösterir:
 // test satırları, sayaçlar, ilerleme, süre, başarısız test ayrıntısı. Durdur / yeniden çalıştır / kaydedince yeniden çalıştır.
@@ -26,6 +27,7 @@ export const TestPanel: React.FC<Props> = ({ root, clearKey, onOpenFolder }) => 
   const [view, setView] = useState<'results' | 'log'>('results');
   const [now, setNow] = useState(() => Date.now());
   const [openFail, setOpenFail] = useState<string | null>(null);
+  const [fixBlocked, setFixBlocked] = useState(false);
   const logRef = useRef<HTMLPreElement>(null);
   const stick = useRef(true);
 
@@ -66,6 +68,7 @@ export const TestPanel: React.FC<Props> = ({ root, clearKey, onOpenFolder }) => 
   const crashed = !!summary?.crashed && !cancelled;
   const ok = !!summary && !cancelled && !crashed && failed === 0;
   const failNames = summary ? (summary.failures.length ? summary.failures : tests.filter((x) => x.status === 'fail').map((x) => x.name)) : tests.filter((x) => x.status === 'fail').map((x) => x.name);
+  useEffect(() => { if (summary && failNames.length === 0) { setFixBlocked(false); fixLimiter.reset(); } }, [summary, failNames.length]); // testler geçince deneme sayacı sıfırlanır
 
   if (!root) {
     return (
@@ -106,14 +109,23 @@ export const TestPanel: React.FC<Props> = ({ root, clearKey, onOpenFolder }) => 
         {!running && failNames.length > 0 && summary && (
           <button
             onClick={() => {
-              // Onarım döngüsü: ajan dosyaları düzenlerken testler izleme kipiyle kendiliğinden yeniden koşar (sonuç paneline yansır)
+              // Onarım döngüsü (G48): deneme sınırı (aynı testler 3 denemede düzelmediyse durur, tekrar basınca zorlar), ilgili test dosyaları,
+              // aynı testi yeniden çalıştırma komutu. Ajan dosyaları düzenlerken testler izleme kipiyle kendiliğinden yeniden koşar.
+              const sig = failSignature(failNames);
+              let a = fixLimiter.attempt(sig);
+              if (!a.allowed) {
+                if (!fixBlocked) { setFixBlocked(true); return; }
+                a = fixLimiter.force(sig);
+              }
+              setFixBlocked(false);
               if (!run.watch) setTestWatch(true);
-              askAssistant(`${t('pnlTestFixPrompt')}
-
-${buildTestContext(text, summary, run.label)}`, 'agent');
+              askAssistant(buildFixPrompt({ instruction: t('pnlTestFixPrompt'), rerun: t('pnlTestFixRerun'), filesLabel: t('pnlTestFixFiles'), attemptLabel: t('pnlTestFixAttempt') }, buildTestContext(text, summary, run.label), run.command, testFilesOf(text), a.n, a.max), 'agent');
             }}
             className={chip(false)}
           ><Bot size={12} className="text-indigo-300" />{t('pnlTestFixAi')}</button>
+        )}
+        {fixBlocked && !running && (
+          <span role="status" data-fix-limit className="text-[11px] text-amber-300 truncate" title={t('pnlTestFixLimit').replace('{n}', String(MAX_FIX_ATTEMPTS))}>{t('pnlTestFixLimit').replace('{n}', String(MAX_FIX_ATTEMPTS))}</span>
         )}
         {running ? (
           <button onClick={cancelTestRun} className={chip(false)}><Square size={11} className="fill-current text-rose-400" />{t('pnlTestStop')}</button>

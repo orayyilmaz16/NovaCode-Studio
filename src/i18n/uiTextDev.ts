@@ -591,6 +591,18 @@ export const DEV_TEXT = {
   snFromSelection: {
     tr: "Seçimi snippet'e dönüştür", en: "Turn selection into snippet", de: "Auswahl in Snippet umwandeln", ru: "Преобразовать выделение в сниппет", ar: "تحويل التحديد إلى مقتطف", es: "Convertir selección en snippet", fr: "Transformer la sélection en snippet", az: "Seçimi snippet-ə çevir",
   },
+  pnlTestFixRerun: {
+    tr: "Düzelttikten sonra aynı testi bu komutla yeniden çalıştır:", en: "After fixing, run the same tests again with this command:", de: "Führe nach der Korrektur dieselben Tests erneut mit diesem Befehl aus:", ru: "После исправления снова запустите те же тесты этой командой:", ar: "بعد الإصلاح أعد تشغيل الاختبارات نفسها بهذا الأمر:", es: "Tras corregir, vuelve a ejecutar las mismas pruebas con este comando:", fr: "Après correction, relance les mêmes tests avec cette commande :", az: "Düzəltdikdən sonra eyni testləri bu əmrlə yenidən işə sal:",
+  },
+  pnlTestFixFiles: {
+    tr: "İlgili test dosyaları (önce bunları oku):", en: "Related test files (read these first):", de: "Zugehörige Testdateien (zuerst lesen):", ru: "Связанные тестовые файлы (сначала прочитайте):", ar: "ملفات الاختبار ذات الصلة (اقرأها أولًا):", es: "Archivos de prueba relacionados (léelos primero):", fr: "Fichiers de test liés (lis-les d’abord) :", az: "Əlaqəli test faylları (əvvəlcə bunları oxu):",
+  },
+  pnlTestFixAttempt: {
+    tr: "Deneme:", en: "Attempt:", de: "Versuch:", ru: "Попытка:", ar: "المحاولة:", es: "Intento:", fr: "Essai :", az: "Cəhd:",
+  },
+  pnlTestFixLimit: {
+    tr: "Aynı testler {n} denemede düzelmedi. Elle bak ya da farklı bir yaklaşım dene; yine de denemek için düğmeye tekrar bas.", en: "The same tests are still failing after {n} attempts. Take a look yourself or try another approach; press the button again to retry anyway.", de: "Dieselben Tests schlagen nach {n} Versuchen weiter fehl. Schau selbst nach oder versuche einen anderen Ansatz; zum erneuten Versuch den Button nochmals drücken.", ru: "Те же тесты не проходят после {n} попыток. Посмотрите сами или попробуйте другой подход; нажмите кнопку ещё раз, чтобы всё равно повторить.", ar: "ما زالت الاختبارات نفسها فاشلة بعد {n} محاولات. راجعها بنفسك أو جرّب نهجًا آخر؛ اضغط الزر مرة أخرى للمحاولة رغم ذلك.", es: "Las mismas pruebas siguen fallando tras {n} intentos. Míralo tú o prueba otro enfoque; pulsa el botón de nuevo para reintentar igualmente.", fr: "Les mêmes tests échouent encore après {n} essais. Regarde toi-même ou essaie une autre approche ; appuie de nouveau sur le bouton pour réessayer quand même.", az: "Eyni testlər {n} cəhddən sonra da keçmir. Özün bax və ya başqa yanaşma sına; yenə də cəhd üçün düyməni təkrar bas.",
+  },
 } satisfies Record<string, Dict>;
 
 export type DevTextKey = keyof typeof DEV_TEXT;
