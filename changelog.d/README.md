@@ -23,16 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261225-121110-sorun-ai-acikla-384e|feat · Sorunlar panelinde yapay zekâ]] → [[source-control]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[explorer]]
-- [[20261225-120437-baglam-anmalari-dee7|feat · @ bağlam anmaları]] → [[brain-maintenance]] · [[source-control]]
-- [[20261225-115457-ajan-akis-9dea|feat · Ajan akışı]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[testing]]
-- [[20261225-113951-ajan-guvenlik-katmani-21a4|feat · Ajan güvenliği]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[source-control]] · [[versioning]]
-- [[20261225-082018-uc-iyilestirme-5a66|feat · Üç iyileştirme]] → [[terminal]] · [[brain-maintenance]] · [[search-palette]]
-- [[20261225-073140-sablon-paketi-bc47|feat · Şablon paketi]] → [[templates]] · [[preview]] · [[qa-agile]]
-- [[20261225-072424-yeniden-adlandir-onizleme-e458|feat · Önizlemeli yeniden adlandırma]] → [[preview]] · [[lsp]] · [[qa-agile]]
-- [[20261225-070656-etkilesimli-rebase-70c2|feat · Etkileşimli rebase]] → [[merge-conflicts]] · [[source-control]] · [[git-github]]
-- [[20261225-065442-baglam-gostergesi-b955|improve · Bağlam göstergesi]] → [[brain-maintenance]] · [[security-kvkk]] · [[terminal]]
-- [[20261225-065441-pr-paneli-fa25|feat · Pull request paneli]] → [[git-github]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[terminal]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
