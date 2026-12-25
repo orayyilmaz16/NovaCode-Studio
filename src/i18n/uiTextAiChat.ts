@@ -196,6 +196,12 @@ export const AICHAT_TEXT = {
   thEditResetBtn: {
     tr: "Sıfırla", en: "Reset", de: "Zurücksetzen", ru: "Сбросить", ar: "إعادة ضبط", es: "Restablecer", fr: "Réinitialiser", az: "Sıfırla",
   },
+  aipHistory: {
+    tr: "Önceki sürümler", en: "Previous versions", de: "Frühere Versionen", ru: "Предыдущие версии", ar: "النسخ السابقة", es: "Versiones anteriores", fr: "Versions précédentes", az: "Əvvəlki versiyalar",
+  },
+  aipRestore: {
+    tr: "Kutuya geri yükle (kaydetmek sana kalır)", en: "Restore into the box (saving is up to you)", de: "In das Feld zurückladen (Speichern liegt bei dir)", ru: "Вернуть в поле (сохранение за вами)", ar: "استعادة إلى الحقل (الحفظ بيدك)", es: "Restaurar en el cuadro (guardar depende de ti)", fr: "Restaurer dans la zone (l’enregistrement t’appartient)", az: "Xanaya geri yüklə (saxlamaq sənin ixtiyarındadır)",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiChatTextKey = keyof typeof AICHAT_TEXT;

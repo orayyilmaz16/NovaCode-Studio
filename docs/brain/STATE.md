@@ -290,7 +290,7 @@
 | `src/components/Preview.tsx` | 392 |
 | `src/components/ProblemsPanel.tsx` | 104 |
 | `src/components/ProductHost.tsx` | 104 |
-| `src/components/PromptLibrary.tsx` | 151 |
+| `src/components/PromptLibrary.tsx` | 166 |
 | `src/components/PromptParamForm.tsx` | 71 |
 | `src/components/PtyView.tsx` | 333 |
 | `src/components/RailSection.tsx` | 51 |
@@ -480,6 +480,7 @@
 | `src/services/previewKind.ts` | 11 |
 | `src/services/problemAsk.ts` | 26 |
 | `src/services/problems.ts` | 165 |
+| `src/services/promptHistory.ts` | 49 |
 | `src/services/promptLibrary.ts` | 188 |
 | `src/services/ptyBus.ts` | 37 |
 | `src/services/quickOpenQuery.ts` | 20 |
@@ -585,7 +586,7 @@
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 1149 |
-| `src/i18n/uiTextAiChat.ts` | 203 |
+| `src/i18n/uiTextAiChat.ts` | 209 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
@@ -887,6 +888,7 @@
 | `scripts/tests/problem-ask.test.cjs` | 37 |
 | `scripts/tests/product-support.test.cjs` | 83 |
 | `scripts/tests/project-instructions.test.cjs` | 38 |
+| `scripts/tests/prompt-history.test.cjs` | 40 |
 | `scripts/tests/prompt-library.test.cjs` | 106 |
 | `scripts/tests/pty.test.cjs` | 131 |
 | `scripts/tests/quick-open-query.test.cjs` | 51 |
