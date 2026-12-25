@@ -19,6 +19,9 @@ purpose: Sohbette @ ile bağlam anmaları (7. iş yükü G20): @diff, @errors, @
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[docs/brain/actions/ai-assistant|ai-assistant]]
-- **Kardeş notlar:** [[ai-agent-modu]] · [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-ajan-akis]] · [[ai-ajan-guvenligi]] · [[ai-ayar-onizleme-uc]] · [[ai-baglam-kisaltma]] · [[ai-chat]] · [[ai-completion]] · [[ai-dikte-komutlar-baglam]] · [[ai-karar-tek-saglayici]] · [[ai-saglayici-ve-secici]] · [[ai-sohbet-arama-sablon]]
+- **Kardeş notlar:** [[ai-agent-modu]] · [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-ajan-akis]] · [[ai-ajan-guvenligi]] · [[ai-ayar-onizleme-uc]] · [[ai-baglam-kisaltma]] · [[ai-chat]] · [[ai-completion]] · [[ai-dikte-komutlar-baglam]] · [[ai-karar-tek-saglayici]] · [[ai-sablonlar-ve-plan]] · [[ai-saglayici-ve-secici]] · [[ai-sohbet-arama-sablon]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Sorunlar panelinden açıkla / düzelt (G38)
+`ProblemsPanel` satırında (hata ve uyarıda) fareyle üstüne gelince iki düğme çıkar: **açıkla** (sohbet kipi, kodu değiştirmez) ve **düzelt** (ajan kipi). İstem `src/services/problemAsk.ts` ile kurulur: hata iletisi + dosya:satır:sütun + çevresindeki ±3 satır. Gizli dosyalardan (`.env`, anahtar, `.npmrc`, `credentials*`) çevre satırı **alınmaz**; satırlar `maskSecrets` ile maskelenir, iç kod çitleri etkisizleştirilir. Köprü: `askAssistant` (`aiBridge`). Veri yalnız kullanıcının yerel modeline gider. Test: `problem-ask.test.cjs`.

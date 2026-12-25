@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 25.12.2026: 7. iş yükü dilim 4: G38 Sorunlar panelinden açıkla/düzelt. Açık: G12 değişiklik seti kabulü sonraki dilimde. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 3: G20 @-anmaları (diff/errors/selection/klasör), G45 zaten vardı. Açık: yok. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 2: G5, G8, G17, G62 yapıldı (agent-flow). Açık: G12 değişiklik seti kabulü sonraki dilimde. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 1: G3, G7, G10, G11, G13, G16 yapıldı (agent-guard). Açık: G12 değişiklik seti kabulü ve G17 oturum izinleri sonraki dilimde. <!-- alan: ai-assistant -->
@@ -169,5 +170,4 @@ Kurallar:
 - 25.12.2026: 6. iş yükü dilim 18: LSP yeniden adlandırma önizlemesi (F3). Açık: gerçek dil sunucusuyla uçtan uca deneme yapılmadı (mantık/süzgeç testli). <!-- alan: editor-tools -->
 - 25.12.2026: 6. iş yükü dilim 17: etkileşimli rebase (F7). Açık: gerçek Electron e2e yok (gerçek git IPC testi var); çakışmada saklanan geçici ileti dizini otomatik silinmez. <!-- alan: git-github -->
 - 25.12.2026: 6. iş yükü dilim 16: bağlam penceresi göstergesi (F15). Açık: otomatik kısaltma yok (etkin num_ctx bilinemiyor). <!-- alan: ai-assistant -->
-- 25.12.2026: 6. iş yükü dilim 16: GitHub PR paneli (F8, salt okunur). Açık: PR birleştirme/yorum yazma yok (onaylı ayrı iş). <!-- alan: git-github -->
 <!-- durum:end -->

@@ -281,7 +281,7 @@
 | `src/components/PortsPanel.tsx` | 153 |
 | `src/components/PresenceBadge.tsx` | 24 |
 | `src/components/Preview.tsx` | 392 |
-| `src/components/ProblemsPanel.tsx` | 87 |
+| `src/components/ProblemsPanel.tsx` | 104 |
 | `src/components/ProductHost.tsx` | 104 |
 | `src/components/PromptLibrary.tsx` | 151 |
 | `src/components/PromptParamForm.tsx` | 71 |
@@ -463,6 +463,7 @@
 | `src/services/ports.ts` | 28 |
 | `src/services/prettierCore.ts` | 84 |
 | `src/services/previewKind.ts` | 11 |
+| `src/services/problemAsk.ts` | 25 |
 | `src/services/problems.ts` | 165 |
 | `src/services/promptLibrary.ts` | 188 |
 | `src/services/ptyBus.ts` | 37 |
@@ -598,7 +599,7 @@
 | `src/i18n/uiTextRemote.ts` | 180 |
 | `src/i18n/uiTextRemoteIo.ts` | 167 |
 | `src/i18n/uiTextRemoteXfer.ts` | 71 |
-| `src/i18n/uiTextScm.ts` | 753 |
+| `src/i18n/uiTextScm.ts` | 765 |
 | `src/i18n/uiTextShellInt.ts` | 100 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTerm.ts` | 123 |
@@ -852,6 +853,7 @@
 | `scripts/tests/preload.test.cjs` | 131 |
 | `scripts/tests/press-guard.test.cjs` | 25 |
 | `scripts/tests/preview-csp.test.cjs` | 66 |
+| `scripts/tests/problem-ask.test.cjs` | 37 |
 | `scripts/tests/product-support.test.cjs` | 83 |
 | `scripts/tests/project-instructions.test.cjs` | 38 |
 | `scripts/tests/prompt-library.test.cjs` | 106 |
@@ -996,7 +998,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1780 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1784 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 155 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
@@ -1266,6 +1268,7 @@
 | [[ai-completion]] | `docs/brain/details/ai-completion.md` | AI satır içi kod tamamlamanın (hayalet metin) davranışı, ayarları ve ayrıntıları |
 | [[ai-dikte-komutlar-baglam]] | `docs/brain/details/ai-dikte-komutlar-baglam.md` | Yapay zekâ yan özellikleri: dikte, özel komutlar, sohbet bağlamı şeffaflığı ve gizli dosya koruması |
 | [[ai-karar-tek-saglayici]] | `docs/brain/details/ai-karar-tek-saglayici.md` | AI asistanı: tek sağlayıcı, tek model kararının gerekçesi ve sonuçları |
+| [[ai-sablonlar-ve-plan]] | `docs/brain/details/ai-sablonlar-ve-plan.md` | Şablonlar, sohbette arama, komut yöneticisi, proje hafızası ve plan onayı ayrıntıları (ai-assistant'tan taşındı) |
 | [[ai-saglayici-ve-secici]] | `docs/brain/details/ai-saglayici-ve-secici.md` | AI sağlayıcıları ve modeller, Ollama kurulumu, / ve @ seçici, commit mesajı üretimi ve denetim düzeltmeleri ayrıntıları |
 | [[ai-sohbet-arama-sablon]] | `docs/brain/details/ai-sohbet-arama-sablon.md` | Sohbette arama (Ctrl+F), parametreli şablon, iletiden şablon ve şablonu .nova/commands'a yazma ayrıntıları |
 | [[ci-cd-gecmis]] | `docs/brain/details/ci-cd-gecmis.md` | CI/CD aksiyonunun tarihli geçmişi: denetim düzeltmeleri, PR #66 incelemesi, masaüstü derleme güvenilirliği |

@@ -746,6 +746,18 @@ export const SCM_TEXT = {
   'scmRbProb_empty-message': {
     tr: "İletiyi değiştirilen commit'in yeni iletisi boş olamaz.", en: "A reworded commit needs a non-empty message.", de: "Ein umformulierter Commit braucht eine nicht leere Nachricht.", ru: "У изменённого коммита сообщение не может быть пустым.", ar: "يجب ألا تكون رسالة الإيداع المعدّلة فارغة.", es: "Un commit con mensaje cambiado no puede tener mensaje vacío.", fr: "Un commit reformulé ne peut pas avoir un message vide.", az: "Mesajı dəyişən commit-in mesajı boş ola bilməz.",
   },
+  pnlProbExplain: {
+    tr: "Yapay zekâ ile açıkla", en: "Explain with AI", de: "Mit KI erklären", ru: "Объяснить с помощью ИИ", ar: "اشرح بالذكاء الاصطناعي", es: "Explicar con IA", fr: "Expliquer avec l’IA", az: "Süni intellektlə izah et",
+  },
+  pnlProbFix: {
+    tr: "Yapay zekâ ile düzelt (ajan)", en: "Fix with AI (agent)", de: "Mit KI beheben (Agent)", ru: "Исправить с помощью ИИ (агент)", ar: "أصلح بالذكاء الاصطناعي (وكيل)", es: "Corregir con IA (agente)", fr: "Corriger avec l’IA (agent)", az: "Süni intellektlə düzəlt (agent)",
+  },
+  pnlProbExplainPrompt: {
+    tr: "Bu editör hatasını kısaca açıkla: neden oluşuyor ve nasıl düzeltilir? Kodu değiştirme.", en: "Briefly explain this editor error: why does it happen and how can it be fixed? Do not change the code.", de: "Erkläre diesen Editorfehler kurz: Warum tritt er auf und wie wird er behoben? Ändere den Code nicht.", ru: "Кратко объясните эту ошибку редактора: почему она возникает и как её исправить? Не меняйте код.", ar: "اشرح باختصار خطأ المحرر هذا: لماذا يحدث وكيف يُصلَح؟ لا تغيّر الشيفرة.", es: "Explica brevemente este error del editor: ¿por qué ocurre y cómo se corrige? No cambies el código.", fr: "Explique brièvement cette erreur de l’éditeur : pourquoi elle survient et comment la corriger ? Ne modifie pas le code.", az: "Bu redaktor xətasını qısaca izah et: niyə baş verir və necə düzəldilir? Kodu dəyişmə.",
+  },
+  pnlProbFixPrompt: {
+    tr: "Bu editör hatasını düzelt. Yalnız gerekli satırları değiştir, sonra hatanın gittiğini kontrol et.", en: "Fix this editor error. Change only the necessary lines, then check that the error is gone.", de: "Behebe diesen Editorfehler. Ändere nur die nötigen Zeilen und prüfe danach, ob der Fehler weg ist.", ru: "Исправьте эту ошибку редактора. Меняйте только нужные строки, затем проверьте, что ошибка исчезла.", ar: "أصلح خطأ المحرر هذا. غيّر الأسطر اللازمة فقط ثم تحقق من زوال الخطأ.", es: "Corrige este error del editor. Cambia solo las líneas necesarias y comprueba que el error desaparece.", fr: "Corrige cette erreur de l’éditeur. Ne modifie que les lignes nécessaires puis vérifie que l’erreur a disparu.", az: "Bu redaktor xətasını düzəlt. Yalnız lazımi sətirləri dəyiş, sonra xətanın getdiyini yoxla.",
+  },
 } satisfies Record<string, Dict>;
 
 export type ScmTextKey = keyof typeof SCM_TEXT;
