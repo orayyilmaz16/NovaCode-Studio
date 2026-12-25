@@ -45,6 +45,8 @@ import { ThemeGallery } from './ThemeGallery';
 import { WorkspaceSettingsIo } from './WorkspaceSettingsIo';
 import { OllamaManager } from './OllamaManager';
 import { UsageStatsPanel } from './UsageStatsPanel';
+import { analyzeCrash } from '../services/crashAsk';
+import '../i18n/uiTextAi';
 import { exportDiff } from '../services/settingsDiff';
 import { peekSettingsTarget, clearSettingsTarget, SETTINGS_GOTO_EVENT } from '../services/settingsNav';
 import { buildIndex, searchIndex, tokenize, highlightRanges } from '../services/settingsSearch';
@@ -483,6 +485,7 @@ const CrashLog: React.FC = () => {
   const api = window.electronAPI?.crashlog;
   const [count, setCount] = useState<number | null>(null);
   const [note, setNote] = useState('');
+  const [ana, setAna] = useState<{ busy: boolean; text?: string; err?: string }>({ busy: false });
   const refresh = React.useCallback(() => { void api?.count().then(setCount).catch(() => setCount(null)); }, [api]);
   useEffect(refresh, [refresh]);
   if (!api) return null;
@@ -490,6 +493,12 @@ const CrashLog: React.FC = () => {
     const text = await api.text();
     if (!text) return;
     try { await navigator.clipboard.writeText(text); setNote(t('aboutCrashCopied')); } catch { setNote(''); }
+  };
+  const analyze = async () => {
+    setAna({ busy: true });
+    const r = await analyzeCrash(await api.text());
+    if (r.ok) setAna({ busy: false, text: r.text });
+    else setAna({ busy: false, err: t(r.error === 'no-model' ? 'aiExplainNoModel' : r.error === 'empty' ? 'aiExplainEmpty' : 'aiExplainFailed') });
   };
   const clear = async () => {
     if (!(await confirm(t('aboutCrashClearConfirm'), { danger: true }))) return;
@@ -510,12 +519,14 @@ const CrashLog: React.FC = () => {
           <ClipboardCopy size={14} />
           {t('aboutCrashCopy')}
         </button>
+        <button onClick={() => void analyze()} disabled={!count || ana.busy} className={btn} data-crash-analyze>{ana.busy ? t('aboutCrashBusy') : t('aboutCrashAnalyze')}</button>
         <button onClick={() => void clear()} disabled={!count} className={btn}>
           <Trash2 size={14} />
           {t('aboutCrashClear')}
         </button>
         {note && <span role="status" className="text-[12px] text-emerald-400">{note}</span>}
       </div>
+      {(ana.text || ana.err) && <div role="status" data-crash-result className="rounded border border-zinc-800 p-2.5 text-[12.5px] whitespace-pre-wrap break-words select-text max-w-[560px] ">{ana.err ? <span className="text-amber-200/90">{ana.err}</span> : ana.text}<p className="mt-2 text-[11px] text-zinc-500">{t('aboutCrashPrivacy')}</p></div>}
       {dialog}
     </section>
   );
