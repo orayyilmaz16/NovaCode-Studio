@@ -1004,6 +1004,33 @@ export const AI_TEXT = {
   aiTplDeps: {
     tr: "Bağımlılık incele: güncelleme önerisi, hiçbir şey kurmaz (ajan)", en: "Review dependencies: suggestions only, installs nothing (agent)", de: "Abhängigkeiten prüfen: nur Vorschläge, installiert nichts (Agent)", ru: "Проверить зависимости: только советы, ничего не ставит (агент)", ar: "مراجعة الاعتماديات: اقتراحات فقط، لا يثبّت شيئًا (وكيل)", es: "Revisar dependencias: solo sugerencias, no instala nada (agente)", fr: "Examiner les dépendances : suggestions seulement, n’installe rien (agent)", az: "Asılılıqları yoxla: yalnız təkliflər, heç nə qurmur (agent)",
   },
+  aiPlanAdd: {
+    tr: "Adım ekle…", en: "Add a step…", de: "Schritt hinzufügen…", ru: "Добавить шаг…", ar: "أضف خطوة…", es: "Añadir paso…", fr: "Ajouter une étape…", az: "Addım əlavə et…",
+  },
+  aiPlanRemove: {
+    tr: "Adımı sil", en: "Remove step", de: "Schritt entfernen", ru: "Удалить шаг", ar: "احذف الخطوة", es: "Quitar paso", fr: "Supprimer l’étape", az: "Addımı sil",
+  },
+  aiPlanUp: {
+    tr: "Yukarı taşı", en: "Move up", de: "Nach oben", ru: "Выше", ar: "انقل لأعلى", es: "Subir", fr: "Monter", az: "Yuxarı",
+  },
+  aiPlanDown: {
+    tr: "Aşağı taşı", en: "Move down", de: "Nach unten", ru: "Ниже", ar: "انقل لأسفل", es: "Bajar", fr: "Descendre", az: "Aşağı",
+  },
+  aiPlanTodo: {
+    tr: "yapılacak", en: "to do", de: "offen", ru: "к выполнению", ar: "للتنفيذ", es: "pendiente", fr: "à faire", az: "gözləyir",
+  },
+  aiPlanDoing: {
+    tr: "sürüyor", en: "in progress", de: "läuft", ru: "выполняется", ar: "قيد التنفيذ", es: "en curso", fr: "en cours", az: "davam edir",
+  },
+  aiPlanDone: {
+    tr: "bitti", en: "done", de: "fertig", ru: "готово", ar: "تم", es: "hecho", fr: "terminé", az: "bitdi",
+  },
+  aiPlanBlocked: {
+    tr: "engelli", en: "blocked", de: "blockiert", ru: "заблокировано", ar: "متعذّر", es: "bloqueado", fr: "bloqué", az: "bloklanıb",
+  },
+  aiPlanSkipped: {
+    tr: "atlandı", en: "skipped", de: "übersprungen", ru: "пропущено", ar: "تم التخطي", es: "omitido", fr: "ignoré", az: "keçildi",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

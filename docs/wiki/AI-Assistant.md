@@ -152,3 +152,6 @@ Select code in the editor and right-click: **AI: explain this / simplify / revie
 
 ## Task templates
 With a folder open, type `/task-fix`, `/task-test`, `/task-refactor`, `/task-docs` or `/task-deps` (optionally followed by details). The agent gets a ready brief and verifies with your project's own commands; `/task-deps` only reviews and installs nothing. Write your own templates in `.nova/commands/`.
+
+## Task board
+The plan from `/plan` is now a live board: add, remove and reorder steps before applying. While the agent works, each step shows as to do, in progress, done or blocked.

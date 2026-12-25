@@ -904,7 +904,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
             <h2 className="text-[20px] font-semibold text-zinc-300 text-center">{llm ? (ghName ? t('agentWinCookName').replace('{n}', ghName) : t('agentWinCook')) : t('aiEmptyTitle')}</h2>
           </div>
         )}
-        {session?.messages.map((m) =>
+        {session?.messages.map((m, mi, allMsgs) =>
           m.role === 'user' ? (
             <div key={m.id} data-msg-id={m.id} className="ai-msg group/msg relative flex justify-end items-start gap-1 min-w-0">
               <SaveAsTemplate text={m.text} hasWorkspace={hasWorkspace} btnClass="mt-1" />
@@ -921,7 +921,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
                 {m.text ? <MessageText text={m.text} /> : m.streaming && !m.approvals?.some((a) => !a.decided) ? (
                   <span className="flex items-center gap-1.5 text-zinc-500"><Loader2 size={12} className="animate-spin" />{t('aiThinking')}</span>
                 ) : null}
-                {m.plan && m.text && !m.streaming && <PlanApproval text={m.text} busy={busy} onApply={(p) => void send(p)} />}
+                {m.plan && m.text && !m.streaming && <PlanApproval text={m.text} busy={busy} followText={allMsgs.slice(mi + 1).filter((x) => x.role === 'assistant').map((x) => x.text).join('\n')} onApply={(p) => void send(p)} />}
                 {m.tools && m.tools.length > 0 && <div className="mt-2 mb-1 space-y-1">{m.tools.map((c) => <ToolRow key={c.id} c={c} />)}</div>}
                 {m.tools && m.tools.length > 0 && <AgentSummary tools={m.tools} rootPath={rootPath} onOpenFile={onOpenFile} />}
                 {!busy && m.followups && m.followups.length > 0 && m.id === session?.messages[session.messages.length - 1]?.id && (
