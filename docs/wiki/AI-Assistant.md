@@ -176,3 +176,6 @@ Hover one of your messages and click the pencil: the chat is cut back to just be
 
 ## Bookmarks in a chat
 Click the bookmark icon on any message to mark it. A bookmark list appears in the chat header; click an entry to jump to that message. Bookmarks stay on this device.
+
+## Prompt template history
+When you edit a saved prompt template, the old text is kept (up to 10 versions). Open "Previous versions" while editing and click one to put it back in the box; saving is up to you. Deleting a template deletes its history.

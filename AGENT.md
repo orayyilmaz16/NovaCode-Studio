@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 25.12.2026: 7. iş yükü dilim 25: G78 istem sürümleme (kısmi). Açık: özel yönerge (persona) ve klasör komutları için geçmiş yok. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 24: G47 yer imleri. Açık: bölüm başlığı içindekiler yok; arayüzde elle denenmedi. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 23: G41 iletiyi düzenle. Açık: görseller taşınmaz; dallar arası ağaç/geçiş yok (G40). <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 22: G44 sesli okuma. Açık: hız/ses seçimi yok; ses listesi geç yüklenebilir; gerçek cihazda elle denenmedi. <!-- alan: ai-assistant -->
@@ -169,5 +170,4 @@ Kurallar:
 - 25.12.2026: 7. iş yükü dilim 18: G43 sohbet JSON dışa/içe aktarma. Açık: içe aktarma yalnız JSON (Markdown değil); maskeleme sezgisel. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 17: G15 enjeksiyon uyarısı. Açık: yalnız bilinen EN/TR kalıplar; kirli işareti tüm çalıştırma boyunca kalır (çağrı bazlı ayrım yok). <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 16: G31 satır içi düzenleme. Açık: fark kartta, Monaco satır içi fark değil; gerçek Ollama ile elle denenmedi. <!-- alan: ai-assistant -->
-- 25.12.2026: 7. iş yükü dilim 15: G1 görev panosu (kısmi). Açık: adıma tıklayınca dosya/komut çıktısına gitme; yalnız /plan adımları izlenir. <!-- alan: ai-assistant -->
 <!-- durum:end -->

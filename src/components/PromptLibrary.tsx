@@ -6,6 +6,7 @@ import '../i18n/uiTextAiChat';
 import { useConfirm } from './ConfirmDialog';
 import { COMMAND_ERR_KEY, writeCommand, type CommandItem } from '../services/commandFile';
 import { FolderCommands } from './FolderCommands';
+import { dropHistory, loadHistory, pushVersion, storeHistory, versionsOf, type PromptHistory } from '../services/promptHistory';
 import '../i18n/uiTextAiPreview';
 import {
   exportPrompts, importPrompts, newPromptId, removePrompt, setPrompts, slugName, upsertPrompt, usePrompts, MAX_TEXT, type PromptError,
@@ -31,6 +32,7 @@ export function PromptLibrary({ input, onUse, btnClass, hasWorkspace }: Props) {
   const { confirm, dialog, pending } = useConfirm();
   const [open, setOpen] = useState(false);
   const [editId, setEditId] = useState<string | undefined>();
+  const [hist, setHist] = useState<PromptHistory>(() => loadHistory());
   const [folderEdit, setFolderEdit] = useState<string | null>(null); // klasördeki komut düzenleniyor (ad sabit)
   const [name, setName] = useState('');
   const [text, setText] = useState('');
@@ -52,6 +54,8 @@ export function PromptLibrary({ input, onUse, btnClass, hasWorkspace }: Props) {
     if (folderEdit) { void saveFolderEdit(); return; }
     const r = upsertPrompt(list, { id: editId, name, text }, Date.now(), newPromptId);
     if (!r.ok) { setMsg({ ok: false, text: t(ERR[r.error]) }); return; }
+    const prev = editId ? list.find((x) => x.id === editId) : undefined;
+    if (prev && prev.text !== r.item.text) { const h = pushVersion(loadHistory(), prev.id, prev.text, Date.now()); storeHistory(h); setHist(h); } // eski sürüm saklanır (G78)
     setPrompts(r.list);
     setMsg(null);
     clear();
@@ -72,6 +76,7 @@ export function PromptLibrary({ input, onUse, btnClass, hasWorkspace }: Props) {
   const del = async (id: string, n: string) => {
     if (!(await confirm(t('axDeleteConfirm').replace('{name}', n), { danger: true }))) return;
     setPrompts(removePrompt(list, id));
+    { const h = dropHistory(loadHistory(), id); storeHistory(h); setHist(h); } // silinen şablonun geçmişi de silinir
     if (editId === id) clear();
   };
   // Şablonu çalışma klasörüne .nova/commands/<ad>.md olarak yazar (ana süreç doğrular; var olan dosya için onay sorulur)
@@ -133,6 +138,16 @@ export function PromptLibrary({ input, onUse, btnClass, hasWorkspace }: Props) {
             <input value={name} readOnly={!!folderEdit} onChange={(e) => { setName(e.target.value); setMsg(null); }} maxLength={64} spellCheck={false} placeholder={t('axName')} aria-label={t('axName')} className={`${field} h-7`} />
             {name.trim() && slugName(name) !== name.trim() && <div className="text-[11px] text-zinc-500 font-mono">/{slugName(name) || '…'}</div>}
             <textarea value={text} onChange={(e) => { setText(e.target.value); setMsg(null); }} maxLength={MAX_TEXT} rows={4} spellCheck={false} placeholder={t('axBody')} aria-label={t('axBody')} className={`${field} py-1.5 resize-y min-h-16 max-h-48 leading-snug`} />
+            {editId && versionsOf(hist, editId).length > 0 && (
+              <details data-prompt-history className="text-[11.5px] text-zinc-400">
+                <summary className="cursor-pointer select-none">{t('aipHistory')} ({versionsOf(hist, editId).length})</summary>
+                <ul className="mt-1 space-y-0.5">
+                  {versionsOf(hist, editId).map((v) => (
+                    <li key={v.at}><button type="button" onClick={() => { setText(v.text); setMsg(null); }} title={`${t('aipRestore')}\n\n${v.text.slice(0, 300)}`} className="w-full text-start truncate hover:text-zinc-200"><span className="text-zinc-500">{new Date(v.at).toLocaleString()} · </span>{v.text.replace(/\s+/g, ' ').slice(0, 60)}</button></li>
+                  ))}
+                </ul>
+              </details>
+            )}
             <p className="text-[11px] text-zinc-500 leading-snug">{t('axVars')}</p>
             <p className="text-[11px] text-zinc-500 leading-snug">{t('aixVarsParams')}</p>
             <p className="text-[11px] text-zinc-500 leading-snug">{t('aipVarsTypes')}</p>

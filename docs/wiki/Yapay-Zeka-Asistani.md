@@ -176,3 +176,6 @@ Biten yanıtın altındaki hoparlör düğmesini kullan. Yalnız cihazının ken
 
 ## Sohbet yer imleri
 Herhangi bir iletideki yer imi simgesine tıklayıp işaretle. Sohbet başlığında bir yer imi listesi çıkar; birine tıklayınca o iletiye gidilir. Yer imleri bu cihazda kalır.
+
+## İstem şablonu geçmişi
+Kayıtlı bir istem şablonunu düzenleyince eski metin saklanır (en çok 10 sürüm). Düzenlerken "Önceki sürümler"i açıp birine tıklarsan metin kutuya geri gelir; kaydetmek sana kalır. Şablonu silersen geçmişi de silinir.
