@@ -674,6 +674,78 @@ export const SCM_TEXT = {
   scmPrFiles: {
     tr: "{f} dosya · +{a} −{d}", en: "{f} files · +{a} −{d}", de: "{f} Dateien · +{a} −{d}", ru: "{f} файлов · +{a} −{d}", ar: "{f} ملف · +{a} −{d}", es: "{f} archivos · +{a} −{d}", fr: "{f} fichiers · +{a} −{d}", az: "{f} fayl · +{a} −{d}",
   },
+  scmRbTitle: {
+    tr: "Etkileşimli rebase", en: "Interactive rebase", de: "Interaktives Rebase", ru: "Интерактивный rebase", ar: "إعادة التأسيس التفاعلية", es: "Rebase interactivo", fr: "Rebase interactif", az: "İnteraktiv rebase",
+  },
+  scmRbCount: {
+    tr: "Son kaç commit?", en: "How many recent commits?", de: "Wie viele letzte Commits?", ru: "Сколько последних коммитов?", ar: "كم عدد آخر الإيداعات؟", es: "¿Cuántos commits recientes?", fr: "Combien de commits récents ?", az: "Son neçə commit?",
+  },
+  scmRbLoad: {
+    tr: "Yükle", en: "Load", de: "Laden", ru: "Загрузить", ar: "تحميل", es: "Cargar", fr: "Charger", az: "Yüklə",
+  },
+  scmRbHint: {
+    tr: "Eskiden yeniye sıralı. Eylemi seç, ▲▼ ile sırayı değiştir.", en: "Oldest to newest. Pick an action and reorder with ▲▼.", de: "Von alt nach neu. Aktion wählen, mit ▲▼ umsortieren.", ru: "От старых к новым. Выберите действие, меняйте порядок ▲▼.", ar: "من الأقدم إلى الأحدث. اختر الإجراء وغيّر الترتيب بـ ▲▼.", es: "De antiguo a nuevo. Elige la acción y reordena con ▲▼.", fr: "Du plus ancien au plus récent. Choisis l’action et réordonne avec ▲▼.", az: "Köhnədən yeniyə. Əməliyyatı seç, ▲▼ ilə sıranı dəyiş.",
+  },
+  scmRbApply: {
+    tr: "Uygula", en: "Apply", de: "Anwenden", ru: "Применить", ar: "تطبيق", es: "Aplicar", fr: "Appliquer", az: "Tətbiq et",
+  },
+  scmRbUp: {
+    tr: "Yukarı (daha eski)", en: "Move up (older)", de: "Nach oben (älter)", ru: "Выше (старее)", ar: "للأعلى (أقدم)", es: "Subir (más antiguo)", fr: "Monter (plus ancien)", az: "Yuxarı (daha köhnə)",
+  },
+  scmRbDown: {
+    tr: "Aşağı (daha yeni)", en: "Move down (newer)", de: "Nach unten (neuer)", ru: "Ниже (новее)", ar: "للأسفل (أحدث)", es: "Bajar (más nuevo)", fr: "Descendre (plus récent)", az: "Aşağı (daha yeni)",
+  },
+  scmRbMsg: {
+    tr: "Yeni commit iletisi", en: "New commit message", de: "Neue Commit-Nachricht", ru: "Новое сообщение коммита", ar: "رسالة الإيداع الجديدة", es: "Nuevo mensaje de commit", fr: "Nouveau message de commit", az: "Yeni commit mesajı",
+  },
+  scmRbAct_pick: {
+    tr: "Olduğu gibi", en: "Keep", de: "Behalten", ru: "Оставить", ar: "إبقاء", es: "Mantener", fr: "Garder", az: "Olduğu kimi",
+  },
+  scmRbAct_reword: {
+    tr: "İletiyi değiştir", en: "Reword", de: "Umformulieren", ru: "Изменить сообщение", ar: "تعديل الرسالة", es: "Cambiar mensaje", fr: "Reformuler", az: "Mesajı dəyiş",
+  },
+  scmRbAct_squash: {
+    tr: "Öncekiyle birleştir (iletiler birleşir)", en: "Squash into previous (messages combined)", de: "Mit vorherigem zusammenführen (Nachrichten kombiniert)", ru: "Объединить с предыдущим (сообщения объединяются)", ar: "دمج مع السابق (تُدمج الرسائل)", es: "Combinar con el anterior (mensajes unidos)", fr: "Fusionner avec le précédent (messages combinés)", az: "Əvvəlkiylə birləşdir (mesajlar birləşir)",
+  },
+  scmRbAct_fixup: {
+    tr: "Öncekiyle birleştir (iletiyi at)", en: "Fixup into previous (drop message)", de: "Mit vorherigem zusammenführen (Nachricht verwerfen)", ru: "Объединить с предыдущим (без сообщения)", ar: "دمج مع السابق (تجاهل الرسالة)", es: "Combinar con el anterior (sin mensaje)", fr: "Fusionner avec le précédent (sans message)", az: "Əvvəlkiylə birləşdir (mesajı at)",
+  },
+  scmRbAct_drop: {
+    tr: "Sil (commit'i at)", en: "Drop commit", de: "Commit verwerfen", ru: "Удалить коммит", ar: "حذف الإيداع", es: "Descartar commit", fr: "Supprimer le commit", az: "Commit-i at",
+  },
+  scmRbConfirm: {
+    tr: "Commit geçmişi yeniden yazılacak. Önce \"nova-backup/...\" yedek dalı açılır; sorun olursa `git reset --hard <yedek dal>` ya da `git reflog` ile dönebilirsin.", en: "Commit history will be rewritten. A \"nova-backup/...\" branch is created first; if something goes wrong use `git reset --hard <backup branch>` or `git reflog`.", de: "Der Commit-Verlauf wird neu geschrieben. Zuerst wird ein Branch „nova-backup/...“ angelegt; bei Problemen `git reset --hard <Backup-Branch>` oder `git reflog` nutzen.", ru: "История коммитов будет переписана. Сначала создаётся ветка «nova-backup/...»; при проблемах используйте `git reset --hard <резервная ветка>` или `git reflog`.", ar: "سيُعاد كتابة سجل الإيداعات. يُنشأ أولًا فرع «nova-backup/...»؛ عند حدوث مشكلة استخدم `git reset --hard <الفرع الاحتياطي>` أو `git reflog`.", es: "Se reescribirá el historial. Primero se crea la rama «nova-backup/...»; si algo falla usa `git reset --hard <rama de respaldo>` o `git reflog`.", fr: "L’historique sera réécrit. Une branche « nova-backup/... » est créée d’abord ; en cas de souci, utilise `git reset --hard <branche de sauvegarde>` ou `git reflog`.", az: "Commit tarixçəsi yenidən yazılacaq. Əvvəl «nova-backup/...» ehtiyat budağı yaradılır; problem olsa `git reset --hard <ehtiyat budaq>` və ya `git reflog` işlət.",
+  },
+  scmRbPushed: {
+    tr: "Bazı commit'ler zaten yayınlanmış: yeniden yazmak sonra zorla itme gerektirir ve başkalarını etkileyebilir.", en: "Some commits are already pushed: rewriting them needs a force push later and may affect others.", de: "Einige Commits sind bereits gepusht: Umschreiben erfordert später einen Force-Push und kann andere betreffen.", ru: "Некоторые коммиты уже отправлены: переписывание потребует force push и может затронуть других.", ar: "بعض الإيداعات مدفوعة بالفعل: إعادة كتابتها تتطلب دفعًا قسريًا لاحقًا وقد تؤثر على الآخرين.", es: "Algunos commits ya están publicados: reescribirlos requiere un force push y puede afectar a otros.", fr: "Certains commits sont déjà poussés : les réécrire demandera un force push et peut gêner d’autres personnes.", az: "Bəzi commit-lər artıq göndərilib: yenidən yazmaq sonra force push tələb edir və başqalarına təsir edə bilər.",
+  },
+  scmRbDone: {
+    tr: "Rebase tamamlandı. Yedek dal: {b}", en: "Rebase finished. Backup branch: {b}", de: "Rebase abgeschlossen. Backup-Branch: {b}", ru: "Rebase завершён. Резервная ветка: {b}", ar: "اكتملت إعادة التأسيس. الفرع الاحتياطي: {b}", es: "Rebase terminado. Rama de respaldo: {b}", fr: "Rebase terminé. Branche de sauvegarde : {b}", az: "Rebase tamamlandı. Ehtiyat budaq: {b}",
+  },
+  scmRbConflict: {
+    tr: "Rebase çakışmada durdu. Çakışma çözücüyle sürdür ya da iptal et. Yedek dal: {b}", en: "Rebase stopped on a conflict. Continue or abort with the conflict resolver. Backup branch: {b}", de: "Rebase wegen Konflikt gestoppt. Mit dem Konfliktlöser fortsetzen oder abbrechen. Backup-Branch: {b}", ru: "Rebase остановлен из-за конфликта. Продолжите или отмените в разрешении конфликтов. Резервная ветка: {b}", ar: "توقفت إعادة التأسيس بسبب تعارض. تابع أو ألغِ عبر أداة حل التعارضات. الفرع الاحتياطي: {b}", es: "El rebase se detuvo por un conflicto. Continúa o cancela con el resolutor de conflictos. Rama de respaldo: {b}", fr: "Rebase arrêté sur un conflit. Continue ou annule avec le résolveur de conflits. Branche de sauvegarde : {b}", az: "Rebase konfliktdə dayandı. Konflikt həlledicisi ilə davam et və ya ləğv et. Ehtiyat budaq: {b}",
+  },
+  scmRbFail: {
+    tr: "Rebase uygulanamadı.", en: "Rebase could not be applied.", de: "Rebase konnte nicht angewendet werden.", ru: "Не удалось применить rebase.", ar: "تعذّر تطبيق إعادة التأسيس.", es: "No se pudo aplicar el rebase.", fr: "Le rebase n’a pas pu être appliqué.", az: "Rebase tətbiq edilmədi.",
+  },
+  scmRbDirty: {
+    tr: "Önce değişiklikleri commit et ya da stash'le (temiz ağaç gerekir).", en: "Commit or stash your changes first (a clean tree is required).", de: "Änderungen zuerst committen oder stashen (sauberer Arbeitsbaum nötig).", ru: "Сначала закоммитьте или спрячьте изменения (нужно чистое дерево).", ar: "أودِع تغييراتك أو خبّئها أولًا (يلزم شجرة نظيفة).", es: "Primero haz commit o stash de tus cambios (se requiere árbol limpio).", fr: "Commite ou mets d’abord tes changements de côté (arbre propre requis).", az: "Əvvəl dəyişiklikləri commit et və ya stash et (təmiz ağac lazımdır).",
+  },
+  scmRbBusy: {
+    tr: "Devam eden bir git işlemi var; önce onu bitir ya da iptal et.", en: "A git operation is in progress; finish or abort it first.", de: "Eine Git-Operation läuft; zuerst beenden oder abbrechen.", ru: "Выполняется операция git; сначала завершите или отмените её.", ar: "هناك عملية git جارية؛ أنهِها أو ألغِها أولًا.", es: "Hay una operación de git en curso; termínala o cancélala primero.", fr: "Une opération git est en cours ; termine-la ou annule-la d’abord.", az: "Davam edən git əməliyyatı var; əvvəl onu bitir və ya ləğv et.",
+  },
+  scmRbBad: {
+    tr: "Bu aralıkta yeniden yazılamaz (birleştirme commit'i, kök commit ya da yetersiz commit).", en: "This range cannot be rewritten (merge commit, root commit or too few commits).", de: "Dieser Bereich kann nicht umgeschrieben werden (Merge-Commit, Root-Commit oder zu wenige Commits).", ru: "Этот диапазон нельзя переписать (merge-коммит, корневой коммит или слишком мало коммитов).", ar: "لا يمكن إعادة كتابة هذا النطاق (إيداع دمج أو إيداع جذر أو إيداعات قليلة).", es: "Este rango no se puede reescribir (commit de merge, commit raíz o pocos commits).", fr: "Cette plage ne peut pas être réécrite (commit de fusion, commit racine ou trop peu de commits).", az: "Bu aralıq yenidən yazıla bilməz (merge commit, kök commit və ya az commit).",
+  },
+  'scmRbProb_nothing-left': {
+    tr: "En az bir commit kalmalı.", en: "At least one commit must remain.", de: "Mindestens ein Commit muss bleiben.", ru: "Должен остаться хотя бы один коммит.", ar: "يجب أن يبقى إيداع واحد على الأقل.", es: "Debe quedar al menos un commit.", fr: "Au moins un commit doit rester.", az: "Ən azı bir commit qalmalıdır.",
+  },
+  'scmRbProb_first-cannot-squash': {
+    tr: "İlk commit başkasıyla birleştirilemez (birleşecek önceki commit yok).", en: "The first commit cannot be squashed (there is no earlier commit to merge into).", de: "Der erste Commit kann nicht zusammengeführt werden (kein früherer Commit).", ru: "Первый коммит нельзя объединить (нет предыдущего).", ar: "لا يمكن دمج الإيداع الأول (لا يوجد إيداع سابق).", es: "El primer commit no se puede combinar (no hay uno anterior).", fr: "Le premier commit ne peut pas être fusionné (aucun commit précédent).", az: "İlk commit birləşdirilə bilməz (əvvəlki commit yoxdur).",
+  },
+  'scmRbProb_empty-message': {
+    tr: "İletiyi değiştirilen commit'in yeni iletisi boş olamaz.", en: "A reworded commit needs a non-empty message.", de: "Ein umformulierter Commit braucht eine nicht leere Nachricht.", ru: "У изменённого коммита сообщение не может быть пустым.", ar: "يجب ألا تكون رسالة الإيداع المعدّلة فارغة.", es: "Un commit con mensaje cambiado no puede tener mensaje vacío.", fr: "Un commit reformulé ne peut pas avoir un message vide.", az: "Mesajı dəyişən commit-in mesajı boş ola bilməz.",
+  },
 } satisfies Record<string, Dict>;
 
 export type ScmTextKey = keyof typeof SCM_TEXT;

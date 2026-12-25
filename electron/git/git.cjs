@@ -934,6 +934,73 @@ function register({ runGit, github, isValidPath }) {
     return runGit(['worktree', 'remove', '--', chk.path], repoPath);
   }));
 
+  // ---- Etkileşimli rebase: son N commit'i sırala / birleştir (squash, fixup) / ileti değiştir (reword) / bırak (drop) ----
+  // Güvenlik: yalnız yerel dal, temiz çalışma ağacı, devam eden işlem yok, birleştirme commit'i yok; işlemden önce yedek dal (nova-backup/...) açılır.
+  // Çakışmada rebase yarıda kalır (çakışma çözücü sürdürür/iptal eder); zorla itme bu IPC'de yoktur. Düzenleyici git yapılandırmasıyla (`cp`) verilir, kabuk dizesine kullanıcı verisi girmez.
+  const rb = require('./rebase.cjs');
+  const rbState = async (repoPath) => {
+    const branch = (await runGit(['branch', '--show-current'], repoPath)).stdout.trim();
+    const dirty = (await runGit(['status', '--porcelain', '--untracked-files=no'], repoPath)).stdout.trim() !== '';
+    let busy = false;
+    for (const n of ['rebase-merge', 'rebase-apply', 'MERGE_HEAD', 'CHERRY_PICK_HEAD', 'REVERT_HEAD']) {
+      const p = (await runGit(['rev-parse', '--git-path', n], repoPath)).stdout.trim();
+      if (p && fs.existsSync(path.resolve(repoPath, p))) { busy = true; break; }
+    }
+    return { branch, dirty, busy };
+  };
+  const rbWindow = async (repoPath, count) => {
+    if (!Number.isInteger(count) || count < 2 || count > rb.MAX_COMMITS) return { error: 'invalid-count' };
+    const merges = await runGit(['log', '-n', String(count), '--merges', '--format=%H'], repoPath);
+    if (merges.success && merges.stdout.trim()) return { error: 'has-merges' };
+    const log = await runGit(['log', '-n', String(count), '--format=%H%x1f%s'], repoPath);
+    const commits = log.success ? rb.parseLog(log.stdout) : [];
+    if (commits.length < count) return { error: 'too-few-commits' };
+    if (!(await runGit(['rev-parse', '--verify', '-q', `${commits[commits.length - 1].hash}^`], repoPath)).success) return { error: 'root-commit' };
+    return { commits };
+  };
+  ipcMain.handle('git:rebaseList', guard(async (repoPath, count) => {
+    const w = await rbWindow(repoPath, count);
+    if (w.error) return bad(w.error);
+    const st = await rbState(repoPath);
+    const local = await runGit(['rev-list', '@{u}..HEAD'], repoPath);
+    const localSet = new Set(local.success ? local.stdout.split('\n').map((x) => x.trim()).filter(Boolean) : []);
+    const hasUpstream = local.success;
+    return { success: true, branch: st.branch, dirty: st.dirty, busy: st.busy, hasUpstream, commits: w.commits.map((c) => ({ hash: c.hash, short: c.hash.slice(0, 7), subject: c.subject, pushed: hasUpstream && !localSet.has(c.hash) })) };
+  }));
+  ipcMain.handle('git:rebaseRun', guard(async (repoPath, plan) => {
+    if (!Array.isArray(plan) || plan.length < 2 || plan.length > rb.MAX_COMMITS) return bad('invalid-plan');
+    const st = await rbState(repoPath);
+    if (st.busy) return bad('operation-in-progress');
+    if (!st.branch) return bad('detached');
+    if (st.dirty) return bad('dirty-tree');
+    const w = await rbWindow(repoPath, plan.length);
+    if (w.error) return bad(w.error);
+    const chk = rb.validatePlan(plan, w.commits.map((c) => c.hash));
+    if (!chk.ok) return bad(chk.reason);
+    // Aynı saniyede ikinci işlem aynı adı üretebilir: ad doluysa -2, -3... eklenir
+    const stem = rb.backupName(st.branch, new Date());
+    let backup = '';
+    for (let n = 1; n <= 9 && !backup; n++) {
+      const name = n === 1 ? stem : `${stem}-${n}`;
+      if (!(await branchOk(repoPath, name))) return bad('invalid-branch');
+      if ((await runGit(['branch', name, 'HEAD'], repoPath)).success) backup = name;
+    }
+    if (!backup) return bad('backup-failed');
+    const dir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'nova-rebase-'));
+    const msgFiles = new Map();
+    for (const p of plan) { if (typeof p.message === 'string' && p.message.trim()) { const f = path.join(dir, `m-${msgFiles.size}.txt`); await fs.promises.writeFile(f, p.message.replace(/\r\n?/g, '\n').trimEnd() + '\n', 'utf8'); msgFiles.set(p.hash, f); } }
+    const todo = path.join(dir, 'todo.txt');
+    await fs.promises.writeFile(todo, rb.buildTodo(plan, (h) => msgFiles.get(h) || null), 'utf8');
+    const base = `${w.commits[w.commits.length - 1].hash}^`;
+    const fwd = (p) => p.split('\\').join('/');
+    const res = await runGit(['-c', `sequence.editor=cp "${fwd(todo)}"`, '-c', 'core.editor=true', 'rebase', '-i', base], repoPath, { timeout: 300000 });
+    const after = await rbState(repoPath);
+    if (res.success) { void fs.promises.rm(dir, { recursive: true, force: true }).catch(() => undefined); return { ...res, backup }; }
+    if (after.busy) return { success: false, stdout: res.stdout, stderr: 'conflict', backup }; // yarıda: ileti dosyaları sürdürme için saklanır
+    void fs.promises.rm(dir, { recursive: true, force: true }).catch(() => undefined);
+    return { success: false, stdout: res.stdout, stderr: String(res.stderr || 'failed').slice(0, 300), backup };
+  }));
+
   // ---- Klasörü depo yap ----
   ipcMain.handle('git:init', guard(async (repoPath) => {
     if (!fs.existsSync(repoPath)) return { success: false, stdout: '', stderr: 'invalid-path' };

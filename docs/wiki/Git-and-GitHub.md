@@ -92,3 +92,6 @@ Right-click a file in the explorer and choose **Compare with Git HEAD**: the HEA
 
 ## Pull requests (read-only)
 With a connected GitHub account, the Git panel's **Pull requests** section lists open PRs; pick one to see changed-file counts, check status, the description and the latest comments. Merging and commenting stay on GitHub.
+
+## Interactive rebase
+Git panel → **Interactive rebase**: load the last N commits, then keep, reword, squash/fixup or drop each and reorder with ▲▼. A `nova-backup/...` branch is created first (undo with `git reset --hard <backup>` or `git reflog`). Needs a clean working tree; on a conflict the conflict resolver continues or aborts. Already-pushed commits are marked; force-pushing is up to you.
