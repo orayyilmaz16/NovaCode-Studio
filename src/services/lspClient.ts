@@ -73,6 +73,23 @@ function wire() {
 
 const find = (model: MonacoNS.editor.ITextModel) => open.get(model.id);
 
+export type LspRenameResult =
+  | { ok: true; files: { path: string; edits: { sl: number; sc: number; el: number; ec: number; text: string }[] }[]; dropped: number }
+  | { ok: false; reason: string };
+/** Etkin düzenleyicideki imleç altındaki simge için çalışma alanı yeniden adlandırma düzenlemelerini ister (uygulamaz). Sunucu yok/hazır değilse 'not-ready'. */
+export async function lspRename(editor: unknown, newName: string): Promise<LspRenameResult> {
+  const ed = editor as MonacoNS.editor.IStandaloneCodeEditor | null;
+  const model = ed?.getModel?.();
+  const pos = ed?.getPosition?.();
+  const e = model ? find(model) : undefined;
+  if (!e || !pos) return { ok: false, reason: 'not-ready' };
+  flush(e);
+  const r = await api()?.request(e.lang, 'textDocument/rename', e.path, { position: { line: pos.lineNumber - 1, character: pos.column - 1 }, newName }).catch(() => null);
+  if (!r) return { ok: false, reason: 'not-ready' };
+  if (!r.success) return { ok: false, reason: r.error === 'invalid-input' ? 'invalid-name' : 'not-ready' };
+  return (r.result as LspRenameResult) ?? { ok: false, reason: 'empty' };
+}
+
 /** Bekleyen değişiklikleri hemen gönderir (tamamlama/üzerine gelme güncel metinle sorulmalı). */
 function send(e: Entry) {
   if (e.syncKind === 0) { e.changes = []; e.full = false; return; }

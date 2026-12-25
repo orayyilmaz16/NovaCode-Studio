@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261225-072424-ozellik-dilim-18-adlandir-3b70|25.12.2026 · ozellik-dilim-18-adlandir]] → [[editor-tools]]
 - [[20261225-070657-ozellik-dilim-17-rebase-3b80|25.12.2026 · ozellik-dilim-17-rebase]] → [[git-github]]
 - [[20261225-065444-ozellik-dilim-16-baglam-f3b5|25.12.2026 · ozellik-dilim-16-baglam]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261225-065443-ozellik-dilim-16-pr-8600|25.12.2026 · ozellik-dilim-16-pr]] → [[git-github]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261224-092842-a11y-audit-acik-tema-sorun-bildir-e2e-ebeb|24.12.2026 · a11y-audit-acik-tema-sorun-bildir-e2e]] → [[qa-automation]]
 - [[20261224-092841-agent-window-terminal-yz-sor-1228|24.12.2026 · agent-window-terminal-yz-sor]] → [[terminal]]
 - [[20261224-092840-onay-kopru-roving-kontrast-d6d4|24.12.2026 · onay-kopru-roving-kontrast]] → [[ui-design]]
-- [[20261224-092839-textbuffer-son-satir-sonu-duzeltme-2e14|24.12.2026 · textbuffer-son-satir-sonu-duzeltme]] → [[text-buffer]]
 - [[20261224-090305-git-cakisma-satir-secimi-a94d|24.12.2026 · git-cakisma-satir-secimi]] → [[git-github]]
 - [[20261224-090111-goruntuleyici-5-tur-1050|24.12.2026 · goruntuleyici-5-tur]] → [[data-viewers]]
 - [[20261224-085442-eklenti-api-ikinci-tur-b14f|24.12.2026 · eklenti-api-ikinci-tur]] → [[extensions]]

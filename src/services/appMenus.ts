@@ -179,6 +179,7 @@ export function buildPaletteCommands(c: MenuContext): PaletteCommand[] {
   { id: 'themePicker', label: t('mnThemePicker'), run: L.openThemePicker },
   { id: 'quickOpen', label: t('cmdQuickOpen'), shortcut: 'Ctrl+P', run: () => setPalette('') },
   { id: 'goLine', label: t('cmdGoToLine'), shortcut: 'Ctrl+G', run: () => setPalette(':') },
+  { id: 'renamePreview', label: t('cmdRenamePreview'), run: () => window.dispatchEvent(new Event('nova:rename-preview')) },
   { id: 'goSymbol', label: t('cmdGoToSymbol'), run: () => runEditorAction('editor.action.quickOutline') },
   { id: 'findInFiles', label: t('cmdFindInFiles'), shortcut: 'Ctrl+Shift+F', run: () => L.pickSidebarForce('search') },
   { id: 'findTodos', label: t('cmdFindTodos'), run: L.findTodos },

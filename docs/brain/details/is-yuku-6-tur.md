@@ -12,7 +12,7 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 ## 1. Editör ve gezinme
 - [x] **F1 · Çoklu imleç/yapısal seçim genişletme (M):** `Alt+Shift+→` ile sözdizimi düğümü büyütme/küçültme (Monaco seçim aralığı sağlayıcısı); komut paleti girişi.
 - [x] **F2 · Gezinti izi (breadcrumb) üzerinde sembol menüsü (M):** yolun her parçası tıklanınca kardeş dosya/sembol listesi.
-- [ ] **F3 · Çalışma alanı genelinde yeniden adlandırma önizlemesi (L):** LSP `rename` sonucunu dosya dosya fark olarak göster, seçerek uygula.
+- [x] **F3 · Çalışma alanı genelinde yeniden adlandırma önizlemesi (L):** LSP `rename` sonucunu dosya dosya fark olarak göster, seçerek uygula.
 - [x] **F4 · Kod parçası: seçimi parçaya dönüştür (S):** seçili kod → `SnippetsEditor`da öntanımlı ad/önek ile yeni parça.
 - [x] **F5 · Bölünmüş editörde kaydırma eşitleme anahtarı (S).**
 - [x] **F6 · Oturum geri yükleme: açık sekmeler + imleç + katlamalar (M):** yalnız yerelde, çalışma alanı başına; KVKK: dosya yolu yerelde kalır.

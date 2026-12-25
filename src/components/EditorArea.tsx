@@ -42,6 +42,7 @@ import { attachBookmarks } from '../services/bookmarkEditor';
 import { isPinned, togglePinned, pinnedFirst, usePinnedVersion } from '../services/pinnedTabs';
 import '../i18n/uiTextScm';
 import { BreadcrumbBar } from './BreadcrumbBar';
+import { RenamePreview } from './RenamePreview';
 import { TabContextMenu, type TabMenuState } from './TabContextMenu';
 
 export interface CollabConfig {
@@ -680,6 +681,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
           {pinnedFirst(openFiles).map((file) => (
             <EditorTab key={file.id} file={file} isActive={file.id === activeFileId} onSelect={onSelectTab} onClose={onCloseTab} onMenu={openTabMenu} group={groupId} />
           ))}
+          <RenamePreview modifiedPaths={openFiles.filter((f) => f.isModified && f.path).map((f) => f.path as string)} />
           {tabMenu && <TabContextMenu menu={tabMenu} openFiles={openFiles} rootPath={rootPath} group={groupId} onCloseTab={onCloseTab} onDropTab={onDropTab} onClose={() => setTabMenu(null)} />}
           <span aria-hidden className="shrink-0 w-2" /> {/* kaydırma kabında son sekmenin sağ yuvarlaması kırpılmasın */}
         </div>

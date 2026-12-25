@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 25.12.2026: 6. iş yükü dilim 18: LSP yeniden adlandırma önizlemesi (F3). Açık: gerçek dil sunucusuyla uçtan uca deneme yapılmadı (mantık/süzgeç testli). <!-- alan: editor-tools -->
 - 25.12.2026: 6. iş yükü dilim 17: etkileşimli rebase (F7). Açık: gerçek Electron e2e yok (gerçek git IPC testi var); çakışmada saklanan geçici ileti dizini otomatik silinmez. <!-- alan: git-github -->
 - 25.12.2026: 6. iş yükü dilim 16: bağlam penceresi göstergesi (F15). Açık: otomatik kısaltma yok (etkin num_ctx bilinemiyor). <!-- alan: ai-assistant -->
 - 25.12.2026: 6. iş yükü dilim 16: GitHub PR paneli (F8, salt okunur). Açık: PR birleştirme/yorum yazma yok (onaylı ayrı iş). <!-- alan: git-github -->
@@ -169,5 +170,4 @@ Kurallar:
 - 25.12.2026: 6. iş yükü dilim 13: akışlı JSON yola git (F22 kısmen; içerik araması yok). Açık: akışlı JSON'da değer içeriği araması (ana süreçte tarama gerekir). <!-- alan: data-viewers -->
 - 24.12.2026: 6. iş yükü dilim 12: komut bloğunu yeniden çalıştır (F20; kopyala zaten vardı). Açık: yok. <!-- alan: terminal -->
 - 24.12.2026: 6. iş yükü dilim 11: Yenilikler nova-try bağlantıları (F37), sabit eylem listesi. Açık: yok. <!-- alan: updates -->
-- 24.12.2026: 6. iş yükü dilim 11: port → uygulama içi önizleme (F21). Açık: yok. <!-- alan: terminal -->
 <!-- durum:end -->

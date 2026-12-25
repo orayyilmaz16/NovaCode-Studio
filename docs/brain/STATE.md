@@ -99,7 +99,8 @@
 | `electron/app/update.cjs` | 202 |
 | `electron/dev/debug.cjs` | 250 |
 | `electron/dev/http-client.cjs` | 93 |
-| `electron/dev/lsp.cjs` | 301 |
+| `electron/dev/lsp-edit.cjs` | 54 |
+| `electron/dev/lsp.cjs` | 310 |
 | `electron/dev/notebook-kernel.cjs` | 212 |
 | `electron/dev/testrun.cjs` | 176 |
 | `electron/git/git-conflicts.cjs` | 363 |
@@ -211,7 +212,7 @@
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 453 |
-| `src/components/EditorArea.tsx` | 1008 |
+| `src/components/EditorArea.tsx` | 1010 |
 | `src/components/EditorNavHost.tsx` | 69 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtSandboxUi.tsx` | 141 |
@@ -283,6 +284,7 @@
 | `src/components/RemoteDialog.tsx` | 323 |
 | `src/components/RemoteMenu.tsx` | 164 |
 | `src/components/RemoteReconnect.tsx` | 208 |
+| `src/components/RenamePreview.tsx` | 133 |
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 108 |
 | `src/components/SaveAsTemplate.tsx` | 76 |
@@ -337,7 +339,7 @@
 | `src/services/analytics.ts` | 72 |
 | `src/services/announcer.ts` | 55 |
 | `src/services/appHelpers.ts` | 39 |
-| `src/services/appMenus.ts` | 233 |
+| `src/services/appMenus.ts` | 234 |
 | `src/services/blame.ts` | 9 |
 | `src/services/bookmarkEditor.ts` | 42 |
 | `src/services/bookmarks.ts` | 81 |
@@ -378,7 +380,7 @@
 | `src/services/diffHunksActions.ts` | 38 |
 | `src/services/diffLinePick.ts` | 88 |
 | `src/services/dirtyState.ts` | 31 |
-| `src/services/editorBridge.ts` | 359 |
+| `src/services/editorBridge.ts` | 361 |
 | `src/services/editorTheme.ts` | 130 |
 | `src/services/editorToolCommands.ts` | 25 |
 | `src/services/environments.ts` | 63 |
@@ -425,7 +427,8 @@
 | `src/services/lang.ts` | 26 |
 | `src/services/largeFile.ts` | 45 |
 | `src/services/lineDiff.ts` | 71 |
-| `src/services/lspClient.ts` | 213 |
+| `src/services/lspClient.ts` | 230 |
+| `src/services/lspRename.ts` | 62 |
 | `src/services/lspStore.ts` | 34 |
 | `src/services/mcpDiagnose.ts` | 137 |
 | `src/services/mcpRemove.ts` | 66 |
@@ -556,7 +559,7 @@
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
-| `src/i18n/uiTextComp.ts` | 392 |
+| `src/i18n/uiTextComp.ts` | 395 |
 | `src/i18n/uiTextConnectors.ts` | 248 |
 | `src/i18n/uiTextCustom.ts` | 134 |
 | `src/i18n/uiTextDataTools.ts` | 65 |
@@ -565,7 +568,7 @@
 | `src/i18n/uiTextDevContainer.ts` | 62 |
 | `src/i18n/uiTextEdExplorer.ts` | 150 |
 | `src/i18n/uiTextEdNav.ts` | 104 |
-| `src/i18n/uiTextEditor.ts` | 118 |
+| `src/i18n/uiTextEditor.ts` | 163 |
 | `src/i18n/uiTextExplorerNav.ts` | 62 |
 | `src/i18n/uiTextExtApi.ts` | 81 |
 | `src/i18n/uiTextExtSandbox.ts` | 124 |
@@ -797,6 +800,7 @@
 | `scripts/tests/keybindings.test.cjs` | 154 |
 | `scripts/tests/layout-menu.test.cjs` | 76 |
 | `scripts/tests/location-picker.test.cjs` | 63 |
+| `scripts/tests/lsp-rename.test.cjs` | 53 |
 | `scripts/tests/lsp.test.cjs` | 104 |
 | `scripts/tests/mcp-diagnose.test.cjs` | 179 |
 | `scripts/tests/mcp-host.test.cjs` | 177 |
@@ -978,7 +982,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1744 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1745 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 149 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

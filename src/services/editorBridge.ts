@@ -91,6 +91,8 @@ export function setActiveEditor(ed: unknown) {
   bindScroll();
 }
 /** Kapanan düzenleyici hâlâ etkin sayılıyorsa bırakır (bölünmüş editörde öteki grup devralır). */
+/** Etkin düzenleyici (yeniden adlandırma önizlemesi gibi Monaco'ya özgü işler için); yoksa null. */
+export const getActiveEditorRaw = (): unknown => editor;
 export function releaseActiveEditor(ed: unknown) {
   if (editor === (ed as Ed)) { editor = null; bindScroll(); }
 }

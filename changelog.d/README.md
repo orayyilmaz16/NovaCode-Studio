@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261225-072424-yeniden-adlandir-onizleme-e458|feat · Önizlemeli yeniden adlandırma]] → [[preview]] · [[lsp]] · [[qa-agile]]
 - [[20261225-070656-etkilesimli-rebase-70c2|feat · Etkileşimli rebase]] → [[merge-conflicts]] · [[source-control]] · [[git-github]]
 - [[20261225-065442-baglam-gostergesi-b955|improve · Bağlam göstergesi]] → [[brain-maintenance]] · [[security-kvkk]] · [[terminal]]
 - [[20261225-065441-pr-paneli-fa25|feat · Pull request paneli]] → [[git-github]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[terminal]]

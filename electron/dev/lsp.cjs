@@ -8,6 +8,7 @@
 //  • Renderer rastgele komut veremez; yalnız dil kimliği, dosya yolu (çalışma klasörü içinde) ve izinli LSP yöntemlerini iletir.
 //  • Sunucu yalnız stdio ile konuşur; ağ portu açılmaz.
 const { ipcMain } = require('electron');
+const lspEdit = require('./lsp-edit.cjs');
 const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
@@ -29,7 +30,7 @@ const SERVERS = {
 };
 
 const NOTIFY_OK = new Set(['textDocument/didOpen', 'textDocument/didChange', 'textDocument/didClose', 'textDocument/didSave']);
-const REQUEST_OK = new Set(['textDocument/completion', 'textDocument/hover', 'textDocument/definition', 'textDocument/signatureHelp']);
+const REQUEST_OK = new Set(['textDocument/completion', 'textDocument/hover', 'textDocument/definition', 'textDocument/signatureHelp', 'textDocument/rename']);
 const MAX_TEXT = 4 * 1024 * 1024;
 const MAX_MSG = 32 * 1024 * 1024;
 
@@ -193,9 +194,10 @@ async function ensure(lang) {
             hover: { contentFormat: ['markdown', 'plaintext'] },
             signatureHelp: { signatureInformation: { documentationFormat: ['markdown', 'plaintext'] } },
             definition: { linkSupport: false },
+            rename: { prepareSupport: false },
             publishDiagnostics: { relatedInformation: false }
           },
-          workspace: { workspaceFolders: true, configuration: true }
+          workspace: { workspaceFolders: true, configuration: true, workspaceEdit: { documentChanges: false } }
         }
       }, 45000);
       s.caps = (init && init.capabilities) || {};
@@ -276,6 +278,13 @@ function register({ getWindow, getRoot }) {
     if (!file || !s || s.state !== 'ready' || !REQUEST_OK.has(r.method)) return { success: false, error: 'not-ready' };
     const params = { ...(r.params && typeof r.params === 'object' ? r.params : {}) };
     params.textDocument = { uri: toUri(file) };
+    if (r.method === 'textDocument/rename') {
+      // Yeniden adlandırma: yalnız konum + doğrulanmış yeni ad gider; sonuç kök içi, sınırlı düzenleme listesine indirgenir (renderer URI/yol görmez)
+      if (!lspEdit.validNewName(params.newName) || !params.position || typeof params.position !== 'object') return { success: false, error: 'invalid-input' };
+      const pos = { line: Number(params.position.line), character: Number(params.position.character) };
+      const out = await s.rpc.request(r.method, { textDocument: params.textDocument, position: pos, newName: params.newName }, 20000);
+      return { success: true, result: lspEdit.mapWorkspaceEdit(out, { toPath, insideRoot }) };
+    }
     const result = await s.rpc.request(r.method, params, 10000);
     return { success: true, result: r.method === 'textDocument/definition' ? mapLocations(result) : result };
   }));
