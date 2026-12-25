@@ -142,3 +142,6 @@ Komut paleti → **Sembolü yeniden adlandır (tüm projede, önizlemeli)** (dil
 
 ## Büyük JSON içinde ara
 Büyük JSON ağaç görünümünde **Anahtar/değer ara** kutusuna yaz: eşleşmeler tüm dosyada bulunur (en çok 50); Enter / Shift+Enter ya da oklarla gezersin.
+
+## Yapay zekâyla satır içi düzenleme
+Kodu seç, `Ctrl+K Ctrl+I` bas (ya da sağ tık → Yapay zekâ ile düzenle), değişikliği yaz, farkı incele; kabul et, reddet ya da yeniden dene. Kabul yalnız açık belgeyi değiştirir, `Ctrl+Z` geri alır. Seçim en çok 1500 karakter; gizli dosyalar hiç gönderilmez; yalnız yerel model.

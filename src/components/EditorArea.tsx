@@ -47,6 +47,8 @@ import { RenamePreview } from './RenamePreview';
 import { TabContextMenu, type TabMenuState } from './TabContextMenu';
 import { NOVA_PATH_MIME } from '../services/contextMentions';
 import { CODE_KINDS, requestCodeAsk } from '../services/codeAsk';
+import { requestInlineEdit } from '../services/inlineEdit';
+import { InlineEditCard } from './InlineEditCard';
 import { CodeAskCard } from './CodeAskCard';
 
 export interface CollabConfig {
@@ -674,6 +676,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
       } : undefined}
     >
       {groupId === 'a' && <CodeAskCard />}
+      {groupId === 'a' && <InlineEditCard />}
       {dropZone && (
         <div
           aria-hidden
@@ -905,6 +908,17 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
               ed.addAction({ id: 'nova.snippetFromSelection', label: t('snFromSelection'), contextMenuGroupId: '9_cutcopypaste', contextMenuOrder: 9, precondition: 'editorHasSelection', run: (e) => { const sel = e.getSelection(); const m = e.getModel(); if (sel && m && !sel.isEmpty()) requestSnippetDraft(m.getValueInRange(sel), m.getLanguageId()); } });
               // Bağlam menüsü: seçili kod için yapay zekâ kartı (açıkla / basitleştir / performans / güvenlik); gizli dosyada kart kendisi reddeder
               CODE_KINDS.forEach((kind, i) => ed.addAction({ id: `nova.codeAsk.${kind}`, label: t(({ 'code-explain': 'cakExplain', 'code-simplify': 'cakSimplify', 'code-perf': 'cakPerf', 'code-security': 'cakSecurity' } as const)[kind]), contextMenuGroupId: '9_nova_ai', contextMenuOrder: i + 1, precondition: 'editorHasSelection', run: (e: any) => { const sel = e.getSelection(); const m = e.getModel(); if (sel && m && !sel.isEmpty()) requestCodeAsk({ kind, file: m.uri.scheme === 'file' ? m.uri.fsPath : '', lang: m.getLanguageId(), code: m.getValueInRange(sel) }); } }));
+              // Satır içi düzenleme (G31): Ctrl+K Ctrl+I ya da bağlam menüsü; kart talimat sorar, fark gösterir, kabulde yalnız seçim değişir (Ctrl+Z ile geri alınır)
+              const inlineEditRun = (e: any) => {
+                const sel = e.getSelection(); const m = e.getModel();
+                if (!sel || !m || sel.isEmpty() || m.uri.scheme === 'inmemory') return;
+                const code = m.getValueInRange(sel);
+                requestInlineEdit({ file: m.uri.scheme === 'file' ? m.uri.fsPath : '', lang: m.getLanguageId(), code, apply: (text) => {
+                  if (m.isDisposed() || m.getValueInRange(sel) !== code) return false; // belge bu arada değiştiyse uygulanmaz
+                  e.executeEdits('nova.inlineEdit', [{ range: sel, text, forceMoveMarkers: true }]); e.pushUndoStop(); e.focus(); return true;
+                } });
+              };
+              ed.addAction({ id: 'nova.inlineEdit', label: t('iedMenu'), keybindings: [mon.KeyMod.chord(mon.KeyMod.CtrlCmd | mon.KeyCode.KeyK, mon.KeyMod.CtrlCmd | mon.KeyCode.KeyI)], contextMenuGroupId: '9_nova_ai', contextMenuOrder: 0, precondition: 'editorHasSelection && !editorReadonly', run: inlineEditRun });
               ed.onDidDispose(registerScrollEditor(groupId, ed)); // bölünmüş editörde kaydırma eşitleme (açıksa)
               setEditorInstance(ed);
               if (focusedRef.current) setActiveEditor(ed);

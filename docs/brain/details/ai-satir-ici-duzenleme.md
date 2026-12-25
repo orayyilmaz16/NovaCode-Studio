@@ -1,0 +1,25 @@
+---
+type: ayrinti
+parent: ai-assistant
+purpose: Editörde seçili kodu doğal dille değiştirme, fark önizleme, kabul/ret (7. iş yükü G31)
+---
+# AI asistanı: satır içi düzenleme (Ctrl+K Ctrl+I)
+
+> Üst aksiyon: [[actions/ai-assistant|ai-assistant]]. Liste: [[is-yuku-7-tur]] G31. Test: `scripts/tests/inline-edit.test.cjs`.
+
+Kod seçiliyken **Ctrl+K Ctrl+I** (ya da sağ tık → "Yapay zekâ ile düzenle") küçük bir kart açar: talimatı yaz → model önerir → kart **satır farkını** (kırmızı silinen, yeşil eklenen) gösterir → **Kabul / Reddet / Yeniden dene**. Tek istek, ajan döngüsü yok, dosya sistemine dokunmaz; kabul yalnız açık belgedeki seçimi değiştirir (`executeEdits` + `pushUndoStop`, **Ctrl+Z geri alır**). Düz `Ctrl+K` Monaco'nun akor kısayollarını (Ctrl+K Ctrl+F vb.) bozmasın diye akor seçildi.
+
+- **Servis:** `src/services/inlineEdit.ts` (`buildInlineContext`, `parseEditResult`, `diffOps`, `inlineEdit`), kart `InlineEditCard.tsx` (yalnız ana editör grubu), eylem `EditorArea.tsx` (`nova.inlineEdit`, salt okunur belgede kapalı).
+- **Model:** `ai:explain` türü `code-edit` (ai-prompts.cjs `buildExplainPrompt`): "yalnız düzenlenmiş kodu tek kod çitinde ver, uygulanamazsa aynen döndür". Çıktı sınırı 1400 token.
+- **Güvenlik/veri:** seçim ≤1500 karakter (aşarsa modele gitmez), talimat ≤300; gizli dosyalardan (`SECRET_PATH_RE`: .env, anahtar…) hiç alınmaz; ana süreçte `scrubSecrets`; yalnız loopback Ollama; saklanmaz, kayıt yok. Sonuç düz metin (HTML basılmaz).
+- **Koruma:** çıktı 3000 karaktere ulaştıysa kesik sayılır ve uygulanmaz; değişiklik yoksa "model değişiklik önermedi"; kart açıkken belge seçimi değiştiyse kabul reddedilir ("seçili kod değişti").
+- **KVKK:** veri = seçili kod + talimat; amaç = kullanıcının istediği düzenleme; hukuki sebep = kullanıcının açık eylemi; saklama yok; yurt dışı aktarım yok (yerel model).
+- **Açık:** fark kartta gösterilir, editörün içine (Monaco satır içi fark) gömülmedi; çok satırlı büyük seçimler için sınır düşük; gerçek Ollama ile elle denenmedi.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Üst aksiyon:** [[docs/brain/actions/ai-assistant|ai-assistant]]
+- **Kardeş notlar:** [[ai-agent-modu]] · [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-ajan-akis]] · [[ai-ajan-guvenligi]] · [[ai-ayar-onizleme-uc]] · [[ai-baglam-anmalari]] · [[ai-baglam-kisaltma]] · [[ai-chat]] · [[ai-completion]] · [[ai-dikte-komutlar-baglam]] · [[ai-karar-tek-saglayici]] · [[ai-sablonlar-ve-plan]] · [[ai-saglayici-ve-secici]] · [[ai-sohbet-arama-sablon]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

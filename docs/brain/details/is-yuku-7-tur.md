@@ -51,7 +51,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 - [ ] **G30 · Ajan görev panosu (Kanban) ve Agent Board bağlantısı (M):** mevcut `agent-board` aksiyonuyla birleşik: görevler sütunlarda (bekleyen/sürüyor/inceleme/bitti), kartta ajan oturumu ve değişen dosyalar. *Risk düşük.*
 
 ## 5. Editörde yapay zekâ
-- [ ] **G31 · Satır içi düzenleme (Ctrl+K) (M):** seçili kodu doğal dille değiştir; sonuç editörde fark olarak (satır içi) gösterilir, kabul/ret/yeniden dene. Tek istek, ajan döngüsü yok. *Risk düşük.*
+- [x] **G31 · Satır içi düzenleme (Ctrl+K) (M):** seçili kodu doğal dille değiştir; sonuç editörde fark olarak (satır içi) gösterilir, kabul/ret/yeniden dene. Tek istek, ajan döngüsü yok. *Risk düşük.*
 - [ ] **G32 · Sonraki düzenleme tahmini (L):** son düzenlemelerin örüntüsüne göre "sıradaki değişiklik" önerisi (aynı kalıbı başka yerde uygula); Tab ile atla/kabul. Yerel model; kapalı varsayılan. *Risk orta (gürültü; kalite eşiği).*
 - [ ] **G33 · Kod yorumundan kod üretme (S):** `// TODO(ai): ...` ya da `# ai: ...` satırı kod lens'inde "üret" düğmesi çıkarır; sonuç fark onayıyla eklenir. *Risk düşük.*
 - [x] **G34 · "Bunu açıkla" ve "neden böyle?" hover'ı (S):** seçimde bağlam menüsü: açıkla, basitleştir, performansı yorumla, güvenlik açığı var mı. Çıktı sohbette değil küçük bir yüzen kartta; kopyala/sohbete taşı. *Risk düşük.*
