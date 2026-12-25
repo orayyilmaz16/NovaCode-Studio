@@ -1031,6 +1031,42 @@ export const AI_TEXT = {
   aiPlanSkipped: {
     tr: "atlandı", en: "skipped", de: "übersprungen", ru: "пропущено", ar: "تم التخطي", es: "omitido", fr: "ignoré", az: "keçildi",
   },
+  iedTitle: {
+    tr: "Satır içi düzenleme", en: "Inline edit", de: "Inline-Bearbeitung", ru: "Правка на месте", ar: "تعديل مضمّن", es: "Edición en línea", fr: "Édition en ligne", az: "Sətirdaxili redaktə",
+  },
+  iedPlaceholder: {
+    tr: "Seçili kod nasıl değişsin? (örn. hataları yakala)", en: "How should the selected code change? (e.g. handle errors)", de: "Wie soll der Code geändert werden? (z. B. Fehler abfangen)", ru: "Как изменить код? (напр. обработать ошибки)", ar: "كيف يجب أن يتغير الكود المحدد؟ (مثلًا: معالجة الأخطاء)", es: "¿Cómo debe cambiar el código? (p. ej. manejar errores)", fr: "Comment modifier le code ? (ex. gérer les erreurs)", az: "Seçilmiş kod necə dəyişsin? (məs. xətaları tut)",
+  },
+  iedRun: {
+    tr: "Öner", en: "Suggest", de: "Vorschlagen", ru: "Предложить", ar: "اقترح", es: "Proponer", fr: "Proposer", az: "Təklif et",
+  },
+  iedAccept: {
+    tr: "Kabul et", en: "Accept", de: "Übernehmen", ru: "Принять", ar: "قبول", es: "Aceptar", fr: "Accepter", az: "Qəbul et",
+  },
+  iedReject: {
+    tr: "Reddet", en: "Reject", de: "Ablehnen", ru: "Отклонить", ar: "رفض", es: "Rechazar", fr: "Refuser", az: "Rədd et",
+  },
+  iedRetry: {
+    tr: "Yeniden dene", en: "Try again", de: "Erneut versuchen", ru: "Повторить", ar: "أعد المحاولة", es: "Reintentar", fr: "Réessayer", az: "Yenidən yoxla",
+  },
+  iedUndoHint: {
+    tr: "Kabul edersen yalnız açık belge değişir; Ctrl+Z ile geri alınır.", en: "Accepting changes only the open document; Ctrl+Z undoes it.", de: "Beim Übernehmen ändert sich nur das offene Dokument; Strg+Z macht es rückgängig.", ru: "Принятие меняет только открытый документ; Ctrl+Z отменяет.", ar: "القبول يغيّر المستند المفتوح فقط؛ Ctrl+Z يتراجع عنه.", es: "Aceptar solo cambia el documento abierto; Ctrl+Z lo deshace.", fr: "Accepter ne modifie que le document ouvert ; Ctrl+Z l’annule.", az: "Qəbul yalnız açıq sənədi dəyişir; Ctrl+Z geri alır.",
+  },
+  iedTooLong: {
+    tr: "Seçim çok uzun (en çok {n} karakter). Daha küçük bir bölüm seç.", en: "Selection is too long (max {n} characters). Select a smaller part.", de: "Auswahl zu lang (max. {n} Zeichen). Wähle einen kleineren Teil.", ru: "Выделение слишком длинное (макс. {n} символов). Выберите меньше.", ar: "التحديد طويل جدًا (الحد {n} حرفًا). حدّد جزءًا أصغر.", es: "La selección es demasiado larga (máx. {n} caracteres). Elige una parte menor.", fr: "Sélection trop longue (max. {n} caractères). Choisis une partie plus petite.", az: "Seçim çox uzundur (maks. {n} simvol). Daha kiçik hissə seç.",
+  },
+  iedTruncated: {
+    tr: "Model yanıtı kesildi; uygulanmadı. Daha küçük bir seçimle dene.", en: "The model reply was cut off; not applied. Try a smaller selection.", de: "Die Modellantwort wurde abgeschnitten und nicht angewendet. Versuche eine kleinere Auswahl.", ru: "Ответ модели обрезан; не применено. Попробуйте меньшее выделение.", ar: "قُطع رد النموذج ولم يُطبَّق. جرّب تحديدًا أصغر.", es: "La respuesta del modelo se cortó; no se aplicó. Prueba con una selección menor.", fr: "La réponse du modèle a été coupée ; non appliquée. Essaie une sélection plus petite.", az: "Modelin cavabı kəsildi; tətbiq olunmadı. Daha kiçik seçim yoxla.",
+  },
+  iedNoChange: {
+    tr: "Model bir değişiklik önermedi. Talimatı daha açık yaz.", en: "The model suggested no change. Make the instruction clearer.", de: "Das Modell schlug keine Änderung vor. Formuliere die Anweisung klarer.", ru: "Модель не предложила изменений. Уточните инструкцию.", ar: "لم يقترح النموذج أي تغيير. اجعل التعليمات أوضح.", es: "El modelo no propuso cambios. Aclara la instrucción.", fr: "Le modèle n’a proposé aucun changement. Précise la consigne.", az: "Model dəyişiklik təklif etmədi. Tapşırığı daha aydın yaz.",
+  },
+  iedStale: {
+    tr: "Seçili kod bu arada değişti; uygulanmadı. Yeniden seçip dene.", en: "The selected code changed meanwhile; not applied. Select it again and retry.", de: "Der Code hat sich inzwischen geändert; nicht angewendet. Neu auswählen und erneut versuchen.", ru: "Код тем временем изменился; не применено. Выделите заново.", ar: "تغيّر الكود المحدد في الأثناء ولم يُطبَّق. حدّده مجددًا وأعد المحاولة.", es: "El código cambió entretanto; no se aplicó. Vuelve a seleccionarlo.", fr: "Le code a changé entre-temps ; non appliqué. Sélectionne-le à nouveau.", az: "Seçilmiş kod bu arada dəyişdi; tətbiq olunmadı. Yenidən seç.",
+  },
+  iedMenu: {
+    tr: "Yapay zekâ ile düzenle (Ctrl+K Ctrl+I)", en: "Edit with AI (Ctrl+K Ctrl+I)", de: "Mit KI bearbeiten (Strg+K Strg+I)", ru: "Править с ИИ (Ctrl+K Ctrl+I)", ar: "تعديل بالذكاء الاصطناعي (Ctrl+K Ctrl+I)", es: "Editar con IA (Ctrl+K Ctrl+I)", fr: "Modifier avec l’IA (Ctrl+K Ctrl+I)", az: "Süni intellektlə redaktə (Ctrl+K Ctrl+I)",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

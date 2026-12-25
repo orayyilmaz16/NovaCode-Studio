@@ -474,7 +474,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
     const ac = new AbortController();
     explainAbort = ac;
     try {
-      const out = await sampleOnce({ system: buildExplainPrompt(kind, r.lang), messages: [{ role: 'user', content: ctx }], maxTokens: 600, signal: ac.signal });
+      const out = await sampleOnce({ system: buildExplainPrompt(kind, r.lang), messages: [{ role: 'user', content: ctx }], maxTokens: kind === 'code-edit' ? 1400 : 600, signal: ac.signal });
       const text = cleanExplain(out.text);
       return text ? { success: true, text, model: String(out.model || '') } : { success: false, error: 'empty' };
     } catch (err) {

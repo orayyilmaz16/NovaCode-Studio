@@ -141,3 +141,6 @@ Command palette → **Rename symbol across project (with preview)** (Python, Rus
 
 ## Search inside huge JSON
 In the large-JSON tree view, type in **Search keys/values**: matches are found across the whole file (up to 50) and you can step through them with Enter / Shift+Enter or the arrows.
+
+## Inline edit with AI
+Select code and press `Ctrl+K Ctrl+I` (or right-click → Edit with AI), describe the change, review the diff and accept, reject or retry. Accepting only changes the open document; `Ctrl+Z` undoes it. Selections up to 1500 characters; secret files are never sent; the local model only.
