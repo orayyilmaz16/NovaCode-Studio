@@ -244,6 +244,11 @@ Kurucu "eksik özellikleri ekle" dedi; onboarding/yardım/erişilebilirlik denet
 - **Gerekçe:** Ajan güçlendikçe (7. iş yükü) önce güvenlik taban çizgisi gerekir; kural tabanlı sınıflandırıcı yerel ve deterministik, model kararına bağlı değil. Günlüğü kalıcı yazmamak KVKK saklama yükünü sıfırlar.
 - **Geri dönüş:** `agent-guard.cjs` çağrılarını `ai-tools.cjs`/`ai.cjs`'ten kaldırmak yeterli; varsayılan profil zaten "tam" olduğundan mevcut davranış korunur.
 
+### 25.12.2026 — Ajan doğrulama kapısı yalnız otonom izin listesindeki komutları üretir (G5)
+- **Karar:** Bitirmeden önce doğrulama (typecheck/lint/test) isteğe bağlıdır (varsayılan kapalı), komutlar yalnız `isSafeCommand` izin listesindeki biçimlerde üretilir ve `run_command` onay/güven/profil kurallarından geçer; oturum izni yalnız düzenleme araçlarına verilir, komutlara asla.
+- **Gerekçe:** Doğrulama ajanın "bitti" demesini güvenilir kılar ama proje betiği çalıştırmak risklidir; mevcut güvenlik yolunu yeniden kullanmak yeni saldırı yüzeyi açmaz.
+- **Geri dönüş:** `aiAgentVerify` kapalı kalır; kod `ai.cjs` içindeki tek blokta.
+
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 

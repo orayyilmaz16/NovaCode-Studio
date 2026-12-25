@@ -78,13 +78,14 @@
 |---|---|
 | `electron-main.cjs` | 554 |
 | `electron-preload.cjs` | 533 |
+| `electron/ai/agent-flow.cjs` | 84 |
 | `electron/ai/agent-guard.cjs` | 172 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-prompts.cjs` | 155 |
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
-| `electron/ai/ai-tools.cjs` | 255 |
-| `electron/ai/ai.cjs` | 591 |
+| `electron/ai/ai-tools.cjs` | 269 |
+| `electron/ai/ai.cjs` | 630 |
 | `electron/ai/command-file.cjs` | 127 |
 | `electron/ai/completion.cjs` | 182 |
 | `electron/ai/model-info.cjs` | 27 |
@@ -167,12 +168,12 @@
 |---|---|
 | `src/App.tsx` | 2006 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 1072 |
+| `src/types.ts` | 1076 |
 
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1054 |
+| `src/components/AIAssistant.tsx` | 1066 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActionLog.tsx` | 42 |
 | `src/components/ActivityBar.tsx` | 86 |
@@ -437,7 +438,7 @@
 | `src/services/lspStore.ts` | 34 |
 | `src/services/mcpDiagnose.ts` | 137 |
 | `src/services/mcpRemove.ts` | 66 |
-| `src/services/mcpSessionAllow.ts` | 14 |
+| `src/services/mcpSessionAllow.ts` | 18 |
 | `src/services/mcpSignInError.ts` | 11 |
 | `src/services/mcpStore.ts` | 32 |
 | `src/services/mcpSummary.ts` | 51 |
@@ -559,7 +560,7 @@
 | `src/i18n/uiText.ts` | 1008 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 903 |
+| `src/i18n/uiTextAi.ts` | 924 |
 | `src/i18n/uiTextAiChat.ts` | 203 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
@@ -683,6 +684,7 @@
 | `scripts/tests/a11y-audit.test.cjs` | 88 |
 | `scripts/tests/accept-review.test.cjs` | 30 |
 | `scripts/tests/agent-board.test.cjs` | 81 |
+| `scripts/tests/agent-flow.test.cjs` | 113 |
 | `scripts/tests/agent-guard.test.cjs` | 116 |
 | `scripts/tests/agent-plan.test.cjs` | 37 |
 | `scripts/tests/agent-steps.test.cjs` | 85 |
@@ -930,7 +932,7 @@
 | `scripts/tests/try-actions.test.cjs` | 31 |
 | `scripts/tests/update.test.cjs` | 291 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
-| `scripts/tests/vault.test.cjs` | 497 |
+| `scripts/tests/vault.test.cjs` | 498 |
 | `scripts/tests/viewer-tools.test.cjs` | 145 |
 | `scripts/tests/viewers-extra.test.cjs` | 232 |
 | `scripts/tests/viewers.test.cjs` | 175 |
@@ -991,10 +993,10 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1768 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1775 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
-153 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
+155 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
 
 | Kategori | Kimlik | Ad (tr) | Tür | Varsayılan | Aralık / seçenekler |
 |---|---|---|---|---|---|
@@ -1137,6 +1139,8 @@
 | Yapay Zekâ | `aiAgentProfile` | Ajan kısıtlama profili | select | `"full"` | full, readonly, folder, tests |
 | Yapay Zekâ | `aiAgentProfileDir` | Profil klasörü (klasör profili için) | text | `""` | ≤200 karakter |
 | Yapay Zekâ | `aiAgentMaxRepeat` | Aynı hata tekrar sınırı | slider | `3` | 2–6 |
+| Yapay Zekâ | `aiAgentStepMode` | Tek adım kipi | toggle | `false` |  |
+| Yapay Zekâ | `aiAgentVerify` | Bitirmeden önce otomatik doğrula | toggle | `false` |  |
 | Yapay Zekâ | `aiAgentInstructions` | Ajan: özel yönerge | text | `""` | ≤600 karakter |
 | Yapay Zekâ | `aiDictationLang` | Dikte dili | select | `"ui"` | ui, auto |
 | Yapay Zekâ | `aiDictationAutoSend` | Dikteden sonra otomatik gönder | toggle | `false` |  |
@@ -1250,6 +1254,7 @@
 | [[ai-agent-modu]] | `docs/brain/details/ai-agent-modu.md` | Ajan modu: klasör kilidi, otonomi, derleme döngüsü ayrıntıları |
 | [[ai-agent-ozellestirme]] | `docs/brain/details/ai-agent-ozellestirme.md` | Özelleştirmeler penceresi, konum sekmesi, ortam menüsü ve sadeleştirme ayrıntıları |
 | [[ai-agent-window]] | `docs/brain/details/ai-agent-window.md` | Ayrı Ajanlar penceresi (Agent Window): düzen, sağ panel sekmeleri, konum, ortam menüsü, özelleştirmeler ve canlı eklenti bağlantıları |
+| [[ai-ajan-akis]] | `docs/brain/details/ai-ajan-akis.md` | Ajan akışı (7. iş yükü, 2. dilim): araç sonucu önbelleği, tek adım kipi, doğrulama kapısı, oturum izinleri |
 | [[ai-ajan-guvenligi]] | `docs/brain/details/ai-ajan-guvenligi.md` | Ajan güvenlik katmanı (7. iş yükü, 1. dilim): komut risk etiketi, kısıtlama profilleri / danış kipi, gizli bilgi bekçisi, tekrar eden hata sınırı, eylem günlüğü |
 | [[ai-ayar-onizleme-uc]] | `docs/brain/details/ai-ayar-onizleme-uc.md` | AI/ayar/önizleme üçüncü tur: oturumlar arası arama, komut yöneticisi, çalışma alanı ayarı, Ollama yöneticisi, satır satır kabul, tema yuvaları, onay penceresi, dipnot ve tablo sıralama |
 | [[ai-baglam-kisaltma]] | `docs/brain/details/ai-baglam-kisaltma.md` | İsteğe bağlı otomatik bağlam kısaltma (aiCtxBudget) ayrıntıları |

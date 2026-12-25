@@ -125,3 +125,9 @@ Ayarlar → Yapay zekâ → **Uzun sohbeti otomatik kısalt (bağlam bütçesi)*
 - Anahtar, belirteç ya da parola gibi görünen içerik kendiliğinden yazılmaz; uyarı alır ve onaylarsın.
 - Ajan aynı işlemde art arda başarısız olursa durur ve sana sorar (sınır ayarlarda).
 - Ajan yanıtının altındaki **Ajan ne yaptı?** her araç çağrısını listeler (yalnız bellekte tutulur) ve Markdown olarak dışa aktarır.
+
+## Ajan akışı: tek adım kipi, doğrulama, oturum izinleri
+- **Tek adım kipi** (Ayarlar → Yapay zekâ): ajan her araç turundan sonra durur ve devam etmeden önce sorar.
+- **Bitirmeden önce otomatik doğrula** (varsayılan kapalı): dosya değiştirdikten sonra projenin kendi typecheck/lint/test komutlarını çalıştırır (aynı onay kuralları) ve hataları düzeltmeye çalışır; olmazsa "doğrulanamadı" der.
+- Düzenleme onay kartında **Bu oturumda bu aracı hep onayla** seçeneği vardır; etkin izinler giriş kutusunun üstünde listelenir ve tek tıkla geri alınır. Komutlara oturum izni verilmez.
+- Aynı dosyanın tekrar okunması çalıştırma başına önbellekten gelir (her yazma/komutta temizlenir).

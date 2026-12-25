@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261225-115457-is-yuku-7-dilim-2-aecf|25.12.2026 · is-yuku-7-dilim-2]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261225-113952-is-yuku-7-dilim-1-6848|25.12.2026 · is-yuku-7-dilim-1]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261225-083213-is-yuku-7-tur-ef27|25.12.2026 · is-yuku-7-tur]] → [[brain-maintenance]]
 - [[20261225-082018-ozellik-dilim-20-uc-iyilestirme-543f|25.12.2026 · ozellik-dilim-20-uc-iyilestirme]] → [[terminal]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261224-165559-ozellik-dilim-2-cc4e|24.12.2026 · ozellik-dilim-2]] → [[extensions]]
 - [[20261224-164701-ozellik-dilim-1-44cd|24.12.2026 · ozellik-dilim-1]] → [[git-github]]
 - [[20261224-163553-is-yuku-6-tur-ae3c|24.12.2026 · is-yuku-6-tur]] → [[brain-maintenance]]
-- [[20261224-162309-perf-gecmisi-dev-acilis-4006|24.12.2026 · perf-gecmisi-dev-acilis]] → [[performance]]
 - [[20261224-093104-git-arama-stash-bisect-8f23|24.12.2026 · git-arama-stash-bisect]] → [[git-github]]
 - [[20261224-092841-agent-window-terminal-yz-sor-1228|24.12.2026 · agent-window-terminal-yz-sor]] → [[terminal]]
 - [[20261224-092840-onay-kopru-roving-kontrast-d6d4|24.12.2026 · onay-kopru-roving-kontrast]] → [[ui-design]]

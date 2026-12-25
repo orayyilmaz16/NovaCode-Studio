@@ -23,7 +23,7 @@ import {
   DEFAULT_CHAT_MODEL, fileToImage, loadSessions, newSession, refineTitle, saveSessions, sessionToMarkdown, smartCategory, smartTitle, splitParts, titleFrom, uid,
   type AiSession, type CategoryId, type ChatMsg, type ToolCard
 } from '../services/aiClient';
-import { sessionAllowAdd, sessionAllowClear, sessionAllowHas, sessionAllowRemove } from '../services/mcpSessionAllow';
+import { EDIT_TOOLS, NOVA, sessionAllowAdd, sessionAllowClear, sessionAllowHas, sessionAllowList, sessionAllowRemove } from '../services/mcpSessionAllow';
 import { ChatSessions } from './ChatSessions';
 import { ApprovalLines } from './ApprovalLines';
 import { sanitizeOps } from '../services/partialApproval';
@@ -207,7 +207,7 @@ const AgentSummary: React.FC<{ tools: ToolCard[]; rootPath?: string | null; onOp
 
 // ---------- Ana bileşen ----------
 // Panel yalnız bu ayarlar değişince çizilir (P-13); değerler anlık görüntüdür, yalnız bu anahtarlar güvenilirdir.
-const AI_PANEL_KEYS: readonly string[] = ['aiAgentAutonomy', 'aiAgentIncludeContext', 'aiAgentInstructions', 'aiAgentMaxSteps', 'aiAgentMaxTokens', 'aiAgentProfile', 'aiAgentProfileDir', 'aiAgentMaxRepeat', 'aiAgentModel', 'aiAgentThinking', 'aiAllowCommands', 'aiAskInstructions', 'aiAskModel', 'aiAskThinking', 'aiDefaultMode', 'aiDictationAutoSend', 'aiDictationLang', 'aiDictationModel', 'aiIncludeContext', 'aiMaxTokens', 'aiCtxBudget', 'aiPersonaStyle', 'aiPersonaTone', 'aiPersonaLevel', 'aiPersonaProfile', 'aiPersonaLangNotes', 'aiSmartInsight', 'aiContextPreview'];
+const AI_PANEL_KEYS: readonly string[] = ['aiAgentAutonomy', 'aiAgentIncludeContext', 'aiAgentInstructions', 'aiAgentMaxSteps', 'aiAgentMaxTokens', 'aiAgentProfile', 'aiAgentProfileDir', 'aiAgentMaxRepeat', 'aiAgentStepMode', 'aiAgentVerify', 'aiAgentModel', 'aiAgentThinking', 'aiAllowCommands', 'aiAskInstructions', 'aiAskModel', 'aiAskThinking', 'aiDefaultMode', 'aiDictationAutoSend', 'aiDictationLang', 'aiDictationModel', 'aiIncludeContext', 'aiMaxTokens', 'aiCtxBudget', 'aiPersonaStyle', 'aiPersonaTone', 'aiPersonaLevel', 'aiPersonaProfile', 'aiPersonaLangNotes', 'aiSmartInsight', 'aiContextPreview'];
 const pickSettings = (v: SettingsValues) => v;
 
 export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspace, rootPath, onOpenFile, onOpenSettings, preferAgent, llm, onPickFolder, onOpenRecent, onOpenRemote, onOpenWsl, onOpenRepo, onConnectGithub }) => {
@@ -413,7 +413,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       else if (ev.type === 'tool_result') patchMsg(sessionId, msgId, (m) => ({ ...m, tools: (m.tools ?? []).map((c) => (c.id === ev.id ? { ...c, status: ev.ok ? 'ok' : 'error', result: ev.text } : c)) }));
       else if (ev.type === 'approval') {
         // Oturum izni verilmiş yıkıcı olmayan MCP aracı: kullanıcıya sorulmadan onaylanır, kartta "otomatik" yazar ve izin geri alınabilir
-        const auto = ev.tool === 'mcp' && !!ev.server && !!ev.mcpTool && !ev.destructive && sessionAllowHas(sessionId, ev.server, ev.mcpTool);
+        const auto = (ev.tool === 'mcp' && !!ev.server && !!ev.mcpTool && !ev.destructive && sessionAllowHas(sessionId, ev.server, ev.mcpTool))
+          || (EDIT_TOOLS.has(ev.tool) && !ev.risk && sessionAllowHas(sessionId, NOVA, ev.tool)); // gizli bilgi izi/risk varsa oturum izni geçmez
         if (auto && runRef.current) void api?.approve(runRef.current.runId, ev.id, true);
         patchMsg(sessionId, msgId, (m) => ({ ...m, approvals: [...(m.approvals ?? []), { id: ev.id, tool: ev.tool, summary: ev.summary, preview: ev.preview, server: ev.server, mcpTool: ev.mcpTool, destructive: ev.destructive, risk: typeof ev.risk === 'string' ? ev.risk.slice(0, 20) : undefined, riskReasons: Array.isArray(ev.riskReasons) ? ev.riskReasons.slice(0, 6).map((x) => String(x).slice(0, 40)) : undefined, ...(ev.tool === 'edit_lines' || ev.tool === 'replace_in_file' ? { ops: sanitizeOps(ev.ops), total: Number.isInteger(ev.total) ? ev.total : undefined } : {}), ...(auto ? { decided: 'allow' as const, auto: true } : {}) }] }));
       }
@@ -690,6 +691,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       maxSteps: isAgent ? maxStepsNow : undefined,
       profile: isAgent ? { mode: (['readonly', 'folder', 'tests'].includes(String(values.aiAgentProfile)) ? String(values.aiAgentProfile) : 'full') as 'full' | 'readonly' | 'folder' | 'tests', dir: String(values.aiAgentProfileDir || '').slice(0, 200) } : undefined,
       maxRepeat: isAgent ? Number(values.aiAgentMaxRepeat) || 3 : undefined,
+      stepMode: isAgent && values.aiAgentStepMode === true,
+      verify: isAgent && values.aiAgentVerify === true,
       allowCommands: values.aiAllowCommands !== false,
       useProject: true,
       messages
@@ -702,12 +705,15 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   sendRef.current = send;
   const stop = () => { if (runRef.current) void api?.cancel(runRef.current.runId); };
 
-  const decideSession = (msgId: string, a: { id: string; server?: string; mcpTool?: string }) => {
+  const [grantTick, setGrantTick] = useState(0);
+  const decideSession = (msgId: string, a: { id: string; tool?: string; server?: string; mcpTool?: string }) => {
     if (a.server && a.mcpTool) sessionAllowAdd(session.id, a.server, a.mcpTool);
+    else if (EDIT_TOOLS.has(a.tool ?? '')) { sessionAllowAdd(session.id, NOVA, a.tool as string); setGrantTick((n) => n + 1); }
     decide(msgId, a.id, true);
   };
-  const revokeSession = (msgId: string, a: { id: string; server?: string; mcpTool?: string }) => {
+  const revokeSession = (msgId: string, a: { id: string; tool?: string; server?: string; mcpTool?: string }) => {
     if (a.server && a.mcpTool) sessionAllowRemove(session.id, a.server, a.mcpTool);
+    else if (EDIT_TOOLS.has(a.tool ?? '')) { sessionAllowRemove(session.id, NOVA, a.tool as string); setGrantTick((n) => n + 1); }
     patchMsg(session.id, msgId, (m) => ({ ...m, approvals: (m.approvals ?? []).map((x) => (x.id === a.id ? { ...x, auto: false } : x)) }));
   };
   // allow: hepsi / reddet / satır satır kabulde seçilen sıra numaraları (ana süreç yalnız onları yazar)
@@ -907,6 +913,9 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
                     ) : (
                       <div className="mt-2 flex flex-wrap gap-1.5">
                         <button className="min-h-6 px-3 rounded bg-emerald-600 hover:bg-emerald-500 text-white" onClick={() => decide(m.id, a.id, true)}>{t('aiApprove')}</button>
+                        {EDIT_TOOLS.has(a.tool) && !a.risk && (
+                          <button className="min-h-6 px-3 rounded bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-100 text-start" onClick={() => decideSession(m.id, a)}>{t('aiApproveSessionEdit')}</button>
+                        )}
                         {a.tool === 'mcp' && a.server && a.mcpTool && !a.destructive && (
                           <button className="min-h-6 px-3 rounded bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-100 text-start" title={t('aiApproveSessionTip')} onClick={() => decideSession(m.id, a)}>{t('aiApproveSession')}</button>
                         )}
@@ -974,6 +983,9 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
             <span className="ai-ctx-meta shrink-0">{ctxInfo.kind === 'secret' ? t('aiCtxSecret') : selLines > 0 ? t('aiCtxSel').split('{n}').join(String(selLines)) : ctxInfo.kind === 'truncated' ? t('aiCtxTrunc').split('{n}').join(formatChars(ctxInfo.chars)) : ctxInfo.kind === 'file' ? t('aiCtxSize').split('{n}').join(formatChars(ctxInfo.chars)) : t('aiCtxFile')}</span>
           </button>
         )}
+        {isAgent && (() => { void grantTick; const gr = sessionAllowList(session.id); return gr.length ? (
+          <div data-session-grants className="px-1 pb-1 flex flex-wrap items-center gap-1 text-[10.5px] text-zinc-400"><span>{t('aiGrantsTitle')}:</span>{gr.map((g) => (<button key={g.server + g.tool} type="button" title={t('aiGrantRevoke')} aria-label={`${t('aiGrantRevoke')}: ${g.tool}`} className="rounded bg-zinc-700/60 hover:bg-zinc-600 px-1.5 py-0.5 font-mono" onClick={() => { sessionAllowRemove(session.id, g.server, g.tool); setGrantTick((n) => n + 1); }}>{g.tool} ✕</button>))}</div>
+        ) : null; })()}
         {!isAgent && !busy && selLines > 0 && ctxOn && (
           <ChipSlider className="pb-1.5" label={t('aiModeAsk')}>
             {(['aiSelExplain', 'aiSelBugs', 'aiSelSimplify', 'aiSelDoc'] as const).map((k, i) => (

@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **260** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **261** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -63,7 +63,7 @@
 		{
 			"id": "t-ai-assistant",
 			"type": "text",
-			"text": "## ai-assistant (32 test)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]]\n\n`agent-guard` · `context-meter` · `agent-plan` · `project-instructions` · `chat-usage` · `secret-mask` · +26",
+			"text": "## ai-assistant (33 test)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]]\n\n`agent-flow` · `agent-guard` · `context-meter` · `agent-plan` · `project-instructions` · `chat-usage` · +27",
 			"x": 520,
 			"y": 212,
 			"width": 440,
