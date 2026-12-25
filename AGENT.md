@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 25.12.2026: 7. iş yükü dilim 8: G65 ajan değişiklik rozetleri. Açık: sekme rozeti. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 7: G66 TODO panosu. Açık: yok. <!-- alan: search-palette -->
 - 25.12.2026: 7. iş yükü dilim 6: G12 gerekçeli ret. Açık: G12 dosyalar arası değişiklik seti toplu görünümü. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 5: G70 sürükle-bırak. Açık: G12 değişiklik seti kabulü (büyük arayüz işi) sonraki dilimde. <!-- alan: ai-assistant -->
@@ -169,5 +170,4 @@ Kurallar:
 - 25.12.2026: 7. iş yükü dilim 2: G5, G8, G17, G62 yapıldı (agent-flow). Açık: G12 değişiklik seti kabulü sonraki dilimde. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 1: G3, G7, G10, G11, G13, G16 yapıldı (agent-guard). Açık: G12 değişiklik seti kabulü ve G17 oturum izinleri sonraki dilimde. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü listesi yazıldı (G1–G80: ajan çekirdeği, güvenlik, bağlam, çoklu ajan, editörde AI, sohbet, test/hata ayıklama, git, MCP, IDE geneli, terminal, ölçüm). Önerilen sıra listede. Açık: maddeler sırayla küçük dilimlerle alınacak; G60/G61/G69/G50/G14 başlamadan tasarım notu ve güvenlik incelemesi ister. <!-- alan: brain-maintenance -->
-- 25.12.2026: 6. iş yükü dilim 20: F22 değer araması, F15 otomatik kısaltma (bütçeyi kullanıcı seçer), F19 .cast oynatıcı. Açık: yok. <!-- alan: terminal -->
 <!-- durum:end -->

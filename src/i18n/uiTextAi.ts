@@ -950,6 +950,15 @@ export const AI_TEXT = {
   srTodoOwner: {
     tr: "Sahip (TODO(ad))", en: "Owner (TODO(name))", de: "Besitzer (TODO(name))", ru: "Владелец (TODO(имя))", ar: "المالك (TODO(الاسم))", es: "Responsable (TODO(nombre))", fr: "Responsable (TODO(nom))", az: "Sahib (TODO(ad))",
   },
+  aiTouchedTip: {
+    tr: "Son ajan turunda değişti", en: "Changed in the last agent run", de: "Im letzten Agentenlauf geändert", ru: "Изменено в последнем запуске агента", ar: "تغيّر في آخر تشغيل للوكيل", es: "Cambiado en la última ejecución del agente", fr: "Modifié lors de la dernière exécution de l’agent", az: "Son agent işində dəyişdi",
+  },
+  aiTouchedReview: {
+    tr: "{n} dosya değişti · sıradakini incele", en: "{n} files changed · review next", de: "{n} Dateien geändert · nächste prüfen", ru: "Изменено файлов: {n} · следующий", ar: "تغيّر {n} ملفات · راجع التالي", es: "{n} archivos cambiados · revisar el siguiente", fr: "{n} fichiers modifiés · examiner le suivant", az: "{n} fayl dəyişdi · növbətini yoxla",
+  },
+  aiTouchedDismiss: {
+    tr: "Rozetleri temizle", en: "Clear badges", de: "Markierungen löschen", ru: "Убрать метки", ar: "مسح العلامات", es: "Quitar marcas", fr: "Effacer les repères", az: "Nişanları təmizlə",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

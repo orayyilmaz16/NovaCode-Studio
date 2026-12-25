@@ -53,8 +53,10 @@ import { pruneToChanged } from '../services/changedFilter';
 import { matchesExt, parseTreeFilter } from '../services/treeFilter';
 import '../i18n/uiTextEdExplorer'; // tür süzgeci ve değişen dosyalar metinleri
 import '../i18n/uiTextEdNav'; // süzgeç ipucu (-ext:, is:folder)
+import '../i18n/uiTextAi'; // ajan rozeti ipucu
 import { askConfirm } from '../services/confirmBridge';
 import { NOVA_PATH_MIME } from '../services/contextMentions';
+import { isAgentTouched, useAgentTouched } from '../services/agentTouched';
 import { fuzzyMatch, fuzzyTest, loadHistory, recordOpen, saveHistory, suggest, type OpenHistory, type SuggestReason } from '../services/explorerSmart';
 
 type Density = 'compact' | 'comfortable' | 'spacious';
@@ -240,6 +242,7 @@ export const FileTree: React.FC<FileTreeProps> = ({
   onOpenRecent,
   onOpenInTerminal
 }) => {
+  useAgentTouched(); // son ajan turunda değişen dosya rozetleri yeniden çizilsin
   const peersAt = useFilePresence(); // ortak düzenleme: bu dosyada kim var (yalnız oturum içi awareness)
   const { set } = useSettingsActions();
   const treeSort = useSettingValue('treeSort');
@@ -981,6 +984,7 @@ ${t('expIgnoredTip')}` : item.path}
               {pb && (pb.e || pb.w) ? (
                 <span className={`font-mono text-[11px] shrink-0 ${pb.e ? 'text-rose-400' : 'text-amber-300'}`} title={`${pb.e} ✕ · ${pb.w} ⚠`}>{isFolder ? '●' : pb.e || pb.w}</span>
               ) : null}
+              {!isFolder && isAgentTouched(item.path) && <span data-agent-touched-dot title={t('aiTouchedTip')} aria-label={t('aiTouchedTip')} className="size-1.5 rounded-full bg-indigo-400 shrink-0" />}
               {decor === 'dir' && <span className="size-1.5 rounded-full bg-amber-400/70 shrink-0" />}
               {decor && decor !== 'dir' && (
                 <span className={`font-mono text-[11px] shrink-0 w-3 text-center ${GIT_NAME_COLOR[decor]?.split(' ')[0] ?? 'text-zinc-400'}`}>{decor}</span>

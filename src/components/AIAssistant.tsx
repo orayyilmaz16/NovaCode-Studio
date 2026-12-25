@@ -11,6 +11,7 @@ import { t, getUiLang, type TextKey } from '../i18n/uiText';
 import { ActionLog } from './ActionLog';
 import { appendMention, findCtxMentions, mentionFromDrop, NOVA_PATH_MIME, folderListing, formatCtxBlock, problemsText } from '../services/contextMentions';
 import { getProblems } from '../services/problems';
+import { clearAgentTouched, nextAgentTouched, setAgentTouched, useAgentTouched } from '../services/agentTouched';
 import { SECRET_PATH_RE } from '../services/problemAsk';
 import { LocationPicker } from './LocationPicker';
 import { AgentHeroDiagram } from './AgentHeroDiagram';
@@ -428,6 +429,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         runRef.current = null;
         setBusy(false);
       } else if (ev.type === 'done') {
+        if (Array.isArray(ev.changed)) setAgentTouched(ev.changed); // gezginde rozet (G65)
         patchMsg(sessionId, msgId, (m) => ({ ...m, streaming: false, usage: ev.usage && (ev.usage.in || ev.usage.out) ? ev.usage : undefined }));
         // Otomatik ad: ilk yanıttan sonra konu/dosya/dil bilgisiyle bir kez incelt (kullanıcı adı elle verdiyse dokunma; yerelde, veri gitmez)
         setSessions((all) => all.map((s) => {
@@ -740,6 +742,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     patchMsg(session.id, msgId, (m) => ({ ...m, approvals: (m.approvals ?? []).map((x) => (x.id === a.id ? { ...x, auto: false } : x)) }));
   };
   // allow: hepsi / reddet / satır satır kabulde seçilen sıra numaraları (ana süreç yalnız onları yazar)
+  const touched = useAgentTouched();
   const [denyFor, setDenyFor] = useState<string | null>(null);
   const [denyText, setDenyText] = useState('');
   const decide = (msgId: string, approvalId: string, allow: boolean | number[], reason?: string) => {
@@ -990,6 +993,13 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       {pickOpen && <ComposerPicker groups={pickGroups} index={Math.min(pickIdx, Math.max(pickList.length - 1, 0))} onPick={choose} onHover={setPickIdx} />}
 
       {paramAsk && <PromptParamForm command={paramAsk.name} params={paramAsk.params} onCancel={() => setParamAsk(null)} onSubmit={(v) => { const a = paramAsk; setParamAsk(null); void send(a.raw, v); }} />}
+
+      {touched.length > 0 && (
+        <div className="mx-3 mb-1 flex items-center gap-1 shrink-0" data-agent-touched>
+          <button type="button" className="min-w-0 flex-1 truncate rounded bg-indigo-500/15 px-2 py-1 text-start text-[11px] text-indigo-200 hover:bg-indigo-500/25" onClick={() => { const p = nextAgentTouched(); if (p) onOpenFile?.(p); }}>{t('aiTouchedReview').replace('{n}', String(touched.length))}</button>
+          <button type="button" className="icon-btn" aria-label={t('aiTouchedDismiss')} onClick={clearAgentTouched}><X size={12} /></button>
+        </div>
+      )}
 
       {/* Giriş alanı */}
       <div
