@@ -2,6 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Play } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import { loadTasks, type Task } from '../services/tasks';
+import { clearHistory, loadHistory, recentFor, toTask, type TaskRun } from '../services/taskHistory';
+import { relativeTime } from '../services/aiClient';
+import { getUiLang } from '../i18n/uiText';
 import { useFocusTrap } from '../services/useFocusTrap';
 import '../i18n/uiTextAi';
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
@@ -17,6 +20,7 @@ export const TaskPicker: React.FC<Props> = ({ root, onClose, onPick }) => {
   const [tasks, setTasks] = useState<Task[] | null>(null);
   const [invalid, setInvalid] = useState(0);
   const [q, setQ] = useState('');
+  const [recent, setRecent] = useState<TaskRun[]>(() => recentFor(loadHistory(), root, 5));
   const [sel, setSel] = useState(0);
   const box = useRef<HTMLDivElement>(null);
   useFocusTrap(box, true, onClose);
@@ -59,6 +63,18 @@ export const TaskPicker: React.FC<Props> = ({ root, onClose, onPick }) => {
           />
         </div>
         <div className="max-h-[50vh] overflow-y-auto py-1">
+          {!q.trim() && recent.length > 0 && (
+            <div data-task-recent role="group" aria-label={t('taskRecent')} className="pb-1 mb-1 border-b border-zinc-700/70">
+              <div className="flex items-center px-3 h-6 text-[11px] text-zinc-500">{t('taskRecent')}<button type="button" className="ms-auto hover:text-zinc-300" onClick={() => { clearHistory(root); setRecent([]); }}>{t('taskRecentClear')}</button></div>
+              {recent.map((r) => (
+                <button key={`${r.label}:${r.command}`} className="w-full flex items-center gap-2 px-3 h-7 text-left text-[13px] text-zinc-300 hover:bg-nv-hover hover:text-zinc-100" onClick={() => onPick(toTask(r))}>
+                  <span className="truncate">{r.label}</span>
+                  {r.label !== r.command && <span className="truncate text-[11px] text-zinc-500 font-mono">{r.command}</span>}
+                  <span className="ms-auto shrink-0 text-[11px] text-zinc-500">{r.count > 1 ? `${t('taskRunTimes').replace('{n}', String(r.count))} · ` : ''}{relativeTime(r.at, getUiLang())}</span>
+                </button>
+              ))}
+            </div>
+          )}
           {tasks && items.length === 0 && <div className="px-3 py-3 text-[12px] text-zinc-500">{tasks.length === 0 ? t('taskNone') : t('cpNoResults')}</div>}
           {items.map((x, i) => (
             <button

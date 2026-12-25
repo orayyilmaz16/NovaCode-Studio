@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261225-175010-gorev-gecmisi-0123|feat · Görev geçmişi]] → [[preview]]
 - [[20261225-173915-baglam-setleri-21eb|feat · Bağlam setleri]] → [[brain-maintenance]]
 - [[20261225-173203-dusunme-izi-3de9|improve · Düşünme izi]]
 - [[20261225-172435-sohbet-json-4de3|feat · Sohbet JSON dışa/içe aktarma]] → [[testing]]
