@@ -217,7 +217,7 @@ const rd = (p) => fs.readFileSync(path.join(root, p), 'utf8');
     ok(!badLang && keys.length >= 35, `${keys.length} anahtar x 8 dil dolu`, badLang);
     const ph = (s) => (String(s).match(/\{\w+\}/g) || []).sort().join(',');
     ok(keys.every((k) => LANGS.every((l) => ph(X.VIEWEXTRA_TEXT[k][l]) === ph(X.VIEWEXTRA_TEXT[k].en))), 'yer tutucular tüm dillerde aynı');
-    const allSrc = ['JsonStreamView', 'ImageCompare', 'ImageView', 'CsvView', 'DbView', 'CollabPeerList', 'PresenceBadge'].map((f) => rd(`src/components/${f}.tsx`)).join('\n') + rd('src/services/jsonStream.ts') + rd('src/services/csvExport.ts');
+    const allSrc = ['JsonStreamView', 'ImageCompare', 'ImageView', 'CsvView', 'DbView', 'CollabPeerList', 'PresenceBadge', 'ParquetView'].map((f) => rd(`src/components/${f}.tsx`)).join('\n') + rd('src/services/jsonStream.ts') + rd('src/services/csvExport.ts');
     const unused = keys.filter((k) => !allSrc.includes(k));
     ok(unused.length === 0, 'her anahtar arayüzde kullanılıyor', unused.join());
     for (const l of LANGS) {

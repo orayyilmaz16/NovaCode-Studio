@@ -21,6 +21,11 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[docs/brain/actions/audit|audit]] (2): [[DECISIONS#24.12.2026 — Küçük işler + erişilebilirlik turu ortak onay köprüsü, roving tabindex, kontrast/açık tema AA, Agent Window "hatayı yapay zekâya sor", textbuffer son satır sonu, a11y-audit genişletme (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Küçük işler + erişilebilirlik turu…]] · [[DECISIONS#24.12.2026 — Erişilebilirlik denetimi (a11y audit), özellik e2e'si, odak tuzağı sağlamlaştırma|24.12.2026 — Erişilebilirlik denetimi (a11y:aud…]]
 <!-- vault:topics:end -->
 
+### 25.12.2026 — Parquet önizleme için `hyparquet` doğrudan bağımlılık
+- **Karar:** Parquet önizlemesi (F23) için `hyparquet@^1` (MIT, ücretsiz, açık kaynak, sıfır bağımlılık) doğrudan bağımlılık yapıldı.
+- **Gerekçe:** Parquet ikili sütunlu biçimdir; elle ayrıştırmak güvensiz ve kırılgan, mevcut hiçbir paket okumuyor. Yalnız `.parquet` açılınca tembel parça olarak yüklenir (ana pakete girmez, bütçe içinde). Dosya cihazdan çıkmaz (KVKK etkisi yok). Elenenler: DuckDB-WASM (çok ağır), ana süreçte Python (kurulum gerektirir).
+- **Sınır / geri dönüş:** yerleşik kodekler (snappy, gzip) var; zstd/lz4/brotli desteklenmez, şema gösterilip satırlar için ileti çıkar. `ParquetView` ve paket kaldırılabilir.
+
 ### 24.12.2026 — OpenAPI önizleme için `js-yaml` doğrudan bağımlılık
 - **Karar:** YAML OpenAPI belgelerini okumak için `js-yaml` (MIT, ücretsiz, açık kaynak) doğrudan bağımlılık yapıldı (+ `@types/js-yaml` dev). Zaten kilit dosyasında dolaylı (electron-builder) vardı; yeni paket indirilmedi, yalnız sürüm sabitlendi. Yalnız `JSON_SCHEMA` ile ve OpenAPI görünümü açılınca tembel yüklenir.
 - **Gerekçe:** güvenli bir YAML ayrıştırıcıyı elle yazmak riskliydi; mevcut çözüm (var olan paket) yeni tedarik zinciri yüzeyi eklemiyor. Ağ/ücret yok.

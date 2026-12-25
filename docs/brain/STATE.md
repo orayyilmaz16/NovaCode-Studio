@@ -208,7 +208,7 @@
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 453 |
-| `src/components/EditorArea.tsx` | 1005 |
+| `src/components/EditorArea.tsx` | 1008 |
 | `src/components/EditorNavHost.tsx` | 69 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtSandboxUi.tsx` | 141 |
@@ -264,6 +264,7 @@
 | `src/components/OpenApiView.tsx` | 87 |
 | `src/components/OutputPanel.tsx` | 121 |
 | `src/components/PaneSwitcher.tsx` | 60 |
+| `src/components/ParquetView.tsx` | 58 |
 | `src/components/PlanApproval.tsx` | 25 |
 | `src/components/PortsPanel.tsx` | 153 |
 | `src/components/PresenceBadge.tsx` | 24 |
@@ -330,7 +331,7 @@
 | `src/services/aiContext.ts` | 37 |
 | `src/services/analytics.ts` | 72 |
 | `src/services/announcer.ts` | 55 |
-| `src/services/appHelpers.ts` | 38 |
+| `src/services/appHelpers.ts` | 39 |
 | `src/services/appMenus.ts` | 233 |
 | `src/services/blame.ts` | 9 |
 | `src/services/bookmarkEditor.ts` | 42 |
@@ -437,6 +438,7 @@
 | `src/services/palettes.ts` | 262 |
 | `src/services/panelLayout.ts` | 51 |
 | `src/services/panelSections.ts` | 51 |
+| `src/services/parquetInfo.ts` | 48 |
 | `src/services/partialApproval.ts` | 45 |
 | `src/services/personaLang.ts` | 30 |
 | `src/services/pinnedTabs.ts` | 57 |
@@ -583,7 +585,7 @@
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTerm.ts` | 123 |
 | `src/i18n/uiTextTheme.ts` | 1484 |
-| `src/i18n/uiTextViewExtra.ts` | 144 |
+| `src/i18n/uiTextViewExtra.ts` | 162 |
 | `src/i18n/uiTextViewTools.ts` | 158 |
 | `src/i18n/uiTextViewers.ts` | 191 |
 | `src/i18n/uiTextWorkflow.ts` | 42 |
@@ -810,6 +812,7 @@
 | `scripts/tests/palettes.test.cjs` | 76 |
 | `scripts/tests/panel-layout.test.cjs` | 59 |
 | `scripts/tests/panel-sizes.test.cjs` | 22 |
+| `scripts/tests/parquet-view.test.cjs` | 43 |
 | `scripts/tests/partial-edit.test.cjs` | 150 |
 | `scripts/tests/paths.test.cjs` | 88 |
 | `scripts/tests/perf.test.cjs` | 90 |

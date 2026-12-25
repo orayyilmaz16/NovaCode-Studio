@@ -405,7 +405,7 @@ function create(ctx) {
   });
 
   // Önizleme için yerel varlık (görsel/yazı tipi) → data URL. Yalnız çalışma klasörü (veya diyalogla açılmış dosya), izinli uzantılar, en çok 4 MB.
-  const DATA_MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml', ico: 'image/x-icon', bmp: 'image/bmp', woff: 'font/woff', woff2: 'font/woff2', ttf: 'font/ttf', otf: 'font/otf' };
+  const DATA_MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml', parquet: 'application/octet-stream', ico: 'image/x-icon', bmp: 'image/bmp', woff: 'font/woff', woff2: 'font/woff2', ttf: 'font/ttf', otf: 'font/otf' };
   ipcMain.handle('fs:readDataUrl', async (_event, filePath, opts) => {
     try {
       if (typeof filePath === 'string' && ctx.getSsh().isRemote(filePath)) return await ctx.getSsh().fs.readDataUrl(filePath); // uzak görsel: SFTP'den bellekte okunur (16 MB, yalnız görsel uzantıları)

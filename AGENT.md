@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 25.12.2026: 6. iş yükü dilim 15: Parquet önizleme (F23, hyparquet). Açık: zstd/lz4 kodek desteği yok; uzak (ssh) parquet açılmaz. <!-- alan: data-viewers -->
 - 25.12.2026: 6. iş yükü dilim 14: terminal oturum kaydı .cast (F19). Açık: uygulama içi oynatıcı yok (harici asciinema oynatıcısı). <!-- alan: terminal -->
 - 25.12.2026: 6. iş yükü dilim 14: /plan adım onayı (F13) ve /tests test üretme (F14). Açık: yok. <!-- alan: ai-assistant -->
 - 25.12.2026: 6. iş yükü dilim 13: akışlı JSON yola git (F22 kısmen; içerik araması yok). Açık: akışlı JSON'da değer içeriği araması (ana süreçte tarama gerekir). <!-- alan: data-viewers -->
@@ -169,5 +170,4 @@ Kurallar:
 - 24.12.2026: 6. iş yükü dilim 10: gezinti izi klasör/simge menüsü (F2). Açık: yok. <!-- alan: editor-tools -->
 - 24.12.2026: 6. iş yükü dilim 9: tema canlı düzenleyici (F34), yerel renk girdisi, ortak kontrast denetimi. Açık: yok. <!-- alan: settings -->
 - 24.12.2026: 6. iş yükü dilim 8: OpenAPI/Swagger önizleme + .http üretimi (F25); js-yaml doğrudan bağımlılık (DECISIONS). Açık: yok. <!-- alan: data-viewers -->
-- 24.12.2026: 6. iş yükü dilim 7: NOVA.md proje hafızası + gönderilen dosyanın görünmesi + sembolik bağ reddi (F12). Açık: yok. <!-- alan: ai-assistant -->
 <!-- durum:end -->
