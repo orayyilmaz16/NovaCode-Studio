@@ -1,0 +1,24 @@
+---
+type: ayrinti
+parent: ai-assistant
+purpose: Sohbette @ ile bağlam anmaları (7. iş yükü G20): @diff, @errors, @selection, @klasör/
+---
+# AI asistanı: @-bağlam anmaları
+
+> Üst aksiyon: [[actions/ai-assistant|ai-assistant]]. Liste: [[is-yuku-7-tur]] G20 (G45 slash paleti zaten vardı: `/` komut ve MCP araç seçicisi `composerPicker.ts`).
+
+`@` seçicisine **Bağlam** grubu ve klasörler eklendi:
+- `@diff`: çalışma ağacının HEAD'e göre farkı. Yeni IPC `git:diffText` (`git diff --no-ext-diff --no-textconv --unified=2`; commit yoksa yalnız çalışma ağacı), `electron/git/diff-text.cjs` **gizli dosya bloklarını** (`SECRET_FILE`, `.git/`) atar ve 60 KB ile keser. Yol `isValidPath` ile doğrulanır.
+- `@errors`: Sorunlar panelindeki hata ve uyarılar (en çok 40 satır, kök yola göreli).
+- `@selection`: editörde seçili kod.
+- `@klasör/`: dosya listesinden türetilen klasörler (en çok 300); modele o klasörün **dosya adları** (en çok 60, içerik değil) ve ajan için "list_dir ile bak" ipucu gider.
+
+İçerik gönderim anında yerelde toplanır, `maskSecrets`'ten geçer, 6000 karakterle kesilir, iç kod çitleri etkisizleştirilir ve kullanıcı iletisinin önüne eklenir; görünen ileti değişmez. Yalnız kullanıcının yerel modeline gider. Tanıma: `findCtxMentions` yalnız tam sözcükleri sayar (`@diffusion` sayılmaz). Test: `context-mentions.test.cjs`.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Üst aksiyon:** [[docs/brain/actions/ai-assistant|ai-assistant]]
+- **Kardeş notlar:** [[ai-agent-modu]] · [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-ajan-akis]] · [[ai-ajan-guvenligi]] · [[ai-ayar-onizleme-uc]] · [[ai-baglam-kisaltma]] · [[ai-chat]] · [[ai-completion]] · [[ai-dikte-komutlar-baglam]] · [[ai-karar-tek-saglayici]] · [[ai-saglayici-ve-secici]] · [[ai-sohbet-arama-sablon]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

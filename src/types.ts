@@ -917,6 +917,8 @@ export interface ElectronBridge {
   gitBlameLine: (repoPath: string, relPath: string, line: number) => Promise<{ success: boolean; stderr?: string; none?: boolean; uncommitted?: boolean; hash?: string; author?: string; ts?: number; summary?: string }>;
   gitInit: (repoPath: string) => Promise<GitResult>;
   gitDiffFile: (repoPath: string, opts: GitDiffRequest) => Promise<GitDiffResult>;
+  /** Çalışma ağacı farkı (sohbet @diff bağlamı): gizli dosyalar atılmış, en çok 60 KB. */
+  gitDiffText: (repoPath: string) => Promise<{ success: true; text: string; files: number; dropped: number; truncated: boolean } | { success: false; error: string }>;
   /** Sahne boşken tüm değişiklikleri (gizli dosyalar hariç) sahneleyip commit eder; hata olursa dizin geri alınır. */
   gitCommitAll: (repoPath: string, message: string) => Promise<GitResult>;
   /** Geçerli dalı origin'e gönderir ve yukarı akışı kurar. Hatalar: detached, no-remote, invalid-branch. */

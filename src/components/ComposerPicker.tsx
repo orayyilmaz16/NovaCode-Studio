@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { FileCode, Plug, ShieldAlert, SquareSlash, Wrench, Eye } from 'lucide-react';
+import { FileCode, FileDiff, Plug, ShieldAlert, SquareSlash, Wrench, Eye } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAi';
 import { getMcpServers, subscribeMcp } from '../services/mcpStore';
 import { isMcpLinked } from '../services/mcpSummary';
 import type { PickGroup, PickItem, PickKind } from '../services/composerPicker';
 import { McpBrandMark } from './McpBrandMark';
+import { deriveDirs } from '../services/contextMentions';
 
 const BUILTIN = ['new', 'ask', 'agent', 'test'] as const;
 const clean = (s: string) => s.replace(/[^A-Za-z0-9_-]/g, '_');
@@ -47,13 +48,15 @@ export function useComposerItems(opts: { custom: { name: string; hint?: string }
         });
       }
     }
+    if (opts.hasWorkspace) for (const [id, key] of [['diff', 'aiCtxDiffHint'], ['errors', 'aiCtxErrorsHint'], ['selection', 'aiCtxSelectionHint']] as const) out.push({ id: `x:${id}`, kind: 'ctx', label: id, insert: `@${id}`, hint: tx(key) });
+    for (const d of deriveDirs(files)) out.push({ id: `d:${d}`, kind: 'file', label: d, insert: `@${d}`, hint: tx('aiPickFolderHint') });
     for (const f of files) out.push({ id: `f:${f}`, kind: 'file', label: f, insert: `@${f}`, hint: '' });
     return out;
-  }, [opts.custom, servers, files]);
+  }, [opts.custom, opts.hasWorkspace, servers, files]);
 }
 
-const ICON: Record<PickKind, typeof Wrench> = { command: SquareSlash, prompt: SquareSlash, file: FileCode, tool: Wrench, server: Plug };
-const GROUP: Record<PickKind, string> = { command: 'aiPickGroupCmd', prompt: 'aiPickGroupPrompt', file: 'aiPickGroupFile', tool: 'aiPickGroupTool', server: 'aiPickGroupServer' };
+const ICON: Record<PickKind, typeof Wrench> = { command: SquareSlash, prompt: SquareSlash, file: FileCode, tool: Wrench, server: Plug, ctx: FileDiff };
+const GROUP: Record<PickKind, string> = { command: 'aiPickGroupCmd', prompt: 'aiPickGroupPrompt', file: 'aiPickGroupFile', ctx: 'aiPickGroupCtx', tool: 'aiPickGroupTool', server: 'aiPickGroupServer' };
 
 /** Gruplu seçici: komutlar, eklentiler (logolu), her MCP sunucusunun araçları kendi başlığı altında, dosyalar. */
 export function ComposerPicker({ groups, index, onPick, onHover }: { groups: PickGroup[]; index: number; onPick: (it: PickItem) => void; onHover: (i: number) => void }) {

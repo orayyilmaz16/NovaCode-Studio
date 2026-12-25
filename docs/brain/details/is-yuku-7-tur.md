@@ -36,7 +36,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 ## 3. Bağlam, hafıza ve kod anlama
 - [ ] **G18 · Yerel anlamsal kod dizini (L):** çalışma klasörü yerel bir gömme modeliyle (Ollama gömme uç noktası) parçalanıp dizinlenir; sohbette "projede X nerede?" yanıtı ilgili parçaları getirir. Dizin yalnız yerel dosyada (`.nova-cache`, git'e girmez), gizli dosyalar hariç, silme düğmesi var. KVKK: veri cihazdan çıkmaz. *Risk orta (disk/süre: arka plan, sınırlı).*
 - [ ] **G19 · Sembol grafiği bağlamı (M):** ajan ve sohbet için "bu fonksiyonu çağıranlar / çağırdıkları / içe aktaranlar" yerel çözümleyiciyle (Monaco TS hizmeti, LSP referansları) çıkarılıp bağlama eklenir; token bütçesine göre kırpılır. *Risk düşük.*
-- [ ] **G20 · @-anmalar genişletme (S):** `@dosya` yanında `@klasör`, `@sembol`, `@git-diff`, `@terminal-son-çıktı`, `@hatalar` (Sorunlar paneli), `@seçim`; hepsi bağlam önizlemesinde görünür ve tek tek çıkarılabilir (mevcut şeffaflık kuralı). *Risk düşük.*
+- [x] **G20 · @-anmalar genişletme (S):** `@dosya` yanında `@klasör`, `@sembol`, `@git-diff`, `@terminal-son-çıktı`, `@hatalar` (Sorunlar paneli), `@seçim`; hepsi bağlam önizlemesinde görünür ve tek tek çıkarılabilir (mevcut şeffaflık kuralı). *Risk düşük.*
 - [ ] **G21 · Akıllı bağlam seçici (M):** istem gönderilmeden önce "bu soru için önerilen dosyalar" (açık sekmeler, son düzenlenenler, içe aktarma komşuları) çip olarak önerilir; kullanıcı onaylar. Otomatik ekleme yok. *Risk düşük.*
 - [ ] **G22 · Çok katmanlı proje hafızası (M):** `AGENTS.md`/`NOVA.md` benzeri dosyaya ek: klasör bazlı hafıza dosyaları (alt klasördeki kural yalnız o klasörde çalışırken yüklenir), kullanıcı genel hafızası (tüm projeler, yerel). Hangi hafızanın yüklendiği bağlam önizlemesinde yazar. *Risk düşük.*
 - [ ] **G23 · Uzun sohbet özeti (M):** bağlam bütçesi aşılırken en eski iletiler atılmak yerine yerel modelle özetlenir (isteğe bağlı, kapalı varsayılan); özet sohbette görünür ve düzenlenebilir. *Risk düşük.*
@@ -67,7 +67,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 - [ ] **G42 · Yanıt karşılaştırma (M):** aynı istemi iki yerel modelle yan yana çalıştır, farkı göster; seç ve devam et. *Risk düşük.*
 - [ ] **G43 · Sohbeti dışa aktar/içe aktar (S):** Markdown ve JSON; sır maskesi (varsayılan açık); içe aktarma yalnız yerel dosyadan, biçim doğrulamalı. KVKK: dosya kullanıcının seçtiği yere yazılır. *Risk düşük.*
 - [ ] **G44 · Sesli yanıt okuma (S):** tarayıcıya yerleşik konuşma sentezi (yerel), açılıp kapanır; ağ yok. *Risk düşük.*
-- [ ] **G45 · Slash komut paleti (S):** `/` yazınca tüm komutlar (yerleşik + `.nova/commands`) açıklamalarıyla listelenir, ok tuşlarıyla seçilir, argüman ipucu gösterir. *Risk düşük.*
+- [x] **G45 · Slash komut paleti (S):** `/` yazınca tüm komutlar (yerleşik + `.nova/commands`) açıklamalarıyla listelenir, ok tuşlarıyla seçilir, argüman ipucu gösterir. *Risk düşük.*
 - [ ] **G46 · Düşünme izi görünümü (S):** "düşünme" destekleyen modellerde akıl yürütme bloğu katlanır ve ayrı stilde gösterilir; kopyalamada varsayılan hariç. *Risk düşük.*
 - [ ] **G47 · Sohbet yer imleri ve sabitleme (S):** önemli iletiyi sabitle, sohbet içi içindekiler listesi. *Risk düşük.*
 

@@ -131,3 +131,6 @@ Settings → AI → **Trim long chats automatically (context budget)**. Off by d
 - **Verify automatically before finishing** (off by default): after changing files the agent runs your project's own typecheck/lint/test commands (same approval rules) and tries to fix failures; if it cannot, it says it could not verify.
 - Edit approval cards offer **Always approve this tool in this session**; active permissions are listed above the input and can be revoked in one click. Commands never get session permissions.
 - Repeated file reads are served from a per-run cache (invalidated by any write or command).
+
+## @ context mentions
+Type `@` in the chat box: **@diff** (working-tree changes, secret files excluded), **@errors** (Problems panel), **@selection** (selected code) and **@folder/** (its file names). Content is gathered locally, secrets are masked, and it only goes to your local model.

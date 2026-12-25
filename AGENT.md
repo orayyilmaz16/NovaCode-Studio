@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 25.12.2026: 7. iş yükü dilim 3: G20 @-anmaları (diff/errors/selection/klasör), G45 zaten vardı. Açık: yok. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 2: G5, G8, G17, G62 yapıldı (agent-flow). Açık: G12 değişiklik seti kabulü sonraki dilimde. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 1: G3, G7, G10, G11, G13, G16 yapıldı (agent-guard). Açık: G12 değişiklik seti kabulü ve G17 oturum izinleri sonraki dilimde. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü listesi yazıldı (G1–G80: ajan çekirdeği, güvenlik, bağlam, çoklu ajan, editörde AI, sohbet, test/hata ayıklama, git, MCP, IDE geneli, terminal, ölçüm). Önerilen sıra listede. Açık: maddeler sırayla küçük dilimlerle alınacak; G60/G61/G69/G50/G14 başlamadan tasarım notu ve güvenlik incelemesi ister. <!-- alan: brain-maintenance -->
@@ -169,5 +170,4 @@ Kurallar:
 - 25.12.2026: 6. iş yükü dilim 17: etkileşimli rebase (F7). Açık: gerçek Electron e2e yok (gerçek git IPC testi var); çakışmada saklanan geçici ileti dizini otomatik silinmez. <!-- alan: git-github -->
 - 25.12.2026: 6. iş yükü dilim 16: bağlam penceresi göstergesi (F15). Açık: otomatik kısaltma yok (etkin num_ctx bilinemiyor). <!-- alan: ai-assistant -->
 - 25.12.2026: 6. iş yükü dilim 16: GitHub PR paneli (F8, salt okunur). Açık: PR birleştirme/yorum yazma yok (onaylı ayrı iş). <!-- alan: git-github -->
-- 25.12.2026: 6. iş yükü dilim 15: Parquet önizleme (F23, hyparquet). Açık: zstd/lz4 kodek desteği yok; uzak (ssh) parquet açılmaz. <!-- alan: data-viewers -->
 <!-- durum:end -->

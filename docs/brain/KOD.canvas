@@ -93,7 +93,7 @@
 		{
 			"id": "alan-electron-git",
 			"type": "text",
-			"text": "## `electron/git` (1)\n\n[[git-github]]",
+			"text": "## `electron/git` (2)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]] · [[git-github]]",
 			"x": 1280,
 			"y": 152,
 			"width": 400,

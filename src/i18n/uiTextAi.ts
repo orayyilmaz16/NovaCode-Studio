@@ -917,6 +917,21 @@ export const AI_TEXT = {
   setDesc_aiAgentVerify: {
     tr: "Ajan dosya değiştirdiyse projenin kendi typecheck/lint/test komutlarını çalıştırır (komut onay kuralları aynıdır); başarısızsa düzeltmeyi dener, olmazsa \"doğrulanamadı\" der.", en: "If the agent changed files it runs the project's own typecheck/lint/test commands (same command-approval rules); on failure it tries to fix, otherwise it says \"could not verify\".", de: "Hat der Agent Dateien geändert, führt er die projekteigenen Typecheck-/Lint-/Testbefehle aus (gleiche Genehmigungsregeln); bei Fehlern versucht er zu beheben, sonst meldet er „nicht verifiziert“.", ru: "Если агент менял файлы, он запускает собственные команды проекта (typecheck/lint/test; те же правила подтверждения); при ошибке пытается исправить, иначе сообщает «не удалось проверить».", ar: "إذا غيّر الوكيل ملفات فسيشغّل أوامر المشروع (typecheck/lint/test) بقواعد الموافقة نفسها؛ وعند الفشل يحاول الإصلاح وإلا يقول «تعذّر التحقق».", es: "Si el agente cambió archivos, ejecuta los comandos propios del proyecto (typecheck/lint/test; mismas reglas de aprobación); si falla intenta corregir, si no dice «no se pudo verificar».", fr: "Si l’agent a modifié des fichiers, il lance les commandes du projet (typecheck/lint/test ; mêmes règles d’approbation) ; en cas d’échec il tente de corriger, sinon il indique « non vérifié ».", az: "Agent fayl dəyişibsə layihənin typecheck/lint/test əmrlərini işlədir (eyni təsdiq qaydaları); uğursuzdursa düzəltməyə çalışır, olmasa «təsdiqlənmədi» deyir.",
   },
+  aiPickGroupCtx: {
+    tr: "Bağlam", en: "Context", de: "Kontext", ru: "Контекст", ar: "السياق", es: "Contexto", fr: "Contexte", az: "Kontekst",
+  },
+  aiCtxDiffHint: {
+    tr: "Çalışma ağacı farkı (gizli dosyalar hariç)", en: "Working tree diff (secret files excluded)", de: "Arbeitsbaum-Diff (ohne geheime Dateien)", ru: "Diff рабочего дерева (без секретных файлов)", ar: "فروقات شجرة العمل (دون الملفات السرية)", es: "Diff del árbol de trabajo (sin archivos secretos)", fr: "Diff de l’arbre de travail (sans fichiers secrets)", az: "İş ağacı fərqi (gizli fayllar xaric)",
+  },
+  aiCtxErrorsHint: {
+    tr: "Sorunlar panelindeki hata ve uyarılar", en: "Errors and warnings from the Problems panel", de: "Fehler und Warnungen aus dem Problems-Panel", ru: "Ошибки и предупреждения из панели проблем", ar: "الأخطاء والتحذيرات من لوحة المشكلات", es: "Errores y avisos del panel de problemas", fr: "Erreurs et avertissements du panneau Problèmes", az: "Problemlər panelindəki xətalar və xəbərdarlıqlar",
+  },
+  aiCtxSelectionHint: {
+    tr: "Editörde seçili kod", en: "Code selected in the editor", de: "Im Editor markierter Code", ru: "Выделенный в редакторе код", ar: "الشيفرة المحددة في المحرر", es: "Código seleccionado en el editor", fr: "Code sélectionné dans l’éditeur", az: "Redaktorda seçilmiş kod",
+  },
+  aiPickFolderHint: {
+    tr: "Klasör (dosya adları bağlama girer)", en: "Folder (file names go into the context)", de: "Ordner (Dateinamen gehen in den Kontext)", ru: "Папка (имена файлов попадают в контекст)", ar: "مجلد (تدخل أسماء الملفات في السياق)", es: "Carpeta (los nombres de archivo entran en el contexto)", fr: "Dossier (les noms de fichiers entrent dans le contexte)", az: "Qovluq (fayl adları kontekstə düşür)",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

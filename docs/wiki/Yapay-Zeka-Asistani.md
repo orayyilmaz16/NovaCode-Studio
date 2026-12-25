@@ -131,3 +131,6 @@ Ayarlar → Yapay zekâ → **Uzun sohbeti otomatik kısalt (bağlam bütçesi)*
 - **Bitirmeden önce otomatik doğrula** (varsayılan kapalı): dosya değiştirdikten sonra projenin kendi typecheck/lint/test komutlarını çalıştırır (aynı onay kuralları) ve hataları düzeltmeye çalışır; olmazsa "doğrulanamadı" der.
 - Düzenleme onay kartında **Bu oturumda bu aracı hep onayla** seçeneği vardır; etkin izinler giriş kutusunun üstünde listelenir ve tek tıkla geri alınır. Komutlara oturum izni verilmez.
 - Aynı dosyanın tekrar okunması çalıştırma başına önbellekten gelir (her yazma/komutta temizlenir).
+
+## @ bağlam anmaları
+Sohbet kutusuna `@` yaz: **@diff** (çalışma ağacı değişiklikleri, gizli dosyalar hariç), **@errors** (Sorunlar paneli), **@selection** (seçili kod) ve **@klasör/** (dosya adları). İçerik yerelde toplanır, sırlar maskelenir ve yalnız yerel modeline gider.
