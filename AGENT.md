@@ -4,13 +4,13 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.38.0** (minor, 24.12.2026) · notlar `release-notes/v1.38.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Yeni özellikler: Commit mesajı ipuçları
-- Yeni özellikler: Diyagramı SVG/PNG kaydet
-- Yeni özellikler: Eklenti şablon türleri
-- Yeni özellikler: Seçimi snippet'e dönüştür
-- Yeni özellikler: Klavye ön ayarları
-- … ve 9 madde daha (`release-notes/v1.38.0.md`)
+**Son sürüm v1.39.0** (minor, 25.12.2026) · notlar `release-notes/v1.39.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Yeni özellikler: Tema düzenleyici
+- Yeni özellikler: Gezinti izi menüsü
+- Yeni özellikler: Porttan önizlemeye
+- Yeni özellikler: Komutu yeniden çalıştır
+- Yeni özellikler: Büyük JSON'da yola git
+- … ve 4 madde daha (`release-notes/v1.39.0.md`)
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
