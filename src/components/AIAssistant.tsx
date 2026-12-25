@@ -1,5 +1,6 @@
 import { PlanApproval } from './PlanApproval';
 import { announce } from '../services/announcer';
+import { SpeakMsg } from './SpeakMsg';
 import { hasThink, splitThink, stripThink } from '../services/thinkTrace';
 import { MAX_IMPORT_BYTES, exportJson, parseImport } from '../services/chatTransfer';
 import { contextState, lastPromptTokens, trimHistory } from '../services/contextMeter';
@@ -1026,6 +1027,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
                 {(m.usage || (m.text && !m.streaming)) && (
                   <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-zinc-500">
                     {m.text && !m.streaming && <CopyMsg text={stripThink(m.text)} />}
+                    {m.text && !m.streaming && <SpeakMsg text={m.text} />}
                     {m.usage && <span>{t('aiUsage').replace('{in}', String(m.usage.in)).replace('{out}', String(m.usage.out))}</span>}
                   </div>
                 )}
