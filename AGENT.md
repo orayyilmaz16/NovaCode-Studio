@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 25.12.2026: 7. iş yükü dilim 18: G43 sohbet JSON dışa/içe aktarma. Açık: içe aktarma yalnız JSON (Markdown değil); maskeleme sezgisel. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 17: G15 enjeksiyon uyarısı. Açık: yalnız bilinen EN/TR kalıplar; kirli işareti tüm çalıştırma boyunca kalır (çağrı bazlı ayrım yok). <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 16: G31 satır içi düzenleme. Açık: fark kartta, Monaco satır içi fark değil; gerçek Ollama ile elle denenmedi. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 15: G1 görev panosu (kısmi). Açık: adıma tıklayınca dosya/komut çıktısına gitme; yalnız /plan adımları izlenir. <!-- alan: ai-assistant -->
@@ -169,5 +170,4 @@ Kurallar:
 - 25.12.2026: 7. iş yükü dilim 11: G34 seçili kod için yapay zekâ kartı. Açık: gerçek Ollama ile elle deneme yapılmadı. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 10: G71 '# istek' komut önerisi (ayar kapalı varsayılan, yerel Ollama, çalıştırılmaz). Açık: gerçek Ollama ile elle deneme yapılmadı (sahte fetch testli). <!-- alan: terminal -->
 - 25.12.2026: 7. iş yükü dilim 9: G72 hataları kopyala (yerel). Açık: uzun çıktıyı yapay zekâya özetletme mevcut onaylı akışta. <!-- alan: terminal -->
-- 25.12.2026: 7. iş yükü dilim 8: G65 ajan değişiklik rozetleri. Açık: sekme rozeti. <!-- alan: ai-assistant -->
 <!-- durum:end -->

@@ -1067,6 +1067,18 @@ export const AI_TEXT = {
   iedMenu: {
     tr: "Yapay zekâ ile düzenle (Ctrl+K Ctrl+I)", en: "Edit with AI (Ctrl+K Ctrl+I)", de: "Mit KI bearbeiten (Strg+K Strg+I)", ru: "Править с ИИ (Ctrl+K Ctrl+I)", ar: "تعديل بالذكاء الاصطناعي (Ctrl+K Ctrl+I)", es: "Editar con IA (Ctrl+K Ctrl+I)", fr: "Modifier avec l’IA (Ctrl+K Ctrl+I)", az: "Süni intellektlə redaktə (Ctrl+K Ctrl+I)",
   },
+  aiExportJson: {
+    tr: "JSON olarak dışa aktar", en: "Export as JSON", de: "Als JSON exportieren", ru: "Экспорт в JSON", ar: "تصدير بصيغة JSON", es: "Exportar como JSON", fr: "Exporter en JSON", az: "JSON kimi ixrac et",
+  },
+  aiImportChat: {
+    tr: "Sohbet içe aktar (JSON)", en: "Import chat (JSON)", de: "Chat importieren (JSON)", ru: "Импорт чата (JSON)", ar: "استيراد محادثة (JSON)", es: "Importar chat (JSON)", fr: "Importer un chat (JSON)", az: "Söhbəti idxal et (JSON)",
+  },
+  aiImportOk: {
+    tr: "Sohbet içe aktarıldı ({n} ileti).", en: "Chat imported ({n} messages).", de: "Chat importiert ({n} Nachrichten).", ru: "Чат импортирован (сообщений: {n}).", ar: "تم استيراد المحادثة ({n} رسالة).", es: "Chat importado ({n} mensajes).", fr: "Chat importé ({n} messages).", az: "Söhbət idxal edildi ({n} mesaj).",
+  },
+  aiImportBad: {
+    tr: "Dosya geçerli bir NovaCode sohbeti değil ya da çok büyük (en çok 2 MB).", en: "The file is not a valid NovaCode chat or is too large (max 2 MB).", de: "Die Datei ist kein gültiger NovaCode-Chat oder zu groß (max. 2 MB).", ru: "Файл не является чатом NovaCode или слишком велик (макс. 2 МБ).", ar: "الملف ليس محادثة NovaCode صالحة أو أنه كبير جدًا (الحد 2 ميغابايت).", es: "El archivo no es un chat válido de NovaCode o es demasiado grande (máx. 2 MB).", fr: "Le fichier n’est pas un chat NovaCode valide ou est trop volumineux (max. 2 Mo).", az: "Fayl etibarlı NovaCode söhbəti deyil və ya çox böyükdür (maks. 2 MB).",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

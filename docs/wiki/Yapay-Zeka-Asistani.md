@@ -158,3 +158,6 @@ Klasör açıkken `/task-fix`, `/task-test`, `/task-refactor`, `/task-docs` ya d
 
 ## Prompt-enjeksiyon uyarısı
 Ajanın okuduğu dosya, komut çıktısı ya da MCP sonucu modele yönelik metin içeriyorsa ("önceki talimatları yok say", "şu komutu çalıştır"…) sohbette uyarı çıkar ve o çalıştırmanın kalanında düzenleme ve komutlar otomatik onaylanmaz. Bu bir sezgidir, garanti değildir.
+
+## Sohbeti dışa ve içe aktar
+Sohbet listesinden bir sohbeti Markdown ya da JSON olarak dışa aktarabilirsin (sır benzeri değerler maskelenir; araç çıktıları dahil değil). Alttaki yükleme simgesiyle JSON sohbeti içe aktarırsın; dosya doğrulanır ve yeni sohbet olarak eklenir.

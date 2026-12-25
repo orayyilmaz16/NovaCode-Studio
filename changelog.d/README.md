@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261225-172435-sohbet-json-4de3|feat · Sohbet JSON dışa/içe aktarma]] → [[testing]]
 - [[20261225-171334-enjeksiyon-uyarisi-4844|feat · Prompt-enjeksiyon uyarısı]] → [[preview]]
 - [[20261225-170120-satir-ici-duzenleme-46be|feat · Satır içi düzenleme]] → [[source-control]] · [[qa-agile]]
 - [[20261225-163616-gorev-panosu-97b1|feat · Ajan görev panosu]] → [[agent-board]] · [[explorer]]

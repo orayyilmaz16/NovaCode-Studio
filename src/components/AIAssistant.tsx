@@ -1,5 +1,6 @@
 import { PlanApproval } from './PlanApproval';
 import { announce } from '../services/announcer';
+import { MAX_IMPORT_BYTES, exportJson, parseImport } from '../services/chatTransfer';
 import { contextState, lastPromptTokens, trimHistory } from '../services/contextMeter';
 import { planPrompt, testGenPrompt } from '../services/agentPlan';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -599,6 +600,29 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     const runningId = runRef.current?.sessionId;
     setSessions((all) => all.filter((s) => s.mode !== mode || s.pinned || s.id === session.id || s.id === runningId)); // yalnız bu modun sohbetleri; akan yanıt korunur
   };
+  const downloadText = (name: string, text: string, mime: string) => {
+    const url = URL.createObjectURL(new Blob([text], { type: mime }));
+    const a = document.createElement('a'); a.href = url; a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const exportSessionJson = (id: string) => {
+    const s = sessions.find((x) => x.id === id);
+    if (!s) return;
+    const slug = (s.title || 'chat').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'chat';
+    downloadText(`${slug}.json`, exportJson(s), 'application/json;charset=utf-8');
+  };
+  // İçe aktarma (G43): yalnız kullanıcının seçtiği yerel dosya, doğrulanır, yeni sohbet olarak eklenir
+  const importSession = (file: File) => {
+    if (file.size > MAX_IMPORT_BYTES) { announce(t('aiImportBad')); return; }
+    void file.text().then((raw) => {
+      const r = parseImport(raw);
+      if (!r.ok) { announce(t('aiImportBad')); return; }
+      const imp = { ...r.session, mode }; // görünür olsun diye etkin kipe alınır
+      setSessions((all) => [imp, ...all]);
+      setActiveId(imp.id);
+      announce(t('aiImportOk').replace('{n}', String(r.session.messages.length)));
+    }).catch(() => announce(t('aiImportBad')));
+  };
   const exportSession = (id: string) => {
     const s = sessions.find((x) => x.id === id);
     if (!s) return;
@@ -841,6 +865,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
           onPin={pinSession}
           onDelete={deleteById}
           onExport={exportSession}
+          onExportJson={exportSessionJson}
+          onImport={importSession}
           onSetCategory={setCategory}
           onClearUnpinned={clearUnpinned}
         />

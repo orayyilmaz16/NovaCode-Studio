@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpDown, CalendarDays, Check, ChevronDown, Download, MessageSquare, Pencil, Pin, PinOff, Search, Tag, Trash2, X, Zap } from 'lucide-react';
+import { ArrowUpDown, CalendarDays, Check, ChevronDown, Download, FileJson, MessageSquare, Pencil, Pin, PinOff, Search, Tag, Trash2, Upload, X, Zap } from 'lucide-react';
 import { t, getUiLang, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
 import { searchSessions, type SessionHit } from '../services/chatSearch';
@@ -26,6 +26,8 @@ interface Props {
   onPin: (id: string) => void;
   onDelete: (id: string) => void;
   onExport: (id: string) => void;
+  onExportJson: (id: string) => void;
+  onImport: (file: File) => void;
   /** null = otomatik (konudan yeniden hesaplanır). */
   onSetCategory: (id: string, cat: CategoryId | null) => void;
   onClearUnpinned: () => void;
@@ -84,7 +86,8 @@ const RenameInput: React.FC<{ initial: string; onCommit: (v: string) => void; on
   );
 };
 
-export const ChatSessions: React.FC<Props> = ({ sessions, current, activeId, busyId, renameId, setRenameId, onSelect, onRename, onPin, onDelete, onExport, onSetCategory, onClearUnpinned }) => {
+export const ChatSessions: React.FC<Props> = ({ sessions, current, activeId, busyId, renameId, setRenameId, onSelect, onRename, onPin, onDelete, onExport, onExportJson, onImport, onSetCategory, onClearUnpinned }) => {
+  const importRef = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
   const [hi, setHi] = useState(0);
@@ -310,6 +313,7 @@ export const ChatSessions: React.FC<Props> = ({ sessions, current, activeId, bus
                                 <button className={`${act} ${tagFor === s.id ? 'text-indigo-300!' : ''}`} onClick={() => setTagFor(tagFor === s.id ? null : s.id)} title={t('aiSetCategory')} aria-label={t('aiSetCategory')} aria-expanded={tagFor === s.id}><Tag size={12} /></button>
                                 <button className={act} onClick={() => setRenameId(s.id)} title={`${t('aiRename')} (F2)`} aria-label={t('aiRename')}><Pencil size={12} /></button>
                                 <button className={act} onClick={() => onExport(s.id)} disabled={!s.messages.some((m) => m.text)} title={t('aiExport')} aria-label={t('aiExport')}><Download size={12} /></button>
+                                <button className={act} onClick={() => onExportJson(s.id)} disabled={!s.messages.some((m) => m.text)} title={t('aiExportJson')} aria-label={t('aiExportJson')}><FileJson size={12} /></button>
                                 <button className={act} onClick={() => setConfirm(s.id)} title={t('aiDeleteSession')} aria-label={t('aiDeleteSession')}><Trash2 size={12} /></button>
                               </>
                             )}
@@ -330,7 +334,10 @@ export const ChatSessions: React.FC<Props> = ({ sessions, current, activeId, bus
           </div>
 
           <div className="flex items-center justify-between gap-2 px-3 h-8 border-t border-zinc-800 text-[10.5px] text-zinc-500 shrink-0">
-            <span>{t('aiSessionCount').replace('{n}', String(sessions.length))}</span>
+            <span className="flex items-center gap-1.5">{t('aiSessionCount').replace('{n}', String(sessions.length))}
+              <button className="hover:text-zinc-200 transition-colors" onClick={() => importRef.current?.click()} title={t('aiImportChat')} aria-label={t('aiImportChat')}><Upload size={11} /></button>
+              <input ref={importRef} type="file" accept="application/json,.json" className="hidden" data-chat-import onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onImport(f); }} />
+            </span>
             {unpinnedCount > 0 && (
               confirm === '*' ? (
                 <span className="flex items-center gap-1">
