@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261225-133710-is-yuku-7-dilim-10-a7fe|25.12.2026 · is-yuku-7-dilim-10]] → [[terminal]]
 - [[20261225-131004-is-yuku-7-dilim-9-e76e|25.12.2026 · is-yuku-7-dilim-9]] → [[terminal]]
 - [[20261225-130110-is-yuku-7-dilim-8-500d|25.12.2026 · is-yuku-7-dilim-8]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261225-124300-is-yuku-7-dilim-7-8d4a|25.12.2026 · is-yuku-7-dilim-7]] → [[search-palette]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261224-185335-ozellik-dilim-8-openapi-6b03|24.12.2026 · ozellik-dilim-8-openapi]] → [[data-viewers]]
 - [[20261224-180931-ozellik-dilim-7-hafiza-d1c6|24.12.2026 · ozellik-dilim-7-hafiza]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261224-180109-ozellik-dilim-6-saglik-d5e8|24.12.2026 · ozellik-dilim-6-saglik]] → [[extensions]]
-- [[20261224-175928-ozellik-dilim-6-test-duyuru-ff05|24.12.2026 · ozellik-dilim-6-test-duyuru]] → [[ui-design]]
 - [[20261224-175318-ozellik-f37-baba|24.12.2026 · ozellik-f37]] → [[brain-maintenance]]
 - [[20261224-173220-ozellik-dilim-4-c35e|24.12.2026 · ozellik-dilim-4]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261224-163553-is-yuku-6-tur-ae3c|24.12.2026 · is-yuku-6-tur]] → [[brain-maintenance]]

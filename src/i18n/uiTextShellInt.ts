@@ -102,6 +102,36 @@ export const SHELLINT_TEXT = {
   tsErrDigestDone: {
     tr: "{n} hata satırı kopyalandı ({total} satırdan)", en: "Copied {n} error lines (of {total})", de: "{n} Fehlerzeilen kopiert (von {total})", ru: "Скопировано строк с ошибками: {n} (из {total})", ar: "تم نسخ {n} سطر خطأ (من {total})", es: "Copiadas {n} líneas de error (de {total})", fr: "{n} lignes d’erreur copiées (sur {total})", az: "{n} xəta sətri kopyalandı ({total} sətirdən)",
   },
+  tsNlThinking: {
+    tr: "Komut öneriliyor…", en: "Suggesting a command…", de: "Befehl wird vorgeschlagen …", ru: "Подбираю команду…", ar: "جارٍ اقتراح أمر…", es: "Sugiriendo un comando…", fr: "Suggestion d’une commande…", az: "Əmr təklif olunur…",
+  },
+  tsNlReady: {
+    tr: "Önerilen komut satıra yazıldı ({risk}). Çalıştırmak için Enter'a bas.", en: "Suggested command typed on the line ({risk}). Press Enter to run it.", de: "Vorgeschlagener Befehl in die Zeile geschrieben ({risk}). Zum Ausführen Enter drücken.", ru: "Предложенная команда введена в строку ({risk}). Нажмите Enter для запуска.", ar: "تمت كتابة الأمر المقترح في السطر ({risk}). اضغط Enter لتشغيله.", es: "Comando sugerido escrito en la línea ({risk}). Pulsa Enter para ejecutarlo.", fr: "Commande suggérée saisie sur la ligne ({risk}). Appuie sur Entrée pour l’exécuter.", az: "Təklif olunan əmr sətrə yazıldı ({risk}). İcra üçün Enter bas.",
+  },
+  tsNlFailed: {
+    tr: "Komut önerilemedi (yerel Ollama çalışıyor ve model kurulu mu?)", en: "Could not suggest a command (is local Ollama running with a model?)", de: "Befehl konnte nicht vorgeschlagen werden (läuft lokales Ollama mit Modell?)", ru: "Не удалось предложить команду (запущен ли локальный Ollama с моделью?)", ar: "تعذّر اقتراح أمر (هل يعمل Ollama المحلي مع نموذج؟)", es: "No se pudo sugerir un comando (¿Ollama local en marcha con un modelo?)", fr: "Impossible de suggérer une commande (Ollama local actif avec un modèle ?)", az: "Əmr təklif edilə bilmədi (yerli Ollama və model hazırdırmı?)",
+  },
+  tsNlRisk_read: {
+    tr: "salt okunur", en: "read-only", de: "nur lesend", ru: "только чтение", ar: "قراءة فقط", es: "solo lectura", fr: "lecture seule", az: "yalnız oxuma",
+  },
+  tsNlRisk_write: {
+    tr: "dosya değiştirir", en: "writes files", de: "ändert Dateien", ru: "меняет файлы", ar: "يعدّل الملفات", es: "modifica archivos", fr: "modifie des fichiers", az: "faylları dəyişir",
+  },
+  tsNlRisk_network: {
+    tr: "ağa erişir", en: "uses the network", de: "nutzt das Netzwerk", ru: "использует сеть", ar: "يستخدم الشبكة", es: "usa la red", fr: "utilise le réseau", az: "şəbəkədən istifadə edir",
+  },
+  tsNlRisk_destructive: {
+    tr: "YIKICI", en: "DESTRUCTIVE", de: "ZERSTÖRERISCH", ru: "ДЕСТРУКТИВНАЯ", ar: "مدمّر", es: "DESTRUCTIVO", fr: "DESTRUCTIVE", az: "MƏHVEDİCİ",
+  },
+  tsNlRisk_privileged: {
+    tr: "YÖNETİCİ YETKİSİ", en: "PRIVILEGED", de: "PRIVILEGIERT", ru: "ПРИВИЛЕГИРОВАННАЯ", ar: "بصلاحيات مرتفعة", es: "PRIVILEGIADO", fr: "PRIVILÉGIÉE", az: "İMTİYAZLI",
+  },
+  set_termNlCommand: {
+    tr: "Terminalde '# istek' ile komut öner", en: "Suggest commands from '# request' in the terminal", de: "Befehle aus '# Anfrage' im Terminal vorschlagen", ru: "Предлагать команды по '# запрос' в терминале", ar: "اقتراح أوامر من '# طلب' في الطرفية", es: "Sugerir comandos con '# petición' en el terminal", fr: "Suggérer des commandes depuis '# demande' dans le terminal", az: "Terminalda '# sorğu' ilə əmr təklif et",
+  },
+  setDesc_termNlCommand: {
+    tr: "Satırı '# ' ile başlatıp Enter'a basınca yazdığın istek yalnız bu bilgisayardaki Ollama'ya gider; önerilen komut satıra yazılır, çalıştırmazsın Enter'a basmadıkça. Kapalı varsayılan.", en: "When you start a line with '# ' and press Enter, your request goes only to Ollama on this computer; the suggested command is typed on the line and never runs until you press Enter. Off by default.", de: "Beginnt eine Zeile mit '# ' und drückst du Enter, geht deine Anfrage nur an Ollama auf diesem Rechner; der Befehl wird in die Zeile geschrieben und läuft erst nach Enter. Standardmäßig aus.", ru: "Если начать строку с '# ' и нажать Enter, запрос уходит только в Ollama на этом компьютере; команда вписывается в строку и не выполняется без Enter. По умолчанию выключено.", ar: "عند بدء السطر بـ '# ' والضغط على Enter يُرسل طلبك إلى Ollama على هذا الجهاز فقط؛ يُكتب الأمر في السطر ولا يُنفَّذ حتى تضغط Enter. معطّل افتراضيًا.", es: "Si empiezas una línea con '# ' y pulsas Enter, tu petición va solo al Ollama de este equipo; el comando se escribe en la línea y no se ejecuta hasta que pulses Enter. Desactivado por defecto.", fr: "Si tu commences une ligne par '# ' et appuies sur Entrée, ta demande va uniquement à Ollama sur cet ordinateur ; la commande est saisie sur la ligne et ne s’exécute qu’après Entrée. Désactivé par défaut.", az: "Sətri '# ' ilə başlayıb Enter basanda sorğun yalnız bu kompüterdəki Ollama-ya gedir; təklif olunan əmr sətrə yazılır və Enter basmayana qədər icra olunmur. Defolt olaraq söndürülüb.",
+  },
 } satisfies Record<string, Dict>;
 
 export type ShellIntTextKey = keyof typeof SHELLINT_TEXT;

@@ -614,6 +614,8 @@ export interface ElectronBridge {
     /** AI arama: doğal dil sorgusunu arama terimlerine genişletir (yalnız yerel Ollama, yalnız sorgu metni gider). Hatalar: invalid, not-local, ollama-down, no-model, timeout, aborted, empty. */
     searchExpand: (query: string) => Promise<{ success: boolean; terms?: string[]; model?: string; error?: string }>;
     searchExpandCancel: () => Promise<{ success: boolean }>;
+    /** Terminalde "# istek" → komut önerisi (yalnız yerel Ollama; çalıştırılmaz). */
+    shellSuggest: (request: string, shell: string) => Promise<{ success: boolean; command?: string; risk?: { level: string; reasons: string[] }; model?: string; error?: string }>;
     /** Yerel modelle akıllı başlık ve takip önerileri (ek istek, yalnız loopback). */
     insight?: (req: { user: string; answer: string; lang: string; model?: string }) => Promise<{ success: boolean; title?: string; followups?: string[]; error?: string }>;
     /** Hata ayıklama/test çıktısını yerel modelle açıklar (yalnız loopback, düz metin döner). */

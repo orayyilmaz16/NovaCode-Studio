@@ -45,3 +45,8 @@ Terminal sekmesinde başlıkta **indir** düğmesi (temizle düğmesinin yanı):
 
 ## Hataları kopyala (G72, 25.12.2026)
 Çıkış kodu ≠ 0 olan komutun yanında **Hataları kopyala** düğmesi: `extractErrors` (`terminalAsk.ts`) çıktıdan hata satırlarını (error/fail/exception/Traceback/ERR!/TS kodu/ENOENT/Hata… kelime sınırlı) ±1 satır bağlamla ayıklar, en çok 60 satır, aralar "…"; panoya kopyalanır. Tamamen yerel: model çağrısı, ağ, depolama yok. Yapay zekâya sormak için mevcut açık onaylı akış (`openAsk`) aynen durur. Test: `terminal-errors.test.cjs`.
+
+## Doğal dilden komut: "# istek" (G71, 25.12.2026)
+Ayar `termNlCommand` (varsayılan **kapalı**). Açıkken istemden sonra `# büyük dosyaları bul` yazıp Enter: kabuk satırı yorum diye yutar, `PtyView` isteği (`nlRequestOf`: `#` istemden sonraki İLK belirteç olmalı; `echo a # b` tetiklemez) ana sürece yollar. `ai:shellSuggest` (`electron/ai/ai-shell.cjs`) yalnız yerel Ollama'dan tek satırlık komut ister; yanıt `parseCommand` ve `safeSuggestion` ile süzülür (tek satır, denetim karakteri yok, ≤300) ve `classifyCommand` ile **risk etiketi** alır. Arayüz komutu 250 ms sonra satıra **yazar, Enter göndermez**; risk (salt okunur/yazar/ağ/yıkıcı/yönetici) uyarıda görünür, yıkıcı ve yönetici uyarı rengindedir. Ana süreç öneriyi asla çalıştırmaz. Test: `terminal-nl.test.cjs`.
+
+**KVKK:** veri = kullanıcının yazdığı istek (≤300 karakter, `scrubSecrets` ile gizli değer kalıpları temizlenmiş) + kabuk türü; yol, çıktı, dosya içeriği gitmez. Amaç = komut önermek. Hukuki sebep = kullanıcının açık eylemi (ayarı açması + `# ` yazması). Saklama yok. Alıcı = yalnız bu bilgisayardaki Ollama (loopback doğrulanır); yurt dışı aktarım yok.

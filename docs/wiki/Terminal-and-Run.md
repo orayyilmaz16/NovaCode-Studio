@@ -42,3 +42,6 @@ Open a `.cast` recording (asciicast v2) in the editor to play it in-app: play/pa
 
 ## Copy errors
 After a failed command, **Copy errors** extracts just the error lines (with one line of context) to the clipboard. It runs locally; nothing is sent anywhere.
+
+## Commands from plain language
+Turn on *Suggest commands from '# request'* in Settings → Terminal. Type `# find large files` at the prompt and press Enter: a local model suggests one command, writes it on the line and labels its risk. It never runs until you press Enter. Your request goes only to Ollama on this computer.

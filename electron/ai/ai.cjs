@@ -7,6 +7,7 @@
 const { ipcMain } = require('electron');
 const commitMsg = require('./ai-commit.cjs');
 const aiSearch = require('./ai-search.cjs');
+const aiShell = require('./ai-shell.cjs');
 const { writeCommandFile, listCommandFiles, deleteCommandFile } = require('./command-file.cjs');
 const { cleanApproval, cleanReason } = require('./partial-edit.cjs');
 const { writeWorkspaceSettings, readWorkspaceSettings } = require('../workspace/workspace-settings.cjs');
@@ -528,6 +529,23 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
       return { success: false, error: 'failed' };
     } finally {
       if (searchAbort === ac) searchAbort = null;
+    }
+  });
+  // Terminalde "# istek" → tek satırlık komut önerisi (G71). Yalnız yerel Ollama; öneri çalıştırılmaz, arayüz satıra yazar.
+  let shellAbort = null;
+  ipcMain.handle('ai:shellSuggest', async (_e, request, shell) => {
+    if (typeof request !== 'string' || typeof shell !== 'string') return { success: false, error: 'invalid' };
+    const base = safeBase('ollama').replace(/\/v1$/, '');
+    if (!isLoopback(base)) return { success: false, error: 'not-local' };
+    if (shellAbort) shellAbort.abort();
+    const ac = new AbortController();
+    shellAbort = ac;
+    try {
+      return await aiShell.suggestCommand({ base, request, shell, signal: ac.signal, scrub: scrubSecrets });
+    } catch {
+      return { success: false, error: 'failed' };
+    } finally {
+      if (shellAbort === ac) shellAbort = null;
     }
   });
   ipcMain.handle('ai:searchExpandCancel', () => {
