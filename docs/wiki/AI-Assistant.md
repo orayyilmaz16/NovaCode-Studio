@@ -170,3 +170,6 @@ Send a message with your `@file` mentions and instruction, then type `/ctx-save 
 
 ## Read replies aloud
 Use the speaker button under a finished reply. It uses your device's own speech voices only; if there is none for your language, nothing is read (cloud voices are never used). Code blocks and links are skipped.
+
+## Edit a message and regenerate
+Hover one of your messages and click the pencil: the chat is cut back to just before it, your text goes back into the input box, and the old version is kept as a separate chat named "(previous version)".

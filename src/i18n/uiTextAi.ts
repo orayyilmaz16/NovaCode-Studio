@@ -1124,6 +1124,15 @@ export const AI_TEXT = {
   aiSpeakNoVoice: {
     tr: "Bu dil için cihazda yerel ses yok; bulut sesi kullanılmaz, okunmadı.", en: "No on-device voice for this language; cloud voices are not used, so nothing was read.", de: "Keine lokale Stimme für diese Sprache; Cloud-Stimmen werden nicht genutzt, es wurde nichts vorgelesen.", ru: "Для этого языка нет локального голоса; облачные голоса не используются, чтение не выполнено.", ar: "لا يوجد صوت محلي لهذه اللغة؛ لا تُستخدم الأصوات السحابية، لذا لم يُقرأ شيء.", es: "No hay voz local para este idioma; no se usan voces en la nube, no se leyó nada.", fr: "Aucune voix locale pour cette langue ; les voix cloud ne sont pas utilisées, rien n’a été lu.", az: "Bu dil üçün cihazda yerli səs yoxdur; bulud səsləri istifadə edilmir, oxunmadı.",
   },
+  aiEditMsg: {
+    tr: "Bu iletiyi düzenle ve buradan yeniden üret", en: "Edit this message and regenerate from here", de: "Diese Nachricht bearbeiten und ab hier neu erzeugen", ru: "Изменить это сообщение и сгенерировать заново отсюда", ar: "عدّل هذه الرسالة وأعد التوليد من هنا", es: "Editar este mensaje y regenerar desde aquí", fr: "Modifier ce message et régénérer à partir d’ici", az: "Bu mesajı redaktə et və buradan yenidən yarat",
+  },
+  aiBranchOld: {
+    tr: "önceki sürüm", en: "previous version", de: "frühere Version", ru: "предыдущая версия", ar: "النسخة السابقة", es: "versión anterior", fr: "version précédente", az: "əvvəlki versiya",
+  },
+  aiEditedFrom: {
+    tr: "Mesajı düzenle, sonra gönder. Eski sohbet “{title}” olarak kaydedildi.", en: "Edit the message, then send. The old chat was kept as “{title}”.", de: "Nachricht bearbeiten, dann senden. Der alte Chat wurde als „{title}“ gespeichert.", ru: "Измените сообщение и отправьте. Прежний чат сохранён как «{title}».", ar: "عدّل الرسالة ثم أرسلها. حُفظت المحادثة القديمة باسم «{title}».", es: "Edita el mensaje y envíalo. El chat anterior se guardó como «{title}».", fr: "Modifie le message puis envoie-le. L’ancien chat a été conservé sous « {title} ».", az: "Mesajı redaktə et, sonra göndər. Köhnə söhbət “{title}” kimi saxlandı.",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

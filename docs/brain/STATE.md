@@ -177,7 +177,7 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1177 |
+| `src/components/AIAssistant.tsx` | 1189 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActionLog.tsx` | 42 |
 | `src/components/ActivityBar.tsx` | 86 |
@@ -363,6 +363,7 @@
 | `src/services/castPlayer.ts` | 46 |
 | `src/services/changedFilter.ts` | 30 |
 | `src/services/changedNav.ts` | 88 |
+| `src/services/chatBranch.ts` | 21 |
 | `src/services/chatPrefs.ts` | 59 |
 | `src/services/chatSearch.ts` | 122 |
 | `src/services/chatTransfer.ts` | 43 |
@@ -581,7 +582,7 @@
 | `src/i18n/uiText.ts` | 1008 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 1131 |
+| `src/i18n/uiTextAi.ts` | 1140 |
 | `src/i18n/uiTextAiChat.ts` | 203 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
@@ -740,6 +741,7 @@
 | `scripts/tests/canvas.test.cjs` | 104 |
 | `scripts/tests/cast-player.test.cjs` | 42 |
 | `scripts/tests/changelog-fragments.test.cjs` | 83 |
+| `scripts/tests/chat-branch.test.cjs` | 39 |
 | `scripts/tests/chat-find.test.cjs` | 55 |
 | `scripts/tests/chat-session-search.test.cjs` | 52 |
 | `scripts/tests/chat-transfer.test.cjs` | 46 |
@@ -1032,7 +1034,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1876 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1879 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 156 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
