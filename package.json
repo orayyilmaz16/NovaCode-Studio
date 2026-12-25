@@ -189,6 +189,7 @@
     "@xterm/xterm": "^6.0.0",
     "electron-is-dev": "^3.0.1",
     "electron-updater": "6.8.11",
+    "hyparquet": "^1.35.3",
     "js-yaml": "^4.3.3",
     "lib0": "0.2.121",
     "lucide-react": "^1.94.0",

@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261225-063211-parquet-onizleme-60be|feat · Parquet önizleme]] → [[preview]]
 - [[20261225-061056-terminal-kayit-f23d|feat · Terminal oturum kaydı]] → [[terminal]] · [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261225-061056-ajan-plan-test-2af6|feat · Ajan planı ve test üretme]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[preview]] · [[testing]]
 - [[20261225-044519-json-yola-git-43c0|feat · Büyük JSON'da yola git]] → [[git-github]]

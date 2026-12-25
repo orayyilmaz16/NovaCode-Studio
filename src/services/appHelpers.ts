@@ -18,7 +18,8 @@ export async function readText(path: string): Promise<ReadResult> {
 }
 export const isSqliteName = (n: string) => /\.(db|sqlite3?|db3)$/i.test(n);
 /** Metin olarak okunmayan, kendi görüntüleyicisi olan dosyalar: SQLite ve ikili görseller (salt okunur, yeniden yazılmaz). */
-export const isBinaryViewName = (n: string) => isSqliteName(n) || isRasterImageName(n);
+export const isParquetName = (n: string) => /\.parquet$/i.test(n);
+export const isBinaryViewName = (n: string) => isSqliteName(n) || isRasterImageName(n) || isParquetName(n);
 export const sepOf = (p: string) => (p.includes('\\') ? '\\' : '/');
 /** Yolu (ayırıcı ve büyük/küçük harf farkı gözetmeden) from → to taşır; etkilenmezse aynısını döner (B-10). */
 export function remapPath(p: string, from: string, to: string): string {

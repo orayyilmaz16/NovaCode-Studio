@@ -137,6 +137,24 @@ export const VIEWEXTRA_TEXT = {
   vxJsGotoMiss: {
     tr: "Yol bulunamadı: {p}", en: "Path not found: {p}", de: "Pfad nicht gefunden: {p}", ru: "Путь не найден: {p}", ar: "المسار غير موجود: {p}", es: "Ruta no encontrada: {p}", fr: "Chemin introuvable : {p}", az: "Yol tapılmadı: {p}",
   },
+  pqInfo: {
+    tr: "{rows} satır · {groups} satır grubu · {size}", en: "{rows} rows · {groups} row groups · {size}", de: "{rows} Zeilen · {groups} Zeilengruppen · {size}", ru: "{rows} строк · {groups} групп строк · {size}", ar: "{rows} صف · {groups} مجموعة صفوف · {size}", es: "{rows} filas · {groups} grupos de filas · {size}", fr: "{rows} lignes · {groups} groupes de lignes · {size}", az: "{rows} sətir · {groups} sətir qrupu · {size}",
+  },
+  pqSchema: {
+    tr: "Şema", en: "Schema", de: "Schema", ru: "Схема", ar: "المخطط", es: "Esquema", fr: "Schéma", az: "Sxem",
+  },
+  pqFirstRows: {
+    tr: "İlk {n} satır (salt okunur)", en: "First {n} rows (read-only)", de: "Erste {n} Zeilen (schreibgeschützt)", ru: "Первые {n} строк (только чтение)", ar: "أول {n} صفًا (للقراءة فقط)", es: "Primeras {n} filas (solo lectura)", fr: "{n} premières lignes (lecture seule)", az: "İlk {n} sətir (yalnız oxumaq üçün)",
+  },
+  pqErrRead: {
+    tr: "Parquet dosyası okunamadı.", en: "Could not read the Parquet file.", de: "Parquet-Datei konnte nicht gelesen werden.", ru: "Не удалось прочитать файл Parquet.", ar: "تعذّرت قراءة ملف Parquet.", es: "No se pudo leer el archivo Parquet.", fr: "Impossible de lire le fichier Parquet.", az: "Parquet faylı oxunmadı.",
+  },
+  pqErrBig: {
+    tr: "Dosya 16 MB sınırını aşıyor; önizleme açılmaz.", en: "The file exceeds the 16 MB limit; no preview.", de: "Die Datei überschreitet 16 MB; keine Vorschau.", ru: "Файл больше 16 МБ; предпросмотр недоступен.", ar: "الملف يتجاوز 16 ميغابايت؛ لا معاينة.", es: "El archivo supera 16 MB; sin vista previa.", fr: "Le fichier dépasse 16 Mo ; pas d’aperçu.", az: "Fayl 16 MB-ı aşır; önizləmə yoxdur.",
+  },
+  pqErrCodec: {
+    tr: "Satırlar okunamadı (sıkıştırma türü desteklenmiyor olabilir); şema yine de gösterilir.", en: "Rows could not be read (the compression codec may be unsupported); the schema is still shown.", de: "Zeilen konnten nicht gelesen werden (Kompression evtl. nicht unterstützt); das Schema wird trotzdem gezeigt.", ru: "Не удалось прочитать строки (возможно, кодек сжатия не поддерживается); схема показана.", ar: "تعذّرت قراءة الصفوف (قد لا يُدعم نوع الضغط)؛ يظل المخطط معروضًا.", es: "No se pudieron leer las filas (puede que la compresión no sea compatible); el esquema se muestra igualmente.", fr: "Lignes illisibles (compression peut-être non prise en charge) ; le schéma reste affiché.", az: "Sətirlər oxunmadı (sıxma növü dəstəklənməyə bilər); sxem yenə də göstərilir.",
+  },
 } satisfies Record<string, Dict>;
 
 export type VxTextKey = keyof typeof VIEWEXTRA_TEXT;
