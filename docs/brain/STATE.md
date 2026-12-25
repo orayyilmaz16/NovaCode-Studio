@@ -81,7 +81,7 @@
 | `electron/ai/agent-flow.cjs` | 84 |
 | `electron/ai/agent-guard.cjs` | 172 |
 | `electron/ai/ai-commit.cjs` | 287 |
-| `electron/ai/ai-prompts.cjs` | 155 |
+| `electron/ai/ai-prompts.cjs` | 162 |
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
@@ -199,6 +199,7 @@
 | `src/components/ChatFind.tsx` | 110 |
 | `src/components/ChatSessions.tsx` | 350 |
 | `src/components/ChipSlider.tsx` | 58 |
+| `src/components/CodeAskCard.tsx` | 60 |
 | `src/components/CollabPeerList.tsx` | 97 |
 | `src/components/CommandPalette.tsx` | 202 |
 | `src/components/CommitHistoryMenu.tsx` | 334 |
@@ -219,7 +220,7 @@
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 453 |
-| `src/components/EditorArea.tsx` | 1015 |
+| `src/components/EditorArea.tsx` | 1020 |
 | `src/components/EditorNavHost.tsx` | 69 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtSandboxUi.tsx` | 141 |
@@ -360,6 +361,7 @@
 | `src/services/chatPrefs.ts` | 59 |
 | `src/services/chatSearch.ts` | 122 |
 | `src/services/chatUsage.ts` | 23 |
+| `src/services/codeAsk.ts` | 36 |
 | `src/services/collabPeers.ts` | 64 |
 | `src/services/collabPresence.ts` | 45 |
 | `src/services/collabRoom.ts` | 170 |
@@ -566,7 +568,7 @@
 | `src/i18n/uiText.ts` | 1008 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 966 |
+| `src/i18n/uiTextAi.ts` | 996 |
 | `src/i18n/uiTextAiChat.ts` | 203 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
@@ -728,6 +730,7 @@
 | `scripts/tests/chat-session-search.test.cjs` | 52 |
 | `scripts/tests/chat-usage.test.cjs` | 25 |
 | `scripts/tests/check-links.test.cjs` | 100 |
+| `scripts/tests/code-ask.test.cjs` | 48 |
 | `scripts/tests/collab-invite.test.cjs` | 65 |
 | `scripts/tests/collab-peers.test.cjs` | 65 |
 | `scripts/tests/command-file.test.cjs` | 90 |
@@ -1005,7 +1008,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1806 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1816 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 156 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

@@ -23,7 +23,7 @@ const { TOOLS, FILE_EDIT_TOOLS, killTree, scrubSecrets, resolveInRoot, isSafeCom
 const { PROVIDERS, isLoopback, safeBase, callOpenAI, extractToolCalls, setStall } = require('./ai-provider.cjs');
 const {
   loadProjectInstructions, describeProjectInstructions, thinkingOf, cleanInstructions, cleanPersona, INSIGHT_MODEL_RE, parseInsight, isTinyModel,
-  EXPLAIN_MAX_CONTEXT, buildExplainPrompt, cleanExplain, buildSystem,
+  EXPLAIN_MAX_CONTEXT, CODE_ASK, buildExplainPrompt, cleanExplain, buildSystem,
 } = require('./ai-prompts.cjs');
 
 const MAX_STEPS = 20;
@@ -466,7 +466,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
   let explainAbort = null;
   ipcMain.handle('ai:explain', async (_e, req) => {
     const r = req && typeof req === 'object' ? req : {};
-    const kind = r.kind === 'test' ? 'test' : 'debug';
+    const kind = r.kind === 'test' || Object.prototype.hasOwnProperty.call(CODE_ASK, r.kind) ? r.kind : 'debug';
     const ctx = scrubSecrets(String(r.context == null ? '' : r.context).slice(0, EXPLAIN_MAX_CONTEXT));
     if (!ctx.trim()) return { success: false, error: 'empty' };
     explainAbort?.abort();

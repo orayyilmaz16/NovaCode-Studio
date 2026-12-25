@@ -46,6 +46,8 @@ import { BreadcrumbBar } from './BreadcrumbBar';
 import { RenamePreview } from './RenamePreview';
 import { TabContextMenu, type TabMenuState } from './TabContextMenu';
 import { NOVA_PATH_MIME } from '../services/contextMentions';
+import { CODE_KINDS, requestCodeAsk } from '../services/codeAsk';
+import { CodeAskCard } from './CodeAskCard';
 
 export interface CollabConfig {
   enabled: boolean;
@@ -671,6 +673,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
         } catch { /* geçersiz sürükleme verisi */ }
       } : undefined}
     >
+      {groupId === 'a' && <CodeAskCard />}
       {dropZone && (
         <div
           aria-hidden
@@ -900,6 +903,8 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
               ed.addCommand(mon.KeyMod.chord(mon.KeyMod.CtrlCmd | mon.KeyCode.KeyK, mon.KeyMod.CtrlCmd | mon.KeyCode.KeyF), () => { void formatActiveDocument(); });
               // Bağlam menüsü: seçili kodu snippet taslağına çevir (Snippet penceresi açılır; kaydetmek kullanıcıya kalır)
               ed.addAction({ id: 'nova.snippetFromSelection', label: t('snFromSelection'), contextMenuGroupId: '9_cutcopypaste', contextMenuOrder: 9, precondition: 'editorHasSelection', run: (e) => { const sel = e.getSelection(); const m = e.getModel(); if (sel && m && !sel.isEmpty()) requestSnippetDraft(m.getValueInRange(sel), m.getLanguageId()); } });
+              // Bağlam menüsü: seçili kod için yapay zekâ kartı (açıkla / basitleştir / performans / güvenlik); gizli dosyada kart kendisi reddeder
+              CODE_KINDS.forEach((kind, i) => ed.addAction({ id: `nova.codeAsk.${kind}`, label: t(({ 'code-explain': 'cakExplain', 'code-simplify': 'cakSimplify', 'code-perf': 'cakPerf', 'code-security': 'cakSecurity' } as const)[kind]), contextMenuGroupId: '9_nova_ai', contextMenuOrder: i + 1, precondition: 'editorHasSelection', run: (e: any) => { const sel = e.getSelection(); const m = e.getModel(); if (sel && m && !sel.isEmpty()) requestCodeAsk({ kind, file: m.uri.scheme === 'file' ? m.uri.fsPath : '', lang: m.getLanguageId(), code: m.getValueInRange(sel) }); } }));
               ed.onDidDispose(registerScrollEditor(groupId, ed)); // bölünmüş editörde kaydırma eşitleme (açıksa)
               setEditorInstance(ed);
               if (focusedRef.current) setActiveEditor(ed);

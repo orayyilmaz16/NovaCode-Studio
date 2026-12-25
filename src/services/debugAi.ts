@@ -67,7 +67,7 @@ export function buildTestContext(raw: string, sum: TestSummary | null, label: st
 export type ExplainResult = { ok: true; text: string } | { ok: false; error: 'empty' | 'no-model' | 'failed' | 'aborted' };
 
 /** Yerel modelle açıklama ister. Boş bağlamda istek atmaz. */
-export async function explain(kind: 'debug' | 'test', context: string): Promise<ExplainResult> {
+export async function explain(kind: 'debug' | 'test' | 'code-explain' | 'code-simplify' | 'code-perf' | 'code-security', context: string): Promise<ExplainResult> {
   if (!context.trim()) return { ok: false, error: 'empty' };
   const api = window.electronAPI?.ai;
   if (!api?.explain) return { ok: false, error: 'failed' };

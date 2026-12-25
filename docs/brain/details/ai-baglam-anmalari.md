@@ -28,3 +28,8 @@ purpose: Sohbette @ ile bağlam anmaları (7. iş yükü G20): @diff, @errors, @
 
 ## Sürükle-bırak (G70)
 Gezgindeki dosya/klasör ya da sekme sohbet kutusuna bırakılınca `@göreli/yol` anması eklenir (`mentionFromDrop`, `appendMention`; iç veri türü `application/x-nova-path`). Çalışma klasörü dışı, `..` içeren, gizli dosya (`.env`, anahtar), boşluk/`@` içeren yollar reddedilir; içerik okunmaz.
+
+## Seçili kod için yüzen kart (G34)
+Editörde kod seçip sağ tık → **Yapay zekâ: bunu açıkla / basitleştir / performansı yorumla / güvenlik açığı var mı?** Sonuç sohbette değil, editörün köşesindeki küçük kartta (`CodeAskCard`, yalnız birincil editör grubunda bağlanır) düz metin olarak çıkar; **Kopyala** ve **Sohbete taşı** düğmeleri var. Mevcut `ai:explain` yolu kullanılır (yeni IPC yok): türler `code-explain|simplify|perf|security` (`CODE_ASK` istemleri, beyaz liste `hasOwnProperty`), ana süreçte `scrubSecrets` + 6000 karakter sınırı. `codeAsk.ts` seçimi 5000 karakterle keser, bağlama tam yol değil yalnız dosya adı koyar; **gizli dosyalardan (.env, anahtar, .npmrc, credentials) kod hiç gönderilmez**. Yeni istek eskisini iptal eder, kart kapanınca istek bırakılır. Test: `code-ask.test.cjs`.
+
+**KVKK:** veri = seçili kod parçası + dosya adı + dil (kod kişisel veri/sır içerebilir; sır kalıpları temizlenir); amaç = kullanıcının istediği açıklama; hukuki sebep = kullanıcının açık eylemi (sağ tık menüsü); saklama yok; alıcı = yalnız yerel Ollama, yurt dışı aktarım yok.

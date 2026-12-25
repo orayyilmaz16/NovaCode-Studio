@@ -103,8 +103,15 @@ function parseInsight(text) {
 const EXPLAIN_MAX_CONTEXT = 6000;
 const EXPLAIN_LANGS = { tr: 'Türkçe', en: 'English', de: 'Deutsch', ru: 'русский', ar: 'العربية', es: 'español', fr: 'français', az: 'azərbaycanca' };
 // Küçük yerel modeller için kısa, yapılandırılmış yönerge: neden, nerede, nasıl düzeltilir. Uydurma yasak.
+const CODE_ASK = {
+  'code-explain': 'Verilen kod parçasını açıkla: ne yapar, nasıl çalışır, dikkat edilecek noktalar. Kısa ve sade anlat.',
+  'code-simplify': 'Verilen kod parçasını davranışı değiştirmeden nasıl basitleştireceğini söyle: gereksiz karmaşıklığı göster ve daha sade bir hâlini kısa bir kod bloğuyla öner.',
+  'code-perf': 'Verilen kod parçasının performansını yorumla: olası yavaş noktalar, gereksiz iş, daha verimli alternatif. Ölçmeden kesin konuşma.',
+  'code-security': 'Verilen kod parçasında güvenlik açığı var mı incele: girdi doğrulama, enjeksiyon, gizli bilgi, yol/izin sorunları. Yoksa "belirgin açık görmedim" de; uydurma.',
+};
 function buildExplainPrompt(kind, lang) {
   const name = EXPLAIN_LANGS[lang] || 'Türkçe';
+  if (CODE_ASK[kind]) return `Sen deneyimli bir kod inceleme yardımcısısın. ${CODE_ASK[kind]} Yalnız verilen koda dayan; bilmediğini uydurma. Dil: ${name}. En çok 6 kısa madde ya da kısa paragraf; gereksiz giriş yazma.`;
   const what = kind === 'test'
     ? 'Başarısız testlerin çıktısını incelersin: her başarısızlığın olası nedenini ve düzeltme yolunu söyle.'
     : 'Hata ayıklayıcının durduğu anı (kesme noktası/hata, çağrı yığını, yerel değişkenler, konsol) incelersin: neden bu noktada olduğunu, şüpheli değişken veya satırı ve ne denemesi gerektiğini söyle.';
@@ -151,5 +158,5 @@ function buildSystem({ root, lang, agent, project, extra = '', thinking, autonom
 module.exports = {
   loadProjectInstructions, describeProjectInstructions, THINKING, thinkingOf, cleanInstructions, PERSONA, cleanPersona,
   INSIGHT_MODEL_RE, stripTags, cleanLine, parseInsight, ECHO_RE, isTinyModel,
-  EXPLAIN_MAX_CONTEXT, EXPLAIN_LANGS, buildExplainPrompt, cleanExplain, buildSystem,
+  EXPLAIN_MAX_CONTEXT, EXPLAIN_LANGS, CODE_ASK, buildExplainPrompt, cleanExplain, buildSystem,
 };

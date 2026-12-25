@@ -959,6 +959,36 @@ export const AI_TEXT = {
   aiTouchedDismiss: {
     tr: "Rozetleri temizle", en: "Clear badges", de: "Markierungen löschen", ru: "Убрать метки", ar: "مسح العلامات", es: "Quitar marcas", fr: "Effacer les repères", az: "Nişanları təmizlə",
   },
+  cakExplain: {
+    tr: "Yapay zekâ: bunu açıkla", en: "AI: explain this", de: "KI: Das erklären", ru: "ИИ: объяснить это", ar: "الذكاء الاصطناعي: اشرح هذا", es: "IA: explicar esto", fr: "IA : expliquer ceci", az: "Süni intellekt: bunu izah et",
+  },
+  cakSimplify: {
+    tr: "Yapay zekâ: basitleştir", en: "AI: simplify", de: "KI: Vereinfachen", ru: "ИИ: упростить", ar: "الذكاء الاصطناعي: بسّط", es: "IA: simplificar", fr: "IA : simplifier", az: "Süni intellekt: sadələşdir",
+  },
+  cakPerf: {
+    tr: "Yapay zekâ: performansı yorumla", en: "AI: review performance", de: "KI: Performance bewerten", ru: "ИИ: оценить производительность", ar: "الذكاء الاصطناعي: قيّم الأداء", es: "IA: revisar rendimiento", fr: "IA : évaluer les performances", az: "Süni intellekt: performansı qiymətləndir",
+  },
+  cakSecurity: {
+    tr: "Yapay zekâ: güvenlik açığı var mı?", en: "AI: any security issue?", de: "KI: Sicherheitslücke?", ru: "ИИ: есть ли уязвимость?", ar: "الذكاء الاصطناعي: هل من ثغرة أمنية؟", es: "IA: ¿hay fallos de seguridad?", fr: "IA : faille de sécurité ?", az: "Süni intellekt: təhlükəsizlik boşluğu varmı?",
+  },
+  cakBusy: {
+    tr: "Düşünüyor…", en: "Thinking…", de: "Denkt nach …", ru: "Думает…", ar: "يفكّر…", es: "Pensando…", fr: "Réflexion…", az: "Düşünür…",
+  },
+  cakSecret: {
+    tr: "Gizli dosyalardan kod modele gönderilmez.", en: "Code from secret files is never sent to the model.", de: "Code aus geheimen Dateien wird nie an das Modell gesendet.", ru: "Код из секретных файлов никогда не отправляется модели.", ar: "لا تُرسل شيفرة الملفات السرية إلى النموذج أبدًا.", es: "El código de archivos secretos nunca se envía al modelo.", fr: "Le code des fichiers secrets n’est jamais envoyé au modèle.", az: "Gizli fayllardakı kod modelə heç vaxt göndərilmir.",
+  },
+  cakToChat: {
+    tr: "Sohbete taşı", en: "Move to chat", de: "In den Chat verschieben", ru: "Перенести в чат", ar: "انقل إلى المحادثة", es: "Pasar al chat", fr: "Passer au chat", az: "Söhbətə köçür",
+  },
+  cakCopy: {
+    tr: "Kopyala", en: "Copy", de: "Kopieren", ru: "Копировать", ar: "نسخ", es: "Copiar", fr: "Copier", az: "Kopyala",
+  },
+  cakClose: {
+    tr: "Kapat", en: "Close", de: "Schließen", ru: "Закрыть", ar: "إغلاق", es: "Cerrar", fr: "Fermer", az: "Bağla",
+  },
+  cakCut: {
+    tr: "Seçim uzundu; ilk 5000 karakter gönderildi.", en: "The selection was long; the first 5000 characters were sent.", de: "Die Auswahl war lang; die ersten 5000 Zeichen wurden gesendet.", ru: "Выделение было длинным; отправлены первые 5000 символов.", ar: "كان التحديد طويلًا؛ أُرسلت أول 5000 حرف.", es: "La selección era larga; se enviaron los primeros 5000 caracteres.", fr: "La sélection était longue ; les 5000 premiers caractères ont été envoyés.", az: "Seçim uzun idi; ilk 5000 simvol göndərildi.",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;
