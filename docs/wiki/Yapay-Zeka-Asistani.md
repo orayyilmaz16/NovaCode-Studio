@@ -182,3 +182,6 @@ Kayıtlı bir istem şablonunu düzenleyince eski metin saklanır (en çok 10 s�
 
 ## Yerel kullanım istatistikleri
 Ayarlar > Yapay zekâ bölümünde birkaç sayaç görürsün: ajan çalıştırma sayısı, ortalama süre, modelin bildirdiği token ve kabul ettiğin ajan onayı ile satır içi düzenleme oranı. Yalnız sayaçlar (içerik yok), bu cihazda tutulur, hiçbir yere gönderilmez; istediğin zaman sıfırlarsın.
+
+## Çökme günlüğünü analiz et
+Ayarlar > Hakkında > Çökme günlüğü bölümünde "Yapay zekâ ile analiz et (yerel)" yerel modeline ne olmuş olabileceğini sorar. Önce gizli değerler ve kullanıcı adı yolları gizlenir; hiçbir şey saklanmaz ya da başka yere gönderilmez.

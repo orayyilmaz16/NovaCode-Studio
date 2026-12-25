@@ -1166,6 +1166,15 @@ export const AI_TEXT = {
   usReset: {
     tr: "Sayaçları sıfırla", en: "Reset counters", de: "Zähler zurücksetzen", ru: "Сбросить счётчики", ar: "إعادة تعيين العدّادات", es: "Restablecer contadores", fr: "Réinitialiser les compteurs", az: "Sayğacları sıfırla",
   },
+  aboutCrashAnalyze: {
+    tr: "Yapay zekâ ile analiz et (yerel)", en: "Analyze with AI (local)", de: "Mit KI analysieren (lokal)", ru: "Анализ с ИИ (локально)", ar: "تحليل بالذكاء الاصطناعي (محلي)", es: "Analizar con IA (local)", fr: "Analyser avec l’IA (local)", az: "Süni intellektlə təhlil et (yerli)",
+  },
+  aboutCrashBusy: {
+    tr: "Analiz ediliyor…", en: "Analyzing…", de: "Analysiere…", ru: "Анализ…", ar: "جارٍ التحليل…", es: "Analizando…", fr: "Analyse en cours…", az: "Təhlil edilir…",
+  },
+  aboutCrashPrivacy: {
+    tr: "Günlükteki gizli değerler maskelenir, kullanıcı adı yolları gizlenir; yalnız yerel modele gider, saklanmaz. Son kayıtlar analiz edilir.", en: "Secret-like values are masked and user-name paths hidden; it goes only to the local model and is not stored. The most recent entries are analyzed.", de: "Geheimnisähnliche Werte werden maskiert, Benutzernamen in Pfaden verborgen; es geht nur an das lokale Modell und wird nicht gespeichert. Die neuesten Einträge werden analysiert.", ru: "Секретоподобные значения маскируются, имена пользователей в путях скрываются; данные идут только в локальную модель и не сохраняются. Анализируются последние записи.", ar: "تُخفى القيم الشبيهة بالأسرار وأسماء المستخدمين في المسارات؛ تذهب إلى النموذج المحلي فقط ولا تُحفظ. تُحلَّل أحدث السجلات.", es: "Los valores tipo secreto se enmascaran y los nombres de usuario en rutas se ocultan; va solo al modelo local y no se guarda. Se analizan las entradas más recientes.", fr: "Les valeurs de type secret sont masquées et les noms d’utilisateur dans les chemins cachés ; envoi au modèle local uniquement, sans stockage. Les entrées les plus récentes sont analysées.", az: "Sirr kimi dəyərlər maskalanır, yollardakı istifadəçi adları gizlədilir; yalnız yerli modelə gedir, saxlanmır. Ən son qeydlər təhlil edilir.",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

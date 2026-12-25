@@ -82,7 +82,7 @@
 | `electron/ai/agent-guard.cjs` | 172 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-pr.cjs` | 147 |
-| `electron/ai/ai-prompts.cjs` | 164 |
+| `electron/ai/ai-prompts.cjs` | 165 |
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
@@ -302,7 +302,7 @@
 | `src/components/ResizeHandle.tsx` | 108 |
 | `src/components/SaveAsTemplate.tsx` | 76 |
 | `src/components/SearchPanel.tsx` | 744 |
-| `src/components/SettingsPage.tsx` | 1165 |
+| `src/components/SettingsPage.tsx` | 1176 |
 | `src/components/SftpTransfers.tsx` | 128 |
 | `src/components/ShortcutSheet.tsx` | 62 |
 | `src/components/SidebarSection.tsx` | 68 |
@@ -388,6 +388,7 @@
 | `src/services/contextMentions.ts` | 74 |
 | `src/services/contextMeter.ts` | 40 |
 | `src/services/contextSets.ts` | 44 |
+| `src/services/crashAsk.ts` | 36 |
 | `src/services/csvExport.ts` | 29 |
 | `src/services/csvGrid.ts` | 96 |
 | `src/services/cursorStore.ts` | 15 |
@@ -587,7 +588,7 @@
 | `src/i18n/uiText.ts` | 1008 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 1173 |
+| `src/i18n/uiTextAi.ts` | 1182 |
 | `src/i18n/uiTextAiChat.ts` | 209 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
@@ -767,6 +768,7 @@
 | `scripts/tests/context-mentions.test.cjs` | 67 |
 | `scripts/tests/context-meter.test.cjs` | 51 |
 | `scripts/tests/context-sets.test.cjs` | 44 |
+| `scripts/tests/crash-ask.test.cjs` | 41 |
 | `scripts/tests/crashlog.test.cjs` | 69 |
 | `scripts/tests/customizations.test.cjs` | 139 |
 | `scripts/tests/data-flow-summary.test.cjs` | 26 |
@@ -1042,7 +1044,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1890 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1893 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 156 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

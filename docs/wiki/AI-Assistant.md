@@ -182,3 +182,6 @@ When you edit a saved prompt template, the old text is kept (up to 10 versions).
 
 ## Local usage statistics
 Settings > AI shows a few counters: agent runs, average run time, tokens reported by the model, and how many agent approvals and inline edits you accepted. Counters only (no content), stored on this device, never sent anywhere; reset them any time.
+
+## Analyze a crash log
+In Settings > About > Crash log, "Analyze with AI (local)" asks your local model what may have happened. Secret-like values and user-name paths are hidden first; nothing is stored or sent elsewhere.
