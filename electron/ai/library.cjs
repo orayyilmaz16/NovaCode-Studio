@@ -16,7 +16,7 @@ const TOP = 4;
 const HIT_MAX = 900;
 
 function stripHtml(s) {
-  return s.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/[ \t]+/g, ' ');
+  return s.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/[ \t]+/g, ' ');
 }
 function chunkText(text) {
   const paras = text.replace(/\r\n/g, '\n').split(/\n{2,}/); const out = []; let cur = '';

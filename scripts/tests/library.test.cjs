@@ -31,6 +31,7 @@ try {
   ok(L.search(idx, 'zzzyokkelime').length === 0 && L.search(idx, 'ab').length === 0 && L.search(idx, '').length === 0, 'eşleşme/çok kısa/boş sorguda sonuç yok');
   ok(L.search(idx, 'toplantı notları tasarım').every((x) => x.text.length <= L.HIT_MAX) && L.search(idx, 'rehber').length <= L.TOP, 'sonuç sayısı ve uzunluğu sınırlı');
   ok(L.build(path.join(dir, 'yok')).files === 0, 'olmayan klasör hata vermez');
+  ok(L.stripHtml('a &amp;lt; b &lt;c&gt; &amp;amp;') === 'a &lt; b <c> &amp;', 'html varlıkları çift çözülmez (&amp;lt; → &lt;)', L.stripHtml('a &amp;lt; b &lt;c&gt; &amp;amp;'));
   for (let i = 0; i < L.MAX_FILES + 20; i++) w(`toplu/d${i}.md`, `belge ${i}`);
   ok(L.build(dir).truncated === true && L.build(dir).files <= L.MAX_FILES, 'dosya sınırı aşılınca kalan atlanır (truncated)');
 } finally { fs.rmSync(dir, { recursive: true, force: true }); }
