@@ -97,6 +97,9 @@ export const AB_TEXT = {
   abConflictBadge: {
     tr: "çakışma", en: "conflict", de: "Konflikt", ru: "конфликт", ar: "تعارض", es: "conflicto", fr: "conflit", az: "toqquşma",
   },
+  abQueued: {
+    tr: "Sırada (klasör meşgul)", en: "Queued (folder busy)", de: "In Warteschlange (Ordner belegt)", ru: "В очереди (папка занята)", ar: "في الانتظار (المجلد مشغول)", es: "En cola (carpeta ocupada)", fr: "En file d’attente (dossier occupé)", az: "Növbədə (qovluq məşğuldur)",
+  },
 } satisfies Record<string, Dict>;
 
 export type AbTextKey = keyof typeof AB_TEXT;

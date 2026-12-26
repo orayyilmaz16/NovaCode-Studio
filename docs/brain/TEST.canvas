@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **329** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **330** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -153,7 +153,7 @@
 		{
 			"id": "t-devcontainer",
 			"type": "text",
-			"text": "## devcontainer (4 test)\n\n[[devcontainer]]\n\n`agent-container-kill` · `agent-nonet` · `agent-container` · `devcontainer`",
+			"text": "## devcontainer (5 test)\n\n[[devcontainer]]\n\n`agent-ctr-extras` · `agent-container-kill` · `agent-nonet` · `agent-container` · `devcontainer`",
 			"x": 520,
 			"y": 2048,
 			"width": 440,

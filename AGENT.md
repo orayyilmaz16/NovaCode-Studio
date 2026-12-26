@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: G4 queued, G75 yol eşlemesi, G14 katı ağ yok. Açık: yol eşlemesi yalnız kök yolu çevirir (başka bağlama yok); gerçek ajanla elle denenmedi. <!-- alan: devcontainer -->
 - 26.12.2026: G27 alt ajana ana hedef özeti + ortak bağlam. Açık: araç çıktıları/dosya durumu aktarılmaz; gerçek modelle elle denenmedi. <!-- alan: agent-board -->
 - 26.12.2026: G61 şema katmanı (params + ana süreçte doğrulama). Açık: ayrı okuma/yazma yetki düzeyi yok; gerçek eklentiyle elle denenmedi. <!-- alan: extensions -->
 - 26.12.2026: G52 pip-audit + G60 resources/stdio köprüsü. Açık: pip-audit ciddiyet bilgisi vermez; köprü asar içinden çalışmaz (repodan node ile); gerçek istemciyle denenmedi. <!-- alan: mcp -->
@@ -165,5 +166,4 @@ Kurallar:
 - 26.12.2026: 7. iş yükü G50 (kısmi): ajan debug_inspect (salt okunur, onaylı, throwOnSideEffect). Açık: yalnız Node/JS; koşullu kesme noktası/adım yok; gerçek ajanla elle denenmedi. <!-- alan: debugging -->
 - 26.12.2026: 7. iş yükü G14 (kısmi): ağ yok kipi (NO_NET_ENV + uyarılı ağ onayı). Açık: tam yalıtım değil; MCP/eklenti araçları kapsam dışı; gerçek yalıtım kapsayıcı --network none. <!-- alan: devcontainer -->
 - 26.12.2026: 7. iş yükü G75 (kısmi): ajan run_command'ı onaylı yerel kapsayıcıda (docker exec); gerçek Docker ile doğrulandı. Açık: yol eşlemesi yok; zaman aşımı kapsayıcı içi süreci öldürmez; worktree ajanları kullanmaz. <!-- alan: devcontainer -->
-- 26.12.2026: 7. iş yükü G32 (kısmi): sonraki düzenleme tahmini (nextEdit.ts, Monaco Tab/Esc, ayar kapalı varsayılan; model yok). Açık: model tabanlı genelleme yok; gerçek editörde elle denenmedi. <!-- alan: editor-tools -->
 <!-- durum:end -->

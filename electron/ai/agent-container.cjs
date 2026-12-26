@@ -65,4 +65,15 @@ function createContainerManager({ run = (args, opts) => new Promise((res) => exe
 // Zaman aşımında kapsayıcı içi süreçleri öldürür: `docker exec` istemcisi ölünce içerideki süreç kalır; NOVA_EXEC_ID taşıyan süreçler /proc üzerinden bulunur (kimlik 16 hex, kabuk enjeksiyonu yok).
 const killArgs = (name, execId) => (EXEC_ID_RE.test(String(execId)) ? ['exec', String(name), 'sh', '-c', `for p in /proc/[0-9]*; do if grep -qa NOVA_EXEC_ID=${execId} $p/environ 2>/dev/null; then kill -9 "\${p#/proc/}" 2>/dev/null; fi; done`] : null);
 
-module.exports = { createContainerManager, execArgs, killArgs, EXEC_ID_RE, IMAGE_RE, LOCAL_RE };
+// Yol eşlemesi (G75): komuttaki ana makine kök yolu /workspace'e çevrilir; çıktıdaki /workspace/… köke göreli yola döner (dosya araçları göreli yolu kabul eder).
+const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function mapCmd(cmd, root) {
+  let out = String(cmd);
+  const r = String(root || '');
+  if (!r || r.length < 3) return out;
+  for (const v of new Set([r, r.replace(/\\/g, '/')])) out = out.replace(new RegExp(escRe(v) + '(?=[\\\\/\\s"\']|$)', process.platform === 'win32' ? 'gi' : 'g'), '/workspace');
+  return out.replace(/\/workspace[\\]/g, '/workspace/');
+}
+const mapOut = (text) => String(text).replace(/\/workspace\/(?=[^\s:'"])/g, '').replace(/\/workspace(?![\w/.-])/g, '.');
+
+module.exports = { mapCmd, mapOut, createContainerManager, execArgs, killArgs, EXEC_ID_RE, IMAGE_RE, LOCAL_RE };
