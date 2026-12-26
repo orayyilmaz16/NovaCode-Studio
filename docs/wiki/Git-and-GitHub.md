@@ -98,3 +98,6 @@ Git panel → **Interactive rebase**: load the last N commits, then keep, reword
 
 ## PR description draft
 **Draft a PR description** (under the commit box) writes a title and description from your branch's committed changes using the local model. You can edit and copy it; nothing is published, and secret files are never sent. Verify the tests yourself.
+
+## Who changed this line, and why?
+Right-click a line in the editor and choose "Who changed this line, and why? (AI)". Your local model explains it from git blame, the commit subject and the commit's diff for that file. Nothing leaves your device; the author's name is only shown to the local model.

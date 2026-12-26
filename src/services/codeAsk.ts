@@ -3,12 +3,13 @@
 // scrubSecrets), saklanmaz. Test: code-ask.test.cjs
 import { explain, type ExplainResult } from './debugAi';
 import { SECRET_PATH_RE } from './problemAsk';
+import { lineWhy } from './lineWhy';
 
 export const CODE_ASK_EVENT = 'nova:code-ask';
 export const CODE_KINDS = ['code-explain', 'code-simplify', 'code-perf', 'code-security'] as const;
-export type CodeKind = (typeof CODE_KINDS)[number];
+export type CodeKind = (typeof CODE_KINDS)[number] | 'line-why';
 export const CODE_MAX = 5000;
-export interface CodeAskDetail { kind: CodeKind; file: string; lang: string; code: string }
+export interface CodeAskDetail { kind: CodeKind; file: string; lang: string; code: string; /** 'line-why' (G56): depo kökü ve satır numarası */ where?: { root: string; line: number } }
 
 const base = (p: string) => p.split(/[\\/]/).pop() ?? p;
 
@@ -23,8 +24,9 @@ export function buildCodeContext(file: string, lang: string, code: string): { te
 
 export const isCodeKind = (k: unknown): k is CodeKind => typeof k === 'string' && (CODE_KINDS as readonly string[]).includes(k);
 
-export async function codeAsk(d: CodeAskDetail): Promise<ExplainResult | { ok: false; error: 'secret' | 'empty' }> {
+export async function codeAsk(d: CodeAskDetail): Promise<ExplainResult | { ok: false; error: 'secret' | 'empty' | 'none' | 'nogit' }> {
   if (d.file && SECRET_PATH_RE.test(d.file)) return { ok: false, error: 'secret' };
+  if (d.kind === 'line-why') return d.where ? lineWhy({ file: d.file, root: d.where.root, line: d.where.line, lineText: d.code }) : { ok: false, error: 'nogit' };
   const c = buildCodeContext(d.file, d.lang, d.code);
   if (!c) return { ok: false, error: 'empty' };
   return explain(d.kind, c.text);
