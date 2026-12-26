@@ -236,3 +236,6 @@ Settings > AI > Serve NovaCode as an MCP server lets other tools on your compute
 
 ## Extension tools for the agent
 A local extension can add tools for the agent if its `extension.json` asks for the `agent.tool` permission and lists them under `contributes.tools` (you see the permission when you approve the extension). In the extension, `nova.agent.registerTool('name', async (text) => 'result')` receives and returns plain text only. The agent asks for your approval **on every call**, the output is treated as untrusted content, and the read-only, folder and tests profiles keep these tools off.
+
+## Checkpoints: undo an agent step
+When the agent has written files, a "Checkpoints" link appears under its message. Pick a step and "Go back to before this step": you see which files come back, which created ones are deleted, and files **you** changed after the agent are flagged and left unselected. Restoring asks for confirmation and saves the current version to local history first, so it can be undone too. Checkpoints live in memory only (gone when the app closes) and do not track files changed by commands the agent ran.

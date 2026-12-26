@@ -78,7 +78,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 554 |
-| `electron-preload.cjs` | 556 |
+| `electron-preload.cjs` | 559 |
 | `electron/ai/agent-flow.cjs` | 84 |
 | `electron/ai/agent-guard.cjs` | 172 |
 | `electron/ai/ai-commit.cjs` | 287 |
@@ -88,7 +88,8 @@
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
 | `electron/ai/ai-tools.cjs` | 273 |
-| `electron/ai/ai.cjs` | 791 |
+| `electron/ai/ai.cjs` | 804 |
+| `electron/ai/checkpoints.cjs` | 120 |
 | `electron/ai/command-file.cjs` | 127 |
 | `electron/ai/completion.cjs` | 182 |
 | `electron/ai/evals.cjs` | 85 |
@@ -178,12 +179,12 @@
 |---|---|
 | `src/App.tsx` | 2006 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 1098 |
+| `src/types.ts` | 1101 |
 
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1252 |
+| `src/components/AIAssistant.tsx` | 1254 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActionLog.tsx` | 42 |
 | `src/components/ActivityBar.tsx` | 86 |
@@ -208,6 +209,7 @@
 | `src/components/ChatBookmarks.tsx` | 31 |
 | `src/components/ChatFind.tsx` | 110 |
 | `src/components/ChatSessions.tsx` | 357 |
+| `src/components/CheckpointBar.tsx` | 65 |
 | `src/components/ChipSlider.tsx` | 58 |
 | `src/components/CodeAskCard.tsx` | 60 |
 | `src/components/CodeReviewPanel.tsx` | 41 |
@@ -628,7 +630,7 @@
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 1266 |
 | `src/i18n/uiTextAiChat.ts` | 257 |
-| `src/i18n/uiTextAiPreview.ts` | 440 |
+| `src/i18n/uiTextAiPreview.ts` | 482 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
 | `src/i18n/uiTextComp.ts` | 395 |
@@ -798,6 +800,7 @@
 | `scripts/tests/chat-transfer.test.cjs` | 46 |
 | `scripts/tests/chat-usage.test.cjs` | 25 |
 | `scripts/tests/check-links.test.cjs` | 100 |
+| `scripts/tests/checkpoints.test.cjs` | 62 |
 | `scripts/tests/code-ask.test.cjs` | 48 |
 | `scripts/tests/code-review.test.cjs` | 69 |
 | `scripts/tests/collab-invite.test.cjs` | 65 |
@@ -1075,7 +1078,7 @@
 | Grup | Kanallar |
 |---|---|
 | agent | `agent:always-on-top`, `agent:context`, `agent:github-clone`, `agent:is-open`, `agent:open`, `agent:open-recent`, `agent:pick-folder`, `agent:prewarm`, `agent:to-main` |
-| ai | `ai:actionLog`, `ai:appendLesson`, `ai:approve`, `ai:auditRun`, `ai:cancel`, `ai:commandDelete`, `ai:commandList`, `ai:commandWrite`, `ai:commands`, `ai:commitMessage`, `ai:commitMessageCancel`, `ai:complete`, `ai:completeCancel`, `ai:completeWarm`, `ai:evalCheck`, `ai:evalList`, `ai:explain`, `ai:explainCancel`, `ai:extToolResult`, `ai:extToolsSet`, `ai:history`, `ai:historyClear`, `ai:historyEnable`, `ai:ideMcpSet`, `ai:ideMcpStatus`, `ai:insight`, `ai:libraryChoose`, `ai:libraryClear`, `ai:librarySearch`, `ai:libraryStatus`, `ai:modelContext`, `ai:ollamaDelete`, `ai:ollamaList`, `ai:ollamaModels`, `ai:ollamaPull`, `ai:ollamaPullCancel`, `ai:prDraft`, `ai:prDraftCancel`, `ai:projectInstructions`, `ai:run`, `ai:runs`, `ai:runsClear`, `ai:searchExpand`, `ai:searchExpandCancel`, `ai:shellSuggest`, `ai:systemMemory`, `ai:transcribe`, `ai:whisperModels`, `ai:wsSettingsRead`, `ai:wsSettingsWrite` |
+| ai | `ai:actionLog`, `ai:appendLesson`, `ai:approve`, `ai:auditRun`, `ai:cancel`, `ai:commandDelete`, `ai:commandList`, `ai:commandWrite`, `ai:commands`, `ai:commitMessage`, `ai:commitMessageCancel`, `ai:complete`, `ai:completeCancel`, `ai:completeWarm`, `ai:cpApply`, `ai:cpList`, `ai:cpPlan`, `ai:evalCheck`, `ai:evalList`, `ai:explain`, `ai:explainCancel`, `ai:extToolResult`, `ai:extToolsSet`, `ai:history`, `ai:historyClear`, `ai:historyEnable`, `ai:ideMcpSet`, `ai:ideMcpStatus`, `ai:insight`, `ai:libraryChoose`, `ai:libraryClear`, `ai:librarySearch`, `ai:libraryStatus`, `ai:modelContext`, `ai:ollamaDelete`, `ai:ollamaList`, `ai:ollamaModels`, `ai:ollamaPull`, `ai:ollamaPullCancel`, `ai:prDraft`, `ai:prDraftCancel`, `ai:projectInstructions`, `ai:run`, `ai:runs`, `ai:runsClear`, `ai:searchExpand`, `ai:searchExpandCancel`, `ai:shellSuggest`, `ai:systemMemory`, `ai:transcribe`, `ai:whisperModels`, `ai:wsSettingsRead`, `ai:wsSettingsWrite` |
 | analytics | `analytics:mark-asked`, `analytics:payload`, `analytics:set-consent`, `analytics:status` |
 | app | `app:openLink`, `app:quit`, `app:reveal` |
 | crashlog | `crashlog:clear`, `crashlog:count`, `crashlog:text` |
@@ -1388,6 +1391,7 @@
 | [[ai-completion]] | `docs/brain/details/ai-completion.md` | AI satır içi kod tamamlamanın (hayalet metin) davranışı, ayarları ve ayrıntıları |
 | [[ai-dikte-komutlar-baglam]] | `docs/brain/details/ai-dikte-komutlar-baglam.md` | Yapay zekâ yan özellikleri: dikte, özel komutlar, sohbet bağlamı şeffaflığı ve gizli dosya koruması |
 | [[ai-karar-tek-saglayici]] | `docs/brain/details/ai-karar-tek-saglayici.md` | AI asistanı: tek sağlayıcı, tek model kararının gerekçesi ve sonuçları |
+| [[ai-kontrol-noktalari]] | `docs/brain/details/ai-kontrol-noktalari.md` | Ajan kontrol noktaları (G2): yazmadan önce eski içerik, "bu adımdan öncesine dön", kullanıcı değişikliği koruması, sınırlar |
 | [[ai-panel-duzeni-edit-lines]] | `docs/brain/details/ai-panel-duzeni-edit-lines.md` | edit_lines aracı ve yapay zekâ paneli düzeni ayrıntıları (ai-assistant notundan taşındı) |
 | [[ai-sablonlar-ve-plan]] | `docs/brain/details/ai-sablonlar-ve-plan.md` | Şablonlar, sohbette arama, komut yöneticisi, proje hafızası ve plan onayı ayrıntıları (ai-assistant'tan taşındı) |
 | [[ai-saglayici-ve-secici]] | `docs/brain/details/ai-saglayici-ve-secici.md` | AI sağlayıcıları ve modeller, Ollama kurulumu, / ve @ seçici, commit mesajı üretimi ve denetim düzeltmeleri ayrıntıları |

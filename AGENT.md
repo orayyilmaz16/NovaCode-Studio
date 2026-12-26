@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: 7. iş yükü G2 (kısmi): ajan kontrol noktaları (checkpoints.cjs, CheckpointBar, ai:cpList/cpPlan/cpApply); bellekte, onaylı, kullanıcı değişikliği korumalı. Açık: kalıcı değil; run_command dosya etkileri izlenmiyor; git durumu geri alınmaz; gerçek ajanla elle denenmedi. <!-- alan: agent-board -->
 - 26.12.2026: 7. iş yükü G61 (kısmi): eklenti ajan araçları (agent.tool izni, nova.agent.registerTool, ext-agent-tools.cjs, ai:extToolsSet/extToolResult/extToolCall); her çağrıda onay, düz metin. Açık: şema/yetki katmanı yok (yalnız metin); nova-ext init şablonu yok; gerçek eklentiyle uçtan uca elle denenmedi. <!-- alan: extensions -->
 - 26.12.2026: G60 düzeltmesi: search_text sorgusu MCP tarafında kaçışlanıp motora verilir (CodeQL js/regex-injection, PR #765 sonrası). Açık: yok. <!-- alan: mcp -->
 - 26.12.2026: 7. iş yükü G60 (kısmi): yerel MCP sunucusu (mcp-ide-server.cjs, IdeMcpPanel, ai:ideMcpStatus/ideMcpSet); salt okunur 3 araç, loopback+belirteç, her açılışta kapalı. Açık: sembol/terminal çıktısı araçları, resources/prompts, stdio kipi yok; gerçek bir MCP istemcisiyle elle denenmedi. <!-- alan: mcp -->
@@ -165,5 +166,4 @@ Kurallar:
 - 26.12.2026: 7. iş yükü dilim 57: G76 ajan eval koşucusu (kısmi). Yeni IPC ai:evalList/evalCheck. Açık: ajan turunu kendiliğinden başlatıp beklemez; çoklu model tablo/geçmiş yok; kontrol türleri sınırlı; gerçek ajanla elle denenmedi. <!-- alan: agent-board -->
 - 26.12.2026: 7. iş yükü dilim 56: G28 gözden geçiren ajan (kısmi): ajanın dokunduğu dosyalarla sınırlı inceleme. Açık: ayrı gözden geçiren yönerge/model seçimi yok; kendiliğinden başlamaz; yalnız çalışma ağacı. <!-- alan: git-github -->
 - 26.12.2026: 7. iş yükü dilim 55: G19 sembol bağlamı @refs (kısmi). Açık: çağırdıkları (callees) yok; metin tabanlı (LSP doğruluğu yok); ad çakışmasında ayrım yok. <!-- alan: search-palette -->
-- 26.12.2026: 7. iş yükü dilim 54: G25 yerel referans kitaplık (kısmi). Yeni IPC ai:libraryStatus/Choose/Clear/Search. Açık: anlamsal (gömme) arama yok; PDF yok; klasör izleme yok (60 sn tazeleme); arama önizlemesi yok; gerçek Ollama ile elle denenmedi. <!-- alan: ai-assistant -->
 <!-- durum:end -->

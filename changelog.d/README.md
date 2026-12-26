@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261226-142556-ajan-kontrol-noktalari-7a53|feat · Kontrol noktaları]] → [[preview]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[http-client]]
 - [[20261226-134945-eklenti-ajan-araclari-eeaa|feat · Eklenti ajan araçları]] → [[extensions]] · [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261226-134109-mcp-arama-kacis-d190|fix · Yerel MCP araması]] → [[mcp]] · [[docs/brain/actions/audit|audit]] · [[search-palette]]
 - [[20261226-133310-yerel-mcp-sunucusu-2fa8|feat · Yerel MCP sunucusu]] → [[mcp]] · [[settings]] · [[security-kvkk]]

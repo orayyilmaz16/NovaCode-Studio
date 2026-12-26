@@ -602,6 +602,9 @@ export interface ElectronBridge {
     appendLesson?: (req: { text: string; confirmed: boolean }) => Promise<{ success: boolean; file?: string; error?: 'invalid' | 'empty' | 'too-big' | 'failed' | 'not-confirmed' | 'no-root' }>;
     evalList?: () => Promise<{ success: boolean; error?: string; evals: { name: string; prompt: string; checks: { type: string; command: string }[] }[]; errors: string[] }>;
     evalCheck?: (req: { name: string; confirmedCommands: boolean }) => Promise<{ success: boolean; error?: string; results?: { label: string; status: 'pass' | 'fail' | 'skipped'; detail: string }[] }>;
+    cpList?: (runId: string) => Promise<{ turn: number; files: string[] }[]>;
+    cpPlan?: (runId: string, turn: number) => Promise<{ rel: string; action: 'restore' | 'delete'; skipped: boolean; userChanged: boolean; same: boolean; before: string | null; current: string | null }[]>;
+    cpApply?: (req: { runId: string; turn: number; files: string[]; confirmed: boolean }) => Promise<{ success: boolean; error?: 'not-confirmed' | 'invalid'; restored?: string[]; failed?: { rel: string; reason: string }[] }>;
     extToolsSet?: (list: { ext: string; tool: string; description: string }[]) => Promise<{ count: number }>;
     extToolResult?: (id: number, ok: boolean, text: string) => Promise<boolean>;
     onExtToolCall?: (cb: (req: { id: number; ext: string; tool: string; input: string }) => void) => () => void;

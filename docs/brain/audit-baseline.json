@@ -67,6 +67,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron/ai/checkpoints.cjs",
+   "n": 3,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron/ai/command-file.cjs",
    "n": 4,
    "sev": "düşük"

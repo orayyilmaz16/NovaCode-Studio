@@ -6,6 +6,7 @@ import { branchAt, editFromMessage, relatedBranches } from '../services/chatBran
 import { BranchBar } from './BranchBar';
 import { SummaryCard } from './SummaryCard';
 import { LessonCard } from './LessonCard';
+import { CheckpointBar } from './CheckpointBar';
 import { gatherRefs } from '../services/symbolRefs';
 import { hasFailureSignal } from '../services/lessons';
 import { ContextChips } from './ContextChips';
@@ -1057,6 +1058,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
                   </div>
                 )}
                 {m.runId && !m.streaming && !!m.tools?.length && <ActionLog runId={m.runId} />}
+                {m.runId && !m.streaming && !!m.tools?.length && <CheckpointBar runId={m.runId} />}
                 {m.approvals?.map((a) => (
                   <div key={a.id} className="my-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-2.5">
                     {a.risk && a.risk !== 'read' && <div data-risk={a.risk} className={`mb-1 text-[10.5px] font-semibold ${a.risk === 'write' ? 'text-zinc-300' : 'text-rose-300'}`}>{t(`aiRisk_${a.risk}` as TextKey)}{a.riskReasons?.length ? ` · ${a.riskReasons.join(', ')}` : ''}</div>}
