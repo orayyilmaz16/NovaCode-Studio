@@ -200,3 +200,6 @@ Beyond a project-level `NOVA.md`/`AGENTS.md`, you can keep (1) a global memory i
 
 ## Block an MCP tool for the agent
 In Settings > MCP, open a server's Tools tab, expand a tool and press "Block for the agent". The agent no longer sees it and it cannot run. This only restricts; approval rules do not change.
+
+## Keyboard approval and screen readers
+With the chat panel focused, press `Alt+Y` to approve or `Alt+N` to deny the oldest pending action. Alt+Y only works for low-risk file edits and non-destructive MCP tools; commands and risky actions must be approved with the button. Streaming text is not read aloud; screen readers only hear "approval needed" and "response finished".

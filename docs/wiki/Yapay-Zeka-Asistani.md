@@ -200,3 +200,6 @@ Proje düzeyindeki `NOVA.md`/`AGENTS.md`'ye ek olarak (1) her projede geçerli g
 
 ## Bir MCP aracını ajana kapatma
 Ayarlar > MCP'de sunucunun Araçlar sekmesinde bir aracı aç ve "Ajana kapat"a bas. Ajan artık onu görmez, çalıştıramaz. Yalnız kısıtlar; onay kuralları değişmez.
+
+## Klavyeyle onay ve ekran okuyucu
+Sohbet paneli odaktayken `Alt+Y` en eski bekleyen eylemi onaylar, `Alt+N` reddeder. Alt+Y yalnız düşük riskli dosya düzenlemelerinde ve yıkıcı olmayan MCP araçlarında çalışır; komutlar ve riskli eylemler düğmeyle onaylanır. Akan metin okunmaz; ekran okuyucu yalnız "onay bekliyor" ve "yanıt tamamlandı" der.

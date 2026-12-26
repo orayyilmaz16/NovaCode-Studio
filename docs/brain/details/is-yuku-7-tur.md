@@ -113,7 +113,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 - [ ] **G76 · Ajan değerlendirme koşucusu (eval) (L):** `.nova/evals/` altında görev + beklenen doğrulama (test geçsin, dosya şunu içersin) tanımları; modeli/yönergeyi değiştirince yerelde koşturup geçti/kaldı tablosu. Model ve istem iyileştirmesini ölçülebilir kılar. *Risk düşük.*
 - [x] **G77 · Yerel kullanım istatistikleri (S):** yalnız yerelde: kabul edilen/reddedilen öneri oranı, ortalama ajan tur süresi, token tahmini; Ayarlar'da gösterilir, dışarı gönderilmez, silinebilir. KVKK: yerel, kişisel veri değil. *Risk düşük.*
 - [x] **G78 (kısmi) · İstem sürümleme (S):** özel yönerge ve istem şablonlarının sürüm geçmişi (yerel), eskiye dön. *Risk düşük.*
-- [ ] **G79 · Erişilebilirlik: ajan çıktısı için canlı bölge denetimi (S):** akan yanıtların ekran okuyucuda aşırı duyurulmaması (kısa özet duyurusu), klavye ile onay/ret kısayolları; mevcut a11y testine eklenir. *Risk düşük.*
+- [x] **G79 (kısmi) · Erişilebilirlik: ajan çıktısı için canlı bölge denetimi (S):** akan yanıtların ekran okuyucuda aşırı duyurulmaması (kısa özet duyurusu), klavye ile onay/ret kısayolları; mevcut a11y testine eklenir. *Risk düşük.*
 - [x] **G80 (kısmi) · Kısayol ve komut paleti: AI eylemleri (S):** G31/G34/G37/G38 için paletten ve kısayolla erişim; kısayol haritası belgesi güncellenir. *Risk düşük.*
 
 ## Önerilen sıra

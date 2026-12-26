@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261226-071234-ai-klavye-onay-b2cc|feat · Klavyeyle onay ve ekran okuyucu]] → [[ci-cd]] · [[docs/brain/actions/shortcuts|shortcuts]]
 - [[20261226-070500-gecmis-kaynak-60af|feat · Geçmişte değişikliği kim yaptı]] → [[versioning]] · [[source-control]] · [[http-client]]
 - [[20261226-065407-ai-palet-komutlari-9bb2|feat · Paletten yapay zekâ komutları]] → [[performance]] · [[search-palette]] · [[docs/brain/actions/audit|audit]]
 - [[20261226-061012-mcp-arac-kapat-903c|feat · MCP aracını ajana kapat]] → [[mcp]]
