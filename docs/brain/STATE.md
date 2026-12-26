@@ -88,7 +88,7 @@
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
 | `electron/ai/ai-tools.cjs` | 272 |
-| `electron/ai/ai.cjs` | 694 |
+| `electron/ai/ai.cjs` | 702 |
 | `electron/ai/command-file.cjs` | 127 |
 | `electron/ai/completion.cjs` | 182 |
 | `electron/ai/injection-scan.cjs` | 35 |
@@ -407,7 +407,7 @@
 | `src/services/customizations.ts` | 210 |
 | `src/services/dbBrowse.ts` | 70 |
 | `src/services/dbHistory.ts` | 24 |
-| `src/services/debugAi.ts` | 116 |
+| `src/services/debugAi.ts` | 118 |
 | `src/services/debugEditor.ts` | 57 |
 | `src/services/debugStore.ts` | 152 |
 | `src/services/devContainer.ts` | 134 |
@@ -602,7 +602,7 @@
 | `src/i18n/uiText.ts` | 1011 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 1221 |
+| `src/i18n/uiTextAi.ts` | 1227 |
 | `src/i18n/uiTextAiChat.ts` | 257 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
@@ -893,6 +893,7 @@
 | `scripts/tests/md-blocks.test.cjs` | 132 |
 | `scripts/tests/md-export.test.cjs` | 32 |
 | `scripts/tests/md-outline.test.cjs` | 93 |
+| `scripts/tests/model-route.test.cjs` | 38 |
 | `scripts/tests/netguard.test.cjs` | 91 |
 | `scripts/tests/not-dogrula.test.cjs` | 50 |
 | `scripts/tests/notebook.test.cjs` | 135 |
@@ -1074,10 +1075,10 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1920 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1922 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
-157 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
+158 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
 
 | Kategori | Kimlik | Ad (tr) | Tür | Varsayılan | Aralık / seçenekler |
 |---|---|---|---|---|---|
@@ -1187,6 +1188,7 @@
 | Yapay Zekâ | `aiCompletionTrigger` | Öneri tetikleme | select | `"auto"` | auto, manual |
 | Yapay Zekâ | `aiCompletionEffort` | Düşünme seviyesi / çaba | select | `"fast"` | instant, fast, balanced, deep |
 | Yapay Zekâ | `aiCompletionModel` | Tamamlama modeli | text | `"qwen2.5-coder:0.5b"` | ≤60 karakter |
+| Yapay Zekâ | `aiExplainModel` | Açıklama ve özet modeli | text | `""` | ≤60 karakter |
 | Yapay Zekâ | `aiCompletionLength` | Öneri biçimi | select | `"block"` | line, block, long |
 | Yapay Zekâ | `aiCompletionDelay` | Tamamlama süresi | slider | `100` | 0–3000 ms |
 | Yapay Zekâ | `aiCompletionCooldown` | Tamamlama soğuma süresi (ms) | slider | `100` | 0–5000 |

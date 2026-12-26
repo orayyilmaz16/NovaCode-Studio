@@ -622,7 +622,7 @@ export interface ElectronBridge {
     /** Yerel modelle akıllı başlık ve takip önerileri (ek istek, yalnız loopback). */
     insight?: (req: { user: string; answer: string; lang: string; model?: string }) => Promise<{ success: boolean; title?: string; followups?: string[]; error?: string }>;
     /** Hata ayıklama/test çıktısını yerel modelle açıklar (yalnız loopback, düz metin döner). */
-    explain?: (req: { kind: 'debug' | 'test' | 'code-explain' | 'code-simplify' | 'code-perf' | 'code-security' | 'code-edit' | 'crash-log' | 'chat-summary' | 'line-why'; context: string; lang: string }) => Promise<{ success: boolean; text?: string; model?: string; error?: 'empty' | 'aborted' | 'no-model' | 'failed' }>;
+    explain?: (req: { kind: 'debug' | 'test' | 'code-explain' | 'code-simplify' | 'code-perf' | 'code-security' | 'code-edit' | 'crash-log' | 'chat-summary' | 'line-why'; context: string; lang: string; model?: string }) => Promise<{ success: boolean; text?: string; model?: string; error?: 'empty' | 'aborted' | 'no-model' | 'failed' }>;
     explainCancel?: () => Promise<{ success: boolean }>;
     onEvent: (callback: (ev: AiEvent) => void) => () => void;
     /** Çoklu ajan panosu: etkin/biten ajan çalıştırmaları ve dosya çakışmaları (yalnız bellekte). */

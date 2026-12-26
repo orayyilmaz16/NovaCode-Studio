@@ -497,7 +497,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
     const ac = new AbortController();
     explainAbort = ac;
     try {
-      const out = await sampleOnce({ system: buildExplainPrompt(kind, r.lang), messages: [{ role: 'user', content: ctx }], maxTokens: kind === 'code-edit' ? 1400 : 600, signal: ac.signal });
+      const out = await sampleOnce({ system: buildExplainPrompt(kind, r.lang), messages: [{ role: 'user', content: ctx }], maxTokens: kind === 'code-edit' ? 1400 : 600, signal: ac.signal, preferModel: r.model });
       const text = cleanExplain(out.text);
       return text ? { success: true, text, model: String(out.model || '') } : { success: false, error: 'empty' };
     } catch (err) {
@@ -668,13 +668,21 @@ async function sampleVision({ fetchImpl = fetch } = {}) {
 }
 
 /** MCP sampling için tek seferlik, akışsız yerel model çağrısı (yalnız loopback Ollama). Model kurulu olanlardan otomatik seçilir. */
-async function sampleOnce({ system, messages, maxTokens, signal, fetchImpl = fetch }) {
+/** Tercih edilen model (G29): yalnız kurulu modeller arasındaysa ve güvenli ad biçimindeyse kullanılır; değilse otomatik seçim. */
+function preferredModel(pref, models) {
+  const p = typeof pref === 'string' ? pref.trim() : '';
+  if (!p || !/^[\w.:/-]{1,60}$/.test(p) || !Array.isArray(models)) return '';
+  const names = models.map((m) => String((m && (m.name || m.model)) || ''));
+  return names.find((n) => n === p || n === p + ':latest') || '';
+}
+
+async function sampleOnce({ system, messages, maxTokens, signal, fetchImpl = fetch, preferModel }) {
   const base = safeBase('ollama');
   if (!isLoopback(base)) throw new Error('yerel model gerekli');
   const root = base.replace(/\/v1$/, '');
   const tags = await fetchImpl(root + '/api/tags', { signal: AbortSignal.any([signal, AbortSignal.timeout(4000)].filter(Boolean)) }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const hasImages = messages.some((m) => Array.isArray(m.images) && m.images.length);
-  const model = hasImages ? pickVisionModel(tags && tags.models) : commitMsg.pickCommitModel(tags && tags.models);
+  const model = hasImages ? pickVisionModel(tags && tags.models) : (preferredModel(preferModel, tags && tags.models) || commitMsg.pickCommitModel(tags && tags.models));
   if (!model) throw new Error(hasImages ? 'görsel destekli yerel model yok' : 'kurulu yerel model yok');
   // Görselli mesaj: OpenAI uyumlu içerik parçaları (data URI); yalnız yerel Ollama'ya gider
   const wire = messages.map((m) => (Array.isArray(m.images) && m.images.length
@@ -691,4 +699,4 @@ async function sampleOnce({ system, messages, maxTokens, signal, fetchImpl = fet
   return { text, model };
 }
 
-module.exports = { sampleOnce, sampleVision, pickVisionModel, register, stopWhisper, killAll, stopAll: killAll, _test: { buildExplainPrompt, cleanExplain, setStall, callOpenAI, isTinyModel, parseInsight, cleanPersona, scrubSecrets, isRiskyPath, resolveInRoot, runTool, isSafeCommand, extractToolCalls, completeCode, ensureCompletionModel, pickModel } };
+module.exports = { sampleOnce, preferredModel, sampleVision, pickVisionModel, register, stopWhisper, killAll, stopAll: killAll, _test: { buildExplainPrompt, cleanExplain, setStall, callOpenAI, isTinyModel, parseInsight, cleanPersona, scrubSecrets, isRiskyPath, resolveInRoot, runTool, isSafeCommand, extractToolCalls, completeCode, ensureCompletionModel, pickModel } };

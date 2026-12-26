@@ -27,3 +27,6 @@ purpose: AI satır içi kod tamamlamanın (hayalet metin) davranışı, ayarlar�
 - **Kardeş notlar:** [[ai-agent-modu]] · [[ai-agent-ozellestirme]] · [[ai-agent-window]] · [[ai-ajan-akis]] · [[ai-ajan-guvenligi]] · [[ai-ayar-onizleme-uc]] · [[ai-baglam-anmalari]] · [[ai-baglam-kisaltma]] · [[ai-chat]] · [[ai-dikte-komutlar-baglam]] · [[ai-karar-tek-saglayici]] · [[ai-sablonlar-ve-plan]] · [[ai-saglayici-ve-secici]] · [[ai-satir-ici-duzenleme]] · [[ai-sohbet-arama-sablon]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Model yönlendirme (G29)
+Görev türüne göre ayrı yerel model: **tamamlama** `aiCompletionModel` (küçük), **sohbet** `aiAskModel`, **ajan** `aiAgentModel` (panelden) ve yeni **açıklama/özet** `aiExplainModel` (kod açıklama, hata/çökme analizi, sohbet özeti, satır nedeni; `ai:explain` → `sampleOnce({preferModel})`). Tercih yalnız kurulu ve güvenli adlıysa (`preferredModel`: `[\w.:/-]{1,60}`, `:latest` tamamlanır) kullanılır; boş/kurulu değilse eski otomatik seçim (hata yok); hiç model yoksa eski 'no-model' iletisi. Varsayılan boş = değişiklik yok. Açık: görev türü başına (ör. yalnız özet) ayrı seçim yok; kurulu değil uyarısı arayüzde gösterilmez (otomatik düşer); commit mesajı ve MCP örnekleme hâlâ otomatik seçer.
