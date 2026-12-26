@@ -23,6 +23,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     saveConfig: (text) => ipcRenderer.invoke('mcp:saveConfig', text),
     report: () => ipcRenderer.invoke('mcp:report'),
     approve: (id, allow) => ipcRenderer.invoke('mcp:approve', id, allow),
+    setToolBlocked: (name, tool, blocked) => ipcRenderer.invoke('mcp:setToolBlocked', name, tool, blocked),
     setOption: (name, key, value) => ipcRenderer.invoke('mcp:setOption', name, key, value),
     answer: (id, ans) => ipcRenderer.invoke('mcp:answer', id, ans),
     test: (id) => ipcRenderer.invoke('mcp:test', id),

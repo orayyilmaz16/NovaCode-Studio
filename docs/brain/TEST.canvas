@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **295** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **296** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -253,7 +253,7 @@
 		{
 			"id": "t-mcp",
 			"type": "text",
-			"text": "## mcp (13 test)\n\n[[mcp]]\n\n`mcp` · `mcp-diagnose` · `mcp-host` · `mcp-linked` · `mcp-market` · `mcp-oauth` · +7",
+			"text": "## mcp (14 test)\n\n[[mcp]]\n\n`mcp-tool-policy` · `mcp` · `mcp-diagnose` · `mcp-host` · `mcp-linked` · `mcp-market` · +8",
 			"x": 1040,
 			"y": 564,
 			"width": 440,

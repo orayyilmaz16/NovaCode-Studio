@@ -51,6 +51,33 @@ class McpManager extends EventEmitter {
   }
   userFile() { return path.join(this.userDir, 'mcp.json'); }
   trustFile() { return path.join(this.userDir, 'mcp-trust.json'); }
+  policyFile() { return path.join(this.userDir, 'mcp-tool-policy.json'); }
+
+  /** Araç izin matrisi (G59): kapatılan araçlar { sunucuAdı: [araç…] }. Yalnız kısıtlar (ajandan araç gizler); onayı gevşetmez. */
+  blockedMap() {
+    const r = this.readJson(this.policyFile()); const out = {};
+    if (r.value && typeof r.value === 'object' && !Array.isArray(r.value)) {
+      for (const [k, v] of Object.entries(r.value)) if (Array.isArray(v)) out[k] = v.filter((x) => typeof x === 'string').slice(0, 500);
+    }
+    return out;
+  }
+
+  isBlocked(serverName, tool) { const l = this.blockedMap()[serverName]; return !!l && l.includes(tool); }
+
+  setToolBlocked(serverName, tool, blocked) {
+    if (typeof serverName !== 'string' || typeof tool !== 'string' || typeof blocked !== 'boolean' || !serverName || !tool) return { ok: false, error: 'invalid' };
+    const s = [...this.servers.values()].find((x) => x.def.name === serverName);
+    if (!s || !s.tools.some((x) => x.name === tool)) return { ok: false, error: 'unknown' };
+    const map = this.blockedMap(); const set = new Set(map[serverName] || []);
+    if (blocked) set.add(tool); else set.delete(tool);
+    if (set.size) map[serverName] = [...set]; else delete map[serverName];
+    fs.mkdirSync(this.userDir, { recursive: true });
+    const tmp = this.policyFile() + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify(map, null, 2));
+    fs.renameSync(tmp, this.policyFile());
+    this.changed();
+    return { ok: true };
+  }
 
   changed() {
     if (this.emitTimer) return;
@@ -138,11 +165,12 @@ class McpManager extends EventEmitter {
   stopAll() { for (const s of this.servers.values()) s.stop(); }
 
   list() {
+    const blockedAll = this.blockedMap();
     return [...this.servers.values()].map((s) => ({
       id: s.def.id, name: s.def.name, source: s.def.source, transport: s.def.transport,
       target: s.def.transport === 'stdio' ? [s.def.command, ...s.def.args].join(' ').slice(0, 300) : s.def.url,
       disabled: s.def.disabled, trusted: this.isTrusted(s.def), state: s.state, error: s.error, info: s.info,
-      tools: s.tools.map((t) => ({ name: t.name, title: t.title, description: t.description, readOnly: t.readOnly, destructive: t.destructive })),
+      tools: s.tools.map((t) => ({ name: t.name, title: t.title, description: t.description, readOnly: t.readOnly, destructive: t.destructive, blocked: (blockedAll[s.def.name] || []).includes(t.name) })),
       resources: s.resources, templates: s.templates, prompts: s.prompts, oauth: !!s.def.oauth, signedIn: !!s.signedIn, authHeader: Object.keys(s.def.headers || {}).some((k) => k.toLowerCase() === 'authorization'), canSubscribe: !!(s.caps && s.caps.resources && s.caps.resources.subscribe), sampling: !!s.def.sampling, elicitation: !!s.def.elicitation, allowPrivate: !!s.def.allowPrivate, sse: !!s.def.sse,
       attempt: s.attempt, stage: s.stage || ''
     }));
@@ -215,7 +243,8 @@ class McpManager extends EventEmitter {
     const out = [];
     for (const s of this.servers.values()) {
       if (s.state !== 'ready') continue;
-      for (const t of s.tools) out.push({ name: fullToolName(s.def.name, t.name), description: `[MCP ${s.def.name}] ${t.description || t.title || t.name}`.slice(0, 1100), input_schema: t.inputSchema, _mcp: { server: s.def.id, tool: t.name, readOnly: t.readOnly } });
+      const blocked = new Set(this.blockedMap()[s.def.name] || []);
+      for (const t of s.tools) if (!blocked.has(t.name)) out.push({ name: fullToolName(s.def.name, t.name), description: `[MCP ${s.def.name}] ${t.description || t.title || t.name}`.slice(0, 1100), input_schema: t.inputSchema, _mcp: { server: s.def.id, tool: t.name, readOnly: t.readOnly } });
     }
     const withRes = [...this.servers.values()].filter((s) => s.state === 'ready' && s.resources.length);
     const withPrompts = [...this.servers.values()].filter((s) => s.state === 'ready' && s.prompts.length);
@@ -257,6 +286,7 @@ class McpManager extends EventEmitter {
       return (r.description ? r.description + '\n\n' : '') + r.messages.map((m) => `[${m.role}] ${m.text}`).join('\n');
     }
     const { server, tool, readOnly } = d._mcp;
+    if (this.isBlocked(this.servers.get(server).def.name, tool)) return 'Bu araç kullanıcı tarafından kapatıldı.';
     if (!readOnly) {
       // server/mcpTool/destructive: arayüz "bu oturumda bu araca izin ver" seçeneğini yalnız yıkıcı olmayan araçlarda sunar (izin bellekte, sohbet oturumu başına)
       const def = this.servers.get(server).def; const tdef = this.servers.get(server).tools.find((x) => x.name === tool);
@@ -397,6 +427,7 @@ function register({ ipcMain, getWindow, getRoot, userDir, oauth, sample, sampleV
     return { ok: true };
   });
   ipcMain.handle('mcp:subscribe', async (_e, sid, uri, on) => { try { const s = mgr.servers.get(id(sid)); if (!s) return { ok: false, error: 'unknown' }; await s.subscribe(String(uri || '').slice(0, 2000), on !== false); return { ok: true }; } catch (e) { return { ok: false, error: String(e.message).slice(0, 200) }; } });
+  ipcMain.handle('mcp:setToolBlocked', (_e, name, tool, blocked) => (typeof name === 'string' && typeof tool === 'string' && typeof blocked === 'boolean' ? mgr.setToolBlocked(name.slice(0, 80), tool.slice(0, 200), blocked) : { ok: false, error: 'invalid' }));
   ipcMain.handle('mcp:setOption', (_e, name, key, value) => mgr.setUserOption(String(name || '').slice(0, 80), String(key || ''), value));
   // Eklenti pazaryeri (GitHub'da `.claude-plugin/marketplace.json`, gerçek zamanlı): yalnız okur; yazma kullanıcı onayıyla mcp:saveConfig'ten olur
   const market = createMarket();

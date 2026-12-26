@@ -197,3 +197,6 @@ While you type a question with a folder open, small chips suggest related files:
 
 ## Memory layers
 Beyond a project-level `NOVA.md`/`AGENTS.md`, you can keep (1) a global memory in `~/.nova/NOVA.md` that applies to every project, and (2) folder memories: a `NOVA.md` or `AGENTS.md` in a subfolder is shown to the agent only when it works on a file in that folder. The line above the chat box tells you how many of each exist. Keep personal data and secrets out of these files.
+
+## Block an MCP tool for the agent
+In Settings > MCP, open a server's Tools tab, expand a tool and press "Block for the agent". The agent no longer sees it and it cannot run. This only restricts; approval rules do not change.

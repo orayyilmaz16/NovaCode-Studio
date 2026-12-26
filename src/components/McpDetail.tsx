@@ -175,13 +175,15 @@ export const McpDetail: React.FC<{ s: McpServerInfo }> = ({ s }) => {
                             <span className="block truncate text-[12.5px] text-zinc-100">{x.title || x.name}</span>
                             {!open && <span className="mt-0.5 block line-clamp-1 text-[11.5px] text-zinc-500">{x.description || tk('mxToolNoDesc')}</span>}
                           </span>
-                          <span className="mx-badge" data-kind={kind}>{kind === 'destructive' ? tk('mxBadgeDestructive') : kind === 'read' ? tk('mxBadgeRead') : tk('mxBadgeAsk')}</span>
+                          <span className="mx-badge" data-kind={x.blocked ? 'destructive' : kind}>{x.blocked ? tk('mxBadgeBlocked') : kind === 'destructive' ? tk('mxBadgeDestructive') : kind === 'read' ? tk('mxBadgeRead') : tk('mxBadgeAsk')}</span>
                           <ChevronDown size={13} className="mx-chev mt-0.5 shrink-0 text-zinc-500" aria-hidden />
                         </button>
                         <div className="rail-collapse" data-open={open} inert={!open}>
                           <div className="border-t border-nv-border px-3 py-2.5">
                             <p className="select-text whitespace-pre-wrap text-[12px] leading-relaxed text-zinc-300">{x.description || tk('mxToolNoDesc')}</p>
                             <p className="mt-2 text-[11.5px] leading-relaxed text-zinc-500">{kind === 'destructive' ? tk('mxToolDestructive') : kind === 'read' ? tk('mxToolRead') : tk('mxToolAsk')}</p>
+                            {x.blocked && <p className="mt-2 text-[11.5px] leading-relaxed text-zinc-400">{tk('mxToolBlockedNote')}</p>}
+                            <button type="button" className="mt-2 inline-flex h-7 items-center rounded-md border border-nv-border px-2.5 text-[11.5px] text-zinc-300 hover:bg-nv-hover" onClick={() => void api?.setToolBlocked(s.name, x.name, !x.blocked)}>{x.blocked ? tk('mxToolUnblock') : tk('mxToolBlock')}</button>
                             <p className="mt-2 text-[11px] text-zinc-500">{tk('mxToolId')}: <code className="select-text text-zinc-400">{x.name}</code></p>
                           </div>
                         </div>
