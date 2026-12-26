@@ -8,8 +8,8 @@ import { askAssistant } from '../services/aiBridge';
 
 // Editörde seçili kod için küçük yüzen kart (G34): sonuç düz metin (HTML basılmaz), yalnız yerel model, sohbet açılmaz.
 // Yeni istek öncekini iptal eder; kart kapanınca istek bırakılır.
-const TITLE = { 'code-explain': 'cakExplain', 'code-simplify': 'cakSimplify', 'code-perf': 'cakPerf', 'code-security': 'cakSecurity' } as const;
-type St = { phase: 'busy' } | { phase: 'done'; text: string } | { phase: 'error'; key: 'aiExplainNoModel' | 'aiExplainFailed' | 'aiExplainEmpty' | 'cakSecret' };
+const TITLE = { 'code-explain': 'cakExplain', 'code-simplify': 'cakSimplify', 'code-perf': 'cakPerf', 'code-security': 'cakSecurity', 'line-why': 'lwTitle' } as const;
+type St = { phase: 'busy' } | { phase: 'done'; text: string } | { phase: 'error'; key: 'aiExplainNoModel' | 'aiExplainFailed' | 'aiExplainEmpty' | 'cakSecret' | 'lwNone' | 'lwNoGit' };
 
 export const CodeAskCard: React.FC = () => {
   const [d, setD] = useState<CodeAskDetail | null>(null);
@@ -26,7 +26,7 @@ export const CodeAskCard: React.FC = () => {
         if (my !== seq.current) return;
         if (r.ok) setSt({ phase: 'done', text: r.text });
         else if (r.error === 'aborted') { setD(null); setSt(null); }
-        else setSt({ phase: 'error', key: r.error === 'secret' ? 'cakSecret' : r.error === 'no-model' ? 'aiExplainNoModel' : r.error === 'empty' ? 'aiExplainEmpty' : 'aiExplainFailed' });
+        else setSt({ phase: 'error', key: r.error === 'secret' ? 'cakSecret' : r.error === 'none' ? 'lwNone' : r.error === 'nogit' ? 'lwNoGit' : r.error === 'no-model' ? 'aiExplainNoModel' : r.error === 'empty' ? 'aiExplainEmpty' : 'aiExplainFailed' });
       });
     };
     window.addEventListener(CODE_ASK_EVENT, h);

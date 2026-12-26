@@ -98,3 +98,6 @@ Git paneli → **Etkileşimli rebase**: son N commit'i yükle; her birini olduğ
 
 ## PR taslağı
 Commit kutusunun altındaki **PR taslağı yaz**, dalının commit edilmiş değişikliklerinden yerel modelle başlık ve açıklama yazar. Düzenleyip kopyalayabilirsin; hiçbir şey yayınlanmaz, gizli dosyalar gönderilmez. Testleri kendin doğrula.
+
+## Bu satırı kim, neden değiştirdi?
+Editörde bir satıra sağ tıklayıp "Bu satırı kim, neden değiştirdi? (yapay zekâ)"yı seç. Yerel modelin git blame, commit konusu ve o commit'in bu dosyadaki farkından açıklar. Hiçbir şey cihazdan çıkmaz; yazar adı yalnız yerel modele gösterilir.

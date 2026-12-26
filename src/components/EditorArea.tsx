@@ -911,6 +911,12 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
               ed.addAction({ id: 'nova.snippetFromSelection', label: t('snFromSelection'), contextMenuGroupId: '9_cutcopypaste', contextMenuOrder: 9, precondition: 'editorHasSelection', run: (e) => { const sel = e.getSelection(); const m = e.getModel(); if (sel && m && !sel.isEmpty()) requestSnippetDraft(m.getValueInRange(sel), m.getLanguageId()); } });
               // Bağlam menüsü: seçili kod için yapay zekâ kartı (açıkla / basitleştir / performans / güvenlik); gizli dosyada kart kendisi reddeder
               CODE_KINDS.forEach((kind, i) => ed.addAction({ id: `nova.codeAsk.${kind}`, label: t(({ 'code-explain': 'cakExplain', 'code-simplify': 'cakSimplify', 'code-perf': 'cakPerf', 'code-security': 'cakSecurity' } as const)[kind]), contextMenuGroupId: '9_nova_ai', contextMenuOrder: i + 1, precondition: 'editorHasSelection', run: (e: any) => { const sel = e.getSelection(); const m = e.getModel(); if (sel && m && !sel.isEmpty()) requestCodeAsk({ kind, file: m.uri.scheme === 'file' ? m.uri.fsPath : '', lang: m.getLanguageId(), code: m.getValueInRange(sel) }); } }));
+              // Commit geçmişi soru-cevap (G56): imlecin olduğu satırı kim/neden değiştirdi (blame + commit iletisi + fark, yerel model)
+              ed.addAction({ id: 'nova.lineWhy', label: t('lwMenu'), contextMenuGroupId: '9_nova_ai', contextMenuOrder: 5, run: (e: any) => {
+                const pos = e.getPosition(); const m = e.getModel();
+                if (!pos || !m || m.uri.scheme !== 'file' || !rootPath) return;
+                requestCodeAsk({ kind: 'line-why', file: m.uri.fsPath, lang: m.getLanguageId(), code: m.getLineContent(pos.lineNumber), where: { root: rootPath, line: pos.lineNumber } });
+              } });
               // Satır içi düzenleme (G31): Ctrl+K Ctrl+I ya da bağlam menüsü; kart talimat sorar, fark gösterir, kabulde yalnız seçim değişir (Ctrl+Z ile geri alınır)
               const inlineEditRun = (e: any, preset?: string, lineIfEmpty = false) => {
                 let sel = e.getSelection(); const m = e.getModel();

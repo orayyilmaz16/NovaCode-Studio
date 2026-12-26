@@ -108,6 +108,7 @@ const CODE_ASK = {
   'code-simplify': 'Verilen kod parçasını davranışı değiştirmeden nasıl basitleştireceğini söyle: gereksiz karmaşıklığı göster ve daha sade bir hâlini kısa bir kod bloğuyla öner.',
   'code-perf': 'Verilen kod parçasının performansını yorumla: olası yavaş noktalar, gereksiz iş, daha verimli alternatif. Ölçmeden kesin konuşma.',
   'code-edit': 'Satır içi düzenleme (yanıt kod olarak uygulanır).',
+  'line-why': 'Verilen satırın hangi commit\'te ve neden değiştirildiğini açıkla: yalnız commit iletisine ve farka dayan. İleti nedeni söylemiyorsa bunu açıkça belirt, yalnızca ne değiştiğini anlat; niyeti tahmin ettiğinde "tahmin" de. Kimin yaptığını yalnız verilen yazar adına dayanarak söyle.',
   'chat-summary': 'Sohbet özeti (yanıt kısa düz metin özettir).',
   'crash-log': 'Verilen uygulama çökme/hata günlüğünü incele: ne olmuş olabilir, en olası neden, tekrar eden kayıt var mı, kullanıcı ne denemeli. Yalnız günlükte görünene dayan; günlükte olmayan bir nedeni uydurma, emin değilsen söyle.',
   'code-security': 'Verilen kod parçasında güvenlik açığı var mı incele: girdi doğrulama, enjeksiyon, gizli bilgi, yol/izin sorunları. Yoksa "belirgin açık görmedim" de; uydurma.',
