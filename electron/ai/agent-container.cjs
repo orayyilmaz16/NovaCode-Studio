@@ -13,7 +13,8 @@ const UNSAFE_PATH = /["`$%!\u0000-\u001f]/;
 const same = (a, b) => (process.platform === 'win32' ? String(a).toLowerCase() === String(b).toLowerCase() : a === b);
 
 /** docker exec argümanları (kabuksuz): komut kapsayıcıdaki sh -c'ye tek argüman olarak gider. */
-const execArgs = (name, cmd, env) => ['exec', '-w', '/workspace', '-e', 'NOVA_AI_AGENT=1', ...Object.entries(env || {}).flatMap(([k, v]) => ['-e', `${k}=${v}`]), String(name), 'sh', '-c', String(cmd)];
+const EXEC_ID_RE = /^[a-f0-9]{16}$/;
+const execArgs = (name, cmd, env, execId) => ['exec', '-w', '/workspace', '-e', 'NOVA_AI_AGENT=1', ...(EXEC_ID_RE.test(String(execId)) ? ['-e', `NOVA_EXEC_ID=${execId}`] : []), ...Object.entries(env || {}).flatMap(([k, v]) => ['-e', `${k}=${v}`]), String(name), 'sh', '-c', String(cmd)];
 
 function createContainerManager({ run = (args, opts) => new Promise((res) => execFile('docker', args, { timeout: 120000, windowsHide: true, maxBuffer: 1024 * 1024, ...opts }, (e, stdout, stderr) => res({ ok: !e, stdout: String(stdout || '').trim(), stderr: String(stderr || '').trim() }))) } = {}) {
   let active = null; // { name, root, image, network }
@@ -61,4 +62,7 @@ function createContainerManager({ run = (args, opts) => new Promise((res) => exe
   return { plan, start, stop, stopSync, forRoot, status, dockerAvailable };
 }
 
-module.exports = { createContainerManager, execArgs, IMAGE_RE, LOCAL_RE };
+// Zaman aşımında kapsayıcı içi süreçleri öldürür: `docker exec` istemcisi ölünce içerideki süreç kalır; NOVA_EXEC_ID taşıyan süreçler /proc üzerinden bulunur (kimlik 16 hex, kabuk enjeksiyonu yok).
+const killArgs = (name, execId) => (EXEC_ID_RE.test(String(execId)) ? ['exec', String(name), 'sh', '-c', `for p in /proc/[0-9]*; do if grep -qa NOVA_EXEC_ID=${execId} $p/environ 2>/dev/null; then kill -9 "\${p#/proc/}" 2>/dev/null; fi; done`] : null);
+
+module.exports = { createContainerManager, execArgs, killArgs, EXEC_ID_RE, IMAGE_RE, LOCAL_RE };

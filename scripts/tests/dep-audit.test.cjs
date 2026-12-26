@@ -17,6 +17,9 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
       glob: { name: 'glob', severity: 'low', isDirect: false, via: ['minimist'], fixAvailable: false },
       bad: 5, 'evil\nname': { severity: '<script>', via: 'x', fixAvailable: true },
     }, metadata: { vulnerabilities: { critical: 1, high: 1, moderate: 0, low: 1, info: 0, total: 3 } } });
+    const pip = D.parseAudit(JSON.stringify({ dependencies: [{ name: 'flask', version: '0.5', vulns: [{ id: 'PYSEC-1', fix_versions: ['2.2.5', '3.0'], description: 'Sunucu\nhatası' }] }, { name: 'temiz', version: '1', vulns: [] }, 5, { name: 'x', version: '1', vulns: [{ id: 'CVE-9', fix_versions: [] }] }] }));
+    ok(pip && pip.total === 2 && pip.items[0].name === 'flask' && pip.items[0].fixTo === '2.2.5' && pip.items[0].fix === 'minor' && !/\n/.test(pip.items[0].title) && pip.items[1].fix === 'none' && pip.counts.info === 2, 'pip-audit çıktısı özetlenir (temiz paket atlanır, satır sonu temizlenir)');
+    ok(D.parseAudit(JSON.stringify({ dependencies: [] })).total === 0, 'pip-audit boş → 0 bulgu');
     const s = D.parseAudit(raw);
     ok(s && s.items[0].name === 'minimist' && s.items[1].name === 'lodash', 'ağırlığa (critical > high) göre sıralanır', JSON.stringify(s && s.items.map((i) => i.name)));
     ok(s.items.find((i) => i.name === 'lodash').fix === 'minor' && s.items.find((i) => i.name === 'minimist').fix === 'major' && s.items.find((i) => i.name === 'glob').fix === 'none', 'düzeltme türü: minor / major / yok');

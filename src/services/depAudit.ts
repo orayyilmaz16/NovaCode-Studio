@@ -13,6 +13,20 @@ const clean = (v: unknown, n: number) => String(v ?? '').replace(/[\r\n\u0000-\u
 export function parseAudit(raw: string): AuditSummary | null {
   let j: unknown;
   try { j = JSON.parse(raw); } catch { return null; }
+  // pip-audit (-f json): {dependencies:[{name,version,vulns:[{id,fix_versions,description}]}]}; ciddiyet bilgisi yoktur → 'info' (başlıkta kimlik)
+  const pj = j as { dependencies?: unknown };
+  if (pj && typeof pj === 'object' && Array.isArray(pj.dependencies)) {
+    const pit: AuditItem[] = [];
+    for (const d of pj.dependencies as Record<string, unknown>[]) {
+      const vulns = d && typeof d === 'object' && Array.isArray(d.vulns) ? (d.vulns as Record<string, unknown>[]) : [];
+      if (!vulns.length) continue;
+      const v = vulns[0] && typeof vulns[0] === 'object' ? vulns[0] : {};
+      const fv = Array.isArray(v.fix_versions) ? (v.fix_versions as unknown[]).map((x) => clean(x, 30)).filter(Boolean) : [];
+      pit.push({ name: clean(d.name, 80), severity: 'info', direct: true, title: clean(`${v.id ?? ''} ${v.description ?? ''}`.trim() || 'vulnerability', 120), fix: fv.length ? 'minor' : 'none', fixTo: fv[0] ?? '' });
+    }
+    pit.sort((a, b) => a.name.localeCompare(b.name));
+    return { total: pit.length, counts: { critical: 0, high: 0, moderate: 0, low: 0, info: pit.length }, items: pit.slice(0, 25) };
+  }
   const o = j as { vulnerabilities?: Record<string, Record<string, unknown>>; metadata?: { vulnerabilities?: Record<string, number> } };
   if (!o || typeof o !== 'object' || !o.vulnerabilities || typeof o.vulnerabilities !== 'object') return null;
   const items: AuditItem[] = [];

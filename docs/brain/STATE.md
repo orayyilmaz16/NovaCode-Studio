@@ -79,18 +79,18 @@
 |---|---|
 | `electron-main.cjs` | 557 |
 | `electron-preload.cjs` | 582 |
-| `electron/ai/agent-container.cjs` | 64 |
+| `electron/ai/agent-container.cjs` | 68 |
 | `electron/ai/agent-flow.cjs` | 84 |
 | `electron/ai/agent-guard.cjs` | 182 |
-| `electron/ai/agent-worktree.cjs` | 144 |
+| `electron/ai/agent-worktree.cjs` | 159 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-pr.cjs` | 147 |
 | `electron/ai/ai-prompts.cjs` | 180 |
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
-| `electron/ai/ai-tools.cjs` | 297 |
-| `electron/ai/ai.cjs` | 935 |
+| `electron/ai/ai-tools.cjs` | 303 |
+| `electron/ai/ai.cjs` | 947 |
 | `electron/ai/checkpoints.cjs` | 120 |
 | `electron/ai/command-file.cjs` | 127 |
 | `electron/ai/completion.cjs` | 182 |
@@ -443,7 +443,7 @@
 | `src/services/debugAi.ts` | 118 |
 | `src/services/debugEditor.ts` | 57 |
 | `src/services/debugStore.ts` | 152 |
-| `src/services/depAudit.ts` | 49 |
+| `src/services/depAudit.ts` | 63 |
 | `src/services/devContainer.ts` | 134 |
 | `src/services/diagramExport.ts` | 50 |
 | `src/services/diffGutter.ts` | 82 |
@@ -769,6 +769,7 @@
 | `scripts/tests/a11y-audit.test.cjs` | 88 |
 | `scripts/tests/accept-review.test.cjs` | 30 |
 | `scripts/tests/agent-board.test.cjs` | 81 |
+| `scripts/tests/agent-container-kill.test.cjs` | 32 |
 | `scripts/tests/agent-container.test.cjs` | 60 |
 | `scripts/tests/agent-debug.test.cjs` | 81 |
 | `scripts/tests/agent-delegate.test.cjs` | 83 |
@@ -782,6 +783,7 @@
 | `scripts/tests/agent-touched.test.cjs` | 33 |
 | `scripts/tests/agent-window-ipc.test.cjs` | 115 |
 | `scripts/tests/agent-window.test.cjs` | 177 |
+| `scripts/tests/agent-worktree-sweep.test.cjs` | 34 |
 | `scripts/tests/agent-worktree.test.cjs` | 61 |
 | `scripts/tests/ai-button.test.cjs` | 130 |
 | `scripts/tests/ai-commit.test.cjs` | 219 |
@@ -849,7 +851,7 @@
 | `scripts/tests/db-history.test.cjs` | 38 |
 | `scripts/tests/debug-ai.test.cjs` | 137 |
 | `scripts/tests/debug.test.cjs` | 118 |
-| `scripts/tests/dep-audit.test.cjs` | 45 |
+| `scripts/tests/dep-audit.test.cjs` | 48 |
 | `scripts/tests/deps.test.cjs` | 69 |
 | `scripts/tests/devcontainer.test.cjs` | 109 |
 | `scripts/tests/diagram-export.test.cjs` | 31 |

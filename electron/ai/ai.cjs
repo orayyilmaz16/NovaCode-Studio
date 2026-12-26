@@ -169,6 +169,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
   const containers = require('./agent-container.cjs').createContainerManager();
   try { require('electron').app.on('will-quit', () => containers.stopSync()); } catch { /* test ortamı */ }
   const awt = runGit ? require('./agent-worktree.cjs').createManager({ runGit, dataDir: require('path').join(require('electron').app.getPath('userData'), 'agent-wt') }) : null;
+  if (awt) setTimeout(() => { awt.sweep().catch(() => {}); }, 30000); // yarım kalan ağaçlar (G26)
   const checkpoints = require('./checkpoints.cjs');
   const send = (channel, payload) => {
     const w = getWindow();
@@ -496,7 +497,18 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
     if (o.confirmed !== true) return Promise.resolve({ success: false, error: 'not-confirmed' });
     const root = getRoot();
     if (!root) return Promise.resolve({ success: false, error: 'no-root' });
-    if (!require('fs').existsSync(require('path').join(root, 'package-lock.json'))) return Promise.resolve({ success: false, error: 'no-lock' });
+    const fsx = require('fs'); const pathx = require('path');
+    // Python (G52): package-lock.json yoksa requirements.txt + PATH'te pip-audit varsa o çalışır (kabuksuz execFile; paket adı/sürümü PyPI/OSV'ye gider — onay metni belirtir)
+    if (!fsx.existsSync(pathx.join(root, 'package-lock.json'))) {
+      if (!fsx.existsSync(pathx.join(root, 'requirements.txt'))) return Promise.resolve({ success: false, error: 'no-lock' });
+      return new Promise((resolve) => {
+        require('child_process').execFile('pip-audit', ['-r', 'requirements.txt', '-f', 'json', '--progress-spinner', 'off'], { cwd: root, timeout: 120000, maxBuffer: 4 * 1024 * 1024, windowsHide: true }, (err, stdout) => {
+          const out = String(stdout || '');
+          if (!out.trim()) return resolve({ success: false, error: err && err.code === 'ENOENT' ? 'no-lock' : err && err.killed ? 'timeout' : 'failed' });
+          resolve({ success: true, json: out.slice(0, 2 * 1024 * 1024) });
+        });
+      });
+    }
     return new Promise((resolve) => {
       require('child_process').exec('npm audit --json', { cwd: root, timeout: 90000, maxBuffer: 4 * 1024 * 1024, windowsHide: true }, (err, stdout) => {
         const out = String(stdout || '');

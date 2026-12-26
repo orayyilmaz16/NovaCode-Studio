@@ -276,13 +276,19 @@ async function runToolRaw(name, input, ctx) {
       return await new Promise((resolve) => {
         const done = (err, stdout, stderr) => {
           if (ctx.procs) ctx.procs.delete(child);
-          if (err && err.killed) killTree(child); // zaman aşımı: torunlar da gitsin
+          if (err && err.killed) {
+            killTree(child); // zaman aşımı: torunlar da gitsin
+            const ka = execId && require('./agent-container.cjs').killArgs(ctx.container.name, execId);
+            if (ka) execFile('docker', ka, { timeout: 15000, windowsHide: true }, () => {}); // kapsayıcı içindeki süreç de (G75)
+          }
           resolve(clip(`${err ? `çıkış hatası: ${err.code ?? err.message}\n` : ''}${stdout}${stderr ? `\n[stderr]\n${stderr}` : ''}`.trim() || '(çıktı yok)'));
         };
         const opts = { timeout: safe || isSafeCommand(cmd) ? 180000 : 60000, maxBuffer: 1024 * 1024, windowsHide: true, detached: process.platform !== 'win32' };
         // Geliştirme kapsayıcısı (G75): komut ana makinede değil, bağlı kapsayıcıda (docker exec, kabuksuz) koşar; dosya araçları ana makinede kalır
-        const child = ctx.container && /^[a-zA-Z0-9_.-]{1,64}$/.test(String(ctx.container.name))
-          ? execFile('docker', require('./agent-container.cjs').execArgs(ctx.container.name, cmd, ctx.noNet ? guard.NO_NET_ENV : null), opts, done)
+        const inCtr = ctx.container && /^[a-zA-Z0-9_.-]{1,64}$/.test(String(ctx.container.name));
+        const execId = inCtr ? require('crypto').randomBytes(8).toString('hex') : '';
+        const child = inCtr
+          ? execFile('docker', require('./agent-container.cjs').execArgs(ctx.container.name, cmd, ctx.noNet ? guard.NO_NET_ENV : null, execId), opts, done)
           : exec(cmd, { ...opts, cwd: root, env: { ...process.env, NOVA_AI_AGENT: '1', ...(ctx.noNet ? guard.NO_NET_ENV : {}) } }, done);
         if (ctx.procs) ctx.procs.add(child);
       });
