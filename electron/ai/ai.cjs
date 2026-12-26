@@ -157,6 +157,7 @@ const { COMPLETION_MODEL, completions, COMPLETION_KEEP_ALIVE, COMPLETION_NUM_CTX
 function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, localHistory }) {
   // Eklenti ajan araçları (G61): kayıt renderer'dan gelir (biçim burada doğrulanır); çağrı her seferinde onay ister
   const extTools = require('./ext-agent-tools.cjs').create({ getWindow });
+  const checkpoints = require('./checkpoints.cjs');
   const send = (channel, payload) => {
     const w = getWindow();
     if (w && !w.isDestroyed()) w.webContents.send(channel, payload);
@@ -231,7 +232,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
         allowCommands: req.allowCommands !== false,
         changed: new Set(),
         // Ajan yazmadan önce eski içerik yerel geçmişe 'agent' kaynağıyla alınır (G68); hata kaydı engellemez
-        snap: (file) => (localHistory ? localHistory.snapshot(file, undefined, 'agent').catch(() => false) : Promise.resolve(false)),
+        snap: (file) => { checkpoints.record(runId, root, run.cpN, file); return localHistory ? localHistory.snapshot(file, undefined, 'agent').catch(() => false) : Promise.resolve(false); }, // + kontrol noktası (G2)
         procs: run.procs,
         trusted: isTrustedFolder(root),
         requestTrust() {
@@ -306,6 +307,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
         }
         messages.push({ role: 'assistant', content: turn.content });
         const results = [];
+        run.cpN = (run.cpN || 0) + 1; // kontrol noktası adımı (G2): bu asistan turundaki yazmalar tek adımdır
         for (const u of uses) {
           if (run.abort.signal.aborted) break;
           emit({ type: 'tool', id: u.id, name: u.name, input: u.name === 'write_file' ? { path: u.input.path, bytes: String(u.input.content || '').length } : u.name === 'edit_lines' ? { path: u.input.path, edits: Array.isArray(u.input.edits) ? u.input.edits.length : 0 } : u.input });
@@ -315,6 +317,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
           const held = FILE_EDIT_TOOLS.has(u.name) && typeof u.input.path === 'string' ? board.holder(runId, path.resolve(root || '', u.input.path)) : null;
           if (held) { out = tx('fileLocked', uiLang).replace('{agent}', held); isError = true; }
           else try { out = await runTool(u.name, u.input, ctx); } catch (err) { out = 'Hata: ' + err.message; isError = true; }
+          if (FILE_EDIT_TOOLS.has(u.name)) checkpoints.seal(runId, run.cpN);
           if (typeof out === 'string' && out.startsWith('Kullanıcı reddetti') && run.denyReason) { out += ` Gerekçe (kullanıcı): ${run.denyReason}`; run.denyReason = ''; } // ajan aynı hatayı tekrarlamasın
           // Komut hata koduyla bittiyse (derleme/test başarısız) kart kırmızı görünsün; model çıktıyı yine okur
           const cmdFailed = u.name === 'run_command' && /^çıkış hatası:/.test(out);
@@ -432,6 +435,16 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
   });
   ipcMain.handle('ai:extToolsSet', (_e, list) => ({ count: Array.isArray(list) ? extTools.set(list) : 0 }));
   ipcMain.handle('ai:extToolResult', (_e, id, ok, text) => (Number.isInteger(id) && typeof ok === 'boolean' ? extTools.result(id, ok, text) : false));
+  // Kontrol noktaları (G2): liste/plan salt okunur; geri yükleme `confirmed === true` ve açık dosya seçimi ister (yol renderer'dan değil, kayıtlı adlardan)
+  ipcMain.handle('ai:cpList', (_e, runId) => (typeof runId === 'string' ? checkpoints.list(runId) : []));
+  ipcMain.handle('ai:cpPlan', (_e, runId, turn) => (typeof runId === 'string' && Number.isInteger(turn) ? checkpoints.plan(runId, turn) : []));
+  ipcMain.handle('ai:cpApply', async (_e, req) => {
+    const o = req && typeof req === 'object' ? req : {};
+    if (o.confirmed !== true) return { success: false, error: 'not-confirmed' };
+    if (typeof o.runId !== 'string' || !Number.isInteger(o.turn) || !Array.isArray(o.files) || o.files.length > 200) return { success: false, error: 'invalid' };
+    const r = await checkpoints.apply(o.runId, o.turn, o.files, { resolve: resolveInRoot, snap: (f) => (localHistory ? localHistory.snapshot(f, undefined, 'agent').catch(() => false) : Promise.resolve(false)) });
+    return { success: true, ...r };
+  });
   ipcMain.handle('ai:libraryStatus', () => libStatus());
   ipcMain.handle('ai:libraryChoose', async () => {
     const w = getWindow();

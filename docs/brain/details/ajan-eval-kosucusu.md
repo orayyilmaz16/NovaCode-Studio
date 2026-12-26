@@ -18,5 +18,6 @@ Ayarlar > Yapay zekâ > 'Ajan değerlendirmeleri' (`EvalPanel`, `electron/ai/eva
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[agent-board]]
+- **Kardeş notlar:** [[ai-kontrol-noktalari]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

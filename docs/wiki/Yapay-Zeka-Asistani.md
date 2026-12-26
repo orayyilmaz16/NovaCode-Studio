@@ -236,3 +236,6 @@ Ayarlar > Yapay zekâ > NovaCode'u MCP sunucusu olarak sun, bilgisayarındaki ba
 
 ## Ajan için eklenti araçları
 Yerel bir eklenti, `extension.json` içinde `agent.tool` iznini isteyip araçlarını `contributes.tools` altında listelerse ajana araç ekleyebilir (izni eklentiyi onaylarken görürsün). Eklentide `nova.agent.registerTool('ad', async (metin) => 'sonuç')` yalnız düz metin alır ve verir. Ajan **her çağrıda** onayını ister, çıktı güvenilmeyen içerik sayılır; danış, klasör ve testler profillerinde bu araçlar kapalı kalır.
+
+## Kontrol noktaları: ajan adımını geri al
+Ajan dosya yazdıysa mesajının altında "Kontrol noktaları" bağlantısı çıkar. Bir adım seçip "Bu adımdan öncesine dön"dersen hangi dosyaların geri geleceğini, ajanın oluşturduklarının silineceğini görürsün; ajandan sonra **senin** değiştirdiğin dosyalar işaretlenir ve seçili gelmez. Geri yükleme onay ister ve şimdiki hâli önce yerel geçmişe alır, yani o da geri alınabilir. Kontrol noktaları yalnız bellekte durur (uygulama kapanınca silinir) ve ajanın çalıştırdığı komutların değiştirdiği dosyaları izlemez.

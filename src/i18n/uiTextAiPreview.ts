@@ -433,6 +433,48 @@ export const AIP_TEXT = {
   imFailed: {
     tr: "Sunucu başlatılamadı.", en: "The server could not be started.", de: "Der Server konnte nicht gestartet werden.", ru: "Не удалось запустить сервер.", ar: "تعذّر تشغيل الخادم.", es: "No se pudo iniciar el servidor.", fr: "Le serveur n’a pas pu démarrer.", az: "Server başladıla bilmədi.",
   },
+  cpShow: {
+    tr: "Kontrol noktaları ({n})", en: "Checkpoints ({n})", de: "Kontrollpunkte ({n})", ru: "Контрольные точки ({n})", ar: "نقاط التحقق ({n})", es: "Puntos de control ({n})", fr: "Points de contrôle ({n})", az: "Yoxlama nöqtələri ({n})",
+  },
+  cpStep: {
+    tr: "Adım {i} · {n} dosya", en: "Step {i} · {n} files", de: "Schritt {i} · {n} Dateien", ru: "Шаг {i} · файлов: {n}", ar: "الخطوة {i} · {n} ملفات", es: "Paso {i} · {n} archivos", fr: "Étape {i} · {n} fichiers", az: "Addım {i} · {n} fayl",
+  },
+  cpBack: {
+    tr: "Bu adımdan öncesine dön", en: "Go back to before this step", de: "Zu vor diesem Schritt zurückkehren", ru: "Вернуться к состоянию до этого шага", ar: "العودة إلى ما قبل هذه الخطوة", es: "Volver a antes de este paso", fr: "Revenir à avant cette étape", az: "Bu addımdan əvvələ qayıt",
+  },
+  cpHelp: {
+    tr: "Yalnız ajanın dokunduğu dosyalar geri yüklenir. Seçtiklerinin şimdiki hâli önce yerel geçmişe alınır. Ajanın çalıştırdığı komutların dosya etkileri izlenmez.", en: "Only files the agent touched are restored. Their current version is saved to local history first. File effects of commands the agent ran are not tracked.", de: "Nur Dateien, die der Agent angefasst hat, werden wiederhergestellt. Der aktuelle Stand kommt vorher in den lokalen Verlauf. Dateieffekte ausgeführter Befehle werden nicht verfolgt.", ru: "Восстанавливаются только файлы, которых касался агент. Их текущая версия сначала сохраняется в локальную историю. Влияние выполненных команд на файлы не отслеживается.", ar: "تُستعاد الملفات التي لمسها الوكيل فقط. تُحفظ نسختها الحالية أولًا في السجل المحلي. لا تُتتبَّع آثار الأوامر التي شغّلها الوكيل على الملفات.", es: "Solo se restauran los archivos que tocó el agente. Su versión actual se guarda antes en el historial local. No se rastrean los efectos en archivos de los comandos que ejecutó el agente.", fr: "Seuls les fichiers touchés par l’agent sont restaurés. Leur version actuelle est d’abord enregistrée dans l’historique local. Les effets sur les fichiers des commandes lancées par l’agent ne sont pas suivis.", az: "Yalnız agentin toxunduğu fayllar bərpa olunur. Onların hazırkı versiyası əvvəlcə yerli tarixçəyə yazılır. Agentin işlətdiyi əmrlərin fayllara təsiri izlənmir.",
+  },
+  cpUserChanged: {
+    tr: "ajandan sonra sen değiştirdin; seçersen ezilir", en: "you changed it after the agent; selecting it overwrites your change", de: "nach dem Agenten von dir geändert; Auswahl überschreibt deine Änderung", ru: "вы изменили файл после агента; выбор перезапишет ваши правки", ar: "عدّلته بعد الوكيل؛ اختياره سيستبدل تعديلك", es: "lo cambiaste después del agente; si lo eliges, se sobrescribe tu cambio", fr: "modifié par vous après l’agent ; le choisir écrase votre modification", az: "agentdən sonra sən dəyişdin; seçsən üzərinə yazılır",
+  },
+  cpSame: {
+    tr: "zaten eski hâlinde", en: "already in its earlier state", de: "bereits im früheren Zustand", ru: "уже в прежнем состоянии", ar: "بحالته السابقة بالفعل", es: "ya está en su estado anterior", fr: "déjà dans son état précédent", az: "artıq əvvəlki vəziyyətdədir",
+  },
+  cpSkipped: {
+    tr: "geri yüklenemez (çok büyük ya da ikili)", en: "cannot be restored (too large or binary)", de: "nicht wiederherstellbar (zu groß oder binär)", ru: "нельзя восстановить (слишком большой или двоичный)", ar: "لا يمكن استعادته (كبير جدًا أو ثنائي)", es: "no se puede restaurar (demasiado grande o binario)", fr: "ne peut pas être restauré (trop gros ou binaire)", az: "bərpa edilə bilməz (çox böyük və ya ikili)",
+  },
+  cpDelete: {
+    tr: "silinecek (ajan oluşturdu)", en: "will be deleted (created by the agent)", de: "wird gelöscht (vom Agenten erstellt)", ru: "будет удалён (создан агентом)", ar: "سيُحذف (أنشأه الوكيل)", es: "se eliminará (lo creó el agente)", fr: "sera supprimé (créé par l’agent)", az: "silinəcək (agent yaratdı)",
+  },
+  cpDiff: {
+    tr: "geri gelecek {a} satır, silinecek {d} yer", en: "{a} lines come back, {d} places removed", de: "{a} Zeilen kommen zurück, {d} Stellen entfallen", ru: "вернётся строк: {a}, удаляемых мест: {d}", ar: "ستعود {a} أسطر، وتُزال {d} مواضع", es: "vuelven {a} líneas, se quitan {d} sitios", fr: "{a} lignes reviennent, {d} endroits supprimés", az: "{a} sətir geri qayıdır, {d} yer silinir",
+  },
+  cpApply: {
+    tr: "Seçilenleri geri yükle", en: "Restore selected", de: "Auswahl wiederherstellen", ru: "Восстановить выбранное", ar: "استعادة المحدد", es: "Restaurar lo seleccionado", fr: "Restaurer la sélection", az: "Seçilənləri bərpa et",
+  },
+  cpConfirm: {
+    tr: "Seçilen dosyalar ajandan önceki hâline döner (şimdiki hâli yerel geçmişe alınır). Devam edilsin mi?", en: "The selected files go back to their state before the agent (the current version is saved to local history). Continue?", de: "Die gewählten Dateien kehren in den Zustand vor dem Agenten zurück (der aktuelle Stand kommt in den lokalen Verlauf). Fortfahren?", ru: "Выбранные файлы вернутся к состоянию до агента (текущая версия сохранится в локальной истории). Продолжить?", ar: "ستعود الملفات المحددة إلى حالتها قبل الوكيل (تُحفظ النسخة الحالية في السجل المحلي). المتابعة؟", es: "Los archivos seleccionados vuelven a su estado previo al agente (la versión actual se guarda en el historial local). ¿Continuar?", fr: "Les fichiers sélectionnés reviennent à leur état d’avant l’agent (la version actuelle est enregistrée dans l’historique local). Continuer ?", az: "Seçilən fayllar agentdən əvvəlki vəziyyətə qayıdır (hazırkı versiya yerli tarixçəyə yazılır). Davam edilsin?",
+  },
+  cpDone: {
+    tr: "{n} dosya geri yüklendi.", en: "{n} files restored.", de: "{n} Dateien wiederhergestellt.", ru: "Восстановлено файлов: {n}.", ar: "تمت استعادة {n} ملفات.", es: "{n} archivos restaurados.", fr: "{n} fichiers restaurés.", az: "{n} fayl bərpa edildi.",
+  },
+  cpFailed: {
+    tr: "Geri yükleme tamamlanamadı.", en: "The restore did not complete.", de: "Die Wiederherstellung wurde nicht abgeschlossen.", ru: "Восстановление не завершено.", ar: "لم تكتمل الاستعادة.", es: "No se completó la restauración.", fr: "La restauration n’a pas abouti.", az: "Bərpa tamamlanmadı.",
+  },
+  cpNone: {
+    tr: "Geri yüklenecek bir şey kalmadı.", en: "Nothing left to restore.", de: "Nichts mehr wiederherzustellen.", ru: "Восстанавливать больше нечего.", ar: "لم يتبقَّ شيء للاستعادة.", es: "No queda nada por restaurar.", fr: "Il ne reste rien à restaurer.", az: "Bərpa ediləcək bir şey qalmadı.",
+  },
 } satisfies Record<string, Dict>;
 
 export type AipTextKey = keyof typeof AIP_TEXT;
