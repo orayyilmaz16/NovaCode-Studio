@@ -66,6 +66,16 @@ const mkRoot = (files = {}) => { const d = fs.mkdtempSync(path.join(os.tmpdir(),
   const subReqs = reqs.filter((b) => !names(b).includes('delegate_tasks'));
   ok(subReqs.length === 2, 'iki alt ajan koştu', String(subReqs.length));
   ok(subReqs.every((b) => !names(b).includes('delegate_tasks') && names(b).includes('read_file')), 'alt ajan delegate aracını görmez (derinlik 1) ama normal araçları görür');
+  // G27: alt ajan ana hedefin özetini ve ortak bağlamı alır (sır maskeli), sohbetin geri kalanını görmez
+  const lastText = (b) => String(b.messages[b.messages.length - 1].content);
+  const withCtx = subReqs.map(lastText);
+  ok(withCtx.every((t) => /\[Ana görev \(özet\)\] x/.test(t) && /\[Senin alt görevin\]/.test(t)), 'alt ajan ana görev özetini + kendi talimatını alır');
+  reqs.length = 0;
+  const secret = 'gh' + 'p_' + 'B'.repeat(36);
+  o = await run(root, { delegateMax: 2, messages: [{ role: 'user', text: 'eski soru' }, { role: 'assistant', text: 'eski yanıt gizli-cevap' }, { role: 'user', text: 'anahtarım ' + secret + ' ile ' + 'u'.repeat(900) }] }, []);
+  const sub2 = reqs.filter((b) => !names(b).includes('delegate_tasks')).map((b) => JSON.stringify(b.messages));
+  ok(sub2.length === 2 && sub2.every((t) => !t.includes(secret) && !/eski soru|gizli-cevap/.test(t) && /<REDACTED>/.test(t)), 'alt ajan: sır maskelenir, eski sohbet geçmişi aktarılmaz');
+  ok(sub2.every((t) => { const m = /\[Ana görev \(özet\)\] ([^\\]*)/.exec(t); return m && m[1].length <= 600 && m[1].length > 400; }), 'ana görev özeti 600 karakterle sınırlı');
   const res = JSON.stringify(o.results);
   ok(/Birinci/.test(res) && /İkinci/.test(res) && /alt çıktı/.test(res), 'ana ajana her alt görevin özeti döner');
   ok(o.text.includes('ana bitti'), 'ana ajan özetle devam edip bitirir');

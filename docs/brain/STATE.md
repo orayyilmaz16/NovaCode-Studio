@@ -90,7 +90,7 @@
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
 | `electron/ai/ai-tools.cjs` | 303 |
-| `electron/ai/ai.cjs` | 947 |
+| `electron/ai/ai.cjs` | 952 |
 | `electron/ai/checkpoints.cjs` | 120 |
 | `electron/ai/command-file.cjs` | 127 |
 | `electron/ai/completion.cjs` | 182 |
@@ -773,7 +773,7 @@
 | `scripts/tests/agent-container-kill.test.cjs` | 32 |
 | `scripts/tests/agent-container.test.cjs` | 60 |
 | `scripts/tests/agent-debug.test.cjs` | 81 |
-| `scripts/tests/agent-delegate.test.cjs` | 83 |
+| `scripts/tests/agent-delegate.test.cjs` | 93 |
 | `scripts/tests/agent-flow.test.cjs` | 128 |
 | `scripts/tests/agent-guard.test.cjs` | 116 |
 | `scripts/tests/agent-kanban.test.cjs` | 29 |

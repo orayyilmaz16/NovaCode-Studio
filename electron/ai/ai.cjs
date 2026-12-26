@@ -117,6 +117,7 @@ const MSG = {
 const tx = (key, lang) => MSG[key][lang] || MSG[key].en;
 /** Alt görev devri (G27): ana ajan işi ≤4 bağımsız alt göreve böler; her biri ayrı ajan oturumunda (mümkünse ayrı worktree) koşar. Alt ajan bu aracı görmez (derinlik 1). */
 const DELEGATE_TOOL = { name: 'delegate_tasks', description: 'Büyük işi en çok 4 BAĞIMSIZ alt göreve böler (aynı dosyaya dokunmasınlar); her biri ayrı ajan oturumunda koşar. Kullanıcı planı onaylar. Dönüşte her alt görevin kısa özeti gelir; değişiklikler ayrı çalışma ağacındaysa kullanıcı birleştirir. Küçük işler için kullanma.', input_schema: { type: 'object', properties: { tasks: { type: 'array', minItems: 1, maxItems: 4, items: { type: 'object', properties: { title: { type: 'string', description: 'Kısa başlık (≤50)' }, instruction: { type: 'string', description: 'Alt ajana verilecek, kendi başına anlaşılır tam talimat' } }, required: ['title', 'instruction'] } } }, required: ['tasks'] } };
+DELEGATE_TOOL.input_schema.properties.context = { type: 'string', description: 'İsteğe bağlı: alt ajanların bilmesi gereken ortak arka plan (≤1500 karakter; kararlar, kısıtlar, dosya adları). Alt ajanlar sohbetin geri kalanını GÖRMEZ.' };
 
 
 
@@ -306,6 +307,10 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
         const limit = Math.min(4, Math.max(1, Math.round(Number(req.delegateMax)) || 2));
         const ok = await approve({ tool: 'delegate', summary: tx('delegatePlan', uiLang).replace('{n}', String(list.length)).replace('{k}', String(limit)), preview: list.map((t, i) => `${i + 1}. ${t.title}\n   ${t.instruction.slice(0, 300)}`).join('\n') });
         if (!ok) return 'Kullanıcı reddetti: alt görev planı onaylanmadı.';
+        // Alt ajan ana sohbeti görmez; yalnız ana hedefin kısa özeti (son kullanıcı mesajı) + modelin yazdığı ortak bağlam geçer (sır maskeli)
+        const lastUser = [...(Array.isArray(req.messages) ? req.messages : [])].reverse().find((m) => m && m.role === 'user' && typeof m.text === 'string');
+        const shared = typeof (input && input.context) === 'string' ? input.context.replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 1500) : '';
+        const briefOf = (t) => scrubSecrets([lastUser ? `[Ana görev (özet)] ${lastUser.text.replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 600)}` : '', shared ? `[Ortak bağlam] ${shared}` : '', `[Senin alt görevin] ${t.instruction}`].filter(Boolean).join('\n\n'));
         const results = new Array(list.length);
         let next = 0;
         const worker = async () => {
@@ -314,7 +319,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
             const id = 'sub-' + require('crypto').randomBytes(4).toString('hex');
             let text = '';
             const sink = { approve, onEvent: (ev) => { if (ev && ev.type === 'text' && typeof ev.text === 'string') text = (text + ev.text).slice(-6000); } };
-            const base = { runId: id, mode: 'agent', model: req.model, thinking: req.thinking, maxTokens: req.maxTokens, lang: req.lang, label: '↳ ' + t.title, profile: req.profile, noNet: req.noNet === true, autoApproveEdits: req.autoApproveEdits, autoSafeCommands: req.autoSafeCommands, allowCommands: req.allowCommands, maxSteps: 15, persona: req.persona, instructions: req.instructions, messages: [{ role: 'user', text: t.instruction }] };
+            const base = { runId: id, mode: 'agent', model: req.model, thinking: req.thinking, maxTokens: req.maxTokens, lang: req.lang, label: '↳ ' + t.title, profile: req.profile, noNet: req.noNet === true, autoApproveEdits: req.autoApproveEdits, autoSafeCommands: req.autoSafeCommands, allowCommands: req.allowCommands, maxSteps: 15, persona: req.persona, instructions: req.instructions, messages: [{ role: 'user', text: briefOf(t) }] };
             subIds.add(id);
             let r = await handleRun(null, { ...base, worktree: !!awt }, sink);
             if (!r.success && r.error === 'worktree') r = await handleRun(null, base, sink); // git deposu değilse ortak klasörde, klasör kilidiyle sırayla
