@@ -153,3 +153,6 @@ Put the cursor on a comment line (or select several) and choose "Generate code f
 
 ## CPU profile viewer
 Open a `.cpuprofile` file (Chrome DevTools or Node `--cpu-prof`) to see the most expensive functions by self time, with file and line, plus a few plain hints (hot function, garbage collection, idle time). Read-only; nothing leaves your device.
+
+## Go to symbol in workspace
+Press `Ctrl+T` (or type `#` in the palette) and type part of a class, function or type name. Definitions across the workspace are listed; Enter opens the file at that line. It finds lines that start a definition, not a full language index.

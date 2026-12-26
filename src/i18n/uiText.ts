@@ -893,6 +893,9 @@ export const UI_TEXT = {
   mnRunSettings: {
     tr: "Çalıştırma ve önizleme ayarları…", en: "Run and preview settings…", de: "Einstellungen für Ausführen und Vorschau…", ru: "Настройки запуска и предпросмотра…", ar: "إعدادات التشغيل والمعاينة…", es: "Ajustes de ejecución y vista previa…", fr: "Paramètres d’exécution et d’aperçu…", az: "İşlətmə və önizləmə ayarları…",
   },
+  cmdSymbolSearch: {
+    tr: "Çalışma alanında sembol ara", en: "Go to symbol in workspace", de: "Zu Symbol im Arbeitsbereich", ru: "Перейти к символу в рабочей области", ar: "الانتقال إلى رمز في مساحة العمل", es: "Ir al símbolo del espacio de trabajo", fr: "Aller au symbole de l’espace de travail", az: "İş sahəsində simvola get",
+  },
 } satisfies Record<string, Dict>;
 
 export type UiTextKey = keyof typeof UI_TEXT;

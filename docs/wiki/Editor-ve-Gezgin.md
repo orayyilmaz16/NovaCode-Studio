@@ -154,3 +154,6 @@ Kodu seç, `Ctrl+K Ctrl+I` bas (ya da sağ tık → Yapay zekâ ile düzenle), d
 
 ## CPU profil görüntüleyici
 `.cpuprofile` dosyasını (Chrome DevTools ya da Node `--cpu-prof`) açınca kendi süresine göre en pahalı işlevleri dosya ve satırıyla, ayrıca birkaç sade ipucunu (sıcak işlev, çöp toplama, boşta kalma) görürsün. Salt okunur; hiçbir şey cihazdan çıkmaz.
+
+## Çalışma alanında sembole git
+`Ctrl+T`'ye bas (ya da paletin içine `#` yaz) ve bir sınıf, işlev ya da tür adının bir kısmını yaz. Çalışma alanındaki tanımlar listelenir; Enter dosyayı o satırda açar. Tam bir dil dizini değil, tanım başlatan satırları bulur.

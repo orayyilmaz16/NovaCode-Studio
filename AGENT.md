@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: 7. iş yükü dilim 38: G63 çalışma alanı sembol arama (kısmi). Açık: gerçek LSP/Monaco dizini yok (regex tabanlı); sınıf aidiyeti gösterilmez; en çok 300 ham isabet. <!-- alan: search-palette -->
 - 26.12.2026: 7. iş yükü dilim 37: G22 çok katmanlı proje hafızası (kısmi). Açık: genel hafıza için düzenleme arayüzü yok; klasör hafızası yalnız dosya araçlarının path alanından tetiklenir. <!-- alan: ai-assistant -->
 - 26.12.2026: 7. iş yükü dilim 36: G21 akıllı bağlam seçici (kısmi). Açık: açık sekmeler yerine son açılanlar; yalnız göreli import; tsconfig paths ve diğer diller yok. <!-- alan: ai-assistant -->
 - 26.12.2026: 7. iş yükü dilim 35: G49 kapsam boşluğu avcısı (kısmi). Açık: raporu kendisi üretmez; yalnız lcov/istanbul; fonksiyon kapsamı yok. <!-- alan: testing -->
@@ -169,5 +170,4 @@ Kurallar:
 - 25.12.2026: 7. iş yükü dilim 31: G57 sürüm notu taslağı (release:draft). Açık: parçasız eski aralıklar boş çıkar. <!-- alan: versioning -->
 - 25.12.2026: 7. iş yükü dilim 30: G40 sohbet dalları. Açık: dallar arası fark görünümü yok; G41 eski dalı köke bağlı değil. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 29: G33 yorumdan kod üretme. Açık: çok satırlı yorum için seçim gerekir; çevre dosya bağlamı gönderilmez. <!-- alan: ai-assistant -->
-- 25.12.2026: 7. iş yükü dilim 28: G36 belge yorumu üretici (kısmi). Açık: toplu belgesiz dışa aktarımlar listesi yok. <!-- alan: ai-assistant -->
 <!-- durum:end -->

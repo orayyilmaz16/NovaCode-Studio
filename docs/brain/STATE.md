@@ -207,7 +207,7 @@
 | `src/components/ChipSlider.tsx` | 58 |
 | `src/components/CodeAskCard.tsx` | 60 |
 | `src/components/CollabPeerList.tsx` | 97 |
-| `src/components/CommandPalette.tsx` | 202 |
+| `src/components/CommandPalette.tsx` | 216 |
 | `src/components/CommitHistoryMenu.tsx` | 334 |
 | `src/components/CommitTemplateButton.tsx` | 55 |
 | `src/components/CompletionIcon.tsx` | 14 |
@@ -459,7 +459,7 @@
 | `src/services/inlineEdit.ts` | 87 |
 | `src/services/jsonStream.ts` | 140 |
 | `src/services/jsonTree.ts` | 79 |
-| `src/services/keybindings.ts` | 315 |
+| `src/services/keybindings.ts` | 316 |
 | `src/services/lang.ts` | 26 |
 | `src/services/largeFile.ts` | 45 |
 | `src/services/lineDiff.ts` | 71 |
@@ -516,13 +516,14 @@
 | `src/services/settingsNav.ts` | 28 |
 | `src/services/settingsSearch.ts` | 116 |
 | `src/services/sftpTransfer.ts` | 43 |
-| `src/services/shortcutHandler.ts` | 100 |
+| `src/services/shortcutHandler.ts` | 101 |
 | `src/services/shortcutSheet.ts` | 73 |
 | `src/services/snippetFromSelection.ts` | 53 |
 | `src/services/snippetsIo.ts` | 31 |
 | `src/services/speak.ts` | 53 |
 | `src/services/splitLayout.ts` | 135 |
 | `src/services/sshReconnect.ts` | 35 |
+| `src/services/symbolSearch.ts` | 54 |
 | `src/services/tabMenu.ts` | 27 |
 | `src/services/tabSets.ts` | 130 |
 | `src/services/taskHistory.ts` | 44 |
@@ -597,7 +598,7 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 1008 |
+| `src/i18n/uiText.ts` | 1011 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 1209 |
@@ -640,7 +641,7 @@
 | `src/i18n/uiTextShellInt.ts` | 139 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTerm.ts` | 123 |
-| `src/i18n/uiTextTheme.ts` | 1493 |
+| `src/i18n/uiTextTheme.ts` | 1499 |
 | `src/i18n/uiTextViewExtra.ts` | 255 |
 | `src/i18n/uiTextViewTools.ts` | 158 |
 | `src/i18n/uiTextViewers.ts` | 191 |
@@ -966,6 +967,7 @@
 | `scripts/tests/ssh-xfer-ui.test.cjs` | 52 |
 | `scripts/tests/ssh.test.cjs` | 108 |
 | `scripts/tests/stored-number.test.cjs` | 47 |
+| `scripts/tests/symbol-search.test.cjs` | 53 |
 | `scripts/tests/sync-main.test.cjs` | 135 |
 | `scripts/tests/sync.test.cjs` | 58 |
 | `scripts/tests/syncserver-github.test.cjs` | 157 |
@@ -1067,7 +1069,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1908 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1911 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 157 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
@@ -1380,6 +1382,7 @@
 | [[security-dis-istekler]] | `docs/brain/details/security-dis-istekler.md` | Kodda geçen dış konakların (hostname) makine okunur izin listesi; yeni dış adres bu listeye yazılmadan CI geçmez |
 | [[security-eklenti-mcp-turlar]] | `docs/brain/details/security-eklenti-mcp-turlar.md` | Kod çalıştıran yerel eklenti, MCP, çökme günlüğü ve dış bağlantı doğrulaması ayrıntıları |
 | [[security-ipc-kanallari]] | `docs/brain/details/security-ipc-kanallari.md` | Yeni IPC kanallarının güvenlik gerekçeleri (22–23.12.2026): fs:copyItem, fs:statItem, git:blameLine/fileLog/stashFiles, fs:importFiles, fs:zipItems/unzip, sohbet bağlamı gizli dosya koruması |
+| [[sembol-arama]] | `docs/brain/details/sembol-arama.md` | Çalışma alanı geneli sembol arama (Ctrl+T / palette #): sınıf, işlev, tür tanımlarını ada göre bulur (7. iş yükü G63) |
 | [[settings-bicimlendirme]] | `docs/brain/details/settings-bicimlendirme.md` | Prettier biçimlendirme, gelişmiş ayar araması, kategori içi bölmeler ve seçici erişim ayrıntıları |
 | [[settings-tema]] | `docs/brain/details/settings-tema.md` | Renk temaları (palet ekleme), yazı tipleri, tema/görünüm ayarı ayrıntıları |
 | [[terminal-kabuk-entegrasyonu]] | `docs/brain/details/terminal-kabuk-entegrasyonu.md` | Kabuk entegrasyonu (OSC 133), hatayı yapay zekâya sor, renkli HTML kopyası, bölme düzeni saklama, Alt+Ok, Enter sezgisi düzeltmeleri (24.12.2026) |

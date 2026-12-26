@@ -16,7 +16,7 @@ export const SHEET_GROUPS: { id: SheetGroupId; titleKey: TextKey }[] = [
 
 /** Her komut kimliği tek grupta; yeni komut eklenince buraya da yazılır (test eksikleri yakalar). Editör komutları (scope 'editor') otomatik 'edit'. */
 export const GROUP_OF: Record<string, SheetGroupId> = {
-  save: 'files', newFile: 'files', openFolder: 'files', openFiles: 'files', closeTab: 'files', reopenTab: 'files', nextTab: 'files', prevTab: 'files', quickOpen: 'files',
+  save: 'files', newFile: 'files', openFolder: 'files', openFiles: 'files', closeTab: 'files', reopenTab: 'files', nextTab: 'files', prevTab: 'files', quickOpen: 'files', symbolSearch: 'files',
   commandPalette: 'nav', goLine: 'nav', findInFiles: 'nav', splitRight: 'nav', splitDown: 'nav', focusOtherGroup: 'nav', closeSplit: 'nav', changedNext: 'nav', changedPrev: 'nav',
   extensions: 'view', ai: 'view', problems: 'view', sidebar: 'view', terminal: 'view', settings: 'view', quit: 'view',
   run: 'run',

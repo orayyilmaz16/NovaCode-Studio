@@ -9,6 +9,7 @@ import { FileTypeIcon } from './FileTypeIcon';
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
 import '../i18n/uiTextExplorerNav'; // "dosya:satır" metni (gecikmeli sözlük)
 import { parseFileLine } from '../services/quickOpenQuery';
+import { Sym, searchSymbols, validSymbolQuery } from '../services/symbolSearch';
 import { useFocusTrap } from '../services/useFocusTrap';
 
 export interface PaletteCommand {
@@ -19,8 +20,8 @@ export interface PaletteCommand {
 }
 
 interface Props {
-  /** '' dosya, '>' komut, ':' satır, '*' yer imleri */
-  initial: '' | '>' | ':' | '*';
+  /** '' dosya, '>' komut, ':' satır, '*' yer imleri, '#' çalışma alanı sembolleri */
+  initial: '' | '>' | ':' | '*' | '#';
   rootPath: string | null;
   commands: PaletteCommand[];
   fallbackFiles: string[];
@@ -80,8 +81,16 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
   }, []);
 
   const themeMode = !!themes;
-  const mode: '' | '>' | ':' | '*' | 'theme' = themeMode ? 'theme' : query.startsWith('>') ? '>' : query.startsWith(':') ? ':' : query.startsWith('*') ? '*' : '';
+  const mode: '' | '>' | ':' | '*' | '#' | 'theme' = themeMode ? 'theme' : query.startsWith('>') ? '>' : query.startsWith(':') ? ':' : query.startsWith('*') ? '*' : query.startsWith('#') ? '#' : '';
   const q = themeMode ? query.trim() : mode ? query.slice(1).trim() : query.trim();
+  // Çalışma alanı sembolleri (G63): '#' + ad; yazmayı bekler (250 ms), yeni sorgu eskisini geçersiz kılar
+  const [syms, setSyms] = useState<Sym[]>([]);
+  useEffect(() => {
+    if (mode !== '#' || !validSymbolQuery(q)) { setSyms([]); return; }
+    let live = true;
+    const h = window.setTimeout(() => { void searchSymbols(q).then((r) => { if (live) setSyms(r); }); }, 250);
+    return () => { live = false; window.clearTimeout(h); };
+  }, [mode, q]);
   const committed = useRef(false);
   const touched = useRef(false);
 
@@ -102,6 +111,10 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
         .map((c) => ({ c, s: score(c.label, q) }))
         .filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 50)
         .map(({ c }) => ({ key: c.id, icon: <Terminal size={13} />, label: c.label, right: c.shortcut, run: () => { pushRecentCommand(c.id); c.run(); } }));
+    }
+    if (mode === '#') {
+      if (!validSymbolQuery(q)) return [{ key: 'symhint', icon: <Hash size={13} />, label: t('cpSymHint'), run: () => undefined }];
+      return syms.map((s) => ({ key: `${s.rel}:${s.line}:${s.name}`, icon: <Hash size={13} />, label: s.name, detail: `${s.rel}:${s.line}`, right: s.kind, run: () => (onOpenAt ? onOpenAt(s.path, s.line) : onOpenFile(s.path)) }));
     }
     if (mode === '*') {
       const all = bookmarkEntries(loadBookmarks());
@@ -126,7 +139,7 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
       .filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 50)
       .map(({ f }) => ({ key: f, icon: <FileTypeIcon name={baseName(f)} size={14} />, label: baseName(f), detail: rel(f), right: goLine ? t('cpFileLineGo').replace('{n}', String(goLine)) : undefined, run: () => (goLine && onOpenAt ? onOpenAt(f, goLine) : onOpenFile(f)) }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, q, commands, files, rootPath, themes, currentTheme]);
+  }, [mode, q, commands, files, rootPath, themes, currentTheme, syms]);
 
   useEffect(() => { setSel(0); }, [query]);
 
@@ -195,6 +208,7 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
           <span className="truncate">{t('cpHintFiles')}</span>
           <span className="truncate">{'> '}{t('cpHintCommands')}</span>
           <span className="truncate">{': '}{t('cpHintLine')}</span>
+          <span className="truncate">{'# '}{t('cpHintSymbol')}</span>
         </div>
       </div>
     </div>
