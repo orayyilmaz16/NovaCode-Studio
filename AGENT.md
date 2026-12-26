@@ -4,13 +4,9 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.42.0** (minor, 26.12.2026) · notlar `release-notes/v1.42.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Yeni özellikler: Referans kitaplık
-- Yeni özellikler: Sembol bağlamı (@refs)
-- Yeni özellikler: Ajanın değişikliklerini incele
-- Yeni özellikler: Ajan değerlendirmeleri
-- İyileştirmeler: Bağımlılıklar güncellendi
-- … ve 1 madde daha (`release-notes/v1.42.0.md`)
+**Son sürüm v1.42.1** (patch, 26.12.2026) · notlar `release-notes/v1.42.1.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Düzeltmeler: Test düzeltmesi
+- İyileştirmeler: Bağımlılık güncellemesi
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)

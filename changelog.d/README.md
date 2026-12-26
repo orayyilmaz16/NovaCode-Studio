@@ -23,8 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261226-130445-bagimlilik-guncelleme-1c20|improve · Bağımlılık güncellemesi]] → [[updates]] · [[docs/brain/actions/audit|audit]] · [[ci-cd]]
-- [[20261226-130444-worktree-test-kisa-yol-46be|fix · Test düzeltmesi]] → [[git-github]] · [[testing]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
