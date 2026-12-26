@@ -31,7 +31,7 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
     const js = C.exportJson({ id: 'x', title: 'T', mode: 'ask', createdAt: 1, updatedAt: 1, messages: [{ id: '2', role: 'assistant', text: '<think>iç ses</think>\nyanıt' }] });
     ok(!js.includes('iç ses') && js.includes('yanıt'), 'JSON dışa aktarma düşünmeyi içermez');
   } finally { await vite.close(); }
-  const ai = rd('src/components/AIAssistant.tsx');
+  const ai = rd('src/components/AIAssistant.tsx') + rd('src/components/AIAssistantParts.tsx');
   ok(/data-think/.test(ai) && /<details/.test(ai) && /stripThink\(m\.text\)\} className="mt-1"/.test(ai) && /<CopyMsg text=\{stripThink\(m\.text\)\} \/>/.test(ai), 'arayüz: katlı blok ve kopyalamada hariç');
   ok(/: stripThink\(m\.text\), \/\/ eski düşünme/.test(ai), 'model geçmişinde eski düşünme izleri gönderilmez');
   const tx = rd('src/i18n/uiTextAi.ts');

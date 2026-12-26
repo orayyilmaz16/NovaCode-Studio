@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: Büyük dosya bölme: FileTree/GitPanel/AIAssistant + uiTextTheme/uiTextAi <1200 satır, denetim orta 6→1. Açık: App.tsx (2007 satır) bölünmedi; bölünen arayüzler gerçek uygulamada elle gezilmedi. <!-- alan: audit -->
 - 26.12.2026: Güvenlik/performans taraması: npm audit 0, 6 IPC işareti yanlış pozitif, sync sunucusuna oda boyutu sınırı eklendi. Açık: büyük dosya bölme (App/AIAssistant/FileTree/GitPanel) yapısal iş olarak sürüyor. <!-- alan: audit -->
 - 26.12.2026: F11 imleç sohbeti + satır yorumu (kurucu kararıyla; geçici veri, yurt dışı sunucuda açık rıza). Açık: sunucu istemci davranışını zorlayamaz (yorum şişirme); gerçek iki istemciyle elle denenmedi; aydınlatma metni hukuk onayı bekler. <!-- alan: collab-invite -->
 - 26.12.2026: G50 Python denetimi + G32 model genellemesi. Açık: Python'da adım/koşullu kesme noktası yok, ifade yürütme yok; model önerisi gerçek modelle elle denenmedi. <!-- alan: debugging -->
@@ -165,5 +166,4 @@ Kurallar:
 - 26.12.2026: G61 şema katmanı (params + ana süreçte doğrulama). Açık: ayrı okuma/yazma yetki düzeyi yok; gerçek eklentiyle elle denenmedi. <!-- alan: extensions -->
 - 26.12.2026: G52 pip-audit + G60 resources/stdio köprüsü. Açık: pip-audit ciddiyet bilgisi vermez; köprü asar içinden çalışmaz (repodan node ile); gerçek istemciyle denenmedi. <!-- alan: mcp -->
 - 26.12.2026: G75 zaman aşımı kapsayıcı içi süreci öldürür; G26 yarım ağaç süpürme. Açık: G75 yol eşlemesi yok; gerçek ajanla elle denenmedi. <!-- alan: devcontainer -->
-- 26.12.2026: 7. iş yükü G69 (kısmi): ek kökler (roots.cjs, createGuards genişlemesi, onaylı ekleme, .nova-workspace.json). Açık: ağaç/LSP/ajan/test/terminal/birleşik değiştirme yalnız ana klasörde; gerçek arayüzde elle denenmedi. <!-- alan: security-kvkk -->
 <!-- durum:end -->

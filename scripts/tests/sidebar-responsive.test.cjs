@@ -27,7 +27,7 @@ ok(/@container\/sp /.test(read('src/components/SearchPanel.tsx')), 'SearchPanel:
 // Ortak bölüm bileşeni kullanımı + bölüm eylemleri odakta görünür (Git)
 ok(/<SidebarSection id="mcp\.servers"/.test(read('src/components/McpPanel.tsx')), 'McpPanel: sunucular açılır bölümde');
 ok(/id="search\.recent"/.test(read('src/components/SearchPanel.tsx')) && /id="search\.files"/.test(read('src/components/SearchPanel.tsx')), 'SearchPanel: son aramalar ve dosya eşleşmeleri açılır bölümde');
-ok(/group-focus-within\/sec:opacity-100/.test(read('src/components/GitPanel.tsx')), 'GitPanel: bölüm eylemleri klavye odağında da görünür');
+ok(/group-focus-within\/sec:opacity-100/.test(read('src/components/GitPanelParts.tsx')), 'GitPanel: bölüm eylemleri klavye odağında da görünür');
 ok(/@min-\[420px\]\/sp:h-28/.test(read('src/components/GitPanel.tsx')), 'GitPanel: commit alanı genişliğe göre büyür');
 ok(/@min-\[280px\]\/sp:grid-cols-\[auto_1fr\]/.test(read('src/components/ExtensionsPanel.tsx')), 'ExtensionsPanel: ayrıntı tablosu dar genişlikte tek sütun');
 ok(/ps-3 @min-\[240px\]\/sp:ps-4/.test(read('src/components/DebugPanel.tsx')), 'DebugPanel: başlık dolgusu genişliğe göre');

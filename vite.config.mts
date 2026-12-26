@@ -47,10 +47,10 @@ export default defineConfig({
           // Dil paketleri (sanal modüller): sözlüğün bağlı olduğu parçayla aynı grup, dil başına ayrı dosya. Açılışta yalnız etkin dilinki iner.
           const pack = /nova-i18n-pack[\/](\w+)[\/](\w+)$/.exec(id);
           if (pack) {
-            const group = pack[1] === 'uiTextTheme' ? 'theme' : pack[1] === 'uiTextAi' ? 'ai' : /^(uiText|uiTextDev|uiTextRemote|uiTextScm|uiTextComp)$/.test(pack[1]) ? 'lang' : 'later';
+            const group = /^uiTextTheme(More)?$/.test(pack[1]) ? 'theme' : /^uiTextAi(More)?$/.test(pack[1]) ? 'ai' : /^(uiText|uiTextDev|uiTextRemote|uiTextScm|uiTextComp)$/.test(pack[1]) ? 'lang' : 'later';
             return 'i18n-' + group + '-' + pack[2];
           }
-          const i18n = /[\/]src[\/]i18n[\/](uiTextTheme|uiTextAi)\.ts$/.exec(id);
+          const i18n = /[\/]src[\/]i18n[\/](uiTextTheme|uiTextAi)(More)?\.ts$/.exec(id);
           if (i18n) return 'i18n-' + i18n[1].replace('uiText', '').toLowerCase();
           // Açılışta gereken sözlükler (App.tsx statik içe aktarır) tek parçada; geri kalanı (Agent Window, MCP, bağlayıcılar, özelleştirmeler, alışkanlıklar)
           // yalnız ilgili gecikmeli ekran açılınca iner. Hepsini tek parçaya koymak açılışta ~250 KB gereksiz gzip indiriyordu.
