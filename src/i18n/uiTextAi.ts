@@ -1253,6 +1253,9 @@ export const AI_TEXT = {
   lsNote: {
     tr: "Oturumun son iletileri (sırlar maskelenir) yalnız yerel Ollama'ya gider, saklanmaz. Hiçbir şey sen onaylamadan yazılmaz.", en: "The last messages of the session (secrets masked) go only to your local Ollama and are not stored. Nothing is written until you confirm.", de: "Die letzten Nachrichten der Sitzung (Geheimnisse maskiert) gehen nur an dein lokales Ollama und werden nicht gespeichert. Ohne deine Bestätigung wird nichts geschrieben.", ru: "Последние сообщения сессии (секреты маскируются) уходят только в ваш локальный Ollama и не сохраняются. Без вашего подтверждения ничего не записывается.", ar: "تُرسل آخر رسائل الجلسة (مع إخفاء الأسرار) إلى Ollama المحلي فقط ولا تُخزَّن. لا يُكتب شيء قبل تأكيدك.", es: "Los últimos mensajes de la sesión (secretos enmascarados) van solo a tu Ollama local y no se guardan. No se escribe nada hasta que confirmes.", fr: "Les derniers messages de la session (secrets masqués) vont uniquement à votre Ollama local et ne sont pas conservés. Rien n’est écrit sans votre confirmation.", az: "Sessiyanın son mesajları (sirlər maskalanır) yalnız yerli Ollama-ya gedir və saxlanmır. Sən təsdiqləməmiş heç nə yazılmır.",
   },
+  aiCtxLibraryHint: {
+    tr: "Referans kitaplıkta ara (iletin sorgu olur)", en: "Search the reference library (your message is the query)", de: "Referenzbibliothek durchsuchen (deine Nachricht ist die Suche)", ru: "Поиск в справочной библиотеке (сообщение — запрос)", ar: "البحث في المكتبة المرجعية (رسالتك هي الاستعلام)", es: "Buscar en la biblioteca de referencia (tu mensaje es la consulta)", fr: "Chercher dans la bibliothèque de référence (votre message sert de requête)", az: "İstinad kitabxanasında axtar (mesajın sorğu olur)",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

@@ -218,3 +218,6 @@ The Agents window board has a List / Board switch. Board view groups runs into I
 
 ## Learn from a failed session
 When a chat or agent session had errors, "Learn from this session" appears above the chat. The local model drafts 2 to 5 short lessons (what was tried, what did not work). You can edit them; they are appended to your project memory file (NOVA.md, or the instructions file you already have) only after you confirm. Nothing is written automatically.
+
+## Reference library
+Settings > AI > Reference library lets you pick your own folder of documents (md, txt, html). Type `@library` in a chat message and your message is searched in those files by keyword; the best passages are added for the local model. Nothing is downloaded from the internet, the index lives only in memory, and only the folder path is stored.

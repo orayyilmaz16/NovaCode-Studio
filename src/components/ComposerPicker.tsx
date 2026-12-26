@@ -52,6 +52,7 @@ export function useComposerItems(opts: { custom: { name: string; hint?: string }
       }
     }
     if (opts.hasWorkspace) for (const [id, key] of [['diff', 'aiCtxDiffHint'], ['errors', 'aiCtxErrorsHint'], ['selection', 'aiCtxSelectionHint']] as const) out.push({ id: `x:${id}`, kind: 'ctx', label: id, insert: `@${id}`, hint: tx(key) });
+    if (typeof window !== 'undefined' && window.electronAPI?.ai?.librarySearch) out.push({ id: 'x:library', kind: 'ctx', label: 'library', insert: '@library', hint: tx('aiCtxLibraryHint') });
     for (const d of deriveDirs(files)) out.push({ id: `d:${d}`, kind: 'file', label: d, insert: `@${d}`, hint: tx('aiPickFolderHint') });
     for (const f of files) out.push({ id: `f:${f}`, kind: 'file', label: f, insert: `@${f}`, hint: '' });
     return out;
