@@ -7,13 +7,13 @@ Son tarama: 26.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 | Alan | Bulgu |
 |---|---|
 | Güvenlik | kritik 0 · yüksek 0 · orta 0 · düşük 0 |
-| Performans | kritik 0 · yüksek 0 · orta 6 · düşük 134 |
+| Performans | kritik 0 · yüksek 0 · orta 6 · düşük 135 |
 | Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 24 |
 
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: yok
+- Yeni/artan: `PERF-LS-WRITE` src/components/AgentWorktreePanel.tsx
 - Giderilen: yok
 
 ## Güvenlik
@@ -25,7 +25,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
 | orta | PERF-BIGFILE | `src/App.tsx:1` | 2007 satır: bölünmeli / memo ile ayrıştırılmalı |
-| orta | PERF-BIGFILE | `src/components/AIAssistant.tsx:1` | 1261 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/components/AIAssistant.tsx:1` | 1262 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/components/FileTree.tsx:1` | 1347 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/components/GitPanel.tsx:1` | 1250 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/i18n/uiTextAi.ts:1` | 1270 satır: bölünmeli / memo ile ayrıştırılmalı |
@@ -33,12 +33,12 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-DYN-RE | `src/components/Markdown.tsx:31` | Döngüde dinamik RegExp üretimi olabilir |
 | düşük | PERF-DYN-RE | `src/services/conflictAi.ts:26` | Döngüde dinamik RegExp üretimi olabilir |
 | düşük | PERF-DYN-RE | `src/services/symbolSearch.ts:11` | Döngüde dinamik RegExp üretimi olabilir |
-| düşük | PERF-LS-WRITE | `src/components/AgentWorktreePanel.tsx:24` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et |
+| düşük | PERF-LS-WRITE | `src/components/AgentWorktreePanel.tsx:26,27` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et (2×) |
 | düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:153` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et |
 | düşük | PERF-SYNC-FS | `electron/ai/agent-worktree.cjs:18,19` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-prompts.cjs:26` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-tools.cjs:129,134,137…(+6)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (9×) |
-| düşük | PERF-SYNC-FS | `electron/ai/ai.cjs:257,311,422…(+3)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (6×) |
+| düşük | PERF-SYNC-FS | `electron/ai/ai.cjs:262,345,458…(+3)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (6×) |
 | düşük | PERF-SYNC-FS | `electron/ai/checkpoints.cjs:20,23,109` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (3×) |
 | düşük | PERF-SYNC-FS | `electron/ai/command-file.cjs:50,53,88…(+1)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (4×) |
 | düşük | PERF-SYNC-FS | `electron/ai/evals.cjs:38,44,69…(+1)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (4×) |
@@ -118,10 +118,10 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 0 not): yok
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): analytics, doc-sync, lsp, merge-conflicts, sync-deploy, testing
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/320
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/321
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2007, `src/i18n/uiTextTheme.ts` 1500, `src/components/FileTree.tsx` 1347, `src/i18n/uiTextAi.ts` 1270, `src/components/AIAssistant.tsx` 1261, `src/components/GitPanel.tsx` 1250
+- En büyük kaynak dosyalar: `src/App.tsx` 2007, `src/i18n/uiTextTheme.ts` 1500, `src/components/FileTree.tsx` 1347, `src/i18n/uiTextAi.ts` 1270, `src/components/AIAssistant.tsx` 1262, `src/components/GitPanel.tsx` 1250
 - Üretim paketi (dist varsa): toplam JS 11262 KB; en büyük: xterm-BXnN4agy.js 322 KB, babel-CzenBvJ4.js 312 KB, babel-BChUdTLU.js 311 KB, index-BrTd1w_b.js 286 KB

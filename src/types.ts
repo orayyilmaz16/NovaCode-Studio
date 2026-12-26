@@ -480,6 +480,8 @@ export interface AiRunRequest {
   label?: string;
   /** Ajan görevini ayrı git çalışma ağacında çalıştır (G26). */
   worktree?: boolean;
+  /** Alt görev devri (G27): 0/yok = kapalı, 1–4 = eşzamanlı alt ajan sınırı. */
+  delegateMax?: number;
   provider: AiProvider;
   model: string;
   maxTokens?: number;

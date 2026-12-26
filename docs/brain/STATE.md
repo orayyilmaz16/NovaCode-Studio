@@ -89,7 +89,7 @@
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
 | `electron/ai/ai-tools.cjs` | 273 |
-| `electron/ai/ai.cjs` | 879 |
+| `electron/ai/ai.cjs` | 915 |
 | `electron/ai/checkpoints.cjs` | 120 |
 | `electron/ai/command-file.cjs` | 127 |
 | `electron/ai/completion.cjs` | 182 |
@@ -182,12 +182,12 @@
 |---|---|
 | `src/App.tsx` | 2006 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 1112 |
+| `src/types.ts` | 1114 |
 
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1260 |
+| `src/components/AIAssistant.tsx` | 1261 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActionLog.tsx` | 42 |
 | `src/components/ActivityBar.tsx` | 86 |
@@ -200,7 +200,7 @@
 | `src/components/AgentSidePanes.tsx` | 421 |
 | `src/components/AgentTerminal.tsx` | 306 |
 | `src/components/AgentWindow.tsx` | 710 |
-| `src/components/AgentWorktreePanel.tsx` | 55 |
+| `src/components/AgentWorktreePanel.tsx` | 64 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 114 |
@@ -636,7 +636,7 @@
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 1269 |
 | `src/i18n/uiTextAiChat.ts` | 257 |
-| `src/i18n/uiTextAiPreview.ts` | 614 |
+| `src/i18n/uiTextAiPreview.ts` | 626 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
 | `src/i18n/uiTextComp.ts` | 395 |
@@ -759,6 +759,7 @@
 | `scripts/tests/a11y-audit.test.cjs` | 88 |
 | `scripts/tests/accept-review.test.cjs` | 30 |
 | `scripts/tests/agent-board.test.cjs` | 81 |
+| `scripts/tests/agent-delegate.test.cjs` | 83 |
 | `scripts/tests/agent-flow.test.cjs` | 128 |
 | `scripts/tests/agent-guard.test.cjs` | 116 |
 | `scripts/tests/agent-kanban.test.cjs` | 29 |
