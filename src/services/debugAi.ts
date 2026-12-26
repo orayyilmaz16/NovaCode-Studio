@@ -68,12 +68,12 @@ export function buildTestContext(raw: string, sum: TestSummary | null, label: st
 export type ExplainResult = { ok: true; text: string } | { ok: false; error: 'empty' | 'no-model' | 'failed' | 'aborted' };
 
 /** Yerel modelle açıklama ister. Boş bağlamda istek atmaz. */
-export async function explain(kind: 'debug' | 'test' | 'code-explain' | 'code-simplify' | 'code-perf' | 'code-security' | 'code-review' | 'conflict' | 'commit-split' | 'code-edit' | 'crash-log' | 'chat-summary' | 'line-why', context: string): Promise<ExplainResult> {
+export async function explain(kind: 'debug' | 'test' | 'code-explain' | 'code-simplify' | 'code-perf' | 'code-security' | 'code-review' | 'conflict' | 'commit-split' | 'compare' | 'code-edit' | 'crash-log' | 'chat-summary' | 'line-why', context: string, modelOverride?: string): Promise<ExplainResult> {
   if (!context.trim()) return { ok: false, error: 'empty' };
   const api = window.electronAPI?.ai;
   if (!api?.explain) return { ok: false, error: 'failed' };
   try {
-    const model = String(loadSettings().values.aiExplainModel ?? '').trim(); // G29: açıklama/özet için ayrı küçük model (boş = otomatik)
+    const model = (modelOverride ?? String(loadSettings().values.aiExplainModel ?? '')).trim(); // G29: açıklama/özet için ayrı küçük model (boş = otomatik)
     const r = await api.explain({ kind, context, lang: getUiLang(), ...(model ? { model } : {}) });
     if (r.success && r.text) return { ok: true, text: r.text };
     return { ok: false, error: r.error === 'no-model' || r.error === 'aborted' || r.error === 'empty' ? r.error : 'failed' };

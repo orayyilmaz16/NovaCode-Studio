@@ -209,3 +209,6 @@ Settings > AI > Explain and summary model: a small, fast local model used for co
 
 ## Recommended local models
 Settings > AI > Ollama manager lists recommended Qwen2.5-Coder models with their typical role, approximate size and whether they fit your memory ("fits", "tight", "not enough memory"). "Select" only fills the name box; the download starts after you confirm and Ollama does it (uses data and disk).
+
+## Compare models
+With two or more installed models, Settings > AI > Ollama manager has "Compare models": type a question, pick models A and B, and see both answers side by side with a line-similarity summary. Models run one after the other. The question only goes to your local Ollama and is not stored; copy the answer you prefer.

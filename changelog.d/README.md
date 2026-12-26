@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261226-084811-yanit-karsilastirma-c234|feat · Model karşılaştırma]] → [[settings]]
 - [[20261226-083344-model-onerileri-b563|feat · Önerilen yerel modeller]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[smart-welcome]]
 - [[20261226-082030-commit-bolme-a220|feat · Commit bölme önerisi]] → [[git-github]] · [[smart-welcome]]
 - [[20261226-080845-cakisma-ai-onerisi-7d6f|feat · Çakışmada yapay zekâ önerisi]] → [[merge-conflicts]] · [[agent-board]] · [[docs/brain/actions/audit|audit]]

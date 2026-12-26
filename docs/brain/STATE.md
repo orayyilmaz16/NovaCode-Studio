@@ -83,7 +83,7 @@
 | `electron/ai/agent-guard.cjs` | 172 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-pr.cjs` | 147 |
-| `electron/ai/ai-prompts.cjs` | 174 |
+| `electron/ai/ai-prompts.cjs` | 176 |
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
@@ -284,10 +284,11 @@
 | `src/components/Menu.tsx` | 120 |
 | `src/components/MenuBar.tsx` | 103 |
 | `src/components/MermaidBlock.tsx` | 72 |
+| `src/components/ModelComparePanel.tsx` | 46 |
 | `src/components/ModelMenu.tsx` | 85 |
 | `src/components/NewProjectDialog.tsx` | 116 |
 | `src/components/NotebookView.tsx` | 198 |
-| `src/components/OllamaManager.tsx` | 120 |
+| `src/components/OllamaManager.tsx` | 122 |
 | `src/components/OpenApiView.tsx` | 87 |
 | `src/components/OutputPanel.tsx` | 121 |
 | `src/components/PaneSwitcher.tsx` | 60 |
@@ -485,6 +486,7 @@
 | `src/services/mdBlocks.ts` | 143 |
 | `src/services/mdExport.ts` | 64 |
 | `src/services/mdOutline.ts` | 109 |
+| `src/services/modelCompare.ts` | 34 |
 | `src/services/monacoShim.ts` | 28 |
 | `src/services/namedLayouts.ts` | 78 |
 | `src/services/newProject.ts` | 3 |
@@ -613,7 +615,7 @@
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 1227 |
 | `src/i18n/uiTextAiChat.ts` | 257 |
-| `src/i18n/uiTextAiPreview.ts` | 278 |
+| `src/i18n/uiTextAiPreview.ts` | 311 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
 | `src/i18n/uiTextComp.ts` | 395 |
@@ -906,6 +908,7 @@
 | `scripts/tests/md-blocks.test.cjs` | 132 |
 | `scripts/tests/md-export.test.cjs` | 32 |
 | `scripts/tests/md-outline.test.cjs` | 93 |
+| `scripts/tests/model-compare.test.cjs` | 38 |
 | `scripts/tests/model-route.test.cjs` | 38 |
 | `scripts/tests/named-layouts.test.cjs` | 46 |
 | `scripts/tests/netguard.test.cjs` | 91 |

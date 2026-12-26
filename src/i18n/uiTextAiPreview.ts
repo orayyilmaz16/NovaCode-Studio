@@ -271,6 +271,39 @@ export const AIP_TEXT = {
   aipOllRecNote: {
     tr: "Boyutlar yaklaşıktır. 'Seç' yalnızca adı kutuya yazar; indirme onay sorulduktan sonra başlar ve internet kotası ile disk kullanır (indirmeyi Ollama yapar).", en: "Sizes are approximate. 'Select' only fills the name box; the download starts after you confirm and uses data and disk (Ollama does the download).", de: "Größen sind ungefähr. 'Wählen' trägt nur den Namen ein; der Download startet nach deiner Bestätigung und nutzt Datenvolumen und Speicherplatz (Ollama lädt herunter).", ru: "Размеры приблизительные. «Выбрать» лишь вписывает имя; загрузка начнётся после подтверждения и расходует трафик и диск (загружает Ollama).", ar: "الأحجام تقريبية. «اختيار» يكتب الاسم فقط؛ يبدأ التنزيل بعد تأكيدك ويستهلك البيانات والقرص (Ollama هو من ينزّل).", es: "Los tamaños son aproximados. 'Elegir' solo rellena el nombre; la descarga empieza tras confirmar y usa datos y disco (Ollama descarga).", fr: "Les tailles sont approximatives. « Choisir » remplit seulement le nom ; le téléchargement démarre après confirmation et consomme données et disque (c’est Ollama qui télécharge).", az: "Ölçülər təqribidir. 'Seç' yalnız adı yazır; endirmə təsdiqdən sonra başlayır və data ilə disk işlədir (endirməni Ollama edir).",
   },
+  mcTitle: {
+    tr: "Modelleri karşılaştır", en: "Compare models", de: "Modelle vergleichen", ru: "Сравнить модели", ar: "مقارنة النماذج", es: "Comparar modelos", fr: "Comparer les modèles", az: "Modelləri müqayisə et",
+  },
+  mcQuestion: {
+    tr: "Her iki modele sorulacak soru", en: "Question for both models", de: "Frage an beide Modelle", ru: "Вопрос для обеих моделей", ar: "السؤال لكلا النموذجين", es: "Pregunta para ambos modelos", fr: "Question pour les deux modèles", az: "Hər iki modelə sual",
+  },
+  mcModelA: {
+    tr: "Model A", en: "Model A", de: "Modell A", ru: "Модель A", ar: "النموذج A", es: "Modelo A", fr: "Modèle A", az: "Model A",
+  },
+  mcModelB: {
+    tr: "Model B", en: "Model B", de: "Modell B", ru: "Модель B", ar: "النموذج B", es: "Modelo B", fr: "Modèle B", az: "Model B",
+  },
+  mcRun: {
+    tr: "Karşılaştır", en: "Compare", de: "Vergleichen", ru: "Сравнить", ar: "قارن", es: "Comparar", fr: "Comparer", az: "Müqayisə et",
+  },
+  mcBusy: {
+    tr: "Modeller sırayla çalışıyor…", en: "Models are running one after the other…", de: "Modelle laufen nacheinander…", ru: "Модели работают по очереди…", ar: "تعمل النماذج واحدًا تلو الآخر…", es: "Los modelos se ejecutan uno tras otro…", fr: "Les modèles s’exécutent l’un après l’autre…", az: "Modellər ardıcıl işləyir…",
+  },
+  mcFailed: {
+    tr: "Bu model yanıt vermedi.", en: "This model did not answer.", de: "Dieses Modell hat nicht geantwortet.", ru: "Эта модель не ответила.", ar: "لم يستجب هذا النموذج.", es: "Este modelo no respondió.", fr: "Ce modèle n’a pas répondu.", az: "Bu model cavab vermədi.",
+  },
+  mcSimilar: {
+    tr: "Satır benzerliği: %{p} · yalnız A'da {a} satır, yalnız B'de {b} satır", en: "Line similarity: {p}% · {a} line(s) only in A, {b} only in B", de: "Zeilenähnlichkeit: {p} % · {a} Zeile(n) nur in A, {b} nur in B", ru: "Сходство строк: {p}% · только в A: {a}, только в B: {b}", ar: "تشابه الأسطر: {p}% · {a} سطر فقط في A و{b} فقط في B", es: "Similitud de líneas: {p} % · {a} línea(s) solo en A, {b} solo en B", fr: "Similarité des lignes : {p} % · {a} ligne(s) seulement en A, {b} seulement en B", az: "Sətir oxşarlığı: {p}% · yalnız A-da {a}, yalnız B-də {b} sətir",
+  },
+  mcCopy: {
+    tr: "Yanıtı kopyala", en: "Copy answer", de: "Antwort kopieren", ru: "Копировать ответ", ar: "نسخ الإجابة", es: "Copiar respuesta", fr: "Copier la réponse", az: "Cavabı kopyala",
+  },
+  mcCopied: {
+    tr: "Kopyalandı", en: "Copied", de: "Kopiert", ru: "Скопировано", ar: "تم النسخ", es: "Copiado", fr: "Copié", az: "Kopyalandı",
+  },
+  mcNote: {
+    tr: "Soru yalnız yerel Ollama'ya gider, saklanmaz; sırlar maskelenir. Kod yapıştırıyorsan gizli bilgileri sil. Modeller sırayla çalışır, büyük modellerde birkaç dakika sürebilir.", en: "The question only goes to your local Ollama and is not stored; secrets are masked. Remove secrets from pasted code. Models run one after the other and big ones can take minutes.", de: "Die Frage geht nur an dein lokales Ollama und wird nicht gespeichert; Geheimnisse werden maskiert. Entferne Geheimnisse aus eingefügtem Code. Modelle laufen nacheinander; große können Minuten brauchen.", ru: "Вопрос уходит только в ваш локальный Ollama и не сохраняется; секреты маскируются. Удалите секреты из вставленного кода. Модели работают по очереди, большие могут занять минуты.", ar: "يُرسل السؤال إلى Ollama المحلي فقط ولا يُخزَّن؛ تُخفى الأسرار. احذف الأسرار من الشيفرة الملصقة. تعمل النماذج بالتتابع وقد تستغرق الكبيرة دقائق.", es: "La pregunta solo va a tu Ollama local y no se guarda; los secretos se enmascaran. Quita secretos del código pegado. Los modelos se ejecutan uno tras otro y los grandes pueden tardar minutos.", fr: "La question va uniquement à votre Ollama local et n’est pas conservée ; les secrets sont masqués. Retirez les secrets du code collé. Les modèles s’exécutent l’un après l’autre ; les gros peuvent prendre des minutes.", az: "Sual yalnız yerli Ollama-ya gedir və saxlanmır; sirlər maskalanır. Yapışdırdığın koddan sirləri sil. Modellər ardıcıl işləyir, böyüklər dəqiqələr çəkə bilər.",
+  },
 } satisfies Record<string, Dict>;
 
 export type AipTextKey = keyof typeof AIP_TEXT;
