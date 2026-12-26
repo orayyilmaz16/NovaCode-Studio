@@ -3,8 +3,8 @@ action: testing
 purpose: Değişikliği doğrulamak: tip, derleme, birim ve entegrasyon testleri, uygulamayı çalıştırma
 reads: [CLAUDE, AGENT, STATE]
 writes: [AGENT]
-watches: [src/services/testFix.ts, scripts/run-tests.mjs]
-enforcedBy: [scripts/tests/test-fix.test.cjs, scripts/tests/run-tests.test.cjs, scripts/tests/testrun.test.cjs, scripts/tests/testparse.test.cjs, scripts/tests/boot-check.test.cjs]
+watches: [src/services/coverageGaps.ts, src/components/CoverageGaps.tsx, src/services/testFix.ts, scripts/run-tests.mjs]
+enforcedBy: [scripts/tests/coverage-gaps.test.cjs, scripts/tests/test-fix.test.cjs, scripts/tests/run-tests.test.cjs, scripts/tests/testrun.test.cjs, scripts/tests/testparse.test.cjs, scripts/tests/boot-check.test.cjs]
 triggers: ["test", "doğrula", "build", "tsc"]
 type: aksiyon
 ---
@@ -65,8 +65,9 @@ Test sekmesindeki **Yapay zekâ ile düzelt** artık: (1) **deneme sınırı** (
 - **Yazar:** [[AGENT]]
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
 - **Ayrıntı notları:** [[elle-test-rehberi]] · [[testing-gecmis]]
-- **Denetleyen testler:** `test-fix.test.cjs`, `run-tests.test.cjs`, `testrun.test.cjs`, `testparse.test.cjs`, `boot-check.test.cjs`
-- **İzlediği kod:** `src/services/testFix.ts`, `scripts/run-tests.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `coverage-gaps.test.cjs`, `test-fix.test.cjs`, `run-tests.test.cjs`, `testrun.test.cjs`, `testparse.test.cjs`, `boot-check.test.cjs`
+- **İzlediği kod:** `src/services/coverageGaps.ts`, `src/components/CoverageGaps.tsx`, `src/services/testFix.ts`, `scripts/run-tests.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Açık işler:** [[20261226-051820-is-yuku-7-dilim-35-02bc|26.12.2026 · is-yuku-7-dilim-35]]: raporu kendisi üretmez; yalnız lcov/istanbul; fonksiyon kapsamı yok.
 - **Son devir notları:** [[20261225-152226-is-yuku-7-dilim-13-d4ec|25.12.2026 · is-yuku-7-dilim-13]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#24.12.2026 — Eklenti imzası yerel doğrulama çekirdeği + yerel TOFU + `nova-ext` aracı; mağaza ertelendi, geliştirici modu kalır (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Eklenti imzası: yerel doğrulama çekirdeği …]] · [[DECISIONS#24.12.2026 — Git geçmişi arama/süzgeç, sanallaştırma, stash ve bisect (yerel, ana süreçte doğrulanmış)|24.12.2026 — Git geçmişi: arama/süzgeç, sanallaştırma, …]] · [[DECISIONS#24.12.2026 — Uzak çalışma SFTP klasör aktarımı, kesileni sürdürme, ağ dönüşü, uzak görsel, sahte sunucu CI testi (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Uzak çalışma: SFTP klasör aktarımı, kesile…]] · [[karar-2026-12#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tem…]] · [[karar-2026-12#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar]]
 - **Son sürümler (tahmini):** [[v1.18.3]] · [[v1.18.2]] · [[v1.18.1]]
@@ -79,3 +80,6 @@ Test sekmesindeki **Yapay zekâ ile düzelt** artık: (1) **deneme sınırı** (
 
 ## Elle test rehberi (21.12.2026)
 Otomatik testin göremediği şeyler (gerçek pencere, gerçek SSH, Release) için adım adım liste: [[details/elle-test-rehberi|elle-test-rehberi]]. Arayüz denetimi: `npm run build && npm run smoke:ui` / `smoke:matrix` (24 kombinasyon; bu makinede çalışır, 21.12.2026 bulgusuz). Gerçek OpenSSH denetimi: `npm run ssh:live` (Docker gerekir, kapalıysa atlar; 21.12.2026 koşusu 19/19).
+
+## Kapsam boşluğu avcısı (G49, 26.12.2026)
+Test sekmesinin altında **Kapsam boşluklarını bul** (`CoverageGaps.tsx`, `coverageGaps.ts`): çalışma klasöründeki `coverage/lcov.info` (yoksa istanbul `coverage-final.json`) yerelde okunur (≤24 MB), dosya bazında kapsanmayan satır aralıkları ve alınmayan dal sayısı en çok boşluktan başlayarak ilk 10 dosyada listelenir (test dosyaları, `node_modules`, `dist`, `coverage` ve tam kapsananlar hariç; yollar köke göre göreli, kontrol karakterleri temizlenir). Dosya başına **Test öner** düğmesi ajanı (agent kipi) başlatır: kapsanmayan satır/dallar için mevcut test düzenini izleyen test yaz, çalıştır, önce testi düzelt, kaynağı yalnız gerçek hatada değiştir. Düğmeye basmak gönderir; dosya yazımı/komutlar ajanın onay kipine tabidir. Rapor yoksa nasıl üretileceği söylenir (`npm test -- --coverage`). KVKK/güvenlik: rapor cihazdan çıkmaz, model/ağ burada yok (ajan istemi yalnız dosya yolu ve satır numaraları taşır). Açık: **kapsam raporunu kendisi üretmez**; yalnız lcov ve istanbul json (c8/nyc çıktıları dahil), diğer biçimler yok; fonksiyon bazlı kapsam gösterilmez; ajan sonucunda kapsamı yeniden ölçme otomatik değil. Test: `coverage-gaps.test.cjs`.

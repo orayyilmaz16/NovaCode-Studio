@@ -73,7 +73,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 
 ## 7. Test, hata ayıklama ve kalite için yapay zekâ
 - [x] **G48 · Başarısız test kurtarma döngüsü (M):** test çalıştırıcı kırmızıysa "ajanla düzelt": hata çıktısı + ilgili kaynak bağlama alınır, ajan düzeltir, aynı testi yeniden çalıştırır; deneme sınırı (G3). *Risk düşük.*
-- [ ] **G49 · Kapsam boşluğu avcısı (M):** kapsam raporunu (lcov/istanbul çıktısı) okuyup kapsanmayan dallar için test önerir (`/tests` ile birleşik). *Risk düşük.*
+- [x] **G49 (kısmi) · Kapsam boşluğu avcısı (M):** kapsam raporunu (lcov/istanbul çıktısı) okuyup kapsanmayan dallar için test önerir (`/tests` ile birleşik). *Risk düşük.*
 - [ ] **G50 · Hata ayıklayıcıyla ajan (L):** ajan kesme noktası koyup değişkenleri okuyan salt okunur hata ayıklama oturumu açabilir (kullanıcı onaylı); "neden bu değer null?" soruları için. *Risk orta (süreç çalıştırır: onay şart).*
 - [x] **G51 · Çökme/kayıt analizi (S):** yerel çökme günlüğü ve terminal çıktısı seçilerek "ne olmuş olabilir?" analizi (sır maskesi önce). *Risk düşük.*
 - [ ] **G52 · Bağımlılık ve güvenlik taraması yorumu (M):** `npm audit`/`pip-audit` çıktısını açıklayıp güvenli sürüm yükseltme planı çıkarır; yükseltme ajan görevi olarak onayla. *Risk orta.*
