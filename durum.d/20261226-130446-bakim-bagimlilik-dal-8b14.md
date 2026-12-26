@@ -1,0 +1,1 @@
+- 26.12.2026: Bakım: PR #682/#683 (dependabot: osv-scanner 2.8.1, js-yaml 5.6.1) birleşti; fork PR #687 düzeltmesi aynen uygulandı; 42 birleşmiş + 6 wip yerel dal temizlendi (wip'ler archive/wip-ajan-N etiketi), eski uzak dallar silindi. Açık: @lydell/node-pty 1.2.0 yalnız beta (güncellenmedi). <!-- alan: qa-automation -->

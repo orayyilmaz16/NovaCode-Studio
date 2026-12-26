@@ -90,6 +90,7 @@ CSV (gerçek fareyle hücre seçme/kopyalama, süzme, dosyaya aktarma: görünen
 - **Denetleyen testler:** `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs`
 - **İzlediği kod:** `scripts/e2e-live.cjs`, `scripts/a11y-audit.cjs`, `scripts/lib/a11y-rules.cjs`, `scripts/triage.mjs`, `electron/app/crashlog.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[autopilot]] (test ×1) · [[monitoring]] (test ×1)
+- **Açık işler:** [[20261226-130446-bakim-bagimlilik-dal-8b14|26.12.2026 · bakim-bagimlilik-dal]]: @lydell/node-pty 1.2.0 yalnız beta (güncellenmedi).
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Otomatik arayüz duman testi (smoke ui)|06.12.2026 — Otomatik arayüz duman testi (smoke:ui)]]
 - **Son sürümler (tahmini):** [[v1.19.2]]
 - **Harita:** [[MAP]]

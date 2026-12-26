@@ -28,8 +28,8 @@ const W = require(path.join(root, 'electron/git/worktree.cjs'));
   ok(W.validNewDir(abs) && !W.validNewDir('rel/dir') && !W.validNewDir('') && !W.validNewDir(5) && !W.validNewDir(abs + '\0x') && !W.validNewDir(abs + '/../x') && !W.validNewDir(abs + '/.git/x') && !W.validNewDir('/' + 'a'.repeat(W.MAX_PATH)), 'yeni klasör doğrulaması: mutlak, NUL/../.git yok, uzunluk sınırı');
   ok(W.removable(L, '/r/feat').reason === 'locked-worktree' && W.removable(L, '/r/main').reason === 'main-worktree' && W.removable(L, '/r/yok').reason === 'invalid-worktree' && W.removable(L, 5).reason === 'invalid-worktree' && W.removable(L, '/r/det').ok === true, 'kaldırma kuralları: kilitli/ana/bilinmeyen reddedilir, serbest ağaç kabul');
 
-  // ---- Gerçek git ----
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-wt-'));
+  // ---- Gerçek git ---- (gerçek yol: git uzun yolu yazar, Windows CI'da os.tmpdir() kısa ad `RUNNER~1` verir)
+  const tmp = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'nova-wt-')));
   const repo = path.join(tmp, 'repo');
   fs.mkdirSync(repo);
   const g = (...a) => execFileSync('git', a, { cwd: repo, encoding: 'utf8' });

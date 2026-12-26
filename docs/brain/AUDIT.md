@@ -118,4 +118,4 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 2007, `src/i18n/uiTextTheme.ts` 1500, `src/components/FileTree.tsx` 1347, `src/i18n/uiTextAi.ts` 1267, `src/components/AIAssistant.tsx` 1253, `src/components/GitPanel.tsx` 1250
-- Üretim paketi (dist varsa): toplam JS 10990 KB; en büyük: xterm-DFdmcxkA.js 323 KB, babel-1v-hkW-n.js 312 KB, babel-C7s1Jvcs.js 312 KB, markdown-BCmDb1Ez.js 268 KB
+- Üretim paketi (dist varsa): toplam JS 11262 KB; en büyük: xterm-BXnN4agy.js 322 KB, babel-CzenBvJ4.js 312 KB, babel-BChUdTLU.js 311 KB, index-BrTd1w_b.js 286 KB
