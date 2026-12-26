@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: 7. iş yükü dilim 44: G67 adlandırılmış düzenler (kısmi). Açık: ad verme/yeniden adlandırma yok; sekme grupları, bölünmüş editör, panel genişlikleri kaydedilmez. <!-- alan: ui-design -->
 - 26.12.2026: 7. iş yükü dilim 43: G29 model yönlendirme (kısmi): aiExplainModel. Açık: görev türü başına ayrı seçim yok; kurulu değil uyarısı yok (otomatiğe düşer); commit/MCP örnekleme otomatik. <!-- alan: ai-assistant -->
 - 26.12.2026: 7. iş yükü dilim 42: G79 ajan erişilebilirliği (kısmi). Açık: NVDA/Narrator ile elle denenmedi; Alt+Y/N yeniden atanamaz. <!-- alan: shortcuts -->
 - 26.12.2026: 7. iş yükü dilim 41: G68 geçmiş kaynak etiketi (kısmi). Ajan yazmaları artık yerel geçmişe giriyor. Açık: biçimlendirici etiketi yok, terminal/dış araç değişikliği izlenmez, eski sürümler 'Kullanıcı'. <!-- alan: text-buffer -->
@@ -169,5 +170,4 @@ Kurallar:
 - 26.12.2026: 7. iş yükü dilim 37: G22 çok katmanlı proje hafızası (kısmi). Açık: genel hafıza için düzenleme arayüzü yok; klasör hafızası yalnız dosya araçlarının path alanından tetiklenir. <!-- alan: ai-assistant -->
 - 26.12.2026: 7. iş yükü dilim 36: G21 akıllı bağlam seçici (kısmi). Açık: açık sekmeler yerine son açılanlar; yalnız göreli import; tsconfig paths ve diğer diller yok. <!-- alan: ai-assistant -->
 - 26.12.2026: 7. iş yükü dilim 35: G49 kapsam boşluğu avcısı (kısmi). Açık: raporu kendisi üretmez; yalnız lcov/istanbul; fonksiyon kapsamı yok. <!-- alan: testing -->
-- 26.12.2026: 7. iş yükü dilim 34: G56 satır geçmişi soru-cevap. Açık: commit gövdesi alınmaz; gerçek Ollama ile elle denenmedi. <!-- alan: ai-assistant -->
 <!-- durum:end -->

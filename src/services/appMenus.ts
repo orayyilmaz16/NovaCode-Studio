@@ -3,6 +3,7 @@ import type { PaletteCommand } from '../components/CommandPalette';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextHelp'; // yardım metinleri (menü ve palet etiketi)
 import '../i18n/uiTextAi'; // yapay zekâ editör eylemleri (palet)
+import { applyLayout, deleteLayout, loadLayouts, saveCurrentLayout } from './namedLayouts';
 import { formatCombo, getBindings } from './keybindings';
 import { openShortcutSheet } from './shortcutSheet';
 import { runEditorAction, copySelection, pasteClipboard } from './editorBridge';
@@ -178,6 +179,15 @@ export function buildPaletteCommands(c: MenuContext): PaletteCommand[] {
   const plain = (s: string) => s.replace(/\s*\([^)]*\)\s*$/, '');
   return [
   { id: 'themePicker', label: t('mnThemePicker'), run: L.openThemePicker },
+  // Adlandırılmış düzenler (G67): hazır üç düzen + kaydedilenler; kaydet/sil komutları
+  { id: 'layoutFocus', label: `${t('lyGroup')}: ${t('lyFocus')}`, run: () => applyLayout('preset:focus') },
+  { id: 'layoutReview', label: `${t('lyGroup')}: ${t('lyReview')}`, run: () => applyLayout('preset:review') },
+  { id: 'layoutDebug', label: `${t('lyGroup')}: ${t('lyDebug')}`, run: () => applyLayout('preset:debug') },
+  ...Object.keys(loadLayouts()).flatMap((n) => [
+    { id: `layout:${n}`, label: `${t('lyGroup')}: ${n}`, run: () => applyLayout(n) },
+    { id: `layoutDel:${n}`, label: `${t('lyGroup')}: ${t('lyDelete').replace('{name}', n)}`, run: () => deleteLayout(n) },
+  ]),
+  { id: 'layoutSave', label: `${t('lyGroup')}: ${t('lySave')}`, run: () => saveCurrentLayout() },
   { id: 'quickOpen', label: t('cmdQuickOpen'), shortcut: 'Ctrl+P', run: () => setPalette('') },
   { id: 'goLine', label: t('cmdGoToLine'), shortcut: 'Ctrl+G', run: () => setPalette(':') },
   { id: 'renamePreview', label: t('cmdRenamePreview'), run: () => window.dispatchEvent(new Event('nova:rename-preview')) },

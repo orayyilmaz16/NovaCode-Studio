@@ -163,3 +163,6 @@ Komut paletinde `>` yazıp "Yapay zekâ" ara: satır içi düzenleme, açıkla, 
 
 ## Kim değiştirdi (Zaman çizelgesi)
 Zaman çizelgesinde her sürümün yerine kimin geçtiği görünür: Kullanıcı, Ajan ya da Silme. Tümü / Kullanıcı / Ajan diye süzebilirsin. Ajan düzenlemeleri artık yerel geçmişe de kaydedilir; ajan bir dosyayı değiştirdikten sonra eski haline dönebilirsin. Eski sürümler 'Kullanıcı' görünür.
+
+## Adlandırılmış düzenler
+Komut paletinde `>` yazıp "Düzen" ara: Odak (her şey kapalı), İnceleme (Git kenar çubuğu), Hata ayıklama (hata ayıklama kenar çubuğu + terminal) ya da kendi düzenini saklamak için "Mevcut düzeni kaydet". Kayıtlı düzenler aynı listede görünür, oradan silinebilir. Yalnız panellerin açık/kapalı durumu saklanır; açık sekmeler ve panel genişlikleri saklanmaz.

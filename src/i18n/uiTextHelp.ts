@@ -146,6 +146,36 @@ export const HELP_TEXT = {
   anTestCancelled: {
     tr: "Test çalıştırma durduruldu.", en: "Test run stopped.", de: "Testlauf gestoppt.", ru: "Запуск тестов остановлен.", ar: "تم إيقاف تشغيل الاختبارات.", es: "Ejecución de pruebas detenida.", fr: "Exécution des tests arrêtée.", az: "Test icrası dayandırıldı.",
   },
+  lyGroup: {
+    tr: "Düzen", en: "Layout", de: "Layout", ru: "Раскладка", ar: "التخطيط", es: "Diseño", fr: "Disposition", az: "Yerləşim",
+  },
+  lyFocus: {
+    tr: "Odak", en: "Focus", de: "Fokus", ru: "Фокус", ar: "تركيز", es: "Enfoque", fr: "Concentration", az: "Fokus",
+  },
+  lyReview: {
+    tr: "İnceleme", en: "Review", de: "Review", ru: "Ревью", ar: "مراجعة", es: "Revisión", fr: "Revue", az: "Yoxlama",
+  },
+  lyDebug: {
+    tr: "Hata ayıklama", en: "Debugging", de: "Debugging", ru: "Отладка", ar: "تصحيح الأخطاء", es: "Depuración", fr: "Débogage", az: "Debaq",
+  },
+  lySave: {
+    tr: "Mevcut düzeni kaydet", en: "Save current layout", de: "Aktuelles Layout speichern", ru: "Сохранить текущую раскладку", ar: "حفظ التخطيط الحالي", es: "Guardar diseño actual", fr: "Enregistrer la disposition actuelle", az: "Cari yerləşimi saxla",
+  },
+  lyDelete: {
+    tr: "'{name}' düzenini sil", en: "Delete layout '{name}'", de: "Layout '{name}' löschen", ru: "Удалить раскладку «{name}»", ar: "حذف التخطيط '{name}'", es: "Eliminar diseño '{name}'", fr: "Supprimer la disposition '{name}'", az: "'{name}' yerləşimini sil",
+  },
+  lyApplied: {
+    tr: "Düzen uygulandı: {name}", en: "Layout applied: {name}", de: "Layout angewendet: {name}", ru: "Раскладка применена: {name}", ar: "تم تطبيق التخطيط: {name}", es: "Diseño aplicado: {name}", fr: "Disposition appliquée : {name}", az: "Yerləşim tətbiq olundu: {name}",
+  },
+  lySaved: {
+    tr: "Düzen kaydedildi: {name}", en: "Layout saved: {name}", de: "Layout gespeichert: {name}", ru: "Раскладка сохранена: {name}", ar: "تم حفظ التخطيط: {name}", es: "Diseño guardado: {name}", fr: "Disposition enregistrée : {name}", az: "Yerləşim saxlanıldı: {name}",
+  },
+  lyDeleted: {
+    tr: "Düzen silindi: {name}", en: "Layout deleted: {name}", de: "Layout gelöscht: {name}", ru: "Раскладка удалена: {name}", ar: "تم حذف التخطيط: {name}", es: "Diseño eliminado: {name}", fr: "Disposition supprimée : {name}", az: "Yerləşim silindi: {name}",
+  },
+  lyFull: {
+    tr: "En çok 20 düzen kaydedilebilir; önce birini sil.", en: "You can save up to 20 layouts; delete one first.", de: "Es können höchstens 20 Layouts gespeichert werden; lösche zuerst eines.", ru: "Можно сохранить до 20 раскладок; сначала удалите одну.", ar: "يمكن حفظ 20 تخطيطًا كحد أقصى؛ احذف واحدًا أولًا.", es: "Se pueden guardar hasta 20 diseños; elimina uno primero.", fr: "Vous pouvez enregistrer jusqu’à 20 dispositions ; supprimez-en une d’abord.", az: "Ən çox 20 yerləşim saxlamaq olar; əvvəl birini sil.",
+  },
 } satisfies Record<string, Dict>;
 
 export type HelpTextKey = keyof typeof HELP_TEXT;
