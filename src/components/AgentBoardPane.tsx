@@ -5,6 +5,7 @@ import '../i18n/uiTextAgentBoard';
 import type { AgentRunInfo } from '../types';
 import { useAgentHistory } from '../services/agentRuns';
 import { filterHistory, HISTORY_SEARCH_MIN } from '../services/historyFilter';
+import { groupKanban, KANBAN_COLUMNS, type KanbanColumn } from '../services/agentKanban';
 import { buildSteps, buildTimeline, TIMELINE_MIN } from '../services/agentTimeline';
 
 // Çoklu ajan panosu: aynı anda çalışan ajanların durumu ve dosya çakışması uyarısı. Kural: docs/brain/actions/agent-board.md
@@ -21,8 +22,35 @@ const BAR_TONE: Record<string, string> = { done: 'bg-emerald-400', error: 'bg-ro
 const ddmmyyyy = (ms: number) => { const d = new Date(ms); const p = (n: number) => String(n).padStart(2, '0'); return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}`; };
 const mmss = (ms: number) => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 
+const COL_KEY: Record<KanbanColumn, string> = { running: 'abColRunning', review: 'abColReview', done: 'abColDone' };
+function KanbanView({ runs }: { runs: AgentRunInfo[] }) {
+  const g = groupKanban(runs);
+  return (
+    <div className="grid grid-cols-1 gap-2" data-agent-kanban>
+      {KANBAN_COLUMNS.map((c) => (
+        <section key={c} aria-label={tk(COL_KEY[c])} className="rounded-lg border border-nv-border p-2">
+          <h4 className="text-[11.5px] text-zinc-400">{tk(COL_KEY[c])} · {g[c].length}</h4>
+          {g[c].length === 0 ? <p className="mt-1 text-[11.5px] text-zinc-600">{tk('abColEmpty')}</p> : (
+            <ul className="mt-1 flex flex-col gap-1.5">{g[c].map((r) => { const st = STATUS[r.status]; return (
+              <li key={r.runId} className="rounded border border-nv-border bg-white/[0.02] px-2 py-1.5">
+                <div className="truncate text-[12.5px] text-zinc-100" title={r.label}>{r.label || tk('abUntitled')}</div>
+                <div className={`mt-0.5 flex flex-wrap items-center gap-x-2 text-[11px] ${st.tone}`}>
+                  <span className="inline-flex items-center gap-1">{st.icon}{tk(st.key)}</span>
+                  <span className="text-zinc-500">{fill(tk('abStep'), r.step)}{r.files.length ? ` · ${fill(tk('abFiles'), r.files.length)}` : ''}</span>
+                  {r.conflicts.length > 0 && <span className="inline-flex items-center gap-0.5 text-amber-300"><AlertTriangle size={11} />{tk('abConflictBadge')}</span>}
+                </div>
+              </li>); })}</ul>
+          )}
+        </section>
+      ))}
+    </div>
+  );
+}
+
 export function AgentBoardPane({ runs }: { runs: AgentRunInfo[] }) {
   const [now, setNow] = useState(() => Date.now());
+  const [view, setView] = useState<'list' | 'board'>(() => { try { return localStorage.getItem('nova.agentBoard.view') === 'board' ? 'board' : 'list'; } catch { return 'list'; } });
+  const pickView = (v: 'list' | 'board') => { setView(v); try { localStorage.setItem('nova.agentBoard.view', v); } catch { /* depolama kapalı */ } };
   const active = runs.some((r) => !r.endedAt);
   useEffect(() => {
     if (!active) return;
@@ -36,13 +64,15 @@ export function AgentBoardPane({ runs }: { runs: AgentRunInfo[] }) {
     <div className="px-2 py-1 flex flex-col gap-2">
       <div className="flex items-center justify-between px-1 text-[12px] text-zinc-400">
         <span>{fill(tk('abActive'), runs.filter((r) => !r.endedAt).length)}</span>
+        <span role="group" className="inline-flex gap-1">{(['list', 'board'] as const).map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => pickView(v)} className={`px-1.5 rounded motion-press ${view === v ? 'text-zinc-100 bg-white/[0.08]' : 'text-zinc-400 hover:text-zinc-100'}`}>{tk(v === 'list' ? 'abViewList' : 'abViewBoard')}</button>)}</span>
         {finished && (
           <button onClick={() => void window.electronAPI?.ai?.runsClear?.()} className="inline-flex items-center gap-1 text-zinc-400 hover:text-zinc-100 motion-press">
             <Trash2 size={12} />{tk('abClear')}
           </button>
         )}
       </div>
-      {runs.map((r) => {
+      {view === 'board' && <KanbanView runs={runs} />}
+      {view === 'list' && runs.map((r) => {
         const st = STATUS[r.status];
         const over = r.endedAt || now;
         return (

@@ -48,7 +48,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 - [ ] **G27 · Alt görev devri (L):** ana ajan büyük işi alt görevlere böler, her biri ayrı ajan oturumunda koşar, sonuçlar ana oturumda özetlenir. Kullanıcı planı onaylar; eşzamanlılık sınırı ayardan (varsayılan 2, yerel model belleği düşünülerek). *Risk orta.*
 - [ ] **G28 · Gözden geçiren ajan (M):** yazan ajanın değişikliklerini ayrı bir "gözden geçiren" istemle (farklı yönerge, salt okunur) denetler; bulguları satır yorumu olarak diff üzerinde gösterir. Kullanıcı bulguyu ajana geri verebilir. *Risk düşük.*
 - [x] **G29 (kısmi) · Model yönlendirme (M):** görev türüne göre farklı yerel model (küçük hızlı: tamamlama/özet; büyük: planlama/yazma); kullanıcı eşlemeyi ayarlar, varsayılan tek model. Yüklü model yoksa net yönlendirme mesajı. *Risk düşük.*
-- [ ] **G30 · Ajan görev panosu (Kanban) ve Agent Board bağlantısı (M):** mevcut `agent-board` aksiyonuyla birleşik: görevler sütunlarda (bekleyen/sürüyor/inceleme/bitti), kartta ajan oturumu ve değişen dosyalar. *Risk düşük.*
+- [x] **G30 (kısmi) · Ajan görev panosu (Kanban) ve Agent Board bağlantısı (M):** mevcut `agent-board` aksiyonuyla birleşik: görevler sütunlarda (bekleyen/sürüyor/inceleme/bitti), kartta ajan oturumu ve değişen dosyalar. *Risk düşük.*
 
 ## 5. Editörde yapay zekâ
 - [x] **G31 · Satır içi düzenleme (Ctrl+K) (M):** seçili kodu doğal dille değiştir; sonuç editörde fark olarak (satır içi) gösterilir, kabul/ret/yeniden dene. Tek istek, ajan döngüsü yok. *Risk düşük.*

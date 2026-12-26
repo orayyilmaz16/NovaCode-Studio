@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: 7. iş yükü dilim 51: G30 ajan panosu Kanban görünümü (kısmi). Açık: 'bekleyen' sütunu yok (kuyruk yok); kartta ajan oturumuna atlama/sürükle-bırak yok; kart başına dosya listesi yok. <!-- alan: agent-board -->
 - 26.12.2026: 7. iş yükü dilim 50: G42 yanıt karşılaştırma (kısmi). Açık: 'bu modeli varsayılan yap' yok; sohbet bağlamı/akış yok; modeller sırayla çalışır; gerçek Ollama ile elle denenmedi. <!-- alan: ai-assistant -->
 - 26.12.2026: 7. iş yükü dilim 49: G39 model önerileri ve bellek uygunluğu (kısmi). Açık: Ollama kurulum sihirbazı/bağlantısı yok; GPU belleği hesaba katılmaz; model listesi sabit. <!-- alan: ai-assistant -->
 - 26.12.2026: 7. iş yükü dilim 48: G58 commit bölme (kısmi, dosya düzeyinde). Açık: blok/parça bazlı bölme yok; gruplama yol/ada dayanır; gerçek Ollama ile elle denenmedi. <!-- alan: git-github -->
@@ -169,5 +170,4 @@ Kurallar:
 - 26.12.2026: 7. iş yükü dilim 44: G67 adlandırılmış düzenler (kısmi). Açık: ad verme/yeniden adlandırma yok; sekme grupları, bölünmüş editör, panel genişlikleri kaydedilmez. <!-- alan: ui-design -->
 - 26.12.2026: 7. iş yükü dilim 43: G29 model yönlendirme (kısmi): aiExplainModel. Açık: görev türü başına ayrı seçim yok; kurulu değil uyarısı yok (otomatiğe düşer); commit/MCP örnekleme otomatik. <!-- alan: ai-assistant -->
 - 26.12.2026: 7. iş yükü dilim 42: G79 ajan erişilebilirliği (kısmi). Açık: NVDA/Narrator ile elle denenmedi; Alt+Y/N yeniden atanamaz. <!-- alan: shortcuts -->
-- 26.12.2026: 7. iş yükü dilim 41: G68 geçmiş kaynak etiketi (kısmi). Ajan yazmaları artık yerel geçmişe giriyor. Açık: biçimlendirici etiketi yok, terminal/dış araç değişikliği izlenmez, eski sürümler 'Kullanıcı'. <!-- alan: text-buffer -->
 <!-- durum:end -->
