@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261226-074838-is-yuku-7-dilim-45-0dd4|26.12.2026 · is-yuku-7-dilim-45]] → [[editor-tools]]
 - [[20261226-073223-is-yuku-7-dilim-44-8c3c|26.12.2026 · is-yuku-7-dilim-44]] → [[ui-design]]
 - [[20261226-071947-is-yuku-7-dilim-43-e418|26.12.2026 · is-yuku-7-dilim-43]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261226-071234-is-yuku-7-dilim-42-4c87|26.12.2026 · is-yuku-7-dilim-42]] → [[docs/brain/actions/shortcuts|shortcuts]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261224-090305-git-cakisma-satir-secimi-a94d|24.12.2026 · git-cakisma-satir-secimi]] → [[git-github]]
 - [[20261224-090111-goruntuleyici-5-tur-1050|24.12.2026 · goruntuleyici-5-tur]] → [[data-viewers]]
 - [[20261224-085442-eklenti-api-ikinci-tur-b14f|24.12.2026 · eklenti-api-ikinci-tur]] → [[extensions]]
-- [[20261224-083755-eklenti-imza-8d50|24.12.2026 · eklenti-imza]] → [[extensions]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

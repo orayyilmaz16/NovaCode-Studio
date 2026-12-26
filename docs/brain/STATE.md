@@ -229,7 +229,7 @@
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DiffHunks.tsx` | 453 |
-| `src/components/EditorArea.tsx` | 1048 |
+| `src/components/EditorArea.tsx` | 1050 |
 | `src/components/EditorNavHost.tsx` | 69 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/ExtSandboxUi.tsx` | 141 |
@@ -363,7 +363,7 @@
 | `src/services/analytics.ts` | 72 |
 | `src/services/announcer.ts` | 55 |
 | `src/services/appHelpers.ts` | 39 |
-| `src/services/appMenus.ts` | 254 |
+| `src/services/appMenus.ts` | 257 |
 | `src/services/blame.ts` | 9 |
 | `src/services/bookmarkEditor.ts` | 42 |
 | `src/services/bookmarks.ts` | 81 |
@@ -419,6 +419,7 @@
 | `src/services/editorBridge.ts` | 361 |
 | `src/services/editorTheme.ts` | 130 |
 | `src/services/editorToolCommands.ts` | 25 |
+| `src/services/envMask.ts` | 54 |
 | `src/services/environments.ts` | 63 |
 | `src/services/exclusiveMenu.ts` | 14 |
 | `src/services/explorerSmart.ts` | 257 |
@@ -629,7 +630,7 @@
 | `src/i18n/uiTextGitLines.ts` | 27 |
 | `src/i18n/uiTextGitLocal.ts` | 81 |
 | `src/i18n/uiTextHabits.ts` | 234 |
-| `src/i18n/uiTextHelp.ts` | 183 |
+| `src/i18n/uiTextHelp.ts` | 192 |
 | `src/i18n/uiTextMcp.ts` | 408 |
 | `src/i18n/uiTextMcpDetail.ts` | 112 |
 | `src/i18n/uiTextMcpDx.ts` | 58 |
@@ -813,6 +814,7 @@
 | `scripts/tests/electron-hardening.test.cjs` | 67 |
 | `scripts/tests/electron-layout.test.cjs` | 48 |
 | `scripts/tests/electron-misc.test.cjs` | 138 |
+| `scripts/tests/env-mask.test.cjs` | 47 |
 | `scripts/tests/environments.test.cjs` | 101 |
 | `scripts/tests/error-loop.test.cjs` | 46 |
 | `scripts/tests/explorer-smart.test.cjs` | 103 |
@@ -1361,6 +1363,7 @@
 | [[eklenti-imza-magaza-tasarimi]] | `docs/brain/details/eklenti-imza-magaza-tasarimi.md` | Eklenti imzası ve mağaza doğrulaması güvenlik tasarım notu (24.12.2026): tehdit modeli, imza biçimi, anahtar yönetimi, kurucu kararları; adım 1-3 uygulandı, mağaza (adım 4) ertelendi |
 | [[eklenti-imza-uygulama]] | `docs/brain/details/eklenti-imza-uygulama.md` | Eklenti imzası uygulaması (24.12.2026): doğrulama çekirdeği, yerel TOFU, yerel değişiklik tespiti, nova-ext aracı, KVKK ve test kapsamı |
 | [[elle-test-rehberi]] | `docs/brain/details/elle-test-rehberi.md` | Otomatik testin göremediği şeyler için adım adım elle deneme rehberi (gerçek pencere, gerçek SSH, Release); her madde "ne görmeliyim" ile biter |
+| [[env-maske]] | `docs/brain/details/env-maske.md` | .env dosyalarında değerleri editörde maskeleme (7. iş yükü G73): kapsam, güvenlik sınırı, açık işler |
 | [[explorer-gecmis]] | `docs/brain/details/explorer-gecmis.md` | Gezgin geçmiş bölümleri (17.11–22.12.2026): denetim düzeltmeleri, Akıllı Gezgin, dosya işlemleri kancaları, Kopyala/Kes/Yapıştır, Geri al |
 | [[explorer-ozellikler]] | `docs/brain/details/explorer-ozellikler.md` | Gezgin özellik listesi ve davranış ayrıntıları |
 | [[git-cakisma-cozucu]] | `docs/brain/details/git-cakisma-cozucu.md` | Çakışma çözücü, fark editörü kenar çubuğu satır seçimi, büyük blok sayfalama, yürütme biti ve ortak onay penceresi (GIT-2 turu, 24.12.2026) |

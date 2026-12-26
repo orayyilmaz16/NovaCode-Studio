@@ -176,6 +176,15 @@ export const HELP_TEXT = {
   lyFull: {
     tr: "En çok 20 düzen kaydedilebilir; önce birini sil.", en: "You can save up to 20 layouts; delete one first.", de: "Es können höchstens 20 Layouts gespeichert werden; lösche zuerst eines.", ru: "Можно сохранить до 20 раскладок; сначала удалите одну.", ar: "يمكن حفظ 20 تخطيطًا كحد أقصى؛ احذف واحدًا أولًا.", es: "Se pueden guardar hasta 20 diseños; elimina uno primero.", fr: "Vous pouvez enregistrer jusqu’à 20 dispositions ; supprimez-en une d’abord.", az: "Ən çox 20 yerləşim saxlamaq olar; əvvəl birini sil.",
   },
+  envToggle: {
+    tr: ".env gizli değerlerini göster/gizle", en: "Show/hide .env secret values", de: ".env-Geheimwerte ein-/ausblenden", ru: "Показать/скрыть значения .env", ar: "إظهار/إخفاء قيم .env السرية", es: "Mostrar/ocultar valores secretos de .env", fr: "Afficher/masquer les valeurs secrètes .env", az: ".env gizli dəyərlərini göstər/gizlə",
+  },
+  envShown: {
+    tr: ".env değerleri görünür (bu oturumda).", en: ".env values are visible (this session).", de: ".env-Werte sind sichtbar (diese Sitzung).", ru: "Значения .env видны (в этой сессии).", ar: "قيم .env ظاهرة (في هذه الجلسة).", es: "Los valores de .env están visibles (esta sesión).", fr: "Les valeurs .env sont visibles (cette session).", az: ".env dəyərləri görünür (bu sessiyada).",
+  },
+  envHidden: {
+    tr: ".env değerleri maskelendi.", en: ".env values are masked.", de: ".env-Werte sind maskiert.", ru: "Значения .env скрыты.", ar: "تم إخفاء قيم .env.", es: "Los valores de .env están ocultos.", fr: "Les valeurs .env sont masquées.", az: ".env dəyərləri gizlədildi.",
+  },
 } satisfies Record<string, Dict>;
 
 export type HelpTextKey = keyof typeof HELP_TEXT;

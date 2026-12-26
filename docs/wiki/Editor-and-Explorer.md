@@ -165,3 +165,6 @@ In the Timeline each version shows who replaced it: You, Agent or Deletion. Filt
 
 ## Named layouts
 In the command palette type `>` then "Layout": Focus (everything closed), Review (Git sidebar), Debugging (debug sidebar + terminal), or "Save current layout" to keep your own. Saved layouts appear in the same list and can be deleted there. Only panel visibility is saved, not open tabs or panel widths.
+
+## Masked .env values
+In `.env` files the value after `=` is covered by a grey bar. Run "Show/hide .env secret values" from the command palette to reveal them for this session. This is only visual: selecting and copying still gives the value. `.env` files are never sent to the AI.

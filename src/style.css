@@ -1037,6 +1037,8 @@ button.status-item:hover {
 
 /* Yer imi (Ctrl+Alt+K): satır numarası kenarında tek vurgu renkli küçük işaret */
 .monaco-editor .nova-bookmark { position: relative; }
+/* .env değer maskesi (G73): yalnız görsel; metin saydam, düz gri çubuk (gölge/animasyon yok) */
+.monaco-editor .nova-env-masked { color: transparent !important; background: rgb(113 113 122 / 0.45); border-radius: 2px; }
 .monaco-editor .nova-bookmark::before {
   content: "";
   position: absolute;
