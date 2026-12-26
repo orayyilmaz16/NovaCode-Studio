@@ -417,6 +417,16 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
       });
     });
   });
+  // IDE'yi yerel MCP sunucusu olarak sun (G60): varsayılan kapalı; açmak confirmed === true ister; yalnız loopback + belirteç + salt okunur
+  const ideMcp = require('../mcp/mcp-ide-server.cjs').create({ getRoot });
+  ipcMain.handle('ai:ideMcpStatus', () => ideMcp.status());
+  ipcMain.handle('ai:ideMcpSet', async (_e, req) => {
+    const o = req && typeof req === 'object' ? req : {};
+    if (typeof o.enabled !== 'boolean') return { success: false, error: 'invalid' };
+    if (!o.enabled) return { success: true, ...(await ideMcp.stop()) };
+    if (o.confirmed !== true) return { success: false, error: 'not-confirmed' };
+    try { return { success: true, ...(await ideMcp.start()) }; } catch { return { success: false, error: 'failed' }; }
+  });
   ipcMain.handle('ai:libraryStatus', () => libStatus());
   ipcMain.handle('ai:libraryChoose', async () => {
     const w = getWindow();

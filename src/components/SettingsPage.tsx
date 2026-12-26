@@ -47,6 +47,7 @@ import { OllamaManager } from './OllamaManager';
 import { LibraryPanel } from './LibraryPanel';
 import { EvalPanel } from './EvalPanel';
 import { DepAuditPanel } from './DepAuditPanel';
+import { IdeMcpPanel } from './IdeMcpPanel';
 import { UsageStatsPanel } from './UsageStatsPanel';
 import { analyzeCrash } from '../services/crashAsk';
 import '../i18n/uiTextAi';
@@ -1162,7 +1163,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
                   </>
                 )}
                 {current.id === 'appearance' && <><ThemeIo /><ThemeGallery /></>}
-                {current.id === 'ai' && <><OllamaManager /><LibraryPanel /><EvalPanel /><DepAuditPanel /><UsageStatsPanel /></>}
+                {current.id === 'ai' && <><OllamaManager /><LibraryPanel /><EvalPanel /><DepAuditPanel /><IdeMcpPanel /><UsageStatsPanel /></>}
                 {current.id === 'extensions' && <ExtensionsSettings onOpenStore={onOpenExtensions} />}
                 {current.id === 'mcp' && <McpSettings />}
                 {current.id === 'trust' && <TrustSettings />}

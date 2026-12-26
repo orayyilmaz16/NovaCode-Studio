@@ -230,3 +230,6 @@ Ayarlar > Yapay zekâ > Ajan değerlendirmeleri, çalışma klasöründeki `.nov
 
 ## Bağımlılık güvenlik taraması
 Ayarlar > Yapay zekâ > Bağımlılık güvenlik taraması, onayından sonra `npm audit` çalıştırır (npm kayıt sunucusuna paket adı ve sürümü gider, kodun gitmez), bulguları yerel modelinle açıklar ve yükseltme planı çıkarır (önce kırmayan düzeltmeler, kıranlar işaretli). Yükseltme ajana yalnız "Yükseltmeyi ajana ver"e tıklarsan gider; ajan her dosya ve komut için yine onay ister. Yalnız npm projeleri (`package-lock.json` gerekir).
+
+## NovaCode'u MCP sunucusu olarak sunma
+Ayarlar > Yapay zekâ > NovaCode'u MCP sunucusu olarak sun, bilgisayarındaki başka araçların (yerel ajanlar, IDE'ler) açık çalışma klasörünü **salt okunur** görmesini sağlar: klasör listele, dosya oku, ara. Varsayılan ve her uygulama açılışında kapalıdır; açarken onay ister. Yalnız `127.0.0.1` üzerinde dinler ve her açılışta değişen bir belirteç ister (aynı panelden kopyalanır). Yazma ve komut aracı yoktur; gizli dosyalar engelli kalır. Bağlanan programın okuduğuyla ne yaptığı onun sorumluluğundadır; belirteci yalnız güvendiğin programlarla paylaş.
