@@ -83,6 +83,11 @@ const MSG = {
   verifyPass: { tr: '\n\n✓ Doğrulama geçti: {cmds}', en: '\n\n✓ Verification passed: {cmds}', de: '\n\n✓ Prüfung bestanden: {cmds}', ru: '\n\n✓ Проверка пройдена: {cmds}', ar: '\n\n✓ نجح التحقق: {cmds}', es: '\n\n✓ Verificación superada: {cmds}', fr: '\n\n✓ Vérification réussie : {cmds}', az: '\n\n✓ Yoxlama keçdi: {cmds}' },
   verifyFail: { tr: '\n\n_Doğrulama başarısız ({cmds}); düzeltiliyor…_', en: '\n\n_Verification failed ({cmds}); fixing…_', de: '\n\n_Prüfung fehlgeschlagen ({cmds}); wird behoben…_', ru: '\n\n_Проверка не пройдена ({cmds}); исправляю…_', ar: '\n\n_فشل التحقق ({cmds})؛ جارٍ الإصلاح…_', es: '\n\n_Verificación fallida ({cmds}); corrigiendo…_', fr: '\n\n_Vérification échouée ({cmds}) ; correction…_', az: '\n\n_Yoxlama uğursuz oldu ({cmds}); düzəldilir…_' },
   verifyUnfixed: { tr: '\n\n⚠ Doğrulama hâlâ başarısız ({cmds}). Değişiklikler doğrulanamadı; lütfen kendin kontrol et.', en: '\n\n⚠ Verification still failing ({cmds}). The changes could not be verified; please check them yourself.', de: '\n\n⚠ Prüfung schlägt weiter fehl ({cmds}). Änderungen nicht verifiziert; bitte selbst prüfen.', ru: '\n\n⚠ Проверка всё ещё не проходит ({cmds}). Изменения не подтверждены; проверьте сами.', ar: '\n\n⚠ لا يزال التحقق يفشل ({cmds}). تعذّر التحقق من التغييرات؛ يرجى فحصها بنفسك.', es: '\n\n⚠ La verificación sigue fallando ({cmds}). No se pudieron verificar los cambios; revísalos tú.', fr: '\n\n⚠ La vérification échoue toujours ({cmds}). Changements non vérifiés ; vérifie-les toi-même.', az: '\n\n⚠ Yoxlama hələ də uğursuzdur ({cmds}). Dəyişikliklər təsdiqlənmədi; özün yoxla.' },
+  rootLocked: { tr: 'Bu klasörde şu anda başka bir ajan ({agent}) dosya yazıyor; sıra beklendi ama kilit açılmadı, yazma yapılmadı. O ajan bitince yeniden dene.', en: 'Another agent ({agent}) is writing files in this folder right now; waited for its turn but the lock was not released, nothing was written. Retry when that agent finishes.', de: 'Ein anderer Agent ({agent}) schreibt gerade Dateien in diesem Ordner; die Wartezeit ist abgelaufen, es wurde nichts geschrieben. Versuche es erneut, wenn er fertig ist.', ru: 'В этой папке сейчас пишет файлы другой агент ({agent}); очередь ждали, но блокировка не снялась, запись не выполнена. Повторите, когда он закончит.', ar: 'وكيل آخر ({agent}) يكتب ملفات في هذا المجلد الآن؛ انتظرنا دورنا لكن القفل لم يُحرَّر ولم يُكتب شيء. أعد المحاولة عند انتهائه.', es: 'Otro agente ({agent}) está escribiendo archivos en esta carpeta; se esperó el turno pero el bloqueo no se liberó y no se escribió nada. Reintenta cuando termine.', fr: 'Un autre agent ({agent}) écrit des fichiers dans ce dossier ; l’attente a expiré sans libération du verrou, rien n’a été écrit. Réessayez quand il aura fini.', az: 'Bu qovluqda hazırda başqa agent ({agent}) fayl yazır; növbə gözlənildi, kilid açılmadı, heç nə yazılmadı. O bitəndə yenidən cəhd et.' },
+  rootWait: { tr: '\n\n_Başka bir ajan ({agent}) bu klasöre yazıyor; sırası bekleniyor…_', en: '\n\n_Another agent ({agent}) is writing to this folder; waiting for its turn…_', de: '\n\n_Ein anderer Agent ({agent}) schreibt in diesen Ordner; warte, bis er fertig ist…_', ru: '\n\n_Другой агент ({agent}) пишет в эту папку; ждём очереди…_', ar: '\n\n_وكيل آخر ({agent}) يكتب في هذا المجلد؛ بانتظار دوره…_', es: '\n\n_Otro agente ({agent}) está escribiendo en esta carpeta; esperando turno…_', fr: '\n\n_Un autre agent ({agent}) écrit dans ce dossier ; en attente de son tour…_', az: '\n\n_Başqa agent ({agent}) bu qovluğa yazır; növbə gözlənilir…_' },
+  notifDone: { tr: 'Ajan görevi bitti', en: 'Agent task finished', de: 'Agentenaufgabe abgeschlossen', ru: 'Задача агента завершена', ar: 'انتهت مهمة الوكيل', es: 'Tarea del agente terminada', fr: 'Tâche de l’agent terminée', az: 'Agent tapşırığı bitdi' },
+  notifError: { tr: 'Ajan görevi hatayla bitti', en: 'Agent task ended with an error', de: 'Agentenaufgabe mit Fehler beendet', ru: 'Задача агента завершилась ошибкой', ar: 'انتهت مهمة الوكيل بخطأ', es: 'La tarea del agente terminó con un error', fr: 'La tâche de l’agent s’est terminée par une erreur', az: 'Agent tapşırığı xətayla bitdi' },
+  notifBody: { tr: '{files} dosya değişti, {cmds} komut, {sec} sn', en: '{files} files changed, {cmds} commands, {sec} s', de: '{files} Dateien geändert, {cmds} Befehle, {sec} s', ru: 'Изменено файлов: {files}, команд: {cmds}, {sec} с', ar: 'تغيّرت {files} ملفات، {cmds} أوامر، {sec} ث', es: '{files} archivos cambiados, {cmds} comandos, {sec} s', fr: '{files} fichiers modifiés, {cmds} commandes, {sec} s', az: '{files} fayl dəyişdi, {cmds} əmr, {sec} san' },
   fileLocked: { tr: 'Bu dosya şu anda başka bir ajan ({agent}) tarafından değiştiriliyor; yazma reddedildi. O ajan bitince yeniden dene ya da başka bir dosyayla devam et.', en: 'This file is currently being changed by another agent ({agent}); the write was refused. Retry when that agent finishes, or continue with another file.', de: 'Diese Datei wird gerade von einem anderen Agenten ({agent}) geändert; das Schreiben wurde abgelehnt. Versuche es erneut, wenn er fertig ist, oder arbeite an einer anderen Datei weiter.', ru: 'Этот файл сейчас изменяет другой агент ({agent}); запись отклонена. Повторите, когда он завершит работу, или продолжайте с другим файлом.', ar: 'يقوم وكيل آخر ({agent}) بتعديل هذا الملف حاليًا؛ رُفضت الكتابة. أعد المحاولة بعد انتهائه أو تابع بملف آخر.', es: 'Otro agente ({agent}) está modificando este archivo; se rechazó la escritura. Reintenta cuando termine o continúa con otro archivo.', fr: 'Un autre agent ({agent}) modifie ce fichier ; l\'écriture est refusée. Réessaie quand il aura fini ou continue avec un autre fichier.', az: 'Bu faylı hazırda başqa agent ({agent}) dəyişir; yazma rədd edildi. O bitəndə yenidən cəhd et və ya başqa faylla davam et.' },
   consentTitle: { tr: 'Veriler {host} adresine gönderilecek', en: 'Data will be sent to {host}', de: 'Daten werden an {host} gesendet', ru: 'Данные будут отправлены на {host}', ar: 'ستُرسل البيانات إلى {host}', es: 'Los datos se enviarán a {host}', fr: 'Les données seront envoyées à {host}', az: 'Məlumatlar {host} ünvanına göndəriləcək' },
   consentBody: {
@@ -163,6 +168,19 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
     if (w && !w.isDestroyed()) w.webContents.send(channel, payload);
   };
 
+  // Arka plan görevi bitince masaüstü bildirimi (G4): yalnız pencere odakta değilse ya da görev ≥20 sn sürdüyse; iptalde yok. Gövde yalnız sayılar + etiket (istem/çıktı yok)
+  const notifyFinished = (fin, lang) => {
+    try {
+      if (fin.status !== 'done' && fin.status !== 'error') return;
+      const { Notification } = require('electron');
+      const win = getWindow();
+      const ms = (fin.endedAt || Date.now()) - fin.startedAt;
+      if (!Notification.isSupported() || (win && !win.isDestroyed() && win.isFocused() && ms < 20000)) return;
+      const n = new Notification({ title: tx(fin.status === 'done' ? 'notifDone' : 'notifError', lang), body: `${fin.label ? fin.label + ' · ' : ''}${tx('notifBody', lang).replace('{files}', String(fin.files.length)).replace('{cmds}', String(fin.commands || 0)).replace('{sec}', String(Math.round(ms / 1000)))}`, silent: false });
+      n.on('click', () => { const w = getWindow(); if (w && !w.isDestroyed()) { if (w.isMinimized()) w.restore(); w.show(); w.focus(); } });
+      n.show();
+    } catch { /* bildirim desteklenmiyor */ }
+  };
   ipcMain.handle('ai:run', async (_e, req) => {
     const runId = String(req && req.runId || '');
     if (!runId || runs.has(runId)) return { success: false, error: 'invalid-run' };
@@ -314,8 +332,18 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
           let out; let isError = false;
           // Yazma kilidi: başka bir ajan bu dosyayı bu çalıştırma sürerken değiştirdiyse yazma reddedilir (üst üste ezme olmasın)
           const toolT0 = Date.now();
-          const held = FILE_EDIT_TOOLS.has(u.name) && typeof u.input.path === 'string' ? board.holder(runId, path.resolve(root || '', u.input.path)) : null;
+          let held = FILE_EDIT_TOOLS.has(u.name) && typeof u.input.path === 'string' ? board.holder(runId, path.resolve(root || '', u.input.path)) : null;
+          // Klasör yazma kilidi (G4): aynı klasörde aynı anda tek ajan yazar; kilit başkasındaysa sırası beklenir (en çok 90 sn), sonra yazma reddedilir
+          let rootHeld = null;
+          if (!held && FILE_EDIT_TOOLS.has(u.name)) {
+            rootHeld = board.claimWriter(runId);
+            if (rootHeld) {
+              emit({ type: 'text', text: tx('rootWait', uiLang).replace('{agent}', rootHeld) });
+              for (let w = 0; w < 180 && rootHeld && !run.abort.signal.aborted; w++) { await new Promise((r) => setTimeout(r, 500)); rootHeld = board.claimWriter(runId); }
+            }
+          }
           if (held) { out = tx('fileLocked', uiLang).replace('{agent}', held); isError = true; }
+          else if (rootHeld) { out = tx('rootLocked', uiLang).replace('{agent}', rootHeld); isError = true; held = rootHeld; }
           else try { out = await runTool(u.name, u.input, ctx); } catch (err) { out = 'Hata: ' + err.message; isError = true; }
           if (FILE_EDIT_TOOLS.has(u.name)) checkpoints.seal(runId, run.cpN);
           if (typeof out === 'string' && out.startsWith('Kullanıcı reddetti') && run.denyReason) { out += ` Gerekçe (kullanıcı): ${run.denyReason}`; run.denyReason = ''; } // ajan aynı hatayı tekrarlamasın
@@ -369,7 +397,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
       for (const c of run.procs) killTree(c);
       runs.delete(runId);
       board.setStatus(runId, 'cancelled'); // bitiş yolu atlandıysa kayıt asılı kalmasın (bitmişse dokunmaz)
-      if (req.mode === 'agent') { const fin = board.get(runId); if (fin) getHistory().record(fin); } // ayar kapalıysa hiçbir şey yazılmaz
+      if (req.mode === 'agent') { const fin = board.get(runId); if (fin) { getHistory().record(fin); notifyFinished(fin, uiLang); } } // ayar kapalıysa hiçbir şey yazılmaz
       send('ai:runs', board.snapshot());
     }
   });

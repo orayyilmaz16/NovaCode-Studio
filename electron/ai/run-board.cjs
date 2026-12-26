@@ -71,6 +71,7 @@ function createBoard({ now = () => Date.now(), keepFinished = 20 } = {}) {
       return {
         runId: r.runId, label: r.label, status: r.status, step: r.step, startedAt: r.startedAt, endedAt: r.endedAt,
         files: [...r.files.values()].map((f) => f.path), conflicts, error: r.error,
+        commands: r.tools.filter((x) => x.name === 'run_command').length,
       };
     });
   }
@@ -80,11 +81,20 @@ function createBoard({ now = () => Date.now(), keepFinished = 20 } = {}) {
     for (const o of runs.values()) if (o.runId !== String(runId) && !o.endedAt && o.files.has(key)) return o.label || o.runId;
     return null;
   }
+  /** Klasör yazma kilidi (G4): aynı çalışma klasöründe aynı anda tek ajan DOSYA YAZAR. Başka çalışan bir ajan kilidi tutuyorsa onun etiketini döndürür; yoksa kilidi bu çalıştırmaya alır ve null döner. Kilit çalıştırma bitince kendiliğinden düşer. */
+  function claimWriter(runId) {
+    const me = runs.get(String(runId));
+    if (!me) return null;
+    const key = norm(me.root || '');
+    for (const o of runs.values()) if (o !== me && !o.endedAt && o.writer && norm(o.root || '') === key) return o.label || o.runId;
+    me.writer = true;
+    return null;
+  }
   const active = () => [...runs.values()].filter((r) => !r.endedAt).length;
   function clearFinished() { for (const [id, r] of runs) if (r.endedAt) runs.delete(id); }
   /** Tek çalıştırmanın anlık görüntüsü (geçmişe yazmak için); yoksa null. */
   const get = (runId) => { const s = snapshot().find((r) => r.runId === String(runId)); const r = runs.get(String(runId)); return s ? { ...s, steps: r ? r.tools.map((x) => ({ ...x })) : [] } : null; };
-  return { start, setStatus, step, tool, touch, holder, snapshot, active, clearFinished, get };
+  return { start, setStatus, step, tool, touch, holder, claimWriter, snapshot, active, clearFinished, get };
 }
 
 module.exports = { createBoard, MAX_LABEL, MAX_FILES, MAX_TOOLS, toolName };

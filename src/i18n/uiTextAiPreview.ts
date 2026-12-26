@@ -541,6 +541,9 @@ export const AIP_TEXT = {
   siTruncated: {
     tr: "Sınıra ulaşıldı, bazı dosyalar dışarıda.", en: "Limit reached, some files are left out.", de: "Limit erreicht, einige Dateien fehlen.", ru: "Достигнут лимит, часть файлов не вошла.", ar: "تم بلوغ الحد، وبعض الملفات خارج الفهرس.", es: "Se alcanzó el límite, algunos archivos quedan fuera.", fr: "Limite atteinte, certains fichiers sont exclus.", az: "Limitə çatıldı, bəzi fayllar kənarda qaldı.",
   },
+  abCmds: {
+    tr: "{n} komut", en: "{n} commands", de: "{n} Befehle", ru: "команд: {n}", ar: "{n} أوامر", es: "{n} comandos", fr: "{n} commandes", az: "{n} əmr",
+  },
 } satisfies Record<string, Dict>;
 
 export type AipTextKey = keyof typeof AIP_TEXT;
