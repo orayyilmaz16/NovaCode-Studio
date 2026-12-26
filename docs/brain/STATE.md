@@ -78,17 +78,17 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 554 |
-| `electron-preload.cjs` | 546 |
+| `electron-preload.cjs` | 547 |
 | `electron/ai/agent-flow.cjs` | 84 |
 | `electron/ai/agent-guard.cjs` | 172 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-pr.cjs` | 147 |
-| `electron/ai/ai-prompts.cjs` | 178 |
+| `electron/ai/ai-prompts.cjs` | 180 |
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
 | `electron/ai/ai-tools.cjs` | 272 |
-| `electron/ai/ai.cjs` | 761 |
+| `electron/ai/ai.cjs` | 776 |
 | `electron/ai/command-file.cjs` | 127 |
 | `electron/ai/completion.cjs` | 182 |
 | `electron/ai/evals.cjs` | 85 |
@@ -176,7 +176,7 @@
 |---|---|
 | `src/App.tsx` | 2006 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 1092 |
+| `src/types.ts` | 1093 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -233,6 +233,7 @@
 | `src/components/DbView.tsx` | 240 |
 | `src/components/DebugConsolePanel.tsx` | 89 |
 | `src/components/DebugPanel.tsx` | 297 |
+| `src/components/DepAuditPanel.tsx` | 49 |
 | `src/components/DiffHunks.tsx` | 453 |
 | `src/components/EditorArea.tsx` | 1050 |
 | `src/components/EditorNavHost.tsx` | 69 |
@@ -317,7 +318,7 @@
 | `src/components/ResizeHandle.tsx` | 108 |
 | `src/components/SaveAsTemplate.tsx` | 76 |
 | `src/components/SearchPanel.tsx` | 744 |
-| `src/components/SettingsPage.tsx` | 1178 |
+| `src/components/SettingsPage.tsx` | 1179 |
 | `src/components/SftpTransfers.tsx` | 128 |
 | `src/components/ShortcutSheet.tsx` | 62 |
 | `src/components/SidebarSection.tsx` | 68 |
@@ -423,6 +424,7 @@
 | `src/services/debugAi.ts` | 118 |
 | `src/services/debugEditor.ts` | 57 |
 | `src/services/debugStore.ts` | 152 |
+| `src/services/depAudit.ts` | 49 |
 | `src/services/devContainer.ts` | 134 |
 | `src/services/diagramExport.ts` | 50 |
 | `src/services/diffGutter.ts` | 82 |
@@ -623,7 +625,7 @@
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 1266 |
 | `src/i18n/uiTextAiChat.ts` | 257 |
-| `src/i18n/uiTextAiPreview.ts` | 374 |
+| `src/i18n/uiTextAiPreview.ts` | 410 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
 | `src/i18n/uiTextComp.ts` | 395 |
@@ -820,6 +822,7 @@
 | `scripts/tests/db-history.test.cjs` | 38 |
 | `scripts/tests/debug-ai.test.cjs` | 137 |
 | `scripts/tests/debug.test.cjs` | 118 |
+| `scripts/tests/dep-audit.test.cjs` | 45 |
 | `scripts/tests/deps.test.cjs` | 69 |
 | `scripts/tests/devcontainer.test.cjs` | 109 |
 | `scripts/tests/diagram-export.test.cjs` | 31 |
@@ -1067,7 +1070,7 @@
 | Grup | Kanallar |
 |---|---|
 | agent | `agent:always-on-top`, `agent:context`, `agent:github-clone`, `agent:is-open`, `agent:open`, `agent:open-recent`, `agent:pick-folder`, `agent:prewarm`, `agent:to-main` |
-| ai | `ai:actionLog`, `ai:appendLesson`, `ai:approve`, `ai:cancel`, `ai:commandDelete`, `ai:commandList`, `ai:commandWrite`, `ai:commands`, `ai:commitMessage`, `ai:commitMessageCancel`, `ai:complete`, `ai:completeCancel`, `ai:completeWarm`, `ai:evalCheck`, `ai:evalList`, `ai:explain`, `ai:explainCancel`, `ai:history`, `ai:historyClear`, `ai:historyEnable`, `ai:insight`, `ai:libraryChoose`, `ai:libraryClear`, `ai:librarySearch`, `ai:libraryStatus`, `ai:modelContext`, `ai:ollamaDelete`, `ai:ollamaList`, `ai:ollamaModels`, `ai:ollamaPull`, `ai:ollamaPullCancel`, `ai:prDraft`, `ai:prDraftCancel`, `ai:projectInstructions`, `ai:run`, `ai:runs`, `ai:runsClear`, `ai:searchExpand`, `ai:searchExpandCancel`, `ai:shellSuggest`, `ai:systemMemory`, `ai:transcribe`, `ai:whisperModels`, `ai:wsSettingsRead`, `ai:wsSettingsWrite` |
+| ai | `ai:actionLog`, `ai:appendLesson`, `ai:approve`, `ai:auditRun`, `ai:cancel`, `ai:commandDelete`, `ai:commandList`, `ai:commandWrite`, `ai:commands`, `ai:commitMessage`, `ai:commitMessageCancel`, `ai:complete`, `ai:completeCancel`, `ai:completeWarm`, `ai:evalCheck`, `ai:evalList`, `ai:explain`, `ai:explainCancel`, `ai:history`, `ai:historyClear`, `ai:historyEnable`, `ai:insight`, `ai:libraryChoose`, `ai:libraryClear`, `ai:librarySearch`, `ai:libraryStatus`, `ai:modelContext`, `ai:ollamaDelete`, `ai:ollamaList`, `ai:ollamaModels`, `ai:ollamaPull`, `ai:ollamaPullCancel`, `ai:prDraft`, `ai:prDraftCancel`, `ai:projectInstructions`, `ai:run`, `ai:runs`, `ai:runsClear`, `ai:searchExpand`, `ai:searchExpandCancel`, `ai:shellSuggest`, `ai:systemMemory`, `ai:transcribe`, `ai:whisperModels`, `ai:wsSettingsRead`, `ai:wsSettingsWrite` |
 | analytics | `analytics:mark-asked`, `analytics:payload`, `analytics:set-consent`, `analytics:status` |
 | app | `app:openLink`, `app:quit`, `app:reveal` |
 | crashlog | `crashlog:clear`, `crashlog:count`, `crashlog:text` |
@@ -1373,6 +1376,7 @@
 | [[ai-ajan-akis]] | `docs/brain/details/ai-ajan-akis.md` | Ajan akışı (7. iş yükü, 2. dilim): araç sonucu önbelleği, tek adım kipi, doğrulama kapısı, oturum izinleri |
 | [[ai-ajan-guvenligi]] | `docs/brain/details/ai-ajan-guvenligi.md` | Ajan güvenlik katmanı (7. iş yükü, 1. dilim): komut risk etiketi, kısıtlama profilleri / danış kipi, gizli bilgi bekçisi, tekrar eden hata sınırı, eylem günlüğü |
 | [[ai-ayar-onizleme-uc]] | `docs/brain/details/ai-ayar-onizleme-uc.md` | AI/ayar/önizleme üçüncü tur: oturumlar arası arama, komut yöneticisi, çalışma alanı ayarı, Ollama yöneticisi, satır satır kabul, tema yuvaları, onay penceresi, dipnot ve tablo sıralama |
+| [[ai-bagimlilik-taramasi]] | `docs/brain/details/ai-bagimlilik-taramasi.md` | Bağımlılık güvenlik taraması yorumu (G52): onaylı npm audit, yerel model planı, ajana tıklayınca devir, KVKK etkisi |
 | [[ai-baglam-anmalari]] | `docs/brain/details/ai-baglam-anmalari.md` | Sohbette @ ile bağlam anmaları (7. iş yükü G20): @diff, @errors, @selection, @klasör/ |
 | [[ai-baglam-kisaltma]] | `docs/brain/details/ai-baglam-kisaltma.md` | İsteğe bağlı otomatik bağlam kısaltma (aiCtxBudget) ayrıntıları |
 | [[ai-chat]] | `docs/brain/details/ai-chat.md` | Sohbet listesi, adlandırma, kategoriler, kişiselleştirme, akıllı başlık, geçmiş, takılma bekçisi ve AI arama ayrıntıları |

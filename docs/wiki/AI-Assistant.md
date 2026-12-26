@@ -227,3 +227,6 @@ Type `@refs` in a chat message to add where the name under your cursor (or your 
 
 ## Agent evaluations
 Settings > AI > Agent evaluations reads task definitions from `.nova/evals/*.json` in your workspace (a prompt plus checks such as file exists, file contains, file must not contain, or a command). "Send prompt" gives the task to the agent; afterwards "Verify" shows pass/fail per check. Command checks run only after you confirm and only if they are safe build/test commands. Change the model or instructions and re-run to compare.
+
+## Dependency security scan
+Settings > AI > Dependency security scan runs `npm audit` after you confirm (package names and versions go to the npm registry; your code does not), explains the findings with your local model and drafts an upgrade plan (non-breaking fixes first, breaking ones flagged). The agent only gets the upgrade if you click "Hand the upgrade to the agent", and it still asks approval for every file and command. npm projects only (needs `package-lock.json`).

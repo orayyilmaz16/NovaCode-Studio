@@ -402,6 +402,21 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
     };
     return { success: true, results: await evalMod.check(root, ev, deps, o.confirmedCommands === true) };
   });
+  // Bağımlılık taraması (G52): `npm audit --json` paket adı/sürümlerini npm kayıt sunucusuna gönderir → YALNIZ confirmed === true ile; kök ve package-lock.json şart
+  ipcMain.handle('ai:auditRun', (_e, req) => {
+    const o = req && typeof req === 'object' ? req : {};
+    if (o.confirmed !== true) return Promise.resolve({ success: false, error: 'not-confirmed' });
+    const root = getRoot();
+    if (!root) return Promise.resolve({ success: false, error: 'no-root' });
+    if (!require('fs').existsSync(require('path').join(root, 'package-lock.json'))) return Promise.resolve({ success: false, error: 'no-lock' });
+    return new Promise((resolve) => {
+      require('child_process').exec('npm audit --json', { cwd: root, timeout: 90000, maxBuffer: 4 * 1024 * 1024, windowsHide: true }, (err, stdout) => {
+        const out = String(stdout || '');
+        if (!out.trim()) return resolve({ success: false, error: err && err.killed ? 'timeout' : 'failed' });
+        resolve({ success: true, json: out.slice(0, 2 * 1024 * 1024) });
+      });
+    });
+  });
   ipcMain.handle('ai:libraryStatus', () => libStatus());
   ipcMain.handle('ai:libraryChoose', async () => {
     const w = getWindow();

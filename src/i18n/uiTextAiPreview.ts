@@ -367,6 +367,42 @@ export const AIP_TEXT = {
   evRefresh: {
     tr: "Yenile", en: "Refresh", de: "Aktualisieren", ru: "Обновить", ar: "تحديث", es: "Actualizar", fr: "Actualiser", az: "Yenilə",
   },
+  daTitle: {
+    tr: "Bağımlılık güvenlik taraması", en: "Dependency security scan", de: "Sicherheitsscan der Abhängigkeiten", ru: "Проверка безопасности зависимостей", ar: "فحص أمان التبعيات", es: "Análisis de seguridad de dependencias", fr: "Analyse de sécurité des dépendances", az: "Asılılıqların təhlükəsizlik skanı",
+  },
+  daDesc: {
+    tr: "npm audit çalıştırır, bulguları yerel modelle açıklar ve güvenli yükseltme planı çıkarır. Yükseltmeyi ajana yalnız sen tıklayınca verirsin; ajan her dosya ve komut için yine onay ister.", en: "Runs npm audit, explains the findings with the local model and drafts a safe upgrade plan. You hand the upgrade to the agent only when you click; the agent still asks for approval on every file and command.", de: "Führt npm audit aus, erklärt die Befunde mit dem lokalen Modell und erstellt einen sicheren Upgrade-Plan. Das Upgrade gibst du dem Agenten nur per Klick; der Agent fragt weiterhin bei jeder Datei und jedem Befehl nach.", ru: "Запускает npm audit, объясняет результаты локальной моделью и составляет безопасный план обновления. Обновление передаётся агенту только по вашему клику; агент по-прежнему спрашивает подтверждение для каждого файла и команды.", ar: "يشغّل npm audit ويشرح النتائج بالنموذج المحلي ويضع خطة ترقية آمنة. لا تسلّم الترقية للوكيل إلا بنقرتك؛ ويظل الوكيل يطلب الموافقة لكل ملف وأمر.", es: "Ejecuta npm audit, explica los hallazgos con el modelo local y propone un plan de actualización seguro. Solo entregas la actualización al agente si haces clic; el agente sigue pidiendo aprobación para cada archivo y comando.", fr: "Lance npm audit, explique les résultats avec le modèle local et propose un plan de mise à jour sûr. Vous ne confiez la mise à jour à l’agent que par un clic ; l’agent demande toujours l’approbation pour chaque fichier et commande.", az: "npm audit işlədir, tapıntıları yerli modellə izah edir və təhlükəsiz yeniləmə planı hazırlayır. Yeniləməni agentə yalnız kliklədikdə verirsən; agent hər fayl və əmr üçün yenə təsdiq istəyir.",
+  },
+  daRun: {
+    tr: "Taramayı çalıştır", en: "Run scan", de: "Scan starten", ru: "Запустить проверку", ar: "تشغيل الفحص", es: "Ejecutar análisis", fr: "Lancer l’analyse", az: "Skanı işlət",
+  },
+  daBusy: {
+    tr: "Taranıyor…", en: "Scanning…", de: "Wird gescannt…", ru: "Проверка…", ar: "جارٍ الفحص…", es: "Analizando…", fr: "Analyse en cours…", az: "Skan edilir…",
+  },
+  daConfirm: {
+    tr: "npm audit, paket adlarını ve sürümlerini npm kayıt sunucusuna gönderir (kodun ve dosya içeriğin gitmez; sunucu yurt dışında olabilir). Devam edilsin mi?", en: "npm audit sends package names and versions to the npm registry (your code and file contents are not sent; the server may be abroad). Continue?", de: "npm audit sendet Paketnamen und Versionen an die npm-Registry (Code und Dateiinhalte werden nicht gesendet; der Server kann im Ausland stehen). Fortfahren?", ru: "npm audit отправляет имена и версии пакетов в реестр npm (код и содержимое файлов не отправляются; сервер может находиться за рубежом). Продолжить?", ar: "يرسل npm audit أسماء الحزم وإصداراتها إلى سجل npm (لا يُرسل الكود ولا محتوى الملفات؛ وقد يكون الخادم في الخارج). المتابعة؟", es: "npm audit envía los nombres y versiones de los paquetes al registro de npm (no se envía tu código ni el contenido de archivos; el servidor puede estar en el extranjero). ¿Continuar?", fr: "npm audit envoie les noms et versions des paquets au registre npm (votre code et le contenu des fichiers ne sont pas envoyés ; le serveur peut être à l’étranger). Continuer ?", az: "npm audit paket adlarını və versiyalarını npm reyestrinə göndərir (kodun və fayl məzmunu getmir; server xaricdə ola bilər). Davam edilsin?",
+  },
+  daClean: {
+    tr: "Bilinen güvenlik açığı bulunmadı.", en: "No known vulnerabilities found.", de: "Keine bekannten Schwachstellen gefunden.", ru: "Известных уязвимостей не найдено.", ar: "لم يُعثر على ثغرات معروفة.", es: "No se encontraron vulnerabilidades conocidas.", fr: "Aucune vulnérabilité connue trouvée.", az: "Məlum zəiflik tapılmadı.",
+  },
+  daNoLock: {
+    tr: "Çalışma klasöründe package-lock.json yok.", en: "There is no package-lock.json in the workspace.", de: "Im Arbeitsordner gibt es keine package-lock.json.", ru: "В рабочей папке нет package-lock.json.", ar: "لا يوجد package-lock.json في مجلد العمل.", es: "No hay package-lock.json en la carpeta de trabajo.", fr: "Il n’y a pas de package-lock.json dans le dossier de travail.", az: "İş qovluğunda package-lock.json yoxdur.",
+  },
+  daFailed: {
+    tr: "Tarama tamamlanamadı (ağ ya da npm hatası).", en: "The scan did not complete (network or npm error).", de: "Der Scan wurde nicht abgeschlossen (Netzwerk- oder npm-Fehler).", ru: "Проверка не завершена (ошибка сети или npm).", ar: "لم يكتمل الفحص (خطأ في الشبكة أو npm).", es: "El análisis no se completó (error de red o de npm).", fr: "L’analyse n’a pas abouti (erreur réseau ou npm).", az: "Skan tamamlanmadı (şəbəkə və ya npm xətası).",
+  },
+  daNoRoot: {
+    tr: "Önce bir çalışma klasörü aç.", en: "Open a workspace folder first.", de: "Öffne zuerst einen Arbeitsordner.", ru: "Сначала откройте рабочую папку.", ar: "افتح مجلد عمل أولًا.", es: "Abre primero una carpeta de trabajo.", fr: "Ouvrez d’abord un dossier de travail.", az: "Əvvəlcə iş qovluğu aç.",
+  },
+  daCounts: {
+    tr: "Kritik {c}, yüksek {h}, orta {m}, düşük {l}", en: "Critical {c}, high {h}, moderate {m}, low {l}", de: "Kritisch {c}, hoch {h}, mittel {m}, niedrig {l}", ru: "Критических {c}, высоких {h}, средних {m}, низких {l}", ar: "حرجة {c}، عالية {h}، متوسطة {m}، منخفضة {l}", es: "Críticas {c}, altas {h}, moderadas {m}, bajas {l}", fr: "Critiques {c}, élevées {h}, modérées {m}, faibles {l}", az: "Kritik {c}, yüksək {h}, orta {m}, aşağı {l}",
+  },
+  daHandOff: {
+    tr: "Yükseltmeyi ajana ver", en: "Hand the upgrade to the agent", de: "Upgrade an den Agenten übergeben", ru: "Передать обновление агенту", ar: "تسليم الترقية للوكيل", es: "Entregar la actualización al agente", fr: "Confier la mise à jour à l’agent", az: "Yeniləməni agentə ver",
+  },
+  daNoAdvice: {
+    tr: "Yerel model açıklama üretemedi; bulgu listesi yukarıda.", en: "The local model could not write an explanation; the findings are listed above.", de: "Das lokale Modell konnte keine Erklärung erstellen; die Befunde stehen oben.", ru: "Локальная модель не смогла составить пояснение; список находок выше.", ar: "تعذّر على النموذج المحلي كتابة شرح؛ قائمة النتائج أعلاه.", es: "El modelo local no pudo redactar una explicación; los hallazgos están arriba.", fr: "Le modèle local n’a pas pu rédiger d’explication ; les résultats sont listés ci-dessus.", az: "Yerli model izah yaza bilmədi; tapıntılar yuxarıdadır.",
+  },
 } satisfies Record<string, Dict>;
 
 export type AipTextKey = keyof typeof AIP_TEXT;

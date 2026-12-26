@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: 7. iş yükü G52 (kısmi): onaylı npm audit + yerel model yükseltme planı + tıklayınca ajana devir (depAudit.ts, DepAuditPanel, ai:auditRun). Açık: pip-audit yok; geçmiş tutulmaz; ajanı kendiliğinden başlatmaz; gerçek Ollama/ajanla elle denenmedi. <!-- alan: ai-assistant -->
 - 26.12.2026: Bakım: PR #682/#683 (dependabot: osv-scanner 2.8.1, js-yaml 5.6.1) birleşti; fork PR #687 düzeltmesi aynen uygulandı; 42 birleşmiş + 6 wip yerel dal temizlendi (wip'ler archive/wip-ajan-N etiketi), eski uzak dallar silindi. Açık: @lydell/node-pty 1.2.0 yalnız beta (güncellenmedi). <!-- alan: qa-automation -->
 - 26.12.2026: 7. iş yükü dilim 58: kasa bakımı (kod değişmedi). ai-ajan-akis ve is-yuku-7-tur bölündü; 6./8./12. bölüm durumları artık is-yuku-7-tur-sohbet-git-olcum notunda işaretlenir. <!-- alan: ai-assistant -->
 - 26.12.2026: 7. iş yükü dilim 57: G76 ajan eval koşucusu (kısmi). Yeni IPC ai:evalList/evalCheck. Açık: ajan turunu kendiliğinden başlatıp beklemez; çoklu model tablo/geçmiş yok; kontrol türleri sınırlı; gerçek ajanla elle denenmedi. <!-- alan: agent-board -->
@@ -165,5 +166,4 @@ Kurallar:
 - 26.12.2026: 7. iş yükü dilim 53: kasa bakımı; git-github ve terminal notları details/ altına bölündü (kod değişmedi). Açık: ai-ajan-akis (20 KB) ve is-yuku-7-tur (24 KB) hâlâ eşik üstünde. <!-- alan: git-github -->
 - 26.12.2026: 7. iş yükü dilim 52: G9 başarısız oturumdan ders (kısmi). Yeni IPC ai:appendLesson (onay zorunlu). Açık: oturum sonunda kendiliğinden öneri yok; ~/.nova genel hafızaya ekleme yok; kopya ders denetimi yok; gerçek Ollama ile elle denenmedi. <!-- alan: ai-assistant -->
 - 26.12.2026: 7. iş yükü dilim 51: G30 ajan panosu Kanban görünümü (kısmi). Açık: 'bekleyen' sütunu yok (kuyruk yok); kartta ajan oturumuna atlama/sürükle-bırak yok; kart başına dosya listesi yok. <!-- alan: agent-board -->
-- 26.12.2026: 7. iş yükü dilim 50: G42 yanıt karşılaştırma (kısmi). Açık: 'bu modeli varsayılan yap' yok; sohbet bağlamı/akış yok; modeller sırayla çalışır; gerçek Ollama ile elle denenmedi. <!-- alan: ai-assistant -->
 <!-- durum:end -->
