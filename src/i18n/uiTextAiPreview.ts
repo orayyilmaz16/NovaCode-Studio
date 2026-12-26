@@ -607,6 +607,18 @@ export const AIP_TEXT = {
   wtFailedAct: {
     tr: "İşlem tamamlanamadı.", en: "The action did not complete.", de: "Die Aktion wurde nicht abgeschlossen.", ru: "Действие не выполнено.", ar: "لم يكتمل الإجراء.", es: "La acción no se completó.", fr: "L’action n’a pas abouti.", az: "Əməliyyat tamamlanmadı.",
   },
+  dgTitle: {
+    tr: "Alt görev devri", en: "Subtask delegation", de: "Teilaufgaben delegieren", ru: "Делегирование подзадач", ar: "تفويض المهام الفرعية", es: "Delegación de subtareas", fr: "Délégation de sous-tâches", az: "Alt tapşırıq həvaləsi",
+  },
+  dgDesc: {
+    tr: "Açıkken ajan büyük işi en çok 4 bağımsız alt göreve bölebilir; sen planı onaylarsın, her alt görev ayrı ajan oturumunda (mümkünse ayrı çalışma ağacında) koşar ve sonuçlar ana sohbette özetlenir. Eşzamanlı alt ajan sayısını sınırla: yerel modelin belleği için 2 önerilir.", en: "When on, the agent may split a big job into up to 4 independent subtasks; you approve the plan, each subtask runs in its own agent session (in a separate worktree when possible) and results are summarized in the main chat. Limit concurrent sub-agents: 2 is recommended for local model memory.", de: "Wenn aktiv, kann der Agent eine große Aufgabe in bis zu 4 unabhängige Teilaufgaben aufteilen; du genehmigst den Plan, jede läuft in einer eigenen Agentensitzung (wenn möglich in separatem Arbeitsbaum), Ergebnisse werden im Haupt-Chat zusammengefasst. Gleichzeitige Unteragenten begrenzen: 2 wird für den Speicher lokaler Modelle empfohlen.", ru: "Если включено, агент может разбить большую задачу на до 4 независимых подзадач; вы утверждаете план, каждая выполняется в отдельной сессии агента (по возможности в отдельном рабочем дереве), итоги сводятся в основном чате. Ограничьте число одновременных субагентов: для памяти локальной модели рекомендуется 2.", ar: "عند التفعيل يمكن للوكيل تقسيم عمل كبير إلى 4 مهام فرعية مستقلة كحد أقصى؛ توافق على الخطة وتعمل كل مهمة في جلسة وكيل خاصة (في شجرة عمل منفصلة إن أمكن) وتُلخَّص النتائج في المحادثة الرئيسية. حدّد عدد الوكلاء الفرعيين المتزامنين: يُنصح بـ 2 لذاكرة النموذج المحلي.", es: "Activado, el agente puede dividir un trabajo grande en hasta 4 subtareas independientes; tú apruebas el plan, cada una corre en su propia sesión de agente (en un árbol de trabajo separado si es posible) y los resultados se resumen en el chat principal. Limita los subagentes simultáneos: se recomienda 2 por la memoria del modelo local.", fr: "Activé, l’agent peut découper un gros travail en 4 sous-tâches indépendantes au plus ; vous approuvez le plan, chacune tourne dans sa propre session d’agent (dans un arbre de travail séparé si possible) et les résultats sont résumés dans le chat principal. Limitez les sous-agents simultanés : 2 est recommandé pour la mémoire du modèle local.", az: "Açıq olanda agent böyük işi ən çox 4 müstəqil alt tapşırığa böləbilər; sən planı təsdiqləyirsən, hər biri ayrıca agent sessiyasında (mümkünsə ayrıca iş ağacında) işləyir, nəticələr əsas söhbətdə yekunlaşdırılır. Eyni anda işləyən alt agentləri məhdudlaşdır: yerli modelin yaddaşı üçün 2 tövsiyə olunur.",
+  },
+  dgOff: {
+    tr: "Kapalı", en: "Off", de: "Aus", ru: "Выкл.", ar: "متوقف", es: "Desactivado", fr: "Désactivé", az: "Söndürülüb",
+  },
+  dgN: {
+    tr: "{n} eşzamanlı alt ajan", en: "{n} concurrent sub-agents", de: "{n} gleichzeitige Unteragenten", ru: "Одновременных субагентов: {n}", ar: "{n} وكلاء فرعيين متزامنين", es: "{n} subagentes simultáneos", fr: "{n} sous-agents simultanés", az: "{n} eyni vaxtlı alt agent",
+  },
 } satisfies Record<string, Dict>;
 
 export type AipTextKey = keyof typeof AIP_TEXT;

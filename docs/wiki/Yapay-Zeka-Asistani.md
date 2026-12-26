@@ -251,3 +251,6 @@ Ajan görevleri sen çalışırken arka planda sürer; Ajanlar penceresi onları
 
 ## Paralel ajan oturumları (ayrı çalışma ağacı)
 **Ayarlar > Yapay zekâ > Ayrı çalışma ağacı kullan** açıksa her ajan görevi, projenin dışında kendi git çalışma ağacında ve dalında çalışır; birden çok ajan dosyalarına dokunmadan paralel ilerler. Görev bitince farkı gösterebilir, mevcut dalına **birleştirebilir**, **birleştirmeyi geri alabilir** (yalnız sonrasında yeni commit yoksa) ya da **atabilirsin**; hepsi onay ister. Klasör güvenilir bir git deposunun kökü olmalı ve en az bir commit içermeli; kaydedilmemiş değişikliklerin ajana görünmez. Çakışmalar Git panelindeki çakışma çözücüde açılır. Hiçbir şey uzağa itilmez.
+
+## Alt görev devri
+**Ayarlar > Yapay zekâ > Alt görev devri** bölümünden aynı anda kaç alt ajan çalışabileceğini seç (varsayılan kapalı, öneri 2). Açıkken ajan büyük işi en çok 4 bağımsız alt göreve bölebilir. Önce planı onaylarsın; her alt görev kendi ajan oturumunda (klasör git deposuysa ayrı çalışma ağacında) koşar, Ajanlar panosunda "↳ başlık" olarak görünür, onay istekleri ana sohbette çıkar. Ana ajana her sonucun kısa özeti döner; değişiklikler kendiliğinden birleşmez, aynı ayar sayfasından sen birleştirirsin.

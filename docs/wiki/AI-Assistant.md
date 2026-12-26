@@ -251,3 +251,6 @@ Agent tasks keep running in the background while you work; the Agents window sho
 
 ## Parallel agent sessions (separate worktree)
 Turn on **Settings > AI > Use a separate worktree** and each agent task runs in its own git worktree and branch outside your project, so several agents can work in parallel without touching your files. When a task finishes you can show its diff, **merge** it into your current branch, **undo the merge** (only if nothing newer was committed) or **discard** it; each asks for confirmation. Your folder must be the root of a trusted git repository with at least one commit, and uncommitted changes are not visible to the agent. Conflicts open in the Git panel's conflict resolver. Nothing is pushed anywhere.
+
+## Subtask delegation
+Under **Settings > AI > Subtask delegation** choose how many sub-agents may run at once (off by default, 2 recommended). The agent can then split a big job into up to 4 independent subtasks. You approve the plan first; each subtask runs in its own agent session (in a separate worktree when the folder is a git repository), shows on the Agents board as "↳ title", and its approval requests appear in the main chat. The main agent gets a short summary of each result; the changes are never merged automatically, you merge them from the same settings page.
