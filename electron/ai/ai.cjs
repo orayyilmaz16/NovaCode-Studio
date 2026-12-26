@@ -445,6 +445,31 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
     const r = await checkpoints.apply(o.runId, o.turn, o.files, { resolve: resolveInRoot, snap: (f) => (localHistory ? localHistory.snapshot(f, undefined, 'agent').catch(() => false) : Promise.resolve(false)) });
     return { success: true, ...r };
   });
+  // Yerel anlamsal kod dizini (G18): yalnız loopback Ollama gömme uç noktası; build açık onay (confirmed) ister, arka planda çalışır, iptal edilir; kod metni önbelleğe yazılmaz
+  const sem = require('./semindex.cjs');
+  let semRun = null; // { ac, done, total, error }
+  const semBase = () => safeBase('ollama').replace(/\/v1$/, '');
+  ipcMain.handle('ai:semStatus', () => ({ ...sem.status(getRoot()), building: !!(semRun && !semRun.finished), done: semRun ? semRun.done : 0, total: semRun ? semRun.total : 0, error: semRun && semRun.finished ? semRun.error : '' }));
+  ipcMain.handle('ai:semBuild', (_e, req) => {
+    const o = req && typeof req === 'object' ? req : {};
+    if (o.confirmed !== true) return { success: false, error: 'not-confirmed' };
+    const root = getRoot();
+    if (!root) return { success: false, error: 'no-root' };
+    if (semRun && !semRun.finished) return { success: false, error: 'busy' };
+    const run = { ac: new AbortController(), done: 0, total: 0, error: '', finished: false };
+    semRun = run;
+    sem.build(root, { base: semBase(), signal: run.ac.signal, progress: (p) => { run.done = p.done; run.total = p.total; } })
+      .then((r) => { run.error = r.ok ? '' : r.error; }, () => { run.error = 'failed'; }).finally(() => { run.finished = true; });
+    return { success: true };
+  });
+  ipcMain.handle('ai:semCancel', () => { if (semRun && !semRun.finished) semRun.ac.abort(); return { success: true }; });
+  ipcMain.handle('ai:semClear', () => { if (semRun && !semRun.finished) semRun.ac.abort(); const r = getRoot(); if (r) sem.clear(r); semRun = null; return sem.status(r); });
+  ipcMain.handle('ai:semSearch', async (_e, query) => {
+    const root = getRoot();
+    if (!root || typeof query !== 'string' || !query.trim()) return { success: false, error: 'empty', hits: [] };
+    const r = await sem.query(root, query, { base: semBase(), signal: AbortSignal.timeout(30000), scrub: scrubSecrets });
+    return { success: r.ok, error: r.error, hits: r.hits };
+  });
   ipcMain.handle('ai:libraryStatus', () => libStatus());
   ipcMain.handle('ai:libraryChoose', async () => {
     const w = getWindow();

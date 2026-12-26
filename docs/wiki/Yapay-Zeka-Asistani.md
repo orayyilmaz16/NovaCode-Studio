@@ -242,3 +242,6 @@ Ajan dosya yazdıysa mesajının altında "Kontrol noktaları" bağlantısı ç�
 
 ## Yeniden düzenleme tarifleri
 Arama panelinin Değiştir alanındaki **Tarifler** listesi, arama ve değiştirme alanlarını bir tarife göre doldurur (yerleşik ya da `.nova/recipes/` içindeki kendi JSON dosyaların). Tarifin kendisi hiçbir şey uygulamaz: "Tümünü değiştir" her zamanki satır satır önizlemeyi açar ve satırları sen seçersin. `prompt` içeren tarifler (ör. `var` → `const/let`, callback → async/await) yalnız seçersen ajana gider ve ajan her dosya değişikliği için onayını ister. Örnek dosya: `{ "name": "console.log sil", "search": { "query": "console\\.log\\(.*\\);?", "replacement": "", "regex": true, "include": "src/**/*.js" } }`.
+
+## Anlamsal kod dizini
+Ayarlar > Yapay zekâ > Yerel anlamsal kod dizini, çalışma klasörünü parçalara ayırıp Ollama'daki yerel bir gömme modeliyle vektörler (ör. `ollama pull nomic-embed-text`). Sonra sohbette `@code` yaz: iletin sorgu olur ve en ilgili kod parçaları eklenir ("giriş nerede işleniyor?"). Kurma onay ister, arka planda çalışır ve iptal edilebilir. Dosya içerikleri yalnız bu bilgisayardaki Ollama'ya gider; dizin çalışma klasöründeki `.nova-cache/` içinde vektör olarak durur (kod metni yok, gizli ve ikili dosyalar hariç) ve "Dizini sil" ile silinir. Büyük değişikliklerden sonra elle güncelle.

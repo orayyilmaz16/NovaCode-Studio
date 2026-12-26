@@ -97,6 +97,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron/ai/semindex.cjs",
+   "n": 7,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron/ai/whisper.cjs",
    "n": 5,
    "sev": "düşük"

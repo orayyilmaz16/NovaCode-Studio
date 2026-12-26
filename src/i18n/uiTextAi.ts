@@ -1259,6 +1259,9 @@ export const AI_TEXT = {
   aiCtxRefsHint: {
     tr: "İmlecin altındaki adın tanımı, içe aktaranlar ve kullanımları", en: "Definition, importers and usages of the name under the cursor", de: "Definition, Importe und Verwendungen des Namens unter dem Cursor", ru: "Определение, импорты и использования имени под курсором", ar: "تعريف الاسم تحت المؤشر ومن يستورده واستخداماته", es: "Definición, importaciones y usos del nombre bajo el cursor", fr: "Définition, importations et usages du nom sous le curseur", az: "Kursorun altındakı adın tərifi, import edənlər və istifadələri",
   },
+  aiCtxCodeHint: {
+    tr: "Projede anlamsal ara (iletin sorgu olur; önce Ayarlar'dan dizin kur)", en: "Semantic search in the project (your message is the query; build the index in Settings first)", de: "Semantische Suche im Projekt (deine Nachricht ist die Anfrage; zuerst den Index in den Einstellungen erstellen)", ru: "Семантический поиск по проекту (ваше сообщение — запрос; сначала создайте индекс в настройках)", ar: "بحث دلالي في المشروع (رسالتك هي الاستعلام؛ أنشئ الفهرس من الإعدادات أولًا)", es: "Búsqueda semántica en el proyecto (tu mensaje es la consulta; crea antes el índice en Ajustes)", fr: "Recherche sémantique dans le projet (votre message est la requête ; créez d’abord l’index dans les paramètres)", az: "Layihədə semantik axtarış (mesajın sorğu olur; əvvəlcə Ayarlardan indeks qur)",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;
