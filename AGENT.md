@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: 7. iş yükü dilim 36: G21 akıllı bağlam seçici (kısmi). Açık: açık sekmeler yerine son açılanlar; yalnız göreli import; tsconfig paths ve diğer diller yok. <!-- alan: ai-assistant -->
 - 26.12.2026: 7. iş yükü dilim 35: G49 kapsam boşluğu avcısı (kısmi). Açık: raporu kendisi üretmez; yalnız lcov/istanbul; fonksiyon kapsamı yok. <!-- alan: testing -->
 - 26.12.2026: 7. iş yükü dilim 34: G56 satır geçmişi soru-cevap. Açık: commit gövdesi alınmaz; gerçek Ollama ile elle denenmedi. <!-- alan: ai-assistant -->
 - 26.12.2026: 7. iş yükü dilim 33: G23 uzun sohbet özeti. Açık: gerçek modelle elle denenmedi; JSON dışa aktarmada özet yok; art arda iki kullanıcı iletisi olabilir. <!-- alan: ai-assistant -->
@@ -169,5 +170,4 @@ Kurallar:
 - 25.12.2026: 7. iş yükü dilim 29: G33 yorumdan kod üretme. Açık: çok satırlı yorum için seçim gerekir; çevre dosya bağlamı gönderilmez. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 28: G36 belge yorumu üretici (kısmi). Açık: toplu belgesiz dışa aktarımlar listesi yok. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 27: G51 çökme günlüğü analizi. Açık: sonuç kopyalama düğmesi yok; gerçek Ollama ile elle denenmedi. <!-- alan: ai-assistant -->
-- 25.12.2026: 7. iş yükü dilim 26: G77 yerel kullanım istatistikleri. Açık: kapatma ayarı yok (yalnız sıfırla); tamamlama/ask kabulleri sayılmaz. <!-- alan: ai-assistant -->
 <!-- durum:end -->

@@ -191,3 +191,6 @@ Use the branch icon under a reply to continue from that point in a new chat whil
 
 ## Summarize trimmed messages
 With the context budget on, you can also turn on "Summarize trimmed older messages (local model)" in Settings > AI. Instead of just being dropped, the oldest messages become a short summary shown above the chat; you can edit or delete it. Off by default; it is made by your local model and never leaves your device.
+
+## Suggested files
+While you type a question with a folder open, small chips suggest related files: ones imported by the open file, ones whose name matches your question, and recently opened ones. Click a chip to add `@file` to your message; nothing is added automatically.

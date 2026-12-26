@@ -4,6 +4,7 @@ import { SpeakMsg } from './SpeakMsg';
 import { branchAt, editFromMessage, relatedBranches } from '../services/chatBranch';
 import { BranchBar } from './BranchBar';
 import { SummaryCard } from './SummaryCard';
+import { ContextChips } from './ContextChips';
 import { planSummary, summarize, withSummary } from '../services/chatSummary';
 import { trackApproval, trackRun } from '../services/usageStats';
 import { bookmarkList, toggleBookmark } from '../services/chatBookmarks';
@@ -1174,6 +1175,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
               ))}
             </div>
           )}
+          <ContextChips input={input} rootPath={rootPath} hasWorkspace={hasWorkspace} activeFile={activeFile} onAdd={(next) => { setInput(next); taRef.current?.focus(); }} />
           <textarea
             ref={taRef}
             value={input}

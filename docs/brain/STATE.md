@@ -178,7 +178,7 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1234 |
+| `src/components/AIAssistant.tsx` | 1236 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActionLog.tsx` | 42 |
 | `src/components/ActivityBar.tsx` | 86 |
@@ -218,6 +218,7 @@
 | `src/components/ConnectorsHost.tsx` | 15 |
 | `src/components/ConnectorsIcon.tsx` | 15 |
 | `src/components/ConnectorsWindow.tsx` | 396 |
+| `src/components/ContextChips.tsx` | 38 |
 | `src/components/CoverageGaps.tsx` | 38 |
 | `src/components/CpuProfileView.tsx` | 49 |
 | `src/components/CsvView.tsx` | 146 |
@@ -394,6 +395,7 @@
 | `src/services/contextMentions.ts` | 74 |
 | `src/services/contextMeter.ts` | 40 |
 | `src/services/contextSets.ts` | 44 |
+| `src/services/contextSuggest.ts` | 57 |
 | `src/services/coverageGaps.ts` | 78 |
 | `src/services/cpuProfile.ts` | 84 |
 | `src/services/crashAsk.ts` | 36 |
@@ -598,7 +600,7 @@
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 1206 |
-| `src/i18n/uiTextAiChat.ts` | 245 |
+| `src/i18n/uiTextAiChat.ts` | 257 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
@@ -780,6 +782,7 @@
 | `scripts/tests/context-mentions.test.cjs` | 67 |
 | `scripts/tests/context-meter.test.cjs` | 51 |
 | `scripts/tests/context-sets.test.cjs` | 44 |
+| `scripts/tests/context-suggest.test.cjs` | 38 |
 | `scripts/tests/coverage-gaps.test.cjs` | 44 |
 | `scripts/tests/cpu-profile.test.cjs` | 56 |
 | `scripts/tests/crash-ask.test.cjs` | 41 |
