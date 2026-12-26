@@ -89,8 +89,8 @@
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
-| `electron/ai/ai-tools.cjs` | 278 |
-| `electron/ai/ai.cjs` | 934 |
+| `electron/ai/ai-tools.cjs` | 297 |
+| `electron/ai/ai.cjs` | 935 |
 | `electron/ai/checkpoints.cjs` | 120 |
 | `electron/ai/command-file.cjs` | 127 |
 | `electron/ai/completion.cjs` | 182 |
@@ -111,7 +111,7 @@
 | `electron/app/crashlog.cjs` | 111 |
 | `electron/app/perf.cjs` | 136 |
 | `electron/app/update.cjs` | 202 |
-| `electron/dev/debug.cjs` | 250 |
+| `electron/dev/debug.cjs` | 310 |
 | `electron/dev/http-client.cjs` | 93 |
 | `electron/dev/lsp-edit.cjs` | 54 |
 | `electron/dev/lsp.cjs` | 310 |
@@ -432,7 +432,7 @@
 | `src/services/csvExport.ts` | 29 |
 | `src/services/csvGrid.ts` | 96 |
 | `src/services/cursorStore.ts` | 15 |
-| `src/services/customizations.ts` | 210 |
+| `src/services/customizations.ts` | 211 |
 | `src/services/dbBrowse.ts` | 70 |
 | `src/services/dbHistory.ts` | 24 |
 | `src/services/debugAi.ts` | 118 |
@@ -646,7 +646,7 @@
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
 | `src/i18n/uiTextComp.ts` | 395 |
 | `src/i18n/uiTextConnectors.ts` | 248 |
-| `src/i18n/uiTextCustom.ts` | 134 |
+| `src/i18n/uiTextCustom.ts` | 137 |
 | `src/i18n/uiTextDataTools.ts` | 65 |
 | `src/i18n/uiTextDb.ts` | 59 |
 | `src/i18n/uiTextDev.ts` | 724 |
@@ -765,6 +765,7 @@
 | `scripts/tests/accept-review.test.cjs` | 30 |
 | `scripts/tests/agent-board.test.cjs` | 81 |
 | `scripts/tests/agent-container.test.cjs` | 60 |
+| `scripts/tests/agent-debug.test.cjs` | 81 |
 | `scripts/tests/agent-delegate.test.cjs` | 83 |
 | `scripts/tests/agent-flow.test.cjs` | 128 |
 | `scripts/tests/agent-guard.test.cjs` | 116 |

@@ -294,6 +294,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
       ctx.mcp = getMcp ? getMcp() : null;
       ctx.extTools = extTools;
       ctx.signal = run.abort.signal;
+      ctx.debugInspect = agent ? (o) => require('../dev/debug.cjs').agentInspect(o) : null; // salt okunur ajan hata ayıklaması (G50)
       ctx.container = agent && containers && !wtEntry ? await containers.forRoot(root) : null; // yalnız ana klasörde (worktree'de kapsayıcı bağlı değil)
       const delegateOn = agent && !sub && Math.round(Number(req.delegateMax)) >= 1 && ctx.profile.mode === 'full';
       const subIds = new Set();

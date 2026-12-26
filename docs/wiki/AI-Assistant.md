@@ -263,3 +263,6 @@ Under **Settings > AI > Agent commands in a dev container**, start a local Docke
 
 ## No-network mode (partial)
 **Settings > AI > No-network mode** (off by default) gives the agent's commands proxy and offline environment variables (npm, pip, cargo, go, git) and makes network commands ask for approval with a warning. **It is not full isolation**: a program that ignores these variables can still reach the network. For real isolation start the dev container with "disable network".
+
+## Agent debugging (read-only)
+In agent mode the AI can ask to run a Node/JS file with up to 5 breakpoints (`debug_inspect`). **Every call needs your approval.** At the first stop it reads the call stack, local variables and watch expressions, then closes the session: no stepping and no writes (watch expressions that would change something are rejected). Variables with secret-looking names are hidden. It will not start while your own debug session is open.

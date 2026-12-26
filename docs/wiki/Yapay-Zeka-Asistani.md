@@ -263,3 +263,6 @@ Ajan görevleri sen çalışırken arka planda sürer; Ajanlar penceresi onları
 
 ## Ağ yok kipi (kısmi)
 **Ayarlar > Yapay zekâ > Ağ yok kipi** (varsayılan kapalı) ajan komutlarına proxy ve çevrimdışı ortam değişkenleri (npm, pip, cargo, go, git) koyar ve ağ komutlarını uyarıyla onaya düşürür. **Tam yalıtım değildir**: bu değişkenlere uymayan bir program yine ağa çıkabilir. Gerçek yalıtım için geliştirme kapsayıcısını "ağı kapat" ile başlat.
+
+## Ajanla hata ayıklama (salt okunur)
+Ajan kipinde yapay zekâ, bir Node/JS dosyasını en çok 5 kesme noktasıyla çalıştırmayı isteyebilir (`debug_inspect`). **Her çağrı onayına tabidir.** İlk durakta çağrı yığınını, yerel değişkenleri ve izleme ifadelerini okur, sonra oturumu kapatır: adım atma ve yazma yoktur (bir şeyi değiştirecek izleme ifadeleri reddedilir). Gizli görünen adlı değişkenlerin değeri gizlenir. Kendi hata ayıklama oturumun açıkken başlamaz.

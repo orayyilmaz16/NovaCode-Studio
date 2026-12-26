@@ -4,7 +4,7 @@ purpose: Hata ayıklayıcı (Node/JavaScript): kesme noktası, adım adım, değ
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, settings]
 writes: [CHANGELOG, DECISIONS, testing]
 watches: [electron/dev/, src/services/debugStore.ts, src/components/DebugConsolePanel.tsx, src/components/DebugPanel.tsx, src/services/debugAi.ts, src/services/debugEditor.ts]
-enforcedBy: [scripts/tests/debug.test.cjs, scripts/tests/debug-ai.test.cjs]
+enforcedBy: [scripts/tests/agent-debug.test.cjs, scripts/tests/debug.test.cjs, scripts/tests/debug-ai.test.cjs]
 triggers: ["debug", "hata ayıklama", "kesme noktası", "breakpoint", "F5", "inspector"]
 type: aksiyon
 ---
@@ -54,10 +54,18 @@ Güvenilmeyen klasörde `dbg:start` hiç başlamaz; hata ayıklama konsoluna `tr
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[i18n]] · [[settings]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
-- **Denetleyen testler:** `debug.test.cjs`, `debug-ai.test.cjs`
+- **Denetleyen testler:** `agent-debug.test.cjs`, `debug.test.cjs`, `debug-ai.test.cjs`
 - **İzlediği kod:** `electron/dev/`, `src/services/debugStore.ts`, `src/components/DebugConsolePanel.tsx`, `src/components/DebugPanel.tsx`, `src/services/debugAi.ts`, `src/services/debugEditor.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[editor-tools]] (kod ×1) · [[http-client]] (kod ×1) · [[notebook]] (kod ×1)
+- **Açık işler:** [[20261226-171353-is-yuku-7-dilim-72-0525|26.12.2026 · is-yuku-7-dilim-72]]: yalnız Node/JS; koşullu kesme noktası/adım yok; gerçek ajanla elle denenmedi.
 - **İlgili kararlar (tahmini):** [[karar-2026-12#04.12.2026 — Hata ayıklama YZ açıklaması yalnız yerel model|04.12.2026 — Hata ayıklama YZ açıklaması yalnız yerel m…]] · [[karar-2026-11#12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)|12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)]]
 - **Son sürümler (tahmini):** [[v1.18.0]] · [[v1.10.1]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Hata ayıklayıcıyla ajan (G50)
+- Ajan `debug_inspect` aracını görür (`electron/ai/ai-tools.cjs`; ana süreç `debug.cjs` `agentInspect`; yeni IPC kanalı yok): `file` + ≤5 kesme noktası satırı + ≤8 izleme ifadesi. Dosya **her çağrıda kullanıcı onayıyla** (risk `exec`) kesme noktalarıyla çalıştırılır, ilk durakta çağrı yığını (≤8) + yerel/kapsam değişkenleri (≤80) + izleme okunur, oturum kapatılır. Adım atma, değişken yazma yok.
+- **Salt okunur garanti:** izleme ifadeleri V8 `throwOnSideEffect: true` ile çalışır (atama/çağrı yan etkisi reddedilir; test kanıtlı). Gizli görünen ad (token/secret/password/key/auth/cookie…) → değer `‹gizli›`; sonuç ayrıca `scrubSecrets`'ten geçer. Yalnız tam profilde ve komut çalıştırma açıkken; güvenilmeyen klasörde başlamaz; ortam `safeEnv` izin listesi (+ ağ yok kipinde `NO_NET_ENV`).
+- Kullanıcının kendi hata ayıklama oturumu açıksa ajan girmez (`busy`); ajan oturumu süresince olaylar arayüze gitmez, kullanıcının kesme noktaları korunup geri yüklenir. Zaman aşımı 3–60 sn (varsayılan 20), sonunda süreç ağacı sonlandırılır. Kesme noktasına ulaşılmazsa program çıktısı (son 4000 karakter) döner.
+- Sınır: yalnız Node/JS; koşullu kesme noktası ve adım yok; kapsayıcı açıkken bile ana makinede çalışır (onay metni belirtir). Test: `agent-debug.test.cjs` (gerçek Node oturumu).
+

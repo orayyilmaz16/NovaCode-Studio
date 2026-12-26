@@ -127,6 +127,9 @@ export const CUSTOM_TEXT = {
   czTlRun: {
     tr: "Kabuk komutu çalıştırır", en: "Runs a shell command", de: "Führt einen Shell-Befehl aus", ru: "Выполняет команду оболочки", ar: "ينفذ أمر طرفية", es: "Ejecuta un comando de shell", fr: "Exécute une commande shell", az: "Terminal əmri icra edir",
   },
+  czTlDebug: {
+    tr: "Salt okunur hata ayıklama: kesme noktasında yığın ve değişkenleri okur", en: "Read-only debugging: reads the stack and variables at a breakpoint", de: "Schreibgeschütztes Debugging: liest Stack und Variablen an einem Haltepunkt", ru: "Отладка только для чтения: читает стек и переменные на точке останова", ar: "تصحيح للقراءة فقط: يقرأ المكدس والمتغيرات عند نقطة توقف", es: "Depuración de solo lectura: lee la pila y las variables en un punto de interrupción", fr: "Débogage en lecture seule : lit la pile et les variables à un point d’arrêt", az: "Yalnız oxunan sazlama: dayanma nöqtəsində stek və dəyişənləri oxuyur",
+  },
 } satisfies Record<string, Dict>;
 
 export type CustomTextKey = keyof typeof CUSTOM_TEXT;
