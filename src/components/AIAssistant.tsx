@@ -3,6 +3,8 @@ import { announce } from '../services/announcer';
 import { SpeakMsg } from './SpeakMsg';
 import { branchAt, editFromMessage, relatedBranches } from '../services/chatBranch';
 import { BranchBar } from './BranchBar';
+import { SummaryCard } from './SummaryCard';
+import { planSummary, summarize, withSummary } from '../services/chatSummary';
 import { trackApproval, trackRun } from '../services/usageStats';
 import { bookmarkList, toggleBookmark } from '../services/chatBookmarks';
 import { ChatBookmarks } from './ChatBookmarks';
@@ -234,7 +236,7 @@ const AgentSummary: React.FC<{ tools: ToolCard[]; rootPath?: string | null; onOp
 
 // ---------- Ana bileşen ----------
 // Panel yalnız bu ayarlar değişince çizilir (P-13); değerler anlık görüntüdür, yalnız bu anahtarlar güvenilirdir.
-const AI_PANEL_KEYS: readonly string[] = ['aiAgentAutonomy', 'aiAgentIncludeContext', 'aiAgentInstructions', 'aiAgentMaxSteps', 'aiAgentMaxTokens', 'aiAgentProfile', 'aiAgentProfileDir', 'aiAgentMaxRepeat', 'aiAgentStepMode', 'aiAgentVerify', 'aiAgentModel', 'aiAgentThinking', 'aiAllowCommands', 'aiAskInstructions', 'aiAskModel', 'aiAskThinking', 'aiDefaultMode', 'aiDictationAutoSend', 'aiDictationLang', 'aiDictationModel', 'aiIncludeContext', 'aiMaxTokens', 'aiCtxBudget', 'aiPersonaStyle', 'aiPersonaTone', 'aiPersonaLevel', 'aiPersonaProfile', 'aiPersonaLangNotes', 'aiSmartInsight', 'aiContextPreview'];
+const AI_PANEL_KEYS: readonly string[] = ['aiAgentAutonomy', 'aiCtxSummary', 'aiAgentIncludeContext', 'aiAgentInstructions', 'aiAgentMaxSteps', 'aiAgentMaxTokens', 'aiAgentProfile', 'aiAgentProfileDir', 'aiAgentMaxRepeat', 'aiAgentStepMode', 'aiAgentVerify', 'aiAgentModel', 'aiAgentThinking', 'aiAllowCommands', 'aiAskInstructions', 'aiAskModel', 'aiAskThinking', 'aiDefaultMode', 'aiDictationAutoSend', 'aiDictationLang', 'aiDictationModel', 'aiIncludeContext', 'aiMaxTokens', 'aiCtxBudget', 'aiPersonaStyle', 'aiPersonaTone', 'aiPersonaLevel', 'aiPersonaProfile', 'aiPersonaLangNotes', 'aiSmartInsight', 'aiContextPreview'];
 const pickSettings = (v: SettingsValues) => v;
 
 export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspace, rootPath, onOpenFile, onOpenSettings, preferAgent, llm, onPickFolder, onOpenRecent, onOpenRemote, onOpenWsl, onOpenRepo, onConnectGithub }) => {
@@ -780,15 +782,27 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
 
     const trimmed = trimHistory(history.filter((m) => m.text), Number(values.aiCtxBudget) || 0);
     if (trimmed.dropped) announce(t('aiCtxTrimmed').replace('{n}', String(trimmed.dropped)));
+    // Uzun sohbet özeti (G23, isteğe bağlı): atılan eski iletiler yerel modelle özetlenir; başarısızsa düz kırpma sürer
+    let sumUsed = null as AiSession['summary'] | null;
+    if (values.aiCtxSummary && trimmed.dropped) {
+      const droppedMsgs = history.filter((m) => m.text).slice(0, trimmed.dropped);
+      const plan = planSummary(session.summary, droppedMsgs);
+      sumUsed = plan.prev;
+      if (!plan.reuse) {
+        announce(t('aiSumBusy'));
+        const ns = await summarize(plan.fresh, plan.prev);
+        if (ns) { sumUsed = ns; setSessions((all) => all.map((s) => (s.id === session.id ? { ...s, summary: ns } : s))); }
+      }
+    }
     const extraCtx = await gatherCtx(raw);
-    const messages = trimmed.messages.map((m, i, arr) => {
+    const messages = withSummary(trimmed.messages.map((m, i, arr) => {
       const last = i === arr.length - 1;
       return {
         role: m.role,
         text: last ? buildContext() + extraCtx + mentionHint(raw, pickItems) + text : stripThink(m.text), // eski düşünme izleri bağlamı şişirmesin
         ...(last && sent.length ? { images: sent.map(({ mediaType, data }) => ({ mediaType, data })) } : {})
       };
-    });
+    }), sumUsed, t('aiSumLabel'));
 
     const res = await api.run({
       runId, provider: 'ollama', model,
@@ -968,6 +982,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         </div>
       </div>
 
+      {session?.summary && <SummaryCard summary={session.summary} onChange={(text) => setSessions((all) => all.map((s) => (s.id === session.id && s.summary ? { ...s, summary: { ...s.summary, text, edited: true } } : s)))} onClear={() => setSessions((all) => all.map((s) => (s.id === session.id ? { ...s, summary: undefined } : s)))} />}
       {session && <BranchBar items={relatedBranches(sessions, session)} activeId={session.id} onPick={(id) => { if (!busy) setActiveId(id); }} />}
 
       {/* Uyarılar */}

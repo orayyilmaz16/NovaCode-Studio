@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261226-045824-is-yuku-7-dilim-33-798b|26.12.2026 · is-yuku-7-dilim-33]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261225-202955-is-yuku-7-dilim-32-7a58|25.12.2026 · is-yuku-7-dilim-32]] → [[data-viewers]]
 - [[20261225-202216-is-yuku-7-dilim-31-32e4|25.12.2026 · is-yuku-7-dilim-31]] → [[versioning]]
 - [[20261225-201315-is-yuku-7-dilim-30-c964|25.12.2026 · is-yuku-7-dilim-30]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261224-060812-ai-ayar-onizleme-ucuncu-tur-f687|24.12.2026 · ai-ayar-onizleme-ucuncu-tur]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261224-060525-uzak-klasor-surdur-gorsel-3fdc|24.12.2026 · uzak-klasor-surdur-gorsel]] → [[remote-ssh]]
 - [[20261224-055221-goruntuleyici-araclari-4-e32c|24.12.2026 · goruntuleyici-araclari-4]] → [[data-viewers]]
-- [[20261224-055142-editor-gezgin-dorduncu-tur-63ab|24.12.2026 · editor-gezgin-dorduncu-tur]] → [[editor-tools]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

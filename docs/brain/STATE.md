@@ -83,7 +83,7 @@
 | `electron/ai/agent-guard.cjs` | 172 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-pr.cjs` | 147 |
-| `electron/ai/ai-prompts.cjs` | 165 |
+| `electron/ai/ai-prompts.cjs` | 167 |
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
@@ -178,7 +178,7 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1219 |
+| `src/components/AIAssistant.tsx` | 1234 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActionLog.tsx` | 42 |
 | `src/components/ActivityBar.tsx` | 86 |
@@ -315,6 +315,7 @@
 | `src/components/SplashScreen.tsx` | 56 |
 | `src/components/StatusCursor.tsx` | 203 |
 | `src/components/StatusIndent.tsx` | 48 |
+| `src/components/SummaryCard.tsx` | 25 |
 | `src/components/TabContextMenu.tsx` | 57 |
 | `src/components/TabSetsDialog.tsx` | 119 |
 | `src/components/TaskPicker.tsx` | 96 |
@@ -351,7 +352,7 @@
 | `src/services/agentTimeline.ts` | 44 |
 | `src/services/agentTouched.ts` | 36 |
 | `src/services/aiBridge.ts` | 13 |
-| `src/services/aiClient.ts` | 281 |
+| `src/services/aiClient.ts` | 284 |
 | `src/services/aiCommitButton.ts` | 61 |
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/aiContext.ts` | 37 |
@@ -372,6 +373,7 @@
 | `src/services/chatBranch.ts` | 42 |
 | `src/services/chatPrefs.ts` | 59 |
 | `src/services/chatSearch.ts` | 122 |
+| `src/services/chatSummary.ts` | 54 |
 | `src/services/chatTransfer.ts` | 43 |
 | `src/services/chatUsage.ts` | 23 |
 | `src/services/codeAsk.ts` | 36 |
@@ -592,8 +594,8 @@
 | `src/i18n/uiText.ts` | 1008 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 1188 |
-| `src/i18n/uiTextAiChat.ts` | 227 |
+| `src/i18n/uiTextAi.ts` | 1194 |
+| `src/i18n/uiTextAiChat.ts` | 245 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
@@ -757,6 +759,7 @@
 | `scripts/tests/chat-dal.test.cjs` | 34 |
 | `scripts/tests/chat-find.test.cjs` | 55 |
 | `scripts/tests/chat-session-search.test.cjs` | 52 |
+| `scripts/tests/chat-summary.test.cjs` | 51 |
 | `scripts/tests/chat-transfer.test.cjs` | 46 |
 | `scripts/tests/chat-usage.test.cjs` | 25 |
 | `scripts/tests/check-links.test.cjs` | 100 |
@@ -1054,10 +1057,10 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1895 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1897 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
-156 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
+157 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
 
 | Kategori | Kimlik | Ad (tr) | Tür | Varsayılan | Aralık / seçenekler |
 |---|---|---|---|---|---|
@@ -1189,6 +1192,7 @@
 | Yapay Zekâ | `aiContextPreview` | Gönderilecek bağlamı göster | toggle | `true` |  |
 | Yapay Zekâ | `aiAskThinking` | Sohbet: düşünme seviyesi | select | `"balanced"` | fast, balanced, deep |
 | Yapay Zekâ | `aiCtxBudget` | Uzun sohbeti otomatik kısalt (bağlam bütçesi) | select | `0` | 0, 4096, 8192, 16384, 32768 |
+| Yapay Zekâ | `aiCtxSummary` | Atılan eski iletileri özetle (yerel model) | toggle | `false` |  |
 | Yapay Zekâ | `aiMaxTokens` | En çok yanıt uzunluğu (token) | slider | `4096` | 1024–16000 |
 | Yapay Zekâ | `aiIncludeContext` | Açık dosyayı bağlam olarak gönder | toggle | `true` |  |
 | Yapay Zekâ | `aiAskInstructions` | Sohbet: özel yönerge | text | `""` | ≤600 karakter |

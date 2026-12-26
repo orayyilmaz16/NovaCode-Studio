@@ -188,3 +188,6 @@ Ayarlar > Hakkında > Çökme günlüğü bölümünde "Yapay zekâ ile analiz e
 
 ## Sohbet dalları
 Yanıtın altındaki dal simgesiyle o noktadan yeni bir sohbette devam edersin; asıl sohbet olduğu gibi kalır. İlişkili sohbetler konuşmanın üstünde sekme olarak görünür (Ana sohbet, Dal 1, ...).
+
+## Atılan iletileri özetle
+Bağlam bütçesi açıkken Ayarlar > Yapay zekâ'dan "Atılan eski iletileri özetle (yerel model)"i de açabilirsin. En eski iletiler yalnızca atılmak yerine sohbetin üstünde görünen kısa bir özete dönüşür; düzenleyebilir ya da silebilirsin. Varsayılan kapalı; yerel modelinle üretilir, cihazdan çıkmaz.

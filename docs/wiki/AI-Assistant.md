@@ -188,3 +188,6 @@ In Settings > About > Crash log, "Analyze with AI (local)" asks your local model
 
 ## Chat branches
 Use the branch icon under a reply to continue from that point in a new chat while the original stays untouched. Related chats appear as tabs above the conversation (Main chat, Branch 1, ...).
+
+## Summarize trimmed messages
+With the context budget on, you can also turn on "Summarize trimmed older messages (local model)" in Settings > AI. Instead of just being dropped, the oldest messages become a short summary shown above the chat; you can edit or delete it. Off by default; it is made by your local model and never leaves your device.
