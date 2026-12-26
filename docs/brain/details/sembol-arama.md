@@ -20,3 +20,6 @@ KVKK/güvenlik: yerel, ağ/model yok; yeni IPC yok; sonuç düz metin. Açık: *
 - **Kardeş notlar:** [[gorev-gecmisi]] · [[search-akilli-ai-gecmis]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Sohbette sembol bağlamı: @refs (G19)
+Sohbette `@refs` yazınca (seçicide de çıkar; çalışma klasörü gerekir) seçimin ya da imlecin altındaki ad (`pickSymbol`; geçerli ad değilse hiçbir şey eklenmez) için `search:text` ile **tam sözcük, düz metin** (regex değil) arama yapılır (`src/services/symbolRefs.ts`, `SYM_INCLUDE` uzantıları). İsabetler `classifyRefs` ile **Tanım** (`parseSymbolLine` adı eşleşen), **İçe aktaranlar** (import/require/from/use/#include; dosya sayısı + ilk 12 dosya) ve **Kullanımlar** (ilk 25 satır, satır ≤140 karakter) olarak biçimlenir; `formatCtxBlock` ile sır maskelenir ve 6000 karaktere kısaltılır, yalnız yerel modele gider. Metin tabanlıdır (LSP/Monaco TS hizmeti yok): yorum/dize içindeki eşleşmeler ve aynı adlı başka sembol ayıklanmaz. Açık: 'çağırdıkları' (callees) yok; dil sunucusu doğruluğu yok; ad çakışmasında ayrım yok. Test: `symbol-refs.test.cjs`.

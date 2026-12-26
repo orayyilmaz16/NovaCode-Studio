@@ -180,7 +180,7 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1250 |
+| `src/components/AIAssistant.tsx` | 1252 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActionLog.tsx` | 42 |
 | `src/components/ActivityBar.tsx` | 86 |
@@ -427,7 +427,7 @@
 | `src/services/diffHunksActions.ts` | 38 |
 | `src/services/diffLinePick.ts` | 88 |
 | `src/services/dirtyState.ts` | 31 |
-| `src/services/editorBridge.ts` | 361 |
+| `src/services/editorBridge.ts` | 370 |
 | `src/services/editorTheme.ts` | 130 |
 | `src/services/editorToolCommands.ts` | 25 |
 | `src/services/envMask.ts` | 54 |
@@ -540,6 +540,7 @@
 | `src/services/speak.ts` | 53 |
 | `src/services/splitLayout.ts` | 135 |
 | `src/services/sshReconnect.ts` | 35 |
+| `src/services/symbolRefs.ts` | 55 |
 | `src/services/symbolSearch.ts` | 54 |
 | `src/services/tabMenu.ts` | 27 |
 | `src/services/tabSets.ts` | 130 |
@@ -618,7 +619,7 @@
 | `src/i18n/uiText.ts` | 1011 |
 | `src/i18n/uiTextAgentBoard.ts` | 104 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 1263 |
+| `src/i18n/uiTextAi.ts` | 1266 |
 | `src/i18n/uiTextAiChat.ts` | 257 |
 | `src/i18n/uiTextAiPreview.ts` | 335 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
@@ -895,7 +896,7 @@
 | `scripts/tests/keybindings.test.cjs` | 154 |
 | `scripts/tests/layout-menu.test.cjs` | 76 |
 | `scripts/tests/lessons.test.cjs` | 62 |
-| `scripts/tests/library.test.cjs` | 47 |
+| `scripts/tests/library.test.cjs` | 48 |
 | `scripts/tests/line-why.test.cjs` | 49 |
 | `scripts/tests/location-picker.test.cjs` | 63 |
 | `scripts/tests/lsp-rename.test.cjs` | 53 |
@@ -999,6 +1000,7 @@
 | `scripts/tests/ssh-xfer-ui.test.cjs` | 52 |
 | `scripts/tests/ssh.test.cjs` | 108 |
 | `scripts/tests/stored-number.test.cjs` | 47 |
+| `scripts/tests/symbol-refs.test.cjs` | 42 |
 | `scripts/tests/symbol-search.test.cjs` | 53 |
 | `scripts/tests/sync-main.test.cjs` | 135 |
 | `scripts/tests/sync.test.cjs` | 58 |
@@ -1101,7 +1103,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1959 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1960 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 158 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

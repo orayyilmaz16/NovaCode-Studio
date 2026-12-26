@@ -97,6 +97,15 @@ export function releaseActiveEditor(ed: unknown) {
   if (editor === (ed as Ed)) { editor = null; bindScroll(); }
 }
 
+/** İmlecin altındaki sözcük (seçim yoksa); yoksa boş. */
+export function getWordAtCursor(): string {
+  try {
+    const pos = editor?.getPosition(); const m = editor?.getModel();
+    const w = pos && m ? m.getWordAtPosition?.(pos) : null;
+    return pos && m && w ? m.getValueInRange({ startLineNumber: pos.lineNumber, startColumn: w.startColumn, endLineNumber: pos.lineNumber, endColumn: w.endColumn }).slice(0, 80) : '';
+  } catch { return ''; }
+}
+
 export function getSelectedText(): string {
   try {
     const sel = editor?.getSelection();

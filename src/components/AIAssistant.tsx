@@ -6,6 +6,7 @@ import { branchAt, editFromMessage, relatedBranches } from '../services/chatBran
 import { BranchBar } from './BranchBar';
 import { SummaryCard } from './SummaryCard';
 import { LessonCard } from './LessonCard';
+import { gatherRefs } from '../services/symbolRefs';
 import { hasFailureSignal } from '../services/lessons';
 import { ContextChips } from './ContextChips';
 import { planSummary, summarize, withSummary } from '../services/chatSummary';
@@ -34,7 +35,7 @@ import { AgentHeroDiagram } from './AgentHeroDiagram';
 import '../i18n/uiTextAi'; // AI metinleri (gecikmeli yüklenen ek sözlük)
 import { useSettingsActions, useSettingsSlice } from '../services/SettingsContext';
 import type { SettingsValues } from '../services/settings';
-import { getSelectedText, replaceSelection } from '../services/editorBridge';
+import { getSelectedText, getWordAtCursor, replaceSelection } from '../services/editorBridge';
 import { pickLangNote } from '../services/personaLang';
 import { useDictation } from '../services/useDictation';
 import { useGithubAuth } from '../services/useGithubAuth';
@@ -701,6 +702,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       if (id === 'diff' && rootPath) { const r = await window.electronAPI?.gitDiffText?.(rootPath).catch(() => null); body = r && r.success ? r.text : ''; }
       else if (id === 'errors') body = problemsText(getProblems().items, rootPath ?? undefined);
       else if (id === 'selection') body = getSelectedText();
+      else if (id === 'refs') body = await gatherRefs(getSelectedText(), getWordAtCursor()); // G19: tanım, içe aktaranlar, kullanımlar (metin tabanlı)
       else if (id === 'library') { // G25: kullanıcının yerel referans kitaplığında ara (iletinin kendisi sorgu); yalnız yerel dosyalar
         const q = raw.replace(/(^|\s)@\w+/g, ' ').trim();
         const r = q ? await window.electronAPI?.ai?.librarySearch?.(q).catch(() => null) : null;

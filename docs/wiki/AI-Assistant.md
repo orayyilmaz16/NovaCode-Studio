@@ -221,3 +221,6 @@ When a chat or agent session had errors, "Learn from this session" appears above
 
 ## Reference library
 Settings > AI > Reference library lets you pick your own folder of documents (md, txt, html). Type `@library` in a chat message and your message is searched in those files by keyword; the best passages are added for the local model. Nothing is downloaded from the internet, the index lives only in memory, and only the folder path is stored.
+
+## Symbol context: @refs
+Type `@refs` in a chat message to add where the name under your cursor (or your selection) is defined, which files import it and where it is used. It is a text search over your workspace (not a language server), is masked for secrets and goes only to the local model.

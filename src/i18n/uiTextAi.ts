@@ -1256,6 +1256,9 @@ export const AI_TEXT = {
   aiCtxLibraryHint: {
     tr: "Referans kitaplıkta ara (iletin sorgu olur)", en: "Search the reference library (your message is the query)", de: "Referenzbibliothek durchsuchen (deine Nachricht ist die Suche)", ru: "Поиск в справочной библиотеке (сообщение — запрос)", ar: "البحث في المكتبة المرجعية (رسالتك هي الاستعلام)", es: "Buscar en la biblioteca de referencia (tu mensaje es la consulta)", fr: "Chercher dans la bibliothèque de référence (votre message sert de requête)", az: "İstinad kitabxanasında axtar (mesajın sorğu olur)",
   },
+  aiCtxRefsHint: {
+    tr: "İmlecin altındaki adın tanımı, içe aktaranlar ve kullanımları", en: "Definition, importers and usages of the name under the cursor", de: "Definition, Importe und Verwendungen des Namens unter dem Cursor", ru: "Определение, импорты и использования имени под курсором", ar: "تعريف الاسم تحت المؤشر ومن يستورده واستخداماته", es: "Definición, importaciones y usos del nombre bajo el cursor", fr: "Définition, importations et usages du nom sous le curseur", az: "Kursorun altındakı adın tərifi, import edənlər və istifadələri",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;
