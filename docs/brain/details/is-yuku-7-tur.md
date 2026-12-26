@@ -90,7 +90,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 - [x] **G72 · Komut çıktısı özetleyici (S):** uzun terminal bloğunu (derleme/test günlüğü) "özetle / hataları ayıkla" ile kısaltır. *Risk düşük.*
 - [x] **G73 (kısmi) · Ortam değişkenleri ve gizli değer yöneticisi (M):** `.env` dosyaları için maskeli görünüm, ajanın göremeyeceği "gizli" etiketi, terminale yalnız seçili değişkenleri verme; değerler hiçbir zaman sohbete/günlüğe girmez. KVKK/güvenlik. *Risk orta.*
 - [x] **G74 (kısmi) · Görev çalıştırıcı geçmişi (S):** son çalıştırılan görevler, çıkış kodu, süre; tek tıkla yeniden çalıştır. *Risk düşük.*
-- [ ] **G75 · Geliştirme kapsayıcısı + ajan (M):** devcontainer açıkken ajan komutları kapsayıcıda çalışır (varsa); ayrım arayüzde açık yazar. *Risk orta.*
+- [x] **G75 (kısmi) · Geliştirme kapsayıcısı + ajan (M):** devcontainer açıkken ajan komutları kapsayıcıda çalışır (varsa); ayrım arayüzde açık yazar. *Risk orta.*
 
 ## 6, 8 ve 12. bölümler (taşındı)
 Sohbet deneyimi, Git/işbirliği ve ölçüm/kalite maddeleri (G37, G40–G49, G51, G53–G56, G58, G77–G80 vb.) ayrı notta: [[is-yuku-7-tur-sohbet-git-olcum]] (durum işaretleri orada güncellenir).

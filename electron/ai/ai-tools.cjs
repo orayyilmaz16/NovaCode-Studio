@@ -6,7 +6,7 @@
 // Testler: scripts/tests/ai-tools.test.cjs, ai-security.test.cjs (ai.cjs `_test` üzerinden).
 const path = require('path');
 const fs = require('fs');
-const { exec, spawn } = require('child_process');
+const { exec, execFile, spawn } = require('child_process');
 const search = require('../workspace/search.cjs');
 const { TextBuffer } = require('../workspace/textbuffer.cjs');
 const { SECRET_FILE } = require('../security/secret-files.cjs');
@@ -252,14 +252,19 @@ async function runToolRaw(name, input, ctx) {
       let safe = !!ctx.autoSafeCommands && !ctx.riskyTouched && isSafeCommand(cmd) && !guard.alwaysAsk(risk.level) && !secretInCmd;
       // Güvenilmeyen klasörde onaysız çalıştırma yok: önce klasör güveni istenir (tek sefer; ret = her komut onay ister)
       if (safe && ctx.trusted === false) safe = ctx.requestTrust ? await ctx.requestTrust() : false;
-      const ok = safe || (await approve({ tool: name, risk: secretInCmd ? 'secret' : risk.level, riskReasons: risk.reasons, summary: (secretInCmd ? '⚠ gizli bilgi izi · ' : '') + (ctx.riskyTouched && ctx.autoSafeCommands ? 'Komut çalıştır (derlemeyi etkileyen dosya değişti)' : 'Komut çalıştır'), preview: cmd }));
+      const ok = safe || (await approve({ tool: name, risk: secretInCmd ? 'secret' : risk.level, riskReasons: risk.reasons, summary: (ctx.container ? '[kapsayıcı] ' : '') + (secretInCmd ? '⚠ gizli bilgi izi · ' : '') + (ctx.riskyTouched && ctx.autoSafeCommands ? 'Komut çalıştır (derlemeyi etkileyen dosya değişti)' : 'Komut çalıştır'), preview: cmd }));
       if (!ok) return 'Kullanıcı reddetti.';
       return await new Promise((resolve) => {
-        const child = exec(cmd, { cwd: root, timeout: safe || isSafeCommand(cmd) ? 180000 : 60000, maxBuffer: 1024 * 1024, windowsHide: true, detached: process.platform !== 'win32', env: { ...process.env, NOVA_AI_AGENT: '1' } }, (err, stdout, stderr) => {
+        const done = (err, stdout, stderr) => {
           if (ctx.procs) ctx.procs.delete(child);
           if (err && err.killed) killTree(child); // zaman aşımı: torunlar da gitsin
           resolve(clip(`${err ? `çıkış hatası: ${err.code ?? err.message}\n` : ''}${stdout}${stderr ? `\n[stderr]\n${stderr}` : ''}`.trim() || '(çıktı yok)'));
-        });
+        };
+        const opts = { timeout: safe || isSafeCommand(cmd) ? 180000 : 60000, maxBuffer: 1024 * 1024, windowsHide: true, detached: process.platform !== 'win32' };
+        // Geliştirme kapsayıcısı (G75): komut ana makinede değil, bağlı kapsayıcıda (docker exec, kabuksuz) koşar; dosya araçları ana makinede kalır
+        const child = ctx.container && /^[a-zA-Z0-9_.-]{1,64}$/.test(String(ctx.container.name))
+          ? execFile('docker', require('./agent-container.cjs').execArgs(ctx.container.name, cmd), opts, done)
+          : exec(cmd, { ...opts, cwd: root, env: { ...process.env, NOVA_AI_AGENT: '1' } }, done);
         if (ctx.procs) ctx.procs.add(child);
       });
     }
