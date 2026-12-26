@@ -1,1 +1,0 @@
-- 25.12.2026: 6. iş yükü dilim 14: terminal oturum kaydı .cast (F19). Açık: uygulama içi oynatıcı yok (harici asciinema oynatıcısı). <!-- alan: terminal -->

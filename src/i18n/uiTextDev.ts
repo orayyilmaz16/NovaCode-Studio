@@ -711,6 +711,12 @@ export const DEV_TEXT = {
   csNote: {
     tr: "Yalnız dosya yolları yerel modele gider (içerik gitmez), saklanmaz. Öneri kesin değildir; sahneleme senin onayınla yapılır.", en: "Only file paths go to the local model (no contents) and nothing is stored. The suggestion is not final; staging happens only with your approval.", de: "Nur Dateipfade gehen an das lokale Modell (keine Inhalte), nichts wird gespeichert. Der Vorschlag ist nicht verbindlich; Staging erfolgt nur mit deiner Zustimmung.", ru: "В локальную модель уходят только пути файлов (без содержимого), ничего не сохраняется. Предложение не окончательное; индексирование — только с вашего подтверждения.", ar: "تُرسل مسارات الملفات فقط إلى النموذج المحلي (دون المحتوى) ولا يُخزَّن شيء. الاقتراح غير نهائي؛ ولا يتم التجهيز إلا بموافقتك.", es: "Solo las rutas de archivo van al modelo local (sin contenido) y no se guarda nada. La sugerencia no es definitiva; la preparación solo ocurre con tu aprobación.", fr: "Seuls les chemins de fichiers vont au modèle local (pas le contenu) et rien n’est conservé. La suggestion n’est pas définitive ; l’indexation n’a lieu qu’avec votre accord.", az: "Yerli modelə yalnız fayl yolları gedir (məzmun yox), heç nə saxlanmır. Təklif qəti deyil; hazırlıq yalnız sənin təsdiqinlə edilir.",
   },
+  crAgentRun: {
+    tr: "Ajanın değişikliklerini incele ({n} dosya)", en: "Review the agent's changes ({n} files)", de: "Änderungen des Agenten prüfen ({n} Dateien)", ru: "Проверить изменения агента ({n} файлов)", ar: "مراجعة تغييرات الوكيل ({n} ملف)", es: "Revisar los cambios del agente ({n} archivos)", fr: "Examiner les modifications de l’agent ({n} fichiers)", az: "Agentin dəyişikliklərini yoxla ({n} fayl)",
+  },
+  crAgentNone: {
+    tr: "Ajanın değiştirdiği dosyalar şu an değişiklik listesinde yok.", en: "The files the agent changed are not in the current change list.", de: "Die vom Agenten geänderten Dateien sind nicht in der aktuellen Änderungsliste.", ru: "Файлы, изменённые агентом, сейчас не в списке изменений.", ar: "الملفات التي غيّرها الوكيل ليست في قائمة التغييرات الحالية.", es: "Los archivos que cambió el agente no están en la lista de cambios actual.", fr: "Les fichiers modifiés par l’agent ne figurent pas dans la liste des changements.", az: "Agentin dəyişdirdiyi fayllar hazırda dəyişiklik siyahısında yoxdur.",
+  },
 } satisfies Record<string, Dict>;
 
 export type DevTextKey = keyof typeof DEV_TEXT;

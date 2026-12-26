@@ -51,10 +51,18 @@ export const fixPrompt = (i: ReviewItem): string => `Şu kod inceleme yorumunu d
 
 export type ReviewResult = { ok: true; items: ReviewItem[]; dropped: number; files: number; cut: boolean } | { ok: false; error: 'no-diff' | 'empty' | 'no-model' | 'failed' | 'aborted' };
 
-export async function reviewChanges(root: string): Promise<ReviewResult> {
+/** Birleşik farktan yalnız verilen dosyaların bloklarını bırakır (G28: ajanın dokunduğu dosyalar). `abs` mutlak/göreli yollar; kök dışı yol eşleşmez. */
+export function filterDiffByFiles(raw: string, root: string, abs: readonly string[]): string {
+  const norm = (p: string) => p.split('\\').join('/').replace(/\/+$/, '').toLowerCase();
+  const r = norm(root) + '/';
+  const want = new Set(abs.map((p) => { const n = norm(p); return n.startsWith(r) ? n.slice(r.length) : n; }));
+  return raw.replace(/\r\n/g, '\n').split(/^(?=diff --git )/m).filter((b) => { const m = /^\+\+\+ (?:b\/)?(.+)$/m.exec(b); return !!m && want.has(norm(m[1].trim())); }).join('');
+}
+
+export async function reviewChanges(root: string, only?: readonly string[]): Promise<ReviewResult> {
   const d = await window.electronAPI?.gitDiffText?.(root).catch(() => null);
   if (!d || !d.success) return { ok: false, error: 'failed' };
-  const a = annotateDiff(d.text);
+  const a = annotateDiff(only ? filterDiffByFiles(d.text, root, only) : d.text);
   if (!a.files) return { ok: false, error: 'no-diff' };
   const r = await explain('code-review', redactText(a.text).text);
   if (!r.ok) return { ok: false, error: r.error === 'empty' ? 'empty' : r.error };

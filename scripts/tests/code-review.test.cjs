@@ -46,3 +46,24 @@ const DIFF = [
   ok(keys.every((k) => { const i = txt.indexOf(`  ${k}: {`); if (i < 0) return false; const b = txt.slice(i, txt.indexOf('\n  },', i) + 1); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((x) => new RegExp(`\\b${x}:`).test(b)); }), 'metinler 8 dilde');
   console.log(fails ? `\n${fails} test başarısız` : '\ncode-review testleri geçti');
 })();
+// ---- G28: ajanın dokunduğu dosyalarla sınırlı inceleme ----
+(async () => {
+  const fs2 = require('fs'); const path2 = require('path');
+  const { createServer } = await import('vite');
+  const root2 = path2.join(__dirname, '..', '..');
+  const vite = await createServer({ root: root2, configFile: false, logLevel: 'silent', server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
+  try {
+    globalThis.window = { setTimeout, clearTimeout };
+    const C = await vite.ssrLoadModule('/src/services/codeReview.ts');
+    const mk = (f) => `diff --git a/${f} b/${f}\n--- a/${f}\n+++ b/${f}\n@@ -1,1 +1,2 @@\n x\n+y ${f}\n`;
+    const raw = mk('src/a.ts') + mk('src/b.ts') + mk('docs/c.md');
+    const out = C.filterDiffByFiles(raw, 'C:\\proje', ['C:\\proje\\src\\b.ts', 'C:/proje/docs/c.md', 'D:/baska/src/a.ts']);
+    const c2 = (cond, m) => { if (!cond) process.exitCode = 1; console.log(cond ? 'ok  ' : 'FAIL', m); };
+    c2(/src\/b\.ts/.test(out) && /docs\/c\.md/.test(out) && !/src\/a\.ts/.test(out), 'G28: yalnız ajanın dokunduğu dosyaların blokları kalır (kök dışı yol eşleşmez)');
+    c2(C.filterDiffByFiles(raw, '/p', []) === '' && C.annotateDiff(C.filterDiffByFiles(raw, '/p', [])).files === 0, 'G28: dokunulan dosya yoksa fark boş (no-diff)');
+    const panel = fs2.readFileSync(path2.join(root2, 'src/components/CodeReviewPanel.tsx'), 'utf8');
+    c2(/useAgentTouched\(\)/.test(panel) && /data-review-agent/.test(panel) && /run\(touched\)/.test(panel) && /crAgentNone/.test(panel), 'G28: panelde "ajanın değişikliklerini incele" düğmesi');
+    const txt = fs2.readFileSync(path2.join(root2, 'src/i18n/uiTextDev.ts'), 'utf8');
+    c2(['crAgentRun', 'crAgentNone'].every((k) => { const i = txt.indexOf(`  ${k}: {`); const b = txt.slice(i, txt.indexOf('\n  },', i) + 1); return i > 0 && ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((x) => new RegExp(`\\b${x}:`).test(b)); }), 'G28: metinler 8 dilde');
+  } finally { await vite.close(); }
+})();

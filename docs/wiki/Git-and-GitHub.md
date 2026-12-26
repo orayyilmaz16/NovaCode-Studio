@@ -110,3 +110,6 @@ In the conflict resolver each block has "AI suggestion" (needs a local model). I
 
 ## Suggest commit split
 With 3 or more changed files and a local model, the Git panel offers "Suggest commit split". Only file paths are sent (no contents; secret files are left out). Each suggested group shows its files; "Stage this group" stages just that group (after asking before it unstages other staged files) and fills in the commit message. Nothing is committed for you.
+
+## Review the agent's changes
+After an agent run changed files, the code review panel in the Git panel shows "Review the agent's changes". It reviews only the files the agent touched, with the same read-only local model review; you can hand a finding back to the agent with "Fix". Nothing starts automatically.
