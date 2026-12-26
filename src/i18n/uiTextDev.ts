@@ -636,6 +636,48 @@ export const DEV_TEXT = {
   tlSrcNote: {
     tr: "Etiket, bu sürümün yerine geçen değişikliği kimin yaptığını gösterir. Eski sürümler 'Kullanıcı' görünür.", en: "The label shows who made the change that replaced this version. Older versions show as 'You'.", de: "Das Label zeigt, wer die Änderung gemacht hat, die diese Version ersetzt hat. Ältere Versionen erscheinen als 'Du'.", ru: "Метка показывает, кто внёс изменение, заменившее эту версию. Старые версии помечены как «Вы».", ar: "تُظهر التسمية من أجرى التغيير الذي حلّ محل هذه النسخة. تظهر النسخ القديمة باسم «أنت».", es: "La etiqueta muestra quién hizo el cambio que sustituyó esta versión. Las versiones antiguas aparecen como 'Tú'.", fr: "L’étiquette indique qui a fait la modification qui a remplacé cette version. Les anciennes versions apparaissent comme « Vous ».", az: "Etiket bu versiyanı əvəz edən dəyişikliyi kimin etdiyini göstərir. Köhnə versiyalar 'Siz' kimi görünür.",
   },
+  crRun: {
+    tr: "Değişiklikleri yapay zekâ ile incele", en: "Review changes with AI", de: "Änderungen mit KI prüfen", ru: "Проверить изменения с ИИ", ar: "مراجعة التغييرات بالذكاء الاصطناعي", es: "Revisar cambios con IA", fr: "Relire les changements avec l’IA", az: "Dəyişiklikləri süni intellektlə yoxla",
+  },
+  crBusy: {
+    tr: "İnceleniyor…", en: "Reviewing…", de: "Wird geprüft…", ru: "Проверка…", ar: "جارٍ المراجعة…", es: "Revisando…", fr: "Relecture…", az: "Yoxlanılır…",
+  },
+  crNoDiff: {
+    tr: "İncelenecek değişiklik yok.", en: "No changes to review.", de: "Keine Änderungen zu prüfen.", ru: "Нет изменений для проверки.", ar: "لا توجد تغييرات للمراجعة.", es: "No hay cambios que revisar.", fr: "Aucun changement à relire.", az: "Yoxlanacaq dəyişiklik yoxdur.",
+  },
+  crClean: {
+    tr: "Belirgin bir sorun görmedim. (Yerel model yanılabilir.)", en: "I saw no clear problem. (A local model can be wrong.)", de: "Kein klares Problem gefunden. (Ein lokales Modell kann irren.)", ru: "Явных проблем не вижу. (Локальная модель может ошибаться.)", ar: "لم أجد مشكلة واضحة. (قد يخطئ النموذج المحلي.)", es: "No vi ningún problema claro. (Un modelo local puede equivocarse.)", fr: "Aucun problème net repéré. (Un modèle local peut se tromper.)", az: "Aydın problem görmədim. (Yerli model yanıla bilər.)",
+  },
+  crNoModel: {
+    tr: "Kurulu yerel model yok. Ollama'ya bir model yükle.", en: "No local model installed. Install a model in Ollama.", de: "Kein lokales Modell installiert. Installiere ein Modell in Ollama.", ru: "Нет локальной модели. Установите модель в Ollama.", ar: "لا يوجد نموذج محلي مثبّت. ثبّت نموذجًا في Ollama.", es: "No hay modelo local instalado. Instala un modelo en Ollama.", fr: "Aucun modèle local installé. Installez un modèle dans Ollama.", az: "Quraşdırılmış yerli model yoxdur. Ollama-ya model yüklə.",
+  },
+  crFailed: {
+    tr: "İnceleme yapılamadı.", en: "Review failed.", de: "Prüfung fehlgeschlagen.", ru: "Не удалось выполнить проверку.", ar: "تعذّرت المراجعة.", es: "No se pudo revisar.", fr: "La relecture a échoué.", az: "Yoxlama alınmadı.",
+  },
+  crDropped: {
+    tr: "{n} yorum, farkla eşleşmediği için atıldı.", en: "{n} comment(s) dropped because they did not match the diff.", de: "{n} Kommentar(e) verworfen, da sie nicht zum Diff passen.", ru: "Отброшено комментариев: {n} (не совпали с диффом).", ar: "تم تجاهل {n} تعليق لعدم تطابقه مع الفروقات.", es: "Se descartaron {n} comentario(s) por no coincidir con el diff.", fr: "{n} commentaire(s) ignoré(s) car ne correspondant pas au diff.", az: "{n} şərh fərqə uyğun gəlmədiyi üçün atıldı.",
+  },
+  crCut: {
+    tr: "Fark uzun; yalnız ilk bölümü incelendi.", en: "The diff is long; only the first part was reviewed.", de: "Der Diff ist lang; nur der erste Teil wurde geprüft.", ru: "Дифф большой; проверена только первая часть.", ar: "الفروقات طويلة؛ روجع الجزء الأول فقط.", es: "El diff es largo; solo se revisó la primera parte.", fr: "Le diff est long ; seule la première partie a été relue.", az: "Fərq uzundur; yalnız ilk hissə yoxlanıldı.",
+  },
+  crFix: {
+    tr: "Düzeltmeye çevir", en: "Turn into a fix", de: "In Korrektur umwandeln", ru: "Превратить в исправление", ar: "تحويل إلى إصلاح", es: "Convertir en corrección", fr: "Transformer en correction", az: "Düzəlişə çevir",
+  },
+  crGo: {
+    tr: "Satıra git", en: "Go to line", de: "Zur Zeile", ru: "К строке", ar: "اذهب إلى السطر", es: "Ir a la línea", fr: "Aller à la ligne", az: "Sətrə get",
+  },
+  crTagBug: {
+    tr: "Hata", en: "Bug", de: "Fehler", ru: "Ошибка", ar: "خطأ", es: "Error", fr: "Bogue", az: "Xəta",
+  },
+  crTagStyle: {
+    tr: "Stil", en: "Style", de: "Stil", ru: "Стиль", ar: "أسلوب", es: "Estilo", fr: "Style", az: "Üslub",
+  },
+  crTagSecurity: {
+    tr: "Güvenlik", en: "Security", de: "Sicherheit", ru: "Безопасность", ar: "الأمان", es: "Seguridad", fr: "Sécurité", az: "Təhlükəsizlik",
+  },
+  crNote: {
+    tr: "Fark yalnız yerel modele gider (sırlar maskelenir), saklanmaz. 'Düzeltmeye çevir' ajanı başlatır; düzenleme onayına tabidir.", en: "The diff goes only to the local model (secrets masked) and is not stored. 'Turn into a fix' starts the agent; edits still need your approval.", de: "Der Diff geht nur an das lokale Modell (Geheimnisse maskiert) und wird nicht gespeichert. 'In Korrektur umwandeln' startet den Agenten; Änderungen brauchen weiterhin deine Freigabe.", ru: "Дифф уходит только в локальную модель (секреты скрыты) и не сохраняется. «Превратить в исправление» запускает агента; правки по-прежнему требуют подтверждения.", ar: "تُرسل الفروقات إلى النموذج المحلي فقط (الأسرار مخفية) ولا تُخزَّن. «تحويل إلى إصلاح» يبدأ الوكيل؛ وتبقى التعديلات بحاجة إلى موافقتك.", es: "El diff solo va al modelo local (secretos enmascarados) y no se guarda. 'Convertir en corrección' inicia el agente; las ediciones siguen requiriendo tu aprobación.", fr: "Le diff va uniquement au modèle local (secrets masqués) et n’est pas conservé. « Transformer en correction » lance l’agent ; les modifications nécessitent toujours votre accord.", az: "Fərq yalnız yerli modelə gedir (sirlər maskalanır), saxlanmır. 'Düzəlişə çevir' agenti işə salır; redaktələr yenə də təsdiqinizi tələb edir.",
+  },
 } satisfies Record<string, Dict>;
 
 export type DevTextKey = keyof typeof DEV_TEXT;

@@ -111,12 +111,14 @@ const CODE_ASK = {
   'line-why': 'Verilen satırın hangi commit\'te ve neden değiştirildiğini açıkla: yalnız commit iletisine ve farka dayan. İleti nedeni söylemiyorsa bunu açıkça belirt, yalnızca ne değiştiğini anlat; niyeti tahmin ettiğinde "tahmin" de. Kimin yaptığını yalnız verilen yazar adına dayanarak söyle.',
   'chat-summary': 'Sohbet özeti (yanıt kısa düz metin özettir).',
   'crash-log': 'Verilen uygulama çökme/hata günlüğünü incele: ne olmuş olabilir, en olası neden, tekrar eden kayıt var mı, kullanıcı ne denemeli. Yalnız günlükte görünene dayan; günlükte olmayan bir nedeni uydurma, emin değilsen söyle.',
+  'code-review': 'Git farkını incele (satır yorumları).',
   'code-security': 'Verilen kod parçasında güvenlik açığı var mı incele: girdi doğrulama, enjeksiyon, gizli bilgi, yol/izin sorunları. Yoksa "belirgin açık görmedim" de; uydurma.',
 };
 function buildExplainPrompt(kind, lang) {
   const name = EXPLAIN_LANGS[lang] || 'Türkçe';
   if (kind === 'code-edit') return `You edit code. The user message has an instruction and a code snippet. Apply the instruction to the snippet and reply with ONLY the complete edited snippet inside one fenced code block, same language and indentation, no explanation. Change only what the instruction needs; keep everything else exactly as is. If the instruction cannot be applied, return the snippet unchanged. Comments inside the code may use ${EXPLAIN_LANGS[lang] || 'Türkçe'}.`;
   if (kind === 'chat-summary') return `You summarize an earlier part of a chat between a user and a coding assistant so the conversation can continue without it. Write a short plain-text summary (at most 10 bullet points or 150 words): the user's goals, decisions made, key facts (file names, commands, errors), and open questions. If an earlier summary is given, merge it. Use only what the messages say; invent nothing; no code blocks unless essential. Language: ${name}.`;
+  if (kind === 'code-review') return `You review a git diff. Added lines are marked +L<number>| (the number is the new file line). Report at most 8 REAL problems: bugs, security issues, or clear style problems. One per line, EXACTLY in this form: path:LINE | bug OR style OR security | short comment in ${name}. Use only file paths shown after ### and only line numbers of added (+L) lines. If you see no real problem reply with the single word none. No other text.`;
   if (CODE_ASK[kind]) return `Sen deneyimli bir kod inceleme yardımcısısın. ${CODE_ASK[kind]} Yalnız verilen koda dayan; bilmediğini uydurma. Dil: ${name}. En çok 6 kısa madde ya da kısa paragraf; gereksiz giriş yazma.`;
   const what = kind === 'test'
     ? 'Başarısız testlerin çıktısını incelersin: her başarısızlığın olası nedenini ve düzeltme yolunu söyle.'
