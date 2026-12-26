@@ -127,7 +127,7 @@
 | `electron/git/worktree.cjs` | 54 |
 | `electron/mcp/mcp-config.cjs` | 110 |
 | `electron/mcp/mcp-host.cjs` | 203 |
-| `electron/mcp/mcp-ide-server.cjs` | 117 |
+| `electron/mcp/mcp-ide-server.cjs` | 119 |
 | `electron/mcp/mcp-market.cjs` | 144 |
 | `electron/mcp/mcp-oauth.cjs` | 244 |
 | `electron/mcp/mcp-server.cjs` | 654 |
@@ -911,7 +911,7 @@
 | `scripts/tests/lsp.test.cjs` | 104 |
 | `scripts/tests/mcp-diagnose.test.cjs` | 179 |
 | `scripts/tests/mcp-host.test.cjs` | 177 |
-| `scripts/tests/mcp-ide-server.test.cjs` | 83 |
+| `scripts/tests/mcp-ide-server.test.cjs` | 85 |
 | `scripts/tests/mcp-linked.test.cjs` | 61 |
 | `scripts/tests/mcp-market.test.cjs` | 74 |
 | `scripts/tests/mcp-mock-server.cjs` | 97 |

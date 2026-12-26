@@ -45,7 +45,9 @@ async function callTool(root, name, input) {
   }
   if (name === 'search_text') {
     if (typeof a.query !== 'string' || !a.query || a.query.length > 200) throw new Error('Invalid query.');
-    const res = await search.searchText(root, { query: a.query, regex: false, caseSensitive: false, maxResults: 80 });
+    // Düz metin: özel karakterler burada kaçışlanır (uzaktan gelen değer arama motoruna kaçışlanmış, düzenli ifade olarak girer)
+    const literal = a.query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const res = await search.searchText(root, { query: literal, regex: true, caseSensitive: false, maxResults: 80 });
     return res.results.map((r) => `${r.rel}:${r.line}: ${r.text}`).join('\n') || 'No matches.';
   }
   throw new Error('Unknown tool.');

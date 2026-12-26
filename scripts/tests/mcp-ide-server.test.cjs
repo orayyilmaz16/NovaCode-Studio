@@ -47,6 +47,8 @@ const post = (url, body, headers = {}, raw) => new Promise((resolve, reject) => 
     ok(/src\//.test((await call('list_dir', { path: '.' })).content[0].text), 'list_dir');
     ok(/1: merhaba dünya/.test((await call('read_file', { path: 'src/a.txt' })).content[0].text) && /^2: ikinci/.test((await call('read_file', { path: 'src/a.txt', start_line: 2 })).content[0].text), 'read_file (satır numaralı, aralık)');
     ok(/src[\\/]a\.txt:2: ikinci satır/.test((await call('search_text', { query: 'IKINCI' })).content[0].text), 'search_text');
+    fs.writeFileSync(path.join(tmp, 'src', 'b.txt'), 'x (a+)+ [y] $1.50 end\n');
+    ok(/b\.txt:1:/.test((await call('search_text', { query: '(a+)+' })).content[0].text) && /No matches/.test((await call('search_text', { query: '.*' })).content[0].text), 'search_text düz metindir: özel karakterler kaçışlanır (.* her şeyi eşlemez)');
     const sec = await call('read_file', { path: '.env' });
     ok(sec.isError && !/SECRET=1/.test(JSON.stringify(sec)), 'gizli dosya okunamaz');
     ok((await call('read_file', { path: '../../etc/passwd' })).isError && (await call('read_file', { path: path.resolve(os.tmpdir()) })).isError, 'kök dışı yol reddedilir');
