@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **308** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **309** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -47,7 +47,7 @@
 			"x": 496,
 			"y": -64,
 			"width": 488,
-			"height": 3368,
+			"height": 3344,
 			"color": "4"
 		},
 		{
@@ -63,11 +63,11 @@
 		{
 			"id": "t-ai-assistant",
 			"type": "text",
-			"text": "## ai-assistant (60 test)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]]\n\n`model-compare` · `ollama-advice` · `model-route` · `project-memory` · `context-suggest` · `line-why` · +54",
+			"text": "## ai-assistant (61 test)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]]\n\n`lessons` · `model-compare` · `ollama-advice` · `model-route` · `project-memory` · `context-suggest` · +55",
 			"x": 520,
 			"y": 212,
 			"width": 440,
-			"height": 196,
+			"height": 172,
 			"color": "4"
 		},
 		{
@@ -75,7 +75,7 @@
 			"type": "text",
 			"text": "## analytics (1 test)\n\n[[analytics]]\n\n`analytics`",
 			"x": 520,
-			"y": 448,
+			"y": 424,
 			"width": 440,
 			"height": 148,
 			"color": "4"
@@ -85,7 +85,7 @@
 			"type": "text",
 			"text": "## audit (6 test)\n\n[[docs/brain/actions/audit|audit]]\n\n`sbom` · `audit` · `obsidian` · `session-restore` · `accept-review` · `release-verify`",
 			"x": 520,
-			"y": 636,
+			"y": 612,
 			"width": 440,
 			"height": 172,
 			"color": "4"
@@ -95,7 +95,7 @@
 			"type": "text",
 			"text": "## autopilot (6 test)\n\n[[autopilot]]\n\n`autopilot` · `autocommit` · `autocommit-subject` · `autofix` · `triage` · `pr-summary`",
 			"x": 520,
-			"y": 848,
+			"y": 824,
 			"width": 440,
 			"height": 172,
 			"color": "4"
@@ -105,7 +105,7 @@
 			"type": "text",
 			"text": "## brain-maintenance (2 test)\n\n[[brain-maintenance]]\n\n`topdocs` · `electron-layout`",
 			"x": 520,
-			"y": 1060,
+			"y": 1036,
 			"width": 440,
 			"height": 148,
 			"color": "4"
@@ -115,7 +115,7 @@
 			"type": "text",
 			"text": "## ci-cd (2 test)\n\n[[ci-cd]]\n\n`repo-meta` · `deps`",
 			"x": 520,
-			"y": 1248,
+			"y": 1224,
 			"width": 440,
 			"height": 148,
 			"color": "4"
@@ -125,7 +125,7 @@
 			"type": "text",
 			"text": "## collab-invite (3 test)\n\n[[collab-invite]]\n\n`collab-invite` · `collab-peers` · `viewers-extra`",
 			"x": 520,
-			"y": 1436,
+			"y": 1412,
 			"width": 440,
 			"height": 148,
 			"color": "4"
@@ -135,7 +135,7 @@
 			"type": "text",
 			"text": "## data-viewers (9 test)\n\n[[data-viewers]]\n\n`cpu-profile` · `json-stream-search` · `parquet-view` · `json-stream-goto` · `openapi-spec` · `viewers` · +3",
 			"x": 520,
-			"y": 1624,
+			"y": 1600,
 			"width": 440,
 			"height": 196,
 			"color": "4"
@@ -145,7 +145,7 @@
 			"type": "text",
 			"text": "## debugging (2 test)\n\n[[debugging]]\n\n`debug` · `debug-ai`",
 			"x": 520,
-			"y": 1860,
+			"y": 1836,
 			"width": 440,
 			"height": 148,
 			"color": "4"
@@ -155,7 +155,7 @@
 			"type": "text",
 			"text": "## devcontainer (1 test)\n\n[[devcontainer]]\n\n`devcontainer`",
 			"x": 520,
-			"y": 2048,
+			"y": 2024,
 			"width": 440,
 			"height": 148,
 			"color": "4"
@@ -165,7 +165,7 @@
 			"type": "text",
 			"text": "## doc-sync (3 test)\n\n[[doc-sync]]\n\n`docsync` · `open-items` · `error-loop`",
 			"x": 520,
-			"y": 2236,
+			"y": 2212,
 			"width": 440,
 			"height": 148,
 			"color": "4"
@@ -175,7 +175,7 @@
 			"type": "text",
 			"text": "## editor-tools (10 test)\n\n[[editor-tools]]\n\n`env-mask` · `lsp-rename` · `breadcrumb-menu` · `scroll-sync` · `bookmarks` · `pinned-tabs` · +4",
 			"x": 520,
-			"y": 2424,
+			"y": 2400,
 			"width": 440,
 			"height": 172,
 			"color": "4"
@@ -185,7 +185,7 @@
 			"type": "text",
 			"text": "## explorer (12 test)\n\n[[explorer]]\n\n`recent-forget` · `file-tree-utils` · `explorer-smart` · `tree-visibility` · `fs-handlers` · `file-ops` · +6",
 			"x": 520,
-			"y": 2636,
+			"y": 2612,
 			"width": 440,
 			"height": 196,
 			"color": "4"
@@ -195,7 +195,7 @@
 			"type": "text",
 			"text": "## extensions (7 test)\n\n[[extensions]]\n\n`ext-health-summary` · `ext-search-modes` · `extensions` · `ext-sandbox` · `ext-sandbox-host` · `ext-signature` · +1",
 			"x": 520,
-			"y": 2872,
+			"y": 2848,
 			"width": 440,
 			"height": 196,
 			"color": "4"
@@ -205,7 +205,7 @@
 			"type": "text",
 			"text": "## git-github (29 test)\n\n[[git-github]]\n\n`commit-split` · `conflict-ai` · `code-review` · `ai-pr` · `git-rebase` · `git-rebase-ui` · +23",
 			"x": 520,
-			"y": 3108,
+			"y": 3084,
 			"width": 440,
 			"height": 172,
 			"color": "4"

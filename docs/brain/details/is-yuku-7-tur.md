@@ -21,7 +21,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 - [x] **G6 · Görev şablonları: "tek tıkla iş akışı" (M):** "hata düzelt", "test ekle", "yeniden düzenle", "belge yaz", "bağımlılık güncelle" gibi hazır ajan görev şablonları (ön yönerge + izinli araçlar + doğrulama adımı); kullanıcı kendi şablonunu `.nova/tasks/` altında yazar. *Risk düşük.*
 - [x] **G7 · Ajan kendini sınırlama profilleri (S):** "salt okunur gezgin", "yalnız bu klasör", "yalnız testler", "tam" profilleri; profil araç iznini ve yazılabilir yol kümesini belirler (otonomi ayarının üstünde ek bir kafes). *Risk düşük, güvenliği artırır.*
 - [x] **G8 · Adım adım yürütme ve duraklat/devam (M):** ajanı bir araç çağrısı sonrası otomatik durduran "tek adım" kipi; kullanıcı sonraki adımı onaylar, düzenler ya da atlatır. Hata ayıklamadaki F10 mantığının ajan karşılığı. *Risk düşük.*
-- [ ] **G9 · Başarısız ajan oturumundan ders çıkarma (M):** biten/başarısız oturumun sonunda "ne denendi, ne işe yaramadı" özeti proje hafızası dosyasına **kullanıcı onayıyla** eklenir (öneri olarak gösterilir, kendiliğinden yazılmaz). *Risk düşük.*
+- [x] **G9 (kısmi) · Başarısız ajan oturumundan ders çıkarma (M):** biten/başarısız oturumun sonunda "ne denendi, ne işe yaramadı" özeti proje hafızası dosyasına **kullanıcı onayıyla** eklenir (öneri olarak gösterilir, kendiliğinden yazılmaz). *Risk düşük.*
 
 ## 2. Ajan güvenliği, şeffaflık ve denetim
 - [x] **G10 · Ajan eylem günlüğü (S):** her araç çağrısı (okunan/yazılan dosya, çalışan komut, süre, çıkış kodu) oturum başına yerel bir günlükte; sohbetten ayrı "Ne yaptı?" görünümü; `.json`/`.md` dışa aktarma. Komut çıktısı sır maskesinden geçer. KVKK: yerel, saklama = kullanıcı silene kadar (oturumla silinir seçeneği). *Risk düşük.*

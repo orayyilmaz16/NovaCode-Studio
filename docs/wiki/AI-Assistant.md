@@ -215,3 +215,6 @@ With two or more installed models, Settings > AI > Ollama manager has "Compare m
 
 ## Agent board view
 The Agents window board has a List / Board switch. Board view groups runs into In progress, Review (awaiting approval) and Done columns with step, changed-file count and a conflict badge. It only shows status; stopping a run stays in the list view.
+
+## Learn from a failed session
+When a chat or agent session had errors, "Learn from this session" appears above the chat. The local model drafts 2 to 5 short lessons (what was tried, what did not work). You can edit them; they are appended to your project memory file (NOVA.md, or the instructions file you already have) only after you confirm. Nothing is written automatically.

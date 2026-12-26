@@ -215,3 +215,6 @@ Ayarlar > Yapay zekâ > Ollama yöneticisi, önerilen Qwen2.5-Coder modellerini 
 
 ## Ajan panosu görünümü
 Ajanlar penceresindeki panoda Liste / Pano geçişi var. Pano görünümü çalıştırmaları Sürüyor, İnceleme (onay bekliyor) ve Bitti sütunlarına ayırır; adım, değişen dosya sayısı ve çakışma rozeti görünür. Yalnız durumu gösterir; ajanı durdurmak liste görünümünde kalır.
+
+## Başarısız oturumdan ders çıkarma
+Sohbet ya da ajan oturumunda hata olduysa sohbetin üstünde "Bu oturumdan ders çıkar" çıkar. Yerel model 2–5 kısa ders yazar (ne denendi, ne işe yaramadı). Düzenleyebilirsin; yalnız onayından sonra proje hafıza dosyasının (NOVA.md ya da var olan yönerge dosyan) sonuna eklenir. Kendiliğinden hiçbir şey yazılmaz.

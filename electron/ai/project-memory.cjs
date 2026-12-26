@@ -86,4 +86,31 @@ function describeUserMemory(home) {
   return r && r.text.trim() ? { chars: Math.min(r.size, USER_MAX), truncated: r.size > USER_MAX, max: USER_MAX } : null;
 }
 
-module.exports = { loadUserMemory, folderMemory, countFolderMemories, describeUserMemory, userMemoryFile, FOLDER_FILES, USER_MAX, FOLDER_MAX, TURN_MAX };
+const LESSON_MAX = 1200;
+const LESSON_FILE_MAX = 8000; // ai-prompts INSTR_MAX: bunun ötesi modele gitmez, dosya şişirilmez
+/**
+ * Ders ekleme (G9): kullanıcı onaylı metni proje yönerge dosyasının SONUNA ekler (var olan NOVA.md/.nova/instructions.md/AGENTS.md, yoksa kökte NOVA.md).
+ * `find(root)` mevcut dosyayı bulur ({rel,file,size}); sembolik bağ izlenmez, kök dışına yazılmaz, sır kalıpları `scrub` ile temizlenir. Üzerine yazmaz.
+ */
+function appendLesson(root, text, find, scrub, dateStr) {
+  if (!root || typeof text !== 'string' || typeof find !== 'function') return { success: false, error: 'invalid' };
+  const clean = String(scrub ? scrub(text) : text).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/\r\n/g, '\n').trim().slice(0, LESSON_MAX);
+  if (!clean) return { success: false, error: 'empty' };
+  const base = path.resolve(root);
+  const hit = find(base);
+  const rel = hit ? hit.rel : 'NOVA.md';
+  const abs = path.resolve(base, rel);
+  const r = path.relative(base, abs);
+  if (!r || r.startsWith('..') || path.isAbsolute(r)) return { success: false, error: 'invalid' };
+  try {
+    let size = 0;
+    try { const st = fs.lstatSync(abs); if (!st.isFile() || st.isSymbolicLink()) return { success: false, error: 'invalid' }; size = st.size; } catch { /* yok: yeni dosya */ }
+    if (size > LESSON_FILE_MAX) return { success: false, error: 'too-big', file: rel };
+    fs.mkdirSync(path.dirname(abs), { recursive: true });
+    const head = size ? '\n\n' : '# Proje hafızası\n\n';
+    fs.appendFileSync(abs, `${head}## Ders (${String(dateStr || '').slice(0, 10)})\n${clean}\n`, { encoding: 'utf8', flag: 'a' });
+    return { success: true, file: rel };
+  } catch { return { success: false, error: 'failed' }; }
+}
+
+module.exports = { appendLesson, LESSON_MAX, LESSON_FILE_MAX, loadUserMemory, folderMemory, countFolderMemories, describeUserMemory, userMemoryFile, FOLDER_FILES, USER_MAX, FOLDER_MAX, TURN_MAX };
