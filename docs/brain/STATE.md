@@ -1386,10 +1386,12 @@
 | [[explorer-gecmis]] | `docs/brain/details/explorer-gecmis.md` | Gezgin geçmiş bölümleri (17.11–22.12.2026): denetim düzeltmeleri, Akıllı Gezgin, dosya işlemleri kancaları, Kopyala/Kes/Yapıştır, Geri al |
 | [[explorer-ozellikler]] | `docs/brain/details/explorer-ozellikler.md` | Gezgin özellik listesi ve davranış ayrıntıları |
 | [[git-cakisma-cozucu]] | `docs/brain/details/git-cakisma-cozucu.md` | Çakışma çözücü, fark editörü kenar çubuğu satır seçimi, büyük blok sayfalama, yürütme biti ve ortak onay penceresi (GIT-2 turu, 24.12.2026) |
+| [[git-calisma-agaci-pr-rebase]] | `docs/brain/details/git-calisma-agaci-pr-rebase.md` | Git çalışma ağaçları (worktree), salt okunur pull request paneli ve etkileşimli rebase ayrıntıları (git-github notundan taşındı) |
 | [[git-commit-akisi]] | `docs/brain/details/git-commit-akisi.md` | Blok sahneleme, akıllı commit, yapay zekâ commit mesajı ve ana düğme ayrıntıları |
 | [[git-commit-dugmeleri]] | `docs/brain/details/git-commit-dugmeleri.md` | Commit kutusundaki yapay zekâ düğmesi, akıllı ana düğme ve biçim farkı sayımı ayrıntıları |
 | [[git-gecmis-arama-stash-bisect]] | `docs/brain/details/git-gecmis-arama-stash-bisect.md` | Geçmiş süzgeci/araması, 300+ satır sanallaştırma, iki sürüm farkı, stash yönetimi ve bisect rehberi ayrıntıları |
 | [[git-gecmis-dallar]] | `docs/brain/details/git-gecmis-dallar.md` | Durum çubuğu commit geçmişi, commit ağacı, yayınlama/merge/revert/cherry-pick ve GitHub giriş kodu ayrıntıları |
+| [[git-yerel-sahneleme-gecmis]] | `docs/brain/details/git-yerel-sahneleme-gecmis.md` | Dal karşılaştırma, commit türü, yerel Git oturumsuz, satır sahneleme, geçmiş süzgeci/stash/bisect ayrıntıları (git-github notundan taşındı) |
 | [[gorev-gecmisi]] | `docs/brain/details/gorev-gecmisi.md` | Görev çalıştırıcı geçmişi: son çalıştırılan görevler, tek tıkla yeniden çalıştır (7. iş yükü G74) |
 | [[is-yuku-6-tur]] | `docs/brain/details/is-yuku-6-tur.md` | 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, efor, risk ve KVKK etkisiyle; bakım/performans işleri sonda ayrı |
 | [[is-yuku-7-tur]] | `docs/brain/details/is-yuku-7-tur.md` | 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı özellik adayları + tüm IDE için ek özellikler; öncelik, efor, risk ve KVKK etkisiyle |
@@ -1417,6 +1419,7 @@
 | [[sembol-arama]] | `docs/brain/details/sembol-arama.md` | Çalışma alanı geneli sembol arama (Ctrl+T / palette #): sınıf, işlev, tür tanımlarını ada göre bulur (7. iş yükü G63) |
 | [[settings-bicimlendirme]] | `docs/brain/details/settings-bicimlendirme.md` | Prettier biçimlendirme, gelişmiş ayar araması, kategori içi bölmeler ve seçici erişim ayrıntıları |
 | [[settings-tema]] | `docs/brain/details/settings-tema.md` | Renk temaları (palet ekleme), yazı tipleri, tema/görünüm ayarı ayrıntıları |
+| [[terminal-bolme-cikti-konum]] | `docs/brain/details/terminal-bolme-cikti-konum.md` | Terminalde yan yana bölme, satır araması, çıktıyı dosyaya kaydetme, komut çıktısı ve hücre bazlı konumlar (terminal notundan taşındı) |
 | [[terminal-kabuk-entegrasyonu]] | `docs/brain/details/terminal-kabuk-entegrasyonu.md` | Kabuk entegrasyonu (OSC 133), hatayı yapay zekâya sor, renkli HTML kopyası, bölme düzeni saklama, Alt+Ok, Enter sezgisi düzeltmeleri (24.12.2026) |
 | [[terminal-sekmeler-ve-gecmis]] | `docs/brain/details/terminal-sekmeler-ve-gecmis.md` | Alt panel sekmeleri, Test sekmesi, başlatma hatası, bağlantı noktaları, sekme çubuğu düzeni, Agent Window menüsü |
 | [[terminal-turlar]] | `docs/brain/details/terminal-turlar.md` | Panel davranışı, çıktıda arama, bölme ve dışa aktarma tur ayrıntıları |

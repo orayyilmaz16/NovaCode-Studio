@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: 7. iş yükü dilim 53: kasa bakımı; git-github ve terminal notları details/ altına bölündü (kod değişmedi). Açık: ai-ajan-akis (20 KB) ve is-yuku-7-tur (24 KB) hâlâ eşik üstünde. <!-- alan: git-github -->
 - 26.12.2026: 7. iş yükü dilim 52: G9 başarısız oturumdan ders (kısmi). Yeni IPC ai:appendLesson (onay zorunlu). Açık: oturum sonunda kendiliğinden öneri yok; ~/.nova genel hafızaya ekleme yok; kopya ders denetimi yok; gerçek Ollama ile elle denenmedi. <!-- alan: ai-assistant -->
 - 26.12.2026: 7. iş yükü dilim 51: G30 ajan panosu Kanban görünümü (kısmi). Açık: 'bekleyen' sütunu yok (kuyruk yok); kartta ajan oturumuna atlama/sürükle-bırak yok; kart başına dosya listesi yok. <!-- alan: agent-board -->
 - 26.12.2026: 7. iş yükü dilim 50: G42 yanıt karşılaştırma (kısmi). Açık: 'bu modeli varsayılan yap' yok; sohbet bağlamı/akış yok; modeller sırayla çalışır; gerçek Ollama ile elle denenmedi. <!-- alan: ai-assistant -->
@@ -169,5 +170,4 @@ Kurallar:
 - 26.12.2026: 7. iş yükü dilim 46: G37 kod inceleme (kısmi). Açık: yalnız çalışma ağacı (dal/PR farkı yok); uzun farkın ilk bölümü; gerçek Ollama ile elle denenmedi. <!-- alan: git-github -->
 - 26.12.2026: 7. iş yükü dilim 45: G73 .env maskesi (kısmi, yalnız görsel). Açık: terminale yalnız seçili değişkenleri verme yok; değer başına açma yok; fark/arama sonuçlarında maske yok. <!-- alan: editor-tools -->
 - 26.12.2026: 7. iş yükü dilim 44: G67 adlandırılmış düzenler (kısmi). Açık: ad verme/yeniden adlandırma yok; sekme grupları, bölünmüş editör, panel genişlikleri kaydedilmez. <!-- alan: ui-design -->
-- 26.12.2026: 7. iş yükü dilim 43: G29 model yönlendirme (kısmi): aiExplainModel. Açık: görev türü başına ayrı seçim yok; kurulu değil uyarısı yok (otomatiğe düşer); commit/MCP örnekleme otomatik. <!-- alan: ai-assistant -->
 <!-- durum:end -->
