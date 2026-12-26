@@ -10,7 +10,7 @@ const path = require('path');
 
 const MAX_LABEL = 60;
 const MAX_FILES = 200;
-const STATUSES = new Set(['running', 'approval', 'done', 'error', 'cancelled']);
+const STATUSES = new Set(['running', 'queued', 'approval', 'done', 'error', 'cancelled']); // queued: klasör yazma kilidi başka ajanda, sırası bekleniyor (G4)
 const MAX_TOOLS = 60;
 /** Güvenli araç adı: küçük harf/rakam/alt çizgi, ≤32; MCP araçları sunucu adını sızdırmasın diye 'mcp'; başka her şey 'other'. */
 const toolName = (n) => { const s = String(n == null ? '' : n); if (/^mcp/i.test(s)) return 'mcp'; return /^[a-z][a-z0-9_]{0,31}$/.test(s) ? s : 'other'; };
@@ -32,7 +32,7 @@ function createBoard({ now = () => Date.now(), keepFinished = 20 } = {}) {
     const r = runs.get(String(runId));
     if (!r || !STATUSES.has(status)) return false;
     // bitmiş kayıt geri açılmaz
-    if (r.endedAt && (status === 'running' || status === 'approval')) return false;
+    if (r.endedAt && (status === 'running' || status === 'queued' || status === 'approval')) return false;
     r.status = status;
     const ending = status === 'done' || status === 'error' || status === 'cancelled';
     if (ending) r.endedAt = now();

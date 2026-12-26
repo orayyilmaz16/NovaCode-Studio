@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261226-184419-kuyruk-yol-katiag-7c06|improve · Ajan]] → [[devcontainer]] · [[agent-board]] · [[preview]]
 - [[20261226-182653-alt-gorev-baglam-cb4e|improve · Alt görevler]] → [[brain-maintenance]] · [[http-client]]
 - [[20261226-181813-eklenti-arac-sema-eadb|feat · Eklenti araçları]] → [[extensions]]
 - [[20261226-180943-pip-audit-mcp-kaynak-a04f|feat · Tarama ve IDE MCP]] → [[mcp]] · [[docs/brain/actions/audit|audit]] · [[ci-cd]]

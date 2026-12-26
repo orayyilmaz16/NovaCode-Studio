@@ -14,12 +14,13 @@ const tk = (k: string) => t(k as TextKey);
 const fill = (s: string, n: number) => s.replace('{n}', String(n));
 const STATUS: Record<AgentRunInfo['status'], { key: string; icon: React.ReactNode; tone: string }> = {
   running: { key: 'abRunning', icon: <Loader2 size={13} className="animate-spin" />, tone: 'text-indigo-300' },
+  queued: { key: 'abQueued', icon: <Loader2 size={13} />, tone: 'text-zinc-300' },
   approval: { key: 'abApproval', icon: <ShieldQuestion size={13} />, tone: 'text-amber-300' },
   done: { key: 'abDone', icon: <CheckCircle2 size={13} />, tone: 'text-emerald-400' },
   error: { key: 'abError', icon: <XCircle size={13} />, tone: 'text-rose-400' },
   cancelled: { key: 'abCancelled', icon: <CircleSlash size={13} />, tone: 'text-zinc-400' },
 };
-const BAR_TONE: Record<string, string> = { done: 'bg-emerald-400', error: 'bg-rose-400', cancelled: 'bg-zinc-400', approval: 'bg-amber-300', running: 'bg-indigo-300' };
+const BAR_TONE: Record<string, string> = { done: 'bg-emerald-400', error: 'bg-rose-400', cancelled: 'bg-zinc-400', approval: 'bg-amber-300', queued: 'bg-zinc-400', running: 'bg-indigo-300' };
 const ddmmyyyy = (ms: number) => { const d = new Date(ms); const p = (n: number) => String(n).padStart(2, '0'); return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}`; };
 const mmss = (ms: number) => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 

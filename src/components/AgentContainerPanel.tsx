@@ -10,6 +10,7 @@ type St = { running: boolean; docker: boolean; image?: string; network?: boolean
 const join = (root: string, rel: string) => root.replace(/[\\/]+$/, '') + (root.includes('\\') ? '\\' : '/') + rel.replace(/\//g, root.includes('\\') ? '\\' : '/');
 const btn = 'h-7 px-2.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11.5px] motion-press disabled:opacity-40';
 
+export const AGENT_NONET_STRICT_KEY = 'nova.agentNoNetStrict'; // katı ağ yok (G14)
 export const AGENT_NONET_KEY = 'nova.agentNoNet'; // ağ yok kipi (G14)
 export const AgentContainerPanel: React.FC = () => {
   const api = window.electronAPI;
@@ -35,6 +36,8 @@ export const AgentContainerPanel: React.FC = () => {
     setMsg(r.ok ? '' : r.error === 'no-docker' ? t('ctNoDocker') : t('ctErr').replace('{e}', r.error || '?'));
     load();
   };
+  const [strict, setStrict] = useState(() => { try { return localStorage.getItem(AGENT_NONET_STRICT_KEY) === '1'; } catch { return false; } });
+  const toggleStrict = (v: boolean) => { setStrict(v); try { localStorage.setItem(AGENT_NONET_STRICT_KEY, v ? '1' : '0'); } catch { /* yazılamadı */ } };
   const toggleCage = (v: boolean) => { setCage(v); try { localStorage.setItem(AGENT_NONET_KEY, v ? '1' : '0'); } catch { /* yazılamadı */ } };
   const stop = async () => { await api.ai!.ctrStop!(); load(); };
   return (
@@ -50,6 +53,7 @@ export const AgentContainerPanel: React.FC = () => {
       <h3 className="mt-5 text-[13px] text-zinc-100">{t('nnTitle')}</h3>
       <p className="mt-1 text-[12px] text-zinc-500 leading-relaxed max-w-[560px]">{t('nnDesc')}</p>
       <label className="mt-2 flex items-center gap-2 text-[12px] text-zinc-300"><input type="checkbox" checked={cage} onChange={(e) => toggleCage(e.target.checked)} />{t('nnToggle')}</label>
+      <label className="mt-1 flex items-center gap-2 text-[12px] text-zinc-300"><input type="checkbox" checked={strict} onChange={(e) => toggleStrict(e.target.checked)} />{t('ctStrict')}</label>
       {msg && <p role="status" className="mt-2 text-[12px] text-amber-300">{msg}</p>}
       {dialog}
     </section>

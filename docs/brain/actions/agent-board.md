@@ -84,3 +84,5 @@ Kontrol noktaları (ajan turunu adım adım geri alma): [[ai-kontrol-noktalari]]
 **Yarım ağaç temizliği (26.12.2026):** `agent-worktree.cjs` `sweep()` açılıştan 30 sn sonra: dizini kaybolmuş kayıt (dal güvenli `-d` ile) ve 7 günden eski running/error ağaç atılır; ready/merged'a dokunulmaz. Test: `agent-worktree-sweep.test.cjs`.
 
 **Alt görev bağlamı (26.12.2026, G27):** alt ajan ilk mesajında `[Ana görev (özet)]` (son kullanıcı mesajı, ≤600) + isteğe bağlı `[Ortak bağlam]` (modelin `delegate_tasks.context` alanı, ≤1500) + `[Senin alt görevin]` alır; tümü sır maskeli, sohbetin kalanı ve araç çıktıları aktarılmaz. Test: `agent-delegate.test.cjs`.
+
+**Sırada durumu (26.12.2026, G4):** klasör yazma kilidini bekleyen ajan panoda `queued` ("Sırada (klasör meşgul)") görünür, kilit alınınca `running`'e döner. Test: `agent-ctr-extras.test.cjs`.

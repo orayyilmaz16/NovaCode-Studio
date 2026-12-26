@@ -264,6 +264,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
       const ctx = {
         root,
         autoApproveEdits: !!req.autoApproveEdits,
+        noNetStrict: req.noNetStrict === true, // katı ağ yok (G14): ağsız kapsayıcı yoksa komut çalışmaz
         noNet: req.noNet === true, // ağ yok kipi (G14): kısmi ortam kısıtları + ağ komutları her seferinde onaylı
         cache: flow.createToolCache((p) => fs.statSync(p)),
         profile: guard.normalizeProfile(req.profile),
@@ -396,7 +397,9 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
             rootHeld = board.claimWriter(runId);
             if (rootHeld) {
               emit({ type: 'text', text: tx('rootWait', uiLang).replace('{agent}', rootHeld) });
+              board.setStatus(runId, 'queued'); send('ai:runs', board.snapshot());
               for (let w = 0; w < 180 && rootHeld && !run.abort.signal.aborted; w++) { await new Promise((r) => setTimeout(r, 500)); rootHeld = board.claimWriter(runId); }
+              board.setStatus(runId, 'running'); send('ai:runs', board.snapshot());
             }
           }
           if (held) { out = tx('fileLocked', uiLang).replace('{agent}', held); isError = true; }

@@ -267,11 +267,13 @@ async function runToolRaw(name, input, ctx) {
       if (!cmd || cmd.length > 2000) throw new Error('Komut geçersiz.');
       // Otonom mod: güvenli derleme/test komutu ve bu çalıştırmada derlemeyi etkileyen dosya değişmediyse onaysız
       const risk = guard.classifyCommand(cmd);
+      // Katı ağ yok (G14): ağsız kapsayıcı çalışmıyorsa komut hiç çalışmaz (tam yalıtım yalnız kapsayıcıda mümkün)
+      if (ctx.noNetStrict && !(ctx.container && ctx.container.network === false)) return 'Katı ağ yok kipi açık: komut çalıştırılmadı. Ayarlar > Yapay zekâ bölümünden ağsız kapsayıcıyı başlat. / Strict no-network mode: command not run; start a network-less container in Settings > AI.';
       const secretInCmd = guard.secretKinds(cmd).length > 0;
       let safe = !!ctx.autoSafeCommands && !ctx.riskyTouched && isSafeCommand(cmd) && !guard.alwaysAsk(risk.level) && !secretInCmd;
       // Güvenilmeyen klasörde onaysız çalıştırma yok: önce klasör güveni istenir (tek sefer; ret = her komut onay ister)
       if (safe && ctx.trusted === false) safe = ctx.requestTrust ? await ctx.requestTrust() : false;
-      const ok = safe || (await approve({ tool: name, risk: secretInCmd ? 'secret' : risk.level, riskReasons: risk.reasons, summary: (ctx.container ? '[kapsayıcı] ' : '') + (ctx.noNet && risk.level === 'network' ? '[ağ yok kipi: tam yalıtım değildir] ' : '') + (secretInCmd ? '⚠ gizli bilgi izi · ' : '') + (ctx.riskyTouched && ctx.autoSafeCommands ? 'Komut çalıştır (derlemeyi etkileyen dosya değişti)' : 'Komut çalıştır'), preview: cmd }));
+      const ok = safe || (await approve({ tool: name, risk: secretInCmd ? 'secret' : risk.level, riskReasons: risk.reasons, summary: (ctx.container ? '[kapsayıcı] ' : '') + (ctx.noNet && ctx.container && ctx.container.network === false ? '[ağ yok: kapsayıcı --network none, tam yalıtım] ' : ctx.noNet && risk.level === 'network' ? '[ağ yok kipi: tam yalıtım değildir] ' : '') + (secretInCmd ? '⚠ gizli bilgi izi · ' : '') + (ctx.riskyTouched && ctx.autoSafeCommands ? 'Komut çalıştır (derlemeyi etkileyen dosya değişti)' : 'Komut çalıştır'), preview: cmd }));
       if (!ok) return 'Kullanıcı reddetti.';
       return await new Promise((resolve) => {
         const done = (err, stdout, stderr) => {
@@ -281,14 +283,15 @@ async function runToolRaw(name, input, ctx) {
             const ka = execId && require('./agent-container.cjs').killArgs(ctx.container.name, execId);
             if (ka) execFile('docker', ka, { timeout: 15000, windowsHide: true }, () => {}); // kapsayıcı içindeki süreç de (G75)
           }
-          resolve(clip(`${err ? `çıkış hatası: ${err.code ?? err.message}\n` : ''}${stdout}${stderr ? `\n[stderr]\n${stderr}` : ''}`.trim() || '(çıktı yok)'));
+          const body = `${err ? `çıkış hatası: ${err.code ?? err.message}\n` : ''}${stdout}${stderr ? `\n[stderr]\n${stderr}` : ''}`.trim() || '(çıktı yok)';
+          resolve(clip(execId ? require('./agent-container.cjs').mapOut(body) : body)); // kapsayıcı yolları köke göreli döner (G75)
         };
         const opts = { timeout: safe || isSafeCommand(cmd) ? 180000 : 60000, maxBuffer: 1024 * 1024, windowsHide: true, detached: process.platform !== 'win32' };
         // Geliştirme kapsayıcısı (G75): komut ana makinede değil, bağlı kapsayıcıda (docker exec, kabuksuz) koşar; dosya araçları ana makinede kalır
         const inCtr = ctx.container && /^[a-zA-Z0-9_.-]{1,64}$/.test(String(ctx.container.name));
         const execId = inCtr ? require('crypto').randomBytes(8).toString('hex') : '';
         const child = inCtr
-          ? execFile('docker', require('./agent-container.cjs').execArgs(ctx.container.name, cmd, ctx.noNet ? guard.NO_NET_ENV : null, execId), opts, done)
+          ? execFile('docker', require('./agent-container.cjs').execArgs(ctx.container.name, require('./agent-container.cjs').mapCmd(cmd, root), ctx.noNet ? guard.NO_NET_ENV : null, execId), opts, done)
           : exec(cmd, { ...opts, cwd: root, env: { ...process.env, NOVA_AI_AGENT: '1', ...(ctx.noNet ? guard.NO_NET_ENV : {}) } }, done);
         if (ctx.procs) ctx.procs.add(child);
       });
