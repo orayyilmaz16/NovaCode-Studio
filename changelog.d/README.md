@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261226-195637-buyuk-dosya-bolme-ab4f|improve · Bakım]] → [[explorer]] · [[git-github]] · [[terminal]]
 - [[20261226-193910-sync-oda-siniri-bc71|fix · Güvenlik]] → [[security-kvkk]] · [[sync-deploy]] · [[collab-invite]]
 - [[20261226-192635-f11-sohbet-yorum-6563|feat · Ortak düzenleme]] → [[collab-invite]] · [[sync-deploy]]
 - [[20261226-190823-py-debug-next-edit-model-4972|feat · Ajan hata ayıklama ve düzenleme tahmini]] → [[debugging]] · [[smart-welcome]]

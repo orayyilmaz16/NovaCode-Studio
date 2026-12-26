@@ -193,7 +193,8 @@
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1263 |
+| `src/components/AIAssistant.tsx` | 1111 |
+| `src/components/AIAssistantParts.tsx` | 164 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActionLog.tsx` | 42 |
 | `src/components/ActivityBar.tsx` | 86 |
@@ -257,7 +258,7 @@
 | `src/components/EvalPanel.tsx` | 52 |
 | `src/components/ExtSandboxUi.tsx` | 141 |
 | `src/components/ExtensionsPanel.tsx` | 303 |
-| `src/components/FileTree.tsx` | 1346 |
+| `src/components/FileTree.tsx` | 1153 |
 | `src/components/FileTypeIcon.tsx` | 226 |
 | `src/components/FolderCommands.tsx` | 62 |
 | `src/components/GettingStarted.tsx` | 63 |
@@ -266,7 +267,8 @@
 | `src/components/GitFileHistory.tsx` | 55 |
 | `src/components/GitHistory.tsx` | 366 |
 | `src/components/GitHistoryFilter.tsx` | 76 |
-| `src/components/GitPanel.tsx` | 1249 |
+| `src/components/GitPanel.tsx` | 1118 |
+| `src/components/GitPanelParts.tsx` | 119 |
 | `src/components/GitPrPanel.tsx` | 71 |
 | `src/components/GitPrimaryButton.tsx` | 52 |
 | `src/components/GitRebasePanel.tsx` | 80 |
@@ -372,6 +374,7 @@
 | `src/components/WindowControls.tsx` | 48 |
 | `src/components/WorkspaceRootsPanel.tsx` | 59 |
 | `src/components/WorkspaceSettingsIo.tsx` | 76 |
+| `src/components/fileTreeParts.tsx` | 207 |
 
 ### Servisler
 | Dosya | Satır |
@@ -648,8 +651,9 @@
 | `src/i18n/uiText.ts` | 1011 |
 | `src/i18n/uiTextAgentBoard.ts` | 107 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 1269 |
+| `src/i18n/uiTextAi.ts` | 1181 |
 | `src/i18n/uiTextAiChat.ts` | 257 |
+| `src/i18n/uiTextAiMore.ts` | 101 |
 | `src/i18n/uiTextAiPreview.ts` | 830 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
@@ -688,7 +692,8 @@
 | `src/i18n/uiTextShellInt.ts` | 139 |
 | `src/i18n/uiTextTemplates.ts` | 95 |
 | `src/i18n/uiTextTerm.ts` | 123 |
-| `src/i18n/uiTextTheme.ts` | 1499 |
+| `src/i18n/uiTextTheme.ts` | 1150 |
+| `src/i18n/uiTextThemeMore.ts` | 362 |
 | `src/i18n/uiTextViewExtra.ts` | 255 |
 | `src/i18n/uiTextViewTools.ts` | 158 |
 | `src/i18n/uiTextViewers.ts` | 191 |

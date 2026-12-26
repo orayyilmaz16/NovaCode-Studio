@@ -23,7 +23,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     ok(TF.parseTreeFilter('src/a.b').text === 'src/a.b' && TF.parseTreeFilter('src/a.b').exts.length === 0, 'süzgeç: yol benzeri metin tür sayılmaz');
     ok(TF.parseTreeFilter(Array.from({ length: 20 }, (_, i) => `ext:e${i}`).join(' ')).exts.length === 8, 'süzgeç: en çok 8 tür');
     ok(TF.matchesExt('A.TS', ['ts']) && !TF.matchesExt('a.tsx', ['ts']) && TF.matchesExt('x.test.ts', ['test.ts']) && TF.matchesExt('.gitignore', ['gitignore']) && TF.matchesExt('x', []), 'süzgeç: ada göre tür eşleşmesi (çok noktalı ve nokta-dosya dahil)');
-    const ft = rd('src/components/FileTree.tsx');
+    const ft = rd('src/components/FileTree.tsx') + rd('src/components/fileTreeParts.tsx');
     ok(/parseTreeFilter\(filter\)/.test(ft) && /matchesExt\(it\.name, pf\.exts, pf\.notExts\)/.test(ft) && /eeFilterPh/.test(ft) && /ednFilterHelp/.test(ft), 'gezgin: filtre kutusu tür süzgecini kullanır, ipucu var');
 
     // ---- 3) Kaydedilmedi işareti

@@ -26,7 +26,7 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
     ok(all.filter((x) => x.bookmark).length === 50 && B.bookmarkList(all).length === 50, 'en çok 50 yer imi');
     ok(B.toggleBookmark(all, 'm0').filter((x) => x.bookmark).length === 49, 'sınır doluyken kaldırma serbest');
   } finally { await vite.close(); }
-  const ai = rd('src/components/AIAssistant.tsx');
+  const ai = rd('src/components/AIAssistant.tsx') + rd('src/components/AIAssistantParts.tsx');
   ok((ai.match(/<MarkBtn on=\{!!m\.bookmark\}/g) || []).length === 2 && /<ChatBookmarks items=\{bookmarks\} onGo=\{\(id\) => setGotoMsg\(id\)\}/.test(ai), 'arayüz: kullanıcı ve asistan iletisinde düğme, başlıkta liste, tıklayınca kaydırma');
   ok(/aria-pressed=\{on\}/.test(ai) && /if \(!items\.length\) return null;/.test(rd('src/components/ChatBookmarks.tsx')), 'erişilebilir düğme; işaret yoksa liste görünmez');
   const tx = rd('src/i18n/uiTextAi.ts');

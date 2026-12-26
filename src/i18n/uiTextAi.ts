@@ -1,6 +1,8 @@
 // AI paneli ve Ayarlar'a ait arayüz metinleri (8 dil). Ana pakette değil, bu bölümlerle birlikte gecikmeli yüklenir (paket bütçesi).
 // Modül yüklenince kendini t() kaydına ekler; kullanan bileşenler bu dosyayı içe aktarmalıdır.
 import { registerTexts, type UiLang } from './uiText';
+import './uiTextAiMore'; // devamı: betiklerce anılmayan anahtarlar (dosya boyutu bütçesi)
+import type { AiMoreKey as MoreKey } from './uiTextAiMore';
 
 type Dict = Record<UiLang, string>;
 
@@ -650,9 +652,6 @@ export const AI_TEXT = {
   optDictUi: {
     tr: "Arayüz dili", en: "Interface language", de: "Oberflächensprache", ru: "Язык интерфейса", ar: "لغة الواجهة", es: "Idioma de la interfaz", fr: "Langue de l’interface", az: "İnterfeys dili",
   },
-  optDictAuto: {
-    tr: "Otomatik algıla", en: "Detect automatically", de: "Automatisch erkennen", ru: "Определять автоматически", ar: "كشف تلقائي", es: "Detectar automáticamente", fr: "Détecter automatiquement", az: "Avtomatik aşkarla",
-  },
   set_aiDictationAutoSend: {
     tr: "Dikteden sonra otomatik gönder", en: "Send automatically after dictation", de: "Nach dem Diktat automatisch senden", ru: "Отправлять автоматически после диктовки", ar: "إرسال تلقائي بعد الإملاء", es: "Enviar automáticamente tras el dictado", fr: "Envoyer automatiquement après la dictée", az: "Diktədən sonra avtomatik göndər",
   },
@@ -677,44 +676,17 @@ export const AI_TEXT = {
   setDesc_aiPersonaStyle: {
     tr: "Asistanın yanıt uzunluğunu ve ayrıntı düzeyini belirler. Her iki modda geçerlidir.", en: "Sets how long and detailed the assistant's answers are. Applies to both modes.", de: "Legt Länge und Detailgrad der Antworten fest. Gilt für beide Modi.", ru: "Задаёт длину и подробность ответов. Действует в обоих режимах.", ar: "يحدد طول الردود ومستوى تفصيلها. يسري في الوضعين.", es: "Define la longitud y el detalle de las respuestas. Vale para ambos modos.", fr: "Définit la longueur et le niveau de détail des réponses. Valable pour les deux modes.", az: "Cavabların uzunluğunu və detal səviyyəsini təyin edir. Hər iki rejimdə keçərlidir.",
   },
-  optStyleConcise: {
-    tr: "Kısa", en: "Concise", de: "Knapp", ru: "Кратко", ar: "موجز", es: "Breve", fr: "Concis", az: "Qısa",
-  },
-  optStyleBalanced: {
-    tr: "Dengeli", en: "Balanced", de: "Ausgewogen", ru: "Сбалансированно", ar: "متوازن", es: "Equilibrado", fr: "Équilibré", az: "Balanslı",
-  },
-  optStyleDetailed: {
-    tr: "Ayrıntılı", en: "Detailed", de: "Ausführlich", ru: "Подробно", ar: "مفصّل", es: "Detallado", fr: "Détaillé", az: "Ətraflı",
-  },
   set_aiPersonaTone: {
     tr: "Ton", en: "Tone", de: "Ton", ru: "Тон", ar: "النبرة", es: "Tono", fr: "Ton", az: "Ton",
   },
   setDesc_aiPersonaTone: {
     tr: "Asistanın konuşma üslubu: samimi, nötr veya resmi.", en: "The assistant's voice: friendly, neutral or formal.", de: "Sprechstil des Assistenten: freundlich, neutral oder formell.", ru: "Манера общения ассистента: дружелюбная, нейтральная или официальная.", ar: "أسلوب حديث المساعد: ودّي أو محايد أو رسمي.", es: "El estilo del asistente: cercano, neutro o formal.", fr: "Le ton de l'assistant : amical, neutre ou formel.", az: "Köməkçinin danışıq tərzi: səmimi, neytral və ya rəsmi.",
   },
-  optToneFriendly: {
-    tr: "Samimi", en: "Friendly", de: "Freundlich", ru: "Дружелюбный", ar: "ودّي", es: "Cercano", fr: "Amical", az: "Səmimi",
-  },
-  optToneNeutral: {
-    tr: "Nötr", en: "Neutral", de: "Neutral", ru: "Нейтральный", ar: "محايد", es: "Neutro", fr: "Neutre", az: "Neytral",
-  },
-  optToneFormal: {
-    tr: "Resmi", en: "Formal", de: "Formell", ru: "Официальный", ar: "رسمي", es: "Formal", fr: "Formel", az: "Rəsmi",
-  },
   set_aiPersonaLevel: {
     tr: "Deneyim seviyen", en: "Your experience level", de: "Dein Erfahrungsstand", ru: "Твой уровень опыта", ar: "مستوى خبرتك", es: "Tu nivel de experiencia", fr: "Ton niveau d'expérience", az: "Təcrübə səviyyən",
   },
   setDesc_aiPersonaLevel: {
     tr: "Yeni başlayana terimleri açıklar, deneyliye doğrudan teknik ayrıntıya girer.", en: "Explains terms to beginners and goes straight to technical detail for experts.", de: "Erklärt Einsteigern Begriffe, geht bei Profis direkt ins Detail.", ru: "Новичкам объясняет термины, опытным сразу даёт технические детали.", ar: "يشرح المصطلحات للمبتدئ ويدخل في التفاصيل التقنية مباشرة للخبير.", es: "Explica los términos a quien empieza y va al detalle técnico con quien ya sabe.", fr: "Explique les termes aux débutants et va droit au détail technique pour les experts.", az: "Yeni başlayana terminləri izah edir, təcrübəliyə birbaşa texniki detala keçir.",
-  },
-  optLevelBeginner: {
-    tr: "Yeni başlıyorum", en: "Beginner", de: "Einsteiger", ru: "Новичок", ar: "مبتدئ", es: "Principiante", fr: "Débutant", az: "Yeni başlayıram",
-  },
-  optLevelIntermediate: {
-    tr: "Orta", en: "Intermediate", de: "Fortgeschritten", ru: "Средний", ar: "متوسط", es: "Intermedio", fr: "Intermédiaire", az: "Orta",
-  },
-  optLevelExpert: {
-    tr: "Deneyimli", en: "Expert", de: "Experte", ru: "Эксперт", ar: "خبير", es: "Experto", fr: "Expert", az: "Təcrübəli",
   },
   set_aiPersonaProfile: {
     tr: "Hakkında / tercihlerin", en: "About you / preferences", de: "Über dich / Vorlieben", ru: "О тебе / предпочтения", ar: "نبذة عنك / تفضيلاتك", es: "Sobre ti / preferencias", fr: "À propos de toi / préférences", az: "Haqqında / seçimlərin",
@@ -728,9 +700,6 @@ export const AI_TEXT = {
   setDesc_aiContextPreview: {
     tr: "Giriş kutusunun üstünde, mesajla birlikte gidecek dosya veya seçimi gösterir; tıklayarak bağlamı kapatabilirsin.", en: "Shows above the input which file or selection goes with your message; click it to turn context off.", de: "Zeigt über dem Eingabefeld, welche Datei oder Auswahl mitgeht; per Klick schaltest du den Kontext aus.", ru: "Над полем ввода показывает, какой файл или выделение уйдёт с сообщением; по клику контекст отключается.", ar: "يعرض فوق حقل الإدخال الملف أو التحديد المرافق لرسالتك؛ انقر لإيقاف السياق.", es: "Muestra sobre el cuadro qué archivo o selección acompaña al mensaje; haz clic para desactivar el contexto.", fr: "Affiche au-dessus de la saisie le fichier ou la sélection joint au message ; clique pour désactiver le contexte.", az: "Giriş qutusunun üstündə mesajla gedəcək fayl və ya seçimi göstərir; klikləyib konteksti söndürə bilərsən.",
   },
-  aiCtxSel: {
-    tr: "{n} satır seçili", en: "{n} lines selected", de: "{n} Zeilen markiert", ru: "Выделено строк: {n}", ar: "{n} أسطر محددة", es: "{n} líneas seleccionadas", fr: "{n} lignes sélectionnées", az: "{n} sətir seçilib",
-  },
   aiCtxSecret: {
     tr: "gizli dosya, gönderilmez", en: "secret file, not sent", de: "geheime Datei, wird nicht gesendet", ru: "секретный файл, не отправляется", ar: "ملف سري، لا يُرسل", es: "archivo secreto, no se envía", fr: "fichier secret, non envoyé", az: "gizli fayl, göndərilmir",
   },
@@ -743,27 +712,6 @@ export const AI_TEXT = {
   aiCtxTrunc: {
     tr: "ilk {n} karakter", en: "first {n} characters", de: "erste {n} Zeichen", ru: "первые {n} символов", ar: "أول {n} حرف", es: "primeros {n} caracteres", fr: "{n} premiers caractères", az: "ilk {n} simvol",
   },
-  aiCtxFile: {
-    tr: "dosya başı", en: "start of file", de: "Dateianfang", ru: "начало файла", ar: "بداية الملف", es: "inicio del archivo", fr: "début du fichier", az: "faylın əvvəli",
-  },
-  aiCtxOn: {
-    tr: "Bu mesajla yerel modele gider. Kapatmak için tıkla.", en: "Goes to the local model with this message. Click to turn off.", de: "Geht mit dieser Nachricht ans lokale Modell. Klicken zum Ausschalten.", ru: "Уйдёт в локальную модель вместе с сообщением. Нажми, чтобы отключить.", ar: "يُرسل إلى النموذج المحلي مع هذه الرسالة. انقر للإيقاف.", es: "Va al modelo local con este mensaje. Haz clic para desactivar.", fr: "Part vers le modèle local avec ce message. Clique pour désactiver.", az: "Bu mesajla yerli modelə gedir. Söndürmək üçün klikləyin.",
-  },
-  aiCtxOff: {
-    tr: "Bağlam kapalı: yalnız yazdığın metin gider. Açmak için tıkla.", en: "Context off: only what you type is sent. Click to turn on.", de: "Kontext aus: nur dein Text wird gesendet. Klicken zum Einschalten.", ru: "Контекст отключён: уходит только твой текст. Нажми, чтобы включить.", ar: "السياق متوقف: يُرسل نصك فقط. انقر للتشغيل.", es: "Contexto desactivado: solo se envía lo que escribes. Haz clic para activarlo.", fr: "Contexte désactivé : seul ton texte est envoyé. Clique pour l'activer.", az: "Kontekst söndürülüb: yalnız yazdığın mətn gedir. Yandırmaq üçün klikləyin.",
-  },
-  aiSelExplain: {
-    tr: "Seçili kodu açıkla", en: "Explain the selected code", de: "Erkläre den markierten Code", ru: "Объясни выделенный код", ar: "اشرح الكود المحدد", es: "Explica el código seleccionado", fr: "Explique le code sélectionné", az: "Seçilmiş kodu izah et",
-  },
-  aiSelBugs: {
-    tr: "Seçimdeki hataları bul", en: "Find bugs in the selection", de: "Finde Fehler in der Auswahl", ru: "Найди ошибки в выделении", ar: "ابحث عن الأخطاء في التحديد", es: "Busca errores en la selección", fr: "Trouve les bugs dans la sélection", az: "Seçimdəki xətaları tap",
-  },
-  aiSelSimplify: {
-    tr: "Seçimi sadeleştir", en: "Simplify the selection", de: "Vereinfache die Auswahl", ru: "Упрости выделенное", ar: "بسّط التحديد", es: "Simplifica la selección", fr: "Simplifie la sélection", az: "Seçimi sadələşdir",
-  },
-  aiSelDoc: {
-    tr: "Seçime yorum ekle", en: "Document the selection", de: "Dokumentiere die Auswahl", ru: "Задокументируй выделенное", ar: "وثّق التحديد", es: "Documenta la selección", fr: "Documente la sélection", az: "Seçimə şərh əlavə et",
-  },
   set_aiSmartInsight: {
     tr: "Akıllı başlık ve devam önerileri", en: "Smart title and follow-up suggestions", de: "Intelligenter Titel und Folgevorschläge", ru: "Умный заголовок и подсказки продолжения", ar: "عنوان ذكي واقتراحات المتابعة", es: "Título inteligente y sugerencias de seguimiento", fr: "Titre intelligent et suggestions de suite", az: "Ağıllı başlıq və davam təklifləri",
   },
@@ -775,9 +723,6 @@ export const AI_TEXT = {
   },
   setDesc_aiPersonaLangNotes: {
     tr: "\"dil: not; dil2: not\" biçiminde (ör. \"python: tip ipuçları kullan; ts: strict, 2 boşluk\"). Yalnız açık dosyanın diline uyan not modele gider. Kişisel veri yazma.", en: "Format \"language: note; language2: note\" (e.g. \"python: use type hints; ts: strict, 2 spaces\"). Only the note matching the open file's language goes to the model. Don't write personal data.", de: "Format \"Sprache: Notiz; Sprache2: Notiz\" (z. B. \"python: Typhinweise nutzen; ts: strict, 2 Leerzeichen\"). Nur die zur geöffneten Datei passende Notiz geht ans Modell. Keine persönlichen Daten eintragen.", ru: "Формат «язык: заметка; язык2: заметка» (напр. «python: используй аннотации типов; ts: strict, 2 пробела»). В модель уходит только заметка для языка открытого файла. Не пиши личные данные.", ar: "بالصيغة «اللغة: ملاحظة؛ لغة2: ملاحظة» (مثل «python: استخدم تلميحات الأنواع؛ ts: strict، مسافتان»). تُرسل إلى النموذج فقط الملاحظة المطابقة للغة الملف المفتوح. لا تكتب بيانات شخصية.", es: "Formato «lenguaje: nota; lenguaje2: nota» (p. ej. «python: usa type hints; ts: strict, 2 espacios»). Solo la nota del lenguaje del archivo abierto va al modelo. No escribas datos personales.", fr: "Format « langage : note ; langage2 : note » (ex. « python : utilise les type hints ; ts : strict, 2 espaces »). Seule la note du langage du fichier ouvert va au modèle. N'écris pas de données personnelles.", az: "«dil: qeyd; dil2: qeyd» formatında (məs. «python: tip işarələrindən istifadə et; ts: strict, 2 boşluq»). Modelə yalnız açıq faylın dilinə uyğun qeyd gedir. Şəxsi məlumat yazma.",
-  },
-  aiFollowups: {
-    tr: "Devam önerileri", en: "Follow-up suggestions", de: "Folgevorschläge", ru: "Подсказки продолжения", ar: "اقتراحات المتابعة", es: "Sugerencias de seguimiento", fr: "Suggestions de suite", az: "Davam təklifləri",
   },
   grpAgentWin: {
     tr: "Ajan Penceresi", en: "Agent Window", de: "Agent-Fenster", ru: "Окно агента", ar: "نافذة الوكيل", es: "Ventana del agente", fr: "Fenêtre d'agent", az: "Agent Pəncərəsi",
@@ -799,12 +744,6 @@ export const AI_TEXT = {
   },
   setDesc_agentWinButton: {
     tr: "Klasör açık değilken düğme zaten görünmez. Gizliyken pencere komut paletinden açılır.", en: "The button is already hidden while no folder is open. When hidden, open the window from the command palette.", de: "Ohne geöffneten Ordner ist die Schaltfläche ohnehin ausgeblendet. Ausgeblendet öffnest du das Fenster über die Befehlspalette.", ru: "Без открытой папки кнопка и так скрыта. Когда она скрыта, открывайте окно через палитру команд.", ar: "يكون الزر مخفياً أصلاً عند عدم فتح مجلد. عند الإخفاء افتح النافذة من لوحة الأوامر.", es: "Sin carpeta abierta el botón ya se oculta. Oculto, abre la ventana desde la paleta de comandos.", fr: "Sans dossier ouvert, le bouton est déjà masqué. Masqué, ouvrez la fenêtre depuis la palette de commandes.", az: "Qovluq açıq olmayanda düymə onsuz da görünmür. Gizlidirsə pəncərəni komanda panelindən aç.",
-  },
-  aiUsageTotal: {
-    tr: "Oturum toplamı: {in} giriş / {out} çıkış token", en: "Session total: {in} in / {out} out tokens", de: "Sitzung gesamt: {in} Eingabe- / {out} Ausgabe-Token", ru: "Всего за сессию: {in} вх. / {out} исх. токенов", ar: "إجمالي الجلسة: {in} رمز إدخال / {out} رمز إخراج", es: "Total de la sesión: {in} de entrada / {out} de salida (tokens)", fr: "Total de la session : {in} en entrée / {out} en sortie (jetons)", az: "Sessiya cəmi: {in} giriş / {out} çıxış token",
-  },
-  aiProjInstr: {
-    tr: "Yönergeler: {file}", en: "Instructions: {file}", de: "Anweisungen: {file}", ru: "Инструкции: {file}", ar: "التعليمات: {file}", es: "Instrucciones: {file}", fr: "Consignes : {file}", az: "Təlimatlar: {file}",
   },
   aiProjInstrTip: {
     tr: "Bu dosyanın ilk {n} karakteri her istekte sistem istemine eklenir ve yapay zekâ sağlayıcına gider. Gizli bilgi yazma.", en: "The first {n} characters of this file are added to the system prompt of every request and sent to your AI provider. Do not put secrets in it.", de: "Die ersten {n} Zeichen dieser Datei werden bei jeder Anfrage dem Systemprompt hinzugefügt und an Ihren KI-Anbieter gesendet. Keine Geheimnisse hineinschreiben.", ru: "Первые {n} символов этого файла добавляются в системный промпт каждого запроса и отправляются вашему ИИ-провайдеру. Не храните в нём секреты.", ar: "تُضاف أول {n} حرفًا من هذا الملف إلى موجّه النظام في كل طلب وتُرسل إلى مزوّد الذكاء الاصطناعي لديك. لا تكتب فيه أسرارًا.", es: "Los primeros {n} caracteres de este archivo se añaden al prompt del sistema de cada solicitud y se envían a tu proveedor de IA. No guardes secretos en él.", fr: "Les {n} premiers caractères de ce fichier sont ajoutés au prompt système de chaque requête et envoyés à votre fournisseur d’IA. N’y mettez aucun secret.", az: "Bu faylın ilk {n} simvolu hər sorğunun sistem təlimatına əlavə olunur və süni intellekt təminatçınıza göndərilir. İçinə gizli məlumat yazmayın.",
@@ -832,12 +771,6 @@ export const AI_TEXT = {
   },
   setDesc_aiCtxBudget: {
     tr: "Seçtiğin token bütçesi aşılırsa modele en eski iletiler gönderilmez (sohbetin kendisi silinmez). Modelin gerçek penceresine göre seç; kapalıysa hiçbir şey kısaltılmaz.", en: "If the chosen token budget is exceeded, the oldest messages are not sent to the model (the chat itself is not deleted). Pick it to match your model's real window; when off, nothing is trimmed.", de: "Wird das gewählte Token-Budget überschritten, werden die ältesten Nachrichten nicht ans Modell gesendet (der Chat bleibt erhalten). Passend zum echten Fenster des Modells wählen; aus = nichts wird gekürzt.", ru: "Если выбранный бюджет токенов превышен, самые старые сообщения не отправляются модели (сам чат не удаляется). Выберите по реальному окну модели; выключено — ничего не сокращается.", ar: "إذا تجاوزت ميزانية الرموز المختارة فلن تُرسل أقدم الرسائل إلى النموذج (لا تُحذف المحادثة نفسها). اخترها بحسب نافذة نموذجك الفعلية؛ وعند الإيقاف لا يُقصَّر شيء.", es: "Si se supera el presupuesto de tokens elegido, los mensajes más antiguos no se envían al modelo (el chat no se borra). Elígelo según la ventana real de tu modelo; desactivado, no se recorta nada.", fr: "Si le budget de tokens choisi est dépassé, les messages les plus anciens ne sont pas envoyés au modèle (la discussion n’est pas supprimée). Choisis-le selon la fenêtre réelle du modèle ; désactivé, rien n’est raccourci.", az: "Seçilən token büdcəsi aşılarsa ən köhnə mesajlar modelə göndərilmir (söhbətin özü silinmir). Modelin real pəncərəsinə görə seç; söndürülübsə heç nə qısaldılmır.",
-  },
-  optCtxOff: {
-    tr: "Kapalı", en: "Off", de: "Aus", ru: "Выкл.", ar: "متوقف", es: "Desactivado", fr: "Désactivé", az: "Söndürülüb",
-  },
-  aiCtxTrimmed: {
-    tr: "Bağlam bütçesi için {n} eski ileti bu istekte modele gönderilmedi.", en: "{n} older message(s) were not sent to the model in this request (context budget).", de: "{n} ältere Nachricht(en) wurden bei dieser Anfrage nicht ans Modell gesendet (Kontextbudget).", ru: "Старых сообщений не отправлено модели в этом запросе (бюджет контекста): {n}.", ar: "لم تُرسل {n} رسالة قديمة إلى النموذج في هذا الطلب (ميزانية السياق).", es: "{n} mensaje(s) antiguo(s) no se enviaron al modelo en esta solicitud (presupuesto de contexto).", fr: "{n} ancien(s) message(s) non envoyé(s) au modèle pour cette requête (budget de contexte).", az: "Kontekst büdcəsi üçün {n} köhnə mesaj bu sorğuda modelə göndərilmədi.",
   },
   aiRisk_write: {
     tr: "Risk: dosya değiştirebilir", en: "Risk: may modify files", de: "Risiko: kann Dateien ändern", ru: "Риск: может изменять файлы", ar: "الخطورة: قد يعدّل الملفات", es: "Riesgo: puede modificar archivos", fr: "Risque : peut modifier des fichiers", az: "Risk: faylları dəyişə bilər",
@@ -896,15 +829,6 @@ export const AI_TEXT = {
   alCols: {
     tr: "Araç · Hedef · Risk · Süre", en: "Tool · Target · Risk · Time", de: "Tool · Ziel · Risiko · Zeit", ru: "Инструмент · Цель · Риск · Время", ar: "الأداة · الهدف · الخطورة · الزمن", es: "Herramienta · Destino · Riesgo · Tiempo", fr: "Outil · Cible · Risque · Durée", az: "Alət · Hədəf · Risk · Müddət",
   },
-  aiApproveSessionEdit: {
-    tr: "Bu oturumda bu aracı hep onayla", en: "Always approve this tool in this session", de: "Dieses Tool in dieser Sitzung immer genehmigen", ru: "Всегда разрешать этот инструмент в этой сессии", ar: "الموافقة دائمًا على هذه الأداة في هذه الجلسة", es: "Aprobar siempre esta herramienta en esta sesión", fr: "Toujours approuver cet outil pour cette session", az: "Bu sessiyada bu alətə həmişə icazə ver",
-  },
-  aiGrantsTitle: {
-    tr: "Oturum izinleri", en: "Session permissions", de: "Sitzungsberechtigungen", ru: "Разрешения сессии", ar: "أذونات الجلسة", es: "Permisos de la sesión", fr: "Autorisations de session", az: "Sessiya icazələri",
-  },
-  aiGrantRevoke: {
-    tr: "İzni geri al", en: "Revoke permission", de: "Berechtigung widerrufen", ru: "Отозвать разрешение", ar: "إلغاء الإذن", es: "Revocar permiso", fr: "Révoquer l’autorisation", az: "İcazəni geri al",
-  },
   set_aiAgentStepMode: {
     tr: "Tek adım kipi", en: "Step-by-step mode", de: "Einzelschritt-Modus", ru: "Пошаговый режим", ar: "وضع الخطوة الواحدة", es: "Modo paso a paso", fr: "Mode pas à pas", az: "Addım-addım rejim",
   },
@@ -931,15 +855,6 @@ export const AI_TEXT = {
   },
   aiPickFolderHint: {
     tr: "Klasör (dosya adları bağlama girer)", en: "Folder (file names go into the context)", de: "Ordner (Dateinamen gehen in den Kontext)", ru: "Папка (имена файлов попадают в контекст)", ar: "مجلد (تدخل أسماء الملفات في السياق)", es: "Carpeta (los nombres de archivo entran en el contexto)", fr: "Dossier (les noms de fichiers entrent dans le contexte)", az: "Qovluq (fayl adları kontekstə düşür)",
-  },
-  aiDenyWhy: {
-    tr: "Reddet + neden", en: "Deny + reason", de: "Ablehnen + Grund", ru: "Отклонить + причина", ar: "رفض + سبب", es: "Rechazar + motivo", fr: "Refuser + motif", az: "Rədd et + səbəb",
-  },
-  aiDenyWhyPh: {
-    tr: "Neden reddettin? (ajana iletilir)", en: "Why deny? (sent to the agent)", de: "Warum ablehnen? (geht an den Agenten)", ru: "Почему отклонено? (передаётся агенту)", ar: "لماذا رفضت؟ (يُرسل إلى الوكيل)", es: "¿Por qué lo rechazas? (se envía al agente)", fr: "Pourquoi refuser ? (transmis à l’agent)", az: "Niyə rədd etdin? (agentə göndərilir)",
-  },
-  aiDenySend: {
-    tr: "Reddet ve gönder", en: "Deny and send", de: "Ablehnen und senden", ru: "Отклонить и отправить", ar: "ارفض وأرسل", es: "Rechazar y enviar", fr: "Refuser et envoyer", az: "Rədd et və göndər",
   },
   srTodoSolve: {
     tr: "Ajanla çöz", en: "Solve with agent", de: "Mit Agent lösen", ru: "Решить с агентом", ar: "حلّ بالوكيل", es: "Resolver con el agente", fr: "Résoudre avec l’agent", az: "Agentlə həll et",
@@ -1259,11 +1174,8 @@ export const AI_TEXT = {
   aiCtxRefsHint: {
     tr: "İmlecin altındaki adın tanımı, içe aktaranlar ve kullanımları", en: "Definition, importers and usages of the name under the cursor", de: "Definition, Importe und Verwendungen des Namens unter dem Cursor", ru: "Определение, импорты и использования имени под курсором", ar: "تعريف الاسم تحت المؤشر ومن يستورده واستخداماته", es: "Definición, importaciones y usos del nombre bajo el cursor", fr: "Définition, importations et usages du nom sous le curseur", az: "Kursorun altındakı adın tərifi, import edənlər və istifadələri",
   },
-  aiCtxCodeHint: {
-    tr: "Projede anlamsal ara (iletin sorgu olur; önce Ayarlar'dan dizin kur)", en: "Semantic search in the project (your message is the query; build the index in Settings first)", de: "Semantische Suche im Projekt (deine Nachricht ist die Anfrage; zuerst den Index in den Einstellungen erstellen)", ru: "Семантический поиск по проекту (ваше сообщение — запрос; сначала создайте индекс в настройках)", ar: "بحث دلالي في المشروع (رسالتك هي الاستعلام؛ أنشئ الفهرس من الإعدادات أولًا)", es: "Búsqueda semántica en el proyecto (tu mensaje es la consulta; crea antes el índice en Ajustes)", fr: "Recherche sémantique dans le projet (votre message est la requête ; créez d’abord l’index dans les paramètres)", az: "Layihədə semantik axtarış (mesajın sorğu olur; əvvəlcə Ayarlardan indeks qur)",
-  },
 } satisfies Record<string, Dict>;
 
-export type AiTextKey = keyof typeof AI_TEXT;
+export type AiTextKey = keyof typeof AI_TEXT | MoreKey;
 
 registerTexts(AI_TEXT);

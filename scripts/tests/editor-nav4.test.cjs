@@ -102,7 +102,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     ok(TF.parseTreeFilter('-').text === '-' && TF.parseTreeFilter('-foo').text === '-foo' && TF.parseTreeFilter('-ext:').active === false, 'süzgeç: yalın "-" ve "-foo" ad parçası, boş -ext: etkin değil');
     ok(TF.parseTreeFilter(Array.from({ length: 20 }, (_, i) => `-ext:e${i}`).join(' ')).notExts.length === 8, 'süzgeç: en çok 8 dışlama');
     ok(!TF.matchesExt('a.map', [], ['map']) && TF.matchesExt('a.ts', [], ['map']) && !TF.matchesExt('a.ts', ['ts'], ['ts']) && TF.matchesExt('a.ts', ['ts'], ['map']) && !TF.matchesExt('a.min.js.map', [], ['map']), 'süzgeç: dışlama istenen türle çakışırsa dışlama kazanır');
-    const ft = rd('src/components/FileTree.tsx');
+    const ft = rd('src/components/FileTree.tsx') + rd('src/components/fileTreeParts.tsx');
     ok(/pf\.foldersOnly \|\|/.test(ft) && /pf\.foldersOnly \? !!q/.test(ft) && /ednFilterHelp/.test(ft), 'gezgin: klasör modunda dosya yok, klasörler ad parçasına göre süzülür');
 
     // ---- 4) Son N dakikada değişenler

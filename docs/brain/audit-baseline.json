@@ -7,31 +7,6 @@
    "sev": "orta"
   },
   {
-   "k": "PERF-BIGFILE|src/components/AIAssistant.tsx",
-   "n": 1,
-   "sev": "orta"
-  },
-  {
-   "k": "PERF-BIGFILE|src/components/FileTree.tsx",
-   "n": 1,
-   "sev": "orta"
-  },
-  {
-   "k": "PERF-BIGFILE|src/components/GitPanel.tsx",
-   "n": 1,
-   "sev": "orta"
-  },
-  {
-   "k": "PERF-BIGFILE|src/i18n/uiTextAi.ts",
-   "n": 1,
-   "sev": "orta"
-  },
-  {
-   "k": "PERF-BIGFILE|src/i18n/uiTextTheme.ts",
-   "n": 1,
-   "sev": "orta"
-  },
-  {
    "k": "PERF-DYN-RE|src/components/Markdown.tsx",
    "n": 1,
    "sev": "düşük"
