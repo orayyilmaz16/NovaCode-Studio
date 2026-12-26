@@ -630,7 +630,7 @@ export interface ElectronBridge {
     runsClear?: () => Promise<{ success: boolean }>;
     /** Sağlayıcıya her istekte giden proje yönerge dosyası (içerik dönmez): ad, karakter sayısı, kesildi mi. */
     modelContext?: (model: string) => Promise<{ success: true; context: number | null } | { success: false; error: string }>;
-    projectInstructions?: () => Promise<{ file: string; chars: number; truncated: boolean; max: number } | null>;
+    projectInstructions?: () => Promise<{ file: string; chars: number; truncated: boolean; max: number; user?: { chars: number; truncated: boolean; max: number } | null; folders?: number } | null>;
     /** Ajan geçmişi (isteğe bağlı, varsayılan kapalı, yalnız yerel, 30 gün). */
     history?: () => Promise<AgentHistory>;
     historyEnable?: (on: boolean) => Promise<{ success: boolean }>;

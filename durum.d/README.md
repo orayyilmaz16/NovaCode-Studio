@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261226-053733-is-yuku-7-dilim-37-28a0|26.12.2026 · is-yuku-7-dilim-37]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261226-052551-is-yuku-7-dilim-36-a385|26.12.2026 · is-yuku-7-dilim-36]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261226-051820-is-yuku-7-dilim-35-02bc|26.12.2026 · is-yuku-7-dilim-35]] → [[testing]]
 - [[20261226-051052-is-yuku-7-dilim-34-63a2|26.12.2026 · is-yuku-7-dilim-34]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261225-133710-is-yuku-7-dilim-10-a7fe|25.12.2026 · is-yuku-7-dilim-10]] → [[terminal]]
 - [[20261225-131004-is-yuku-7-dilim-9-e76e|25.12.2026 · is-yuku-7-dilim-9]] → [[terminal]]
 - [[20261225-130110-is-yuku-7-dilim-8-500d|25.12.2026 · is-yuku-7-dilim-8]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
-- [[20261225-124300-is-yuku-7-dilim-7-8d4a|25.12.2026 · is-yuku-7-dilim-7]] → [[search-palette]]
 - [[20261225-123535-is-yuku-7-dilim-6-de33|25.12.2026 · is-yuku-7-dilim-6]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261225-122645-is-yuku-7-dilim-5-b71a|25.12.2026 · is-yuku-7-dilim-5]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261225-121110-is-yuku-7-dilim-4-77f5|25.12.2026 · is-yuku-7-dilim-4]] → [[docs/brain/actions/ai-assistant|ai-assistant]]

@@ -262,7 +262,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   const [activeId, setActiveId] = useState<string>(() => [...sessions].filter((s) => s.mode === defMode).sort((a, b) => b.updatedAt - a.updatedAt)[0]?.id ?? sessions[0]?.id);
   const session = sessions.find((s) => s.id === activeId) ?? sessions[0];
   // Proje yönerge dosyası (NOVA.md / .nova/instructions.md / AGENTS.md): hangisinin sağlayıcıya gittiği görünür; içerik okunmaz, yalnız ad ve boyut
-  const [projInstr, setProjInstr] = useState<{ file: string; chars: number; truncated: boolean; max: number } | null>(null);
+  const [projInstr, setProjInstr] = useState<{ file: string; chars: number; truncated: boolean; max: number; user?: { chars: number } | null; folders?: number } | null>(null);
   useEffect(() => {
     const load = () => { void window.electronAPI?.ai?.projectInstructions?.().then((r) => setProjInstr(r ?? null)).catch(() => setProjInstr(null)); };
     load();
@@ -1137,7 +1137,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
           <LocationPicker rootPath={rootPath} onPickFolder={onPickFolder} onOpenRecent={onOpenRecent} onOpenRemote={onOpenRemote} onOpenWsl={onOpenWsl} onOpenRepo={onOpenRepo} onConnectGithub={onConnectGithub} />
         )}
         {projInstr && (
-          <div data-ai-project-instr title={t('aiProjInstrTip').replace('{n}', String(projInstr.max))} className="mb-1.5 text-[11px] text-zinc-500 truncate" dir="ltr">{t('aiProjInstr').replace('{file}', projInstr.file)}{projInstr.truncated ? ` (${projInstr.max})` : ''}</div>
+          <div data-ai-project-instr title={t('aiProjInstrTip').replace('{n}', String(projInstr.max))} className="mb-1.5 text-[11px] text-zinc-500 truncate" dir="ltr">{projInstr.file ? <>{t('aiProjInstr').replace('{file}', projInstr.file)}{projInstr.truncated ? ` (${projInstr.max})` : ''}</> : null}{(projInstr.user || projInstr.folders) ? <span data-ai-memory-layers>{projInstr.file ? ' · ' : ''}{t('aiMemLayers').replace('{user}', projInstr.user ? String(projInstr.user.chars) : '0').replace('{n}', String(projInstr.folders ?? 0))}</span> : null}</div>
         )}
         {values.aiContextPreview !== false && activeFile && (
           <button
