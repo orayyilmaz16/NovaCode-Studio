@@ -260,3 +260,6 @@ Turn on **Settings > AI > Next edit suggestion** (off by default). After you cha
 
 ## Agent commands in a dev container
 Under **Settings > AI > Agent commands in a dev container**, start a local Docker container (from `.devcontainer/devcontainer.json`; you see and approve the full `docker run` command). The commands the agent runs then execute inside the container with only your folder mounted (no privileges, no Docker socket, no host network); file tools still work on the folder. Tick **disable network** to start it with `--network none`. Agents in separate worktrees do not use it. The container is removed when you stop it or quit the app.
+
+## No-network mode (partial)
+**Settings > AI > No-network mode** (off by default) gives the agent's commands proxy and offline environment variables (npm, pip, cargo, go, git) and makes network commands ask for approval with a warning. **It is not full isolation**: a program that ignores these variables can still reach the network. For real isolation start the dev container with "disable network".

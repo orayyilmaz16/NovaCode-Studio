@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: 7. iş yükü G14 (kısmi): ağ yok kipi (NO_NET_ENV + uyarılı ağ onayı). Açık: tam yalıtım değil; MCP/eklenti araçları kapsam dışı; gerçek yalıtım kapsayıcı --network none. <!-- alan: devcontainer -->
 - 26.12.2026: 7. iş yükü G75 (kısmi): ajan run_command'ı onaylı yerel kapsayıcıda (docker exec); gerçek Docker ile doğrulandı. Açık: yol eşlemesi yok; zaman aşımı kapsayıcı içi süreci öldürmez; worktree ajanları kullanmaz. <!-- alan: devcontainer -->
 - 26.12.2026: 7. iş yükü G32 (kısmi): sonraki düzenleme tahmini (nextEdit.ts, Monaco Tab/Esc, ayar kapalı varsayılan; model yok). Açık: model tabanlı genelleme yok; gerçek editörde elle denenmedi. <!-- alan: editor-tools -->
 - 26.12.2026: 7. iş yükü G27 (kısmi): delegate_tasks alt görev devri (≤4, plan onayı, derinlik 1, ayar 1–4 eşzamanlı). Açık: alt ajan ana bağlamı görmez; otomatik birleştirme yok; gerçek ajanla elle denenmedi. <!-- alan: agent-board -->
@@ -165,5 +166,4 @@ Kurallar:
 - 26.12.2026: 7. iş yükü G35 (kısmi): tarifler (recipes.cjs, RecipePicker, search:recipes); tarif yalnız alan doldurur, uygulama mevcut önizlemede. Açık: satır bazlı (çok satırlı/AST yok); ajan tarifi toplu değişiklik setini kendisi üretmez, sohbete gider; gerçek ajanla elle denenmedi. <!-- alan: search-palette -->
 - 26.12.2026: 7. iş yükü G2 (kısmi): ajan kontrol noktaları (checkpoints.cjs, CheckpointBar, ai:cpList/cpPlan/cpApply); bellekte, onaylı, kullanıcı değişikliği korumalı. Açık: kalıcı değil; run_command dosya etkileri izlenmiyor; git durumu geri alınmaz; gerçek ajanla elle denenmedi. <!-- alan: agent-board -->
 - 26.12.2026: 7. iş yükü G61 (kısmi): eklenti ajan araçları (agent.tool izni, nova.agent.registerTool, ext-agent-tools.cjs, ai:extToolsSet/extToolResult/extToolCall); her çağrıda onay, düz metin. Açık: şema/yetki katmanı yok (yalnız metin); nova-ext init şablonu yok; gerçek eklentiyle uçtan uca elle denenmedi. <!-- alan: extensions -->
-- 26.12.2026: G60 düzeltmesi: search_text sorgusu MCP tarafında kaçışlanıp motora verilir (CodeQL js/regex-injection, PR #765 sonrası). Açık: yok. <!-- alan: mcp -->
 <!-- durum:end -->

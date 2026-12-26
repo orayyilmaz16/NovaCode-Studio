@@ -13,7 +13,7 @@ const UNSAFE_PATH = /["`$%!\u0000-\u001f]/;
 const same = (a, b) => (process.platform === 'win32' ? String(a).toLowerCase() === String(b).toLowerCase() : a === b);
 
 /** docker exec argümanları (kabuksuz): komut kapsayıcıdaki sh -c'ye tek argüman olarak gider. */
-const execArgs = (name, cmd) => ['exec', '-w', '/workspace', '-e', 'NOVA_AI_AGENT=1', String(name), 'sh', '-c', String(cmd)];
+const execArgs = (name, cmd, env) => ['exec', '-w', '/workspace', '-e', 'NOVA_AI_AGENT=1', ...Object.entries(env || {}).flatMap(([k, v]) => ['-e', `${k}=${v}`]), String(name), 'sh', '-c', String(cmd)];
 
 function createContainerManager({ run = (args, opts) => new Promise((res) => execFile('docker', args, { timeout: 120000, windowsHide: true, maxBuffer: 1024 * 1024, ...opts }, (e, stdout, stderr) => res({ ok: !e, stdout: String(stdout || '').trim(), stderr: String(stderr || '').trim() }))) } = {}) {
   let active = null; // { name, root, image, network }

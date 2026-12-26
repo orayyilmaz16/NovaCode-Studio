@@ -81,7 +81,7 @@
 | `electron-preload.cjs` | 571 |
 | `electron/ai/agent-container.cjs` | 64 |
 | `electron/ai/agent-flow.cjs` | 84 |
-| `electron/ai/agent-guard.cjs` | 172 |
+| `electron/ai/agent-guard.cjs` | 182 |
 | `electron/ai/agent-worktree.cjs` | 144 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-pr.cjs` | 147 |
@@ -90,7 +90,7 @@
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
 | `electron/ai/ai-tools.cjs` | 278 |
-| `electron/ai/ai.cjs` | 932 |
+| `electron/ai/ai.cjs` | 934 |
 | `electron/ai/checkpoints.cjs` | 120 |
 | `electron/ai/command-file.cjs` | 127 |
 | `electron/ai/completion.cjs` | 182 |
@@ -183,18 +183,18 @@
 |---|---|
 | `src/App.tsx` | 2006 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 1117 |
+| `src/types.ts` | 1119 |
 
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1261 |
+| `src/components/AIAssistant.tsx` | 1262 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActionLog.tsx` | 42 |
 | `src/components/ActivityBar.tsx` | 86 |
 | `src/components/AgentBoardPane.tsx` | 178 |
 | `src/components/AgentCommitBar.tsx` | 120 |
-| `src/components/AgentContainerPanel.tsx` | 51 |
+| `src/components/AgentContainerPanel.tsx` | 57 |
 | `src/components/AgentFileView.tsx` | 341 |
 | `src/components/AgentHeroDiagram.tsx` | 136 |
 | `src/components/AgentRemote.tsx` | 78 |
@@ -641,7 +641,7 @@
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 1269 |
 | `src/i18n/uiTextAiChat.ts` | 257 |
-| `src/i18n/uiTextAiPreview.ts` | 674 |
+| `src/i18n/uiTextAiPreview.ts` | 683 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
 | `src/i18n/uiTextComp.ts` | 395 |
@@ -769,6 +769,7 @@
 | `scripts/tests/agent-flow.test.cjs` | 128 |
 | `scripts/tests/agent-guard.test.cjs` | 116 |
 | `scripts/tests/agent-kanban.test.cjs` | 29 |
+| `scripts/tests/agent-nonet.test.cjs` | 39 |
 | `scripts/tests/agent-plan.test.cjs` | 37 |
 | `scripts/tests/agent-steps.test.cjs` | 85 |
 | `scripts/tests/agent-timeline.test.cjs` | 35 |

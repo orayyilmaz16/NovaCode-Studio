@@ -10,12 +10,14 @@ type St = { running: boolean; docker: boolean; image?: string; network?: boolean
 const join = (root: string, rel: string) => root.replace(/[\\/]+$/, '') + (root.includes('\\') ? '\\' : '/') + rel.replace(/\//g, root.includes('\\') ? '\\' : '/');
 const btn = 'h-7 px-2.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11.5px] motion-press disabled:opacity-40';
 
+export const AGENT_NONET_KEY = 'nova.agentNoNet'; // ağ yok kipi (G14)
 export const AgentContainerPanel: React.FC = () => {
   const api = window.electronAPI;
   const { confirm, dialog } = useConfirm();
   const [st, setSt] = useState<St | null>(null);
   const [noNet, setNoNet] = useState(false);
   const [msg, setMsg] = useState('');
+  const [cage, setCage] = useState(() => { try { return localStorage.getItem(AGENT_NONET_KEY) === '1'; } catch { return false; } });
   const load = useCallback(() => { void api?.ai?.ctrStatus?.().then((s) => setSt(s)).catch(() => {}); }, [api]);
   useEffect(() => { load(); }, [load]);
   if (!api?.ai?.ctrStatus) return null;
@@ -33,6 +35,7 @@ export const AgentContainerPanel: React.FC = () => {
     setMsg(r.ok ? '' : r.error === 'no-docker' ? t('ctNoDocker') : t('ctErr').replace('{e}', r.error || '?'));
     load();
   };
+  const toggleCage = (v: boolean) => { setCage(v); try { localStorage.setItem(AGENT_NONET_KEY, v ? '1' : '0'); } catch { /* yazılamadı */ } };
   const stop = async () => { await api.ai!.ctrStop!(); load(); };
   return (
     <section className="mt-6 rounded-lg border border-nv-border bg-nv-side/40 px-4 py-3" aria-labelledby="ct-title" data-agent-container>
@@ -44,6 +47,9 @@ export const AgentContainerPanel: React.FC = () => {
       <div className="mt-2 flex gap-2">
         {st?.running ? <button type="button" className={btn} onClick={() => void stop()}>{t('ctStop')}</button> : <button type="button" className={btn} disabled={!st?.docker} onClick={() => void start()}>{t('ctStart')}</button>}
       </div>
+      <h3 className="mt-5 text-[13px] text-zinc-100">{t('nnTitle')}</h3>
+      <p className="mt-1 text-[12px] text-zinc-500 leading-relaxed max-w-[560px]">{t('nnDesc')}</p>
+      <label className="mt-2 flex items-center gap-2 text-[12px] text-zinc-300"><input type="checkbox" checked={cage} onChange={(e) => toggleCage(e.target.checked)} />{t('nnToggle')}</label>
       {msg && <p role="status" className="mt-2 text-[12px] text-amber-300">{msg}</p>}
       {dialog}
     </section>
