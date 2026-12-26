@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261226-083345-is-yuku-7-dilim-49-1a73|26.12.2026 · is-yuku-7-dilim-49]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261226-082032-is-yuku-7-dilim-48-758b|26.12.2026 · is-yuku-7-dilim-48]] → [[git-github]]
 - [[20261226-080846-is-yuku-7-dilim-47-8412|26.12.2026 · is-yuku-7-dilim-47]] → [[git-github]]
 - [[20261226-075902-is-yuku-7-dilim-46-0d38|26.12.2026 · is-yuku-7-dilim-46]] → [[git-github]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261224-163553-is-yuku-6-tur-ae3c|24.12.2026 · is-yuku-6-tur]] → [[brain-maintenance]]
 - [[20261224-093104-git-arama-stash-bisect-8f23|24.12.2026 · git-arama-stash-bisect]] → [[git-github]]
 - [[20261224-092841-agent-window-terminal-yz-sor-1228|24.12.2026 · agent-window-terminal-yz-sor]] → [[terminal]]
-- [[20261224-092840-onay-kopru-roving-kontrast-d6d4|24.12.2026 · onay-kopru-roving-kontrast]] → [[ui-design]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

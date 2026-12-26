@@ -4,6 +4,7 @@ import { t, getUiLang } from '../i18n/uiText';
 import '../i18n/uiTextAiPreview';
 import { useConfirm } from './ConfirmDialog';
 import { formatBytes, toPullState, validModelName, type PullState } from '../services/ollamaModels';
+import { RECOMMENDED, fit, isInstalled, toMemory } from '../services/ollamaAdvice';
 
 // Ayarlar > Yapay zekâ: yerel Ollama'daki modelleri listele, çek (ilerleme çubuğu), sil. Yalnız bu bilgisayardaki Ollama (127.0.0.1): adres ana süreçte sabit.
 // Çekme ve silme her zaman onaylıdır. Hiçbir içerik gönderilmez; indirmeyi Ollama yapar (internet kotası/disk kullanır, açıklama metinde).
@@ -20,6 +21,8 @@ export const OllamaManager: React.FC = () => {
   const [pull, setPull] = useState<PullState | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const pulling = useRef(false);
+  const [mem, setMem] = useState<{ totalGB: number; freeGB: number } | null>(null);
+  useEffect(() => { void window.electronAPI?.ai?.systemMemory?.().then((r) => setMem(toMemory(r))).catch(() => setMem(null)); }, []);
 
   const refresh = useCallback(async () => {
     if (!api?.ollamaList) return;
@@ -72,6 +75,27 @@ export const OllamaManager: React.FC = () => {
             </li>
           ))}
         </ul>
+      )}
+      {!down && (
+        <div className="mt-3 max-w-[560px]" data-ollama-recommended>
+          <h4 className="text-[12px] text-zinc-300">{t('aipOllRecTitle')}</h4>
+          {mem && <p className="text-[11.5px] text-zinc-500">{t('aipOllRecMem').replace('{total}', String(mem.totalGB)).replace('{free}', String(mem.freeGB))}</p>}
+          <ul className="mt-1 divide-y divide-nv-border/60">
+            {RECOMMENDED.map((r) => {
+              const f = fit(r.gb, mem?.totalGB ?? null, mem?.freeGB ?? null);
+              const inst = isInstalled(r.name, (models ?? []).map((m) => m.name));
+              return (
+                <li key={r.name} className="flex items-center gap-2 py-1 text-[12px]">
+                  <span className="min-w-0 flex-1 truncate font-mono text-zinc-200" title={r.name}>{r.name}</span>
+                  <span className="shrink-0 text-zinc-500">{t(({ complete: 'aipOllRoleComplete', chat: 'aipOllRoleChat', agent: 'aipOllRoleAgent' } as const)[r.role])} · ≈{r.gb} GB</span>
+                  <span className={`shrink-0 ${f === 'ok' ? 'text-emerald-400' : f === 'unknown' ? 'text-zinc-500' : 'text-amber-300'}`}>{t(({ ok: 'aipOllFitOk', tight: 'aipOllFitTight', low: 'aipOllFitLow', unknown: 'aipOllFitUnknown' } as const)[f])}</span>
+                  {inst ? <span className="shrink-0 text-zinc-500">{t('aipOllInstalled')}</span> : <button type="button" disabled={!!pull} onClick={() => { setName(r.name); setMsg(null); }} className="shrink-0 h-6 px-2 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 disabled:opacity-40">{t('aipOllUse')}</button>}
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-1 text-[11px] text-zinc-500">{t('aipOllRecNote')}</p>
+        </div>
       )}
       <div className="mt-3 flex flex-wrap items-center gap-2 max-w-[560px]">
         <input value={name} onChange={(e) => { setName(e.target.value); setMsg(null); }} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void start(); } }} maxLength={130} spellCheck={false} dir="ltr" disabled={!!pull}

@@ -235,6 +235,42 @@ export const AIP_TEXT = {
   aipThOverwrite: {
     tr: "“{name}” yuvasındaki tema üzerine yazılsın mı? Bu işlem geri alınamaz.", en: "Overwrite the theme in “{name}”? This cannot be undone.", de: "Das Thema in „{name}“ überschreiben? Das lässt sich nicht rückgängig machen.", ru: "Перезаписать тему в «{name}»? Это действие нельзя отменить.", ar: "الكتابة فوق السمة في «{name}»؟ لا يمكن التراجع عن ذلك.", es: "¿Sobrescribir el tema de «{name}»? No se puede deshacer.", fr: "Écraser le thème de « {name} » ? Action irréversible.", az: "“{name}” yuvasındakı tema üzərinə yazılsın? Bu geri qaytarıla bilməz.",
   },
+  aipOllRecTitle: {
+    tr: "Önerilen modeller", en: "Recommended models", de: "Empfohlene Modelle", ru: "Рекомендуемые модели", ar: "النماذج الموصى بها", es: "Modelos recomendados", fr: "Modèles recommandés", az: "Tövsiyə olunan modellər",
+  },
+  aipOllRecMem: {
+    tr: "Bellek: {total} GB (şu an boş ≈ {free} GB)", en: "Memory: {total} GB (≈ {free} GB free now)", de: "Speicher: {total} GB (jetzt ≈ {free} GB frei)", ru: "Память: {total} ГБ (сейчас свободно ≈ {free} ГБ)", ar: "الذاكرة: {total} غيغابايت (المتاح الآن ≈ {free} غيغابايت)", es: "Memoria: {total} GB (≈ {free} GB libres ahora)", fr: "Mémoire : {total} Go (≈ {free} Go libres actuellement)", az: "Yaddaş: {total} GB (hazırda ≈ {free} GB boş)",
+  },
+  aipOllRoleComplete: {
+    tr: "tamamlama", en: "completion", de: "Vervollständigung", ru: "автодополнение", ar: "إكمال", es: "autocompletado", fr: "complétion", az: "tamamlama",
+  },
+  aipOllRoleChat: {
+    tr: "sohbet", en: "chat", de: "Chat", ru: "чат", ar: "محادثة", es: "chat", fr: "discussion", az: "söhbət",
+  },
+  aipOllRoleAgent: {
+    tr: "ajan", en: "agent", de: "Agent", ru: "агент", ar: "وكيل", es: "agente", fr: "agent", az: "agent",
+  },
+  aipOllFitOk: {
+    tr: "uygun", en: "fits", de: "passt", ru: "подходит", ar: "مناسب", es: "cabe", fr: "convient", az: "uyğundur",
+  },
+  aipOllFitTight: {
+    tr: "sınırda (boş bellek az)", en: "tight (little free memory)", de: "knapp (wenig freier Speicher)", ru: "на пределе (мало свободной памяти)", ar: "على الحد (ذاكرة متاحة قليلة)", es: "justo (poca memoria libre)", fr: "juste (peu de mémoire libre)", az: "sərhəddə (boş yaddaş az)",
+  },
+  aipOllFitLow: {
+    tr: "bellek yetersiz", en: "not enough memory", de: "zu wenig Speicher", ru: "не хватает памяти", ar: "الذاكرة غير كافية", es: "memoria insuficiente", fr: "mémoire insuffisante", az: "yaddaş çatmır",
+  },
+  aipOllFitUnknown: {
+    tr: "bellek bilinmiyor", en: "memory unknown", de: "Speicher unbekannt", ru: "память неизвестна", ar: "الذاكرة غير معروفة", es: "memoria desconocida", fr: "mémoire inconnue", az: "yaddaş bilinmir",
+  },
+  aipOllInstalled: {
+    tr: "kurulu", en: "installed", de: "installiert", ru: "установлена", ar: "مثبّت", es: "instalado", fr: "installé", az: "quraşdırılıb",
+  },
+  aipOllUse: {
+    tr: "Seç", en: "Select", de: "Wählen", ru: "Выбрать", ar: "اختيار", es: "Elegir", fr: "Choisir", az: "Seç",
+  },
+  aipOllRecNote: {
+    tr: "Boyutlar yaklaşıktır. 'Seç' yalnızca adı kutuya yazar; indirme onay sorulduktan sonra başlar ve internet kotası ile disk kullanır (indirmeyi Ollama yapar).", en: "Sizes are approximate. 'Select' only fills the name box; the download starts after you confirm and uses data and disk (Ollama does the download).", de: "Größen sind ungefähr. 'Wählen' trägt nur den Namen ein; der Download startet nach deiner Bestätigung und nutzt Datenvolumen und Speicherplatz (Ollama lädt herunter).", ru: "Размеры приблизительные. «Выбрать» лишь вписывает имя; загрузка начнётся после подтверждения и расходует трафик и диск (загружает Ollama).", ar: "الأحجام تقريبية. «اختيار» يكتب الاسم فقط؛ يبدأ التنزيل بعد تأكيدك ويستهلك البيانات والقرص (Ollama هو من ينزّل).", es: "Los tamaños son aproximados. 'Elegir' solo rellena el nombre; la descarga empieza tras confirmar y usa datos y disco (Ollama descarga).", fr: "Les tailles sont approximatives. « Choisir » remplit seulement le nom ; le téléchargement démarre après confirmation et consomme données et disque (c’est Ollama qui télécharge).", az: "Ölçülər təqribidir. 'Seç' yalnız adı yazır; endirmə təsdiqdən sonra başlayır və data ilə disk işlədir (endirməni Ollama edir).",
+  },
 } satisfies Record<string, Dict>;
 
 export type AipTextKey = keyof typeof AIP_TEXT;

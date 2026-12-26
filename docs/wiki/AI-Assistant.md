@@ -206,3 +206,6 @@ With the chat panel focused, press `Alt+Y` to approve or `Alt+N` to deny the old
 
 ## A separate model for explanations
 Settings > AI > Explain and summary model: a small, fast local model used for code explanations, error analysis, chat summaries and "why this line". Leave it empty (or if the model is not installed) and one is picked automatically. Chat, agent and completion models are set separately.
+
+## Recommended local models
+Settings > AI > Ollama manager lists recommended Qwen2.5-Coder models with their typical role, approximate size and whether they fit your memory ("fits", "tight", "not enough memory"). "Select" only fills the name box; the download starts after you confirm and Ollama does it (uses data and disk).
