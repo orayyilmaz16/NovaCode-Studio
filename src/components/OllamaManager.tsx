@@ -4,6 +4,7 @@ import { t, getUiLang } from '../i18n/uiText';
 import '../i18n/uiTextAiPreview';
 import { useConfirm } from './ConfirmDialog';
 import { formatBytes, toPullState, validModelName, type PullState } from '../services/ollamaModels';
+import { ModelComparePanel } from './ModelComparePanel';
 import { RECOMMENDED, fit, isInstalled, toMemory } from '../services/ollamaAdvice';
 
 // Ayarlar > Yapay zekâ: yerel Ollama'daki modelleri listele, çek (ilerleme çubuğu), sil. Yalnız bu bilgisayardaki Ollama (127.0.0.1): adres ana süreçte sabit.
@@ -113,6 +114,7 @@ export const OllamaManager: React.FC = () => {
           </div>
         </div>
       )}
+      {!down && (models ?? []).length >= 2 && <ModelComparePanel models={(models ?? []).map((m) => m.name)} />}
       {msg && msg.text && <p aria-live="polite" className={`mt-2 text-[12px] break-words ${msg.ok ? 'text-emerald-400' : 'text-rose-400'}`}>{msg.text}</p>}
       {dialog}
     </section>

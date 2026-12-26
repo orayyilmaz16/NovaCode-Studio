@@ -209,3 +209,6 @@ Ayarlar > Yapay zekâ > Açıklama ve özet modeli: kod açıklama, hata analizi
 
 ## Önerilen yerel modeller
 Ayarlar > Yapay zekâ > Ollama yöneticisi, önerilen Qwen2.5-Coder modellerini tipik rolü, yaklaşık boyutu ve belleğine uyup uymadığıyla ("uygun", "sınırda", "bellek yetersiz") listeler. "Seç" yalnız adı kutuya yazar; indirme onayından sonra başlar, indirmeyi Ollama yapar (internet kotası ve disk kullanır).
+
+## Modelleri karşılaştır
+İki ya da daha çok model kuruluyken Ayarlar > Yapay zekâ > Ollama yöneticisinde "Modelleri karşılaştır" çıkar: soruyu yaz, A ve B modellerini seç, iki yanıtı yan yana ve satır benzerliği özetiyle gör. Modeller sırayla çalışır. Soru yalnız yerel Ollama'ya gider, saklanmaz; beğendiğin yanıtı kopyalarsın.
