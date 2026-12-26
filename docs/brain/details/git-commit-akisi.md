@@ -41,7 +41,7 @@ YZ düğmesi durumları, akıllı ana düğme ve "yalnız biçim farkı değişi
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[git-github]]
-- **Kardeş notlar:** [[git-cakisma-cozucu]] · [[git-commit-dugmeleri]] · [[git-gecmis-arama-stash-bisect]] · [[git-gecmis-dallar]]
+- **Kardeş notlar:** [[git-cakisma-cozucu]] · [[git-commit-dugmeleri]] · [[git-gecmis-arama-stash-bisect]] · [[git-gecmis-dallar]] · [[kod-inceleme]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 

@@ -101,3 +101,6 @@ Git panel → **Interactive rebase**: load the last N commits, then keep, reword
 
 ## Who changed this line, and why?
 Right-click a line in the editor and choose "Who changed this line, and why? (AI)". Your local model explains it from git blame, the commit subject and the commit's diff for that file. Nothing leaves your device; the author's name is only shown to the local model.
+
+## AI code review
+With local changes and a local model installed, the Git panel shows "Review changes with AI". The model comments on added lines (bug, style, security); comments that do not match the diff are dropped. "Turn into a fix" starts the agent, and edits still need your approval. The diff only goes to your local model.

@@ -101,3 +101,6 @@ Commit kutusunun altındaki **PR taslağı yaz**, dalının commit edilmiş değ
 
 ## Bu satırı kim, neden değiştirdi?
 Editörde bir satıra sağ tıklayıp "Bu satırı kim, neden değiştirdi? (yapay zekâ)"yı seç. Yerel modelin git blame, commit konusu ve o commit'in bu dosyadaki farkından açıklar. Hiçbir şey cihazdan çıkmaz; yazar adı yalnız yerel modele gösterilir.
+
+## Yapay zekâ ile kod inceleme
+Yerel değişiklik ve kurulu yerel model varken Git panelinde "Değişiklikleri yapay zekâ ile incele" çıkar. Model eklenen satırlara yorum yazar (hata, stil, güvenlik); farkla eşleşmeyen yorumlar atılır. "Düzeltmeye çevir" ajanı başlatır, düzenlemeler yine onayına tabidir. Fark yalnız yerel modeline gider.

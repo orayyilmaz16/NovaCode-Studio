@@ -83,7 +83,7 @@
 | `electron/ai/agent-guard.cjs` | 172 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-pr.cjs` | 147 |
-| `electron/ai/ai-prompts.cjs` | 168 |
+| `electron/ai/ai-prompts.cjs` | 170 |
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
@@ -206,6 +206,7 @@
 | `src/components/ChatSessions.tsx` | 357 |
 | `src/components/ChipSlider.tsx` | 58 |
 | `src/components/CodeAskCard.tsx` | 60 |
+| `src/components/CodeReviewPanel.tsx` | 37 |
 | `src/components/CollabPeerList.tsx` | 97 |
 | `src/components/CommandPalette.tsx` | 216 |
 | `src/components/CommitHistoryMenu.tsx` | 334 |
@@ -243,7 +244,7 @@
 | `src/components/GitFileHistory.tsx` | 55 |
 | `src/components/GitHistory.tsx` | 366 |
 | `src/components/GitHistoryFilter.tsx` | 76 |
-| `src/components/GitPanel.tsx` | 1234 |
+| `src/components/GitPanel.tsx` | 1236 |
 | `src/components/GitPrPanel.tsx` | 71 |
 | `src/components/GitPrimaryButton.tsx` | 52 |
 | `src/components/GitRebasePanel.tsx` | 80 |
@@ -381,6 +382,7 @@
 | `src/services/chatTransfer.ts` | 43 |
 | `src/services/chatUsage.ts` | 23 |
 | `src/services/codeAsk.ts` | 38 |
+| `src/services/codeReview.ts` | 63 |
 | `src/services/collabPeers.ts` | 64 |
 | `src/services/collabPresence.ts` | 45 |
 | `src/services/collabRoom.ts` | 170 |
@@ -614,7 +616,7 @@
 | `src/i18n/uiTextCustom.ts` | 134 |
 | `src/i18n/uiTextDataTools.ts` | 65 |
 | `src/i18n/uiTextDb.ts` | 59 |
-| `src/i18n/uiTextDev.ts` | 643 |
+| `src/i18n/uiTextDev.ts` | 685 |
 | `src/i18n/uiTextDevContainer.ts` | 62 |
 | `src/i18n/uiTextEdExplorer.ts` | 150 |
 | `src/i18n/uiTextEdNav.ts` | 104 |
@@ -776,6 +778,7 @@
 | `scripts/tests/chat-usage.test.cjs` | 25 |
 | `scripts/tests/check-links.test.cjs` | 100 |
 | `scripts/tests/code-ask.test.cjs` | 48 |
+| `scripts/tests/code-review.test.cjs` | 48 |
 | `scripts/tests/collab-invite.test.cjs` | 65 |
 | `scripts/tests/collab-peers.test.cjs` | 65 |
 | `scripts/tests/command-file.test.cjs` | 90 |
@@ -1079,7 +1082,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1922 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1936 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 158 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
@@ -1374,6 +1377,7 @@
 | [[gorev-gecmisi]] | `docs/brain/details/gorev-gecmisi.md` | Görev çalıştırıcı geçmişi: son çalıştırılan görevler, tek tıkla yeniden çalıştır (7. iş yükü G74) |
 | [[is-yuku-6-tur]] | `docs/brain/details/is-yuku-6-tur.md` | 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, efor, risk ve KVKK etkisiyle; bakım/performans işleri sonda ayrı |
 | [[is-yuku-7-tur]] | `docs/brain/details/is-yuku-7-tur.md` | 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı özellik adayları + tüm IDE için ek özellikler; öncelik, efor, risk ve KVKK etkisiyle |
+| [[kod-inceleme]] | `docs/brain/details/kod-inceleme.md` | Yapay zekâ kod inceleme modu (Git paneli, 7. iş yükü G37): veri akışı, uydurma yorum süzgeci, sınırlar |
 | [[mcp-baglayicilar]] | `docs/brain/details/mcp-baglayicilar.md` | Bağlayıcılar (eklentiler) sayfası, katalog, plugin içe aktarma ayrıntıları |
 | [[mcp-gecmis]] | `docs/brain/details/mcp-gecmis.md` | Hızlı kenar çubuğu ile 04.12.2026 boşluk kapatma turları ve dayanıklılık eklemeleri |
 | [[mcp-protokol]] | `docs/brain/details/mcp-protokol.md` | Kaynaklar/istemler, OAuth 2.1, sampling, NovaCode'u MCP sunucusu olarak açma, yazma araçları ve ağ koruması ayrıntıları |
