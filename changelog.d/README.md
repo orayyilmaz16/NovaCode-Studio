@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261226-182653-alt-gorev-baglam-cb4e|improve · Alt görevler]] → [[brain-maintenance]] · [[http-client]]
 - [[20261226-181813-eklenti-arac-sema-eadb|feat · Eklenti araçları]] → [[extensions]]
 - [[20261226-180943-pip-audit-mcp-kaynak-a04f|feat · Tarama ve IDE MCP]] → [[mcp]] · [[docs/brain/actions/audit|audit]] · [[ci-cd]]
 - [[20261226-180109-acik-isler-g75-g26-353f|fix · Ajan temizliği]] → [[devcontainer]] · [[merge-conflicts]] · [[source-control]]
@@ -32,16 +33,16 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 - [[20261226-165712-ag-yok-kipi-4209|feat · Ağ yok kipi (kısmi)]] → [[devcontainer]]
 - [[20261226-164824-ajan-kapsayici-4ab0|feat · Ajan komutları kapsayıcıda]] → [[devcontainer]]
 - [[20261226-162722-sonraki-duzenleme-tahmini-1d11|feat · Sonraki düzenleme tahmini]] → [[settings]] · [[smart-welcome]]
-- [[20261226-155506-alt-gorev-devri-d1e8|feat · Alt görev devri]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[settings]]
-- [[20261226-153136-paralel-ajan-worktree-607b|feat · Paralel ajan oturumları]] → [[source-control]] · [[merge-conflicts]] · [[docs/brain/actions/ai-assistant|ai-assistant]]
+- [[20261226-155506-alt-gorev-devri-d1e8|feat · Alt görev devri]] → [[settings]] · [[docs/brain/actions/ai-assistant|ai-assistant]]
+- [[20261226-153136-paralel-ajan-worktree-607b|feat · Paralel ajan oturumları]] → [[source-control]] · [[merge-conflicts]] · [[settings]]
 - [[20261226-152055-arka-plan-ajan-gorevleri-7244|feat · Arka plan ajan görevleri]] → [[agent-board]] · [[source-control]] · [[versioning]]
-- [[20261226-150058-anlamsal-kod-dizini-8d84|feat · Anlamsal kod dizini]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[settings]] · [[testing]]
+- [[20261226-150058-anlamsal-kod-dizini-8d84|feat · Anlamsal kod dizini]] → [[settings]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[testing]]
 - [[20261226-145046-yeniden-duzenleme-tarifleri-bb90|feat · Yeniden düzenleme tarifleri]] → [[preview]] · [[search-palette]] · [[terminal]]
 - [[20261226-142556-ajan-kontrol-noktalari-7a53|feat · Kontrol noktaları]] → [[preview]] · [[http-client]] · [[source-control]]
 - [[20261226-134945-eklenti-ajan-araclari-eeaa|feat · Eklenti ajan araçları]] → [[extensions]]
 - [[20261226-134109-mcp-arama-kacis-d190|fix · Yerel MCP araması]] → [[mcp]] · [[docs/brain/actions/audit|audit]] · [[search-palette]]
 - [[20261226-133310-yerel-mcp-sunucusu-2fa8|feat · Yerel MCP sunucusu]] → [[mcp]] · [[settings]] · [[security-kvkk]]
-- [[20261226-131640-bagimlilik-taramasi-74fb|feat · Bağımlılık güvenlik taraması]] → [[docs/brain/actions/audit|audit]] · [[preview]] · [[security-kvkk]]
+- [[20261226-131640-bagimlilik-taramasi-74fb|feat · Bağımlılık güvenlik taraması]] → [[docs/brain/actions/audit|audit]] · [[settings]] · [[preview]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
