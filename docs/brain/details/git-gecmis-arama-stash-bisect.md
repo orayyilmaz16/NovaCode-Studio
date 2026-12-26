@@ -31,6 +31,6 @@ Gerçek Electron'da `E2E_ONLY=git2` ile denendi (arama, süzgeç, 570 commit san
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[git-github]]
-- **Kardeş notlar:** [[git-cakisma-cozucu]] · [[git-commit-akisi]] · [[git-commit-dugmeleri]] · [[git-gecmis-dallar]] · [[kod-inceleme]]
+- **Kardeş notlar:** [[git-cakisma-cozucu]] · [[git-calisma-agaci-pr-rebase]] · [[git-commit-akisi]] · [[git-commit-dugmeleri]] · [[git-gecmis-dallar]] · [[git-yerel-sahneleme-gecmis]] · [[kod-inceleme]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

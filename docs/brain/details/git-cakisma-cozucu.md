@@ -43,7 +43,7 @@ Yalnız yerel git ve dosya işlemleri; hiçbir veri cihazdan çıkmaz, yeni sakl
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[git-github]]
-- **Kardeş notlar:** [[git-commit-akisi]] · [[git-commit-dugmeleri]] · [[git-gecmis-arama-stash-bisect]] · [[git-gecmis-dallar]] · [[kod-inceleme]]
+- **Kardeş notlar:** [[git-calisma-agaci-pr-rebase]] · [[git-commit-akisi]] · [[git-commit-dugmeleri]] · [[git-gecmis-arama-stash-bisect]] · [[git-gecmis-dallar]] · [[git-yerel-sahneleme-gecmis]] · [[kod-inceleme]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 

@@ -53,6 +53,6 @@ Gerçek terminalde (PTY) `Ctrl+F` (⌘+F) arama çubuğunu açar (`TerminalSearc
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[terminal]]
-- **Kardeş notlar:** [[terminal-sekmeler-ve-gecmis]] · [[terminal-turlar]]
+- **Kardeş notlar:** [[terminal-bolme-cikti-konum]] · [[terminal-sekmeler-ve-gecmis]] · [[terminal-turlar]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

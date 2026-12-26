@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261226-093157-kasa-notlari-bolundu-6cb2|docs · Kasa notları bölündü]] → [[terminal]] · [[git-github]] · [[monitoring]]
 - [[20261226-091021-oturumdan-ders-1a6b|feat · Oturumdan ders çıkarma]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[qa-agile]]
 - [[20261226-085746-ajan-panosu-kanban-eaa5|feat · Ajan panosu görünümü]] → [[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[preview]]
 - [[20261226-084811-yanit-karsilastirma-c234|feat · Model karşılaştırma]] → [[settings]]
