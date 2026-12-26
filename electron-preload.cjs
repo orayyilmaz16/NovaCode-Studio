@@ -252,6 +252,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     systemMemory: () => ipcRenderer.invoke('ai:systemMemory'),
     evalList: () => ipcRenderer.invoke('ai:evalList'),
     evalCheck: (req) => ipcRenderer.invoke('ai:evalCheck', req),
+    auditRun: (req) => ipcRenderer.invoke('ai:auditRun', req),
     libraryStatus: () => ipcRenderer.invoke('ai:libraryStatus'),
     libraryChoose: () => ipcRenderer.invoke('ai:libraryChoose'),
     libraryClear: () => ipcRenderer.invoke('ai:libraryClear'),

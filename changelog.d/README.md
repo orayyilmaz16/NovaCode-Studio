@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261226-131640-bagimlilik-taramasi-74fb|feat · Bağımlılık güvenlik taraması]] → [[docs/brain/actions/audit|audit]] · [[settings]] · [[docs/brain/actions/ai-assistant|ai-assistant]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

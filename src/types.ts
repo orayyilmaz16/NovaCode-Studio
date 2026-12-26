@@ -602,6 +602,7 @@ export interface ElectronBridge {
     appendLesson?: (req: { text: string; confirmed: boolean }) => Promise<{ success: boolean; file?: string; error?: 'invalid' | 'empty' | 'too-big' | 'failed' | 'not-confirmed' | 'no-root' }>;
     evalList?: () => Promise<{ success: boolean; error?: string; evals: { name: string; prompt: string; checks: { type: string; command: string }[] }[]; errors: string[] }>;
     evalCheck?: (req: { name: string; confirmedCommands: boolean }) => Promise<{ success: boolean; error?: string; results?: { label: string; status: 'pass' | 'fail' | 'skipped'; detail: string }[] }>;
+    auditRun?: (req: { confirmed: boolean }) => Promise<{ success: boolean; error?: 'not-confirmed' | 'no-root' | 'no-lock' | 'timeout' | 'failed'; json?: string }>;
     libraryStatus?: () => Promise<{ folder: string; files: number; chunks: number; truncated: boolean }>;
     libraryChoose?: () => Promise<{ folder: string; files: number; chunks: number; truncated: boolean }>;
     libraryClear?: () => Promise<{ folder: string; files: number; chunks: number; truncated: boolean }>;
@@ -630,7 +631,7 @@ export interface ElectronBridge {
     /** Yerel modelle akıllı başlık ve takip önerileri (ek istek, yalnız loopback). */
     insight?: (req: { user: string; answer: string; lang: string; model?: string }) => Promise<{ success: boolean; title?: string; followups?: string[]; error?: string }>;
     /** Hata ayıklama/test çıktısını yerel modelle açıklar (yalnız loopback, düz metin döner). */
-    explain?: (req: { kind: 'debug' | 'test' | 'code-explain' | 'code-simplify' | 'code-perf' | 'code-security' | 'code-review' | 'conflict' | 'commit-split' | 'compare' | 'lesson' | 'code-edit' | 'crash-log' | 'chat-summary' | 'line-why'; context: string; lang: string; model?: string }) => Promise<{ success: boolean; text?: string; model?: string; error?: 'empty' | 'aborted' | 'no-model' | 'failed' }>;
+    explain?: (req: { kind: 'debug' | 'test' | 'code-explain' | 'code-simplify' | 'code-perf' | 'code-security' | 'code-review' | 'conflict' | 'commit-split' | 'compare' | 'lesson' | 'dep-audit' | 'code-edit' | 'crash-log' | 'chat-summary' | 'line-why'; context: string; lang: string; model?: string }) => Promise<{ success: boolean; text?: string; model?: string; error?: 'empty' | 'aborted' | 'no-model' | 'failed' }>;
     explainCancel?: () => Promise<{ success: boolean }>;
     onEvent: (callback: (ev: AiEvent) => void) => () => void;
     /** Çoklu ajan panosu: etkin/biten ajan çalıştırmaları ve dosya çakışmaları (yalnız bellekte). */

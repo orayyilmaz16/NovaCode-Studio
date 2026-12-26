@@ -227,3 +227,6 @@ Sohbet iletinde `@refs` yazarsan imlecinin (ya da seçimin) altındaki adın ner
 
 ## Ajan değerlendirmeleri
 Ayarlar > Yapay zekâ > Ajan değerlendirmeleri, çalışma klasöründeki `.nova/evals/*.json` dosyalarından görev tanımlarını okur (bir istem + dosya var mı, dosya şunu içeriyor mu, içermemeli mi, komut gibi kontroller). "İstemi gönder" görevi ajana verir; sonra "Doğrula" her kontrol için geçti/kaldı gösterir. Komut kontrolleri yalnız sen onaylayınca ve yalnız güvenli derleme/test komutlarıysa çalışır. Modeli ya da yönergeyi değiştirip yeniden koşarak karşılaştırabilirsin.
+
+## Bağımlılık güvenlik taraması
+Ayarlar > Yapay zekâ > Bağımlılık güvenlik taraması, onayından sonra `npm audit` çalıştırır (npm kayıt sunucusuna paket adı ve sürümü gider, kodun gitmez), bulguları yerel modelinle açıklar ve yükseltme planı çıkarır (önce kırmayan düzeltmeler, kıranlar işaretli). Yükseltme ajana yalnız "Yükseltmeyi ajana ver"e tıklarsan gider; ajan her dosya ve komut için yine onay ister. Yalnız npm projeleri (`package-lock.json` gerekir).
