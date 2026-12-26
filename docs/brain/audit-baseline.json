@@ -178,7 +178,7 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/mcp/mcp-ide-server.cjs",
-   "n": 3,
+   "n": 4,
    "sev": "düşük"
   },
   {

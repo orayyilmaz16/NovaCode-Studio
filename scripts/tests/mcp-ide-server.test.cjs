@@ -55,6 +55,27 @@ const post = (url, body, headers = {}, raw) => new Promise((resolve, reject) => 
     ok(/<REDACTED>/.test((await call('read_file', { path: 'notes.txt' })).content[0].text), 'çıktıdaki belirteç benzeri gizli bilgi maskelenir');
     ok((await call('write_file', { path: 'x', content: 'y' })) === undefined && (await rpc('tools/call', { name: 'run_command', arguments: {} })).json.error.code === -32602, 'yazma/komut aracı yok');
     ok((await call('read_file', { path: 5 })).isError && (await call('search_text', { query: 'a'.repeat(300) })).isError && (await call('list_dir', { path: 'src/a.txt' })).isError, 'geçersiz argümanlar hata döner, sunucu çökmez');
+    // --- kaynaklar (resources) ---
+    ok((await rpc('initialize', {})).json.result.capabilities.resources !== undefined, 'initialize: resources yeteneği bildirilir');
+    const rl = (await rpc('resources/list')).json.result.resources;
+    ok(rl.some((r) => r.uri === M.URI_PREFIX + 'notes.txt') && !rl.some((r) => /\.env/.test(r.uri)) && rl.every((r) => r.uri.startsWith('novacode://workspace/')), 'resources/list: kök dosyalar, gizli dosya yok');
+    ok((await rpc('resources/templates/list')).json.result.resourceTemplates[0].uriTemplate === M.URI_PREFIX + '{path}', 'resources/templates/list');
+    const rr = async (uri) => (await rpc('resources/read', { uri })).json;
+    ok(/1: merhaba dünya/.test((await rr(M.URI_PREFIX + 'src%2Fa.txt')).result.contents[0].text), 'resources/read: dosya içeriği');
+    ok(/<REDACTED>/.test((await rr(M.URI_PREFIX + 'notes.txt')).result.contents[0].text), 'resources/read: sır maskelenir');
+    ok((await rr(M.URI_PREFIX + '.env')).error && (await rr(M.URI_PREFIX + '..%2F..%2Fetc%2Fpasswd')).error && (await rr('file:///etc/passwd')).error && (await rr(5)).error && (await rr(M.URI_PREFIX + '%E0%A4%A')).error, 'resources/read: gizli dosya, kök dışı, başka şema, geçersiz tür/kodlama reddedilir');
+    // --- stdio köprüsü ---
+    const B = require(path.join(root, 'electron/mcp/mcp-stdio-bridge.cjs'));
+    ok(B.validUrl(st.url) && !B.validUrl('http://evil.example:80/mcp') && !B.validUrl('https://127.0.0.1:5/mcp') && !B.validUrl('http://127.0.0.1/mcp') && !B.validUrl('http://127.0.0.1:5/baska') && !B.validUrl('http://u:p@127.0.0.1:5/mcp') && !B.validUrl(undefined), 'köprü yalnız loopback /mcp adresini kabul eder');
+    const { PassThrough } = require('stream');
+    const inp = new PassThrough(); const out = new PassThrough(); let got = ''; out.on('data', (c) => (got += c));
+    const done = B.run({ NOVA_MCP_URL: st.url, NOVA_MCP_TOKEN: st.token }, inp, out);
+    inp.write(JSON.stringify({ jsonrpc: '2.0', id: 7, method: 'tools/list' }) + '\n' + JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) + '\n'); inp.end();
+    ok((await done) === 0 && JSON.parse(got.trim().split('\n')[0]).id === 7 && got.trim().split('\n').length === 1, 'köprü: istek iletilir, bildirim yanıtsız');
+    const inp2 = new PassThrough(); const out2 = new PassThrough(); let got2 = ''; out2.on('data', (c) => (got2 += c));
+    const d2 = B.run({ NOVA_MCP_URL: st.url, NOVA_MCP_TOKEN: 'yanlis' }, inp2, out2); inp2.write(JSON.stringify({ jsonrpc: '2.0', id: 9, method: 'ping' }) + '\n'); inp2.end(); await d2;
+    ok(JSON.parse(got2).error.code === -32000 && !/yanlis/.test(got2), 'köprü: reddedilince hata döner, belirteç sızmaz');
+    ok((await B.run({ NOVA_MCP_URL: 'http://evil.example:1/mcp', NOVA_MCP_TOKEN: 'x' }, new PassThrough(), new PassThrough())) === 2, 'köprü: geçersiz adreste başlamaz');
     cur = null;
     ok((await call('list_dir', {})).isError, 'açık klasör yokken araçlar hata verir');
     ok((await rpc('bilinmeyen')).json.error.code === -32601, 'bilinmeyen yöntem -32601');

@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261226-180943-pip-audit-mcp-kaynak-a04f|feat · Tarama ve IDE MCP]] → [[mcp]] · [[docs/brain/actions/audit|audit]] · [[ci-cd]]
 - [[20261226-180109-acik-isler-g75-g26-353f|fix · Ajan temizliği]] → [[devcontainer]] · [[merge-conflicts]] · [[source-control]]
 - [[20261226-174840-coklu-klasor-7728|feat · Çoklu klasör çalışma alanı (kısmi)]] → [[settings]] · [[git-github]] · [[search-palette]]
 - [[20261226-173454-yapisal-arama-a4b7|feat · Yapısal arama/değiştirme]] → [[preview]] · [[search-palette]] · [[terminal]]
