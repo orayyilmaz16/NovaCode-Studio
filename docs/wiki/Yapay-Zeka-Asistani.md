@@ -266,3 +266,6 @@ Ajan görevleri sen çalışırken arka planda sürer; Ajanlar penceresi onları
 
 ## Ajanla hata ayıklama (salt okunur)
 Ajan kipinde yapay zekâ, bir Node/JS dosyasını en çok 5 kesme noktasıyla çalıştırmayı isteyebilir (`debug_inspect`). **Her çağrı onayına tabidir.** İlk durakta çağrı yığınını, yerel değişkenleri ve izleme ifadelerini okur, sonra oturumu kapatır: adım atma ve yazma yoktur (bir şeyi değiştirecek izleme ifadeleri reddedilir). Gizli görünen adlı değişkenlerin değeri gizlenir. Kendi hata ayıklama oturumun açıkken başlamaz.
+
+## Yapısal arama ve değiştirme
+Arama panelindeki **Yapısal arama** kodu metne göre değil sözdizimi ağacına göre bulur. Desen olarak bir kod parçası yaz: `$AD` tek bir ifadeyi, `$$$AD` bir listeyi yakalar. Örnek: `console.log($$$ARGS)` her çağrıyı bulur (yorum ya da dize içindekileri değil); `try { $$$B } catch ($E) {}` boş catch bloklarını bulur. Bir değiştirme şablonu ekle (`logger.debug($$$ARGS)`), önizle, eşleşmeleri işaretle ve onayla uygula. Her dosya yeniden ayrıştırılır; sonuç geçersiz kod olacaksa dosya yazılmaz. Yalnız JS/TS; yerel ayrıştırıcı, ağ yok.

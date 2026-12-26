@@ -77,7 +77,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 
 ## 10. Tüm IDE: editör, gezgin, arama
 - [x] **G63 (kısmi) · Sembol arama çalışma alanı geneli (M):** `Ctrl+T`: tüm dosyalarda sınıf/fonksiyon adıyla ara (Monaco/LSP sembolleri + yedek regex dizini). *Risk düşük.*
-- [ ] **G64 · Yapısal arama/değiştirme (L):** sözdizimi ağacı tabanlı arama (ör. "`console.log(...)` çağrıları", "boş catch blokları") + önizlemeli toplu değiştirme; yerel çözümleyici. *Risk orta.*
+- [x] **G64 (kısmi) · Yapısal arama/değiştirme (L):** sözdizimi ağacı tabanlı arama (ör. "`console.log(...)` çağrıları", "boş catch blokları") + önizlemeli toplu değiştirme; yerel çözümleyici. *Risk orta.*
 - [x] **G65 · Dosya ağacında ajan değişiklik işaretleri (S):** son ajan turunda değişen dosyalar gezgin ve sekmede rozetle işaretlenir; "tümünü incele" düğmesi. *Risk düşük.*
 - [x] **G66 · Çalışma alanı genelinde TODO panosu (S):** mevcut TODO bulucu + sahip/etiket süzgeci + "ajanla çöz" eylemi. *Risk düşük.*
 - [x] **G67 (kısmi) · Sekme grupları ve adlandırılmış düzenler (M):** kullanıcı düzenleri (sekme grupları, panel yerleşimi) adla kaydedilir, komut paletinden geçilir ("odak", "inceleme", "hata ayıklama"). *Risk düşük.*

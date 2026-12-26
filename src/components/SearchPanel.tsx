@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { RecipePicker } from './RecipePicker';
+import { StructuralSearch } from './StructuralSearch';
 import { CaseSensitive, ChevronRight, Crosshair, History, ListFilter, Regex, Replace, Search as SearchIcon, Sparkles, WholeWord, X, Zap } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import { FileTypeIcon } from './FileTypeIcon';
@@ -540,6 +541,7 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
             {scopeOn && <button className={`${btnBase} self-start text-zinc-400 hover:text-zinc-100`} onClick={() => { setInc(''); setExc(''); setPreset(null); setPreview(null); }}>{t('srScopeClear')}</button>}
           </div>
         )}
+        {mode === 'exact' && <StructuralSearch onOpen={open} />}
         {showReplace && mode === 'exact' && (
           <div className="mt-1.5 ps-6 flex flex-col gap-1 min-w-0 animate-fade-in">
             <RecipePicker onFill={(s) => { setQuery(s.query); setReplacement(s.replacement); setRegex(s.regex); setCase(s.caseSensitive); setWholeWord(s.wholeWord); setInc(s.include); setExc(s.exclude); setPreset(null); setScopeOpen(!!(s.include || s.exclude)); setPreview(null); setNote(null); }} />

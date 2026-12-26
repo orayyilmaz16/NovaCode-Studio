@@ -420,6 +420,7 @@ function register({ getRoot, getSsh }) {
     }
   });
   // Tarifler (G35): salt okunur liste (yerleşik + .nova/recipes); hiçbir şey uygulamaz
+  require('./struct-search.cjs').register({ getRoot, guards, writeAtomic }); // yapısal arama/değiştirme (G64)
   ipcMain.handle('search:recipes', () => { const r = require('./recipes.cjs'); const l = r.load(getRoot()); return { recipes: [...r.builtins(), ...l.recipes], errors: l.errors }; });
   ipcMain.handle('search:cancel', (_e, id) => {
     const a = active.get(String(id));
@@ -428,4 +429,4 @@ function register({ getRoot, getSsh }) {
   });
 }
 
-module.exports = { register, scopeFiles, searchText, searchFiles, searchMulti, cleanTerms, previewReplace, applyReplace, listFiles, invalidateFileList, IGNORED };
+module.exports = { register, writeAtomic, scopeFiles, searchText, searchFiles, searchMulti, cleanTerms, previewReplace, applyReplace, listFiles, invalidateFileList, IGNORED };
