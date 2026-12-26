@@ -245,3 +245,6 @@ Arama panelinin Değiştir alanındaki **Tarifler** listesi, arama ve değiştir
 
 ## Anlamsal kod dizini
 Ayarlar > Yapay zekâ > Yerel anlamsal kod dizini, çalışma klasörünü parçalara ayırıp Ollama'daki yerel bir gömme modeliyle vektörler (ör. `ollama pull nomic-embed-text`). Sonra sohbette `@code` yaz: iletin sorgu olur ve en ilgili kod parçaları eklenir ("giriş nerede işleniyor?"). Kurma onay ister, arka planda çalışır ve iptal edilebilir. Dosya içerikleri yalnız bu bilgisayardaki Ollama'ya gider; dizin çalışma klasöründeki `.nova-cache/` içinde vektör olarak durur (kod metni yok, gizli ve ikili dosyalar hariç) ve "Dizini sil" ile silinir. Büyük değişikliklerden sonra elle güncelle.
+
+## Arka plan ajan görevleri
+Ajan görevleri sen çalışırken arka planda sürer; Ajanlar penceresi onları gösterir. Bir klasörde aynı anda yalnız bir ajan dosya yazar: ikinci ajan sırasını en çok 90 saniye bekler, sonra reddedilir; böylece iki ajan birbirinin işini ezmez. Görev bitince (ya da hata verince) uygulama arka plandaysa ya da görev 20 saniye veya daha uzun sürdüyse etiket ve sayılarla (değişen dosya, komut, saniye) masaüstü bildirimi gelir; tıklayınca pencere öne gelir. Bildirime istem veya çıktı metni konmaz.

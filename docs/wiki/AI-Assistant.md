@@ -245,3 +245,6 @@ In the Search panel's Replace area, the **Recipes** list fills the search and re
 
 ## Semantic code index
 Settings > AI > Local semantic code index splits your workspace into pieces and embeds them with a local embedding model in Ollama (for example `ollama pull nomic-embed-text`). Then type `@code` in chat: your message becomes the query and the most relevant code pieces are added ("where is login handled?"). Building asks for confirmation, runs in the background and can be cancelled. File contents go only to the Ollama on this computer; the index lives as vectors in `.nova-cache/` in the workspace (no code text, secret and binary files excluded) and "Delete index" removes it. Update it by hand after big changes.
+
+## Background agent tasks
+Agent tasks keep running in the background while you work; the Agents window shows them. Only one agent writes files in a folder at a time: a second agent waits up to 90 seconds for its turn and is then refused, so two agents never overwrite each other. When a task finishes (or fails) you get a desktop notification with the label and counts (files changed, commands, seconds) if the app is in the background or the task took 20 seconds or more; clicking it brings the window forward. No prompt or output text is put in the notification.

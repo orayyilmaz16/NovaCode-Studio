@@ -88,7 +88,7 @@
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
 | `electron/ai/ai-tools.cjs` | 273 |
-| `electron/ai/ai.cjs` | 829 |
+| `electron/ai/ai.cjs` | 857 |
 | `electron/ai/checkpoints.cjs` | 120 |
 | `electron/ai/command-file.cjs` | 127 |
 | `electron/ai/completion.cjs` | 182 |
@@ -100,7 +100,7 @@
 | `electron/ai/ollama-manager.cjs` | 114 |
 | `electron/ai/partial-edit.cjs` | 111 |
 | `electron/ai/project-memory.cjs` | 116 |
-| `electron/ai/run-board.cjs` | 90 |
+| `electron/ai/run-board.cjs` | 100 |
 | `electron/ai/run-history.cjs` | 74 |
 | `electron/ai/semindex.cjs` | 161 |
 | `electron/ai/whisper.cjs` | 90 |
@@ -190,7 +190,7 @@
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActionLog.tsx` | 42 |
 | `src/components/ActivityBar.tsx` | 86 |
-| `src/components/AgentBoardPane.tsx` | 177 |
+| `src/components/AgentBoardPane.tsx` | 178 |
 | `src/components/AgentCommitBar.tsx` | 120 |
 | `src/components/AgentFileView.tsx` | 341 |
 | `src/components/AgentHeroDiagram.tsx` | 136 |
@@ -634,7 +634,7 @@
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 1269 |
 | `src/i18n/uiTextAiChat.ts` | 257 |
-| `src/i18n/uiTextAiPreview.ts` | 548 |
+| `src/i18n/uiTextAiPreview.ts` | 551 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
 | `src/i18n/uiTextComp.ts` | 395 |
@@ -984,6 +984,7 @@
 | `scripts/tests/repo-meta.test.cjs` | 56 |
 | `scripts/tests/run-history.test.cjs` | 79 |
 | `scripts/tests/run-tests.test.cjs` | 88 |
+| `scripts/tests/run-writer-lock.test.cjs` | 32 |
 | `scripts/tests/sbom.test.cjs` | 24 |
 | `scripts/tests/scroll-sync.test.cjs` | 70 |
 | `scripts/tests/search-panel.test.cjs` | 52 |

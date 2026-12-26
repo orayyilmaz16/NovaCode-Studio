@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AlertTriangle, CheckCircle2, CircleSlash, Loader2, ShieldQuestion, Square, Trash2, XCircle } from 'lucide-react';
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextAgentBoard';
+import '../i18n/uiTextAiPreview';
 import type { AgentRunInfo } from '../types';
 import { useAgentHistory } from '../services/agentRuns';
 import { filterHistory, HISTORY_SEARCH_MIN } from '../services/historyFilter';
@@ -36,7 +37,7 @@ function KanbanView({ runs }: { runs: AgentRunInfo[] }) {
                 <div className="truncate text-[12.5px] text-zinc-100" title={r.label}>{r.label || tk('abUntitled')}</div>
                 <div className={`mt-0.5 flex flex-wrap items-center gap-x-2 text-[11px] ${st.tone}`}>
                   <span className="inline-flex items-center gap-1">{st.icon}{tk(st.key)}</span>
-                  <span className="text-zinc-500">{fill(tk('abStep'), r.step)}{r.files.length ? ` · ${fill(tk('abFiles'), r.files.length)}` : ''}</span>
+                  <span className="text-zinc-500">{fill(tk('abStep'), r.step)}{r.files.length ? ` · ${fill(tk('abFiles'), r.files.length)}` : ''}{r.commands ? ` · ${fill(tk('abCmds'), r.commands)}` : ''}</span>
                   {r.conflicts.length > 0 && <span className="inline-flex items-center gap-0.5 text-amber-300"><AlertTriangle size={11} />{tk('abConflictBadge')}</span>}
                 </div>
               </li>); })}</ul>

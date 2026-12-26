@@ -469,7 +469,7 @@ export interface AgentHistory { enabled: boolean; retentionDays: number; entries
 export interface AgentStep { name: string; at: number; ms: number; ok: boolean }
 export interface AgentRunInfo {
   runId: string; label: string; status: 'running' | 'approval' | 'done' | 'error' | 'cancelled';
-  step: number; startedAt: number; endedAt: number; files: string[]; conflicts: string[]; error: string;
+  step: number; startedAt: number; endedAt: number; files: string[]; conflicts: string[]; error: string; commands?: number;
   /** Yalnız geçmişte (ayar açıksa) dolu gelir; canlı panoda yoktur. */
   steps?: AgentStep[];
 }
