@@ -10,6 +10,8 @@ const DEFAULT_MAX_VERSIONS = 30;
 const HARD_MAX_VERSIONS = 30;
 const MAX_WORKSPACE_BYTES = 150 * 1024 * 1024; // çalışma klasörü başına toplam sınır
 const META = 'meta.json';
+const SOURCES = 'sources.json'; // { <zaman>: kaynak } — sürümün yerine geçen değişikliği kimin yaptığı (G68)
+const SOURCE_KINDS = ['user', 'agent', 'delete'];
 const VERSION_RE = /^(\d{10,16})\.txt$/;
 
 // ---- Saf yardımcılar (test edilir) ----
@@ -70,7 +72,8 @@ function create({ userDataDir, getRoot, isInside, notify = () => {} }) {
   }
 
   /** Dosyanın şu anki (eski) içeriğini kaydeder. newContent verilirse ve aynıysa atlanır. Hata fırlatmaz. */
-  async function snapshot(filePath, newContent) {
+  /** Sürümün kaynağı: o içeriğin yerini alan değişikliği yapan (kullanıcı kaydı, ajan aracı, silme). Bilinmeyen değer 'user' sayılır. */
+  async function snapshot(filePath, newContent, source) {
     if (!cfg.enabled) return false;
     try {
       const st = await fs.promises.stat(filePath);
@@ -91,9 +94,17 @@ function create({ userDataDir, getRoot, isInside, notify = () => {} }) {
       if (ts <= last) ts = last + 1;
       await fs.promises.writeFile(path.join(dir, versionName(ts)), text, 'utf8');
       await fs.promises.writeFile(path.join(dir, META), JSON.stringify({ path: path.resolve(filePath) }), 'utf8');
-      for (const old of pickPrune([...names, versionName(ts)], Math.min(HARD_MAX_VERSIONS, cfg.maxVersions))) {
+      const pruned = pickPrune([...names, versionName(ts)], Math.min(HARD_MAX_VERSIONS, cfg.maxVersions));
+      for (const old of pruned) {
         await fs.promises.rm(path.join(dir, old), { force: true }).catch(() => {});
       }
+      try {
+        const map = await readSources(dir);
+        map[ts] = SOURCE_KINDS.includes(source) ? source : 'user';
+        const alive = new Set([...names, versionName(ts)].filter((n) => !pruned.includes(n)).map(parseVersion));
+        for (const k of Object.keys(map)) if (!alive.has(Number(k))) delete map[k];
+        await fs.promises.writeFile(path.join(dir, SOURCES), JSON.stringify(map), 'utf8');
+      } catch { /* kaynak etiketi en iyi çaba; kaydı engellemez */ }
       if (++counter % 20 === 0) await enforceTotal();
       return true;
     } catch {
@@ -101,11 +112,19 @@ function create({ userDataDir, getRoot, isInside, notify = () => {} }) {
     }
   }
 
+  async function readSources(dir) {
+    try {
+      const j = JSON.parse(await fs.promises.readFile(path.join(dir, SOURCES), 'utf8'));
+      return j && typeof j === 'object' && !Array.isArray(j) ? j : {};
+    } catch { return {}; }
+  }
+
   async function list(filePath) {
     const dir = fileDir(filePath);
     const out = [];
+    const srcs = await readSources(dir);
     for (const n of await listNames(dir)) {
-      try { out.push({ id: n, time: parseVersion(n), size: (await fs.promises.stat(path.join(dir, n))).size }); } catch { /* atla */ }
+      try { const time = parseVersion(n); out.push({ id: n, time, size: (await fs.promises.stat(path.join(dir, n))).size, source: SOURCE_KINDS.includes(srcs[time]) ? srcs[time] : 'user' }); } catch { /* atla */ }
     }
     return out.sort((a, b) => b.time - a.time);
   }

@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **297** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **298** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -493,7 +493,7 @@
 		{
 			"id": "t-text-buffer",
 			"type": "text",
-			"text": "## text-buffer (5 test)\n\n[[text-buffer]]\n\n`snippet-from-selection` · `snippets-io` · `textbuffer` · `history` · `snippets`",
+			"text": "## text-buffer (6 test)\n\n[[text-buffer]]\n\n`history-source` · `snippet-from-selection` · `snippets-io` · `textbuffer` · `history` · `snippets`",
 			"x": 1560,
 			"y": 2096,
 			"width": 440,

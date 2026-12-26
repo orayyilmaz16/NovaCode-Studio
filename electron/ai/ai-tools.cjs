@@ -152,6 +152,7 @@ async function runToolRaw(name, input, ctx) {
       const ok = sg.auto || (await approve({ tool: name, risk: sg.warn ? 'secret' : undefined, summary: `${sg.warn}${existed ? 'Üzerine yaz' : 'Oluştur'}: ${path.relative(root, file)}`, preview: clip(input.content, 4000) }));
       if (!ok) return 'Kullanıcı reddetti.';
       fs.mkdirSync(path.dirname(file), { recursive: true });
+      if (ctx.snap) await ctx.snap(file); // yerel geçmiş: eski içerik, kaynak 'agent' (G68)
       fs.writeFileSync(file, input.content, 'utf8');
       ctx.changed.add(file);
       search.invalidateFileList(root);
@@ -202,6 +203,7 @@ async function runToolRaw(name, input, ctx) {
         finalBuf = new TextBuffer(src);
         try { finalBuf.applyLineEdits(part); } catch (err) { throw new Error(err.message); }
       }
+      if (ctx.snap) await ctx.snap(file); // yerel geçmiş: eski içerik, kaynak 'agent' (G68)
       fs.writeFileSync(file, finalBuf.getText(), 'utf8');
       ctx.changed.add(file);
       search.invalidateFileList(root);
@@ -233,6 +235,7 @@ async function runToolRaw(name, input, ctx) {
       const verdict = pe.resolveDecision(dec, total);
       if (!verdict.ok) return 'Kullanıcı reddetti.';
       const replacement = verdict.partial ? pe.applyOps(ops, verdict.accepted, 0).join(eol) : neuText;
+      if (ctx.snap) await ctx.snap(file); // yerel geçmiş: eski içerik, kaynak 'agent' (G68)
       fs.writeFileSync(file, src.replace(old, () => replacement), 'utf8');
       ctx.changed.add(file);
       search.invalidateFileList(root);

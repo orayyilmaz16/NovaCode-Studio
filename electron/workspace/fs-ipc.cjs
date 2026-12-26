@@ -529,7 +529,7 @@ function create(ctx) {
     try {
       if (ctx.getSsh().isRemote(targetPath)) return await ctx.getSsh().fs.deleteItem(targetPath, opts);
       if (!insideWorkspaceLink(targetPath)) return OUTSIDE; // kök klasörün kendisi de silinemez; symlink ise bağın kendisi silinir
-      try { if ((await fs.promises.lstat(targetPath)).isFile()) await localHistory.snapshot(targetPath); } catch { /* yok/okunamaz */ }
+      try { if ((await fs.promises.lstat(targetPath)).isFile()) await localHistory.snapshot(targetPath, undefined, 'delete'); } catch { /* yok/okunamaz */ }
       if (opts && opts.permanent === true) {
         await fs.promises.rm(targetPath, { recursive: true, force: true });
         return { success: true, trashed: false };

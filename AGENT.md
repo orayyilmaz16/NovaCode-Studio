@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: 7. iş yükü dilim 41: G68 geçmiş kaynak etiketi (kısmi). Ajan yazmaları artık yerel geçmişe giriyor. Açık: biçimlendirici etiketi yok, terminal/dış araç değişikliği izlenmez, eski sürümler 'Kullanıcı'. <!-- alan: text-buffer -->
 - 26.12.2026: 7. iş yükü dilim 40: G80 palet AI komutları (kısmi). Açık: G37 kod inceleme modu yok; Ctrl+K dışında yeni kısayol atanmadı; seçim yokken eylem sessizce çalışmaz. <!-- alan: search-palette -->
 - 26.12.2026: 7. iş yükü dilim 39: G59 MCP araç kapatma (kısmi; yalnız kısıtlar). Açık: sunucu bazında toplu kapatma, çalışma alanı başına politika, 'her zaman izin ver' bilerek yok. <!-- alan: mcp -->
 - 26.12.2026: 7. iş yükü dilim 38: G63 çalışma alanı sembol arama (kısmi). Açık: gerçek LSP/Monaco dizini yok (regex tabanlı); sınıf aidiyeti gösterilmez; en çok 300 ham isabet. <!-- alan: search-palette -->
@@ -169,5 +170,4 @@ Kurallar:
 - 26.12.2026: 7. iş yükü dilim 34: G56 satır geçmişi soru-cevap. Açık: commit gövdesi alınmaz; gerçek Ollama ile elle denenmedi. <!-- alan: ai-assistant -->
 - 26.12.2026: 7. iş yükü dilim 33: G23 uzun sohbet özeti. Açık: gerçek modelle elle denenmedi; JSON dışa aktarmada özet yok; art arda iki kullanıcı iletisi olabilir. <!-- alan: ai-assistant -->
 - 25.12.2026: 7. iş yükü dilim 32: G53 CPU profil yorumlayıcı (kısmi). Açık: yapay zekâ yorumu, heapprofile/trace, alev grafiği, kaynağa gitme yok. <!-- alan: data-viewers -->
-- 25.12.2026: 7. iş yükü dilim 31: G57 sürüm notu taslağı (release:draft). Açık: parçasız eski aralıklar boş çıkar. <!-- alan: versioning -->
 <!-- durum:end -->

@@ -87,8 +87,8 @@
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
-| `electron/ai/ai-tools.cjs` | 269 |
-| `electron/ai/ai.cjs` | 692 |
+| `electron/ai/ai-tools.cjs` | 272 |
+| `electron/ai/ai.cjs` | 694 |
 | `electron/ai/command-file.cjs` | 127 |
 | `electron/ai/completion.cjs` | 182 |
 | `electron/ai/injection-scan.cjs` | 35 |
@@ -153,7 +153,7 @@
 | `electron/workspace/ext-signature.cjs` | 276 |
 | `electron/workspace/ext.cjs` | 341 |
 | `electron/workspace/fs-ipc.cjs` | 747 |
-| `electron/workspace/history.cjs` | 171 |
+| `electron/workspace/history.cjs` | 190 |
 | `electron/workspace/json-index.cjs` | 277 |
 | `electron/workspace/preview.cjs` | 78 |
 | `electron/workspace/search-glob.cjs` | 87 |
@@ -330,7 +330,7 @@
 | `src/components/ThemeGallery.tsx` | 82 |
 | `src/components/ThemeIo.tsx` | 143 |
 | `src/components/ThinkingMenu.tsx` | 151 |
-| `src/components/TimelinePanel.tsx` | 154 |
+| `src/components/TimelinePanel.tsx` | 167 |
 | `src/components/TokenGuideBody.tsx` | 41 |
 | `src/components/TrustDialog.tsx` | 83 |
 | `src/components/TunnelDialog.tsx` | 132 |
@@ -611,7 +611,7 @@
 | `src/i18n/uiTextCustom.ts` | 134 |
 | `src/i18n/uiTextDataTools.ts` | 65 |
 | `src/i18n/uiTextDb.ts` | 59 |
-| `src/i18n/uiTextDev.ts` | 628 |
+| `src/i18n/uiTextDev.ts` | 643 |
 | `src/i18n/uiTextDevContainer.ts` | 62 |
 | `src/i18n/uiTextEdExplorer.ts` | 150 |
 | `src/i18n/uiTextEdNav.ts` | 104 |
@@ -853,6 +853,7 @@
 | `scripts/tests/habits.test.cjs` | 172 |
 | `scripts/tests/help-a11y.test.cjs` | 152 |
 | `scripts/tests/history-filter.test.cjs` | 27 |
+| `scripts/tests/history-source.test.cjs` | 57 |
 | `scripts/tests/history.test.cjs` | 66 |
 | `scripts/tests/http-client.test.cjs` | 80 |
 | `scripts/tests/i18n-chunks.test.cjs` | 24 |
@@ -1071,7 +1072,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1912 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1917 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 157 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

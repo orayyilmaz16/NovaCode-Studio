@@ -160,3 +160,6 @@ Kodu seç, `Ctrl+K Ctrl+I` bas (ya da sağ tık → Yapay zekâ ile düzenle), d
 
 ## Paletten yapay zekâ komutları
 Komut paletinde `>` yazıp "Yapay zekâ" ara: satır içi düzenleme, açıkla, basitleştir, performans, güvenlik, bu satır neden böyle, belge yorumu, yorumdan kod. Seçimle çalışan eylemler için önce kod seç.
+
+## Kim değiştirdi (Zaman çizelgesi)
+Zaman çizelgesinde her sürümün yerine kimin geçtiği görünür: Kullanıcı, Ajan ya da Silme. Tümü / Kullanıcı / Ajan diye süzebilirsin. Ajan düzenlemeleri artık yerel geçmişe de kaydedilir; ajan bir dosyayı değiştirdikten sonra eski haline dönebilirsin. Eski sürümler 'Kullanıcı' görünür.

@@ -154,7 +154,7 @@ const modelInfo = require('./model-info.cjs');
 const { COMPLETION_MODEL, completions, COMPLETION_KEEP_ALIVE, COMPLETION_NUM_CTX, pickModel, ensureCompletionModel, warmCompletion, completeCode } = require('./completion.cjs').create({ safeBase, isLoopback });
 
 // ---------- IPC ----------
-function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
+function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, localHistory }) {
   const send = (channel, payload) => {
     const w = getWindow();
     if (w && !w.isDestroyed()) w.webContents.send(channel, payload);
@@ -228,6 +228,8 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
         riskyTouched: false,
         allowCommands: req.allowCommands !== false,
         changed: new Set(),
+        // Ajan yazmadan önce eski içerik yerel geçmişe 'agent' kaynağıyla alınır (G68); hata kaydı engellemez
+        snap: (file) => (localHistory ? localHistory.snapshot(file, undefined, 'agent').catch(() => false) : Promise.resolve(false)),
         procs: run.procs,
         trusted: isTrustedFolder(root),
         requestTrust() {

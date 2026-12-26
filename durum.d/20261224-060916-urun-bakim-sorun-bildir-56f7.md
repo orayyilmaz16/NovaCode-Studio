@@ -1,1 +1,0 @@
-- 24.12.2026: Sorun bildir (onaylı GitHub taslağı, yalnız sürüm/OS ailesi/kanal), sessiz Yenilikler rozeti, katılımcı noktası tekrarı ve ölü AgentGithub temizlendi; npm audit 0 bulgu. Açık: gerçek Electron'da elle denenmedi (tarayıcıda taslak açma, GitHub formu ön doldurma, rozet görünümü). <!-- alan: updates -->

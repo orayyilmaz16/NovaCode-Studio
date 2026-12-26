@@ -159,3 +159,6 @@ Press `Ctrl+T` (or type `#` in the palette) and type part of a class, function o
 
 ## AI commands in the palette
 Type `>` then "AI" in the command palette to run the editor's AI actions (inline edit, explain, simplify, performance, security, why this line, doc comment, code from comment). Actions that work on a selection need one.
+
+## Who changed it (Timeline)
+In the Timeline each version shows who replaced it: You, Agent or Deletion. Filter by All / You / Agent. Agent edits are now saved to local history too, so you can restore a file after an agent changed it. Older versions show as 'You'.
