@@ -362,7 +362,7 @@
 | `src/services/analytics.ts` | 72 |
 | `src/services/announcer.ts` | 55 |
 | `src/services/appHelpers.ts` | 39 |
-| `src/services/appMenus.ts` | 234 |
+| `src/services/appMenus.ts` | 244 |
 | `src/services/blame.ts` | 9 |
 | `src/services/bookmarkEditor.ts` | 42 |
 | `src/services/bookmarks.ts` | 81 |
@@ -601,7 +601,7 @@
 | `src/i18n/uiText.ts` | 1011 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 1209 |
+| `src/i18n/uiTextAi.ts` | 1212 |
 | `src/i18n/uiTextAiChat.ts` | 257 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
@@ -739,6 +739,7 @@
 | `scripts/tests/ai-complete.test.cjs` | 205 |
 | `scripts/tests/ai-context.test.cjs` | 40 |
 | `scripts/tests/ai-insight.test.cjs` | 120 |
+| `scripts/tests/ai-palette.test.cjs` | 22 |
 | `scripts/tests/ai-persona.test.cjs` | 27 |
 | `scripts/tests/ai-pr.test.cjs` | 68 |
 | `scripts/tests/ai-search.test.cjs` | 125 |
@@ -1070,7 +1071,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1911 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1912 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 157 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

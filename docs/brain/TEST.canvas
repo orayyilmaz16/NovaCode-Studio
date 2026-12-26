@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **296** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **297** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -217,7 +217,7 @@
 			"x": 1016,
 			"y": -64,
 			"width": 488,
-			"height": 3224,
+			"height": 3200,
 			"color": "6"
 		},
 		{
@@ -373,11 +373,11 @@
 		{
 			"id": "t-search-palette",
 			"type": "text",
-			"text": "## search-palette (14 test)\n\n[[search-palette]]\n\n`symbol-search` · `task-history` · `todo-board` · `search-scope` · `quick-open-query` · `recent-commands` · +8",
+			"text": "## search-palette (15 test)\n\n[[search-palette]]\n\n`ai-palette` · `symbol-search` · `task-history` · `todo-board` · `search-scope` · `quick-open-query` · +9",
 			"x": 1040,
 			"y": 2940,
 			"width": 440,
-			"height": 196,
+			"height": 172,
 			"color": "6"
 		},
 		{

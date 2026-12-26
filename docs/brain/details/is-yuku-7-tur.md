@@ -114,7 +114,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 - [x] **G77 · Yerel kullanım istatistikleri (S):** yalnız yerelde: kabul edilen/reddedilen öneri oranı, ortalama ajan tur süresi, token tahmini; Ayarlar'da gösterilir, dışarı gönderilmez, silinebilir. KVKK: yerel, kişisel veri değil. *Risk düşük.*
 - [x] **G78 (kısmi) · İstem sürümleme (S):** özel yönerge ve istem şablonlarının sürüm geçmişi (yerel), eskiye dön. *Risk düşük.*
 - [ ] **G79 · Erişilebilirlik: ajan çıktısı için canlı bölge denetimi (S):** akan yanıtların ekran okuyucuda aşırı duyurulmaması (kısa özet duyurusu), klavye ile onay/ret kısayolları; mevcut a11y testine eklenir. *Risk düşük.*
-- [ ] **G80 · Kısayol ve komut paleti: AI eylemleri (S):** G31/G34/G37/G38 için paletten ve kısayolla erişim; kısayol haritası belgesi güncellenir. *Risk düşük.*
+- [x] **G80 (kısmi) · Kısayol ve komut paleti: AI eylemleri (S):** G31/G34/G37/G38 için paletten ve kısayolla erişim; kısayol haritası belgesi güncellenir. *Risk düşük.*
 
 ## Önerilen sıra
 1. **Önce güvenlik ve güven (S/M, yüksek değer):** G10, G11, G7, G12, G13, G17, G3, G16. Ajan ne kadar güçlenirse bunlar o kadar gerekir; ilerleyen maddeler bunlara yaslanır.

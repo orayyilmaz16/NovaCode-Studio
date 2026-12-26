@@ -1202,6 +1202,9 @@ export const AI_TEXT = {
   aiMemLayers: {
     tr: "Hafıza — genel: {user} kar. · klasör dosyası: {n}", en: "Memory — global: {user} chars · folder files: {n}", de: "Gedächtnis — global: {user} Zeichen · Ordnerdateien: {n}", ru: "Память — общая: {user} симв. · файлов папок: {n}", ar: "الذاكرة — عامة: {user} حرفاً · ملفات المجلدات: {n}", es: "Memoria — global: {user} car. · archivos de carpeta: {n}", fr: "Mémoire — globale : {user} car. · fichiers de dossier : {n}", az: "Yaddaş — ümumi: {user} simvol · qovluq faylları: {n}",
   },
+  cmdAiGroup: {
+    tr: "Yapay zekâ", en: "AI", de: "KI", ru: "ИИ", ar: "الذكاء الاصطناعي", es: "IA", fr: "IA", az: "Süni intellekt",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

@@ -157,3 +157,6 @@ Kodu seç, `Ctrl+K Ctrl+I` bas (ya da sağ tık → Yapay zekâ ile düzenle), d
 
 ## Çalışma alanında sembole git
 `Ctrl+T`'ye bas (ya da paletin içine `#` yaz) ve bir sınıf, işlev ya da tür adının bir kısmını yaz. Çalışma alanındaki tanımlar listelenir; Enter dosyayı o satırda açar. Tam bir dil dizini değil, tanım başlatan satırları bulur.
+
+## Paletten yapay zekâ komutları
+Komut paletinde `>` yazıp "Yapay zekâ" ara: satır içi düzenleme, açıkla, basitleştir, performans, güvenlik, bu satır neden böyle, belge yorumu, yorumdan kod. Seçimle çalışan eylemler için önce kod seç.

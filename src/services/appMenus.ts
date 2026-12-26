@@ -2,6 +2,7 @@ import { type MenuGroup } from '../components/MenuBar';
 import type { PaletteCommand } from '../components/CommandPalette';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextHelp'; // yardım metinleri (menü ve palet etiketi)
+import '../i18n/uiTextAi'; // yapay zekâ editör eylemleri (palet)
 import { formatCombo, getBindings } from './keybindings';
 import { openShortcutSheet } from './shortcutSheet';
 import { runEditorAction, copySelection, pasteClipboard } from './editorBridge';
@@ -211,6 +212,15 @@ export function buildPaletteCommands(c: MenuContext): PaletteCommand[] {
   { id: 'problems', label: t('prbTab'), shortcut: 'Ctrl+Shift+M', run: L.openProblems },
   { id: 'extensions', label: t('extTitle'), run: () => L.pickSidebarForce('extensions') },
   ...(mcpAvailable() ? [{ id: 'mcp', label: t('actMcp'), run: () => L.pickSidebarForce('mcp') }] : []),
+  // Editörün yapay zekâ eylemleri (G80): bağlam menüsündekilerle aynı Monaco eylemleri; seçim gerektirenler (açıkla, basitleştir…) seçim yokken Monaco'da sessizce çalışmaz
+  { id: 'aiInlineEdit', label: `${t('cmdAiGroup')}: ${t('iedMenu')}`, shortcut: 'Ctrl+K', run: () => runEditorAction('nova.inlineEdit') },
+  { id: 'aiExplain', label: `${t('cmdAiGroup')}: ${t('cakExplain')}`, run: () => runEditorAction('nova.codeAsk.code-explain') },
+  { id: 'aiSimplify', label: `${t('cmdAiGroup')}: ${t('cakSimplify')}`, run: () => runEditorAction('nova.codeAsk.code-simplify') },
+  { id: 'aiPerf', label: `${t('cmdAiGroup')}: ${t('cakPerf')}`, run: () => runEditorAction('nova.codeAsk.code-perf') },
+  { id: 'aiSecurity', label: `${t('cmdAiGroup')}: ${t('cakSecurity')}`, run: () => runEditorAction('nova.codeAsk.code-security') },
+  { id: 'aiLineWhy', label: `${t('cmdAiGroup')}: ${t('lwMenu')}`, run: () => runEditorAction('nova.lineWhy') },
+  { id: 'aiDocGen', label: `${t('cmdAiGroup')}: ${t('docGenMenu')}`, run: () => runEditorAction('nova.docGen') },
+  { id: 'aiFromComment', label: `${t('cmdAiGroup')}: ${t('fromCommentMenu')}`, run: () => runEditorAction('nova.fromComment') },
   { id: 'ai', label: t('cmdOpenAI'), shortcut: 'Ctrl+Shift+L', run: L.openAi },
   { id: 'agentWin', label: t('agentWinName'), run: L.toggleAgent },
   { id: 'settings', label: t('actSettings'), shortcut: 'Ctrl+,', run: L.openSettings },
