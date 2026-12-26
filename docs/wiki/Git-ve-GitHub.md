@@ -104,3 +104,6 @@ Editörde bir satıra sağ tıklayıp "Bu satırı kim, neden değiştirdi? (yap
 
 ## Yapay zekâ ile kod inceleme
 Yerel değişiklik ve kurulu yerel model varken Git panelinde "Değişiklikleri yapay zekâ ile incele" çıkar. Model eklenen satırlara yorum yazar (hata, stil, güvenlik); farkla eşleşmeyen yorumlar atılır. "Düzeltmeye çevir" ajanı başlatır, düzenlemeler yine onayına tabidir. Fark yalnız yerel modeline gider.
+
+## Çakışmalarda yapay zekâ önerisi
+Çakışma çözücüde her blokta "Yapay zekâ önerisi" var (yerel model gerekir). Her tarafın ne yaptığını özetler ve Bizimki, Onlarınki ya da İkisi önerir. "Öneriyi seç" yalnız seçimi doldurur; sen onaylamadan hiçbir şey yazılmaz. Kod birleştirip yazmaz, gizli dosyalarda hiç kullanılmaz.

@@ -83,7 +83,7 @@
 | `electron/ai/agent-guard.cjs` | 172 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-pr.cjs` | 147 |
-| `electron/ai/ai-prompts.cjs` | 170 |
+| `electron/ai/ai-prompts.cjs` | 172 |
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
@@ -216,7 +216,8 @@
 | `src/components/ComposerPicker.tsx` | 113 |
 | `src/components/ConfirmDialog.tsx` | 49 |
 | `src/components/ConfirmHost.tsx` | 12 |
-| `src/components/ConflictResolver.tsx` | 289 |
+| `src/components/ConflictAiHint.tsx` | 35 |
+| `src/components/ConflictResolver.tsx` | 293 |
 | `src/components/ConnectorsHost.tsx` | 15 |
 | `src/components/ConnectorsIcon.tsx` | 15 |
 | `src/components/ConnectorsWindow.tsx` | 396 |
@@ -393,6 +394,7 @@
 | `src/services/completionShape.ts` | 180 |
 | `src/services/composerPicker.ts` | 148 |
 | `src/services/confirmBridge.ts` | 17 |
+| `src/services/conflictAi.ts` | 43 |
 | `src/services/conflictModel.ts` | 45 |
 | `src/services/connectorCatalog.ts` | 72 |
 | `src/services/connectorConfig.ts` | 72 |
@@ -625,7 +627,7 @@
 | `src/i18n/uiTextExtApi.ts` | 81 |
 | `src/i18n/uiTextExtSandbox.ts` | 124 |
 | `src/i18n/uiTextExtSig.ts` | 114 |
-| `src/i18n/uiTextGitConflict.ts` | 228 |
+| `src/i18n/uiTextGitConflict.ts` | 258 |
 | `src/i18n/uiTextGitExtras.ts` | 132 |
 | `src/i18n/uiTextGitGutter.ts` | 78 |
 | `src/i18n/uiTextGitHist.ts` | 192 |
@@ -788,6 +790,7 @@
 | `scripts/tests/completion-shape.test.cjs` | 70 |
 | `scripts/tests/composer-picker.test.cjs` | 38 |
 | `scripts/tests/confirm-dialog.test.cjs` | 70 |
+| `scripts/tests/conflict-ai.test.cjs` | 42 |
 | `scripts/tests/connectors.test.cjs` | 89 |
 | `scripts/tests/context-mentions.test.cjs` | 67 |
 | `scripts/tests/context-meter.test.cjs` | 51 |

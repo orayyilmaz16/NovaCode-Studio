@@ -4,6 +4,7 @@ import type { GitConflictBlock, GitConflictList, GitConflictRead, GitConflictRes
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextGitConflict';
 import { useConfirm } from './ConfirmDialog';
+import { ConflictAiHint } from './ConflictAiHint';
 import { useFocusTrap } from '../services/useFocusTrap';
 import { onRadioKeyDown, radioTab } from '../services/radioNav';
 import { KIND_KEY, OPERATION_KEY, blockLevel, emptyChoices, errorKey, hasOperation, progress, setAll, setOne, unresolvedCount, type Choice } from '../services/conflictModel';
@@ -259,7 +260,10 @@ export const ConflictResolver: React.FC<Props> = ({ repo, onClose, onChanged, on
                   )}
                   {blockLevel(read.kind) && view === 'three' && read.three && <ThreeWayView three={read.three} />}
                   {blockLevel(read.kind) && view === 'blocks' && blocks.map((b, i) => (
-                    <ConflictBlockView key={`${read.stamp}:${i}`} block={b} index={i} total={blocks.length} choice={choices[i] ?? null} onChoose={(c) => setChoices((cur) => setOne(cur, i, c))} />
+                    <React.Fragment key={`${read.stamp}:${i}`}>
+                      <ConflictBlockView block={b} index={i} total={blocks.length} choice={choices[i] ?? null} onChoose={(c) => setChoices((cur) => setOne(cur, i, c))} />
+                      {typeof window !== 'undefined' && !!window.electronAPI?.ai?.explain && <ConflictAiHint file={read.path ?? ''} block={b} disabled={busy} onPick={(p) => setChoices((cur) => setOne(cur, i, p))} />}
+                    </React.Fragment>
                   ))}
                   {canBlocks && view === 'blocks' && (
                     <div className="flex flex-wrap items-center gap-2 pt-1">

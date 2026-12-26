@@ -46,3 +46,6 @@ Yalnız yerel git ve dosya işlemleri; hiçbir veri cihazdan çıkmaz, yeni sakl
 - **Kardeş notlar:** [[git-commit-akisi]] · [[git-commit-dugmeleri]] · [[git-gecmis-arama-stash-bisect]] · [[git-gecmis-dallar]] · [[kod-inceleme]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Yapay zekâ önerisi (G55)
+Her çakışma bloğunun altında 'Yapay zekâ önerisi' (`ConflictAiHint`, yalnız yerel model varken): `ai:explain` türü `conflict` iki tarafın amacını bir cümleyle özetler ve **ours / theirs / both** önerir (`OURS/THEIRS/CHOICE/WHY` sabit biçimi; `parseSuggestion` geçersiz seçimi — kendi birleştirmesi, `base` — `pick: null` yapar). 'Öneriyi seç' yalnız bloğun seçimini doldurur; dosyaya yazma/aşamalama çözücünün onaylı düğmeleriyle kalır. Model serbest kod üretmez (birleşik metin önerisi yok). Veri: blok satırları ≤4000 karakter, sırlar maskelenir, gizli dosyada (`SECRET_PATH_RE`) hiç sorulmaz, yalnız yerel Ollama (`aiExplainModel` geçerli), saklanmaz. Açık: serbest biçimde birleştirilmiş metin önerisi yok (çözücü yalnız ours/theirs/both/base destekler); dosya geneli özet yok; gerçek Ollama ile elle denenmedi. Test: `conflict-ai.test.cjs`.
