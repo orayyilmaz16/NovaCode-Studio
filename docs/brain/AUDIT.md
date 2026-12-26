@@ -27,7 +27,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | orta | PERF-BIGFILE | `src/App.tsx:1` | 2007 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/components/AIAssistant.tsx:1` | 1243 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/components/FileTree.tsx:1` | 1347 satır: bölünmeli / memo ile ayrıştırılmalı |
-| orta | PERF-BIGFILE | `src/components/GitPanel.tsx:1` | 1237 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/components/GitPanel.tsx:1` | 1250 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/i18n/uiTextAi.ts:1` | 1228 satır: bölünmeli / memo ile ayrıştırılmalı |
 | orta | PERF-BIGFILE | `src/i18n/uiTextTheme.ts:1` | 1500 satır: bölünmeli / memo ile ayrıştırılmalı |
 | düşük | PERF-DYN-RE | `src/components/Markdown.tsx:31` | Döngüde dinamik RegExp üretimi olabilir |
@@ -110,10 +110,10 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 0 not): yok
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): analytics, doc-sync, lsp, merge-conflicts, sync-deploy, testing
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/304
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/305
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 2007, `src/i18n/uiTextTheme.ts` 1500, `src/components/FileTree.tsx` 1347, `src/components/AIAssistant.tsx` 1243, `src/components/GitPanel.tsx` 1237, `src/i18n/uiTextAi.ts` 1228
+- En büyük kaynak dosyalar: `src/App.tsx` 2007, `src/i18n/uiTextTheme.ts` 1500, `src/components/FileTree.tsx` 1347, `src/components/GitPanel.tsx` 1250, `src/components/AIAssistant.tsx` 1243, `src/i18n/uiTextAi.ts` 1228
 - Üretim paketi (dist varsa): toplam JS 10990 KB; en büyük: xterm-DFdmcxkA.js 323 KB, babel-1v-hkW-n.js 312 KB, babel-C7s1Jvcs.js 312 KB, markdown-BCmDb1Ez.js 268 KB

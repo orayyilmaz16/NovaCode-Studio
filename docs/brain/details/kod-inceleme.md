@@ -22,3 +22,6 @@ KVKK/güvenlik: fark yalnız yerel modele gider, saklanmaz, günlüğe girmez; y
 - **Kardeş notlar:** [[git-cakisma-cozucu]] · [[git-commit-akisi]] · [[git-commit-dugmeleri]] · [[git-gecmis-arama-stash-bisect]] · [[git-gecmis-dallar]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Commit bölme önerisi (G58)
+Git panelinde ≥3 değişen dosya ve yerel model varken 'Commit bölme önerisi' (`CommitSplitPanel`, `src/services/commitSplit.ts`): `ai:explain` türü `commit-split` dosyaları 2–5 mantıksal gruba ayırır (`GROUP: <conventional başlık>` + `- yol`). **Yalnız yollar + durum harfi gider** (içerik yok; en çok 60 dosya, yol ≤160; gizli dosya ve satır sonlu yol listeye hiç girmez ve 'N dosya alınmadı' denir). `parseSplit` uydurma/yinelenen yolu atar (sayılır), dağıtılmayanları 'Diğer değişiklikler' grubuna koyar, en çok 6 grup. 'Bu grubu sahnele' = sahnedeki grup dışı dosyaları **onayla** sahneden çıkar → grubu sahnele → başlığı commit taslağına yaz; yalnız index değişir, çalışma ağacına dokunmaz, commit/atma yok (commit kullanıcıda). Açık: dosya düzeyinde (blok/parça bazlı bölme yok); modelden içerik farkı bilgisi verilmediği için gruplama yol/ada dayanır; gerçek Ollama ile elle denenmedi. Test: `commit-split.test.cjs`.

@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261226-082030-commit-bolme-a220|feat · Commit bölme önerisi]] → [[git-github]] · [[smart-welcome]]
 - [[20261226-080845-cakisma-ai-onerisi-7d6f|feat · Çakışmada yapay zekâ önerisi]] → [[merge-conflicts]] · [[agent-board]] · [[docs/brain/actions/audit|audit]]
 - [[20261226-075901-kod-inceleme-3e0b|feat · Yapay zekâ ile kod inceleme]] → [[security-kvkk]] · [[git-github]] · [[terminal]]
 - [[20261226-074837-env-maske-0dd3|feat · .env değerleri maskeli]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[collab-invite]] · [[search-palette]]

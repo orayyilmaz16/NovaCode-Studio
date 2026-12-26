@@ -10,6 +10,8 @@ import { useFileHistoryRequest, requestFileHistory, useHeadCompareRequest, clear
 import { HISTORY_MAX, useGitHistoryPages } from '../services/useGitHistoryPages';
 import { AiCommitButton } from './AiCommitButton';
 import { CodeReviewPanel } from './CodeReviewPanel';
+import { CommitSplitPanel } from './CommitSplitPanel';
+import type { SplitGroup } from '../services/commitSplit';
 import { GitPrimaryButton } from './GitPrimaryButton';
 import { isPrimaryBusy, primaryAction } from '../services/gitPrimaryAction';
 import { aiErrorKey } from '../services/aiCommitButton';
@@ -498,6 +500,16 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   };
 
   // Yapay zekâ ile commit mesajı: sahnelenen değişikliklerden, yalnız yerel Ollama ile. Çalışırken aynı düğme durdurur.
+  // Commit bölme önerisi (G58): grubu sahnele = grup dışındakileri sahneden çıkar (onayla), grubu sahnele, başlığı taslağa yaz. Dosyalar değişmez.
+  const stageSplitGroup = async (g: SplitGroup): Promise<boolean> => {
+    if (!repo || !api) return false;
+    const outside = staged.map((f) => f.path).filter((p) => !g.files.includes(p));
+    if (outside.length && !(await confirm(t('csConfirm').replace('{n}', String(outside.length))))) return false;
+    if (outside.length && !(await run('unstage', () => api.gitUnstage(repo, outside)))) return false;
+    if (!(await run('stage', () => api.gitStage(repo, g.files)))) return false;
+    setMessage(g.title);
+    return true;
+  };
   const doAiMessage = async () => {
     const ai = window.electronAPI?.ai;
     if (!ai?.commitMessage) return;
@@ -902,6 +914,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
         {lint.length > 0 && subjectLen <= 72 && <p role="status" data-lint={lint[0]} className="text-[11px] text-zinc-400 leading-relaxed">{t(lint[0] === 'noType' ? 'scmLintNoType' : lint[0] === 'trailingDot' ? 'scmLintTrailingDot' : 'scmLintNoBlank')}</p>}
         {subjectLen > 72 && <p role="status" className="text-[11px] text-amber-300 leading-relaxed">{t('scmSubjectLong').replace('{n}', String(subjectLen))}</p>}
         <PrDraft repo={repo} disabled={isBusy || aiBusy} />
+        {aiAvailable && repo && (staged.length + unstaged.length >= 3) && <CommitSplitPanel files={files.filter((f) => !f.conflict && (f.index || f.worktree || f.untracked)).map((f) => ({ path: f.path, st: f.index || (f.untracked ? 'A' : f.worktree) }))} stagedPaths={staged.map((f) => f.path)} disabled={isBusy || aiBusy} onStage={stageSplitGroup} />}
         {aiAvailable && repo && (staged.length + unstaged.length > 0) && <CodeReviewPanel root={repo} disabled={isBusy || aiBusy} onOpenFile={onOpenFile} />}
         <div className="flex items-center gap-1">
           <CommitTemplateButton repo={repo} message={message} disabled={isBusy || aiBusy} onChange={setMessage} />
