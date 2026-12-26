@@ -46,6 +46,11 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Gerekçe:** ölçmeden hızlandırma tahmindir; dev açılışında asıl yavaşlık Tailwind'in depo geneli taramasıydı (−%12).
 - **Geri dönüş:** `perf-history.json`u silmek yeter; `style.css` ilk satırı eski `@import "tailwindcss";` haline alınabilir.
 
+## 26.12.2026 — F11 imleç sohbeti/satır yorumu: geçici veri + yurt dışı sunucuda açık rıza (kurucu kararı)
+- **Karar (kurucu, kalıcı onay):** F11 yapılır; kişisel veri yalnız geçici (bellek) tutulur; eşzamanlama sunucusu yurt dışındaysa kullanıcının açık rızası (KVKK m.9) şarttır, sunucu Türkiye'deyse (kullanıcı beyanı) ya da yerelse rıza gerekmez; sunucuyu Türkiye'ye taşımak tercih edilen çözümdür.
+- **Neden:** yorum/sohbet kimlik + içerik verisidir; saklamayı ortadan kaldırmak (geçicilik) ve aktarımı rızaya bağlamak riski en aza indirir. Varsayılan "yurt dışı" kabul edilir (beyan yoksa kapalı).
+- **Geri dönüş:** rıza geri alınınca özellik anında kapanır (yazma yok, gelen gösterilmez, yerel sohbet durumu silinir).
+
 ## 26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)
 - **Karar:** Python için debugpy/DAP yerine stdlib sarmalayıcı (yeni bağımlılık yok); model katmanı yalnız yerel Ollama ve açık ayarla, yanıt doğrulanmadan gösterilmez.
 - **Neden:** debugpy kullanıcıya `pip install` yükler ve geniş yetenek (ifade yürütme) getirir; sarmalayıcı salt okunur sözleşmeyi (`__repr__`/property çalıştırmama, ifade kısıtı) korur. Model çıktısı güvenilmez girdidir: yalnız satırda birebir bulunan kısa parça kabul edilir.
@@ -199,17 +204,8 @@ Karar: Arama metni git'e tek argüman (`--grep=<metin>`, `--fixed-strings`) olar
 - **CRLF:** `ls-files --eol` ile indeks/çalışma ağacı uyuşmazlığı ve karışık satır sonu uyarısı döner; işlem engellenmez.
 - **Veri/KVKK:** yalnız yerel git/dosya; yeni saklama, analitik ya da yurt dışı aktarım yok.
 
-## 24.12.2026 — Editör + gezgin dördüncü tur: büyük dosya salt okunur parça görünümü (`fs:readChunk`), sekme grubu klasör kapsamı, son değişenler önayarı (yeni bağımlılık yok, veri cihazdan çıkmaz)
-- **Karar (kurucu onayı):** ≥5 MB yerel metin dosyası artık uyarıyla reddedilmez; Monaco ve tam yükleme olmadan, **salt okunur** ve 128 KB parçalarla açılır. Yeni IPC `fs:readChunk` yalnız okur (yol doğrulaması `fs:readFile` ile aynı: çalışma klasörü içi ya da diyalogla onaylı dosya; uzak ret; sayısal girdi sınırlı; en çok 256 KB; ikili ret). `FileItem.largeView` dosyaya `useSaveFile` asla yazmaz (boş içerik diski ezmesin).
-- **Karar:** `git:status` `prefix` (rev-parse --show-prefix) döndürür; çalışma klasörü git kökünün alt klasörüyse yollar önekten arındırılır (`services/gitScope.ts`), klasör dışı değişiklikler gezgin/gezinti/aramada yok sayılır. Daraltılmış izlenmeyen klasörler gezintide yerel klasör taramasıyla açılır (yeni IPC yok).
-- **Karar:** sekme grubuna `root` (yalnız bu klasör) ve geri yüklemede "grup dışını kapat" eklendi; kirli sekmede Kaydet/Kaydetme/İptal, iptalde hiçbir şey değişmez. Arama önayarı "Son değişenler" tek `fs:readDir` + tek `fs:statMany` (5000 dosya sınırı). Gezinti komutlarına Ctrl+Alt+PageDown/PageUp (`keybindings.COMMANDS`). Snippet dışa/içe aktarmada gizli değer uyarısı (`secretScan`).
-- **Neden:** büyük dosyayı sessizce açmamak kullanıcıyı kör bırakıyordu; salt okunur parça görünüm donmayı ve yazma riskini ortadan kaldırır. Alt klasör ve izlenmeyen klasör durumlarında "değişen" listesi yanlış/eksikti.
-- **KVKK:** yeni kalıcı veri yalnız sekme grubunun klasör yolu (`localStorage`, cihazda); büyük dosya içeriği yalnız ekranda, saklanmaz/gönderilmez; ağ/3. parti/yurt dışı aktarım yok.
-- **Ölçüm:** açılış paketi 1141,0 → 1113,2 KB (gzip 341,5 → 333,4) NotebookView/DbView/DiffHunks tembel (ayrıntı: details/performance-ilk-render). Gerçek Electron'da denenmedi.
-- **Sonuç:** testler `editor-nav4.test.cjs`, `fs-handlers.test.cjs`; ayrıntı notu `docs/brain/details/editor-nav-4-tur.md`.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (179) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (180) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

@@ -225,6 +225,7 @@
 | `src/components/CodeAskCard.tsx` | 60 |
 | `src/components/CodeReviewPanel.tsx` | 41 |
 | `src/components/CollabPeerList.tsx` | 97 |
+| `src/components/CollabTalkPanel.tsx` | 78 |
 | `src/components/CommandPalette.tsx` | 216 |
 | `src/components/CommitHistoryMenu.tsx` | 334 |
 | `src/components/CommitSplitPanel.tsx` | 41 |
@@ -250,7 +251,7 @@
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DepAuditPanel.tsx` | 49 |
 | `src/components/DiffHunks.tsx` | 453 |
-| `src/components/EditorArea.tsx` | 1052 |
+| `src/components/EditorArea.tsx` | 1057 |
 | `src/components/EditorNavHost.tsx` | 69 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/EvalPanel.tsx` | 52 |
@@ -416,7 +417,8 @@
 | `src/services/codeReview.ts` | 71 |
 | `src/services/collabPeers.ts` | 64 |
 | `src/services/collabPresence.ts` | 45 |
-| `src/services/collabRoom.ts` | 170 |
+| `src/services/collabRoom.ts` | 171 |
+| `src/services/collabTalk.ts` | 150 |
 | `src/services/commandFile.ts` | 58 |
 | `src/services/commitSplit.ts` | 51 |
 | `src/services/commitType.ts` | 45 |
@@ -648,7 +650,7 @@
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 1269 |
 | `src/i18n/uiTextAiChat.ts` | 257 |
-| `src/i18n/uiTextAiPreview.ts` | 785 |
+| `src/i18n/uiTextAiPreview.ts` | 830 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
 | `src/i18n/uiTextComp.ts` | 395 |
@@ -832,6 +834,7 @@
 | `scripts/tests/code-review.test.cjs` | 69 |
 | `scripts/tests/collab-invite.test.cjs` | 65 |
 | `scripts/tests/collab-peers.test.cjs` | 65 |
+| `scripts/tests/collab-talk.test.cjs` | 85 |
 | `scripts/tests/command-file.test.cjs` | 90 |
 | `scripts/tests/command-manager.test.cjs` | 108 |
 | `scripts/tests/commit-split.test.cjs` | 45 |

@@ -297,6 +297,11 @@
    "sev": "düşük"
   },
   {
+   "k": "Q-ANY|src/services/collabTalk.ts",
+   "n": 2,
+   "sev": "düşük"
+  },
+  {
    "k": "Q-ANY|src/services/envMask.ts",
    "n": 1,
    "sev": "düşük"

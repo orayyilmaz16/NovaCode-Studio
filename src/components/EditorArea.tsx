@@ -29,9 +29,11 @@ import { diffLines } from '../services/lineDiff';
 import { ArrowDownUp, TriangleAlert, X, Pin, Play, Copy, Check, Download, FileCode, Save, Users, FolderOpen, FilePlus, Columns, GitCompare, Rows2, ExternalLink, SquareSplitHorizontal, Ellipsis, Table2 } from 'lucide-react';
 import { PopupMenu, type MenuItem } from './Menu';
 import { CollabPeerList } from './CollabPeerList';
+import { CollabTalkPanel } from './CollabTalkPanel';
 import type { CollabPeer } from '../services/collabRoom';
 import { readPeerPrefs, peerHeadIndex } from '../services/collabPeers';
 import { publishPresence } from '../services/collabPresence';
+import { attachTalk as attachCollabTalk } from '../services/collabTalk';
 import { Logo } from './Logo';
 import { useHoverTip } from './HoverTip';
 import { defineNovaThemes } from '../services/editorTheme';
@@ -555,9 +557,10 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
         editorInstance.revealPositionInCenter(model.getPositionAt(Math.min(idx, model.getValueLength())));
         return true;
       };
+      const talk = attachCollabTalk({ Y, doc, ytext, awareness: provider.awareness, editor: editorInstance, model, url: collab.url, name: collabName, onTick: () => collabCtl.current?.repaint() }); // F11: imleç sohbeti + satır yorumu (rıza kapılı, geçici)
       const paintCursors = () => {
         const prefs = readPeerPrefs();
-        cursorStyle.textContent = room.collabCursorCss(provider.awareness.getStates(), doc.clientID, guest, prefs);
+        cursorStyle.textContent = room.collabCursorCss(provider.awareness.getStates(), doc.clientID, guest, prefs, talk.repaintChats());
         const peers = room.collabPeers(provider.awareness.getStates(), doc.clientID, guest, prefs);
         setCollabPeerList(peers);
         publishPresence(`g${groupId}`, activePath, peers); // gezgin "bu dosyada" rozeti (yalnız bellek, oturum içi)
@@ -590,6 +593,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
         provider.off('sync', onSync);
         provider.off('connection-error', onConnErr);
         provider.awareness.off('change', paintCursors);
+        talk.detach();
         cursorStyle.remove();
         binding.destroy();
         provider.destroy();
@@ -740,6 +744,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
                 </span>
               );
             })()}
+            {collab?.enabled && collabStatus === 'synced' && <CollabTalkPanel />}
             {collab?.enabled && collabStatus === 'synced' && collabPeerList.length > 0 && (
               <CollabPeerList peers={collabPeerList} fileName={activeFile.name} onGoto={(id) => collabCtl.current?.goto(id) ?? false} following={collabFollowId} onFollow={(id) => { collabFollow.current = id; setCollabFollowId(id); if (id !== null) collabCtl.current?.goto(id); }} onPrefs={() => collabCtl.current?.repaint()} />
             )}

@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **332** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **333** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -47,7 +47,7 @@
 			"x": 496,
 			"y": -64,
 			"width": 488,
-			"height": 3392,
+			"height": 3416,
 			"color": "4"
 		},
 		{
@@ -123,11 +123,11 @@
 		{
 			"id": "t-collab-invite",
 			"type": "text",
-			"text": "## collab-invite (3 test)\n\n[[collab-invite]]\n\n`collab-invite` · `collab-peers` · `viewers-extra`",
+			"text": "## collab-invite (4 test)\n\n[[collab-invite]]\n\n`collab-talk` · `collab-invite` · `collab-peers` · `viewers-extra`",
 			"x": 520,
 			"y": 1436,
 			"width": 440,
-			"height": 148,
+			"height": 172,
 			"color": "4"
 		},
 		{
@@ -135,7 +135,7 @@
 			"type": "text",
 			"text": "## data-viewers (9 test)\n\n[[data-viewers]]\n\n`cpu-profile` · `json-stream-search` · `parquet-view` · `json-stream-goto` · `openapi-spec` · `viewers` · +3",
 			"x": 520,
-			"y": 1624,
+			"y": 1648,
 			"width": 440,
 			"height": 196,
 			"color": "4"
@@ -145,7 +145,7 @@
 			"type": "text",
 			"text": "## debugging (4 test)\n\n[[debugging]]\n\n`py-inspect` · `agent-debug` · `debug` · `debug-ai`",
 			"x": 520,
-			"y": 1860,
+			"y": 1884,
 			"width": 440,
 			"height": 148,
 			"color": "4"
@@ -155,7 +155,7 @@
 			"type": "text",
 			"text": "## devcontainer (5 test)\n\n[[devcontainer]]\n\n`agent-ctr-extras` · `agent-container-kill` · `agent-nonet` · `agent-container` · `devcontainer`",
 			"x": 520,
-			"y": 2048,
+			"y": 2072,
 			"width": 440,
 			"height": 172,
 			"color": "4"
@@ -165,7 +165,7 @@
 			"type": "text",
 			"text": "## doc-sync (3 test)\n\n[[doc-sync]]\n\n`docsync` · `open-items` · `error-loop`",
 			"x": 520,
-			"y": 2260,
+			"y": 2284,
 			"width": 440,
 			"height": 148,
 			"color": "4"
@@ -175,7 +175,7 @@
 			"type": "text",
 			"text": "## editor-tools (11 test)\n\n[[editor-tools]]\n\n`next-edit` · `env-mask` · `lsp-rename` · `breadcrumb-menu` · `scroll-sync` · `bookmarks` · +5",
 			"x": 520,
-			"y": 2448,
+			"y": 2472,
 			"width": 440,
 			"height": 172,
 			"color": "4"
@@ -185,7 +185,7 @@
 			"type": "text",
 			"text": "## explorer (12 test)\n\n[[explorer]]\n\n`recent-forget` · `file-tree-utils` · `explorer-smart` · `tree-visibility` · `fs-handlers` · `file-ops` · +6",
 			"x": 520,
-			"y": 2660,
+			"y": 2684,
 			"width": 440,
 			"height": 196,
 			"color": "4"
@@ -195,7 +195,7 @@
 			"type": "text",
 			"text": "## extensions (8 test)\n\n[[extensions]]\n\n`ext-agent-tools` · `ext-health-summary` · `ext-search-modes` · `extensions` · `ext-sandbox` · `ext-sandbox-host` · +2",
 			"x": 520,
-			"y": 2896,
+			"y": 2920,
 			"width": 440,
 			"height": 196,
 			"color": "4"
@@ -205,7 +205,7 @@
 			"type": "text",
 			"text": "## git-github (29 test)\n\n[[git-github]]\n\n`commit-split` · `conflict-ai` · `code-review` · `ai-pr` · `git-rebase` · `git-rebase-ui` · +23",
 			"x": 520,
-			"y": 3132,
+			"y": 3156,
 			"width": 440,
 			"height": 172,
 			"color": "4"

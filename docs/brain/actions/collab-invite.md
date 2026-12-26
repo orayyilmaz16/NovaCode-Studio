@@ -3,8 +3,8 @@ action: collab-invite
 purpose: Ortak çalışma daveti: oda kimliği + sunucu adresi tek satırda paylaşılır, belirteç davete girmez
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, sync-deploy, settings, i18n, editor-tools, remote-ssh]
 writes: [CHANGELOG, DECISIONS, STATE, i18n]
-watches: [src/services/collabRoom.ts, src/components/SettingsPage.tsx, src/i18n/uiTextCollabInvite.ts, src/services/useCollabToken.ts, src/services/useTreeSync.ts, src/services/collabPeers.ts, src/components/CollabPeerList.tsx, src/services/collabPresence.ts, src/components/PresenceBadge.tsx]
-enforcedBy: [scripts/tests/collab-invite.test.cjs, scripts/tests/collab-peers.test.cjs, scripts/tests/viewers-extra.test.cjs]
+watches: [src/services/collabTalk.ts, src/components/CollabTalkPanel.tsx, src/services/collabRoom.ts, src/components/SettingsPage.tsx, src/i18n/uiTextCollabInvite.ts, src/services/useCollabToken.ts, src/services/useTreeSync.ts, src/services/collabPeers.ts, src/components/CollabPeerList.tsx, src/services/collabPresence.ts, src/components/PresenceBadge.tsx]
+enforcedBy: [scripts/tests/collab-talk.test.cjs, scripts/tests/collab-invite.test.cjs, scripts/tests/collab-peers.test.cjs, scripts/tests/viewers-extra.test.cjs]
 triggers: ["davet", "invite", "ortak düzenleme", "oda", "collab", "paylaşım"]
 type: aksiyon
 ---
@@ -41,10 +41,18 @@ Gezgin satırında, o dosyada olan katılımcıların renkli noktaları (en çok
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[sync-deploy]] · [[settings]] · [[i18n]] · [[editor-tools]] · [[remote-ssh]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
-- **Denetleyen testler:** `collab-invite.test.cjs`, `collab-peers.test.cjs`, `viewers-extra.test.cjs`
-- **İzlediği kod:** `src/services/collabRoom.ts`, `src/components/SettingsPage.tsx`, `src/i18n/uiTextCollabInvite.ts`, `src/services/useCollabToken.ts`, `src/services/useTreeSync.ts`, `src/services/collabPeers.ts`, `src/components/CollabPeerList.tsx`, `src/services/collabPresence.ts`, `src/components/PresenceBadge.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `collab-talk.test.cjs`, `collab-invite.test.cjs`, `collab-peers.test.cjs`, `viewers-extra.test.cjs`
+- **İzlediği kod:** `src/services/collabTalk.ts`, `src/components/CollabTalkPanel.tsx`, `src/services/collabRoom.ts`, `src/components/SettingsPage.tsx`, `src/i18n/uiTextCollabInvite.ts`, `src/services/useCollabToken.ts`, `src/services/useTreeSync.ts`, `src/services/collabPeers.ts`, `src/components/CollabPeerList.tsx`, `src/services/collabPresence.ts`, `src/components/PresenceBadge.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[data-viewers]] (test ×1) · [[sqlite-viewer]] (test ×1) · [[i18n]] (kod ×1) · [[settings]] (kod ×1)
+- **Açık işler:** [[20261226-192636-is-yuku-7-dilim-82-10f1|26.12.2026 · is-yuku-7-dilim-82]]: sunucu istemci davranışını zorlayamaz (yorum şişirme); gerçek iki istemciyle elle denenme…
 - **İlgili kararlar (tahmini):** [[karar-2026-12#10.12.2026 (Ortak düzenleme oturum akışı, ad doğrulama; token ödünleşimi daraldı)|10.12.2026 (Ortak düzenleme: oturum akışı, ad doğrulama…]] · [[karar-2026-12#10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etiketi)|10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etik…]] · [[karar-2026-12#10.12.2026 (Ortak düzenleme GitHub girişi ister)|10.12.2026 (Ortak düzenleme GitHub girişi ister)]]
 - **Son sürümler (tahmini):** [[v1.37.0]] · [[v1.35.0]] · [[v1.30.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## İmleç sohbeti ve satır yorumu (F11, 26.12.2026)
+Kurucu kararıyla (26.12.2026) uygulandı. `collabTalk.ts` (saf mantık + oturum), `CollabTalkPanel.tsx`, `collabCursorCss` imleç baloncuğu.
+- **Veri / amaç / hukuki sebep:** ileti ≤140, yorum ≤500 karakter, doğrulanmış GitHub kullanıcı adı, satır konumu (Yjs göreli konum), zaman. Amaç: aynı dosya odasındaki ortak çalışma. Dayanak: ilgili kişinin özelliği kendisinin başlatması (sözleşmenin ifası/meşru menfaat) + yurt dışı sunucuda **açık rıza**.
+- **Saklama:** geçici. Sohbet awareness'ta, yorumlar dosya odasının Y.Doc'unda; `sync-server.mjs` belgeleri yalnız bellekte tutar, son katılımcı çıkınca siler. Diske/localStorage'a/günlüğe yazılmaz (yalnız rıza ve "Türkiye'de" beyanı yerelde).
+- **Yurt dışı aktarım (KVKK m.9):** sunucu `localhost` → serbest; kullanıcı "bu sunucu Türkiye'de" beyan ederse serbest (kendi sunucusu); aksi hâlde **kullanıcının kendi açık rızası** gerekir (sunucu başına, `nova.collab.consent.<host>`, geri alınabilir). Rıza yokken yazma yapılmaz ve gelenler gösterilmez. Yönetici kullanıcı adına rıza veremez (rıza yalnız arayüzden, yerel). Türkiye'ye sunucu taşımak önerilen kalıcı çözümdür (beyan yolu bunu açar).
+- **Güvenlik:** gelen veri güvenilmezdir (biçim/uzunluk/ad doğrulama, kontrol/yönlendirme karakteri temizliği, HTML basılmaz), CSS'e yalnız süzülmüş ≤60 karakter girer, en çok 200 yorum, yalnız kendi yorumunu silme (istemci kuralı). Sınır: sunucu istemci davranışını zorlayamaz; kötü niyetli katılımcı kendi istemcisinden yorum şişirebilir (oda belirteci/GitHub doğrulaması ile sınırlı). Test: `collab-talk.test.cjs`.
