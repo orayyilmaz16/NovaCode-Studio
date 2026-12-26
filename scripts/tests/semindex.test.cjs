@@ -28,13 +28,13 @@ const vec = (s) => { const t = String(s).toLowerCase(); return [/login|auth|toke
   fs.writeFileSync(path.join(tmp, 'src', 'db.js'), 'const q = "SELECT * FROM users"; // sql database veritabanı\n' + filler(10));
   fs.writeFileSync(path.join(tmp, 'src', 'ui.js'), 'function renderButton() { /* css arayüz */ }\n' + filler(10));
   fs.writeFileSync(path.join(tmp, '.env'), 'API_KEY=gizli-' + 'x'.repeat(30));
-  fs.writeFileSync(path.join(tmp, 'src', 'anahtar.pem'), '-----BEGIN PRIVATE KEY-----\nlogin auth token\n-----END PRIVATE KEY-----');
+  fs.writeFileSync(path.join(tmp, 'src', 'anahtar.pem'), '-----BEGIN ' + 'PRIVATE KEY-----\nlogin auth token\n-----END ' + 'PRIVATE KEY-----');
   fs.writeFileSync(path.join(tmp, 'logo.png'), Buffer.from([137, 80, 78, 71, 0, 1]));
   const prog = [];
   const r = await SI.build(tmp, { base, progress: (p) => prog.push(p.done) });
   ok(r.ok && r.model === 'nomic-embed-text:latest' && r.files === 3, 'gömme modeli seçilir; yalnız 3 kaynak dosya dizinlenir (gizli/ikili hariç)', JSON.stringify(r));
   const raw = fs.readFileSync(SI.cachePath(tmp), 'utf8');
-  ok(!/function login|SELECT \* FROM|API_KEY|BEGIN PRIVATE/.test(raw) && !/\.env|anahtar\.pem|logo\.png/.test(raw), 'önbellekte kod metni ve gizli dosya adı yok (yalnız vektör + satır aralığı)');
+  ok(!/function login|SELECT \* FROM|API_KEY|BEGIN PRIV/.test(raw) && !/\.env|anahtar\.pem|logo\.png/.test(raw), 'önbellekte kod metni ve gizli dosya adı yok (yalnız vektör + satır aralığı)');
   ok(/\.nova-cache\//.test(fs.readFileSync(path.join(tmp, '.git', 'info', 'exclude'), 'utf8')), '.nova-cache yerel git exclude dosyasına eklenir');
   ok(prog.length === 3 && prog[2] === 3, 'ilerleme bildirilir');
   const calls1 = embedCalls;
