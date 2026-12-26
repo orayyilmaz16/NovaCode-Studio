@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: 7. iş yükü dilim 57: G76 ajan eval koşucusu (kısmi). Yeni IPC ai:evalList/evalCheck. Açık: ajan turunu kendiliğinden başlatıp beklemez; çoklu model tablo/geçmiş yok; kontrol türleri sınırlı; gerçek ajanla elle denenmedi. <!-- alan: agent-board -->
 - 26.12.2026: 7. iş yükü dilim 56: G28 gözden geçiren ajan (kısmi): ajanın dokunduğu dosyalarla sınırlı inceleme. Açık: ayrı gözden geçiren yönerge/model seçimi yok; kendiliğinden başlamaz; yalnız çalışma ağacı. <!-- alan: git-github -->
 - 26.12.2026: 7. iş yükü dilim 55: G19 sembol bağlamı @refs (kısmi). Açık: çağırdıkları (callees) yok; metin tabanlı (LSP doğruluğu yok); ad çakışmasında ayrım yok. <!-- alan: search-palette -->
 - 26.12.2026: 7. iş yükü dilim 54: G25 yerel referans kitaplık (kısmi). Yeni IPC ai:libraryStatus/Choose/Clear/Search. Açık: anlamsal (gömme) arama yok; PDF yok; klasör izleme yok (60 sn tazeleme); arama önizlemesi yok; gerçek Ollama ile elle denenmedi. <!-- alan: ai-assistant -->
@@ -169,5 +170,4 @@ Kurallar:
 - 26.12.2026: 7. iş yükü dilim 50: G42 yanıt karşılaştırma (kısmi). Açık: 'bu modeli varsayılan yap' yok; sohbet bağlamı/akış yok; modeller sırayla çalışır; gerçek Ollama ile elle denenmedi. <!-- alan: ai-assistant -->
 - 26.12.2026: 7. iş yükü dilim 49: G39 model önerileri ve bellek uygunluğu (kısmi). Açık: Ollama kurulum sihirbazı/bağlantısı yok; GPU belleği hesaba katılmaz; model listesi sabit. <!-- alan: ai-assistant -->
 - 26.12.2026: 7. iş yükü dilim 48: G58 commit bölme (kısmi, dosya düzeyinde). Açık: blok/parça bazlı bölme yok; gruplama yol/ada dayanır; gerçek Ollama ile elle denenmedi. <!-- alan: git-github -->
-- 26.12.2026: 7. iş yükü dilim 47: G55 çakışma önerisi (kısmi). Açık: serbest birleşik metin önerisi yok (çözücü yalnız ours/theirs/both/base); gerçek Ollama ile elle denenmedi. <!-- alan: git-github -->
 <!-- durum:end -->

@@ -381,6 +381,27 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
   };
   const libStatus = () => { const i = libBuild(false); return { folder: libState.folder, files: i ? i.files : 0, chunks: i ? i.chunks.length : 0, truncated: !!(i && i.truncated) }; };
   const libSave = () => { try { require('fs').writeFileSync(libFile(), JSON.stringify({ folder: libState.folder })); } catch { /* yazılamadı */ } };
+  // Ajan değerlendirme (G76): tanımlar çalışma klasörünün .nova/evals dizininden; renderer yalnız AD verir (yol vermez). command kontrolleri confirmedCommands === true ister.
+  const evalMod = require('./evals.cjs');
+  ipcMain.handle('ai:evalList', () => {
+    const root = getRoot();
+    if (!root) return { success: false, error: 'no-root', evals: [], errors: [] };
+    const l = evalMod.load(root);
+    return { success: true, evals: l.evals.map((e) => ({ name: e.name, prompt: e.prompt, checks: e.checks.map((c) => ({ type: c.type, command: c.type === 'command' ? c.command : '' })) })), errors: l.errors };
+  });
+  ipcMain.handle('ai:evalCheck', async (_e, req) => {
+    const o = req && typeof req === 'object' ? req : {};
+    const root = getRoot();
+    if (!root || typeof o.name !== 'string') return { success: false, error: 'invalid' };
+    const ev = evalMod.load(root).evals.find((x) => x.name === o.name);
+    if (!ev) return { success: false, error: 'not-found' };
+    const { exec } = require('child_process');
+    const deps = {
+      resolve: resolveInRoot, isSafe: isSafeCommand,
+      exec: (cmd, cwd) => new Promise((resolve) => { exec(cmd, { cwd, timeout: 180000, maxBuffer: 1024 * 1024, windowsHide: true }, (err) => resolve({ code: err ? (typeof err.code === 'number' ? err.code : 1) : 0 })); }),
+    };
+    return { success: true, results: await evalMod.check(root, ev, deps, o.confirmedCommands === true) };
+  });
   ipcMain.handle('ai:libraryStatus', () => libStatus());
   ipcMain.handle('ai:libraryChoose', async () => {
     const w = getWindow();

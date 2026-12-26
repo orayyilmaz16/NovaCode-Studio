@@ -224,3 +224,6 @@ Settings > AI > Reference library lets you pick your own folder of documents (md
 
 ## Symbol context: @refs
 Type `@refs` in a chat message to add where the name under your cursor (or your selection) is defined, which files import it and where it is used. It is a text search over your workspace (not a language server), is masked for secrets and goes only to the local model.
+
+## Agent evaluations
+Settings > AI > Agent evaluations reads task definitions from `.nova/evals/*.json` in your workspace (a prompt plus checks such as file exists, file contains, file must not contain, or a command). "Send prompt" gives the task to the agent; afterwards "Verify" shows pass/fail per check. Command checks run only after you confirm and only if they are safe build/test commands. Change the model or instructions and re-run to compare.
