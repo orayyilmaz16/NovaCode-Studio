@@ -220,6 +220,24 @@ export const AICHAT_TEXT = {
   aiBranchN: {
     tr: "Dal", en: "Branch", de: "Zweig", ru: "Ветка", ar: "فرع", es: "Rama", fr: "Branche", az: "Budaq",
   },
+  aiSumTitle: {
+    tr: "Önceki konuşmanın özeti", en: "Summary of the earlier conversation", de: "Zusammenfassung des früheren Gesprächs", ru: "Сводка предыдущей беседы", ar: "ملخص المحادثة السابقة", es: "Resumen de la conversación anterior", fr: "Résumé de la conversation précédente", az: "Əvvəlki söhbətin xülasəsi",
+  },
+  aiSumEdited: {
+    tr: "düzenlendi", en: "edited", de: "bearbeitet", ru: "изменено", ar: "تم التعديل", es: "editado", fr: "modifié", az: "redaktə edildi",
+  },
+  aiSumDelete: {
+    tr: "Özeti sil", en: "Delete summary", de: "Zusammenfassung löschen", ru: "Удалить сводку", ar: "حذف الملخص", es: "Eliminar resumen", fr: "Supprimer le résumé", az: "Xülasəni sil",
+  },
+  aiSumHint: {
+    tr: "Bu özet, bağlam bütçesi yüzünden modele gönderilmeyen eski iletilerin yerine gider. Yanlışsa düzelt; yerel modelle üretildi, cihazdan çıkmadı.", en: "This summary stands in for older messages that no longer fit the context budget. Fix it if it is wrong; it was made by your local model and never left your device.", de: "Diese Zusammenfassung ersetzt ältere Nachrichten, die nicht mehr ins Kontextbudget passen. Korrigiere sie bei Fehlern; sie stammt vom lokalen Modell und hat das Gerät nie verlassen.", ru: "Эта сводка заменяет старые сообщения, не помещающиеся в бюджет контекста. Исправьте, если неточна; создана локальной моделью и не покидала устройство.", ar: "يحلّ هذا الملخص محل الرسائل القديمة التي لم تعد تتسع في ميزانية السياق. صحّحه إن كان خاطئاً؛ أنشأه نموذجك المحلي ولم يغادر جهازك.", es: "Este resumen sustituye a mensajes antiguos que ya no caben en el presupuesto de contexto. Corrígelo si es erróneo; lo creó tu modelo local y no salió del dispositivo.", fr: "Ce résumé remplace d’anciens messages qui ne tiennent plus dans le budget de contexte. Corrigez-le s’il est faux ; il a été créé par votre modèle local sans quitter l’appareil.", az: "Bu xülasə kontekst büdcəsinə sığmayan köhnə mesajların yerinə keçir. Səhvdirsə düzəlt; yerli modellə yaradılıb, cihazdan çıxmayıb.",
+  },
+  aiSumLabel: {
+    tr: "[Önceki konuşmanın özeti]", en: "[Summary of the earlier conversation]", de: "[Zusammenfassung des früheren Gesprächs]", ru: "[Сводка предыдущей беседы]", ar: "[ملخص المحادثة السابقة]", es: "[Resumen de la conversación anterior]", fr: "[Résumé de la conversation précédente]", az: "[Əvvəlki söhbətin xülasəsi]",
+  },
+  aiSumBusy: {
+    tr: "Eski iletiler özetleniyor…", en: "Summarizing older messages…", de: "Ältere Nachrichten werden zusammengefasst…", ru: "Старые сообщения обобщаются…", ar: "جارٍ تلخيص الرسائل القديمة…", es: "Resumiendo mensajes antiguos…", fr: "Résumé des anciens messages…", az: "Köhnə mesajlar xülasə edilir…",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiChatTextKey = keyof typeof AICHAT_TEXT;

@@ -68,6 +68,8 @@ export interface AiSession {
   pinned?: boolean;
   /** Kullanıcı adı elle verdiyse otomatik adlandırma o sohbete dokunmaz. */
   titleLocked?: boolean;
+  /** Uzun sohbet özeti (G23): atılan eski iletilerin yerel model özeti; düzenlenebilir. */
+  summary?: { text: string; upTo: string; edited?: boolean };
   /** Dal oluşturulduysa kök sohbetin kimliği (G40). */
   branchOf?: string;
   /** Otomatik ad aşaması: 0 yok, 1 ilk mesajdan, 2 ilk yanıttan sonra inceltildi. */
@@ -137,6 +139,7 @@ export function loadSessions(): AiSession[] {
         updatedAt: Number(s.updatedAt) || Date.now(),
         pinned: s.pinned === true,
         titleLocked: s.titleLocked === true,
+        summary: s.summary && typeof s.summary.text === 'string' && typeof s.summary.upTo === 'string' ? { text: s.summary.text.slice(0, 1500), upTo: s.summary.upTo.slice(0, 80), edited: s.summary.edited === true } : undefined,
         branchOf: typeof s.branchOf === 'string' && s.branchOf.length <= 80 ? s.branchOf : undefined,
         autoLevel: (s.autoLevel === 1 || s.autoLevel === 2 ? s.autoLevel : 0) as 0 | 1 | 2,
         category: isCategory(s.category) ? s.category : undefined,

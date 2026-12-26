@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261226-045824-sohbet-ozeti-5aa7|feat · Uzun sohbet özeti]] → [[brain-maintenance]] · [[settings]]
 - [[20261225-202955-cpu-profil-6d87|feat · CPU profil yorumlayıcı]]
 
 Bağlam: [[MAP]]
