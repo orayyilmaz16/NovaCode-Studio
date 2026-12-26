@@ -430,7 +430,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
     if (o.confirmed !== true) return { success: false, error: 'not-confirmed' };
     try { return { success: true, ...(await ideMcp.start()) }; } catch { return { success: false, error: 'failed' }; }
   });
-  ipcMain.handle('ai:extToolsSet', (_e, list) => ({ count: extTools.set(list) }));
+  ipcMain.handle('ai:extToolsSet', (_e, list) => ({ count: Array.isArray(list) ? extTools.set(list) : 0 }));
   ipcMain.handle('ai:extToolResult', (_e, id, ok, text) => (Number.isInteger(id) && typeof ok === 'boolean' ? extTools.result(id, ok, text) : false));
   ipcMain.handle('ai:libraryStatus', () => libStatus());
   ipcMain.handle('ai:libraryChoose', async () => {
