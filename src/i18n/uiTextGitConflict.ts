@@ -221,6 +221,36 @@ export const GCF_TEXT = {
   gcfLineEnds: {
     tr: "Satır sonları (CRLF/LF) olduğu gibi korunur.", en: "Line endings (CRLF/LF) are preserved as they are.", de: "Zeilenenden (CRLF/LF) bleiben unverändert erhalten.", ru: "Окончания строк (CRLF/LF) сохраняются как есть.", ar: "تُحفظ نهايات الأسطر (CRLF/LF) كما هي.", es: "Los finales de línea (CRLF/LF) se conservan tal cual.", fr: "Les fins de ligne (CRLF/LF) sont conservées telles quelles.", az: "Sətir sonları (CRLF/LF) olduğu kimi saxlanılır.",
   },
+  gcfAiAsk: {
+    tr: "Yapay zekâ önerisi", en: "AI suggestion", de: "KI-Vorschlag", ru: "Подсказка ИИ", ar: "اقتراح الذكاء الاصطناعي", es: "Sugerencia de IA", fr: "Suggestion de l’IA", az: "Süni intellekt təklifi",
+  },
+  gcfAiBusy: {
+    tr: "Düşünüyor…", en: "Thinking…", de: "Denkt nach…", ru: "Думаю…", ar: "جارٍ التفكير…", es: "Pensando…", fr: "Réflexion…", az: "Düşünür…",
+  },
+  gcfAiOurs: {
+    tr: "Bizimki", en: "Ours", de: "Unsere", ru: "Наша", ar: "لدينا", es: "Nuestra", fr: "Nôtre", az: "Bizimki",
+  },
+  gcfAiTheirs: {
+    tr: "Onlarınki", en: "Theirs", de: "Ihre", ru: "Их", ar: "لديهم", es: "Suya", fr: "Leur", az: "Onlarınki",
+  },
+  gcfAiPick: {
+    tr: "Öneri: {pick}", en: "Suggestion: {pick}", de: "Vorschlag: {pick}", ru: "Предложение: {pick}", ar: "الاقتراح: {pick}", es: "Sugerencia: {pick}", fr: "Suggestion : {pick}", az: "Təklif: {pick}",
+  },
+  gcfAiApply: {
+    tr: "Öneriyi seç", en: "Select suggestion", de: "Vorschlag wählen", ru: "Выбрать предложение", ar: "اختيار الاقتراح", es: "Seleccionar sugerencia", fr: "Choisir la suggestion", az: "Təklifi seç",
+  },
+  gcfAiNoPick: {
+    tr: "Model net bir seçim önermedi; kendin seç.", en: "The model gave no clear choice; pick yourself.", de: "Das Modell hat keine klare Wahl genannt; wähle selbst.", ru: "Модель не дала чёткого выбора; выберите сами.", ar: "لم يقدّم النموذج خيارًا واضحًا؛ اختر بنفسك.", es: "El modelo no dio una opción clara; elige tú.", fr: "Le modèle n’a pas donné de choix net ; choisissez vous-même.", az: "Model aydın seçim təklif etmədi; özün seç.",
+  },
+  gcfAiSecret: {
+    tr: "Gizli dosyalarda yapay zekâ kullanılmaz.", en: "AI is never used on secret files.", de: "Bei geheimen Dateien wird keine KI verwendet.", ru: "Для секретных файлов ИИ не используется.", ar: "لا يُستخدم الذكاء الاصطناعي مع الملفات السرية.", es: "No se usa IA en archivos secretos.", fr: "L’IA n’est jamais utilisée sur les fichiers secrets.", az: "Gizli fayllarda süni intellekt istifadə olunmur.",
+  },
+  gcfAiNote: {
+    tr: "Yerel model yanılabilir; kod yazmaz, yalnız seçim önerir. Seçimi sen onaylarsın.", en: "A local model can be wrong; it writes no code, it only suggests a choice. You confirm the choice.", de: "Ein lokales Modell kann irren; es schreibt keinen Code, es schlägt nur eine Wahl vor. Du bestätigst die Wahl.", ru: "Локальная модель может ошибаться; она не пишет код, а лишь предлагает выбор. Выбор подтверждаете вы.", ar: "قد يخطئ النموذج المحلي؛ لا يكتب شيفرة بل يقترح خيارًا فقط. أنت من يؤكد الاختيار.", es: "Un modelo local puede equivocarse; no escribe código, solo sugiere una opción. Tú confirmas la elección.", fr: "Un modèle local peut se tromper ; il n’écrit pas de code, il suggère seulement un choix. Vous confirmez le choix.", az: "Yerli model yanıla bilər; kod yazmır, yalnız seçim təklif edir. Seçimi sən təsdiqləyirsən.",
+  },
+  gcfAiFailed: {
+    tr: "Öneri alınamadı (model kurulu mu?).", en: "Could not get a suggestion (is a model installed?).", de: "Kein Vorschlag erhalten (ist ein Modell installiert?).", ru: "Не удалось получить предложение (установлена ли модель?).", ar: "تعذّر الحصول على اقتراح (هل النموذج مثبّت؟).", es: "No se pudo obtener una sugerencia (¿hay un modelo instalado?).", fr: "Impossible d’obtenir une suggestion (un modèle est-il installé ?).", az: "Təklif alınmadı (model quraşdırılıb?).",
+  },
 } satisfies Record<string, Dict>;
 
 export type GcfTextKey = keyof typeof GCF_TEXT;

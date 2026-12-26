@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: 7. iş yükü dilim 47: G55 çakışma önerisi (kısmi). Açık: serbest birleşik metin önerisi yok (çözücü yalnız ours/theirs/both/base); gerçek Ollama ile elle denenmedi. <!-- alan: git-github -->
 - 26.12.2026: 7. iş yükü dilim 46: G37 kod inceleme (kısmi). Açık: yalnız çalışma ağacı (dal/PR farkı yok); uzun farkın ilk bölümü; gerçek Ollama ile elle denenmedi. <!-- alan: git-github -->
 - 26.12.2026: 7. iş yükü dilim 45: G73 .env maskesi (kısmi, yalnız görsel). Açık: terminale yalnız seçili değişkenleri verme yok; değer başına açma yok; fark/arama sonuçlarında maske yok. <!-- alan: editor-tools -->
 - 26.12.2026: 7. iş yükü dilim 44: G67 adlandırılmış düzenler (kısmi). Açık: ad verme/yeniden adlandırma yok; sekme grupları, bölünmüş editör, panel genişlikleri kaydedilmez. <!-- alan: ui-design -->
@@ -169,5 +170,4 @@ Kurallar:
 - 26.12.2026: 7. iş yükü dilim 40: G80 palet AI komutları (kısmi). Açık: G37 kod inceleme modu yok; Ctrl+K dışında yeni kısayol atanmadı; seçim yokken eylem sessizce çalışmaz. <!-- alan: search-palette -->
 - 26.12.2026: 7. iş yükü dilim 39: G59 MCP araç kapatma (kısmi; yalnız kısıtlar). Açık: sunucu bazında toplu kapatma, çalışma alanı başına politika, 'her zaman izin ver' bilerek yok. <!-- alan: mcp -->
 - 26.12.2026: 7. iş yükü dilim 38: G63 çalışma alanı sembol arama (kısmi). Açık: gerçek LSP/Monaco dizini yok (regex tabanlı); sınıf aidiyeti gösterilmez; en çok 300 ham isabet. <!-- alan: search-palette -->
-- 26.12.2026: 7. iş yükü dilim 37: G22 çok katmanlı proje hafızası (kısmi). Açık: genel hafıza için düzenleme arayüzü yok; klasör hafızası yalnız dosya araçlarının path alanından tetiklenir. <!-- alan: ai-assistant -->
 <!-- durum:end -->

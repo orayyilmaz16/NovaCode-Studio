@@ -104,3 +104,6 @@ Right-click a line in the editor and choose "Who changed this line, and why? (AI
 
 ## AI code review
 With local changes and a local model installed, the Git panel shows "Review changes with AI". The model comments on added lines (bug, style, security); comments that do not match the diff are dropped. "Turn into a fix" starts the agent, and edits still need your approval. The diff only goes to your local model.
+
+## AI hint for merge conflicts
+In the conflict resolver each block has "AI suggestion" (needs a local model). It summarises what each side does and recommends Ours, Theirs or Both. "Select suggestion" only fills the choice; nothing is written until you confirm. It never writes merged code and is never used on secret files.
