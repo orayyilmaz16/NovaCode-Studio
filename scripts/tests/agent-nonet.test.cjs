@@ -16,7 +16,7 @@ const { execArgs } = require(path.join(root, 'electron/ai/agent-container.cjs'))
   let out = await tools.runTool('run_command', { command: cmd }, mk({ noNet: true }));
   ok(/http:\/\/127\.0\.0\.1:9\|true\|1\|off\|1/.test(out), 'GERÇEK: komut ortamında proxy/çevrimdışı değişkenleri var', out);
   out = await tools.runTool('run_command', { command: cmd }, mk({ noNet: false }));
-  ok(/undefined\|undefined\|undefined\|undefined\|undefined/.test(out.replace(/\|(?=\|)/g, '|')) || !/127\.0\.0\.1:9/.test(out), 'kip kapalıyken ortam değişmez', out);
+  ok(!/127\.0\.0\.1:9/.test(out) && !/\|1$/.test(out.trim()), 'kip kapalıyken ortam değişmez', out);
   asked.length = 0;
   out = await tools.runTool('run_command', { command: 'curl https://example.invalid/x' }, mk({ noNet: true }));
   ok(/Kullanıcı reddetti/.test(out) && asked.length === 1 && /ağ yok kipi: tam yalıtım değildir/.test(asked[0].summary) && asked[0].risk === 'network', 'ağ komutu onaya düşer ve "tam yalıtım değildir" uyarısı taşır', JSON.stringify(asked[0]));
