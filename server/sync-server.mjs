@@ -14,7 +14,7 @@
 // yalnız "GitHub girişi isteniyor" (401 + X-Nova-Auth: github) yanıtı verir; istemci token'ı ancak bunu görünce gönderir. İmza anahtarı NOVA_SYNC_SESSION_SECRET
 // (yoksa her başlatmada rastgele; yeniden başlatma oturumları geçersiz kılar).
 // Ek ayarlar (hepsi isteğe bağlı): NOVA_SYNC_ALLOWED_ORIGINS (virgülle ayrılmış Origin listesi; varsayılan: Origin'siz, file/null ve localhost),
-// NOVA_SYNC_MAX_CONNS, NOVA_SYNC_MAX_CONNS_PER_IP, NOVA_SYNC_MAX_ROOMS, NOVA_SYNC_ROOM_TTL_MS, NOVA_SYNC_TRUST_PROXY=1 (X-Forwarded-For).
+// NOVA_SYNC_MAX_CONNS, NOVA_SYNC_MAX_CONNS_PER_IP, NOVA_SYNC_MAX_ROOMS, NOVA_SYNC_ROOM_TTL_MS, NOVA_SYNC_MAX_DOC_BYTES (oda başına toplam güncelleme, varsayılan 64 MB), NOVA_SYNC_TRUST_PROXY=1 (X-Forwarded-For).
 // İzleme: GET /metrics (Prometheus metni; Authorization: Bearer <token>), `server/deploy/status.sh` özetler. Veri yalnızca bellektedir; son bağlantı kapandıktan sonra oda silinir, istemciler dosya içeriğini yeniden gönderir.
 import http from 'node:http';
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
@@ -42,6 +42,8 @@ const intEnv = (k, d) => { const n = Number(process.env[k]); return Number.isFin
 const MAX_CONNS = intEnv('NOVA_SYNC_MAX_CONNS', 200);
 const MAX_CONNS_PER_IP = intEnv('NOVA_SYNC_MAX_CONNS_PER_IP', 20);
 const MAX_ROOMS = intEnv('NOVA_SYNC_MAX_ROOMS', 500);
+// Oda başına toplam güncelleme baytı: tek katılımcı 5 MB'lık iletilerle sunucu belleğini şişiremez (yorum/sohbet dâhil). Aşan bağlantı 1009 ile kapanır.
+const MAX_DOC_BYTES = intEnv('NOVA_SYNC_MAX_DOC_BYTES', 64 * 1024 * 1024);
 const ROOM_TTL_MS = intEnv('NOVA_SYNC_ROOM_TTL_MS', 60_000);
 const FAIL_LIMIT = 10; // pencere içinde izin verilen başarısız deneme
 const FAIL_WINDOW_MS = 60_000;
@@ -255,7 +257,9 @@ function getDoc(name) {
     broadcast(doc, encoding.toUint8Array(enc));
   });
 
+  doc.bytes = 0;
   doc.on('update', (update) => {
+    doc.bytes += update.byteLength;
     const enc = encoding.createEncoder();
     encoding.writeVarUint(enc, messageSync);
     syncProtocol.writeUpdate(enc, update);
@@ -407,6 +411,7 @@ server.on('upgrade', async (req, socket, head) => {
         stats.bytesIn += msg.byteLength || msg.length || 0;
         try {
           handleMessage(conn, doc, new Uint8Array(msg));
+          if (doc.bytes > MAX_DOC_BYTES) { stats.rejects.limit += 1; closeConn(doc, conn, 1009); }
         } catch (e) {
           stats.errors += 1;
           closeConn(doc, conn, 1003); // bozuk Yjs/awareness mesajı süreci düşürmez

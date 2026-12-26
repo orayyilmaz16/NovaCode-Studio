@@ -1054,6 +1054,7 @@
 | `scripts/tests/symbol-search.test.cjs` | 53 |
 | `scripts/tests/sync-main.test.cjs` | 135 |
 | `scripts/tests/sync.test.cjs` | 58 |
+| `scripts/tests/syncserver-docsize.test.cjs` | 31 |
 | `scripts/tests/syncserver-github.test.cjs` | 157 |
 | `scripts/tests/syncserver.test.cjs` | 90 |
 | `scripts/tests/task-history.test.cjs` | 50 |
@@ -1109,7 +1110,7 @@
 | Dosya | Satır |
 |---|---|
 | `server/analytics-server.mjs` | 135 |
-| `server/sync-server.mjs` | 444 |
+| `server/sync-server.mjs` | 449 |
 
 ## IPC kanalları
 | Grup | Kanallar |
