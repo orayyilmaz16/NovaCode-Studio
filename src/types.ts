@@ -654,6 +654,7 @@ export interface ElectronBridge {
     saveConfig: (text: string) => Promise<{ ok: boolean; errors: { name: string; error: string }[] }>;
     report: () => Promise<string>;
     approve: (id: string, allow: boolean) => Promise<{ ok: boolean }>;
+    setToolBlocked: (name: string, tool: string, blocked: boolean) => Promise<{ ok: boolean; error?: string }>;
     setOption: (name: string, key: 'sampling' | 'elicitation' | 'disabled' | 'allowPrivateNetwork', value: boolean) => Promise<{ ok: boolean; error?: string }>;
     /** Eklenti pazaryeri (GitHub `sahip/depo`, gerçek zamanlı, anonim): liste ve bir eklentinin uzak sunucuları. Yazma yapmaz. */
     marketList: (repo: string) => Promise<McpMarketList>;
@@ -1031,7 +1032,7 @@ export interface McpServerInfo {
   state: 'stopped' | 'starting' | 'ready' | 'error' | 'auth';
   error: string;
   info: { name: string; version: string; protocol: string; instructions: string } | null;
-  tools: { name: string; title: string; description: string; readOnly: boolean; destructive: boolean }[];
+  tools: { name: string; title: string; description: string; readOnly: boolean; destructive: boolean; blocked?: boolean }[];
   resources: { uri: string; name: string; description: string; mimeType: string }[];
   templates: { uriTemplate: string; name: string; description: string }[];
   prompts: { name: string; title: string; description: string; arguments: { name: string; description: string; required: boolean }[] }[];

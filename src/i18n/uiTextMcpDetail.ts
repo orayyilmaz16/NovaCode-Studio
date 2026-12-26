@@ -93,6 +93,18 @@ export const MCP_DETAIL_TEXT = {
   mxLogRefresh: { tr: "Yenile", en: "Refresh", de: "Aktualisieren", ru: "Обновить", ar: "تحديث", es: "Actualizar", fr: "Actualiser", az: "Yenilə" },
   mxDetailOpen: { tr: "Ayrıntıları göster", en: "Show details", de: "Details anzeigen", ru: "Показать подробности", ar: "إظهار التفاصيل", es: "Mostrar detalles", fr: "Afficher les détails", az: "Ətraflı göstər" },
   mxDetailClose: { tr: "Ayrıntıları gizle", en: "Hide details", de: "Details ausblenden", ru: "Скрыть подробности", ar: "إخفاء التفاصيل", es: "Ocultar detalles", fr: "Masquer les détails", az: "Ətraflını gizlət" },
+  mxToolBlock: {
+    tr: "Ajana kapat", en: "Block for the agent", de: "Für den Agenten sperren", ru: "Закрыть для агента", ar: "حظره عن الوكيل", es: "Bloquear para el agente", fr: "Bloquer pour l’agent", az: "Agent üçün bağla",
+  },
+  mxToolUnblock: {
+    tr: "Ajana aç", en: "Allow for the agent", de: "Für den Agenten freigeben", ru: "Открыть для агента", ar: "السماح للوكيل", es: "Permitir al agente", fr: "Autoriser pour l’agent", az: "Agent üçün aç",
+  },
+  mxBadgeBlocked: {
+    tr: "Kapalı", en: "Blocked", de: "Gesperrt", ru: "Закрыт", ar: "محظور", es: "Bloqueado", fr: "Bloqué", az: "Bağlı",
+  },
+  mxToolBlockedNote: {
+    tr: "Bu araç ajana verilmez; çağrılsa bile çalışmaz. Onay kurallarını gevşetmez, yalnız kısıtlar.", en: "This tool is not given to the agent and will not run even if called. It only restricts; approval rules are unchanged.", de: "Dieses Werkzeug wird dem Agenten nicht angeboten und läuft auch bei Aufruf nicht. Es schränkt nur ein; Freigaberegeln bleiben unverändert.", ru: "Этот инструмент не передаётся агенту и не выполнится даже при вызове. Он только ограничивает; правила подтверждения не меняются.", ar: "لا تُعطى هذه الأداة للوكيل ولن تعمل حتى لو استُدعيت. إنها تقيّد فقط ولا تغيّر قواعد الموافقة.", es: "Esta herramienta no se entrega al agente y no se ejecuta aunque la llame. Solo restringe; las reglas de aprobación no cambian.", fr: "Cet outil n’est pas fourni à l’agent et ne s’exécute pas même s’il est appelé. Il ne fait que restreindre; les règles d’approbation restent inchangées.", az: "Bu alət agentə verilmir və çağırılsa belə işləmir. Yalnız məhdudlaşdırır; təsdiq qaydaları dəyişmir.",
+  },
 } satisfies Record<string, Dict>;
 
 export type McpDetailTextKey = keyof typeof MCP_DETAIL_TEXT;

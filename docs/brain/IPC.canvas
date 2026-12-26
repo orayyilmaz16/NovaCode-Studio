@@ -13,7 +13,7 @@
 		{
 			"id": "preload",
 			"type": "text",
-			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **318** kanal kaydı, 10 kod alanında.",
+			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **319** kanal kaydı, 10 kod alanında.",
 			"x": 0,
 			"y": 0,
 			"width": 420,
@@ -63,7 +63,7 @@
 		{
 			"id": "ipc-3",
 			"type": "text",
-			"text": "## electron/mcp (28 kanal)\n\nÖnekler: `mcp` 24 · `mcphost` 4\n\nİzleyen aksiyonlar: [[mcp]]",
+			"text": "## electron/mcp (29 kanal)\n\nÖnekler: `mcp` 25 · `mcphost` 4\n\nİzleyen aksiyonlar: [[mcp]]",
 			"x": 660,
 			"y": 612,
 			"width": 420,

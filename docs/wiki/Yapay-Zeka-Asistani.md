@@ -197,3 +197,6 @@ Klasör açıkken soru yazarken küçük çipler ilgili dosyaları önerir: aç�
 
 ## Hafıza katmanları
 Proje düzeyindeki `NOVA.md`/`AGENTS.md`'ye ek olarak (1) her projede geçerli genel hafızayı `~/.nova/NOVA.md` dosyasında, (2) klasör hafızalarını tutabilirsin: alt klasördeki `NOVA.md` ya da `AGENTS.md` ajana yalnız o klasördeki bir dosyada çalışırken gösterilir. Sohbet kutusunun üstündeki satır her birinden kaç tane olduğunu yazar. Bu dosyalara kişisel veri ve sır yazma.
+
+## Bir MCP aracını ajana kapatma
+Ayarlar > MCP'de sunucunun Araçlar sekmesinde bir aracı aç ve "Ajana kapat"a bas. Ajan artık onu görmez, çalıştıramaz. Yalnız kısıtlar; onay kuralları değişmez.

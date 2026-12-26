@@ -23,12 +23,13 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261226-061012-mcp-arac-kapat-903c|feat · MCP aracını ajana kapat]] → [[mcp]]
 - [[20261226-054644-sembol-arama-4091|feat · Çalışma alanında sembol ara]] → [[search-palette]]
-- [[20261226-053732-hafiza-katmanlari-7333|feat · Hafıza katmanları]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[brain-maintenance]]
-- [[20261226-052550-baglam-onerisi-bf5d|feat · Akıllı bağlam seçici]] → [[brain-maintenance]] · [[smart-welcome]]
-- [[20261226-051819-kapsam-bosluklari-68a0|feat · Kapsam boşluğu avcısı]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[source-control]] · [[testing]]
+- [[20261226-053732-hafiza-katmanlari-7333|feat · Hafıza katmanları]]
+- [[20261226-052550-baglam-onerisi-bf5d|feat · Akıllı bağlam seçici]] → [[smart-welcome]]
+- [[20261226-051819-kapsam-bosluklari-68a0|feat · Kapsam boşluğu avcısı]] → [[source-control]] · [[testing]]
 - [[20261226-051052-satir-gecmisi-5739|feat · Satırın geçmişi]] → [[git-github]] · [[source-control]]
-- [[20261226-045824-sohbet-ozeti-5aa7|feat · Uzun sohbet özeti]] → [[brain-maintenance]] · [[settings]]
+- [[20261226-045824-sohbet-ozeti-5aa7|feat · Uzun sohbet özeti]] → [[settings]]
 - [[20261225-202955-cpu-profil-6d87|feat · CPU profil yorumlayıcı]]
 
 Bağlam: [[MAP]]

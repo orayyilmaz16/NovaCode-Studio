@@ -78,7 +78,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 554 |
-| `electron-preload.cjs` | 537 |
+| `electron-preload.cjs` | 538 |
 | `electron/ai/agent-flow.cjs` | 84 |
 | `electron/ai/agent-guard.cjs` | 172 |
 | `electron/ai/ai-commit.cjs` | 287 |
@@ -129,7 +129,7 @@
 | `electron/mcp/mcp-oauth.cjs` | 244 |
 | `electron/mcp/mcp-server.cjs` | 654 |
 | `electron/mcp/mcp-store.cjs` | 53 |
-| `electron/mcp/mcp.cjs` | 414 |
+| `electron/mcp/mcp.cjs` | 445 |
 | `electron/mcp/token-pages.cjs` | 18 |
 | `electron/remote/ssh-core.cjs` | 165 |
 | `electron/remote/ssh-folder.cjs` | 212 |
@@ -174,7 +174,7 @@
 |---|---|
 | `src/App.tsx` | 2006 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 1083 |
+| `src/types.ts` | 1084 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -270,7 +270,7 @@
 | `src/components/McpApprovalDialog.tsx` | 60 |
 | `src/components/McpAskDialog.tsx` | 160 |
 | `src/components/McpBrandMark.tsx` | 30 |
-| `src/components/McpDetail.tsx` | 304 |
+| `src/components/McpDetail.tsx` | 306 |
 | `src/components/McpPanel.tsx` | 254 |
 | `src/components/McpSettings.tsx` | 279 |
 | `src/components/McpUndoToast.tsx` | 29 |
@@ -629,7 +629,7 @@
 | `src/i18n/uiTextHabits.ts` | 234 |
 | `src/i18n/uiTextHelp.ts` | 153 |
 | `src/i18n/uiTextMcp.ts` | 408 |
-| `src/i18n/uiTextMcpDetail.ts` | 100 |
+| `src/i18n/uiTextMcpDetail.ts` | 112 |
 | `src/i18n/uiTextMcpDx.ts` | 58 |
 | `src/i18n/uiTextNotebook.ts` | 92 |
 | `src/i18n/uiTextPrivacy.ts` | 65 |
@@ -882,6 +882,7 @@
 | `scripts/tests/mcp-session-allow.test.cjs` | 58 |
 | `scripts/tests/mcp-sidebar.test.cjs` | 133 |
 | `scripts/tests/mcp-template.test.cjs` | 54 |
+| `scripts/tests/mcp-tool-policy.test.cjs` | 44 |
 | `scripts/tests/mcp-transport.test.cjs` | 166 |
 | `scripts/tests/mcp-undo.test.cjs` | 40 |
 | `scripts/tests/mcp.test.cjs` | 386 |
@@ -1045,7 +1046,7 @@
 | http | `http:send` |
 | json | `json:children`, `json:open`, `json:value` |
 | lsp | `lsp:notify`, `lsp:request`, `lsp:start`, `lsp:status` |
-| mcp | `mcp:answer`, `mcp:approve`, `mcp:cancel`, `mcp:cancelDevice`, `mcp:getConfig`, `mcp:getPrompt`, `mcp:list`, `mcp:login`, `mcp:loginDevice`, `mcp:logout`, `mcp:logs`, `mcp:marketList`, `mcp:marketResolve`, `mcp:openTokenPage`, `mcp:readResource`, `mcp:report`, `mcp:restart`, `mcp:saveConfig`, `mcp:setOption`, `mcp:start`, `mcp:stop`, `mcp:subscribe`, `mcp:test`, `mcp:trust` |
+| mcp | `mcp:answer`, `mcp:approve`, `mcp:cancel`, `mcp:cancelDevice`, `mcp:getConfig`, `mcp:getPrompt`, `mcp:list`, `mcp:login`, `mcp:loginDevice`, `mcp:logout`, `mcp:logs`, `mcp:marketList`, `mcp:marketResolve`, `mcp:openTokenPage`, `mcp:readResource`, `mcp:report`, `mcp:restart`, `mcp:saveConfig`, `mcp:setOption`, `mcp:setToolBlocked`, `mcp:start`, `mcp:stop`, `mcp:subscribe`, `mcp:test`, `mcp:trust` |
 | mcphost | `mcphost:enable`, `mcphost:rotate`, `mcphost:status`, `mcphost:writes` |
 | nb | `nb:exportDoc`, `nb:exportPy`, `nb:restart`, `nb:run`, `nb:status`, `nb:stop` |
 | ports | `ports:kill`, `ports:list` |
