@@ -895,7 +895,7 @@
 | `scripts/tests/keybindings.test.cjs` | 154 |
 | `scripts/tests/layout-menu.test.cjs` | 76 |
 | `scripts/tests/lessons.test.cjs` | 62 |
-| `scripts/tests/library.test.cjs` | 47 |
+| `scripts/tests/library.test.cjs` | 48 |
 | `scripts/tests/line-why.test.cjs` | 49 |
 | `scripts/tests/location-picker.test.cjs` | 63 |
 | `scripts/tests/lsp-rename.test.cjs` | 53 |
