@@ -72,6 +72,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron/ai/evals.cjs",
+   "n": 4,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron/ai/library.cjs",
    "n": 2,
    "sev": "düşük"

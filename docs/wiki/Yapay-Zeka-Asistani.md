@@ -224,3 +224,6 @@ Ayarlar > Yapay zekâ > Referans kitaplık'tan kendi belge klasörünü seç (md
 
 ## Sembol bağlamı: @refs
 Sohbet iletinde `@refs` yazarsan imlecinin (ya da seçimin) altındaki adın nerede tanımlandığı, hangi dosyaların içe aktardığı ve nerelerde kullanıldığı bağlama eklenir. Dil sunucusu değil, çalışma alanında metin aramasıdır; sırlar maskelenir, yalnız yerel modele gider.
+
+## Ajan değerlendirmeleri
+Ayarlar > Yapay zekâ > Ajan değerlendirmeleri, çalışma klasöründeki `.nova/evals/*.json` dosyalarından görev tanımlarını okur (bir istem + dosya var mı, dosya şunu içeriyor mu, içermemeli mi, komut gibi kontroller). "İstemi gönder" görevi ajana verir; sonra "Doğrula" her kontrol için geçti/kaldı gösterir. Komut kontrolleri yalnız sen onaylayınca ve yalnız güvenli derleme/test komutlarıysa çalışır. Modeli ya da yönergeyi değiştirip yeniden koşarak karşılaştırabilirsin.

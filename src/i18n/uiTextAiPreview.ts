@@ -328,6 +328,45 @@ export const AIP_TEXT = {
   libPrivacy: {
     tr: "Eşleşen parçalar (sırlar maskelenir) yalnız yerel modele gider. Dizin diske yazılmaz; yalnız klasör yolu bu bilgisayarda saklanır.", en: "Matching passages (secrets masked) go only to your local model. The index is not written to disk; only the folder path is stored on this computer.", de: "Passende Abschnitte (Geheimnisse maskiert) gehen nur an dein lokales Modell. Der Index wird nicht auf die Festplatte geschrieben; nur der Ordnerpfad wird auf diesem Computer gespeichert.", ru: "Найденные фрагменты (секреты маскируются) уходят только в вашу локальную модель. Индекс на диск не пишется; на этом компьютере хранится лишь путь к папке.", ar: "تُرسل المقاطع المطابقة (مع إخفاء الأسرار) إلى نموذجك المحلي فقط. لا يُكتب الفهرس على القرص؛ يُخزَّن مسار المجلد فقط على هذا الحاسوب.", es: "Los fragmentos coincidentes (secretos enmascarados) van solo a tu modelo local. El índice no se escribe en disco; solo se guarda la ruta de la carpeta en este equipo.", fr: "Les passages correspondants (secrets masqués) vont uniquement à votre modèle local. L’index n’est pas écrit sur disque ; seul le chemin du dossier est conservé sur cet ordinateur.", az: "Uyğun hissələr (sirlər maskalanır) yalnız yerli modelə gedir. İndeks diskə yazılmır; yalnız qovluq yolu bu kompüterdə saxlanır.",
   },
+  evTitle: {
+    tr: "Ajan değerlendirmeleri", en: "Agent evaluations", de: "Agenten-Bewertungen", ru: "Оценки агента", ar: "تقييمات الوكيل", es: "Evaluaciones del agente", fr: "Évaluations de l’agent", az: "Agent qiymətləndirmələri",
+  },
+  evDesc: {
+    tr: "Çalışma klasöründeki .nova/evals/*.json dosyalarında görev ve beklenen doğrulama tanımla. 'İstemi gönder' görevi ajana verir; ajan bitince 'Doğrula' kontrolleri çalıştırır ve geçti/kaldı gösterir. Model ya da yönergeyi değiştirip aynı görevi yeniden koşarak sonuçları karşılaştırabilirsin.", en: "Define tasks with expected checks in .nova/evals/*.json inside your workspace. 'Send prompt' gives the task to the agent; when it finishes, 'Verify' runs the checks and shows pass/fail. Change the model or instructions and re-run the same task to compare results.", de: "Definiere Aufgaben mit erwarteten Prüfungen in .nova/evals/*.json im Arbeitsordner. 'Prompt senden' gibt dem Agenten die Aufgabe; nach dem Lauf führt 'Prüfen' die Checks aus und zeigt bestanden/durchgefallen. Ändere Modell oder Anweisungen und führe dieselbe Aufgabe erneut aus, um Ergebnisse zu vergleichen.", ru: "Описывайте задачи и ожидаемые проверки в .nova/evals/*.json в рабочей папке. «Отправить запрос» передаёт задачу агенту; после завершения «Проверить» запускает проверки и показывает пройдено/не пройдено. Меняйте модель или инструкции и запускайте ту же задачу снова, чтобы сравнивать результаты.", ar: "عرّف المهام والتحققات المتوقعة في ملفات .nova/evals/*.json داخل مجلد العمل. «إرسال الطلب» يعطي المهمة للوكيل؛ وعند انتهائه يشغّل «تحقق» الفحوص ويعرض نجح/فشل. غيّر النموذج أو التعليمات وأعد تشغيل المهمة نفسها للمقارنة.", es: "Define tareas con comprobaciones esperadas en .nova/evals/*.json dentro de tu carpeta de trabajo. 'Enviar prompt' da la tarea al agente; al terminar, 'Verificar' ejecuta las comprobaciones y muestra aprobado/fallido. Cambia el modelo o las instrucciones y repite la tarea para comparar resultados.", fr: "Définissez des tâches avec des vérifications attendues dans .nova/evals/*.json de votre dossier de travail. « Envoyer le prompt » confie la tâche à l’agent ; une fois terminé, « Vérifier » lance les contrôles et affiche réussi/échoué. Changez de modèle ou d’instructions et relancez la même tâche pour comparer.", az: "İş qovluğundakı .nova/evals/*.json fayllarında tapşırıq və gözlənilən yoxlamaları təyin et. 'Sorğunu göndər' tapşırığı agentə verir; bitəndə 'Yoxla' yoxlamaları işlədir və keçdi/qaldı göstərir. Modeli və ya təlimatı dəyişib eyni tapşırığı təkrar işlədərək nəticələri müqayisə edə bilərsən.",
+  },
+  evSend: {
+    tr: "İstemi gönder", en: "Send prompt", de: "Prompt senden", ru: "Отправить запрос", ar: "إرسال الطلب", es: "Enviar prompt", fr: "Envoyer le prompt", az: "Sorğunu göndər",
+  },
+  evVerify: {
+    tr: "Doğrula", en: "Verify", de: "Prüfen", ru: "Проверить", ar: "تحقق", es: "Verificar", fr: "Vérifier", az: "Yoxla",
+  },
+  evPass: {
+    tr: "geçti", en: "pass", de: "bestanden", ru: "пройдено", ar: "نجح", es: "aprobado", fr: "réussi", az: "keçdi",
+  },
+  evFail: {
+    tr: "kaldı", en: "fail", de: "durchgefallen", ru: "не пройдено", ar: "فشل", es: "fallido", fr: "échoué", az: "qaldı",
+  },
+  evSkipped: {
+    tr: "atlandı", en: "skipped", de: "übersprungen", ru: "пропущено", ar: "تم التخطي", es: "omitido", fr: "ignoré", az: "atlandı",
+  },
+  evSummary: {
+    tr: "{pass}/{total} kontrol geçti", en: "{pass}/{total} checks passed", de: "{pass}/{total} Prüfungen bestanden", ru: "Пройдено проверок: {pass}/{total}", ar: "نجح {pass} من {total} فحصًا", es: "{pass}/{total} comprobaciones aprobadas", fr: "{pass}/{total} contrôles réussis", az: "{pass}/{total} yoxlama keçdi",
+  },
+  evConfirmCmd: {
+    tr: "Bu değerlendirme depodaki tanım dosyasında yazılı şu komutları çalıştıracak:\n{cmds}\nYalnızca güvenli derleme/test komutları çalışır. Devam edilsin mi? (Hayır dersen komut kontrolleri atlanır.)", en: "This evaluation will run these commands written in the definition file in your repository:\n{cmds}\nOnly safe build/test commands run. Continue? (If you decline, command checks are skipped.)", de: "Diese Bewertung führt die folgenden Befehle aus der Definitionsdatei in deinem Repository aus:\n{cmds}\nNur sichere Build-/Testbefehle laufen. Fortfahren? (Bei Nein werden Befehlsprüfungen übersprungen.)", ru: "Эта оценка выполнит команды, записанные в файле описания в вашем репозитории:\n{cmds}\nВыполняются только безопасные команды сборки/тестов. Продолжить? (При отказе проверки команд пропускаются.)", ar: "سينفّذ هذا التقييم الأوامر المكتوبة في ملف التعريف داخل مستودعك:\n{cmds}\nتعمل أوامر البناء/الاختبار الآمنة فقط. المتابعة؟ (عند الرفض تُتخطى فحوص الأوامر.)", es: "Esta evaluación ejecutará estos comandos escritos en el archivo de definición de tu repositorio:\n{cmds}\nSolo se ejecutan comandos seguros de compilación/pruebas. ¿Continuar? (Si no, se omiten las comprobaciones de comandos.)", fr: "Cette évaluation exécutera ces commandes écrites dans le fichier de définition de votre dépôt :\n{cmds}\nSeules les commandes sûres de build/test s’exécutent. Continuer ? (Sinon, les contrôles de commande sont ignorés.)", az: "Bu qiymətləndirmə depodakı təyin faylında yazılmış bu əmrləri işlədəcək:\n{cmds}\nYalnız təhlükəsiz build/test əmrləri işləyir. Davam edilsin? (Xeyr desən, əmr yoxlamaları atlanır.)",
+  },
+  evNone: {
+    tr: "Bu klasörde .nova/evals tanımı yok.", en: "No .nova/evals definitions in this folder.", de: "Keine .nova/evals-Definitionen in diesem Ordner.", ru: "В этой папке нет описаний .nova/evals.", ar: "لا توجد تعريفات .nova/evals في هذا المجلد.", es: "No hay definiciones .nova/evals en esta carpeta.", fr: "Aucune définition .nova/evals dans ce dossier.", az: "Bu qovluqda .nova/evals təyini yoxdur.",
+  },
+  evNoRoot: {
+    tr: "Önce bir çalışma klasörü aç.", en: "Open a workspace folder first.", de: "Öffne zuerst einen Arbeitsordner.", ru: "Сначала откройте рабочую папку.", ar: "افتح مجلد عمل أولًا.", es: "Abre primero una carpeta de trabajo.", fr: "Ouvrez d’abord un dossier de travail.", az: "Əvvəlcə iş qovluğu aç.",
+  },
+  evInvalid: {
+    tr: "{n} tanım dosyası geçersiz olduğu için atlandı.", en: "{n} definition file(s) skipped as invalid.", de: "{n} Definitionsdatei(en) als ungültig übersprungen.", ru: "Пропущено недопустимых файлов описаний: {n}.", ar: "تم تخطي {n} ملف تعريف غير صالح.", es: "Se omitieron {n} archivo(s) de definición no válidos.", fr: "{n} fichier(s) de définition ignoré(s) car invalide(s).", az: "{n} təyin faylı yararsız olduğu üçün atlandı.",
+  },
+  evRefresh: {
+    tr: "Yenile", en: "Refresh", de: "Aktualisieren", ru: "Обновить", ar: "تحديث", es: "Actualizar", fr: "Actualiser", az: "Yenilə",
+  },
 } satisfies Record<string, Dict>;
 
 export type AipTextKey = keyof typeof AIP_TEXT;
