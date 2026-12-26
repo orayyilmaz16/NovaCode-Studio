@@ -53,6 +53,19 @@ async function callTool(root, name, input) {
   throw new Error('Unknown tool.');
 }
 
+// Kaynaklar (resources): salt okunur; URI `novacode://workspace/<göreli yol>`; okuma read_file ile aynı yol doğrulaması/sır maskesi/kırpmadan geçer. Liste yalnız kök dizindeki dosyalar (≤100, gizli/yoksayılan hariç).
+const URI_PREFIX = 'novacode://workspace/';
+const TEMPLATES = [{ uriTemplate: URI_PREFIX + '{path}', name: 'workspace-file', description: 'A text file of the open NovaCode workspace (read-only, secrets blocked).', mimeType: 'text/plain' }];
+function listResources(root) {
+  if (!root) return [];
+  return fs.readdirSync(root, { withFileTypes: true }).filter((e) => e.isFile() && !IGNORED.has(e.name) && (() => { try { resolveInRoot(root, e.name); return true; } catch { return false; } })()).slice(0, 100).map((e) => ({ uri: URI_PREFIX + encodeURIComponent(e.name), name: e.name, mimeType: 'text/plain' }));
+}
+function readResource(root, uri) {
+  if (typeof uri !== 'string' || !uri.startsWith(URI_PREFIX) || uri.length > 600) throw new Error('Unknown resource.');
+  let rel; try { rel = decodeURIComponent(uri.slice(URI_PREFIX.length)); } catch { throw new Error('Unknown resource.'); }
+  return callTool(root, 'read_file', { path: rel });
+}
+
 const eq = (a, b) => { const x = Buffer.from(String(a)); const y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 const hostOk = (h, port) => typeof h === 'string' && (h === `127.0.0.1:${port}` || h === `localhost:${port}`);
 
@@ -74,9 +87,18 @@ function createHandler({ getRoot, getToken, getPort }) {
     const err = (code, message) => ({ status: 200, json: { jsonrpc: '2.0', id: m.id, error: { code, message } } });
     if (m.id === undefined) return { status: 202 }; // bildirimler
     switch (m.method) {
-      case 'initialize': return ok({ protocolVersion: PROTOCOL, capabilities: { tools: {} }, serverInfo: { name: 'novacode-studio', version: '1' } });
+      case 'initialize': return ok({ protocolVersion: PROTOCOL, capabilities: { tools: {}, resources: {} }, serverInfo: { name: 'novacode-studio', version: '1' } });
       case 'ping': return ok({});
       case 'tools/list': return ok({ tools: TOOLS });
+      case 'resources/list': try { return ok({ resources: listResources(getRoot()) }); } catch { return ok({ resources: [] }); }
+      case 'resources/templates/list': return ok({ resourceTemplates: TEMPLATES });
+      case 'resources/read': {
+        const p = m.params && typeof m.params === 'object' ? m.params : {};
+        try {
+          const text = clip(scrubSecrets(await readResource(getRoot(), p.uri)), MAX_OUT);
+          return ok({ contents: [{ uri: p.uri, mimeType: 'text/plain', text }] });
+        } catch (e) { return err(-32002, scrubSecrets(String(e && e.message || e)).slice(0, 200)); }
+      }
       case 'tools/call': {
         const p = m.params && typeof m.params === 'object' ? m.params : {};
         if (!TOOLS.some((t) => t.name === p.name)) return err(-32602, 'Unknown tool');
@@ -116,4 +138,4 @@ function create({ getRoot }) {
   return { start, stop, status };
 }
 
-module.exports = { create, createHandler, callTool, TOOLS, hostOk };
+module.exports = { create, createHandler, callTool, listResources, readResource, TOOLS, hostOk, URI_PREFIX };
