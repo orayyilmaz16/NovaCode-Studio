@@ -20,15 +20,22 @@ let sess = null; // { child, ws, nextId, pending, scripts, frames, bpIds, exited
 const bps = new Map(); // dosya (mutlak yol) -> satırlar (1 tabanlı)
 const MAX_BP = 500;
 
+let agentRun = null; // ajan oturumu (G50) sürerken olaylar arayüze gitmez, burada toplanır: { paused, output, exited }
 const emit = (payload) => {
+  if (agentRun) {
+    if (payload.type === 'paused') agentRun.paused = payload;
+    else if (payload.type === 'output') agentRun.output = (agentRun.output + payload.text).slice(-4000);
+    else if (payload.type === 'exited') agentRun.exited = true;
+    return;
+  }
   const w = api.getWindow();
   if (w && !w.isDestroyed()) w.webContents.send('dbg:event', payload);
 };
 
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-function insideRoot(file) {
-  const root = api.getRoot();
+function insideRoot(file, rootOv) {
+  const root = rootOv || api.getRoot();
   if (!root || typeof file !== 'string' || !file || file.includes('\0')) return null;
   try {
     const real = fs.realpathSync(path.resolve(file));
@@ -122,11 +129,11 @@ function onMessage(raw) {
   }
 }
 
-async function start({ file, args, stopOnEntry }) {
+async function start({ file, args, stopOnEntry, root: rootOv, env }) {
   if (sess) await stop();
-  const root = api.getRoot();
+  const root = rootOv || api.getRoot();
   if (!root) return { success: false, error: 'no-folder' };
-  const abs = insideRoot(file);
+  const abs = insideRoot(file, root);
   if (!abs || !/\.(c|m)?js$/i.test(abs) || !fs.statSync(abs).isFile()) return { success: false, error: 'invalid-file' };
   // Güvenilmeyen klasörde hata ayıklayıcı başlamaz: klasördeki betik çalıştırılır (kısıtlı mod).
   if (!trust.isTrusted(root)) return { success: false, error: 'trust-required' };
@@ -135,7 +142,7 @@ async function start({ file, args, stopOnEntry }) {
   const child = spawn(process.execPath, ['--inspect-brk=0', abs, ...extra], {
     cwd: root, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'],
     // Ortam izin listesiyle: API anahtarı/token gibi gizli değişkenler hata ayıklanan programa geçmez (S-13)
-    env: safeEnv({ ELECTRON_RUN_AS_NODE: '1', NOVA_DEBUG: '1' })
+    env: safeEnv({ ELECTRON_RUN_AS_NODE: '1', NOVA_DEBUG: '1', ...(env && typeof env === 'object' ? env : {}) })
   });
   const s = { child, ws: null, nextId: 1, pending: new Map(), scripts: new Map(), frames: new Map(), bpIds: new Map(), bpFile: new Map(), exited: false, stopOnEntry: !!stopOnEntry, file: abs };
   sess = s;
@@ -239,6 +246,59 @@ function register({ getWindow, getRoot }) {
   }));
 }
 
+const SECRET_NAME = /pass(word)?|secret|token|api[-_]?key|auth|credential|private|cookie|session/i;
+/**
+ * Ajan için SALT OKUNUR hata ayıklama (G50): dosya kesme noktalarıyla çalıştırılır, ilk durakta yığın + yerel/kapsam değişkenleri + izleme ifadeleri
+ * (V8 `throwOnSideEffect`: yan etkili ifade reddedilir) okunur, oturum kapatılır. Adım atma/ifade yazma yok. Kullanıcının kendi oturumu açıksa reddeder (busy).
+ * Gizli görünen değişken adlarının değeri gösterilmez. Çağıran onay almış olmalı (süreç çalıştırır).
+ */
+async function agentInspect({ root, file, lines, watch, args, timeoutMs, env }) {
+  if (sess || agentRun) return { success: false, error: 'busy' };
+  const abs = insideRoot(file, root);
+  if (!abs) return { success: false, error: 'invalid-file' };
+  const ls = [...new Set((Array.isArray(lines) ? lines : []).filter((n) => int(n, 1, 1000000)))].slice(0, 5);
+  if (!ls.length) return { success: false, error: 'no-lines' };
+  const exprs = (Array.isArray(watch) ? watch : []).map((e) => String(e || '').slice(0, 300)).filter((e) => e.trim()).slice(0, 8);
+  const wait = Math.min(60000, Math.max(3000, Math.round(Number(timeoutMs)) || 20000));
+  const saved = new Map(bps);
+  const run = { paused: null, output: '', exited: false };
+  agentRun = run;
+  try {
+    bps.clear(); bps.set(abs, ls.sort((a, b) => a - b));
+    const r = await start({ file: abs, args, stopOnEntry: false, root, env });
+    if (!r.success) return r;
+    const t0 = Date.now();
+    while (!run.paused && !run.exited && Date.now() - t0 < wait) await new Promise((res) => setTimeout(res, 40));
+    const rel = (f) => { if (!f) return ''; const x = path.relative(root, f); return x && !x.startsWith('..') && !path.isAbsolute(x) ? x.split(path.sep).join('/') : path.basename(f); };
+    if (!run.paused) return { success: true, hit: false, exited: run.exited, timedOut: !run.exited, output: run.output };
+    const stack = run.paused.frames.slice(0, 8).map((f) => ({ name: f.name, file: rel(f.file), line: f.line }));
+    const top = sess && sess.frames.get(run.paused.frames[0].id);
+    const vars = [];
+    if (top) {
+      for (const sc of top.scopeChain) {
+        if (!['local', 'closure', 'block', 'catch'].includes(sc.type) || !sc.object || !sc.object.objectId) continue;
+        const props = await cdp('Runtime.getProperties', { objectId: sc.object.objectId, ownProperties: true, generatePreview: true }).catch(() => ({ result: [] }));
+        for (const p of (props.result || []).filter((x) => x.name !== '__proto__' && x.value).slice(0, 40)) {
+          vars.push({ scope: sc.type, name: p.name, value: SECRET_NAME.test(p.name) ? '‹gizli›' : preview(p.value).slice(0, 200), type: p.value.subtype || p.value.type });
+        }
+        if (vars.length >= 80) break;
+      }
+    }
+    const watches = [];
+    for (const expr of exprs) {
+      try {
+        const e = await cdp('Debugger.evaluateOnCallFrame', { callFrameId: run.paused.frames[0].id, expression: expr, generatePreview: true, silent: true, throwOnSideEffect: true });
+        watches.push(e.exceptionDetails ? { expr, error: String((e.exceptionDetails.exception && e.exceptionDetails.exception.description) || e.exceptionDetails.text).split('\n')[0].slice(0, 200) } : { expr, value: preview(e.result).slice(0, 200) });
+      } catch (err) { watches.push({ expr, error: String(err && err.message || err).slice(0, 200) }); }
+    }
+    return { success: true, hit: true, reason: run.paused.reason, stack, vars: vars.slice(0, 80), watch: watches, output: run.output };
+  } finally {
+    await stop();
+    bps.clear(); for (const [k, v] of saved) bps.set(k, v);
+    agentRun = null;
+  }
+}
+
 // Kapanışta eşzamanlı: süreç ağacı hemen kapatılır (async stop beklenmez)
 function killSync() {
   const s = sess;
@@ -247,4 +307,4 @@ function killSync() {
   killTreeSync([s.child.pid]);
 }
 
-module.exports = { register, stopAll: () => stop(), killSync, _test: { start, stop } };
+module.exports = { register, stopAll: () => stop(), killSync, agentInspect, _test: { start, stop } };

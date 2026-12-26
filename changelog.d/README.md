@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261226-171352-ajan-hata-ayiklama-0f62|feat · Ajanla hata ayıklama]] → [[debugging]] · [[monitoring]] · [[preview]]
 - [[20261226-165712-ag-yok-kipi-4209|feat · Ağ yok kipi (kısmi)]] → [[devcontainer]]
 - [[20261226-164824-ajan-kapsayici-4ab0|feat · Ajan komutları kapsayıcıda]] → [[devcontainer]]
 - [[20261226-162722-sonraki-duzenleme-tahmini-1d11|feat · Sonraki düzenleme tahmini]] → [[settings]] · [[smart-welcome]]

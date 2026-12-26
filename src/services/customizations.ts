@@ -206,5 +206,6 @@ export const BUILTIN_TOOLS: { name: string; key: string; approval: boolean }[] =
   { name: 'write_file', key: 'czTlWrite', approval: true },
   { name: 'edit_lines', key: 'czTlEdit', approval: true },
   { name: 'replace_in_file', key: 'czTlReplace', approval: true },
+  { name: 'debug_inspect', key: 'czTlDebug', approval: true },
   { name: 'run_command', key: 'czTlRun', approval: true },
 ];
