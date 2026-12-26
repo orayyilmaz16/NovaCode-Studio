@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: G2 kalıcı kontrol noktaları, G35 yapısal tarif, G18 otomatik tazeleme. Açık: run_command dosya etkileri/git durumu geri alınmaz; gerçek modelle/ajanla elle denenmedi. <!-- alan: search-palette -->
 - 26.12.2026: G4 queued, G75 yol eşlemesi, G14 katı ağ yok. Açık: yol eşlemesi yalnız kök yolu çevirir (başka bağlama yok); gerçek ajanla elle denenmedi. <!-- alan: devcontainer -->
 - 26.12.2026: G27 alt ajana ana hedef özeti + ortak bağlam. Açık: araç çıktıları/dosya durumu aktarılmaz; gerçek modelle elle denenmedi. <!-- alan: agent-board -->
 - 26.12.2026: G61 şema katmanı (params + ana süreçte doğrulama). Açık: ayrı okuma/yazma yetki düzeyi yok; gerçek eklentiyle elle denenmedi. <!-- alan: extensions -->
@@ -165,5 +166,4 @@ Kurallar:
 - 26.12.2026: 7. iş yükü G64 (kısmi): yapısal arama/değiştirme (struct-search.cjs, prettier ayrıştırıcıları). Açık: yalnız JS/TS; çok deyimli desen yok; prettier __debug iç API; gerçek arayüzde elle denenmedi. <!-- alan: search-palette -->
 - 26.12.2026: 7. iş yükü G50 (kısmi): ajan debug_inspect (salt okunur, onaylı, throwOnSideEffect). Açık: yalnız Node/JS; koşullu kesme noktası/adım yok; gerçek ajanla elle denenmedi. <!-- alan: debugging -->
 - 26.12.2026: 7. iş yükü G14 (kısmi): ağ yok kipi (NO_NET_ENV + uyarılı ağ onayı). Açık: tam yalıtım değil; MCP/eklenti araçları kapsam dışı; gerçek yalıtım kapsayıcı --network none. <!-- alan: devcontainer -->
-- 26.12.2026: 7. iş yükü G75 (kısmi): ajan run_command'ı onaylı yerel kapsayıcıda (docker exec); gerçek Docker ile doğrulandı. Açık: yol eşlemesi yok; zaman aşımı kapsayıcı içi süreci öldürmez; worktree ajanları kullanmaz. <!-- alan: devcontainer -->
 <!-- durum:end -->

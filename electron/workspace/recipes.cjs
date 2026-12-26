@@ -34,8 +34,16 @@ function normalize(raw, fallback) {
     if (!query || typeof s.replacement !== 'string' || s.replacement.length > MAX_REPL) return null;
     return { kind: 'search', name, description, search: { query, replacement: s.replacement, regex: s.regex === true, caseSensitive: s.caseSensitive === true, wholeWord: s.wholeWord === true, include: glob(s.include), exclude: glob(s.exclude) } };
   }
+  // Yapısal tarif (G64 ile): `structural: { pattern, replacement }` yalnız Yapısal arama alanlarını doldurur; uygulama onaylı önizleme akışındadır
+  if (raw.structural && typeof raw.structural === 'object' && !raw.search && !raw.prompt) {
+    const s = raw.structural;
+    const pattern = typeof s.pattern === 'string' ? s.pattern.replace(CTRL, ' ').slice(0, 400).trim() : '';
+    const replacement = typeof s.replacement === 'string' ? s.replacement.replace(CTRL, ' ').slice(0, MAX_REPL) : '';
+    if (!pattern) return null;
+    return { kind: 'structural', name, description, structural: { pattern, replacement } };
+  }
   const prompt = str(raw.prompt, MAX_PROMPT);
-  if (prompt && !raw.search) return { kind: 'prompt', name, description, prompt };
+  if (prompt && !raw.search && !raw.structural) return { kind: 'prompt', name, description, prompt };
   return null;
 }
 

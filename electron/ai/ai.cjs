@@ -172,6 +172,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
   const awt = runGit ? require('./agent-worktree.cjs').createManager({ runGit, dataDir: require('path').join(require('electron').app.getPath('userData'), 'agent-wt') }) : null;
   if (awt) setTimeout(() => { awt.sweep().catch(() => {}); }, 30000); // yarım kalan ağaçlar (G26)
   const checkpoints = require('./checkpoints.cjs');
+  try { const ud = require('electron').app.getPath('userData'); if (typeof ud === 'string' && ud) checkpoints.configure({ dir: require('path').join(ud, 'checkpoints'), getRoot }); } catch { /* bellek kipi */ } // 7 gün yerel kalıcılık (G2)
   const send = (channel, payload) => {
     const w = getWindow();
     if (w && !w.isDestroyed()) w.webContents.send(channel, payload);
@@ -566,9 +567,20 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
   });
   ipcMain.handle('ai:semCancel', () => { if (semRun && !semRun.finished) semRun.ac.abort(); return { success: true }; });
   ipcMain.handle('ai:semClear', () => { if (semRun && !semRun.finished) semRun.ac.abort(); const r = getRoot(); if (r) sem.clear(r); semRun = null; return sem.status(r); });
-  ipcMain.handle('ai:semSearch', async (_e, query) => {
+  // Otomatik tazeleme (G18): kullanıcı seçtiyse (opts.refresh) ve dizin zaten kuruluysa, aramadan önce değişen dosyalar arka planda artımlı gömülür (en çok dakikada bir; yerel model, içerik cihazdan çıkmaz)
+  let semAutoAt = 0;
+  const semAutoRefresh = (root) => {
+    if (!sem.status(root).ready || (semRun && !semRun.finished) || Date.now() - semAutoAt < 60000) return false;
+    semAutoAt = Date.now();
+    const run = { ac: new AbortController(), done: 0, total: 0, error: '', finished: false };
+    semRun = run;
+    sem.build(root, { base: semBase(), signal: run.ac.signal, progress: (p) => { run.done = p.done; run.total = p.total; } }).then((r) => { run.error = r.ok ? '' : r.error; }, () => { run.error = 'failed'; }).finally(() => { run.finished = true; });
+    return true;
+  };
+  ipcMain.handle('ai:semSearch', async (_e, query, opts) => {
     const root = getRoot();
     if (!root || typeof query !== 'string' || !query.trim()) return { success: false, error: 'empty', hits: [] };
+    if (opts && typeof opts === 'object' && opts.refresh === true) semAutoRefresh(root);
     const r = await sem.query(root, query, { base: semBase(), signal: AbortSignal.timeout(30000), scrub: scrubSecrets });
     return { success: r.ok, error: r.error, hits: r.hits };
   });

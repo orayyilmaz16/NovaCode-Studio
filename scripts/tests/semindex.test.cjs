@@ -71,7 +71,10 @@ const vec = (s) => { const t = String(s).toLowerCase(); return [/login|auth|toke
   SI.clear(tmp);
   ok(SI.status(tmp).ready === false && !fs.existsSync(SI.cachePath(tmp)), 'dizin silinir');
   const ai = fs.readFileSync(path.join(root, 'electron/ai/ai.cjs'), 'utf8');
-  ok(/ai:semBuild[\s\S]{0,120}o\.confirmed !== true/.test(ai) && /ai:semSearch', async \(_e, query\)[\s\S]{0,120}typeof query !== 'string'/.test(ai) && /scrub: scrubSecrets/.test(ai), 'IPC: kurma onay ister, sorgu türü doğrulanır, çıktı maskelenir');
+  // G18 otomatik tazeleme: yalnız kullanıcı seçtiyse, dizin kuruluysa, çalışan yapım yokken, dakikada en çok bir kez
+  ok(/opts\.refresh === true\) semAutoRefresh\(root\)/.test(ai) && /if \(!sem\.status\(root\)\.ready \|\| \(semRun && !semRun\.finished\) \|\| Date\.now\(\) - semAutoAt < 60000\) return false/.test(ai), 'otomatik tazeleme koşulları (seçim + kurulu dizin + tek yapım + 60 sn)');
+  ok(/localStorage\.getItem\('nova\.semAuto'\) === '1'/.test(fs.readFileSync(path.join(root, 'src/components/AIAssistant.tsx'), 'utf8')) && /SEM_AUTO_KEY/.test(fs.readFileSync(path.join(root, 'src/components/SemIndexPanel.tsx'), 'utf8')), 'varsayılan kapalı; ayar Ayarlar panelinde, aramada iletilir');
+  ok(/ai:semBuild[\s\S]{0,120}o\.confirmed !== true/.test(ai) && /ai:semSearch', async \(_e, query, opts\)[\s\S]{0,120}typeof query !== 'string'/.test(ai) && /scrub: scrubSecrets/.test(ai), 'IPC: kurma onay ister, sorgu türü doğrulanır, çıktı maskelenir');
   ok(/@\(diff\|errors\|selection\|library\|refs\|code\)/.test(fs.readFileSync(path.join(root, 'src/services/contextMentions.ts'), 'utf8')) && /id === 'code'/.test(fs.readFileSync(path.join(root, 'src/components/AIAssistant.tsx'), 'utf8')), '@code anması sohbete bağlı');
   const txt = fs.readFileSync(path.join(root, 'src/i18n/uiTextAiPreview.ts'), 'utf8');
   ok(['siTitle', 'siDesc', 'siBuild', 'siCancel', 'siClear', 'siStatus', 'siNone', 'siBusy', 'siConfirm', 'siNoModel', 'siNotLocal', 'siFailed', 'siTruncated'].every((k) => { const i = txt.indexOf(`  ${k}: {`); if (i < 0) return false; const b = txt.slice(i, txt.indexOf('\n  },', i) + 1); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((x) => new RegExp(`\\b${x}:`).test(b)); }), 'metinler 8 dilde');

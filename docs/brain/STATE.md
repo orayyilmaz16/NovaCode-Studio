@@ -90,8 +90,8 @@
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
 | `electron/ai/ai-tools.cjs` | 306 |
-| `electron/ai/ai.cjs` | 955 |
-| `electron/ai/checkpoints.cjs` | 120 |
+| `electron/ai/ai.cjs` | 967 |
+| `electron/ai/checkpoints.cjs` | 169 |
 | `electron/ai/command-file.cjs` | 127 |
 | `electron/ai/completion.cjs` | 182 |
 | `electron/ai/evals.cjs` | 85 |
@@ -166,7 +166,7 @@
 | `electron/workspace/history.cjs` | 190 |
 | `electron/workspace/json-index.cjs` | 277 |
 | `electron/workspace/preview.cjs` | 78 |
-| `electron/workspace/recipes.cjs` | 63 |
+| `electron/workspace/recipes.cjs` | 71 |
 | `electron/workspace/roots-ipc.cjs` | 77 |
 | `electron/workspace/search-glob.cjs` | 87 |
 | `electron/workspace/search-rules.cjs` | 7 |
@@ -326,7 +326,7 @@
 | `src/components/PromptParamForm.tsx` | 71 |
 | `src/components/PtyView.tsx` | 333 |
 | `src/components/RailSection.tsx` | 51 |
-| `src/components/RecipePicker.tsx` | 37 |
+| `src/components/RecipePicker.tsx` | 38 |
 | `src/components/RemoteDialog.tsx` | 323 |
 | `src/components/RemoteMenu.tsx` | 164 |
 | `src/components/RemoteReconnect.tsx` | 208 |
@@ -334,8 +334,8 @@
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 108 |
 | `src/components/SaveAsTemplate.tsx` | 76 |
-| `src/components/SearchPanel.tsx` | 748 |
-| `src/components/SemIndexPanel.tsx` | 38 |
+| `src/components/SearchPanel.tsx` | 749 |
+| `src/components/SemIndexPanel.tsx` | 42 |
 | `src/components/SettingsPage.tsx` | 1185 |
 | `src/components/SftpTransfers.tsx` | 128 |
 | `src/components/ShortcutSheet.tsx` | 62 |
@@ -346,7 +346,7 @@
 | `src/components/SplashScreen.tsx` | 56 |
 | `src/components/StatusCursor.tsx` | 203 |
 | `src/components/StatusIndent.tsx` | 48 |
-| `src/components/StructuralSearch.tsx` | 71 |
+| `src/components/StructuralSearch.tsx` | 72 |
 | `src/components/SummaryCard.tsx` | 25 |
 | `src/components/TabContextMenu.tsx` | 57 |
 | `src/components/TabSetsDialog.tsx` | 119 |
@@ -647,7 +647,7 @@
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 1269 |
 | `src/i18n/uiTextAiChat.ts` | 257 |
-| `src/i18n/uiTextAiPreview.ts` | 773 |
+| `src/i18n/uiTextAiPreview.ts` | 782 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
 | `src/i18n/uiTextComp.ts` | 395 |
@@ -825,6 +825,7 @@
 | `scripts/tests/chat-transfer.test.cjs` | 46 |
 | `scripts/tests/chat-usage.test.cjs` | 25 |
 | `scripts/tests/check-links.test.cjs` | 100 |
+| `scripts/tests/checkpoints-persist.test.cjs` | 40 |
 | `scripts/tests/checkpoints.test.cjs` | 62 |
 | `scripts/tests/code-ask.test.cjs` | 48 |
 | `scripts/tests/code-review.test.cjs` | 69 |
@@ -996,7 +997,7 @@
 | `scripts/tests/recent-commands.test.cjs` | 31 |
 | `scripts/tests/recent-files.test.cjs` | 37 |
 | `scripts/tests/recent-forget.test.cjs` | 64 |
-| `scripts/tests/recipes.test.cjs` | 55 |
+| `scripts/tests/recipes.test.cjs` | 62 |
 | `scripts/tests/release-beta.test.cjs` | 157 |
 | `scripts/tests/release-draft.test.cjs` | 36 |
 | `scripts/tests/release-verify.test.cjs` | 18 |
@@ -1016,7 +1017,7 @@
 | `scripts/tests/secret-mask.test.cjs` | 37 |
 | `scripts/tests/secret-scan.test.cjs` | 25 |
 | `scripts/tests/secrets.test.cjs` | 146 |
-| `scripts/tests/semindex.test.cjs` | 81 |
+| `scripts/tests/semindex.test.cjs` | 84 |
 | `scripts/tests/services.test.cjs` | 140 |
 | `scripts/tests/session-restore.test.cjs` | 128 |
 | `scripts/tests/settings-diff.test.cjs` | 60 |

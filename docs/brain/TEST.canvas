@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **330** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **331** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -53,7 +53,7 @@
 		{
 			"id": "t-agent-board",
 			"type": "text",
-			"text": "## agent-board (12 test)\n\n[[agent-board]]\n\n`agent-worktree-sweep` · `agent-delegate` · `agent-worktree` · `run-writer-lock` · `checkpoints` · `evals` · +6",
+			"text": "## agent-board (13 test)\n\n[[agent-board]]\n\n`checkpoints-persist` · `agent-worktree-sweep` · `agent-delegate` · `agent-worktree` · `run-writer-lock` · `checkpoints` · +7",
 			"x": 520,
 			"y": 0,
 			"width": 440,

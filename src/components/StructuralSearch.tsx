@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAiPreview';
 import { useConfirm } from './ConfirmDialog';
@@ -14,7 +14,7 @@ const PRESETS: { key: string; pattern: string; replacement: string }[] = [
 const inp = 'w-full h-7 rounded bg-zinc-900 border border-nv-border px-2 text-[12px] text-zinc-200 font-mono';
 const btn = 'h-7 px-2.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11.5px] motion-press disabled:opacity-40';
 
-export const StructuralSearch: React.FC<{ onOpen: (path: string, line: number) => void }> = ({ onOpen }) => {
+export const StructuralSearch: React.FC<{ onOpen: (path: string, line: number) => void; seed?: { pattern: string; replacement: string; n: number } | null }> = ({ onOpen, seed }) => {
   const api = typeof window === 'undefined' ? undefined : window.electronAPI?.search;
   const { confirm, dialog } = useConfirm();
   const [pattern, setPattern] = useState('');
@@ -24,6 +24,7 @@ export const StructuralSearch: React.FC<{ onOpen: (path: string, line: number) =
   const [msg, setMsg] = useState('');
   const [trunc, setTrunc] = useState(false);
   const [busy, setBusy] = useState(false);
+  useEffect(() => { if (seed) { setPattern(seed.pattern); setReplacement(seed.replacement); setHits(null); setMsg(''); } }, [seed]);
   if (!api?.structural) return null;
   const key = (h: Hit) => `${h.path}:${h.line}`;
   const run = async () => {
