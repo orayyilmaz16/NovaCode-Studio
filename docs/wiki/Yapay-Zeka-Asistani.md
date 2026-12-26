@@ -191,3 +191,6 @@ Yanıtın altındaki dal simgesiyle o noktadan yeni bir sohbette devam edersin; 
 
 ## Atılan iletileri özetle
 Bağlam bütçesi açıkken Ayarlar > Yapay zekâ'dan "Atılan eski iletileri özetle (yerel model)"i de açabilirsin. En eski iletiler yalnızca atılmak yerine sohbetin üstünde görünen kısa bir özete dönüşür; düzenleyebilir ya da silebilirsin. Varsayılan kapalı; yerel modelinle üretilir, cihazdan çıkmaz.
+
+## Önerilen dosyalar
+Klasör açıkken soru yazarken küçük çipler ilgili dosyaları önerir: açık dosyanın içe aktardıkları, adı sorunla eşleşenler ve son açılanlar. Çipe basınca mesajına `@dosya` eklenir; hiçbir şey kendiliğinden eklenmez.

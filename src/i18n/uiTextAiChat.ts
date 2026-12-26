@@ -238,6 +238,18 @@ export const AICHAT_TEXT = {
   aiSumBusy: {
     tr: "Eski iletiler özetleniyor…", en: "Summarizing older messages…", de: "Ältere Nachrichten werden zusammengefasst…", ru: "Старые сообщения обобщаются…", ar: "جارٍ تلخيص الرسائل القديمة…", es: "Resumiendo mensajes antiguos…", fr: "Résumé des anciens messages…", az: "Köhnə mesajlar xülasə edilir…",
   },
+  ctxSuggestTitle: {
+    tr: "Önerilen dosyalar:", en: "Suggested files:", de: "Vorgeschlagene Dateien:", ru: "Предлагаемые файлы:", ar: "الملفات المقترحة:", es: "Archivos sugeridos:", fr: "Fichiers suggérés :", az: "Təklif olunan fayllar:",
+  },
+  ctxWhyImport: {
+    tr: "açık dosyanın içe aktardığı", en: "imported by the open file", de: "von der offenen Datei importiert", ru: "импортируется открытым файлом", ar: "مستورد من الملف المفتوح", es: "importado por el archivo abierto", fr: "importé par le fichier ouvert", az: "açıq faylın idxal etdiyi",
+  },
+  ctxWhyName: {
+    tr: "sorudaki ad eşleşti", en: "name matches your question", de: "Name passt zur Frage", ru: "имя совпадает с вопросом", ar: "الاسم يطابق سؤالك", es: "el nombre coincide con tu pregunta", fr: "le nom correspond à ta question", az: "ad sualınla uyğundur",
+  },
+  ctxWhyRecent: {
+    tr: "son açılan", en: "recently opened", de: "zuletzt geöffnet", ru: "недавно открыт", ar: "فُتح مؤخراً", es: "abierto recientemente", fr: "ouvert récemment", az: "son açılan",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiChatTextKey = keyof typeof AICHAT_TEXT;
