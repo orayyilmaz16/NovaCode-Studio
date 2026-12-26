@@ -826,6 +826,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     const res = await api.run({
       runId, provider: 'ollama', model,
       label: isAgent ? String(session.title || '').slice(0, 60) : undefined,
+      worktree: isAgent && (() => { try { return localStorage.getItem('nova.agentWorktree') === '1'; } catch { return false; } })(),
       thinking: thinkingLevel,
       maxTokens: maxTokensNow,
       persona: {

@@ -47,8 +47,18 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-LS-WRITE|src/components/AgentWorktreePanel.tsx",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-LS-WRITE|src/components/SearchPanel.tsx",
    "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/ai/agent-worktree.cjs",
+   "n": 2,
    "sev": "düşük"
   },
   {

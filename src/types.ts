@@ -478,6 +478,8 @@ export interface AiRunRequest {
   runId: string;
   /** Çoklu ajan panosu için kısa etiket (sohbet başlığı, ≤60 karakter); istem metni değildir. */
   label?: string;
+  /** Ajan görevini ayrı git çalışma ağacında çalıştır (G26). */
+  worktree?: boolean;
   provider: AiProvider;
   model: string;
   maxTokens?: number;
@@ -603,6 +605,9 @@ export interface ElectronBridge {
     appendLesson?: (req: { text: string; confirmed: boolean }) => Promise<{ success: boolean; file?: string; error?: 'invalid' | 'empty' | 'too-big' | 'failed' | 'not-confirmed' | 'no-root' }>;
     evalList?: () => Promise<{ success: boolean; error?: string; evals: { name: string; prompt: string; checks: { type: string; command: string }[] }[]; errors: string[] }>;
     evalCheck?: (req: { name: string; confirmedCommands: boolean }) => Promise<{ success: boolean; error?: string; results?: { label: string; status: 'pass' | 'fail' | 'skipped'; detail: string }[] }>;
+    wtList?: () => Promise<{ id: string; label: string; branch: string; state: 'running' | 'ready' | 'empty' | 'merged' | 'undone' | 'error' | 'gone'; files: number; createdAt: number; repo: string }[]>;
+    wtPreview?: (id: string) => Promise<{ ok: boolean; error?: string; stat?: string; diff?: string; truncated?: boolean }>;
+    wtAct?: (req: { id: string; action: 'merge' | 'undo' | 'discard'; confirmed: boolean }) => Promise<{ ok: boolean; error?: string }>;
     semStatus?: () => Promise<{ ready: boolean; files: number; chunks: number; model: string; at: number; truncated: boolean; building: boolean; done: number; total: number; error: string }>;
     semBuild?: (req: { confirmed: boolean }) => Promise<{ success: boolean; error?: 'not-confirmed' | 'no-root' | 'busy' }>;
     semCancel?: () => Promise<{ success: boolean }>;

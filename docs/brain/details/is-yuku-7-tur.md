@@ -44,7 +44,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 - [x] **G25 (kısmi) · Belge/URL bağlamı: yerel kütüphane (M):** kullanıcının seçtiği yerel belge klasörü (PDF yok, md/txt/html) "referans kitaplık" olarak dizinlenir; sohbette `@kitaplık` ile aranır. İnternetten otomatik çekme **yok**; kullanıcı dosyayı kendisi koyar. *Risk düşük.*
 
 ## 4. Çoklu ajan ve orkestrasyon
-- [ ] **G26 · Paralel ajan oturumları, ayrı çalışma ağacında (L):** birden fazla ajan görevi aynı anda, her biri kendi `git worktree`'sinde; çakışma yok, bitince "değişiklikleri birleştir" akışı (mevcut çakışma çözücü). Worktree yöneticisi (F10) üzerine kurulur. *Risk orta.*
+- [x] **G26 (kısmi) · Paralel ajan oturumları, ayrı çalışma ağacında (L):** birden fazla ajan görevi aynı anda, her biri kendi `git worktree`'sinde; çakışma yok, bitince "değişiklikleri birleştir" akışı (mevcut çakışma çözücü). Worktree yöneticisi (F10) üzerine kurulur. *Risk orta.*
 - [ ] **G27 · Alt görev devri (L):** ana ajan büyük işi alt görevlere böler, her biri ayrı ajan oturumunda koşar, sonuçlar ana oturumda özetlenir. Kullanıcı planı onaylar; eşzamanlılık sınırı ayardan (varsayılan 2, yerel model belleği düşünülerek). *Risk orta.*
 - [x] **G28 (kısmi) · Gözden geçiren ajan (M):** yazan ajanın değişikliklerini ayrı bir "gözden geçiren" istemle (farklı yönerge, salt okunur) denetler; bulguları satır yorumu olarak diff üzerinde gösterir. Kullanıcı bulguyu ajana geri verebilir. *Risk düşük.*
 - [x] **G29 (kısmi) · Model yönlendirme (M):** görev türüne göre farklı yerel model (küçük hızlı: tamamlama/özet; büyük: planlama/yazma); kullanıcı eşlemeyi ayarlar, varsayılan tek model. Yüklü model yoksa net yönlendirme mesajı. *Risk düşük.*
