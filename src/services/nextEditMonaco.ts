@@ -1,10 +1,13 @@
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAiPreview';
-import { derivePattern, findNext, type NextEdit } from './nextEdit';
+import { derivePattern, findNext, modelContext, parseModelEdit, type NextEdit } from './nextEdit';
+import { explain } from './debugAi';
 
 // Sonraki düzenleme tahmini (G32) Monaco bağlantısı. Ayar: localStorage 'nova.nextEdit' = '1' (varsayılan kapalı; model/ağ yok, veri cihazdan çıkmaz).
 // Akış: bir satırı değiştirip ~0,7 sn durursan aynı parçanın başka geçtiği yer altı çizilir; Tab = oraya atla (seçer), Tab = uygula ve sıradakine geç, Esc = vazgeç.
 export const NEXT_EDIT_KEY = 'nova.nextEdit';
+export const NEXT_EDIT_MODEL_KEY = 'nova.nextEditModel'; // isteğe bağlı: kural bulamazsa YEREL modelden öner (varsayılan kapalı)
+const modelOn = () => { try { return localStorage.getItem(NEXT_EDIT_MODEL_KEY) === '1'; } catch { return false; } };
 const IDLE_MS = 700;
 const enabled = () => { try { return localStorage.getItem(NEXT_EDIT_KEY) === '1'; } catch { return false; } };
 
@@ -28,9 +31,19 @@ export function attachNextEdit(ed: any, mon: any) {
     if (!enabled() || !m || !p || m.isDisposed() || p.lineNumber !== base.line) return clear();
     const pat = derivePattern(base.text, m.getLineContent(p.lineNumber));
     if (!pat) return clear();
-    const c = findNext(m.getLinesContent(), pat, p.lineNumber);
-    if (!c) return clear();
-    show(c);
+    const lines = m.getLinesContent();
+    const c = findNext(lines, pat, p.lineNumber);
+    if (c) return show(c);
+    clear();
+    if (!modelOn()) return;
+    // Model genellemesi: tek istek uçuşta; yanıt gelince belge/imleç değiştiyse atılır; öneri doğrulanmadan gösterilmez
+    const ver = m.getVersionId(); const ln = p.lineNumber;
+    void explain('next-edit', modelContext(lines, pat, ln)).then((r) => {
+      const mm = ed.getModel(); const pp = ed.getPosition();
+      if (!r.ok || !mm || mm.isDisposed() || mm.getVersionId() !== ver || !pp || pp.lineNumber !== ln) return;
+      const cand2 = parseModelEdit(r.text, mm.getLinesContent(), ln);
+      if (cand2) show(cand2);
+    });
   };
 
   ed.onDidChangeModelContent((e: any) => {

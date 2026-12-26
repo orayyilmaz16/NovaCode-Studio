@@ -775,6 +775,9 @@ export const AIP_TEXT = {
   siAuto: {
     tr: "Aramadan önce dizini otomatik tazele (yalnız değişen dosyalar, yerel model)", en: "Refresh the index automatically before searching (changed files only, local model)", de: "Index vor der Suche automatisch aktualisieren (nur geänderte Dateien, lokales Modell)", ru: "Автоматически обновлять индекс перед поиском (только изменённые файлы, локальная модель)", ar: "تحديث الفهرس تلقائيًا قبل البحث (الملفات المتغيرة فقط، نموذج محلي)", es: "Actualizar el índice automáticamente antes de buscar (solo archivos cambiados, modelo local)", fr: "Actualiser l’index automatiquement avant la recherche (fichiers modifiés uniquement, modèle local)", az: "Axtarışdan əvvəl indeksi avtomatik yenilə (yalnız dəyişən fayllar, yerli model)",
   },
+  neModel: {
+    tr: "Kural eşleşmezse yerel modelden öneri iste (düzenlediğin satır ve çevresindeki en çok 80 satır yalnız yerel Ollama’ya gider)", en: "Ask the local model when no rule matches (the edited line and up to 80 surrounding lines go only to local Ollama)", de: "Lokales Modell fragen, wenn keine Regel passt (die bearbeitete Zeile und bis zu 80 Zeilen Umgebung gehen nur an lokales Ollama)", ru: "Спрашивать локальную модель, если правило не подошло (изменённая строка и до 80 соседних строк отправляются только в локальный Ollama)", ar: "اسأل النموذج المحلي عند عدم تطابق أي قاعدة (السطر المعدَّل وحتى 80 سطرًا حوله يُرسل إلى Ollama المحلي فقط)", es: "Preguntar al modelo local si ninguna regla coincide (la línea editada y hasta 80 líneas alrededor van solo a Ollama local)", fr: "Interroger le modèle local si aucune règle ne correspond (la ligne modifiée et jusqu’à 80 lignes autour vont uniquement à Ollama local)", az: "Qayda uyğun gəlmədikdə yerli modeldən soruş (redaktə etdiyin sətir və ətrafındakı ən çox 80 sətir yalnız yerli Ollama-ya göndərilir)",
+  },
 } satisfies Record<string, Dict>;
 
 export type AipTextKey = keyof typeof AIP_TEXT;
