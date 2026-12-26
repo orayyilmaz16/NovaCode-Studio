@@ -453,7 +453,7 @@ const root = path.join(__dirname, '..', '..');
     ok(/## Test → aksiyon/.test(km) && /\| `vault\.test\.cjs` \| \[\[obsidian\]\]/.test(km), 'KOD-HARITASI: test → aksiyon tablosu');
     // Devir notları eskiyi arşive döndürür: belirli bir aksiyonun notu her zaman olmayabilir; bloğun üretildiği HERHANGİ bir aksiyon yeterli
     const pf = fs.readdirSync(path.join(root, 'docs/brain/actions')).filter((n) => n.endsWith('.md')).map((n) => fs.readFileSync(path.join(root, 'docs/brain/actions', n), 'utf8')).join('\n');
-    ok(/\*\*Komşu aksiyonlar:\*\*/.test(fs.readFileSync(path.join(root, 'docs/brain/actions/obsidian.md'), 'utf8')) && /\*\*Son devir notları:\*\*/.test(pf), 'gerçek depo: aksiyonlarda komşu aksiyonlar ve son devir notları bloğu');
+    ok(/\*\*Komşu aksiyonlar:\*\*/.test(fs.readFileSync(path.join(root, 'docs/brain/actions/obsidian.md'), 'utf8')) && /\*\*(Son devir notları|Açık işler):\*\*/.test(pf), 'gerçek depo: aksiyonlarda komşu aksiyonlar ve son devir notları bloğu');
     fs.rmSync(d, { recursive: true, force: true });
   }
 

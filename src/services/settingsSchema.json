@@ -155,6 +155,7 @@
     { "id": "aiCompletionEffort", "category": "ai", "group": "grpAiCompletion", "type": "select", "default": "fast", "hidden": true,
       "options": [{ "value": "instant", "labelKey": "optCompInstant" }, { "value": "fast", "labelKey": "optThinkFast" }, { "value": "balanced", "labelKey": "optThinkBalanced" }, { "value": "deep", "labelKey": "optThinkDeep" }] },
     { "id": "aiCompletionModel", "category": "ai", "group": "grpAiCompletion", "type": "text", "default": "qwen2.5-coder:0.5b", "maxLength": 60, "placeholder": "qwen2.5-coder:0.5b", "desc": true },
+    { "id": "aiExplainModel", "category": "ai", "group": "grpAiCompletion", "type": "text", "default": "", "maxLength": 60, "placeholder": "qwen2.5-coder:1.5b", "desc": true },
     { "id": "aiCompletionLength", "category": "ai", "group": "grpAiCompletion", "type": "select", "default": "block",
       "options": [{ "value": "line", "labelKey": "optLenLine" }, { "value": "block", "labelKey": "optLenBlock" }, { "value": "long", "labelKey": "optLenLong" }] },
     { "id": "aiCompletionDelay", "category": "ai", "group": "grpAiCompletion", "type": "slider", "default": 100, "min": 0, "max": 3000, "step": 25, "unit": "ms", "desc": true },

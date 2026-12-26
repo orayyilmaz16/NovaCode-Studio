@@ -203,3 +203,6 @@ In Settings > MCP, open a server's Tools tab, expand a tool and press "Block for
 
 ## Keyboard approval and screen readers
 With the chat panel focused, press `Alt+Y` to approve or `Alt+N` to deny the oldest pending action. Alt+Y only works for low-risk file edits and non-destructive MCP tools; commands and risky actions must be approved with the button. Streaming text is not read aloud; screen readers only hear "approval needed" and "response finished".
+
+## A separate model for explanations
+Settings > AI > Explain and summary model: a small, fast local model used for code explanations, error analysis, chat summaries and "why this line". Leave it empty (or if the model is not installed) and one is picked automatically. Chat, agent and completion models are set separately.

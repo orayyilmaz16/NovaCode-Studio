@@ -1,6 +1,7 @@
 // Hata ayıklama ve test için yapay zekâ açıklaması + izleme (watch) yardımcıları.
 // Bağlam yalnız metindir ve yerel modele gider (loopback Ollama, ana süreçte scrubSecrets'ten geçer); hiçbir yerde saklanmaz.
 import { getUiLang } from '../i18n/uiText';
+import { loadSettings } from './settings';
 import { stripAnsi, type TestSummary } from './testParse';
 
 export const MAX_CONTEXT = 6000;
@@ -72,7 +73,8 @@ export async function explain(kind: 'debug' | 'test' | 'code-explain' | 'code-si
   const api = window.electronAPI?.ai;
   if (!api?.explain) return { ok: false, error: 'failed' };
   try {
-    const r = await api.explain({ kind, context, lang: getUiLang() });
+    const model = String(loadSettings().values.aiExplainModel ?? '').trim(); // G29: açıklama/özet için ayrı küçük model (boş = otomatik)
+    const r = await api.explain({ kind, context, lang: getUiLang(), ...(model ? { model } : {}) });
     if (r.success && r.text) return { ok: true, text: r.text };
     return { ok: false, error: r.error === 'no-model' || r.error === 'aborted' || r.error === 'empty' ? r.error : 'failed' };
   } catch {

@@ -203,3 +203,6 @@ Ayarlar > MCP'de sunucunun Araçlar sekmesinde bir aracı aç ve "Ajana kapat"a 
 
 ## Klavyeyle onay ve ekran okuyucu
 Sohbet paneli odaktayken `Alt+Y` en eski bekleyen eylemi onaylar, `Alt+N` reddeder. Alt+Y yalnız düşük riskli dosya düzenlemelerinde ve yıkıcı olmayan MCP araçlarında çalışır; komutlar ve riskli eylemler düğmeyle onaylanır. Akan metin okunmaz; ekran okuyucu yalnız "onay bekliyor" ve "yanıt tamamlandı" der.
+
+## Açıklamalar için ayrı model
+Ayarlar > Yapay zekâ > Açıklama ve özet modeli: kod açıklama, hata analizi, sohbet özeti ve "bu satır neden böyle" için küçük, hızlı bir yerel model. Boş bırakırsan (ya da model kurulu değilse) otomatik seçilir. Sohbet, ajan ve tamamlama modelleri ayrıca ayarlanır.
