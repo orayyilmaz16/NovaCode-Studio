@@ -48,6 +48,6 @@ Baştaki alanlar: `action`, `purpose`, `reads`, `writes`, `triggers`. Gövde: ö
 - **Komşu aksiyonlar:** [[obsidian]] (kod ×2)
 - **Açık işler:** [[20261225-083213-is-yuku-7-tur-ef27|25.12.2026 · is-yuku-7-tur]]: maddeler sırayla küçük dilimlerle alınacak; G60/G61/G69/G50/G14 başlamadan tasarım notu v…
 - **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Editör sekme bağlam menüsü, girinti menüsü, satır/metin komutları (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Editör: sekme bağlam menüsü, girinti menüs…]] · [[karar-2026-12#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koruması]] · [[karar-2026-12#04.12.2026 — AI asistanı kişiselleştirme ve bağlam şeffaflığı|04.12.2026 — AI asistanı: kişiselleştirme ve bağlam şef…]]
-- **Son sürümler (tahmini):** [[v1.17.0]]
+- **Son sürümler (tahmini):** [[v1.42.0]] · [[v1.17.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
