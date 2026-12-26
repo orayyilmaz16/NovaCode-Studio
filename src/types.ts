@@ -607,6 +607,9 @@ export interface ElectronBridge {
     appendLesson?: (req: { text: string; confirmed: boolean }) => Promise<{ success: boolean; file?: string; error?: 'invalid' | 'empty' | 'too-big' | 'failed' | 'not-confirmed' | 'no-root' }>;
     evalList?: () => Promise<{ success: boolean; error?: string; evals: { name: string; prompt: string; checks: { type: string; command: string }[] }[]; errors: string[] }>;
     evalCheck?: (req: { name: string; confirmedCommands: boolean }) => Promise<{ success: boolean; error?: string; results?: { label: string; status: 'pass' | 'fail' | 'skipped'; detail: string }[] }>;
+    ctrStatus?: () => Promise<{ running: boolean; docker: boolean; image?: string; network?: boolean; root?: string }>;
+    ctrStart?: (req: { image: string; local?: boolean; network?: boolean; confirmed?: boolean }) => Promise<{ ok: boolean; error?: string; cmd?: string; name?: string }>;
+    ctrStop?: () => Promise<{ ok: boolean }>;
     wtList?: () => Promise<{ id: string; label: string; branch: string; state: 'running' | 'ready' | 'empty' | 'merged' | 'undone' | 'error' | 'gone'; files: number; createdAt: number; repo: string }[]>;
     wtPreview?: (id: string) => Promise<{ ok: boolean; error?: string; stat?: string; diff?: string; truncated?: boolean }>;
     wtAct?: (req: { id: string; action: 'merge' | 'undo' | 'discard'; confirmed: boolean }) => Promise<{ ok: boolean; error?: string }>;

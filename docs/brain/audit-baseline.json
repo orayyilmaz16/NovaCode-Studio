@@ -57,6 +57,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron/ai/agent-container.cjs",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron/ai/agent-worktree.cjs",
    "n": 2,
    "sev": "düşük"

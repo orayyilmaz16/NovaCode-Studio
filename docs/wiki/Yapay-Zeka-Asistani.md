@@ -257,3 +257,6 @@ Ajan görevleri sen çalışırken arka planda sürer; Ajanlar penceresi onları
 
 ## Sonraki düzenleme tahmini
 **Ayarlar > Yapay zekâ > Sonraki düzenleme tahmini** (varsayılan kapalı). Bir satırdaki bir parçayı değiştirip (örneğin `userName` → `userId`) durduğunda, dosyada aynı parçanın geçtiği sonraki yer altı çizilir: **Tab** oraya atlar, tekrar **Tab** uygular ve sıradakine geçer, **Esc** vazgeçer. Yalnız anlamlı tek satırlık değişikliklere tepki verir, öneri kutusu açıkken devreye girmez ve model kullanmaz: hiçbir veri cihazdan çıkmaz.
+
+## Ajan komutları geliştirme kapsayıcısında
+**Ayarlar > Yapay zekâ > Ajan komutları geliştirme kapsayıcısında** bölümünden yerel bir Docker kapsayıcısı başlat (`.devcontainer/devcontainer.json` kaynaklı; tam `docker run` komutunu görüp onaylarsın). Ajanın çalıştırdığı komutlar bundan sonra yalnız klasörünün bağlı olduğu kapsayıcıda koşar (ayrıcalık, Docker soketi, ana makine ağı yok); dosya araçları klasörde çalışmaya devam eder. **Ağı kapat** seçeneği `--network none` ile başlatır. Ayrı çalışma ağacındaki ajanlar kapsayıcıyı kullanmaz. Durdurunca ya da uygulamadan çıkınca kapsayıcı silinir.

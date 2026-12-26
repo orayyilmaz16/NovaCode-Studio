@@ -166,6 +166,8 @@ const { COMPLETION_MODEL, completions, COMPLETION_KEEP_ALIVE, COMPLETION_NUM_CTX
 function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, localHistory }) {
   // Eklenti ajan araçları (G61): kayıt renderer'dan gelir (biçim burada doğrulanır); çağrı her seferinde onay ister
   const extTools = require('./ext-agent-tools.cjs').create({ getWindow });
+  const containers = require('./agent-container.cjs').createContainerManager();
+  try { require('electron').app.on('will-quit', () => containers.stopSync()); } catch { /* test ortamı */ }
   const awt = runGit ? require('./agent-worktree.cjs').createManager({ runGit, dataDir: require('path').join(require('electron').app.getPath('userData'), 'agent-wt') }) : null;
   const checkpoints = require('./checkpoints.cjs');
   const send = (channel, payload) => {
@@ -290,6 +292,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
       ctx.mcp = getMcp ? getMcp() : null;
       ctx.extTools = extTools;
       ctx.signal = run.abort.signal;
+      ctx.container = agent && containers && !wtEntry ? await containers.forRoot(root) : null; // yalnız ana klasörde (worktree'de kapsayıcı bağlı değil)
       const delegateOn = agent && !sub && Math.round(Number(req.delegateMax)) >= 1 && ctx.profile.mode === 'full';
       const subIds = new Set();
       if (delegateOn) run.abort.signal.addEventListener('abort', () => { for (const id of subIds) { const r = runs.get(id); if (r) r.abort.abort(); } }, { once: true });
@@ -548,6 +551,20 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
   });
   // Ajan çalışma ağaçları (G26): liste/fark salt okunur; birleştir/geri al/at `confirmed === true` ister, kimlik biçimi doğrulanır (yol renderer'dan gelmez)
   const wtId = (v) => (typeof v === 'string' && /^[A-Za-z0-9-]{4,40}$/.test(v) ? v : '');
+  // Geliştirme kapsayıcısı + ajan (G75): durum salt okunur; başlatma `confirmed === true` + güvenilir klasör ister (ilk çağrı tam komutu döndürür); yol renderer'dan gelmez (açık klasör)
+  ipcMain.handle('ai:ctrStatus', async () => ({ ...containers.status(), docker: await containers.dockerAvailable() }));
+  ipcMain.handle('ai:ctrStart', async (_e, req) => {
+    const o = req && typeof req === 'object' ? req : {};
+    const root = getRoot();
+    if (!root) return { ok: false, error: 'no-folder' };
+    if (!isTrustedFolder(root)) return { ok: false, error: 'untrusted' };
+    const opts = { image: typeof o.image === 'string' ? o.image : '', local: o.local === true, network: o.network !== false };
+    const p = containers.plan(root, opts);
+    if (!p) return { ok: false, error: 'invalid' };
+    if (o.confirmed !== true) return { ok: false, error: 'not-confirmed', cmd: p.cmd };
+    return containers.start(root, opts);
+  });
+  ipcMain.handle('ai:ctrStop', async () => containers.stop());
   ipcMain.handle('ai:wtList', async () => (awt ? awt.list() : []));
   ipcMain.handle('ai:wtPreview', async (_e, id) => (awt && typeof id === 'string' && wtId(id) ? awt.preview(id, scrubSecrets) : { ok: false, error: 'invalid' }));
   ipcMain.handle('ai:wtAct', async (_e, req) => {

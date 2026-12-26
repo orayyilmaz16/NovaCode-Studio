@@ -257,3 +257,6 @@ Under **Settings > AI > Subtask delegation** choose how many sub-agents may run 
 
 ## Next edit suggestion
 Turn on **Settings > AI > Next edit suggestion** (off by default). After you change a piece of a line (for example rename `userName` to `userId`) and pause, the next place in the file with the same piece is underlined: **Tab** jumps there, **Tab** again applies it and moves to the next one, **Esc** dismisses. It only reacts to meaningful single-line changes, never fires with a suggestion box open, and uses no model: nothing leaves your device.
+
+## Agent commands in a dev container
+Under **Settings > AI > Agent commands in a dev container**, start a local Docker container (from `.devcontainer/devcontainer.json`; you see and approve the full `docker run` command). The commands the agent runs then execute inside the container with only your folder mounted (no privileges, no Docker socket, no host network); file tools still work on the folder. Tick **disable network** to start it with `--network none`. Agents in separate worktrees do not use it. The container is removed when you stop it or quit the app.
