@@ -155,6 +155,8 @@ const { COMPLETION_MODEL, completions, COMPLETION_KEEP_ALIVE, COMPLETION_NUM_CTX
 
 // ---------- IPC ----------
 function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, localHistory }) {
+  // Eklenti ajan araçları (G61): kayıt renderer'dan gelir (biçim burada doğrulanır); çağrı her seferinde onay ister
+  const extTools = require('./ext-agent-tools.cjs').create({ getWindow });
   const send = (channel, payload) => {
     const w = getWindow();
     if (w && !w.isDestroyed()) w.webContents.send(channel, payload);
@@ -251,6 +253,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
       // MCP araçları: hazır sunucuların araçları ajana eklenir (adı mcp__sunucu__araç); çağrı onay kurallarına tabidir
       const mcpTools = agent && getMcp && getMcp() ? getMcp().toolDefs().map(({ name, description, input_schema }) => ({ name, description, input_schema })) : [];
       ctx.mcp = getMcp ? getMcp() : null;
+      ctx.extTools = extTools;
       ctx.signal = run.abort.signal;
       let nudges = 0; // küçük modeller araç çıktısından sonra boş/yarım dönebilir: en çok 3 kez "devam et" uyarısı
       let lastCmdFailed = false;
@@ -258,7 +261,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
       let halted = false;
       let verifyRounds = 0;
       for (let step = 0; step < (agent ? maxSteps : 1); step++) {
-        const turn = await call(cfg, system, messages, agent ? [...TOOLS, ...mcpTools] : null, (text) => emit({ type: 'text', text }), run.abort.signal);
+        const turn = await call(cfg, system, messages, agent ? [...TOOLS, ...mcpTools, ...extTools.defs()] : null, (text) => emit({ type: 'text', text }), run.abort.signal);
         total.in += turn.usage.in; total.out += turn.usage.out;
         const uses = turn.content.filter((b) => b.type === 'tool_use');
         if (!agent) break;
@@ -427,6 +430,8 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
     if (o.confirmed !== true) return { success: false, error: 'not-confirmed' };
     try { return { success: true, ...(await ideMcp.start()) }; } catch { return { success: false, error: 'failed' }; }
   });
+  ipcMain.handle('ai:extToolsSet', (_e, list) => ({ count: Array.isArray(list) ? extTools.set(list) : 0 }));
+  ipcMain.handle('ai:extToolResult', (_e, id, ok, text) => (Number.isInteger(id) && typeof ok === 'boolean' ? extTools.result(id, ok, text) : false));
   ipcMain.handle('ai:libraryStatus', () => libStatus());
   ipcMain.handle('ai:libraryChoose', async () => {
     const w = getWindow();

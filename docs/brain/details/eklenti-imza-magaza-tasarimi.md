@@ -86,6 +86,6 @@ purpose: Eklenti imzası ve mağaza doğrulaması güvenlik tasarım notu (24.12
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[extensions]]
-- **Kardeş notlar:** [[eklenti-api-tasarimi]] · [[eklenti-imza-uygulama]]
+- **Kardeş notlar:** [[eklenti-ajan-araclari]] · [[eklenti-api-tasarimi]] · [[eklenti-imza-uygulama]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

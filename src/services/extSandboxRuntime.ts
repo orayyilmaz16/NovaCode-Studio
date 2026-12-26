@@ -72,6 +72,25 @@ const announceChanged = (name: string, items: ScanItem[] | null, dir: string | u
 };
 const modeTag = (sig: ExtSigInfo | undefined) => (sig?.state === 'signed' ? tx('esbSigSignedTag').replace('{publisher}', sig.publisher ?? '') : tx('esbSigDevTag'));
 
+/** Çalışan eklentilerin ajan araçları ana sürece bildirilir (biçim orada yeniden doğrulanır); çağrılar aşağıda host.callTool'a gider. */
+const agentTools = new Map<string, { ext: string; tool: string; description: string }[]>();
+function pushAgentTools(): void {
+  const ai = window.electronAPI?.ai;
+  if (!ai?.extToolsSet) return;
+  void ai.extToolsSet([...agentTools.values()].flat()).catch(() => { /* ana süreç yok */ });
+}
+let unToolCall: (() => void) | null = null;
+function listenToolCalls(): void {
+  const ai = window.electronAPI?.ai;
+  if (unToolCall || !ai?.onExtToolCall || !ai.extToolResult) return;
+  unToolCall = ai.onExtToolCall((req) => {
+    const h = host;
+    const done = (ok: boolean, text: string) => { void ai.extToolResult!(req.id, ok, text); };
+    if (!h) { done(false, 'not-running'); return; }
+    void h.callTool(req.ext, req.tool, req.input).then((r) => done(r.ok, r.ok ? r.output ?? '' : r.reason ?? 'failed'), () => done(false, 'failed'));
+  });
+}
+
 function getHost(): ExtHost {
   if (host) return host;
   host = new ExtHost({
@@ -85,6 +104,8 @@ function getHost(): ExtHost {
     onStopped: (name, reason) => {
       setExtCommands(getExtCommands().filter((c) => !c.id.startsWith(`extsb.${name}.`))); // durdurulan eklentinin komutları paletten düşer
       running.delete(name);
+      agentTools.delete(name);
+      pushAgentTools();
       void syncWatch();
       pushExtNotice(tx('esbStopped').replace('{name}', name).replace('{reason}', tx(WHY[reason])));
     },
@@ -107,6 +128,8 @@ export async function syncExtSandbox(o: ExtSyncOpts): Promise<void> {
   const api = window.electronAPI?.extSandbox;
   if (host) host.stopAll();
   running.clear();
+  agentTools.clear();
+  pushAgentTools();
   void dropWatch(); // klasör/ayar değişmiş olabilir: eski izleyici kapanır, çalışan eklenti varsa sonunda yeniden kurulur
   scanSig = '';
   setExtCommands([]);
@@ -147,6 +170,7 @@ export async function syncExtSandbox(o: ExtSyncOpts): Promise<void> {
     if (my !== seq) return;
     if (!started) continue;
     running.set(mf.name, { dir: it.dir, digest: it.digest, sig: it.sig });
+    if (mf.permissions.includes('agent.tool') && mf.tools.length) agentTools.set(mf.name, mf.tools.map((x) => ({ ext: mf.name, tool: x.name, description: x.description })));
     for (const c of mf.commands) {
       cmds.push({
         id: `extsb.${mf.name}.${c.id}`,
@@ -155,6 +179,7 @@ export async function syncExtSandbox(o: ExtSyncOpts): Promise<void> {
       });
     }
   }
+  if (agentTools.size) { listenToolCalls(); pushAgentTools(); }
   if (running.size > 0) {
     cmds.push({ id: 'extsb.status', label: tx('esbCmdStatus'), run: () => pushExtNotice(statusText()) });
   }

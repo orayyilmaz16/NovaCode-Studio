@@ -602,6 +602,9 @@ export interface ElectronBridge {
     appendLesson?: (req: { text: string; confirmed: boolean }) => Promise<{ success: boolean; file?: string; error?: 'invalid' | 'empty' | 'too-big' | 'failed' | 'not-confirmed' | 'no-root' }>;
     evalList?: () => Promise<{ success: boolean; error?: string; evals: { name: string; prompt: string; checks: { type: string; command: string }[] }[]; errors: string[] }>;
     evalCheck?: (req: { name: string; confirmedCommands: boolean }) => Promise<{ success: boolean; error?: string; results?: { label: string; status: 'pass' | 'fail' | 'skipped'; detail: string }[] }>;
+    extToolsSet?: (list: { ext: string; tool: string; description: string }[]) => Promise<{ count: number }>;
+    extToolResult?: (id: number, ok: boolean, text: string) => Promise<boolean>;
+    onExtToolCall?: (cb: (req: { id: number; ext: string; tool: string; input: string }) => void) => () => void;
     ideMcpStatus?: () => Promise<{ enabled: boolean; url: string; token: string }>;
     ideMcpSet?: (req: { enabled: boolean; confirmed?: boolean }) => Promise<{ success: boolean; error?: 'invalid' | 'not-confirmed' | 'failed'; enabled?: boolean; url?: string; token?: string }>;
     auditRun?: (req: { confirmed: boolean }) => Promise<{ success: boolean; error?: 'not-confirmed' | 'no-root' | 'no-lock' | 'timeout' | 'failed'; json?: string }>;

@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **314** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **315** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -193,7 +193,7 @@
 		{
 			"id": "t-extensions",
 			"type": "text",
-			"text": "## extensions (7 test)\n\n[[extensions]]\n\n`ext-health-summary` · `ext-search-modes` · `extensions` · `ext-sandbox` · `ext-sandbox-host` · `ext-signature` · +1",
+			"text": "## extensions (8 test)\n\n[[extensions]]\n\n`ext-agent-tools` · `ext-health-summary` · `ext-search-modes` · `extensions` · `ext-sandbox` · `ext-sandbox-host` · +2",
 			"x": 520,
 			"y": 2848,
 			"width": 440,
