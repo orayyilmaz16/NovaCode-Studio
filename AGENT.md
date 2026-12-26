@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: 7. iş yükü G69 (kısmi): ek kökler (roots.cjs, createGuards genişlemesi, onaylı ekleme, .nova-workspace.json). Açık: ağaç/LSP/ajan/test/terminal/birleşik değiştirme yalnız ana klasörde; gerçek arayüzde elle denenmedi. <!-- alan: security-kvkk -->
 - 26.12.2026: 7. iş yükü G64 (kısmi): yapısal arama/değiştirme (struct-search.cjs, prettier ayrıştırıcıları). Açık: yalnız JS/TS; çok deyimli desen yok; prettier __debug iç API; gerçek arayüzde elle denenmedi. <!-- alan: search-palette -->
 - 26.12.2026: 7. iş yükü G50 (kısmi): ajan debug_inspect (salt okunur, onaylı, throwOnSideEffect). Açık: yalnız Node/JS; koşullu kesme noktası/adım yok; gerçek ajanla elle denenmedi. <!-- alan: debugging -->
 - 26.12.2026: 7. iş yükü G14 (kısmi): ağ yok kipi (NO_NET_ENV + uyarılı ağ onayı). Açık: tam yalıtım değil; MCP/eklenti araçları kapsam dışı; gerçek yalıtım kapsayıcı --network none. <!-- alan: devcontainer -->
@@ -165,5 +166,4 @@ Kurallar:
 - 26.12.2026: 7. iş yükü G26 (kısmi): ajan görevi ayrı git worktree'de (agent-worktree.cjs, AgentWorktreePanel; birleştir/geri al/at onaylı). Açık: yarım ağaçlar elle atılır; squash yok; gerçek ajanla elle denenmedi. <!-- alan: agent-board -->
 - 26.12.2026: 7. iş yükü G4 (kısmi): klasör yazma kilidi (run-board.claimWriter, 90 sn bekleme) + bitiş bildirimi (Notification) + pano komut sayısı. Açık: ayrı 'kuyrukta' durumu yok; yeniden başlatmada devam yok; gerçek ajan/bildirimle elle denenmedi. <!-- alan: agent-board -->
 - 26.12.2026: 7. iş yükü G18 (kısmi): yerel anlamsal kod dizini (semindex.cjs, SemIndexPanel, @code, ai:sem*). Açık: otomatik tazeleme yok; sembol/AST yok; gerçek gömme modeliyle elle denenmedi (testler sahte yerel sunucu). <!-- alan: search-palette -->
-- 26.12.2026: 7. iş yükü G35 (kısmi): tarifler (recipes.cjs, RecipePicker, search:recipes); tarif yalnız alan doldurur, uygulama mevcut önizlemede. Açık: satır bazlı (çok satırlı/AST yok); ajan tarifi toplu değişiklik setini kendisi üretmez, sohbete gider; gerçek ajanla elle denenmedi. <!-- alan: search-palette -->
 <!-- durum:end -->

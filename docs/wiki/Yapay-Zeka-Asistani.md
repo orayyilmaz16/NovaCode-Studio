@@ -269,3 +269,6 @@ Ajan kipinde yapay zekâ, bir Node/JS dosyasını en çok 5 kesme noktasıyla ç
 
 ## Yapısal arama ve değiştirme
 Arama panelindeki **Yapısal arama** kodu metne göre değil sözdizimi ağacına göre bulur. Desen olarak bir kod parçası yaz: `$AD` tek bir ifadeyi, `$$$AD` bir listeyi yakalar. Örnek: `console.log($$$ARGS)` her çağrıyı bulur (yorum ya da dize içindekileri değil); `try { $$$B } catch ($E) {}` boş catch bloklarını bulur. Bir değiştirme şablonu ekle (`logger.debug($$$ARGS)`), önizle, eşleşmeleri işaretle ve onayla uygula. Her dosya yeniden ayrıştırılır; sonuç geçersiz kod olacaksa dosya yazılmaz. Yalnız JS/TS; yerel ayrıştırıcı, ağ yok.
+
+## Çalışma alanı klasörleri (çoklu klasör, kısmi)
+**Ayarlar > Güven > Çalışma alanı klasörleri** bölümünden açık klasörünün yanına en çok 8 ek klasör ekleyebilirsin. Aramalar ve Git bu klasörlerde de çalışır, dosyaları açılıp kaydedilebilir; dosya ağacı, dil sunucuları ve yapay zekâ araçları yalnız ana klasörde çalışmaya devam eder. Klasör yalnız klasör seçme penceresinden, okuma/yazma erişimini onayladıktan sonra eklenir ve güvenilir olmalıdır. Ev klasörü, sürücü kökü, başka bir kökü içeren ya da içindeki klasörler reddedilir. Liste `.nova-workspace.json` olarak dışa/içe aktarılabilir (içe aktarma da onay ister).

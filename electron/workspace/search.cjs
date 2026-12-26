@@ -359,7 +359,7 @@ async function applyReplace(root, o, guards) {
   return { success: true, files, lines, skipped, failed };
 }
 
-function register({ getRoot, getSsh }) {
+function register({ getRoot, getSsh, getExtraRoots }) {
   ipcMain.handle('search:files', async () => {
     const root = getRoot();
     return root ? { root, files: await listFiles(root) } : { root: '', files: [] };
@@ -382,7 +382,18 @@ function register({ getRoot, getSsh }) {
         if (opts.regex) return { results: [], truncated: false, error: 'remote-regex' };
         return await ssh.fs.searchText({ query: opts.query, caseSensitive: !!opts.caseSensitive, wholeWord: !!opts.wholeWord, include: opts.include, exclude: opts.exclude, signal: ac.signal });
       }
-      return await searchText(root, { query: opts.query, regex: !!opts.regex, caseSensitive: !!opts.caseSensitive, wholeWord: !!opts.wholeWord, maxResults: 300, include: opts.include, exclude: opts.exclude, signal: ac.signal });
+      const base = { query: opts.query, regex: !!opts.regex, caseSensitive: !!opts.caseSensitive, wholeWord: !!opts.wholeWord, include: opts.include, exclude: opts.exclude, signal: ac.signal };
+      const first = await searchText(root, { ...base, maxResults: 300 });
+      // Çoklu klasör (G69): ek köklerde de aranır; sonuç yolu `<kök adı>/<göreli yol>` (toplam 300 sınırı korunur)
+      const extras = typeof getExtraRoots === 'function' && !first.cancelled ? getExtraRoots() : [];
+      for (const ex of Array.isArray(extras) ? extras : []) {
+        if (ac.signal.aborted || first.results.length >= 300) { first.truncated = first.truncated || first.results.length >= 300; break; }
+        const r2 = await searchText(ex, { ...base, maxResults: 300 - first.results.length });
+        const tag = path.basename(ex);
+        for (const h of r2.results) first.results.push({ ...h, rel: tag + '/' + h.rel });
+        if (r2.truncated) first.truncated = true;
+      }
+      return first;
     } finally {
       if (active.get(id) === ac) active.delete(id);
     }

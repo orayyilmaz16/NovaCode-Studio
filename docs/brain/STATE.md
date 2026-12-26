@@ -77,8 +77,8 @@
 ### Ana süreç ve preload
 | Dosya | Satır |
 |---|---|
-| `electron-main.cjs` | 554 |
-| `electron-preload.cjs` | 572 |
+| `electron-main.cjs` | 557 |
+| `electron-preload.cjs` | 582 |
 | `electron/ai/agent-container.cjs` | 64 |
 | `electron/ai/agent-flow.cjs` | 84 |
 | `electron/ai/agent-guard.cjs` | 182 |
@@ -148,7 +148,8 @@
 | `electron/security/external-url.cjs` | 23 |
 | `electron/security/ipc-guard.cjs` | 44 |
 | `electron/security/netguard.cjs` | 122 |
-| `electron/security/paths.cjs` | 134 |
+| `electron/security/paths.cjs` | 143 |
+| `electron/security/roots.cjs` | 76 |
 | `electron/security/secret-files.cjs` | 5 |
 | `electron/security/secrets.cjs` | 66 |
 | `electron/security/trust.cjs` | 178 |
@@ -165,9 +166,10 @@
 | `electron/workspace/json-index.cjs` | 277 |
 | `electron/workspace/preview.cjs` | 78 |
 | `electron/workspace/recipes.cjs` | 63 |
+| `electron/workspace/roots-ipc.cjs` | 77 |
 | `electron/workspace/search-glob.cjs` | 87 |
 | `electron/workspace/search-rules.cjs` | 7 |
-| `electron/workspace/search.cjs` | 432 |
+| `electron/workspace/search.cjs` | 443 |
 | `electron/workspace/snippets.cjs` | 106 |
 | `electron/workspace/sqlite.cjs` | 232 |
 | `electron/workspace/struct-search.cjs` | 233 |
@@ -184,7 +186,7 @@
 |---|---|
 | `src/App.tsx` | 2006 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 1120 |
+| `src/types.ts` | 1130 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -333,7 +335,7 @@
 | `src/components/SaveAsTemplate.tsx` | 76 |
 | `src/components/SearchPanel.tsx` | 748 |
 | `src/components/SemIndexPanel.tsx` | 38 |
-| `src/components/SettingsPage.tsx` | 1184 |
+| `src/components/SettingsPage.tsx` | 1185 |
 | `src/components/SftpTransfers.tsx` | 128 |
 | `src/components/ShortcutSheet.tsx` | 62 |
 | `src/components/SidebarSection.tsx` | 68 |
@@ -365,6 +367,7 @@
 | `src/components/UsageStatsPanel.tsx` | 26 |
 | `src/components/WhatsNew.tsx` | 93 |
 | `src/components/WindowControls.tsx` | 48 |
+| `src/components/WorkspaceRootsPanel.tsx` | 59 |
 | `src/components/WorkspaceSettingsIo.tsx` | 76 |
 
 ### Servisler
@@ -643,7 +646,7 @@
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 1269 |
 | `src/i18n/uiTextAiChat.ts` | 257 |
-| `src/i18n/uiTextAiPreview.ts` | 728 |
+| `src/i18n/uiTextAiPreview.ts` | 770 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
 | `src/i18n/uiTextComp.ts` | 395 |
@@ -1088,6 +1091,7 @@
 | `scripts/tests/whats-new.test.cjs` | 65 |
 | `scripts/tests/wiki.test.cjs` | 65 |
 | `scripts/tests/workflow-tools.test.cjs` | 77 |
+| `scripts/tests/workspace-roots.test.cjs` | 99 |
 | `scripts/tests/workspace-settings.test.cjs` | 122 |
 | `scripts/tests/zip.test.cjs` | 81 |
 
@@ -1136,6 +1140,7 @@
 | viewer | `viewer:copyPath`, `viewer:copyText`, `viewer:exportCsv` |
 | win | `win:close`, `win:is-maximized`, `win:minimize`, `win:toggle-maximize` |
 | workspace | `workspace:open`, `workspace:pick-wsl`, `workspace:recent`, `workspace:recent-forget`, `workspace:wsl-distros` |
+| ws | `ws:rootAdd`, `ws:rootPick`, `ws:rootRemove`, `ws:roots`, `ws:rootsExport`, `ws:rootsImport`, `ws:rootsImportApply` |
 
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:extToolCall`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
@@ -1425,6 +1430,7 @@
 | [[anlamsal-kod-dizini]] | `docs/brain/details/anlamsal-kod-dizini.md` | Yerel anlamsal kod dizini (G18): Ollama gömme, .nova-cache, @code anması, artımlı güncelleme, KVKK ve sınırlar |
 | [[arama-tarifleri]] | `docs/brain/details/arama-tarifleri.md` | Toplu yeniden düzenleme tarifleri (G35): .nova/recipes, yerleşik tarifler, arama paneli önizleme akışı, ajana devir, güvenlik |
 | [[ci-cd-gecmis]] | `docs/brain/details/ci-cd-gecmis.md` | CI/CD aksiyonunun tarihli geçmişi: denetim düzeltmeleri, PR #66 incelemesi, masaüstü derleme güvenilirliği |
+| [[coklu-klasor]] | `docs/brain/details/coklu-klasor.md` | Çoklu klasör çalışma alanı (G69): ek kök kuralları, yol doğrulamasının kök kümesine genişlemesi, güven, .nova-workspace.json, sınırlar |
 | [[cpu-profil]] | `docs/brain/details/cpu-profil.md` | CPU profil yorumlayıcı: .cpuprofile dosyasından en pahalı işlevler ve kural tabanlı öneriler (7. iş yükü G53) |
 | [[editor-nav-4-tur]] | `docs/brain/details/editor-nav-4-tur.md` | Editör + gezgin dördüncü tur (24.12.2026): değişen dosya gezintisi, sekme grubu kapsamı, süzgeç dışlama, son değişenler, kısayollar, snippet uyarısı, büyük dosya görünümü |
 | [[eklenti-ajan-araclari]] | `docs/brain/details/eklenti-ajan-araclari.md` | Eklenti ajan aracı kaydı (G61): agent.tool izni, contributes.tools, işçi API'si, onay/çıktı/profil kuralları, KVKK |

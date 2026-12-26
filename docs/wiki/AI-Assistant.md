@@ -269,3 +269,6 @@ In agent mode the AI can ask to run a Node/JS file with up to 5 breakpoints (`de
 
 ## Structural search and replace
 In the Search panel, **Structural search** finds code by its syntax tree instead of text. Write a code snippet as the pattern: `$NAME` captures one expression, `$$$NAME` a list. Example: `console.log($$$ARGS)` finds every call (not comments or strings); `try { $$$B } catch ($E) {}` finds empty catch blocks. Add a replacement template (`logger.debug($$$ARGS)`), preview, tick the matches and apply (with confirmation). Each file is re-parsed and not written if the result would be invalid code. JS/TS only; local parser, no network.
+
+## Workspace folders (multi-root, partial)
+Under **Settings > Trust > Workspace folders** you can add up to 8 extra folders next to the open one. Search and Git work in them and their files can be opened and saved; the file tree, language servers and AI tools still work only in the main folder. A folder is added only from the folder picker, after you confirm read/write access, and it must be trusted. The home folder, drive roots and folders containing or inside another root are refused. The list can be exported/imported as `.nova-workspace.json` (imports also need your confirmation).

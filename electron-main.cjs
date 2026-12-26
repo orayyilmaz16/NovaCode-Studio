@@ -59,7 +59,8 @@ require('./electron/security/ipc-guard.cjs').install(ipcMain, { getWindow: () =>
 let workspaceRoot = ''; // açık çalışma klasörü (arama ve yapay zekâ araçları yalnız bunun içinde çalışır)
 
 // Yol doğrulama (gerçek yol/symlink çözümlü): electron/security/paths.cjs, testi scripts/tests/paths.test.cjs
-const guards = createGuards(() => workspaceRoot);
+const wsRoots = require('./electron/security/roots.cjs').create({ dataFile: path.join(app.getPath('userData'), 'workspace-roots.json'), isTrusted: (p) => require('./electron/security/trust.cjs').isTrusted(p) }); // ek kökler (G69)
+const guards = createGuards(() => workspaceRoot, require('fs'), () => wsRoots.list());
 const { withinWorkspace } = guards;
 const insideWorkspace = (p) => guards.insideWorkspace(p, true);
 
@@ -67,7 +68,7 @@ const insideWorkspace = (p) => guards.insideWorkspace(p, true);
 const fsIpc = require('./electron/workspace/fs-ipc.cjs').create({
   getMainWindow: () => mainWindow,
   getRoot: () => workspaceRoot,
-  setRoot: (root) => { workspaceRoot = root; },
+  setRoot: (root) => { workspaceRoot = root; wsRoots.setPrimary(root); },
   guards,
   localHistory,
   previewStore,
@@ -278,7 +279,7 @@ const ssh = require('./electron/remote/ssh.cjs').create({
   languageFromExt: fsIpc.languageFromExt,
   fromMain,
   fromAgent: (e) => !!agentMod && agentMod.fromAgent(e),
-  onWorkspaceOpened: () => { fsIpc.stopFileWatcher(); workspaceRoot = ''; }
+  onWorkspaceOpened: () => { fsIpc.stopFileWatcher(); workspaceRoot = ''; wsRoots.setPrimary(''); }
 });
 
 // Çıkış menüsü/düğmesi de kaydedilmemiş değişiklik denetiminden geçer (pencere kapatma yolu); pencere yoksa doğrudan çıkılır.
@@ -343,7 +344,8 @@ async function runGitCommand(args, cwd, { auth = false, raw = false, timeout = 1
     return { success: false, stdout: '', stderr: 'Geçersiz depo yolu.' };
   }
   // Güvenilmeyen klasörde (kısıtlı mod) yalnız okuma komutları çalışır; hook/filtre/harici fark kapalıdır (electron/security/trust.cjs).
-  const gate = trustModule.gateGit(args, workspaceRoot || cwd, trustModule.isTrusted(workspaceRoot));
+  const owner = wsRoots.ownerOf(cwd) || workspaceRoot; // çok kökte güven, git'in çalıştığı klasörün KENDİ köküne göre (G69)
+  const gate = trustModule.gateGit(args, owner || cwd, trustModule.isTrusted(owner));
   if (!gate.allow) return { success: false, stdout: '', stderr: gate.error };
   args = gate.args;
   // GIT_TERMINAL_PROMPT=0: kimlik sorusunda sonsuza dek beklemek yerine hata ver.
@@ -412,7 +414,8 @@ ptyModule.register({ getWindow: () => mainWindow, isValidPath: withinWorkspace, 
 ssh.register();
 
 // Arama (Ctrl+P / Ctrl+Shift+F)
-require('./electron/workspace/search.cjs').register({ getRoot: () => workspaceRoot, getSsh: () => ssh });
+require('./electron/workspace/search.cjs').register({ getRoot: () => workspaceRoot, getSsh: () => ssh, getExtraRoots: () => wsRoots.list() });
+require('./electron/workspace/roots-ipc.cjs').register({ ipcMain, dialog: require('electron').dialog, getWindow: () => mainWindow, getRoot: () => workspaceRoot, roots: wsRoots, trust: trustModule });
 
 // Kullanıcı snippet'leri (F-06): çalışma klasörü .nova/snippets.json + genel dosya (userData)
 require('./electron/workspace/snippets.cjs').register({ getRoot: () => workspaceRoot, userDataDir: app.getPath('userData'), isInside: insideWorkspace, fromMain });

@@ -825,6 +825,16 @@ export interface ElectronBridge {
     transferList: () => Promise<{ success: boolean; items?: SshTransfer[] }>;
     onEvent: (cb: (ev: SshEvent) => void) => () => void;
   };
+  /** Çoklu klasör çalışma alanı (G69). */
+  workspaceRoots?: {
+    list: () => Promise<{ primary: string; extras: { path: string; name: string; trusted: boolean }[] }>;
+    pick: () => Promise<{ ok: boolean; error?: string; path?: string; name?: string; trusted?: boolean }>;
+    add: (req: { confirmed: boolean; trust?: boolean }) => Promise<{ ok: boolean; error?: string; reason?: string; path?: string }>;
+    remove: (req: { path: string }) => Promise<{ ok: boolean; reason?: string }>;
+    exportFile: () => Promise<{ ok: boolean; error?: string; count?: number }>;
+    importFile: () => Promise<{ ok: boolean; error?: string; folders?: { path: string; ok: boolean; reason: string; trusted: boolean }[] }>;
+    importApply: (req: { confirmed: boolean; trust?: boolean }) => Promise<{ ok: boolean; error?: string; added?: number; failed?: string[] }>;
+  };
   trust?: {
     status: () => Promise<{ root: string; trusted: boolean }>;
     grant: () => Promise<{ success: boolean; trusted: boolean }>;

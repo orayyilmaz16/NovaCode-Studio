@@ -51,6 +51,7 @@ import { IdeMcpPanel } from './IdeMcpPanel';
 import { SemIndexPanel } from './SemIndexPanel';
 import { AgentWorktreePanel } from './AgentWorktreePanel';
 import { NextEditPanel } from './NextEditPanel';
+import { WorkspaceRootsPanel } from './WorkspaceRootsPanel';
 import { AgentContainerPanel } from './AgentContainerPanel';
 import { UsageStatsPanel } from './UsageStatsPanel';
 import { analyzeCrash } from '../services/crashAsk';
@@ -1170,7 +1171,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
                 {current.id === 'ai' && <><OllamaManager /><LibraryPanel /><SemIndexPanel /><AgentWorktreePanel /><NextEditPanel /><AgentContainerPanel /><EvalPanel /><DepAuditPanel /><IdeMcpPanel /><UsageStatsPanel /></>}
                 {current.id === 'extensions' && <ExtensionsSettings onOpenStore={onOpenExtensions} />}
                 {current.id === 'mcp' && <McpSettings />}
-                {current.id === 'trust' && <TrustSettings />}
+                {current.id === 'trust' && <><TrustSettings /><WorkspaceRootsPanel /></>}
                 {current.id === 'shortcuts' && <Shortcuts />}
                 {current.id === 'about' && <About />}
               </section>
