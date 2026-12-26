@@ -4,7 +4,7 @@ purpose: Dev Container desteği: yapılandırma üretme ve terminali güvenli ka
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, terminal, remote-ssh, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, i18n]
 watches: [electron/ai/agent-container.cjs, src/components/AgentContainerPanel.tsx, src/services/devContainer.ts, src/services/useDevContainer.ts, src/i18n/uiTextDevContainer.ts]
-enforcedBy: [scripts/tests/agent-container.test.cjs, scripts/tests/devcontainer.test.cjs]
+enforcedBy: [scripts/tests/agent-nonet.test.cjs, scripts/tests/agent-container.test.cjs, scripts/tests/devcontainer.test.cjs]
 triggers: ["devcontainer", "dev container", "kapsayıcı", "docker", "container"]
 type: aksiyon
 ---
@@ -36,10 +36,10 @@ Yerel dosya + yerel Docker. İmaj ilk kullanımda kayıt defterinden (Docker Hub
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[terminal]] · [[remote-ssh]] · [[i18n]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
-- **Denetleyen testler:** `agent-container.test.cjs`, `devcontainer.test.cjs`
+- **Denetleyen testler:** `agent-nonet.test.cjs`, `agent-container.test.cjs`, `devcontainer.test.cjs`
 - **İzlediği kod:** `electron/ai/agent-container.cjs`, `src/components/AgentContainerPanel.tsx`, `src/services/devContainer.ts`, `src/services/useDevContainer.ts`, `src/i18n/uiTextDevContainer.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[docs/brain/actions/ai-assistant|ai-assistant]] (kod ×1) · [[i18n]] (kod ×1)
-- **Açık işler:** [[20261226-164825-is-yuku-7-dilim-70-ef63|26.12.2026 · is-yuku-7-dilim-70]]: yol eşlemesi yok; zaman aşımı kapsayıcı içi süreci öldürmez; worktree ajanları kullanmaz.
+- **Açık işler:** [[20261226-165713-is-yuku-7-dilim-71-a14a|26.12.2026 · is-yuku-7-dilim-71]]: tam yalıtım değil; MCP/eklenti araçları kapsam dışı; gerçek yalıtım kapsayıcı --network n… · [[20261226-164825-is-yuku-7-dilim-70-ef63|26.12.2026 · is-yuku-7-dilim-70]]: yol eşlemesi yok; zaman aşımı kapsayıcı içi süreci öldürmez; worktree ajanları kullanmaz.
 - **İlgili kararlar (tahmini):** [[DECISIONS#26.12.2026 — Ajan komutları geliştirme kapsayıcısında (G75) docker exec, onaylı başlatma, ayrıcalıksız (yeni bağımlılık yok)|26.12.2026 — Ajan komutları geliştirme kapsayıcısında (…]] · [[karar-2026-12#21.12.2026 — Dev Container Dockerfile desteği ve isteğe bağlı ajan geçmişi (kurucu onayıyla)|21.12.2026 — Dev Container Dockerfile desteği ve isteğe…]] · [[karar-2026-12#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev Contain…]] · [[karar-2026-12#04.12.2026 — `motion-press` kapsayıcılarda yasak|04.12.2026 — `motion-press` kapsayıcılarda yasak]] · [[karar-2026-11#27.11.2026 (Docker boru hattı)|27.11.2026 (Docker boru hattı)]]
 - **Son sürümler (tahmini):** [[v1.31.1]] · [[v1.31.0]] · [[v1.30.2]]
 - **Harita:** [[MAP]]
@@ -67,4 +67,9 @@ Docker 29.10.2'de, uygulamanın ürettiği komutla (`generateDevContainer` → `
 - Ajanın `run_command` çağrıları `docker exec -w /workspace <ad> sh -c <komut>` ile (kabuksuz, argüman dizisi) kapsayıcıda koşar; onay kartı özeti `[kapsayıcı]` der. Dosya araçları ana makinede kalır (bağlı klasör). Kapsayıcı yalnız ana klasör için geçerli: ayrı worktree'deki ajan (G26) ve alt görevler kullanmaz; kapsayıcı kapanmışsa ana makineye düşülür (panel durumu gösterir). Uygulama kapanırken kapsayıcı silinir.
 - "Ağı kapat" = `--network none` (G14'ün sağlam kolu: kapsayıcıda gerçek ağ yalıtımı).
 - Sınırlar: yol eşlemesi yok (komutlar ana makine mutlak yollarını görmez); zaman aşımında istemci süreci öldürülür, kapsayıcı içindeki süreç durdurulana/kapsayıcı silinene kadar sürebilir; compose yok; Windows/Linux Docker. **Gerçek Docker doğrulaması (26.12.2026):** `alpine:3` ile başlatma, bağlı klasöre yazma, `NoNewPrivs: 1`, Docker soketi yok doğrulandı (`agent-container.test.cjs`, Docker yoksa o kısım atlanır).
+
+## Ağ yok kipi (G14, kısmi; dürüst sınır)
+- Ayarlar > Yapay zekâ > "Ağ yok kipi (kısmi)" (`nova.agentNoNet`, varsayılan kapalı; istek alanı `noNet`, yalnız `=== true` kabul, alt görevlere miras). Açıkken ajanın `run_command` ortamına `NO_NET_ENV` (agent-guard.cjs) konur: HTTP(S)/ALL_PROXY → `127.0.0.1:9` (kimsenin dinlemediği port), npm/yarn çevrimdışı, `PIP_NO_INDEX`, `CARGO_NET_OFFLINE`, `GOPROXY=off`, `HF_HUB_OFFLINE`, `GIT_ALLOW_PROTOCOL=file`. Kapsayıcıda `docker exec -e` ile aynıları gider. Modele sistem notu düşer.
+- **Ağ komutları** (`classifyCommand` düzeyi `network`: curl/wget/ssh, git push/pull/fetch/clone, npm install vb.) otonom modda bile her seferinde onaya düşer (bu zaten böyleydi); bu kipte onay özeti `[ağ yok kipi: tam yalıtım değildir]` önekini taşır.
+- **TAM YALITIM DEĞİLDİR:** değişkenlere uymayan program (doğrudan soket, `--noproxy`, kendi DNS'i) ağa çıkabilir; MCP/eklenti araçları bu kısıttan etkilenmez. Gerçek yalıtım için kapsayıcıyı "ağı kapat" (`--network none`) ile başlat. Arayüz metni bunu açıkça yazar. Test: `scripts/tests/agent-nonet.test.cjs` (gerçek komutta değişkenler görünür).
 

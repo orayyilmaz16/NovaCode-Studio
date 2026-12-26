@@ -226,6 +226,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
       const root = runRoot;
       const agent = req.mode === 'agent' && !!root;
       let system = buildSystem({ root, lang: req.lang, agent, project: (agent || req.useProject ? loadProjectInstructions(root) : '') + projMem.loadUserMemory(), extra: cleanPersona(req.persona) + cleanInstructions(req.instructions), thinking: req.thinking, autonomy: req.autonomy });
+      if (agent && req.noNet === true) system += '\n\nAğ yok kipi açık: komutların ortamında ağ kısıtlı (proxy/çevrimdışı bayrakları). İndirme/ağ gerektiren komutlar başarısız olabilir; bunları denemek yerine yerel çözüm seç ya da kullanıcıya söyle.';
 
       // Harici sağlayıcı: ilk kullanımda açık rıza (+ özel adreste anahtar gönderimi onayı); sonra bağlam metni gizli kalıplardan temizlenir
       const remote = !isLoopback(cfg.base);
@@ -261,6 +262,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
       const ctx = {
         root,
         autoApproveEdits: !!req.autoApproveEdits,
+        noNet: req.noNet === true, // ağ yok kipi (G14): kısmi ortam kısıtları + ağ komutları her seferinde onaylı
         cache: flow.createToolCache((p) => fs.statSync(p)),
         profile: guard.normalizeProfile(req.profile),
         autoSafeCommands: !!req.autoSafeCommands && !(req.profile && req.profile.mode === 'folder'),
@@ -310,7 +312,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
             const id = 'sub-' + require('crypto').randomBytes(4).toString('hex');
             let text = '';
             const sink = { approve, onEvent: (ev) => { if (ev && ev.type === 'text' && typeof ev.text === 'string') text = (text + ev.text).slice(-6000); } };
-            const base = { runId: id, mode: 'agent', model: req.model, thinking: req.thinking, maxTokens: req.maxTokens, lang: req.lang, label: '↳ ' + t.title, profile: req.profile, autoApproveEdits: req.autoApproveEdits, autoSafeCommands: req.autoSafeCommands, allowCommands: req.allowCommands, maxSteps: 15, persona: req.persona, instructions: req.instructions, messages: [{ role: 'user', text: t.instruction }] };
+            const base = { runId: id, mode: 'agent', model: req.model, thinking: req.thinking, maxTokens: req.maxTokens, lang: req.lang, label: '↳ ' + t.title, profile: req.profile, noNet: req.noNet === true, autoApproveEdits: req.autoApproveEdits, autoSafeCommands: req.autoSafeCommands, allowCommands: req.allowCommands, maxSteps: 15, persona: req.persona, instructions: req.instructions, messages: [{ role: 'user', text: t.instruction }] };
             subIds.add(id);
             let r = await handleRun(null, { ...base, worktree: !!awt }, sink);
             if (!r.success && r.error === 'worktree') r = await handleRun(null, base, sink); // git deposu değilse ortak klasörde, klasör kilidiyle sırayla

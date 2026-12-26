@@ -260,3 +260,6 @@ Ajan görevleri sen çalışırken arka planda sürer; Ajanlar penceresi onları
 
 ## Ajan komutları geliştirme kapsayıcısında
 **Ayarlar > Yapay zekâ > Ajan komutları geliştirme kapsayıcısında** bölümünden yerel bir Docker kapsayıcısı başlat (`.devcontainer/devcontainer.json` kaynaklı; tam `docker run` komutunu görüp onaylarsın). Ajanın çalıştırdığı komutlar bundan sonra yalnız klasörünün bağlı olduğu kapsayıcıda koşar (ayrıcalık, Docker soketi, ana makine ağı yok); dosya araçları klasörde çalışmaya devam eder. **Ağı kapat** seçeneği `--network none` ile başlatır. Ayrı çalışma ağacındaki ajanlar kapsayıcıyı kullanmaz. Durdurunca ya da uygulamadan çıkınca kapsayıcı silinir.
+
+## Ağ yok kipi (kısmi)
+**Ayarlar > Yapay zekâ > Ağ yok kipi** (varsayılan kapalı) ajan komutlarına proxy ve çevrimdışı ortam değişkenleri (npm, pip, cargo, go, git) koyar ve ağ komutlarını uyarıyla onaya düşürür. **Tam yalıtım değildir**: bu değişkenlere uymayan bir program yine ağa çıkabilir. Gerçek yalıtım için geliştirme kapsayıcısını "ağı kapat" ile başlat.

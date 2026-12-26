@@ -81,6 +81,16 @@ function classifyCommand(cmd) {
   for (const s of segments(text)) { const r = classifySegment(s); up(r.level); for (const w of r.reasons) if (!reasons.includes(w)) reasons.push(w); }
   return { level, reasons: reasons.slice(0, 6) };
 }
+/**
+ * "Ağ yok" kipi (G14): ajan komutlarının ortamına konan KISMİ kısıtlar. UYARI: tam yalıtım DEĞİLDİR; bu değişkenleri saymayan bir program (doğrudan soket, curl --noproxy vb.)
+ * ağa çıkabilir. Gerçek yalıtım için kapsayıcıyı `--network none` ile başlat (G75). Ağ komutları (classifyCommand 'network') bu kipte de her seferinde onaya düşer.
+ */
+const NO_NET_ENV = Object.freeze({
+  HTTP_PROXY: 'http://127.0.0.1:9', HTTPS_PROXY: 'http://127.0.0.1:9', ALL_PROXY: 'http://127.0.0.1:9',
+  http_proxy: 'http://127.0.0.1:9', https_proxy: 'http://127.0.0.1:9', all_proxy: 'http://127.0.0.1:9', NO_PROXY: '', no_proxy: '',
+  npm_config_offline: 'true', npm_config_audit: 'false', npm_config_fund: 'false', YARN_ENABLE_NETWORK: '0', PIP_NO_INDEX: '1', PIP_DISABLE_PIP_VERSION_CHECK: '1',
+  CARGO_NET_OFFLINE: 'true', GOPROXY: 'off', GOFLAGS: '-mod=mod', HF_HUB_OFFLINE: '1', GIT_ALLOW_PROTOCOL: 'file', NOVA_AI_NO_NET: '1',
+});
 /** Otonom/tam modda bile onay isteyen düzeyler. */
 const alwaysAsk = (level) => rank(level) >= rank('network');
 
@@ -169,4 +179,4 @@ function logToMarkdown(entries, title) {
   return `# ${clip(title || 'Ajan eylem günlüğü', 80)}\n\n| # | Araç | Hedef | Risk | Sonuç | Süre |\n|---|---|---|---|---|---|\n${rows.join('\n')}\n`;
 }
 
-module.exports = { secretKinds, classifyCommand, alwaysAsk, normalizeProfile, checkProfile, createFailureTracker, createActionLog, logToMarkdown, LEVELS, PROFILE_MODES, TEST_FILE };
+module.exports = { NO_NET_ENV, secretKinds, classifyCommand, alwaysAsk, normalizeProfile, checkProfile, createFailureTracker, createActionLog, logToMarkdown, LEVELS, PROFILE_MODES, TEST_FILE };

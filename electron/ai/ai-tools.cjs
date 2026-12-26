@@ -252,7 +252,7 @@ async function runToolRaw(name, input, ctx) {
       let safe = !!ctx.autoSafeCommands && !ctx.riskyTouched && isSafeCommand(cmd) && !guard.alwaysAsk(risk.level) && !secretInCmd;
       // Güvenilmeyen klasörde onaysız çalıştırma yok: önce klasör güveni istenir (tek sefer; ret = her komut onay ister)
       if (safe && ctx.trusted === false) safe = ctx.requestTrust ? await ctx.requestTrust() : false;
-      const ok = safe || (await approve({ tool: name, risk: secretInCmd ? 'secret' : risk.level, riskReasons: risk.reasons, summary: (ctx.container ? '[kapsayıcı] ' : '') + (secretInCmd ? '⚠ gizli bilgi izi · ' : '') + (ctx.riskyTouched && ctx.autoSafeCommands ? 'Komut çalıştır (derlemeyi etkileyen dosya değişti)' : 'Komut çalıştır'), preview: cmd }));
+      const ok = safe || (await approve({ tool: name, risk: secretInCmd ? 'secret' : risk.level, riskReasons: risk.reasons, summary: (ctx.container ? '[kapsayıcı] ' : '') + (ctx.noNet && risk.level === 'network' ? '[ağ yok kipi: tam yalıtım değildir] ' : '') + (secretInCmd ? '⚠ gizli bilgi izi · ' : '') + (ctx.riskyTouched && ctx.autoSafeCommands ? 'Komut çalıştır (derlemeyi etkileyen dosya değişti)' : 'Komut çalıştır'), preview: cmd }));
       if (!ok) return 'Kullanıcı reddetti.';
       return await new Promise((resolve) => {
         const done = (err, stdout, stderr) => {
@@ -263,8 +263,8 @@ async function runToolRaw(name, input, ctx) {
         const opts = { timeout: safe || isSafeCommand(cmd) ? 180000 : 60000, maxBuffer: 1024 * 1024, windowsHide: true, detached: process.platform !== 'win32' };
         // Geliştirme kapsayıcısı (G75): komut ana makinede değil, bağlı kapsayıcıda (docker exec, kabuksuz) koşar; dosya araçları ana makinede kalır
         const child = ctx.container && /^[a-zA-Z0-9_.-]{1,64}$/.test(String(ctx.container.name))
-          ? execFile('docker', require('./agent-container.cjs').execArgs(ctx.container.name, cmd), opts, done)
-          : exec(cmd, { ...opts, cwd: root, env: { ...process.env, NOVA_AI_AGENT: '1' } }, done);
+          ? execFile('docker', require('./agent-container.cjs').execArgs(ctx.container.name, cmd, ctx.noNet ? guard.NO_NET_ENV : null), opts, done)
+          : exec(cmd, { ...opts, cwd: root, env: { ...process.env, NOVA_AI_AGENT: '1', ...(ctx.noNet ? guard.NO_NET_ENV : {}) } }, done);
         if (ctx.procs) ctx.procs.add(child);
       });
     }

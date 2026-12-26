@@ -482,6 +482,8 @@ export interface AiRunRequest {
   worktree?: boolean;
   /** Alt görev devri (G27): 0/yok = kapalı, 1–4 = eşzamanlı alt ajan sınırı. */
   delegateMax?: number;
+  /** Ağ yok kipi (G14): komut ortamında kısmi ağ kısıtı; tam yalıtım değildir. */
+  noNet?: boolean;
   provider: AiProvider;
   model: string;
   maxTokens?: number;
