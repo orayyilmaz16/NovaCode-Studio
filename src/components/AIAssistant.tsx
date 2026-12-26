@@ -1,5 +1,6 @@
 import { PlanApproval } from './PlanApproval';
 import { announce } from '../services/announcer';
+import { canKeyAllow, clipSummary, firstPending, keyDecision } from '../services/aiLive';
 import { SpeakMsg } from './SpeakMsg';
 import { branchAt, editFromMessage, relatedBranches } from '../services/chatBranch';
 import { BranchBar } from './BranchBar';
@@ -449,6 +450,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         const auto = (ev.tool === 'mcp' && !!ev.server && !!ev.mcpTool && !ev.destructive && !ev.tainted && sessionAllowHas(sessionId, ev.server, ev.mcpTool))
           || (EDIT_TOOLS.has(ev.tool) && !ev.risk && !ev.tainted && sessionAllowHas(sessionId, NOVA, ev.tool)); // gizli bilgi izi/risk varsa oturum izni geçmez
         if (auto && runRef.current) void api?.approve(runRef.current.runId, ev.id, true);
+        else announce(t('aiLiveApproval').replace('{summary}', clipSummary(String(ev.summary ?? ''))), 'assertive');
         patchMsg(sessionId, msgId, (m) => ({ ...m, approvals: [...(m.approvals ?? []), { id: ev.id, tool: ev.tool, summary: ev.summary, preview: ev.preview, server: ev.server, mcpTool: ev.mcpTool, destructive: ev.destructive, risk: typeof ev.risk === 'string' ? ev.risk.slice(0, 20) : undefined, riskReasons: Array.isArray(ev.riskReasons) ? ev.riskReasons.slice(0, 6).map((x) => String(x).slice(0, 40)) : undefined, ...(ev.tool === 'edit_lines' || ev.tool === 'replace_in_file' ? { ops: sanitizeOps(ev.ops), total: Number.isInteger(ev.total) ? ev.total : undefined } : {}), ...(auto ? { decided: 'allow' as const, auto: true } : {}) }] }));
       }
       else if (ev.type === 'error') {
@@ -458,6 +460,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
         runRef.current = null;
         setBusy(false);
       } else if (ev.type === 'done') {
+        announce(t('aiLiveDone'));
         if (runT0.current) { trackRun(Date.now() - runT0.current, ev.usage?.in ?? 0, ev.usage?.out ?? 0); runT0.current = 0; }
         if (Array.isArray(ev.changed)) setAgentTouched(ev.changed); // gezginde rozet (G65)
         patchMsg(sessionId, msgId, (m) => ({ ...m, streaming: false, usage: ev.usage && (ev.usage.in || ev.usage.out) ? ev.usage : undefined }));
@@ -923,7 +926,10 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
   return (
     <div
       className={`@container flex flex-col h-full min-h-0 min-w-0 overflow-hidden text-zinc-300 ${llm ? 'ai-llm' : 'bg-nv-side'}`}
-      onKeyDown={(e) => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'f' && session?.messages.length) { e.preventDefault(); setFindOpen(true); } }}
+      onKeyDown={(e) => {
+        const kd = keyDecision(e); const pend = kd && session ? firstPending(session.messages) : null;
+        if (kd && pend) { e.preventDefault(); if (kd === 'deny') decide(pend.msgId, pend.approval.id, false); else if (canKeyAllow(pend.approval)) decide(pend.msgId, pend.approval.id, true); else announce(t('aiLiveNeedClick')); return; }
+        if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'f' && session?.messages.length) { e.preventDefault(); setFindOpen(true); } }}
       {...(llm ? { 'data-w': prefs.width, 'data-fs': prefs.size, 'data-dn': prefs.density, 'data-bub': prefs.bubbles, style: accentStyle(prefs.accent) } : {})}
     >
       {/* Başlık: sohbet seçici + eylemler (sohbet görünümünde ortalanmış sütunda) */}
@@ -1057,14 +1063,14 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
                       </div>
                     ) : (
                       <div className="mt-2 flex flex-wrap gap-1.5">
-                        <button className="min-h-6 px-3 rounded bg-emerald-600 hover:bg-emerald-500 text-white" onClick={() => decide(m.id, a.id, true)}>{t('aiApprove')}</button>
+                        <button className="min-h-6 px-3 rounded bg-emerald-600 hover:bg-emerald-500 text-white" aria-keyshortcuts={canKeyAllow(a) ? 'Alt+Y' : undefined} onClick={() => decide(m.id, a.id, true)}>{t('aiApprove')}</button>
                         {EDIT_TOOLS.has(a.tool) && !a.risk && (
                           <button className="min-h-6 px-3 rounded bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-100 text-start" onClick={() => decideSession(m.id, a)}>{t('aiApproveSessionEdit')}</button>
                         )}
                         {a.tool === 'mcp' && a.server && a.mcpTool && !a.destructive && (
                           <button className="min-h-6 px-3 rounded bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-100 text-start" title={t('aiApproveSessionTip')} onClick={() => decideSession(m.id, a)}>{t('aiApproveSession')}</button>
                         )}
-                        <button className="min-h-6 px-3 rounded bg-zinc-700 hover:bg-zinc-600" onClick={() => decide(m.id, a.id, false)}>{t('aiDeny')}</button>
+                        <button className="min-h-6 px-3 rounded bg-zinc-700 hover:bg-zinc-600" aria-keyshortcuts="Alt+N" onClick={() => decide(m.id, a.id, false)}>{t('aiDeny')}</button>
                         {EDIT_TOOLS.has(a.tool) && <button className="min-h-6 px-3 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300" data-deny-why onClick={() => { setDenyFor(a.id); setDenyText(''); }}>{t('aiDenyWhy')}</button>}
                       </div>
                     )}

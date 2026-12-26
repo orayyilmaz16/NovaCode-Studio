@@ -1205,6 +1205,15 @@ export const AI_TEXT = {
   cmdAiGroup: {
     tr: "Yapay zekâ", en: "AI", de: "KI", ru: "ИИ", ar: "الذكاء الاصطناعي", es: "IA", fr: "IA", az: "Süni intellekt",
   },
+  aiLiveApproval: {
+    tr: "Onay bekliyor: {summary}. Onay için Alt+Y, ret için Alt+N.", en: "Approval needed: {summary}. Alt+Y to approve, Alt+N to deny.", de: "Freigabe nötig: {summary}. Alt+Y zum Freigeben, Alt+N zum Ablehnen.", ru: "Требуется подтверждение: {summary}. Alt+Y — разрешить, Alt+N — отклонить.", ar: "مطلوب موافقة: {summary}. Alt+Y للموافقة وAlt+N للرفض.", es: "Se necesita aprobación: {summary}. Alt+Y para aprobar, Alt+N para rechazar.", fr: "Approbation requise : {summary}. Alt+Y pour approuver, Alt+N pour refuser.", az: "Təsdiq lazımdır: {summary}. Təsdiq üçün Alt+Y, rədd üçün Alt+N.",
+  },
+  aiLiveDone: {
+    tr: "Yanıt tamamlandı.", en: "Response finished.", de: "Antwort abgeschlossen.", ru: "Ответ завершён.", ar: "اكتمل الرد.", es: "Respuesta terminada.", fr: "Réponse terminée.", az: "Cavab tamamlandı.",
+  },
+  aiLiveNeedClick: {
+    tr: "Bu eylem riskli ya da komut içeriyor; düğmeyle onayla. Ret için Alt+N.", en: "This action is risky or runs a command; use the button to approve. Alt+N to deny.", de: "Diese Aktion ist riskant oder führt einen Befehl aus; mit der Schaltfläche freigeben. Alt+N zum Ablehnen.", ru: "Действие рискованное или запускает команду; подтвердите кнопкой. Alt+N — отклонить.", ar: "هذا الإجراء محفوف بالمخاطر أو ينفذ أمرًا؛ استخدم الزر للموافقة. Alt+N للرفض.", es: "Esta acción es arriesgada o ejecuta un comando; aprueba con el botón. Alt+N para rechazar.", fr: "Cette action est risquée ou lance une commande ; approuvez avec le bouton. Alt+N pour refuser.", az: "Bu əməliyyat risklidir və ya əmr icra edir; düymə ilə təsdiqlə. Rədd üçün Alt+N.",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;
