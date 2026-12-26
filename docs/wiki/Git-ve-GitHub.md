@@ -110,3 +110,6 @@ Yerel değişiklik ve kurulu yerel model varken Git panelinde "Değişiklikleri 
 
 ## Commit bölme önerisi
 3 ya da daha çok değişen dosya ve yerel model varken Git panelinde "Commit bölme önerisi" çıkar. Yerel modele yalnız dosya yolları gider (içerik değil; gizli dosyalar hariç). Önerilen her grup dosyalarıyla görünür; "Bu grubu sahnele" yalnız o grubu sahneler (sahnedeki diğer dosyaları çıkarmadan önce sorar) ve commit mesajını doldurur. Senin yerine commit atılmaz.
+
+## Ajanın değişikliklerini incele
+Ajan bir turda dosya değiştirdiyse Git panelindeki kod inceleme bölümünde "Ajanın değişikliklerini incele" çıkar. Yalnız ajanın dokunduğu dosyaları aynı salt okunur yerel model incelemesiyle gözden geçirir; bulguyu "Düzelt" ile ajana geri verebilirsin. Kendiliğinden başlamaz.

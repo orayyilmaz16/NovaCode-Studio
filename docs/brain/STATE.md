@@ -207,7 +207,7 @@
 | `src/components/ChatSessions.tsx` | 357 |
 | `src/components/ChipSlider.tsx` | 58 |
 | `src/components/CodeAskCard.tsx` | 60 |
-| `src/components/CodeReviewPanel.tsx` | 37 |
+| `src/components/CodeReviewPanel.tsx` | 41 |
 | `src/components/CollabPeerList.tsx` | 97 |
 | `src/components/CommandPalette.tsx` | 216 |
 | `src/components/CommitHistoryMenu.tsx` | 334 |
@@ -389,7 +389,7 @@
 | `src/services/chatTransfer.ts` | 43 |
 | `src/services/chatUsage.ts` | 23 |
 | `src/services/codeAsk.ts` | 38 |
-| `src/services/codeReview.ts` | 63 |
+| `src/services/codeReview.ts` | 71 |
 | `src/services/collabPeers.ts` | 64 |
 | `src/services/collabPresence.ts` | 45 |
 | `src/services/collabRoom.ts` | 170 |
@@ -629,7 +629,7 @@
 | `src/i18n/uiTextCustom.ts` | 134 |
 | `src/i18n/uiTextDataTools.ts` | 65 |
 | `src/i18n/uiTextDb.ts` | 59 |
-| `src/i18n/uiTextDev.ts` | 718 |
+| `src/i18n/uiTextDev.ts` | 724 |
 | `src/i18n/uiTextDevContainer.ts` | 62 |
 | `src/i18n/uiTextEdExplorer.ts` | 150 |
 | `src/i18n/uiTextEdNav.ts` | 104 |
@@ -792,7 +792,7 @@
 | `scripts/tests/chat-usage.test.cjs` | 25 |
 | `scripts/tests/check-links.test.cjs` | 100 |
 | `scripts/tests/code-ask.test.cjs` | 48 |
-| `scripts/tests/code-review.test.cjs` | 48 |
+| `scripts/tests/code-review.test.cjs` | 69 |
 | `scripts/tests/collab-invite.test.cjs` | 65 |
 | `scripts/tests/collab-peers.test.cjs` | 65 |
 | `scripts/tests/command-file.test.cjs` | 90 |
@@ -1103,7 +1103,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1960 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1962 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 158 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
