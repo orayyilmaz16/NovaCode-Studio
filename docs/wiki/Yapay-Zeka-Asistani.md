@@ -221,3 +221,6 @@ Sohbet ya da ajan oturumunda hata olduysa sohbetin üstünde "Bu oturumdan ders 
 
 ## Referans kitaplık
 Ayarlar > Yapay zekâ > Referans kitaplık'tan kendi belge klasörünü seç (md, txt, html). Sohbet iletinde `@library` yazarsan iletin bu dosyalarda anahtar sözcükle aranır ve en ilgili parçalar yerel modele eklenir. İnternetten bir şey indirilmez, dizin yalnız bellekte durur, diske yalnız klasör yolu yazılır.
+
+## Sembol bağlamı: @refs
+Sohbet iletinde `@refs` yazarsan imlecinin (ya da seçimin) altındaki adın nerede tanımlandığı, hangi dosyaların içe aktardığı ve nerelerde kullanıldığı bağlama eklenir. Dil sunucusu değil, çalışma alanında metin aramasıdır; sırlar maskelenir, yalnız yerel modele gider.

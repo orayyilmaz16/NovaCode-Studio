@@ -2,14 +2,14 @@
 // İçerik gönderim anında yerelde toplanır, sır maskesinden geçer, kısaltılır; yalnız kullanıcının seçtiği yerel modele gider. Test: context-mentions.test.cjs
 import { redactText } from './secretMask';
 
-export type CtxId = 'diff' | 'errors' | 'selection' | 'library';
-export const CTX_IDS: readonly CtxId[] = ['diff', 'errors', 'selection', 'library'];
+export type CtxId = 'diff' | 'errors' | 'selection' | 'library' | 'refs';
+export const CTX_IDS: readonly CtxId[] = ['diff', 'errors', 'selection', 'library', 'refs'];
 export const CTX_CAP = 6000;
 
 /** Metindeki bilinen bağlam anmaları (sıra korunur, tekrarsız). Yalnız tam sözcük: "@diffusion" sayılmaz. */
 export function findCtxMentions(text: string): CtxId[] {
   const out: CtxId[] = [];
-  for (const m of text.matchAll(/(?:^|\s)@(diff|errors|selection|library)(?=$|[\s.,;:!?)\]])/g)) {
+  for (const m of text.matchAll(/(?:^|\s)@(diff|errors|selection|library|refs)(?=$|[\s.,;:!?)\]])/g)) {
     const id = m[1] as CtxId;
     if (!out.includes(id)) out.push(id);
   }

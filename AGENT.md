@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: 7. iş yükü dilim 55: G19 sembol bağlamı @refs (kısmi). Açık: çağırdıkları (callees) yok; metin tabanlı (LSP doğruluğu yok); ad çakışmasında ayrım yok. <!-- alan: search-palette -->
 - 26.12.2026: 7. iş yükü dilim 54: G25 yerel referans kitaplık (kısmi). Yeni IPC ai:libraryStatus/Choose/Clear/Search. Açık: anlamsal (gömme) arama yok; PDF yok; klasör izleme yok (60 sn tazeleme); arama önizlemesi yok; gerçek Ollama ile elle denenmedi. <!-- alan: ai-assistant -->
 - 26.12.2026: 7. iş yükü dilim 53: kasa bakımı; git-github ve terminal notları details/ altına bölündü (kod değişmedi). Açık: ai-ajan-akis (20 KB) ve is-yuku-7-tur (24 KB) hâlâ eşik üstünde. <!-- alan: git-github -->
 - 26.12.2026: 7. iş yükü dilim 52: G9 başarısız oturumdan ders (kısmi). Yeni IPC ai:appendLesson (onay zorunlu). Açık: oturum sonunda kendiliğinden öneri yok; ~/.nova genel hafızaya ekleme yok; kopya ders denetimi yok; gerçek Ollama ile elle denenmedi. <!-- alan: ai-assistant -->
@@ -169,5 +170,4 @@ Kurallar:
 - 26.12.2026: 7. iş yükü dilim 48: G58 commit bölme (kısmi, dosya düzeyinde). Açık: blok/parça bazlı bölme yok; gruplama yol/ada dayanır; gerçek Ollama ile elle denenmedi. <!-- alan: git-github -->
 - 26.12.2026: 7. iş yükü dilim 47: G55 çakışma önerisi (kısmi). Açık: serbest birleşik metin önerisi yok (çözücü yalnız ours/theirs/both/base); gerçek Ollama ile elle denenmedi. <!-- alan: git-github -->
 - 26.12.2026: 7. iş yükü dilim 46: G37 kod inceleme (kısmi). Açık: yalnız çalışma ağacı (dal/PR farkı yok); uzun farkın ilk bölümü; gerçek Ollama ile elle denenmedi. <!-- alan: git-github -->
-- 26.12.2026: 7. iş yükü dilim 45: G73 .env maskesi (kısmi, yalnız görsel). Açık: terminale yalnız seçili değişkenleri verme yok; değer başına açma yok; fark/arama sonuçlarında maske yok. <!-- alan: editor-tools -->
 <!-- durum:end -->

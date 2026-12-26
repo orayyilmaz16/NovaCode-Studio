@@ -40,7 +40,7 @@ ok(/ai:libraryChoose', async \(\) =>/.test(ai) && /dialog\.showOpenDialog/.test(
 ok(/ai:librarySearch', \(_e, query\)[\s\S]{0,200}typeof query !== 'string'/.test(ai) && /scrubSecrets\(h\.text\)/.test(ai) && /JSON\.stringify\(\{ folder: libState\.folder \}\)/.test(ai), 'arama typeof doğrular, sonuç sır temizli, diske yalnız klasör yolu yazılır');
 ok(!/fetch\(|https?:\/\//.test(rd('electron/ai/library.cjs').replace(/\/\/.*$/gm, '')), 'kitaplık modülünde ağ çağrısı yok');
 const cm = rd('src/services/contextMentions.ts');
-ok(/'library'\]/.test(cm) && /selection\|library/.test(cm) && /id === 'library'/.test(rd('src/components/AIAssistant.tsx')) && /x:library/.test(rd('src/components/ComposerPicker.tsx')), '@library anması: tanıma, toplama, seçici');
+ok(/'library'/.test(cm) && /selection\|library/.test(cm) && /id === 'library'/.test(rd('src/components/AIAssistant.tsx')) && /x:library/.test(rd('src/components/ComposerPicker.tsx')), '@library anması: tanıma, toplama, seçici');
 ok(/<LibraryPanel \/>/.test(rd('src/components/SettingsPage.tsx')), 'Ayarlar > Yapay zekâ içinde panel');
 const txtA = rd('src/i18n/uiTextAiPreview.ts'); const txtB = rd('src/i18n/uiTextAi.ts');
 const has8 = (txt, k) => { const i = txt.indexOf(`  ${k}: {`); if (i < 0) return false; const b = txt.slice(i, txt.indexOf('\n  },', i) + 1); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((x) => new RegExp(`\\b${x}:`).test(b)); };
