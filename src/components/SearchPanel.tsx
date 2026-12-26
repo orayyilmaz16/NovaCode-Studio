@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { RecipePicker } from './RecipePicker';
 import { CaseSensitive, ChevronRight, Crosshair, History, ListFilter, Regex, Replace, Search as SearchIcon, Sparkles, WholeWord, X, Zap } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import { FileTypeIcon } from './FileTypeIcon';
@@ -541,6 +542,7 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
         )}
         {showReplace && mode === 'exact' && (
           <div className="mt-1.5 ps-6 flex flex-col gap-1 min-w-0 animate-fade-in">
+            <RecipePicker onFill={(s) => { setQuery(s.query); setReplacement(s.replacement); setRegex(s.regex); setCase(s.caseSensitive); setWholeWord(s.wholeWord); setInc(s.include); setExc(s.exclude); setPreset(null); setScopeOpen(!!(s.include || s.exclude)); setPreview(null); setNote(null); }} />
             <div className={fieldCls}>
               <Replace size={13} className="text-zinc-500 shrink-0" />
               <input

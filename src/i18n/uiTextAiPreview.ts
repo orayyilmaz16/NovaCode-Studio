@@ -475,6 +475,33 @@ export const AIP_TEXT = {
   cpNone: {
     tr: "Geri yüklenecek bir şey kalmadı.", en: "Nothing left to restore.", de: "Nichts mehr wiederherzustellen.", ru: "Восстанавливать больше нечего.", ar: "لم يتبقَّ شيء للاستعادة.", es: "No queda nada por restaurar.", fr: "Il ne reste rien à restaurer.", az: "Bərpa ediləcək bir şey qalmadı.",
   },
+  rcLabel: {
+    tr: "Tarifler", en: "Recipes", de: "Rezepte", ru: "Рецепты", ar: "وصفات", es: "Recetas", fr: "Recettes", az: "Reseptlər",
+  },
+  rcChoose: {
+    tr: "Tarif seç…", en: "Choose a recipe…", de: "Rezept wählen…", ru: "Выберите рецепт…", ar: "اختر وصفة…", es: "Elige una receta…", fr: "Choisir une recette…", az: "Resept seç…",
+  },
+  rcSearchHint: {
+    tr: "Alanlar dolduruldu. \"Tümünü değiştir\"e basınca önce satır satır önizleme çıkar; hiçbir şey onaylamadan yazılmaz.", en: "The fields are filled in. \"Replace all\" first shows a line-by-line preview; nothing is written without your approval.", de: "Die Felder sind ausgefüllt. \"Alle ersetzen\" zeigt zuerst eine Zeilenvorschau; ohne deine Zustimmung wird nichts geschrieben.", ru: "Поля заполнены. «Заменить всё» сначала покажет построчный предпросмотр; без вашего подтверждения ничего не записывается.", ar: "تمت تعبئة الحقول. \"استبدال الكل\" يعرض معاينة سطرًا بسطر أولًا؛ لا يُكتب شيء دون موافقتك.", es: "Los campos están rellenados. \"Reemplazar todo\" muestra primero una vista previa línea por línea; no se escribe nada sin tu aprobación.", fr: "Les champs sont remplis. « Tout remplacer » affiche d’abord un aperçu ligne par ligne ; rien n’est écrit sans votre accord.", az: "Sahələr dolduruldu. \"Hamısını əvəz et\" əvvəlcə sətir-sətir önizləmə göstərir; təsdiqin olmadan heç nə yazılmır.",
+  },
+  rcAgent: {
+    tr: "Ajana ver", en: "Hand to agent", de: "An Agenten übergeben", ru: "Передать агенту", ar: "تسليم للوكيل", es: "Dárselo al agente", fr: "Confier à l’agent", az: "Agentə ver",
+  },
+  rcAgentNote: {
+    tr: "Ajan sohbete gönderildi; her dosya değişikliğini senin onayına sunar.", en: "Sent to the agent chat; it asks for your approval on every file change.", de: "An den Agenten-Chat gesendet; er fragt bei jeder Dateiänderung nach deiner Zustimmung.", ru: "Отправлено в чат агента; он запрашивает подтверждение для каждого изменения файла.", ar: "أُرسلت إلى محادثة الوكيل؛ وسيطلب موافقتك على كل تغيير في الملفات.", es: "Enviado al chat del agente; pide tu aprobación en cada cambio de archivo.", fr: "Envoyé au chat de l’agent ; il demande votre accord pour chaque modification de fichier.", az: "Agent söhbətinə göndərildi; hər fayl dəyişikliyi üçün təsdiqini istəyir.",
+  },
+  rcErrors: {
+    tr: "{n} tarif dosyası geçersiz, atlandı.", en: "{n} recipe files were invalid and skipped.", de: "{n} Rezeptdateien waren ungültig und wurden übersprungen.", ru: "Недопустимых файлов рецептов пропущено: {n}.", ar: "تم تخطي {n} ملفات وصفات غير صالحة.", es: "{n} archivos de receta no eran válidos y se omitieron.", fr: "{n} fichiers de recette invalides ont été ignorés.", az: "{n} resept faylı yararsızdır, buraxıldı.",
+  },
+  rcWs: {
+    tr: "Satır sonu boşluklarını sil", en: "Remove trailing whitespace", de: "Leerzeichen am Zeilenende entfernen", ru: "Удалить пробелы в конце строк", ar: "إزالة المسافات في نهاية الأسطر", es: "Quitar espacios al final de línea", fr: "Supprimer les espaces en fin de ligne", az: "Sətir sonundakı boşluqları sil",
+  },
+  rcVar: {
+    tr: "var → const/let (ajan)", en: "var → const/let (agent)", de: "var → const/let (Agent)", ru: "var → const/let (агент)", ar: "var ← const/let (الوكيل)", es: "var → const/let (agente)", fr: "var → const/let (agent)", az: "var → const/let (agent)",
+  },
+  rcCb: {
+    tr: "callback → async/await (ajan)", en: "callback → async/await (agent)", de: "Callback → async/await (Agent)", ru: "callback → async/await (агент)", ar: "callback ← async/await (الوكيل)", es: "callback → async/await (agente)", fr: "callback → async/await (agent)", az: "callback → async/await (agent)",
+  },
 } satisfies Record<string, Dict>;
 
 export type AipTextKey = keyof typeof AIP_TEXT;

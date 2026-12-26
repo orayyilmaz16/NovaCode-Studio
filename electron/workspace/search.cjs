@@ -419,6 +419,8 @@ function register({ getRoot, getSsh }) {
       if (active.get(id) === ac) active.delete(id);
     }
   });
+  // Tarifler (G35): salt okunur liste (yerleşik + .nova/recipes); hiçbir şey uygulamaz
+  ipcMain.handle('search:recipes', () => { const r = require('./recipes.cjs'); const l = r.load(getRoot()); return { recipes: [...r.builtins(), ...l.recipes], errors: l.errors }; });
   ipcMain.handle('search:cancel', (_e, id) => {
     const a = active.get(String(id));
     if (a) a.abort();
