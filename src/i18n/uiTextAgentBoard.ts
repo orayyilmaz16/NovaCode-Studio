@@ -76,6 +76,27 @@ export const AB_TEXT = {
   'abStepsNote': {
     tr: "Yalnız araç adı, süre ve sonuç saklanır; girdi, çıktı ve dosya içeriği saklanmaz.", en: "Only tool name, duration and result are stored; no input, output or file content.", de: "Gespeichert werden nur Toolname, Dauer und Ergebnis; keine Eingaben, Ausgaben oder Dateiinhalte.", ru: "Хранятся только имя инструмента, длительность и результат; ввод, вывод и содержимое файлов не хранятся.", ar: "يُخزَّن اسم الأداة والمدة والنتيجة فقط؛ لا مدخلات ولا مخرجات ولا محتوى ملفات.", es: "Solo se guardan el nombre de la herramienta, la duración y el resultado; no entradas, salidas ni contenido de archivos.", fr: "Seuls le nom de l'outil, la durée et le résultat sont conservés ; ni entrée, ni sortie, ni contenu de fichier.", az: "Yalnız alət adı, müddət və nəticə saxlanılır; giriş, çıxış və fayl məzmunu saxlanılmır."
   },
+  abViewList: {
+    tr: "Liste", en: "List", de: "Liste", ru: "Список", ar: "قائمة", es: "Lista", fr: "Liste", az: "Siyahı",
+  },
+  abViewBoard: {
+    tr: "Pano", en: "Board", de: "Board", ru: "Доска", ar: "لوحة", es: "Tablero", fr: "Tableau", az: "Lövhə",
+  },
+  abColRunning: {
+    tr: "Sürüyor", en: "In progress", de: "In Arbeit", ru: "В работе", ar: "قيد التنفيذ", es: "En curso", fr: "En cours", az: "Davam edir",
+  },
+  abColReview: {
+    tr: "İnceleme (onay bekliyor)", en: "Review (awaiting approval)", de: "Prüfung (wartet auf Freigabe)", ru: "Проверка (ждёт подтверждения)", ar: "مراجعة (بانتظار الموافقة)", es: "Revisión (espera aprobación)", fr: "Revue (attend l’approbation)", az: "Yoxlama (təsdiq gözləyir)",
+  },
+  abColDone: {
+    tr: "Bitti", en: "Done", de: "Fertig", ru: "Готово", ar: "منتهٍ", es: "Hecho", fr: "Terminé", az: "Bitdi",
+  },
+  abColEmpty: {
+    tr: "Boş", en: "Empty", de: "Leer", ru: "Пусто", ar: "فارغ", es: "Vacío", fr: "Vide", az: "Boş",
+  },
+  abConflictBadge: {
+    tr: "çakışma", en: "conflict", de: "Konflikt", ru: "конфликт", ar: "تعارض", es: "conflicto", fr: "conflit", az: "toqquşma",
+  },
 } satisfies Record<string, Dict>;
 
 export type AbTextKey = keyof typeof AB_TEXT;

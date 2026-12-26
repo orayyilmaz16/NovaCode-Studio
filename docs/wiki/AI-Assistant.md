@@ -212,3 +212,6 @@ Settings > AI > Ollama manager lists recommended Qwen2.5-Coder models with their
 
 ## Compare models
 With two or more installed models, Settings > AI > Ollama manager has "Compare models": type a question, pick models A and B, and see both answers side by side with a line-similarity summary. Models run one after the other. The question only goes to your local Ollama and is not stored; copy the answer you prefer.
+
+## Agent board view
+The Agents window board has a List / Board switch. Board view groups runs into In progress, Review (awaiting approval) and Done columns with step, changed-file count and a conflict badge. It only shows status; stopping a run stays in the list view.

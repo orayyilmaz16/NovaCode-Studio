@@ -212,3 +212,6 @@ Ayarlar > Yapay zekâ > Ollama yöneticisi, önerilen Qwen2.5-Coder modellerini 
 
 ## Modelleri karşılaştır
 İki ya da daha çok model kuruluyken Ayarlar > Yapay zekâ > Ollama yöneticisinde "Modelleri karşılaştır" çıkar: soruyu yaz, A ve B modellerini seç, iki yanıtı yan yana ve satır benzerliği özetiyle gör. Modeller sırayla çalışır. Soru yalnız yerel Ollama'ya gider, saklanmaz; beğendiğin yanıtı kopyalarsın.
+
+## Ajan panosu görünümü
+Ajanlar penceresindeki panoda Liste / Pano geçişi var. Pano görünümü çalıştırmaları Sürüyor, İnceleme (onay bekliyor) ve Bitti sütunlarına ayırır; adım, değişen dosya sayısı ve çakışma rozeti görünür. Yalnız durumu gösterir; ajanı durdurmak liste görünümünde kalır.

@@ -1,1 +1,0 @@
-- 24.12.2026: Git geçmişi: arama/süzgeç (git:log opts), 300+ sanallaştırma (HISTORY_MAX 20.000), iki sürüm farkı (diffFile ref2), stash paneli + stashRename, bisect rehberi (git:bisect*). Gerçek Electron'da E2E_ONLY=git2 ile denendi. Açık: 10.000+ gerçek depoda ölçüm yok; bisect listesi yalnız yüklü ilk 300 commit'i seçtirir. <!-- alan: git-github -->

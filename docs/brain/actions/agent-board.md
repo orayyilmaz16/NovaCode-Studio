@@ -3,8 +3,8 @@ action: agent-board
 purpose: Çoklu ajan panosu: eşzamanlı ajan çalıştırmalarının durumu ve dosya çakışması uyarısı
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, ai-assistant, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, i18n]
-watches: [src/services/agentTimeline.ts, src/services/historyFilter.ts, electron/ai/run-board.cjs, electron/ai/run-history.cjs, electron/ai/ai.cjs, src/components/AgentBoardPane.tsx, src/services/agentRuns.ts]
-enforcedBy: [scripts/tests/agent-steps.test.cjs, scripts/tests/agent-timeline.test.cjs, scripts/tests/history-filter.test.cjs, scripts/tests/agent-board.test.cjs, scripts/tests/run-history.test.cjs]
+watches: [src/services/agentKanban.ts, src/services/agentTimeline.ts, src/services/historyFilter.ts, electron/ai/run-board.cjs, electron/ai/run-history.cjs, electron/ai/ai.cjs, src/components/AgentBoardPane.tsx, src/services/agentRuns.ts]
+enforcedBy: [scripts/tests/agent-kanban.test.cjs, scripts/tests/agent-steps.test.cjs, scripts/tests/agent-timeline.test.cjs, scripts/tests/history-filter.test.cjs, scripts/tests/agent-board.test.cjs, scripts/tests/run-history.test.cjs]
 triggers: ["pano", "board", "çoklu ajan", "multi agent", "çakışma", "eşzamanlı"]
 type: aksiyon
 ---
@@ -34,9 +34,10 @@ Panoda istem, yanıt veya dosya İÇERİĞİ yoktur; yalnız etiket, durum, adı
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[i18n]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
-- **Denetleyen testler:** `agent-steps.test.cjs`, `agent-timeline.test.cjs`, `history-filter.test.cjs`, `agent-board.test.cjs`, `run-history.test.cjs`
-- **İzlediği kod:** `src/services/agentTimeline.ts`, `src/services/historyFilter.ts`, `electron/ai/run-board.cjs`, `electron/ai/run-history.cjs`, `electron/ai/ai.cjs`, `src/components/AgentBoardPane.tsx`, `src/services/agentRuns.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `agent-kanban.test.cjs`, `agent-steps.test.cjs`, `agent-timeline.test.cjs`, `history-filter.test.cjs`, `agent-board.test.cjs`, `run-history.test.cjs`
+- **İzlediği kod:** `src/services/agentKanban.ts`, `src/services/agentTimeline.ts`, `src/services/historyFilter.ts`, `electron/ai/run-board.cjs`, `electron/ai/run-history.cjs`, `electron/ai/ai.cjs`, `src/components/AgentBoardPane.tsx`, `src/services/agentRuns.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[docs/brain/actions/ai-assistant|ai-assistant]] (kod ×3)
+- **Açık işler:** [[20261226-085747-is-yuku-7-dilim-51-fc0f|26.12.2026 · is-yuku-7-dilim-51]]: 'bekleyen' sütunu yok (kuyruk yok); kartta ajan oturumuna atlama/sürükle-bırak yok; kart …
 - **İlgili kararlar (tahmini):** [[DECISIONS#24.12.2026 — Çakışma çözücü, fark editörü kenar çubuğundan satır seçimi, büyük blok sayfalama, yürütme biti, ortak onay penceresi (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Çakışma çözücü, fark editörü kenar çubuğun…]] · [[DECISIONS#23.12.2026 — Yapay zekâ/ayarlar/önizleme kayıtlı istem şablonları, Ayarlar "Değiştirilenler", Markdown içindekiler + eşzamanlı kaydırma (veri cihazdan çıkmaz)|23.12.2026 — Yapay zekâ/ayarlar/önizleme: kayıtlı istem…]] · [[karar-2026-12#22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi panoyla|22.12.2026 — Gezgin Kopyala/Kes/Yapıştır uygulama içi p…]] · [[karar-2026-12#22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kasa.base|22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kas…]] · [[karar-2026-12#11.12.2026 — PR çakışmaları için `sync main` (dosya başına otomatik çözüm)|11.12.2026 — PR çakışmaları için `sync:main` (dosya baş…]]
 - **Son sürümler (tahmini):** [[v1.30.0]]
 - **Harita:** [[MAP]]
@@ -55,3 +56,6 @@ Pano süre (`mm:ss`) ve biten koşuları (son 20) zaten gösterir, ama yalnız b
 ## Geçmişte arama (21.12.2026)
 - **Ne:** geçmiş en az 6 kayıt olunca üstünde arama kutusu çıkar; boşlukla ayrılmış sözcüklerin hepsi başlıkta ya da durumda geçmeli (büyük/küçük harf ve Türkçe İ/i yok sayılır). Yalnız ekrandaki liste süzülür: `src/services/historyFilter.ts` (saf), test `history-filter.test.cjs`.
 - **KVKK:** yeni veri yok; geçmiş hâlâ varsayılan kapalı, yalnız yerelde, 30 gün. Arama metni saklanmaz ve hiçbir yere gönderilmez.
+
+## Pano (Kanban) görünümü (G30)
+Pano başlığında 'Liste / Pano' geçişi (seçim yerelde `nova.agentBoard.view`). Pano görünümü `groupKanban` ile üç sütun: **Sürüyor**, **İnceleme (onay bekliyor)**, **Bitti** (hata/iptal dahil, en yeni biten önce). Kartta etiket, durum, adım, değişen dosya sayısı ve çakışma rozeti. 'Bekleyen' sütunu yok: ajanlar kuyruğa alınmaz. Kartlar yalnız gösterir; durdurma/eylem liste görünümünde. Yeni veri toplanmaz. Test: `agent-kanban.test.cjs`.

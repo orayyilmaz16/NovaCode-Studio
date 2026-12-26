@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261226-085746-ajan-panosu-kanban-eaa5|feat · Ajan panosu görünümü]] → [[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[preview]]
 - [[20261226-084811-yanit-karsilastirma-c234|feat · Model karşılaştırma]] → [[settings]]
 - [[20261226-083344-model-onerileri-b563|feat · Önerilen yerel modeller]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[smart-welcome]]
 - [[20261226-082030-commit-bolme-a220|feat · Commit bölme önerisi]] → [[git-github]] · [[smart-welcome]]

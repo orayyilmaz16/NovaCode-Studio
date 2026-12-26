@@ -183,7 +183,7 @@
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActionLog.tsx` | 42 |
 | `src/components/ActivityBar.tsx` | 86 |
-| `src/components/AgentBoardPane.tsx` | 147 |
+| `src/components/AgentBoardPane.tsx` | 177 |
 | `src/components/AgentCommitBar.tsx` | 120 |
 | `src/components/AgentFileView.tsx` | 341 |
 | `src/components/AgentHeroDiagram.tsx` | 136 |
@@ -352,6 +352,7 @@
 | `src/services/agentActiveRepo.ts` | 14 |
 | `src/services/agentAutomations.ts` | 122 |
 | `src/services/agentGithubOpen.ts` | 34 |
+| `src/services/agentKanban.ts` | 22 |
 | `src/services/agentPaneUtils.ts` | 59 |
 | `src/services/agentPlan.ts` | 85 |
 | `src/services/agentRuns.ts` | 35 |
@@ -611,7 +612,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/i18n/uiText.ts` | 1011 |
-| `src/i18n/uiTextAgentBoard.ts` | 83 |
+| `src/i18n/uiTextAgentBoard.ts` | 104 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 1227 |
 | `src/i18n/uiTextAiChat.ts` | 257 |
@@ -740,6 +741,7 @@
 | `scripts/tests/agent-board.test.cjs` | 81 |
 | `scripts/tests/agent-flow.test.cjs` | 128 |
 | `scripts/tests/agent-guard.test.cjs` | 116 |
+| `scripts/tests/agent-kanban.test.cjs` | 29 |
 | `scripts/tests/agent-plan.test.cjs` | 37 |
 | `scripts/tests/agent-steps.test.cjs` | 85 |
 | `scripts/tests/agent-timeline.test.cjs` | 35 |
