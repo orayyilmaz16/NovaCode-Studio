@@ -30,3 +30,5 @@ Sınır: yalnız metin girdi/çıktı (şema alanı yok); salt okunur/yazan ayr�
 - **Kardeş notlar:** [[eklenti-api-tasarimi]] · [[eklenti-imza-magaza-tasarimi]] · [[eklenti-imza-uygulama]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+**Şema katmanı (26.12.2026):** manifestte `contributes.tools[].params` (≤5 alan; `string`/`number`/`boolean`, `required`, `enum` ≤10 yalnız string; ad `^[a-z][a-zA-Z0-9_]{0,19}$`, açıklama ≤100, bidi/kontrol karakteri yok) tanımlanabilir. Ana süreç şemayı yeniden doğrular (geçersizse şemasız araca döner), ajana gerçek JSON şeması (`additionalProperties:false`) sunar, girdiyi `validateArgs` ile denetler (bilinmeyen alan/tür/enum/zorunlu ihlali → hata; **onay sorulmaz, eklentiye hiçbir şey gitmez**), metinler temizlenip 500'e kırpılır; eklentiye doğrulanmış JSON metni gider. `params` yoksa eski düz `input`. Yetki düzeyi (okuma/yazma) beyanı yok: araçlar zaten eklenti çerçevesinde ağsız/yazmasız ve her çağrıda onaylıdır. Test: `ext-agent-tools.test.cjs`.

@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: G61 şema katmanı (params + ana süreçte doğrulama). Açık: ayrı okuma/yazma yetki düzeyi yok; gerçek eklentiyle elle denenmedi. <!-- alan: extensions -->
 - 26.12.2026: G52 pip-audit + G60 resources/stdio köprüsü. Açık: pip-audit ciddiyet bilgisi vermez; köprü asar içinden çalışmaz (repodan node ile); gerçek istemciyle denenmedi. <!-- alan: mcp -->
 - 26.12.2026: G75 zaman aşımı kapsayıcı içi süreci öldürür; G26 yarım ağaç süpürme. Açık: G75 yol eşlemesi yok; gerçek ajanla elle denenmedi. <!-- alan: devcontainer -->
 - 26.12.2026: 7. iş yükü G69 (kısmi): ek kökler (roots.cjs, createGuards genişlemesi, onaylı ekleme, .nova-workspace.json). Açık: ağaç/LSP/ajan/test/terminal/birleşik değiştirme yalnız ana klasörde; gerçek arayüzde elle denenmedi. <!-- alan: security-kvkk -->
@@ -165,5 +166,4 @@ Kurallar:
 - 26.12.2026: 7. iş yükü G75 (kısmi): ajan run_command'ı onaylı yerel kapsayıcıda (docker exec); gerçek Docker ile doğrulandı. Açık: yol eşlemesi yok; zaman aşımı kapsayıcı içi süreci öldürmez; worktree ajanları kullanmaz. <!-- alan: devcontainer -->
 - 26.12.2026: 7. iş yükü G32 (kısmi): sonraki düzenleme tahmini (nextEdit.ts, Monaco Tab/Esc, ayar kapalı varsayılan; model yok). Açık: model tabanlı genelleme yok; gerçek editörde elle denenmedi. <!-- alan: editor-tools -->
 - 26.12.2026: 7. iş yükü G27 (kısmi): delegate_tasks alt görev devri (≤4, plan onayı, derinlik 1, ayar 1–4 eşzamanlı). Açık: alt ajan ana bağlamı görmez; otomatik birleştirme yok; gerçek ajanla elle denenmedi. <!-- alan: agent-board -->
-- 26.12.2026: 7. iş yükü G26 (kısmi): ajan görevi ayrı git worktree'de (agent-worktree.cjs, AgentWorktreePanel; birleştir/geri al/at onaylı). Açık: yarım ağaçlar elle atılır; squash yok; gerçek ajanla elle denenmedi. <!-- alan: agent-board -->
 <!-- durum:end -->
