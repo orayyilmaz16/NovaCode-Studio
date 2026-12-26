@@ -138,7 +138,22 @@ function createManager({ runGit, dataDir }) {
     return { ok: true };
   }
 
-  return { create, finish, list, preview, merge, undoMerge, discard, _find: find };
+  /** Yarım kalan ağaçların temizliği (açılışta): dizini kaybolmuş kayıt (dal güvenli `-d` ile) ve `maxAgeDays`'ten eski running/error ağaç atılır. ready/merged'a DOKUNULMAZ (kullanıcı kararı bekler). */
+  async function sweep(maxAgeDays = 7, now = Date.now()) {
+    let removed = 0;
+    for (const e of load()) {
+      const exists = fs.existsSync(e.dir);
+      const old = now - Number(e.createdAt || 0) > maxAgeDays * 86400000;
+      if (!exists && e.state !== 'merged') {
+        await git(['worktree', 'prune'], e.repo);
+        await git(['branch', '-d', '--', e.branch], e.repo); // birleşmemiş işi olan dal korunur (-d reddeder)
+        save(load().filter((x) => x.id !== e.id)); removed++;
+      } else if (exists && old && (e.state === 'running' || e.state === 'error')) { await discard(e.id); removed++; }
+    }
+    return removed;
+  }
+
+  return { create, finish, list, preview, merge, undoMerge, discard, sweep, _find: find };
 }
 
 module.exports = { createManager, ID_RE };

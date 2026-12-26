@@ -4,7 +4,7 @@ purpose: Dev Container desteği: yapılandırma üretme ve terminali güvenli ka
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, terminal, remote-ssh, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, i18n]
 watches: [electron/ai/agent-container.cjs, src/components/AgentContainerPanel.tsx, src/services/devContainer.ts, src/services/useDevContainer.ts, src/i18n/uiTextDevContainer.ts]
-enforcedBy: [scripts/tests/agent-nonet.test.cjs, scripts/tests/agent-container.test.cjs, scripts/tests/devcontainer.test.cjs]
+enforcedBy: [scripts/tests/agent-container-kill.test.cjs, scripts/tests/agent-nonet.test.cjs, scripts/tests/agent-container.test.cjs, scripts/tests/devcontainer.test.cjs]
 triggers: ["devcontainer", "dev container", "kapsayıcı", "docker", "container"]
 type: aksiyon
 ---
@@ -36,11 +36,11 @@ Yerel dosya + yerel Docker. İmaj ilk kullanımda kayıt defterinden (Docker Hub
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[terminal]] · [[remote-ssh]] · [[i18n]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
-- **Denetleyen testler:** `agent-nonet.test.cjs`, `agent-container.test.cjs`, `devcontainer.test.cjs`
+- **Denetleyen testler:** `agent-container-kill.test.cjs`, `agent-nonet.test.cjs`, `agent-container.test.cjs`, `devcontainer.test.cjs`
 - **İzlediği kod:** `electron/ai/agent-container.cjs`, `src/components/AgentContainerPanel.tsx`, `src/services/devContainer.ts`, `src/services/useDevContainer.ts`, `src/i18n/uiTextDevContainer.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[docs/brain/actions/ai-assistant|ai-assistant]] (kod ×1) · [[i18n]] (kod ×1)
-- **Açık işler:** [[20261226-165713-is-yuku-7-dilim-71-a14a|26.12.2026 · is-yuku-7-dilim-71]]: tam yalıtım değil; MCP/eklenti araçları kapsam dışı; gerçek yalıtım kapsayıcı --network n… · [[20261226-164825-is-yuku-7-dilim-70-ef63|26.12.2026 · is-yuku-7-dilim-70]]: yol eşlemesi yok; zaman aşımı kapsayıcı içi süreci öldürmez; worktree ajanları kullanmaz.
-- **İlgili kararlar (tahmini):** [[DECISIONS#26.12.2026 — Ajan komutları geliştirme kapsayıcısında (G75) docker exec, onaylı başlatma, ayrıcalıksız (yeni bağımlılık yok)|26.12.2026 — Ajan komutları geliştirme kapsayıcısında (…]] · [[karar-2026-12#21.12.2026 — Dev Container Dockerfile desteği ve isteğe bağlı ajan geçmişi (kurucu onayıyla)|21.12.2026 — Dev Container Dockerfile desteği ve isteğe…]] · [[karar-2026-12#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev Contain…]] · [[karar-2026-12#04.12.2026 — `motion-press` kapsayıcılarda yasak|04.12.2026 — `motion-press` kapsayıcılarda yasak]] · [[karar-2026-11#27.11.2026 (Docker boru hattı)|27.11.2026 (Docker boru hattı)]]
+- **Açık işler:** [[20261226-180110-is-yuku-7-dilim-75-023a|26.12.2026 · is-yuku-7-dilim-75]]: G75 yol eşlemesi yok; gerçek ajanla elle denenmedi. · [[20261226-165713-is-yuku-7-dilim-71-a14a|26.12.2026 · is-yuku-7-dilim-71]]: tam yalıtım değil; MCP/eklenti araçları kapsam dışı; gerçek yalıtım kapsayıcı --network n… · [[20261226-164825-is-yuku-7-dilim-70-ef63|26.12.2026 · is-yuku-7-dilim-70]]: yol eşlemesi yok; zaman aşımı kapsayıcı içi süreci öldürmez; worktree ajanları kullanmaz.
+- **İlgili kararlar (tahmini):** [[DECISIONS#26.12.2026 — Açık işler kapsayıcı zaman aşımı kimlikle öldürülür (G75), yarım worktree'ler otomatik süpürülür (G26)|26.12.2026 — Açık işler: kapsayıcı zaman aşımı kimlikle…]] · [[DECISIONS#26.12.2026 — Ajan komutları geliştirme kapsayıcısında (G75) docker exec, onaylı başlatma, ayrıcalıksız (yeni bağımlılık yok)|26.12.2026 — Ajan komutları geliştirme kapsayıcısında (…]] · [[karar-2026-12#21.12.2026 — Dev Container Dockerfile desteği ve isteğe bağlı ajan geçmişi (kurucu onayıyla)|21.12.2026 — Dev Container Dockerfile desteği ve isteğe…]] · [[karar-2026-12#18.12.2026 — Şablonlar, davet, ajan panosu, Dev Container (dar kapsam, güvenlik öncelikli)|18.12.2026 — Şablonlar, davet, ajan panosu, Dev Contain…]] · [[karar-2026-12#04.12.2026 — `motion-press` kapsayıcılarda yasak|04.12.2026 — `motion-press` kapsayıcılarda yasak]]
 - **Son sürümler (tahmini):** [[v1.31.1]] · [[v1.31.0]] · [[v1.30.2]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
@@ -73,3 +73,4 @@ Docker 29.10.2'de, uygulamanın ürettiği komutla (`generateDevContainer` → `
 - **Ağ komutları** (`classifyCommand` düzeyi `network`: curl/wget/ssh, git push/pull/fetch/clone, npm install vb.) otonom modda bile her seferinde onaya düşer (bu zaten böyleydi); bu kipte onay özeti `[ağ yok kipi: tam yalıtım değildir]` önekini taşır.
 - **TAM YALITIM DEĞİLDİR:** değişkenlere uymayan program (doğrudan soket, `--noproxy`, kendi DNS'i) ağa çıkabilir; MCP/eklenti araçları bu kısıttan etkilenmez. Gerçek yalıtım için kapsayıcıyı "ağı kapat" (`--network none`) ile başlat. Arayüz metni bunu açıkça yazar. Test: `scripts/tests/agent-nonet.test.cjs` (gerçek komutta değişkenler görünür).
 
+**Zaman aşımı (26.12.2026):** her kapsayıcı komutu `NOVA_EXEC_ID=<16 hex>` taşır; süre dolunca `docker exec … sh -c` ile `/proc/*/environ`'da bu kimliği taşıyan süreçler `kill -9` edilir (`killArgs`, yalnız 16 hex kabul). Gerçek Docker testi: `agent-container-kill.test.cjs`. Yol eşlemesi hâlâ yok.

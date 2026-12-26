@@ -57,7 +57,7 @@ Güvenilmeyen klasörde `dbg:start` hiç başlamaz; hata ayıklama konsoluna `tr
 - **Denetleyen testler:** `agent-debug.test.cjs`, `debug.test.cjs`, `debug-ai.test.cjs`
 - **İzlediği kod:** `electron/dev/`, `src/services/debugStore.ts`, `src/components/DebugConsolePanel.tsx`, `src/components/DebugPanel.tsx`, `src/services/debugAi.ts`, `src/services/debugEditor.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[editor-tools]] (kod ×1) · [[http-client]] (kod ×1) · [[notebook]] (kod ×1)
-- **Açık işler:** [[20261226-171353-is-yuku-7-dilim-72-0525|26.12.2026 · is-yuku-7-dilim-72]]: yalnız Node/JS; koşullu kesme noktası/adım yok; gerçek ajanla elle denenmedi.
+- **Açık işler:** [[20261226-171353-is-yuku-7-dilim-72-0525|26.12.2026 · is-yuku-7-dilim-72]]: yalnız Node/JS; koşullu kesme noktası/adım yok
 - **İlgili kararlar (tahmini):** [[karar-2026-12#04.12.2026 — Hata ayıklama YZ açıklaması yalnız yerel model|04.12.2026 — Hata ayıklama YZ açıklaması yalnız yerel m…]] · [[karar-2026-11#12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)|12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)]]
 - **Son sürümler (tahmini):** [[v1.18.0]] · [[v1.10.1]]
 - **Harita:** [[MAP]]
