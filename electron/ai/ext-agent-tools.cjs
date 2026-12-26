@@ -24,9 +24,47 @@ function sanitize(list) {
     if (!description) continue;
     const name = `ext__${it.ext}__${it.tool}`;
     if (out.some((x) => x.name === name)) continue;
-    out.push({ name, ext: it.ext, tool: it.tool, description });
+    out.push({ name, ext: it.ext, tool: it.tool, description, params: sanitizeParams(it.params) });
   }
   return out;
+}
+
+// Şema katmanı: parametre tanımı (≤5; string/number/boolean; enum ≤10) yeniden doğrulanır; geçersizse tüm şema düşer (düz `input`'a döner).
+const PARAM_RE = /^[a-z][a-zA-Z0-9_]{0,19}$/;
+function sanitizeParams(list) {
+  if (list === undefined) return null;
+  if (!Array.isArray(list) || !list.length || list.length > 5) return null;
+  const out = [];
+  for (const p of list) {
+    if (!p || typeof p !== 'object' || typeof p.name !== 'string' || !PARAM_RE.test(p.name) || out.some((x) => x.name === p.name) || !['string', 'number', 'boolean'].includes(p.type)) return null;
+    const q = { name: p.name, type: p.type, required: p.required === true };
+    if (typeof p.description === 'string') q.description = p.description.replace(CTRL, ' ').trim().slice(0, 100);
+    if (p.enum !== undefined) {
+      if (p.type !== 'string' || !Array.isArray(p.enum) || !p.enum.length || p.enum.length > 10 || !p.enum.every((v) => typeof v === 'string' && v.length <= 40)) return null;
+      q.enum = p.enum.map((v) => v.replace(CTRL, ' ').trim());
+    }
+    out.push(q);
+  }
+  return out;
+}
+/** Ajan girdisini şemaya göre doğrular: bilinmeyen alan, tür/enum/zorunlu ihlali → hata; geçerliyse JSON metni (≤MAX_INPUT). */
+function validateArgs(params, input) {
+  const a = input && typeof input === 'object' && !Array.isArray(input) ? input : null;
+  if (!a) throw new Error('Girdi bir nesne olmalı.');
+  const keys = Object.keys(a);
+  const bad = keys.find((k) => !params.some((p) => p.name === k));
+  if (bad) throw new Error('Bilinmeyen alan: ' + bad.slice(0, 30));
+  const out = {};
+  for (const p of params) {
+    const v = a[p.name];
+    if (v === undefined || v === null) { if (p.required) throw new Error('Zorunlu alan eksik: ' + p.name); continue; }
+    if (p.type === 'string') { if (typeof v !== 'string') throw new Error('Alan metin olmalı: ' + p.name); if (p.enum && !p.enum.includes(v)) throw new Error('Geçersiz değer: ' + p.name); out[p.name] = v.replace(CTRL, (c) => (c === '\n' || c === '\t' ? c : ' ')).slice(0, 500); }
+    else if (p.type === 'number') { if (typeof v !== 'number' || !Number.isFinite(v)) throw new Error('Alan sayı olmalı: ' + p.name); out[p.name] = v; }
+    else { if (typeof v !== 'boolean') throw new Error('Alan boolean olmalı: ' + p.name); out[p.name] = v; }
+  }
+  const text = JSON.stringify(out);
+  if (text.length > MAX_INPUT) throw new Error('Girdi çok uzun.');
+  return text;
 }
 
 function create({ getWindow }) {
@@ -34,7 +72,8 @@ function create({ getWindow }) {
   let seq = 0;
   const pending = new Map();
   const set = (list) => { reg = sanitize(list); return reg.length; };
-  const defs = () => reg.map((r) => ({ name: r.name, description: `[extension ${r.ext}] ${r.description}`, input_schema: { type: 'object', properties: { input: { type: 'string', description: 'Plain-text input for the tool (max 2000 characters).' } } } }));
+  const schemaOf = (r) => ({ type: 'object', properties: Object.fromEntries(r.params.map((p) => [p.name, { type: p.type, ...(p.description ? { description: p.description } : {}), ...(p.enum ? { enum: p.enum } : {}) }])), required: r.params.filter((p) => p.required).map((p) => p.name), additionalProperties: false });
+  const defs = () => reg.map((r) => (r.params ? { name: r.name, description: `[extension ${r.ext}] ${r.description}`, input_schema: schemaOf(r) } : { name: r.name, description: `[extension ${r.ext}] ${r.description}`, input_schema: { type: 'object', properties: { input: { type: 'string', description: 'Plain-text input for the tool (max 2000 characters).' } } } }));
   const result = (id, ok, text) => {
     const p = pending.get(id);
     if (!p || typeof ok !== 'boolean') return false;
@@ -46,8 +85,9 @@ function create({ getWindow }) {
   async function call(name, input, { approve, signal } = {}) {
     const r = reg.find((x) => x.name === name);
     if (!r) throw new Error('Eklenti aracı artık kullanılamıyor: ' + name);
-    const raw = input && typeof input === 'object' && input.input !== undefined ? String(input.input) : '';
-    const text = raw.replace(CTRL, (c) => (c === '\n' || c === '\t' ? c : ' ')).slice(0, MAX_INPUT);
+    // Şemalı araç: girdi tanımlı parametrelere göre doğrulanır (hatalıysa onay sorulmaz, ajana hata döner); şemasızda düz metin `input`
+    const raw = r.params ? '' : input && typeof input === 'object' && input.input !== undefined ? String(input.input) : '';
+    const text = r.params ? validateArgs(r.params, input) : raw.replace(CTRL, (c) => (c === '\n' || c === '\t' ? c : ' ')).slice(0, MAX_INPUT);
     const ok = typeof approve === 'function' ? await approve({ tool: 'ext-tool', summary: `${r.ext} › ${r.tool}`, preview: text || '(boş giriş)' }) : false;
     if (!ok) return 'Kullanıcı reddetti.';
     const win = getWindow && getWindow();
@@ -66,4 +106,4 @@ function create({ getWindow }) {
   return { set, defs, call, result, _pending: pending };
 }
 
-module.exports = { create, sanitize, MAX_INPUT, MAX_OUT, TIMEOUT_MS };
+module.exports = { create, sanitize, sanitizeParams, validateArgs, MAX_INPUT, MAX_OUT, TIMEOUT_MS };

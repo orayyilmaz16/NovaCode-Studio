@@ -76,7 +76,11 @@ const MAIN_RE = /^[A-Za-z0-9_-][A-Za-z0-9_./-]{0,78}\.js$/;
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 export interface ExtCommand { id: string; title: string }
-export interface ExtTool { name: string; description: string }
+/** Araç parametresi (G61 şema katmanı): ajan girdisi bu şemaya göre ana süreçte doğrulanır; yoksa tek düz metin `input`. */
+export interface ExtParam { name: string; type: 'string' | 'number' | 'boolean'; description?: string; required?: boolean; enum?: string[] }
+export interface ExtTool { name: string; description: string; params?: ExtParam[] }
+export const EXT_PARAM_LIMITS = { maxParams: 5, maxEnum: 10 } as const;
+const PARAM_RE = /^[a-z][a-zA-Z0-9_]{0,19}$/;
 export interface ExtManifest {
   name: string;
   version: string;
@@ -128,10 +132,28 @@ export function validateManifest(raw: unknown, rawBytes?: number): Checked<ExtMa
       if (!Array.isArray(c.tools) || c.tools.length > EXT_TOOL_LIMITS.maxTools) return bad('tools');
       if (c.tools.length && !perms.includes('agent.tool')) return bad('tool-permission'); // ajana araç eklemek açık izin ister
       for (const it of c.tools) {
-        if (!isPlainObject(it) || onlyKeys(it, ['name', 'description'])) return bad('tool-shape');
+        if (!isPlainObject(it) || onlyKeys(it, ['name', 'description', 'params'])) return bad('tool-shape');
         if (typeof it.name !== 'string' || it.name.length > 30 || !TOOL_RE.test(it.name) || tools.some((x) => x.name === it.name)) return bad('tool-name');
         if (!isLabel(it.description, EXT_TOOL_LIMITS.descChars)) return bad('tool-description');
-        tools.push({ name: it.name, description: (it.description as string).trim() });
+        let params: ExtParam[] | undefined;
+        if (it.params !== undefined) {
+          if (!Array.isArray(it.params) || it.params.length === 0 || it.params.length > EXT_PARAM_LIMITS.maxParams) return bad('tool-params');
+          params = [];
+          for (const p of it.params) {
+            if (!isPlainObject(p) || onlyKeys(p, ['name', 'type', 'description', 'required', 'enum'])) return bad('tool-params');
+            if (typeof p.name !== 'string' || !PARAM_RE.test(p.name) || params.some((x) => x.name === p.name)) return bad('tool-params');
+            if (p.type !== 'string' && p.type !== 'number' && p.type !== 'boolean') return bad('tool-params');
+            if (p.description !== undefined && !isLabel(p.description, 100)) return bad('tool-params');
+            if (p.required !== undefined && typeof p.required !== 'boolean') return bad('tool-params');
+            let en: string[] | undefined;
+            if (p.enum !== undefined) {
+              if (p.type !== 'string' || !Array.isArray(p.enum) || p.enum.length === 0 || p.enum.length > EXT_PARAM_LIMITS.maxEnum || !p.enum.every((v) => isLabel(v, 40)) || new Set(p.enum).size !== p.enum.length) return bad('tool-params');
+              en = (p.enum as string[]).map((v) => v.trim());
+            }
+            params.push({ name: p.name, type: p.type, ...(p.description !== undefined ? { description: (p.description as string).trim() } : {}), ...(p.required ? { required: true } : {}), ...(en ? { enum: en } : {}) });
+          }
+        }
+        tools.push({ name: it.name, description: (it.description as string).trim(), ...(params ? { params } : {}) });
       }
     }
     if (c.commands !== undefined) {

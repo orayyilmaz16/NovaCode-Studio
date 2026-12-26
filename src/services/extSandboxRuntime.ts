@@ -170,7 +170,7 @@ export async function syncExtSandbox(o: ExtSyncOpts): Promise<void> {
     if (my !== seq) return;
     if (!started) continue;
     running.set(mf.name, { dir: it.dir, digest: it.digest, sig: it.sig });
-    if (mf.permissions.includes('agent.tool') && mf.tools.length) agentTools.set(mf.name, mf.tools.map((x) => ({ ext: mf.name, tool: x.name, description: x.description })));
+    if (mf.permissions.includes('agent.tool') && mf.tools.length) agentTools.set(mf.name, mf.tools.map((x) => ({ ext: mf.name, tool: x.name, description: x.description, ...(x.params ? { params: x.params } : {}) })));
     for (const c of mf.commands) {
       cmds.push({
         id: `extsb.${mf.name}.${c.id}`,

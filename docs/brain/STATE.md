@@ -95,7 +95,7 @@
 | `electron/ai/command-file.cjs` | 127 |
 | `electron/ai/completion.cjs` | 182 |
 | `electron/ai/evals.cjs` | 85 |
-| `electron/ai/ext-agent-tools.cjs` | 69 |
+| `electron/ai/ext-agent-tools.cjs` | 109 |
 | `electron/ai/injection-scan.cjs` | 35 |
 | `electron/ai/library.cjs` | 82 |
 | `electron/ai/model-info.cjs` | 27 |
@@ -459,7 +459,7 @@
 | `src/services/exclusiveMenu.ts` | 14 |
 | `src/services/explorerSmart.ts` | 257 |
 | `src/services/extSandboxHost.ts` | 317 |
-| `src/services/extSandboxPolicy.ts` | 395 |
+| `src/services/extSandboxPolicy.ts` | 417 |
 | `src/services/extSandboxRuntime.ts` | 291 |
 | `src/services/extSandboxStore.ts` | 27 |
 | `src/services/extSignature.ts` | 38 |
@@ -873,7 +873,7 @@
 | `scripts/tests/error-loop.test.cjs` | 46 |
 | `scripts/tests/evals.test.cjs` | 49 |
 | `scripts/tests/explorer-smart.test.cjs` | 103 |
-| `scripts/tests/ext-agent-tools.test.cjs` | 88 |
+| `scripts/tests/ext-agent-tools.test.cjs` | 112 |
 | `scripts/tests/ext-api-tuning.test.cjs` | 342 |
 | `scripts/tests/ext-health-summary.test.cjs` | 31 |
 | `scripts/tests/ext-sandbox-host.test.cjs` | 278 |
