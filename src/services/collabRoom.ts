@@ -106,7 +106,7 @@ export function collabPeers(states: Map<number, unknown>, selfId: number, guest:
   });
   return out.sort((a, b) => a.name.localeCompare(b.name) || a.id - b.id);
 }
-export function collabCursorCss(states: Map<number, unknown>, selfId: number, guest: string, prefs: PeerPrefs = {}): string {
+export function collabCursorCss(states: Map<number, unknown>, selfId: number, guest: string, prefs: PeerPrefs = {}, chats: Map<number, string> = new Map()): string {
   const g = guest.replace(/["\\\n]/g, '').slice(0, 20) || 'Guest';
   let css = '';
   states.forEach((st, id) => {
@@ -114,7 +114,8 @@ export function collabCursorCss(states: Map<number, unknown>, selfId: number, gu
     const u = (st as { user?: { name?: unknown; c?: unknown } } | null)?.user;
     const login = typeof u?.name === 'string' && NAME_OK.test(u.name) ? u.name : '';
     const v = login ? applyPeerPref(login, prefs, collabColorIndex(id, u?.c)) : { name: g, colorIdx: collabColorIndex(id, u?.c) };
-    const name = v.name;
+    const bubble = (chats.get(id) || '').replace(/[^\p{L}\p{N} .,!?'’:;()\-+/@#%&*=_~]/gu, '').slice(0, 60); // yalnız süzülmüş kısa metin CSS'e girer (F11)
+    const name = bubble ? `${v.name}: ${bubble}` : v.name;
     const col = COLLAB_COLORS[v.colorIdx];
     css += `.yRemoteSelection-${id}{background:${col}33}` +
       `.yRemoteSelectionHead-${id}{position:absolute;border-left:2px solid ${col};height:100%;box-sizing:border-box}` +

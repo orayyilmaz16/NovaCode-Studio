@@ -22,7 +22,7 @@ purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, ef
 - [x] **F8 · Pull request paneli (L):** açık PR listesi, durum kontrolleri, yorum okuma (GitHub oturumu varsa; belirteç yapıştırılmaz).
 - [x] **F9 · Commit mesajı kalite denetimi (S):** Conventional Commits uyarısı, 72 karakter satır sınırı (yerel, ağ yok).
 - [x] **F10 · Çalışma ağacı (worktree) yöneticisi (M):** liste/aç/kaldır; kaldırma onaylı.
-- [ ] **F11 · Canlı işbirliğinde imleç sohbeti/yorum (L):** satır yorumu (yalnız aynı oda katılımcıları); **varlık odası KVKK kararına bağlı**.
+- [x] **F11 (rıza kapılı, geçici) · Canlı işbirliğinde imleç sohbeti/yorum (L):** satır yorumu (yalnız aynı oda katılımcıları); **varlık odası KVKK kararına bağlı**.
 
 ## 3. Yapay zekâ
 - [x] **F12 · Proje hafızası dosyası (M):** `NOVA.md` benzeri çalışma alanı notu ajan bağlamına otomatik girer; hangi dosyanın gönderildiği başlıkta görünür (KVKK: kullanıcı içeriği 3. partiye gider, önizleme + onay).
