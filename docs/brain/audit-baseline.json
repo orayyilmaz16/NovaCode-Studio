@@ -83,7 +83,7 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/ai/checkpoints.cjs",
-   "n": 3,
+   "n": 6,
    "sev": "düşük"
   },
   {

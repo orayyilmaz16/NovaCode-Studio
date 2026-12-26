@@ -706,7 +706,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       else if (id === 'refs') body = await gatherRefs(getSelectedText(), getWordAtCursor()); // G19: tanım, içe aktaranlar, kullanımlar (metin tabanlı)
       else if (id === 'code') { // G18: yerel anlamsal dizinde en benzer kod parçaları (iletinin kendisi sorgu); gömme yalnız yerel Ollama
         const q = raw.replace(/(^|\s)@\w+/g, ' ').trim();
-        const r = q ? await window.electronAPI?.ai?.semSearch?.(q).catch(() => null) : null;
+        const r = q ? await window.electronAPI?.ai?.semSearch?.(q, { refresh: (() => { try { return localStorage.getItem('nova.semAuto') === '1'; } catch { return false; } })() }).catch(() => null) : null;
         body = r && r.success ? r.hits.map((h) => `# ${h.file}:${h.startLine}-${h.endLine}\n${h.text}`).join('\n\n') : '';
       }
       else if (id === 'library') { // G25: kullanıcının yerel referans kitaplığında ara (iletinin kendisi sorgu); yalnız yerel dosyalar

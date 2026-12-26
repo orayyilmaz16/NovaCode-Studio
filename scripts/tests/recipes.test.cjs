@@ -45,9 +45,16 @@ const S = require(path.join(root, 'electron/workspace/search.cjs'));
   ok(!prev.error && prev.results.length === 2 && prev.results.every((r) => !/\s$/.test(r.after)) && before === 'let a = 1;   \nlet b = 2;\nlet c = 3;\t\n', 'yerleşik tarif: yalnız boşluklu 2 satır önizlenir, dosyaya dokunulmaz');
   const ai = fs.readFileSync(path.join(root, 'electron/workspace/search.cjs'), 'utf8');
   ok(/ipcMain\.handle\('search:recipes', \(\) =>/.test(ai) && !/search:recipes'[^\n]*writeFile/.test(ai), 'IPC argümansız ve salt okunur');
+  // yapısal tarif (G35 → G64)
+  const st = R.normalize({ name: 'eq', structural: { pattern: '$A == $B', replacement: '$A === $B' } }, 'f');
+  ok(st && st.kind === 'structural' && st.structural.pattern === '$A == $B' && st.structural.replacement === '$A === $B', 'yapısal tarif kabul edilir');
+  ok(R.normalize({ structural: { pattern: '' } }, 'f') === null && R.normalize({ structural: 5 }, 'f') === null && R.normalize({ structural: { pattern: 'a' }, prompt: 'x' }, 'f') === null && R.normalize({ structural: { pattern: 'a' }, search: { query: 'a', replacement: 'b' } }, 'f').kind === 'search', 'boş/biçimsiz yapısal tarif ve çakışan alanlar reddedilir (search önceliklidir)');
+  ok(R.normalize({ structural: { pattern: 'x'.repeat(900), replacement: 'y'.repeat(3000) } }, 'f').structural.pattern.length === 400 && R.normalize({ structural: { pattern: 'x'.repeat(900), replacement: 'y'.repeat(3000) } }, 'f').structural.replacement.length === 2000, 'yapısal tarif alanları sınırlanır');
+  const sp = fs.readFileSync(path.join(root, 'src/components/SearchPanel.tsx'), 'utf8'); const ss = fs.readFileSync(path.join(root, 'src/components/StructuralSearch.tsx'), 'utf8');
+  ok(/onStructural\(r\.structural\)/.test(fs.readFileSync(path.join(root, 'src/components/RecipePicker.tsx'), 'utf8')) && /seed=\{structSeed\}/.test(sp) && /setReplacement\(seed\.replacement\)/.test(ss), 'yapısal tarif yalnız Yapısal arama alanlarını doldurur (uygulama onaylı önizlemede)');
   const pk = fs.readFileSync(path.join(root, 'src/components/RecipePicker.tsx'), 'utf8');
   ok(/onFill\(r\.search\)/.test(pk) && /askAssistant\(r\.prompt, 'agent'\)/.test(pk) && !/api\.replace|mode: 'apply'/.test(pk), 'seçici yalnız alanları doldurur / ajana gönderir; kendisi uygulamaz');
-  ok(/<RecipePicker onFill=/.test(fs.readFileSync(path.join(root, 'src/components/SearchPanel.tsx'), 'utf8')) && /srReplaceAll/.test(fs.readFileSync(path.join(root, 'src/components/SearchPanel.tsx'), 'utf8')), 'arama panelinin Değiştir alanında; uygulama önizleme akışında kalır');
+  ok(/<RecipePicker onStructural=\{[^\n]*onFill=/.test(fs.readFileSync(path.join(root, 'src/components/SearchPanel.tsx'), 'utf8')) && /srReplaceAll/.test(fs.readFileSync(path.join(root, 'src/components/SearchPanel.tsx'), 'utf8')), 'arama panelinin Değiştir alanında; uygulama önizleme akışında kalır');
   const txt = fs.readFileSync(path.join(root, 'src/i18n/uiTextAiPreview.ts'), 'utf8');
   ok(['rcLabel', 'rcChoose', 'rcSearchHint', 'rcAgent', 'rcAgentNote', 'rcErrors', 'rcWs', 'rcVar', 'rcCb'].every((k) => { const i = txt.indexOf(`  ${k}: {`); if (i < 0) return false; const b = txt.slice(i, txt.indexOf('\n  },', i) + 1); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((x) => new RegExp(`\\b${x}:`).test(b)); }), 'metinler 8 dilde');
   for (const d of [tmp, tmp2, out]) fs.rmSync(d, { recursive: true, force: true });

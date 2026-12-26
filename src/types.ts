@@ -554,7 +554,7 @@ export interface ElectronBridge {
     cancel: (id: string) => Promise<{ success: boolean }>;
     replace: (opts: ReplaceOpts) => Promise<ReplaceResult>;
     structural?: (opts: { mode: 'preview' | 'apply'; pattern: string; replacement?: string; include?: string; exclude?: string; confirmed?: boolean; selection?: { path: string; lines: number[] }[] }) => Promise<{ results: { path: string; rel: string; line: number; text: string; after?: string }[]; total: number; truncated: boolean; error?: string; success?: boolean; files?: number; matches?: number; failed?: string[] }>;
-    recipes?: () => Promise<{ recipes: { id: string; source: 'builtin' | 'file'; kind: 'search' | 'prompt'; name?: string; description?: string; search?: { query: string; replacement: string; regex: boolean; caseSensitive: boolean; wholeWord: boolean; include: string; exclude: string }; prompt?: string }[]; errors: number }>;
+    recipes?: () => Promise<{ recipes: { id: string; source: 'builtin' | 'file'; kind: 'search' | 'prompt' | 'structural'; name?: string; description?: string; structural?: { pattern: string; replacement: string }; search?: { query: string; replacement: string; regex: boolean; caseSensitive: boolean; wholeWord: boolean; include: string; exclude: string }; prompt?: string }[]; errors: number }>;
   };
   analytics: {
     status: () => Promise<{ configured: boolean; enabled: boolean; asked: boolean }>;
@@ -621,7 +621,7 @@ export interface ElectronBridge {
     semBuild?: (req: { confirmed: boolean }) => Promise<{ success: boolean; error?: 'not-confirmed' | 'no-root' | 'busy' }>;
     semCancel?: () => Promise<{ success: boolean }>;
     semClear?: () => Promise<{ ready: boolean; files: number; chunks: number }>;
-    semSearch?: (query: string) => Promise<{ success: boolean; error?: string; hits: { file: string; startLine: number; endLine: number; score: number; text: string }[] }>;
+    semSearch?: (query: string, opts?: { refresh?: boolean }) => Promise<{ success: boolean; error?: string; hits: { file: string; startLine: number; endLine: number; score: number; text: string }[] }>;
     cpList?: (runId: string) => Promise<{ turn: number; files: string[] }[]>;
     cpPlan?: (runId: string, turn: number) => Promise<{ rel: string; action: 'restore' | 'delete'; skipped: boolean; userChanged: boolean; same: boolean; before: string | null; current: string | null }[]>;
     cpApply?: (req: { runId: string; turn: number; files: string[]; confirmed: boolean }) => Promise<{ success: boolean; error?: 'not-confirmed' | 'invalid'; restored?: string[]; failed?: { rel: string; reason: string }[] }>;

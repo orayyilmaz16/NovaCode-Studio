@@ -2,7 +2,8 @@
 // Ajan kontrol noktaları (G2): ajanın her yazma adımından ÖNCE dosyanın eski içeriği (yoksa "yoktu") bellekte tutulur; kullanıcı "bu adımdan öncesine dön" diyebilir.
 // Geri alma yalnız ajanın dokunduğu dosyaları kapsar; kullanıcı ajandan SONRA bir dosyayı değiştirdiyse (şimdiki içerik ≠ ajanın bıraktığı) o dosya
 // `userChanged` işaretlenir ve ancak açıkça seçilirse ezilir (arayüz varsayılan seçmez, fark gösterir). Geri yüklemeden önce şimdiki içerik yerel geçmişe alınır
-// (geri alma da geri alınabilir). Veri yalnız bellekte (uygulama kapanınca silinir), cihazdan çıkmaz. Sınır: run_command'ın dosya etkileri izlenmez.
+// (geri alma da geri alınabilir). Veri bellekte tutulur ve (configure ile dizin verilirse) uygulama verisi altına 7 gün kalıcı yazılır (yalnız bu cihaz; yeniden açılışta geri alma sürer); cihazdan çıkmaz.
+// Diskten yüklenen kayıt YALNIZ kaydedildiği çalışma klasörü şu an açıksa geçerlidir (değiştirilmiş dosya başka kökü işaret edemez). Sınır: run_command'ın dosya etkileri izlenmez.
 // Test: scripts/tests/checkpoints.test.cjs
 const fs = require('fs');
 const path = require('path');
@@ -13,6 +14,11 @@ const MAX_RUNS = 20;
 const MAX_FILES_PER_RUN = 200;
 const SHOW_CAP = 200 * 1024;
 
+const RETAIN_MS = 7 * 86400000;
+let dir = null; let liveRoot = () => '';
+const ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
+const fileOf = (id) => (dir && ID_RE.test(String(id)) ? path.join(dir, id + '.json') : null);
+const sameRoot = (a, b) => !!a && !!b && (process.platform === 'win32' ? String(a).toLowerCase() === String(b).toLowerCase() : a === b);
 const store = new Map(); // runId -> { root, turns: Map<turn, Map<abs, {before, after, skipped}>>, bytes }
 
 function readText(file) {
@@ -23,6 +29,44 @@ function readText(file) {
   const buf = fs.readFileSync(file);
   if (buf.includes(0)) return { text: null, skipped: true };
   return { text: buf.toString('utf8'), skipped: false };
+}
+/** Kalıcılık dizini ve açık kök sağlayıcısı; eski (>7 gün) kayıtlar silinir. */
+function configure({ dir: d, getRoot } = {}) {
+  dir = d || null; liveRoot = typeof getRoot === 'function' ? getRoot : () => '';
+  if (!dir) return;
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    for (const f of fs.readdirSync(dir)) { const p = path.join(dir, f); try { if (/\.json$/.test(f) && Date.now() - fs.statSync(p).mtimeMs > RETAIN_MS) fs.unlinkSync(p); } catch { /* */ } }
+  } catch { /* yazılamıyorsa bellek kipi */ }
+}
+function persist(runId) {
+  const f = fileOf(runId); const r = store.get(runId);
+  if (!f || !r) return;
+  try { fs.writeFileSync(f, JSON.stringify({ v: 1, root: r.root, turns: [...r.turns.entries()].map(([t, m]) => [t, [...m.entries()]]) })); } catch { /* */ }
+}
+function hydrate(runId) {
+  if (store.has(runId)) return;
+  const f = fileOf(runId);
+  if (!f) return;
+  try {
+    const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+    if (!j || j.v !== 1 || typeof j.root !== 'string' || !Array.isArray(j.turns) || !sameRoot(j.root, liveRoot())) return;
+    const r = { root: j.root, turns: new Map(), bytes: 0 };
+    for (const [t, ents] of j.turns.slice(0, 500)) {
+      if (!Number.isInteger(t) || !Array.isArray(ents)) continue;
+      const m = new Map();
+      for (const [file, e] of ents.slice(0, MAX_FILES_PER_RUN)) {
+        if (typeof file !== 'string' || !e || typeof e !== 'object') continue;
+        const rl = path.relative(r.root, file);
+        if (!rl || rl === '..' || rl.startsWith('..' + path.sep) || path.isAbsolute(rl)) continue; // kök dışı yol atılır
+        const before = typeof e.before === 'string' ? e.before : null; const after = typeof e.after === 'string' ? e.after : e.after === null ? null : undefined;
+        r.bytes += before ? Buffer.byteLength(before) : 0;
+        m.set(file, { before, after, skipped: e.skipped === true });
+      }
+      if (m.size) r.turns.set(t, m);
+    }
+    if (r.turns.size) store.set(runId, r);
+  } catch { /* yok/bozuk */ }
 }
 const totalBytes = () => { let n = 0; for (const r of store.values()) n += r.bytes; return n; };
 const relOf = (root, abs) => path.relative(root, abs).split(path.sep).join('/');
@@ -54,10 +98,12 @@ function seal(runId, turn) {
   const r = store.get(runId); const t = r && r.turns.get(turn);
   if (!t) return;
   for (const [file, e] of t) if (e.after === undefined) e.after = readText(file).text;
+  persist(runId);
 }
 
 /** Adım listesi: [{ turn, files: [rel] }] */
 function list(runId) {
+  hydrate(runId);
   const r = store.get(runId);
   if (!r) return [];
   return [...r.turns.entries()].sort((a, b) => a[0] - b[0]).map(([turn, m]) => ({ turn, files: [...m.keys()].map((f) => relOf(r.root, f)) }));
@@ -65,6 +111,7 @@ function list(runId) {
 
 /** `fromTurn` ve sonrasını geri almanın planı: dosya başına en eski "önce" içeriği, ajanın bıraktığı son içerik, şimdiki içerik. */
 function plan(runId, fromTurn) {
+  hydrate(runId);
   const r = store.get(runId);
   if (!r || !Number.isInteger(fromTurn)) return [];
   const per = new Map();
@@ -91,6 +138,7 @@ function plan(runId, fromTurn) {
 
 /** Seçilen dosyaları geri yükler. `resolve(root, rel)` yol güvenliği (resolveInRoot), `snap(file)` yerel geçmiş. */
 async function apply(runId, fromTurn, picks, { resolve, snap }) {
+  hydrate(runId);
   const r = store.get(runId);
   if (!r || !Number.isInteger(fromTurn) || !Array.isArray(picks)) return { restored: [], failed: [] };
   const want = new Set(picks.filter((p) => typeof p === 'string'));
@@ -113,8 +161,9 @@ async function apply(runId, fromTurn, picks, { resolve, snap }) {
     } catch (e) { failed.push({ rel: it.rel, reason: 'error' }); }
   }
   for (const [t, m] of r.turns) if (!m.size) r.turns.delete(t);
+  persist(runId);
   return { restored, failed };
 }
 
-const clear = (runId) => { store.delete(runId); };
-module.exports = { record, seal, list, plan, apply, clear, _store: store, MAX_FILE };
+const clear = (runId) => { store.delete(runId); const f = fileOf(runId); if (f) { try { fs.unlinkSync(f); } catch { /* yok */ } } };
+module.exports = { configure, record, seal, list, plan, apply, clear, _store: store, MAX_FILE };

@@ -766,6 +766,15 @@ export const AIP_TEXT = {
   ctStrict: {
     tr: "Katı ağ yok: ağsız kapsayıcı çalışmıyorsa ajan komut çalıştırmasın (tam yalıtım)", en: "Strict no-network: the agent runs no commands unless a network-less container is running (full isolation)", de: "Striktes Kein-Netz: Der Agent führt keine Befehle aus, solange kein netzloser Container läuft (volle Isolation)", ru: "Строго без сети: агент не запускает команды, если не работает контейнер без сети (полная изоляция)", ar: "بدون شبكة صارمًا: لا ينفّذ الوكيل أوامر ما لم تعمل حاوية بلا شبكة (عزل كامل)", es: "Sin red estricto: el agente no ejecuta comandos si no hay un contenedor sin red en marcha (aislamiento total)", fr: "Sans réseau strict : l’agent n’exécute aucune commande sans conteneur sans réseau actif (isolation totale)", az: "Sərt şəbəkəsiz: şəbəkəsiz konteyner işləmirsə agent əmr icra etmir (tam izolyasiya)",
   },
+  rcStructHint: {
+    tr: "Yapısal tarif Yapısal arama alanlarına dolduruldu; Önizle ile gözden geçir.", en: "The structural recipe was filled into the Structural search fields; review with Preview.", de: "Das strukturelle Rezept wurde in die Felder der strukturellen Suche eingetragen; mit Vorschau prüfen.", ru: "Структурный рецепт внесён в поля структурного поиска; проверьте через предпросмотр.", ar: "تمت تعبئة الوصفة البنيوية في حقول البحث البنيوي؛ راجعها عبر المعاينة.", es: "La receta estructural se rellenó en los campos de búsqueda estructural; revísala con la vista previa.", fr: "La recette structurelle a été saisie dans les champs de la recherche structurelle ; vérifiez avec l’aperçu.", az: "Struktur resept struktur axtarış sahələrinə dolduruldu; Önizləmə ilə yoxla.",
+  },
+  rcStruct: {
+    tr: "Yapısal", en: "Structural", de: "Strukturell", ru: "Структурный", ar: "بنيوي", es: "Estructural", fr: "Structurel", az: "Struktur",
+  },
+  siAuto: {
+    tr: "Aramadan önce dizini otomatik tazele (yalnız değişen dosyalar, yerel model)", en: "Refresh the index automatically before searching (changed files only, local model)", de: "Index vor der Suche automatisch aktualisieren (nur geänderte Dateien, lokales Modell)", ru: "Автоматически обновлять индекс перед поиском (только изменённые файлы, локальная модель)", ar: "تحديث الفهرس تلقائيًا قبل البحث (الملفات المتغيرة فقط، نموذج محلي)", es: "Actualizar el índice automáticamente antes de buscar (solo archivos cambiados, modelo local)", fr: "Actualiser l’index automatiquement avant la recherche (fichiers modifiés uniquement, modèle local)", az: "Axtarışdan əvvəl indeksi avtomatik yenilə (yalnız dəyişən fayllar, yerli model)",
+  },
 } satisfies Record<string, Dict>;
 
 export type AipTextKey = keyof typeof AIP_TEXT;

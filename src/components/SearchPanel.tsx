@@ -134,6 +134,7 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
   const [bad, setBad] = useState(false);
   const [closed, setClosed] = useState<Set<string>>(new Set()); // daraltılmış dosya grupları
   const [recent, setRecent] = useState<string[]>(() => loadQueries());
+  const [structSeed, setStructSeed] = useState<{ pattern: string; replacement: string; n: number } | null>(null);
   const [mode, setModeRaw] = useState<Mode>(() => loadMode());
   const [smart, setSmart] = useState<SmartSearchResult | null>(null);
   const [off2, setOffTerms] = useState<Set<string>>(new Set()); // kullanıcının kapattığı terimler (küçük harf)
@@ -541,10 +542,10 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
             {scopeOn && <button className={`${btnBase} self-start text-zinc-400 hover:text-zinc-100`} onClick={() => { setInc(''); setExc(''); setPreset(null); setPreview(null); }}>{t('srScopeClear')}</button>}
           </div>
         )}
-        {mode === 'exact' && <StructuralSearch onOpen={open} />}
+        {mode === 'exact' && <StructuralSearch onOpen={open} seed={structSeed} />}
         {showReplace && mode === 'exact' && (
           <div className="mt-1.5 ps-6 flex flex-col gap-1 min-w-0 animate-fade-in">
-            <RecipePicker onFill={(s) => { setQuery(s.query); setReplacement(s.replacement); setRegex(s.regex); setCase(s.caseSensitive); setWholeWord(s.wholeWord); setInc(s.include); setExc(s.exclude); setPreset(null); setScopeOpen(!!(s.include || s.exclude)); setPreview(null); setNote(null); }} />
+            <RecipePicker onStructural={(s) => { setMode('exact'); setStructSeed({ ...s, n: Date.now() }); }} onFill={(s) => { setQuery(s.query); setReplacement(s.replacement); setRegex(s.regex); setCase(s.caseSensitive); setWholeWord(s.wholeWord); setInc(s.include); setExc(s.exclude); setPreset(null); setScopeOpen(!!(s.include || s.exclude)); setPreview(null); setNote(null); }} />
             <div className={fieldCls}>
               <Replace size={13} className="text-zinc-500 shrink-0" />
               <input

@@ -264,7 +264,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     semBuild: (req) => ipcRenderer.invoke('ai:semBuild', req),
     semCancel: () => ipcRenderer.invoke('ai:semCancel'),
     semClear: () => ipcRenderer.invoke('ai:semClear'),
-    semSearch: (q) => ipcRenderer.invoke('ai:semSearch', q),
+    semSearch: (q, opts) => ipcRenderer.invoke('ai:semSearch', q, opts),
     cpList: (runId) => ipcRenderer.invoke('ai:cpList', runId),
     cpPlan: (runId, turn) => ipcRenderer.invoke('ai:cpPlan', runId, turn),
     cpApply: (req) => ipcRenderer.invoke('ai:cpApply', req),
