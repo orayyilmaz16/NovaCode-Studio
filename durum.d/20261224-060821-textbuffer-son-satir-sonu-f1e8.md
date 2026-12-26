@@ -1,1 +1,0 @@
-- 24.12.2026: Açık: edit_lines araçta dosyanın son gerçek satırı düzenlenince TextBuffer sondaki satır sonunu (\n) düşürüyor (electron/workspace/textbuffer.cjs applyLineEdits); yeni test ai-tools/text-buffer içinde ayrıca ele alınmalı. <!-- alan: editor-tools -->

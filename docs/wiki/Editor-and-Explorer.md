@@ -156,3 +156,6 @@ Open a `.cpuprofile` file (Chrome DevTools or Node `--cpu-prof`) to see the most
 
 ## Go to symbol in workspace
 Press `Ctrl+T` (or type `#` in the palette) and type part of a class, function or type name. Definitions across the workspace are listed; Enter opens the file at that line. It finds lines that start a definition, not a full language index.
+
+## AI commands in the palette
+Type `>` then "AI" in the command palette to run the editor's AI actions (inline edit, explain, simplify, performance, security, why this line, doc comment, code from comment). Actions that work on a selection need one.
