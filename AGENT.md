@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: 7. iş yükü dilim 45: G73 .env maskesi (kısmi, yalnız görsel). Açık: terminale yalnız seçili değişkenleri verme yok; değer başına açma yok; fark/arama sonuçlarında maske yok. <!-- alan: editor-tools -->
 - 26.12.2026: 7. iş yükü dilim 44: G67 adlandırılmış düzenler (kısmi). Açık: ad verme/yeniden adlandırma yok; sekme grupları, bölünmüş editör, panel genişlikleri kaydedilmez. <!-- alan: ui-design -->
 - 26.12.2026: 7. iş yükü dilim 43: G29 model yönlendirme (kısmi): aiExplainModel. Açık: görev türü başına ayrı seçim yok; kurulu değil uyarısı yok (otomatiğe düşer); commit/MCP örnekleme otomatik. <!-- alan: ai-assistant -->
 - 26.12.2026: 7. iş yükü dilim 42: G79 ajan erişilebilirliği (kısmi). Açık: NVDA/Narrator ile elle denenmedi; Alt+Y/N yeniden atanamaz. <!-- alan: shortcuts -->
@@ -169,5 +170,4 @@ Kurallar:
 - 26.12.2026: 7. iş yükü dilim 38: G63 çalışma alanı sembol arama (kısmi). Açık: gerçek LSP/Monaco dizini yok (regex tabanlı); sınıf aidiyeti gösterilmez; en çok 300 ham isabet. <!-- alan: search-palette -->
 - 26.12.2026: 7. iş yükü dilim 37: G22 çok katmanlı proje hafızası (kısmi). Açık: genel hafıza için düzenleme arayüzü yok; klasör hafızası yalnız dosya araçlarının path alanından tetiklenir. <!-- alan: ai-assistant -->
 - 26.12.2026: 7. iş yükü dilim 36: G21 akıllı bağlam seçici (kısmi). Açık: açık sekmeler yerine son açılanlar; yalnız göreli import; tsconfig paths ve diğer diller yok. <!-- alan: ai-assistant -->
-- 26.12.2026: 7. iş yükü dilim 35: G49 kapsam boşluğu avcısı (kısmi). Açık: raporu kendisi üretmez; yalnız lcov/istanbul; fonksiyon kapsamı yok. <!-- alan: testing -->
 <!-- durum:end -->

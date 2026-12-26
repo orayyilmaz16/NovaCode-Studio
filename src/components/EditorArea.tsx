@@ -41,6 +41,7 @@ import { t } from '../i18n/uiText';
 import '../i18n/uiTextViewers';
 import { useGithubAuth } from '../services/useGithubAuth';
 import { attachBookmarks } from '../services/bookmarkEditor';
+import { attachEnvMask } from '../services/envMask';
 import { isPinned, togglePinned, pinnedFirst, usePinnedVersion } from '../services/pinnedTabs';
 import '../i18n/uiTextScm';
 import { BreadcrumbBar } from './BreadcrumbBar';
@@ -901,6 +902,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
             defaultValue={getInitialContent ? getInitialContent(activeFile) : activeFile.content || ''}
             onMount={(ed, mon) => {
               attachBookmarks(ed, mon); // yer imleri: Ctrl+Alt+K / L / J
+              attachEnvMask(ed); // .env değerleri maskeli (G73); aç/kapa: palet 'Gizli değerleri göster/gizle'
               // Öneriyi satır satır kabul et (Tab = tümü, Ctrl+→ = kelime Monaco'da hazır)
               ed.addCommand(mon.KeyMod.CtrlCmd | mon.KeyMod.Alt | mon.KeyCode.RightArrow, () => ed.trigger('nova', 'editor.action.inlineSuggest.acceptNextLine', {}), 'inlineSuggestionVisible');
               // Biçimlendirme kısayolları (Shift+Alt+F, Ctrl+K Ctrl+F "seçimi biçimlendir") Monaco'nun satır/aralık biçimlendiricisine değil,

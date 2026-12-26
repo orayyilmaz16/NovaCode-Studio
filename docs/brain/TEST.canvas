@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **301** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **302** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -173,7 +173,7 @@
 		{
 			"id": "t-editor-tools",
 			"type": "text",
-			"text": "## editor-tools (9 test)\n\n[[editor-tools]]\n\n`lsp-rename` · `breadcrumb-menu` · `scroll-sync` · `bookmarks` · `pinned-tabs` · `editor-menus` · +3",
+			"text": "## editor-tools (10 test)\n\n[[editor-tools]]\n\n`env-mask` · `lsp-rename` · `breadcrumb-menu` · `scroll-sync` · `bookmarks` · `pinned-tabs` · +4",
 			"x": 520,
 			"y": 2400,
 			"width": 440,

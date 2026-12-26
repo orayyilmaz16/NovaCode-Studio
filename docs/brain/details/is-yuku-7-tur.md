@@ -105,7 +105,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 ## 11. Terminal, çalıştırma ve ortam
 - [x] **G71 · Doğal dilden komut (S):** terminalde `#` ile başlayan istem → önerilen komut (çalıştırılmaz, satıra yazılır; kullanıcı Enter'a basar). Risk sınıfı etiketi (G11). *Risk düşük.*
 - [x] **G72 · Komut çıktısı özetleyici (S):** uzun terminal bloğunu (derleme/test günlüğü) "özetle / hataları ayıkla" ile kısaltır. *Risk düşük.*
-- [ ] **G73 · Ortam değişkenleri ve gizli değer yöneticisi (M):** `.env` dosyaları için maskeli görünüm, ajanın göremeyeceği "gizli" etiketi, terminale yalnız seçili değişkenleri verme; değerler hiçbir zaman sohbete/günlüğe girmez. KVKK/güvenlik. *Risk orta.*
+- [x] **G73 (kısmi) · Ortam değişkenleri ve gizli değer yöneticisi (M):** `.env` dosyaları için maskeli görünüm, ajanın göremeyeceği "gizli" etiketi, terminale yalnız seçili değişkenleri verme; değerler hiçbir zaman sohbete/günlüğe girmez. KVKK/güvenlik. *Risk orta.*
 - [x] **G74 (kısmi) · Görev çalıştırıcı geçmişi (S):** son çalıştırılan görevler, çıkış kodu, süre; tek tıkla yeniden çalıştır. *Risk düşük.*
 - [ ] **G75 · Geliştirme kapsayıcısı + ajan (M):** devcontainer açıkken ajan komutları kapsayıcıda çalışır (varsa); ayrım arayüzde açık yazar. *Risk orta.*
 

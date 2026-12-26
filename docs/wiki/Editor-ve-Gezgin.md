@@ -166,3 +166,6 @@ Zaman çizelgesinde her sürümün yerine kimin geçtiği görünür: Kullanıc�
 
 ## Adlandırılmış düzenler
 Komut paletinde `>` yazıp "Düzen" ara: Odak (her şey kapalı), İnceleme (Git kenar çubuğu), Hata ayıklama (hata ayıklama kenar çubuğu + terminal) ya da kendi düzenini saklamak için "Mevcut düzeni kaydet". Kayıtlı düzenler aynı listede görünür, oradan silinebilir. Yalnız panellerin açık/kapalı durumu saklanır; açık sekmeler ve panel genişlikleri saklanmaz.
+
+## Maskeli .env değerleri
+`.env` dosyalarında `=` sonrasındaki değer gri çubukla kapanır. Bu oturum için görmek istersen komut paletinden ".env gizli değerlerini göster/gizle" çalıştır. Bu yalnız görsel korumadır: seçip kopyalamak değeri yine verir. `.env` dosyaları yapay zekâya hiç gönderilmez.

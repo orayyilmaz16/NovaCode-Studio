@@ -3,6 +3,8 @@ import type { PaletteCommand } from '../components/CommandPalette';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextHelp'; // yardım metinleri (menü ve palet etiketi)
 import '../i18n/uiTextAi'; // yapay zekâ editör eylemleri (palet)
+import { announce } from './announcer';
+import { toggleReveal } from './envMask';
 import { applyLayout, deleteLayout, loadLayouts, saveCurrentLayout } from './namedLayouts';
 import { formatCombo, getBindings } from './keybindings';
 import { openShortcutSheet } from './shortcutSheet';
@@ -187,6 +189,7 @@ export function buildPaletteCommands(c: MenuContext): PaletteCommand[] {
     { id: `layout:${n}`, label: `${t('lyGroup')}: ${n}`, run: () => applyLayout(n) },
     { id: `layoutDel:${n}`, label: `${t('lyGroup')}: ${t('lyDelete').replace('{name}', n)}`, run: () => deleteLayout(n) },
   ]),
+  { id: 'envReveal', label: t('envToggle'), run: () => announce(t(toggleReveal() ? 'envShown' : 'envHidden')) },
   { id: 'layoutSave', label: `${t('lyGroup')}: ${t('lySave')}`, run: () => saveCurrentLayout() },
   { id: 'quickOpen', label: t('cmdQuickOpen'), shortcut: 'Ctrl+P', run: () => setPalette('') },
   { id: 'goLine', label: t('cmdGoToLine'), shortcut: 'Ctrl+G', run: () => setPalette(':') },

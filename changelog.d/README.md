@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261226-074837-env-maske-0dd3|feat · .env değerleri maskeli]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[collab-invite]] · [[search-palette]]
 - [[20261226-073222-adli-duzenler-65e1|feat · Adlandırılmış düzenler]] → [[debugging]] · [[search-palette]] · [[terminal]]
 - [[20261226-071947-aciklama-modeli-f57d|feat · Açıklama ve özet için ayrı model]] → [[settings]]
 - [[20261226-071234-ai-klavye-onay-b2cc|feat · Klavyeyle onay ve ekran okuyucu]] → [[ci-cd]] · [[docs/brain/actions/shortcuts|shortcuts]]
