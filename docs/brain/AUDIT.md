@@ -8,12 +8,12 @@ Son tarama: 26.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 |---|---|
 | Güvenlik | kritik 0 · yüksek 0 · orta 0 · düşük 0 |
 | Performans | kritik 0 · yüksek 0 · orta 6 · düşük 135 |
-| Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 24 |
+| Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 27 |
 
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: yok
+- Yeni/artan: `Q-ANY` src/services/nextEditMonaco.ts
 - Giderilen: yok
 
 ## Güvenlik
@@ -81,11 +81,12 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Kalite ve arayüz
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| düşük | Q-ANY | `src/components/EditorArea.tsx:110,212,409…(+8)` | `any` kullanımı (strict tip güvenliği) (11×) |
+| düşük | Q-ANY | `src/components/EditorArea.tsx:111,213,410…(+8)` | `any` kullanımı (strict tip güvenliği) (11×) |
 | düşük | Q-ANY | `src/i18n/uiTextAi.ts:972` | `any` kullanımı (strict tip güvenliği) |
 | düşük | Q-ANY | `src/services/bookmarkEditor.ts:6` | `any` kullanımı (strict tip güvenliği) |
 | düşük | Q-ANY | `src/services/envMask.ts:37` | `any` kullanımı (strict tip güvenliği) |
 | düşük | Q-ANY | `src/services/httpClient.ts:52` | `any` kullanımı (strict tip güvenliği) |
+| düşük | Q-ANY | `src/services/nextEditMonaco.ts:11,36,42` | `any` kullanımı (strict tip güvenliği) (3×) |
 | düşük | Q-TODO | `electron/workspace/ext-sandbox.cjs:316,335,336` | Açık TODO/FIXME (3×) |
 | düşük | Q-TODO | `src/i18n/uiText.ts:354` | Açık TODO/FIXME |
 | düşük | Q-TODO | `src/i18n/uiTextExtApi.ts:78` | Açık TODO/FIXME |
@@ -112,13 +113,13 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - **Kasa sağlık skoru: 90/100** (ceza: yaklaşan boyut −10)
 - Kabul listesi inceleyeni: kurucu 16
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
-- Yaklaşan (≥ 16 KB): [[actions/ai-assistant|ai-assistant]] 19 KB, [[actions/data-viewers|data-viewers]] 19 KB, [[actions/editor-tools|editor-tools]] 18 KB, [[actions/extensions|extensions]] 19 KB, [[actions/performance|performance]] 16 KB, [[actions/qa-automation|qa-automation]] 16 KB, [[actions/ui-design|ui-design]] 18 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 19 KB
-- Diğer büyük notlar: `docs/brain/DECISIONS.md` 65 KB
+- Yaklaşan (≥ 16 KB): [[actions/ai-assistant|ai-assistant]] 19 KB, [[actions/data-viewers|data-viewers]] 19 KB, [[actions/editor-tools|editor-tools]] 19 KB, [[actions/extensions|extensions]] 19 KB, [[actions/performance|performance]] 16 KB, [[actions/qa-automation|qa-automation]] 16 KB, [[actions/ui-design|ui-design]] 18 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 19 KB
+- Diğer büyük notlar: `docs/brain/DECISIONS.md` 64 KB
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 0 not): yok
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): analytics, doc-sync, lsp, merge-conflicts, sync-deploy, testing
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/321
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/322
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 

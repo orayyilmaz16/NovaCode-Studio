@@ -43,7 +43,7 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
   ok(/trackRun\(Date\.now\(\) - runT0\.current, ev\.usage\?\.in \?\? 0, ev\.usage\?\.out \?\? 0\)/.test(ai) && /trackApproval\(Array\.isArray\(allow\)/.test(ai), 'sohbet: çalıştırma bitişi ve onay kararı sayılır');
   const ie = rd('src/components/InlineEditCard.tsx');
   ok(/trackInline\(true\)/.test(ie) && /trackInline\(false\)/.test(ie), 'satır içi düzenleme: kabul ve ret sayılır');
-  ok(/<OllamaManager \/><LibraryPanel \/><SemIndexPanel \/><AgentWorktreePanel \/><EvalPanel \/><DepAuditPanel \/><IdeMcpPanel \/><UsageStatsPanel \/>/.test(rd('src/components/SettingsPage.tsx')) && /resetStats\(\)/.test(rd('src/components/UsageStatsPanel.tsx')), 'Ayarlar > Yapay zekâ: panel ve sıfırla');
+  ok(/<OllamaManager \/><LibraryPanel \/><SemIndexPanel \/><AgentWorktreePanel \/><NextEditPanel \/><EvalPanel \/><DepAuditPanel \/><IdeMcpPanel \/><UsageStatsPanel \/>/.test(rd('src/components/SettingsPage.tsx')) && /resetStats\(\)/.test(rd('src/components/UsageStatsPanel.tsx')), 'Ayarlar > Yapay zekâ: panel ve sıfırla');
   ok(!/fetch|XMLHttp|sendBeacon|analytics/i.test(rd('src/services/usageStats.ts') + rd('src/components/UsageStatsPanel.tsx')), 'ağ/analitik çağrısı yok');
   const tx = rd('src/i18n/uiTextAi.ts');
   ok(['usTitle', 'usNote', 'usRuns', 'usAvgRun', 'usTokens', 'usApprRate', 'usInlRate', 'usReset'].every((k) => { const i = tx.indexOf(`  ${k}: {`); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); }), 'metinler 8 dilde');

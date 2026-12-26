@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: 7. iş yükü G32 (kısmi): sonraki düzenleme tahmini (nextEdit.ts, Monaco Tab/Esc, ayar kapalı varsayılan; model yok). Açık: model tabanlı genelleme yok; gerçek editörde elle denenmedi. <!-- alan: editor-tools -->
 - 26.12.2026: 7. iş yükü G27 (kısmi): delegate_tasks alt görev devri (≤4, plan onayı, derinlik 1, ayar 1–4 eşzamanlı). Açık: alt ajan ana bağlamı görmez; otomatik birleştirme yok; gerçek ajanla elle denenmedi. <!-- alan: agent-board -->
 - 26.12.2026: 7. iş yükü G26 (kısmi): ajan görevi ayrı git worktree'de (agent-worktree.cjs, AgentWorktreePanel; birleştir/geri al/at onaylı). Açık: yarım ağaçlar elle atılır; squash yok; gerçek ajanla elle denenmedi. <!-- alan: agent-board -->
 - 26.12.2026: 7. iş yükü G4 (kısmi): klasör yazma kilidi (run-board.claimWriter, 90 sn bekleme) + bitiş bildirimi (Notification) + pano komut sayısı. Açık: ayrı 'kuyrukta' durumu yok; yeniden başlatmada devam yok; gerçek ajan/bildirimle elle denenmedi. <!-- alan: agent-board -->
@@ -165,5 +166,4 @@ Kurallar:
 - 26.12.2026: 7. iş yükü G61 (kısmi): eklenti ajan araçları (agent.tool izni, nova.agent.registerTool, ext-agent-tools.cjs, ai:extToolsSet/extToolResult/extToolCall); her çağrıda onay, düz metin. Açık: şema/yetki katmanı yok (yalnız metin); nova-ext init şablonu yok; gerçek eklentiyle uçtan uca elle denenmedi. <!-- alan: extensions -->
 - 26.12.2026: G60 düzeltmesi: search_text sorgusu MCP tarafında kaçışlanıp motora verilir (CodeQL js/regex-injection, PR #765 sonrası). Açık: yok. <!-- alan: mcp -->
 - 26.12.2026: 7. iş yükü G60 (kısmi): yerel MCP sunucusu (mcp-ide-server.cjs, IdeMcpPanel, ai:ideMcpStatus/ideMcpSet); salt okunur 3 araç, loopback+belirteç, her açılışta kapalı. Açık: sembol/terminal çıktısı araçları, resources/prompts, stdio kipi yok; gerçek bir MCP istemcisiyle elle denenmedi. <!-- alan: mcp -->
-- 26.12.2026: 7. iş yükü G52 (kısmi): onaylı npm audit + yerel model yükseltme planı + tıklayınca ajana devir (depAudit.ts, DepAuditPanel, ai:auditRun). Açık: pip-audit yok; geçmiş tutulmaz; ajanı kendiliğinden başlatmaz; gerçek Ollama/ajanla elle denenmedi. <!-- alan: ai-assistant -->
 <!-- durum:end -->

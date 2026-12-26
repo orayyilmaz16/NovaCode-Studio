@@ -243,7 +243,7 @@
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DepAuditPanel.tsx` | 49 |
 | `src/components/DiffHunks.tsx` | 453 |
-| `src/components/EditorArea.tsx` | 1050 |
+| `src/components/EditorArea.tsx` | 1052 |
 | `src/components/EditorNavHost.tsx` | 69 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/EvalPanel.tsx` | 52 |
@@ -302,6 +302,7 @@
 | `src/components/ModelComparePanel.tsx` | 46 |
 | `src/components/ModelMenu.tsx` | 85 |
 | `src/components/NewProjectDialog.tsx` | 116 |
+| `src/components/NextEditPanel.tsx` | 17 |
 | `src/components/NotebookView.tsx` | 198 |
 | `src/components/OllamaManager.tsx` | 122 |
 | `src/components/OpenApiView.tsx` | 87 |
@@ -329,7 +330,7 @@
 | `src/components/SaveAsTemplate.tsx` | 76 |
 | `src/components/SearchPanel.tsx` | 746 |
 | `src/components/SemIndexPanel.tsx` | 38 |
-| `src/components/SettingsPage.tsx` | 1182 |
+| `src/components/SettingsPage.tsx` | 1183 |
 | `src/components/SftpTransfers.tsx` | 128 |
 | `src/components/ShortcutSheet.tsx` | 62 |
 | `src/components/SidebarSection.tsx` | 68 |
@@ -510,6 +511,8 @@
 | `src/services/monacoShim.ts` | 28 |
 | `src/services/namedLayouts.ts` | 78 |
 | `src/services/newProject.ts` | 3 |
+| `src/services/nextEdit.ts` | 49 |
+| `src/services/nextEditMonaco.ts` | 71 |
 | `src/services/notebook.ts` | 173 |
 | `src/services/ollamaAdvice.ts` | 37 |
 | `src/services/ollamaModels.ts` | 29 |
@@ -636,7 +639,7 @@
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 1269 |
 | `src/i18n/uiTextAiChat.ts` | 257 |
-| `src/i18n/uiTextAiPreview.ts` | 626 |
+| `src/i18n/uiTextAiPreview.ts` | 638 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
 | `src/i18n/uiTextComp.ts` | 395 |
@@ -943,6 +946,7 @@
 | `scripts/tests/model-route.test.cjs` | 38 |
 | `scripts/tests/named-layouts.test.cjs` | 46 |
 | `scripts/tests/netguard.test.cjs` | 91 |
+| `scripts/tests/next-edit.test.cjs` | 46 |
 | `scripts/tests/not-dogrula.test.cjs` | 50 |
 | `scripts/tests/notebook.test.cjs` | 135 |
 | `scripts/tests/obsidian.test.cjs` | 94 |
@@ -1458,6 +1462,7 @@
 | [[sembol-arama]] | `docs/brain/details/sembol-arama.md` | Çalışma alanı geneli sembol arama (Ctrl+T / palette #): sınıf, işlev, tür tanımlarını ada göre bulur (7. iş yükü G63) |
 | [[settings-bicimlendirme]] | `docs/brain/details/settings-bicimlendirme.md` | Prettier biçimlendirme, gelişmiş ayar araması, kategori içi bölmeler ve seçici erişim ayrıntıları |
 | [[settings-tema]] | `docs/brain/details/settings-tema.md` | Renk temaları (palet ekleme), yazı tipleri, tema/görünüm ayarı ayrıntıları |
+| [[sonraki-duzenleme]] | `docs/brain/details/sonraki-duzenleme.md` | Sonraki düzenleme tahmini (G32): satır içi net değişiklikten örüntü, aday bulma, Tab/Esc akışı, kalite eşikleri, gizlilik |
 | [[terminal-bolme-cikti-konum]] | `docs/brain/details/terminal-bolme-cikti-konum.md` | Terminalde yan yana bölme, satır araması, çıktıyı dosyaya kaydetme, komut çıktısı ve hücre bazlı konumlar (terminal notundan taşındı) |
 | [[terminal-kabuk-entegrasyonu]] | `docs/brain/details/terminal-kabuk-entegrasyonu.md` | Kabuk entegrasyonu (OSC 133), hatayı yapay zekâya sor, renkli HTML kopyası, bölme düzeni saklama, Alt+Ok, Enter sezgisi düzeltmeleri (24.12.2026) |
 | [[terminal-sekmeler-ve-gecmis]] | `docs/brain/details/terminal-sekmeler-ve-gecmis.md` | Alt panel sekmeleri, Test sekmesi, başlatma hatası, bağlantı noktaları, sekme çubuğu düzeni, Agent Window menüsü |

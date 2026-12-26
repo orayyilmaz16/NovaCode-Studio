@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261226-162722-sonraki-duzenleme-tahmini-1d11|feat · Sonraki düzenleme tahmini]] → [[settings]] · [[smart-welcome]]
 - [[20261226-155506-alt-gorev-devri-d1e8|feat · Alt görev devri]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[settings]]
 - [[20261226-153136-paralel-ajan-worktree-607b|feat · Paralel ajan oturumları]] → [[source-control]] · [[merge-conflicts]] · [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261226-152055-arka-plan-ajan-gorevleri-7244|feat · Arka plan ajan görevleri]] → [[agent-board]] · [[source-control]] · [[versioning]]

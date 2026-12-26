@@ -19,6 +19,6 @@ Açık (G73'ün kalanı): terminale yalnız seçili değişkenleri verme; ajanı
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[editor-tools]]
-- **Kardeş notlar:** [[editor-nav-4-tur]]
+- **Kardeş notlar:** [[editor-nav-4-tur]] · [[sonraki-duzenleme]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

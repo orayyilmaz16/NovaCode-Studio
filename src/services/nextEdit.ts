@@ -1,0 +1,49 @@
+// Sonraki düzenleme tahmini (G32): saf mantık. Kullanıcının bir satırdaki net değişikliğinden ("eski parça → yeni parça") örüntü çıkarır,
+// dosyada aynı parçanın başka geçtiği yeri bulur. Model KULLANMAZ, hiçbir veri cihazdan çıkmaz; kalite eşiği: yalnız tek satırlık, anlamlı, kısa değiştirmeler.
+export interface EditPattern { oldFrag: string; newFrag: string }
+export interface NextEdit extends EditPattern { line: number; start: number; end: number; left: number }
+
+const WORD = /[\w$]/;
+export const MAX_FRAG = 60;
+export const MAX_LEFT = 50;
+export const MAX_LINES = 20000;
+
+/** İki satır metni arasındaki net değişikliği (kimlik parçası genişletilmiş) çıkarır; gürültülü/anlamsız değişiklikte null. */
+export function derivePattern(before: string, after: string): EditPattern | null {
+  if (before === after || before.includes('\n') || after.includes('\n')) return null;
+  let p = 0;
+  const max = Math.min(before.length, after.length);
+  while (p < max && before[p] === after[p]) p++;
+  let s = 0;
+  while (s < max - p && before[before.length - 1 - s] === after[after.length - 1 - s]) s++;
+  let a = p; let bEnd = before.length - s; let aEnd = after.length - s;
+  // tanımlayıcının ortasındaki değişiklik: kelimenin tamamına genişlet
+  while (a > 0 && WORD.test(before[a - 1]) && WORD.test(after[a - 1])) a--;
+  while (bEnd < before.length && aEnd < after.length && WORD.test(before[bEnd]) && WORD.test(after[aEnd])) { bEnd++; aEnd++; }
+  const oldFrag = before.slice(a, bEnd);
+  const newFrag = after.slice(a, aEnd);
+  if (oldFrag.length < 2 || oldFrag.length > MAX_FRAG || newFrag.length < 1 || newFrag.length > MAX_FRAG) return null;
+  if (!oldFrag.trim() || !newFrag.trim() || oldFrag === newFrag || !/[A-Za-z0-9_$]/.test(oldFrag)) return null;
+  return { oldFrag, newFrag };
+}
+
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const matcher = (oldFrag: string) => (/^[\w$]+$/.test(oldFrag) ? new RegExp(`(?<![\\w$])${esc(oldFrag)}(?![\\w$])`) : new RegExp(esc(oldFrag)));
+
+/** Düzenlenen satırdan sonra (sonra başa dönerek) örüntünün ilk uygulanabilir yerini bulur; yoksa ya da çok belirsizse (>MAX_LEFT) null. */
+export function findNext(lines: string[], pat: EditPattern, fromLine: number): NextEdit | null {
+  if (lines.length > MAX_LINES) return null;
+  const re = matcher(pat.oldFrag);
+  const hits: { line: number; start: number }[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (i + 1 === fromLine) continue;
+    const m = re.exec(lines[i]);
+    if (!m) continue;
+    if (lines[i].startsWith(pat.newFrag, m.index)) continue; // zaten uygulanmış (newFrag oldFrag'ı içerebilir)
+    hits.push({ line: i + 1, start: m.index });
+    if (hits.length > MAX_LEFT) return null;
+  }
+  if (!hits.length) return null;
+  const after = hits.find((h) => h.line > fromLine) ?? hits[0];
+  return { ...pat, line: after.line, start: after.start, end: after.start + pat.oldFrag.length, left: hits.length };
+}
