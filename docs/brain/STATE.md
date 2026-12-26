@@ -88,13 +88,14 @@
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
 | `electron/ai/ai-tools.cjs` | 269 |
-| `electron/ai/ai.cjs` | 683 |
+| `electron/ai/ai.cjs` | 692 |
 | `electron/ai/command-file.cjs` | 127 |
 | `electron/ai/completion.cjs` | 182 |
 | `electron/ai/injection-scan.cjs` | 35 |
 | `electron/ai/model-info.cjs` | 27 |
 | `electron/ai/ollama-manager.cjs` | 114 |
 | `electron/ai/partial-edit.cjs` | 111 |
+| `electron/ai/project-memory.cjs` | 89 |
 | `electron/ai/run-board.cjs` | 90 |
 | `electron/ai/run-history.cjs` | 74 |
 | `electron/ai/whisper.cjs` | 90 |
@@ -599,7 +600,7 @@
 | `src/i18n/uiText.ts` | 1008 |
 | `src/i18n/uiTextAgentBoard.ts` | 83 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
-| `src/i18n/uiTextAi.ts` | 1206 |
+| `src/i18n/uiTextAi.ts` | 1209 |
 | `src/i18n/uiTextAiChat.ts` | 257 |
 | `src/i18n/uiTextAiPreview.ts` | 242 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
@@ -912,6 +913,7 @@
 | `scripts/tests/problem-ask.test.cjs` | 37 |
 | `scripts/tests/product-support.test.cjs` | 83 |
 | `scripts/tests/project-instructions.test.cjs` | 38 |
+| `scripts/tests/project-memory.test.cjs` | 47 |
 | `scripts/tests/prompt-history.test.cjs` | 40 |
 | `scripts/tests/prompt-library.test.cjs` | 106 |
 | `scripts/tests/pty.test.cjs` | 131 |
@@ -1065,7 +1067,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1907 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1908 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 157 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

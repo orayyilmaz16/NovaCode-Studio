@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261226-053732-hafiza-katmanlari-7333|feat · Hafıza katmanları]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[brain-maintenance]]
 - [[20261226-052550-baglam-onerisi-bf5d|feat · Akıllı bağlam seçici]] → [[brain-maintenance]] · [[smart-welcome]]
 - [[20261226-051819-kapsam-bosluklari-68a0|feat · Kapsam boşluğu avcısı]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[source-control]] · [[testing]]
 - [[20261226-051052-satir-gecmisi-5739|feat · Satırın geçmişi]] → [[git-github]] · [[source-control]]

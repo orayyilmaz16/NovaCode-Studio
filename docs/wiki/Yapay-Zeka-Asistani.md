@@ -194,3 +194,6 @@ Bağlam bütçesi açıkken Ayarlar > Yapay zekâ'dan "Atılan eski iletileri ö
 
 ## Önerilen dosyalar
 Klasör açıkken soru yazarken küçük çipler ilgili dosyaları önerir: açık dosyanın içe aktardıkları, adı sorunla eşleşenler ve son açılanlar. Çipe basınca mesajına `@dosya` eklenir; hiçbir şey kendiliğinden eklenmez.
+
+## Hafıza katmanları
+Proje düzeyindeki `NOVA.md`/`AGENTS.md`'ye ek olarak (1) her projede geçerli genel hafızayı `~/.nova/NOVA.md` dosyasında, (2) klasör hafızalarını tutabilirsin: alt klasördeki `NOVA.md` ya da `AGENTS.md` ajana yalnız o klasördeki bir dosyada çalışırken gösterilir. Sohbet kutusunun üstündeki satır her birinden kaç tane olduğunu yazar. Bu dosyalara kişisel veri ve sır yazma.

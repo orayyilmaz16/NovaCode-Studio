@@ -194,3 +194,6 @@ With the context budget on, you can also turn on "Summarize trimmed older messag
 
 ## Suggested files
 While you type a question with a folder open, small chips suggest related files: ones imported by the open file, ones whose name matches your question, and recently opened ones. Click a chip to add `@file` to your message; nothing is added automatically.
+
+## Memory layers
+Beyond a project-level `NOVA.md`/`AGENTS.md`, you can keep (1) a global memory in `~/.nova/NOVA.md` that applies to every project, and (2) folder memories: a `NOVA.md` or `AGENTS.md` in a subfolder is shown to the agent only when it works on a file in that folder. The line above the chat box tells you how many of each exist. Keep personal data and secrets out of these files.

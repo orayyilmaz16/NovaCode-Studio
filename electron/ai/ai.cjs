@@ -21,6 +21,7 @@ const whisper = require('./whisper.cjs');
 const { ensureWhisper, stopWhisper, listWhisperModels, DEFAULT_WHISPER } = whisper;
 // Ajan araçları ve yol/komut güvenliği · sağlayıcı bağdaştırıcısı · istem yardımcıları (ayrı modüller, bu dosya IPC ve durumu tutar)
 const injection = require('./injection-scan.cjs');
+const projMem = require('./project-memory.cjs');
 const { TOOLS, FILE_EDIT_TOOLS, killTree, scrubSecrets, resolveInRoot, isSafeCommand, isRiskyPath, clip, runTool } = require('./ai-tools.cjs');
 const { PROVIDERS, isLoopback, safeBase, callOpenAI, extractToolCalls, setStall } = require('./ai-provider.cjs');
 const {
@@ -164,7 +165,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
     if (!runId || runs.has(runId)) return { success: false, error: 'invalid-run' };
     const provider = 'ollama'; // tek sağlayıcı; renderer'dan gelen değer yok sayılır
     const emit = (ev) => send('ai:event', { runId, ...ev });
-    const run = { abort: new AbortController(), pending: new Map(), procs: new Set() };
+    const run = { abort: new AbortController(), pending: new Map(), procs: new Set(), memSeen: new Set() };
     runs.set(runId, run);
     if (req.mode === 'agent') { board.start(runId, { label: req.label, root: getRoot() }); send('ai:runs', board.snapshot()); }
     insightAbort?.abort(); // arka plandaki başlık üretimi yeni yanıtın önünü tıkamasın
@@ -185,7 +186,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
       if (!cfg.model) throw new Error('Model adı boş.');
       const root = getRoot();
       const agent = req.mode === 'agent' && !!root;
-      let system = buildSystem({ root, lang: req.lang, agent, project: agent || req.useProject ? loadProjectInstructions(root) : '', extra: cleanPersona(req.persona) + cleanInstructions(req.instructions), thinking: req.thinking, autonomy: req.autonomy });
+      let system = buildSystem({ root, lang: req.lang, agent, project: (agent || req.useProject ? loadProjectInstructions(root) : '') + projMem.loadUserMemory(), extra: cleanPersona(req.persona) + cleanInstructions(req.instructions), thinking: req.thinking, autonomy: req.autonomy });
 
       // Harici sağlayıcı: ilk kullanımda açık rıza (+ özel adreste anahtar gönderimi onayı); sonra bağlam metni gizli kalıplardan temizlenir
       const remote = !isLoopback(cfg.base);
@@ -314,6 +315,8 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
           const cmdFailed = u.name === 'run_command' && /^çıkış hatası:/.test(out);
           if (u.name === 'run_command') lastCmdFailed = cmdFailed; // başarısız komuttan sonra model durursa "düzelt" uyarısı gider
           else if (FILE_EDIT_TOOLS.has(u.name) && !isError) lastCmdFailed = false;
+          // Klasör hafızası (G22): ajan alt klasörde bir dosyaya dokununca o klasörün NOVA.md/AGENTS.md'si (çalıştırma başına bir kez) sonuca eklenir; enjeksiyon taramasından da geçer (aşağıda)
+          if (!isError && !held && root && u.input && typeof u.input.path === 'string') { const fm = projMem.folderMemory(root, u.input.path, run.memSeen); if (fm) out += fm; }
           // Prompt-enjeksiyon (G15): dış içerikte modele yönelik talimat kalıbı varsa uyar, o turdan sonra otomatik onayı kapat (sezgi; içerik değişmez)
           if (!FILE_EDIT_TOOLS.has(u.name) && !held && typeof out === 'string') {
             const inj = injection.scanInjection(out);
@@ -369,7 +372,13 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp }) {
     if (!isLoopback(base)) return { success: false, error: 'not-local' };
     return modelInfo.modelContext({ base, model, signal: AbortSignal.timeout(4000) });
   });
-  ipcMain.handle('ai:projectInstructions', () => { const r = getRoot(); return r ? describeProjectInstructions(r) : null; });
+  ipcMain.handle('ai:projectInstructions', () => {
+    const r = getRoot();
+    const proj = r ? describeProjectInstructions(r) : null;
+    const user = projMem.describeUserMemory();
+    const folders = r ? projMem.countFolderMemories(r) : 0;
+    return proj || user || folders ? { ...(proj || { file: '', chars: 0, truncated: false, max: 0 }), user, folders } : null;
+  });
   ipcMain.handle('ai:runs', () => board.snapshot());
   // Eylem günlüğü (yalnız bellekte): runId doğrulanır; çıktı sır maskeli. markdown: dışa aktarma için hazır metin
   ipcMain.handle('ai:actionLog', (_e, runId) => {

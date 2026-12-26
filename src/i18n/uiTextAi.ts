@@ -1199,6 +1199,9 @@ export const AI_TEXT = {
   lwNoGit: {
     tr: "Bunun için bir Git deposunda açık, kaydedilmiş bir dosya gerekir.", en: "This needs a saved file open inside a Git repository.", de: "Dafür ist eine gespeicherte Datei in einem Git-Repository nötig.", ru: "Нужен сохранённый файл внутри Git-репозитория.", ar: "يتطلب ملفاً محفوظاً مفتوحاً داخل مستودع Git.", es: "Requiere un archivo guardado abierto dentro de un repositorio Git.", fr: "Nécessite un fichier enregistré ouvert dans un dépôt Git.", az: "Bunun üçün Git anbarında açıq, yadda saxlanmış fayl lazımdır.",
   },
+  aiMemLayers: {
+    tr: "Hafıza — genel: {user} kar. · klasör dosyası: {n}", en: "Memory — global: {user} chars · folder files: {n}", de: "Gedächtnis — global: {user} Zeichen · Ordnerdateien: {n}", ru: "Память — общая: {user} симв. · файлов папок: {n}", ar: "الذاكرة — عامة: {user} حرفاً · ملفات المجلدات: {n}", es: "Memoria — global: {user} car. · archivos de carpeta: {n}", fr: "Mémoire — globale : {user} car. · fichiers de dossier : {n}", az: "Yaddaş — ümumi: {user} simvol · qovluq faylları: {n}",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;
