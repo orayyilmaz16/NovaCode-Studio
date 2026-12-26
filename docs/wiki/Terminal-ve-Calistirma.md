@@ -51,3 +51,6 @@ Test sekmesinde **Yapay zekâ ile düzelt**, ajana hataları, ilgili test dosyal
 
 ## Son çalıştırılan görevler
 Görevi Çalıştır penceresi, listenin üstünde son çalıştırdığın görevleri (kaç kez, ne zaman) gösterir; birine tıklayınca yeniden çalışır. Geçmişi aynı listeden temizlersin. Çıkış kodu ve süre henüz gösterilmiyor.
+
+## Kapsam boşlukları
+Test sekmesinde "Kapsam boşluklarını bul" `coverage/lcov.info` (ya da istanbul `coverage-final.json`) dosyasını okur ve en çok kapsanmayan satır ve dal içeren dosyaları listeler. "Test öner" ajanı tam bu satırlar için başlatır. Rapor cihazından çıkmaz.

@@ -51,3 +51,6 @@ In the Test tab, **Fix with AI** gives the agent the failures, the related test 
 
 ## Recently run tasks
 The Run Task window lists your recently run tasks (with how many times and when) above the list; click one to run it again. Clear the history from the same list. Exit code and duration are not shown yet.
+
+## Coverage gaps
+In the Test tab, "Find coverage gaps" reads `coverage/lcov.info` (or istanbul's `coverage-final.json`) and lists the files with the most uncovered lines and branches. "Suggest tests" starts the agent on exactly those lines. The report stays on your device.

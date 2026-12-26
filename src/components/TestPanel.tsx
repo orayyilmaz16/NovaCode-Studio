@@ -7,6 +7,7 @@ import { countLive, failureSnippet, finalSummary, liveTests, stripAnsi } from '.
 import { cancelTestRun, clearTestRun, loadTestTasks, setTestWatch, startTestRun, useTestRun } from '../services/testRunStore';
 import { buildTestContext } from '../services/debugAi';
 import { AiExplain } from './AiExplain';
+import { CoverageGaps } from './CoverageGaps';
 import { askAssistant } from '../services/aiBridge';
 import { MAX_FIX_ATTEMPTS, buildFixPrompt, failSignature, fixLimiter, testFilesOf } from '../services/testFix';
 
@@ -230,6 +231,7 @@ export const TestPanel: React.FC<Props> = ({ root, clearKey, onOpenFolder }) => 
           )}
         </>
       )}
+      {root && <CoverageGaps root={root} />}
     </div>
   );
 };

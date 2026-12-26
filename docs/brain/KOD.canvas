@@ -13,7 +13,7 @@
 		{
 			"id": "alan-src-components",
 			"type": "text",
-			"text": "## `src/components` (27)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[collab-invite]] · [[data-viewers]] · [[debugging]] · [[editor-tools]] · [[explorer]] · [[extensions]] · [[git-github]] · [[http-client]] · [[lsp]] · [[mcp]] · [[notebook]] · [[preview]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[docs/brain/actions/shortcuts|shortcuts]] · [[smart-welcome]] · [[source-control]] · [[sqlite-viewer]] · [[templates]] · [[terminal]] · [[text-buffer]] · [[ui-design]] · [[updates]]",
+			"text": "## `src/components` (28)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[collab-invite]] · [[data-viewers]] · [[debugging]] · [[editor-tools]] · [[explorer]] · [[extensions]] · [[git-github]] · [[http-client]] · [[lsp]] · [[mcp]] · [[notebook]] · [[preview]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[docs/brain/actions/shortcuts|shortcuts]] · [[smart-welcome]] · [[source-control]] · [[sqlite-viewer]] · [[templates]] · [[terminal]] · [[testing]] · [[text-buffer]] · [[ui-design]] · [[updates]]",
 			"x": 0,
 			"y": 0,
 			"width": 400,

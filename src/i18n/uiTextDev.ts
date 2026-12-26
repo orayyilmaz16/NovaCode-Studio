@@ -603,6 +603,24 @@ export const DEV_TEXT = {
   pnlTestFixLimit: {
     tr: "Aynı testler {n} denemede düzelmedi. Elle bak ya da farklı bir yaklaşım dene; yine de denemek için düğmeye tekrar bas.", en: "The same tests are still failing after {n} attempts. Take a look yourself or try another approach; press the button again to retry anyway.", de: "Dieselben Tests schlagen nach {n} Versuchen weiter fehl. Schau selbst nach oder versuche einen anderen Ansatz; zum erneuten Versuch den Button nochmals drücken.", ru: "Те же тесты не проходят после {n} попыток. Посмотрите сами или попробуйте другой подход; нажмите кнопку ещё раз, чтобы всё равно повторить.", ar: "ما زالت الاختبارات نفسها فاشلة بعد {n} محاولات. راجعها بنفسك أو جرّب نهجًا آخر؛ اضغط الزر مرة أخرى للمحاولة رغم ذلك.", es: "Las mismas pruebas siguen fallando tras {n} intentos. Míralo tú o prueba otro enfoque; pulsa el botón de nuevo para reintentar igualmente.", fr: "Les mêmes tests échouent encore après {n} essais. Regarde toi-même ou essaie une autre approche ; appuie de nouveau sur le bouton pour réessayer quand même.", az: "Eyni testlər {n} cəhddən sonra da keçmir. Özün bax və ya başqa yanaşma sına; yenə də cəhd üçün düyməni təkrar bas.",
   },
+  cvLoad: {
+    tr: "Kapsam boşluklarını bul", en: "Find coverage gaps", de: "Abdeckungslücken finden", ru: "Найти пробелы покрытия", ar: "البحث عن فجوات التغطية", es: "Buscar huecos de cobertura", fr: "Trouver les lacunes de couverture", az: "Əhatə boşluqlarını tap",
+  },
+  cvNone: {
+    tr: "Kapsam raporu bulunamadı (coverage/lcov.info). Önce testleri kapsamla çalıştır, örn. `npm test -- --coverage`.", en: "No coverage report found (coverage/lcov.info). Run the tests with coverage first, e.g. `npm test -- --coverage`.", de: "Kein Abdeckungsbericht gefunden (coverage/lcov.info). Tests zuerst mit Abdeckung ausführen, z. B. `npm test -- --coverage`.", ru: "Отчёт о покрытии не найден (coverage/lcov.info). Сначала запустите тесты с покрытием, например `npm test -- --coverage`.", ar: "لم يُعثر على تقرير التغطية (coverage/lcov.info). شغّل الاختبارات مع التغطية أولاً، مثل `npm test -- --coverage`.", es: "No se encontró informe de cobertura (coverage/lcov.info). Ejecuta antes las pruebas con cobertura, p. ej. `npm test -- --coverage`.", fr: "Aucun rapport de couverture (coverage/lcov.info). Lancez d’abord les tests avec couverture, p. ex. `npm test -- --coverage`.", az: "Əhatə hesabatı tapılmadı (coverage/lcov.info). Əvvəlcə testləri əhatə ilə işə sal, məs. `npm test -- --coverage`.",
+  },
+  cvClean: {
+    tr: "Kapsanmayan kod görünmüyor.", en: "No uncovered code found.", de: "Kein nicht abgedeckter Code gefunden.", ru: "Непокрытого кода не найдено.", ar: "لا توجد شيفرة غير مغطاة.", es: "No hay código sin cubrir.", fr: "Aucun code non couvert.", az: "Əhatə olunmayan kod görünmür.",
+  },
+  cvSuggest: {
+    tr: "Test öner", en: "Suggest tests", de: "Tests vorschlagen", ru: "Предложить тесты", ar: "اقتراح اختبارات", es: "Sugerir pruebas", fr: "Suggérer des tests", az: "Test təklif et",
+  },
+  cvLines: {
+    tr: "Kapsanmayan satırlar", en: "Uncovered lines", de: "Nicht abgedeckte Zeilen", ru: "Непокрытые строки", ar: "الأسطر غير المغطاة", es: "Líneas sin cubrir", fr: "Lignes non couvertes", az: "Əhatə olunmayan sətirlər",
+  },
+  cvBranches: {
+    tr: "alınmayan dal", en: "branches not taken", de: "nicht genommene Zweige", ru: "непройденные ветви", ar: "فروع لم تُنفَّذ", es: "ramas no tomadas", fr: "branches non prises", az: "keçilməyən budaqlar",
+  },
 } satisfies Record<string, Dict>;
 
 export type DevTextKey = keyof typeof DEV_TEXT;
