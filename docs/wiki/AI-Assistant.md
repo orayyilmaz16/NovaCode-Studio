@@ -266,3 +266,6 @@ Under **Settings > AI > Agent commands in a dev container**, start a local Docke
 
 ## Agent debugging (read-only)
 In agent mode the AI can ask to run a Node/JS file with up to 5 breakpoints (`debug_inspect`). **Every call needs your approval.** At the first stop it reads the call stack, local variables and watch expressions, then closes the session: no stepping and no writes (watch expressions that would change something are rejected). Variables with secret-looking names are hidden. It will not start while your own debug session is open.
+
+## Structural search and replace
+In the Search panel, **Structural search** finds code by its syntax tree instead of text. Write a code snippet as the pattern: `$NAME` captures one expression, `$$$NAME` a list. Example: `console.log($$$ARGS)` finds every call (not comments or strings); `try { $$$B } catch ($E) {}` finds empty catch blocks. Add a replacement template (`logger.debug($$$ARGS)`), preview, tick the matches and apply (with confirmation). Each file is re-parsed and not written if the result would be invalid code. JS/TS only; local parser, no network.

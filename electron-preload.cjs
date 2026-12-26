@@ -196,6 +196,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     smart: (opts) => ipcRenderer.invoke('search:smart', opts),
     replace: (opts) => ipcRenderer.invoke('search:replace', opts),
     recipes: () => ipcRenderer.invoke('search:recipes'),
+    structural: (opts) => ipcRenderer.invoke('search:structural', opts),
     cancel: (id) => ipcRenderer.invoke('search:cancel', id)
   },
   analytics: {

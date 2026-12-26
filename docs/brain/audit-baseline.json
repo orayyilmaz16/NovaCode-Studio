@@ -302,6 +302,21 @@
    "sev": "düşük"
   },
   {
+   "k": "Q-CONSOLE|src/components/StructuralSearch.tsx",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "Q-CONSOLE|src/i18n/uiTextAiPreview.ts",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "Q-EMPTY-CATCH|src/components/StructuralSearch.tsx",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
    "k": "Q-TODO|electron/workspace/ext-sandbox.cjs",
    "n": 3,
    "sev": "düşük"

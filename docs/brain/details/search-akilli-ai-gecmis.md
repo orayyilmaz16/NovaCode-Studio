@@ -42,6 +42,6 @@ Mod seçici **Tam / Akıllı / AI** (`nova.search.mode.v1`, yalnız arayüz terc
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[search-palette]]
-- **Kardeş notlar:** [[anlamsal-kod-dizini]] · [[arama-tarifleri]] · [[gorev-gecmisi]] · [[sembol-arama]]
+- **Kardeş notlar:** [[anlamsal-kod-dizini]] · [[arama-tarifleri]] · [[gorev-gecmisi]] · [[sembol-arama]] · [[yapisal-arama]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

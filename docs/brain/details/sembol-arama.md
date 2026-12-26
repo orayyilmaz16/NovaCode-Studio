@@ -17,7 +17,7 @@ KVKK/güvenlik: yerel, ağ/model yok; yeni IPC yok; sonuç düz metin. Açık: *
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[search-palette]]
-- **Kardeş notlar:** [[anlamsal-kod-dizini]] · [[arama-tarifleri]] · [[gorev-gecmisi]] · [[search-akilli-ai-gecmis]]
+- **Kardeş notlar:** [[anlamsal-kod-dizini]] · [[arama-tarifleri]] · [[gorev-gecmisi]] · [[search-akilli-ai-gecmis]] · [[yapisal-arama]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 

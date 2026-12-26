@@ -676,6 +676,51 @@ export const AIP_TEXT = {
   nnToggle: {
     tr: "Ağ yok kipini aç (ajan komutları)", en: "Enable no-network mode (agent commands)", de: "Kein-Netzwerk-Modus aktivieren (Agentenbefehle)", ru: "Включить режим без сети (команды агента)", ar: "تفعيل وضع بلا شبكة (أوامر الوكيل)", es: "Activar modo sin red (comandos del agente)", fr: "Activer le mode sans réseau (commandes de l’agent)", az: "Şəbəkəsiz rejimi aç (agent əmrləri)",
   },
+  ssTitle: {
+    tr: "Yapısal arama (kod yapısına göre)", en: "Structural search (by code structure)", de: "Strukturelle Suche (nach Codestruktur)", ru: "Структурный поиск (по структуре кода)", ar: "بحث بنيوي (حسب بنية الشيفرة)", es: "Búsqueda estructural (por estructura del código)", fr: "Recherche structurelle (par structure du code)", az: "Struktur axtarışı (kod quruluşuna görə)",
+  },
+  ssHelp: {
+    tr: "Desen bir kod parçasıdır; $AD tek bir ifadeyi, $$$AD bir listeyi (argümanlar, deyimler) yakalar. Örn. console.log($$$ARGS). JS/TS dosyalarında çalışır; yerel ayrıştırıcı, ağ yok. Değiştirme şablonunda aynı adlar kullanılır.", en: "The pattern is a piece of code; $NAME captures one expression, $$$NAME a list (arguments, statements). E.g. console.log($$$ARGS). Works on JS/TS files; local parser, no network. Use the same names in the replacement template.", de: "Das Muster ist ein Codestück; $NAME erfasst einen Ausdruck, $$$NAME eine Liste (Argumente, Anweisungen). Z. B. console.log($$$ARGS). Funktioniert für JS/TS-Dateien; lokaler Parser, kein Netzwerk. Im Ersatz dieselben Namen verwenden.", ru: "Шаблон — фрагмент кода; $NAME захватывает одно выражение, $$$NAME — список (аргументы, операторы). Напр. console.log($$$ARGS). Работает с файлами JS/TS; локальный парсер, без сети. В шаблоне замены используйте те же имена.", ar: "النمط جزء من الشيفرة؛ $NAME يلتقط تعبيرًا واحدًا و$$$NAME قائمة (وسائط، عبارات). مثال: console.log($$$ARGS). يعمل مع ملفات JS/TS؛ محلل محلي بلا شبكة. استخدم الأسماء نفسها في قالب الاستبدال.", es: "El patrón es un fragmento de código; $NAME captura una expresión y $$$NAME una lista (argumentos, sentencias). P. ej. console.log($$$ARGS). Funciona en archivos JS/TS; analizador local, sin red. Usa los mismos nombres en la plantilla de reemplazo.", fr: "Le motif est un morceau de code ; $NAME capture une expression, $$$NAME une liste (arguments, instructions). Ex. console.log($$$ARGS). Fonctionne sur les fichiers JS/TS ; analyseur local, sans réseau. Utilisez les mêmes noms dans le modèle de remplacement.", az: "Nümunə kod parçasıdır; $AD bir ifadəni, $$$AD siyahını (arqumentlər, ifadələr) tutur. Məs. console.log($$$ARGS). JS/TS fayllarında işləyir; yerli analizator, şəbəkə yoxdur. Əvəzetmə şablonunda eyni adlardan istifadə et.",
+  },
+  ssPattern: {
+    tr: "Desen", en: "Pattern", de: "Muster", ru: "Шаблон", ar: "النمط", es: "Patrón", fr: "Motif", az: "Nümunə",
+  },
+  ssReplace: {
+    tr: "Değiştirme şablonu (boşsa yalnız ara)", en: "Replacement template (empty = search only)", de: "Ersetzungsvorlage (leer = nur suchen)", ru: "Шаблон замены (пусто = только поиск)", ar: "قالب الاستبدال (فارغ = بحث فقط)", es: "Plantilla de reemplazo (vacía = solo buscar)", fr: "Modèle de remplacement (vide = recherche seule)", az: "Əvəzetmə şablonu (boşdursa yalnız axtar)",
+  },
+  ssRun: {
+    tr: "Ara / önizle", en: "Search / preview", de: "Suchen / Vorschau", ru: "Найти / предпросмотр", ar: "بحث / معاينة", es: "Buscar / vista previa", fr: "Chercher / aperçu", az: "Axtar / önbaxış",
+  },
+  ssApply: {
+    tr: "Seçilenleri uygula", en: "Apply selected", de: "Auswahl anwenden", ru: "Применить выбранное", ar: "تطبيق المحدد", es: "Aplicar selección", fr: "Appliquer la sélection", az: "Seçilənləri tətbiq et",
+  },
+  ssCount: {
+    tr: "{n} eşleşme", en: "{n} matches", de: "{n} Treffer", ru: "Совпадений: {n}", ar: "{n} تطابقات", es: "{n} coincidencias", fr: "{n} correspondances", az: "{n} uyğunluq",
+  },
+  ssTruncated: {
+    tr: "Sonuç sınırına ulaşıldı; deseni daralt.", en: "Result limit reached; narrow the pattern.", de: "Ergebnislimit erreicht; Muster eingrenzen.", ru: "Достигнут предел результатов; сузьте шаблон.", ar: "بلغت حدّ النتائج؛ ضيّق النمط.", es: "Se alcanzó el límite de resultados; acota el patrón.", fr: "Limite de résultats atteinte ; affinez le motif.", az: "Nəticə həddinə çatıldı; nümunəni daralt.",
+  },
+  ssConfirm: {
+    tr: "Seçilen {n} eşleşme değiştirilecek. Her dosya yeniden ayrıştırılır; sonuç geçerli kod değilse o dosya yazılmaz. Geri almak için yerel geçmişi/Git'i kullanabilirsin. Devam edilsin mi?", en: "The {n} selected matches will be replaced. Each file is re-parsed; if the result is not valid code that file is not written. You can undo via local history/Git. Continue?", de: "Die {n} ausgewählten Treffer werden ersetzt. Jede Datei wird neu geparst; ist das Ergebnis kein gültiger Code, wird sie nicht geschrieben. Rückgängig über lokalen Verlauf/Git. Fortfahren?", ru: "Выбранные совпадения ({n}) будут заменены. Каждый файл разбирается заново; если результат — не корректный код, файл не записывается. Отменить можно через локальную историю/Git. Продолжить?", ar: "سيتم استبدال {n} من التطابقات المحددة. يُعاد تحليل كل ملف؛ وإن لم تكن النتيجة شيفرة صالحة فلن يُكتب الملف. يمكنك التراجع عبر السجل المحلي/Git. المتابعة؟", es: "Se reemplazarán las {n} coincidencias seleccionadas. Cada archivo se vuelve a analizar; si el resultado no es código válido, ese archivo no se escribe. Puedes deshacer con el historial local/Git. ¿Continuar?", fr: "Les {n} correspondances sélectionnées seront remplacées. Chaque fichier est ré-analysé ; si le résultat n’est pas du code valide, le fichier n’est pas écrit. Annulation possible via l’historique local/Git. Continuer ?", az: "Seçilən {n} uyğunluq dəyişdiriləcək. Hər fayl yenidən təhlil olunur; nəticə düzgün kod deyilsə fayl yazılmır. Yerli tarixçə/Git ilə geri qaytara bilərsən. Davam edilsin?",
+  },
+  ssDone: {
+    tr: "{files} dosyada {n} eşleşme değiştirildi.", en: "Replaced {n} matches in {files} files.", de: "{n} Treffer in {files} Dateien ersetzt.", ru: "Заменено совпадений: {n} в файлах: {files}.", ar: "تم استبدال {n} تطابقات في {files} ملفات.", es: "Se reemplazaron {n} coincidencias en {files} archivos.", fr: "{n} correspondances remplacées dans {files} fichiers.", az: "{files} faylda {n} uyğunluq dəyişdirildi.",
+  },
+  ssErr: {
+    tr: "Olmadı ({e}). Desen tek bir geçerli JS/TS ifadesi ya da deyimi olmalı; şablondaki adlar desende bulunmalı.", en: "Failed ({e}). The pattern must be a single valid JS/TS expression or statement; template names must exist in the pattern.", de: "Fehlgeschlagen ({e}). Das Muster muss ein einzelner gültiger JS/TS-Ausdruck oder eine Anweisung sein; Namen der Vorlage müssen im Muster vorkommen.", ru: "Не удалось ({e}). Шаблон должен быть одним корректным выражением или оператором JS/TS; имена в замене должны быть в шаблоне.", ar: "فشل ({e}). يجب أن يكون النمط تعبيرًا أو عبارة JS/TS واحدة صالحة؛ ويجب أن تكون أسماء القالب موجودة في النمط.", es: "Falló ({e}). El patrón debe ser una única expresión o sentencia JS/TS válida; los nombres de la plantilla deben existir en el patrón.", fr: "Échec ({e}). Le motif doit être une seule expression ou instruction JS/TS valide ; les noms du modèle doivent exister dans le motif.", az: "Alınmadı ({e}). Nümunə tək düzgün JS/TS ifadəsi olmalıdır; şablondakı adlar nümunədə olmalıdır.",
+  },
+  ssP1: {
+    tr: "console.log çağrıları", en: "console.log calls", de: "console.log-Aufrufe", ru: "Вызовы console.log", ar: "استدعاءات console.log", es: "Llamadas a console.log", fr: "Appels console.log", az: "console.log çağırışları",
+  },
+  ssP2: {
+    tr: "Boş catch blokları", en: "Empty catch blocks", de: "Leere catch-Blöcke", ru: "Пустые блоки catch", ar: "كتل catch الفارغة", es: "Bloques catch vacíos", fr: "Blocs catch vides", az: "Boş catch blokları",
+  },
+  ssP3: {
+    tr: "== yerine ===", en: "== to ===", de: "== zu ===", ru: "== на ===", ar: "== إلى ===", es: "== a ===", fr: "== vers ===", az: "== əvəzinə ===",
+  },
+  ssP4: {
+    tr: "var yerine let", en: "var to let", de: "var zu let", ru: "var на let", ar: "var إلى let", es: "var a let", fr: "var vers let", az: "var əvəzinə let",
+  },
 } satisfies Record<string, Dict>;
 
 export type AipTextKey = keyof typeof AIP_TEXT;

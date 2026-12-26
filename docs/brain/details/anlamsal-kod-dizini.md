@@ -25,6 +25,6 @@ Anlamsal doğruluk gömme modeline bağlı; sembol/AST bilgisi yok (bkz. G64); b
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[search-palette]]
-- **Kardeş notlar:** [[arama-tarifleri]] · [[gorev-gecmisi]] · [[search-akilli-ai-gecmis]] · [[sembol-arama]]
+- **Kardeş notlar:** [[arama-tarifleri]] · [[gorev-gecmisi]] · [[search-akilli-ai-gecmis]] · [[sembol-arama]] · [[yapisal-arama]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

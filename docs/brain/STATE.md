@@ -78,7 +78,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 554 |
-| `electron-preload.cjs` | 571 |
+| `electron-preload.cjs` | 572 |
 | `electron/ai/agent-container.cjs` | 64 |
 | `electron/ai/agent-flow.cjs` | 84 |
 | `electron/ai/agent-guard.cjs` | 182 |
@@ -167,9 +167,10 @@
 | `electron/workspace/recipes.cjs` | 63 |
 | `electron/workspace/search-glob.cjs` | 87 |
 | `electron/workspace/search-rules.cjs` | 7 |
-| `electron/workspace/search.cjs` | 431 |
+| `electron/workspace/search.cjs` | 432 |
 | `electron/workspace/snippets.cjs` | 106 |
 | `electron/workspace/sqlite.cjs` | 232 |
+| `electron/workspace/struct-search.cjs` | 233 |
 | `electron/workspace/template-pack.cjs` | 76 |
 | `electron/workspace/templates.cjs` | 203 |
 | `electron/workspace/textbuffer.cjs` | 312 |
@@ -183,7 +184,7 @@
 |---|---|
 | `src/App.tsx` | 2006 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 1119 |
+| `src/types.ts` | 1120 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -330,7 +331,7 @@
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 108 |
 | `src/components/SaveAsTemplate.tsx` | 76 |
-| `src/components/SearchPanel.tsx` | 746 |
+| `src/components/SearchPanel.tsx` | 748 |
 | `src/components/SemIndexPanel.tsx` | 38 |
 | `src/components/SettingsPage.tsx` | 1184 |
 | `src/components/SftpTransfers.tsx` | 128 |
@@ -342,6 +343,7 @@
 | `src/components/SplashScreen.tsx` | 56 |
 | `src/components/StatusCursor.tsx` | 203 |
 | `src/components/StatusIndent.tsx` | 48 |
+| `src/components/StructuralSearch.tsx` | 71 |
 | `src/components/SummaryCard.tsx` | 25 |
 | `src/components/TabContextMenu.tsx` | 57 |
 | `src/components/TabSetsDialog.tsx` | 119 |
@@ -641,7 +643,7 @@
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 1269 |
 | `src/i18n/uiTextAiChat.ts` | 257 |
-| `src/i18n/uiTextAiPreview.ts` | 683 |
+| `src/i18n/uiTextAiPreview.ts` | 728 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
 | `src/i18n/uiTextComp.ts` | 395 |
@@ -1034,6 +1036,7 @@
 | `scripts/tests/ssh-xfer-ui.test.cjs` | 52 |
 | `scripts/tests/ssh.test.cjs` | 108 |
 | `scripts/tests/stored-number.test.cjs` | 47 |
+| `scripts/tests/struct-search.test.cjs` | 75 |
 | `scripts/tests/symbol-refs.test.cjs` | 42 |
 | `scripts/tests/symbol-search.test.cjs` | 53 |
 | `scripts/tests/sync-main.test.cjs` | 135 |
@@ -1119,7 +1122,7 @@
 | ports | `ports:kill`, `ports:list` |
 | preview | `preview:drop`, `preview:put` |
 | pty | `pty:available`, `pty:profiles`, `pty:resize`, `pty:saveText`, `pty:start`, `pty:stop`, `pty:write` |
-| search | `search:cancel`, `search:files`, `search:recipes`, `search:replace`, `search:smart`, `search:text` |
+| search | `search:cancel`, `search:files`, `search:recipes`, `search:replace`, `search:smart`, `search:structural`, `search:text` |
 | secrets | `secrets:get`, `secrets:has`, `secrets:set` |
 | snippets | `snippets:load`, `snippets:read`, `snippets:save` |
 | sql | `sql:exportCsv`, `sql:query`, `sql:tables` |
@@ -1481,6 +1484,7 @@
 | [[ui-responsive]] | `docs/brain/details/ui-responsive.md` | Telefon, tablet ve masaüstü kırılımları, duyarlı kenar çubuğu ve duyarlılık kuralları |
 | [[updates-gecmis]] | `docs/brain/details/updates-gecmis.md` | Güncelleme: denetim düzeltmeleri ve bağımlılık otopilotu ayrıntıları |
 | [[versioning-bulut-etiket]] | `docs/brain/details/versioning-bulut-etiket.md` | Bulutta sürüm hazırlığı, etiket tamamlama, token ve PR şablonu ayrıntıları |
+| [[yapisal-arama]] | `docs/brain/details/yapisal-arama.md` | Yapısal arama/değiştirme (G64): örnekle desen (AST), üst-değişkenler, prettier ayrıştırıcıları, önizleme/uygulama güvenliği, sınırlar |
 | [[DOCKER]] | `docs/brain/DOCKER.md` | Docker (otomatik üretilir) |
 | [[KOD-HARITASI]] | `docs/brain/KOD-HARITASI.md` | Kod → aksiyon haritası |
 | [[LOG]] | `docs/brain/LOG.md` | Değişiklik günlüğü (otomatik) |
