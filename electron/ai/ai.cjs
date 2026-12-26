@@ -4,7 +4,7 @@
 // - Araçlar yalnız açık çalışma klasörü içinde çalışır (gerçek yol + sembolik bağ denetimi); gizli dosyalar reddedilir.
 // - Yazma/komut araçları kullanıcı onayı ister (yazma için "otomatik onay" ayarı opsiyoneldir; komut her zaman sorar).
 // - Özel taban adres yalnız https:// veya yerel (localhost/127.0.0.1) http:// olabilir.
-const { ipcMain } = require('electron');
+const { ipcMain, dialog } = require('electron');
 const commitMsg = require('./ai-commit.cjs');
 const aiSearch = require('./ai-search.cjs');
 const aiShell = require('./ai-shell.cjs');
@@ -369,6 +369,33 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
   });
 
   // Model bağlam penceresi (yalnız loopback Ollama /api/show); model adı doğrulanır, sonuç saklanmaz
+  // Referans kitaplık (G25): klasörü KULLANICI diyalogla seçer (renderer yol veremez); dizin yalnız bellekte, yol userData/library.json'da. Ağ yok.
+  const lib = require('./library.cjs');
+  const libFile = () => require('path').join(require('electron').app.getPath('userData'), 'library.json');
+  let libState = { folder: '', index: null, at: 0 };
+  try { const j = JSON.parse(require('fs').readFileSync(libFile(), 'utf8')); if (j && typeof j.folder === 'string') libState.folder = j.folder; } catch { /* yok */ }
+  const libBuild = (force) => {
+    if (!libState.folder) return null;
+    if (force || !libState.index || Date.now() - libState.at > 60000) { libState.index = lib.build(libState.folder); libState.at = Date.now(); }
+    return libState.index;
+  };
+  const libStatus = () => { const i = libBuild(false); return { folder: libState.folder, files: i ? i.files : 0, chunks: i ? i.chunks.length : 0, truncated: !!(i && i.truncated) }; };
+  const libSave = () => { try { require('fs').writeFileSync(libFile(), JSON.stringify({ folder: libState.folder })); } catch { /* yazılamadı */ } };
+  ipcMain.handle('ai:libraryStatus', () => libStatus());
+  ipcMain.handle('ai:libraryChoose', async () => {
+    const w = getWindow();
+    const r = await dialog.showOpenDialog(w && !w.isDestroyed() ? w : undefined, { properties: ['openDirectory'] });
+    if (r.canceled || !r.filePaths[0]) return libStatus();
+    libState = { folder: r.filePaths[0], index: null, at: 0 }; libSave(); libBuild(true);
+    return libStatus();
+  });
+  ipcMain.handle('ai:libraryClear', () => { libState = { folder: '', index: null, at: 0 }; libSave(); return libStatus(); });
+  ipcMain.handle('ai:librarySearch', (_e, query) => {
+    if (typeof query !== 'string' || !query.trim()) return { success: false, error: 'empty', hits: [] };
+    const i = libBuild(false);
+    if (!i) return { success: false, error: 'no-library', hits: [] };
+    return { success: true, hits: lib.search(i, query.slice(0, 500)).map((h) => ({ file: h.file, text: scrubSecrets(h.text) })) };
+  });
   ipcMain.handle('ai:modelContext', async (_e, model) => {
     const base = safeBase('ollama').replace(/\/v1$/, '');
     if (!isLoopback(base)) return { success: false, error: 'not-local' };

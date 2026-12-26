@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261226-094313-is-yuku-7-dilim-54-3b74|26.12.2026 · is-yuku-7-dilim-54]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261226-093158-is-yuku-7-dilim-53-524c|26.12.2026 · is-yuku-7-dilim-53]] → [[git-github]]
 - [[20261226-091022-is-yuku-7-dilim-52-a274|26.12.2026 · is-yuku-7-dilim-52]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261226-085747-is-yuku-7-dilim-51-fc0f|26.12.2026 · is-yuku-7-dilim-51]] → [[agent-board]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261225-063212-ozellik-dilim-15-parquet-2344|25.12.2026 · ozellik-dilim-15-parquet]] → [[data-viewers]]
 - [[20261225-061058-ozellik-dilim-14-kayit-55fd|25.12.2026 · ozellik-dilim-14-kayit]] → [[terminal]]
 - [[20261225-044519-ozellik-dilim-13-json-fece|25.12.2026 · ozellik-dilim-13-json]] → [[data-viewers]]
-- [[20261224-175318-ozellik-f37-baba|24.12.2026 · ozellik-f37]] → [[brain-maintenance]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

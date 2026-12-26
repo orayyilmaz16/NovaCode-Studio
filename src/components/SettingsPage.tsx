@@ -44,6 +44,7 @@ import { ThemeIo } from './ThemeIo';
 import { ThemeGallery } from './ThemeGallery';
 import { WorkspaceSettingsIo } from './WorkspaceSettingsIo';
 import { OllamaManager } from './OllamaManager';
+import { LibraryPanel } from './LibraryPanel';
 import { UsageStatsPanel } from './UsageStatsPanel';
 import { analyzeCrash } from '../services/crashAsk';
 import '../i18n/uiTextAi';
@@ -1159,7 +1160,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onClose, onOpenExten
                   </>
                 )}
                 {current.id === 'appearance' && <><ThemeIo /><ThemeGallery /></>}
-                {current.id === 'ai' && <><OllamaManager /><UsageStatsPanel /></>}
+                {current.id === 'ai' && <><OllamaManager /><LibraryPanel /><UsageStatsPanel /></>}
                 {current.id === 'extensions' && <ExtensionsSettings onOpenStore={onOpenExtensions} />}
                 {current.id === 'mcp' && <McpSettings />}
                 {current.id === 'trust' && <TrustSettings />}

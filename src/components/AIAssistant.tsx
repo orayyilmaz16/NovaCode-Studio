@@ -701,6 +701,11 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       if (id === 'diff' && rootPath) { const r = await window.electronAPI?.gitDiffText?.(rootPath).catch(() => null); body = r && r.success ? r.text : ''; }
       else if (id === 'errors') body = problemsText(getProblems().items, rootPath ?? undefined);
       else if (id === 'selection') body = getSelectedText();
+      else if (id === 'library') { // G25: kullanıcının yerel referans kitaplığında ara (iletinin kendisi sorgu); yalnız yerel dosyalar
+        const q = raw.replace(/(^|\s)@\w+/g, ' ').trim();
+        const r = q ? await window.electronAPI?.ai?.librarySearch?.(q).catch(() => null) : null;
+        body = r && r.success ? r.hits.map((h) => `# ${h.file}\n${h.text}`).join('\n\n') : '';
+      }
       const blk = formatCtxBlock(id, body);
       if (blk) parts.push(blk);
     }

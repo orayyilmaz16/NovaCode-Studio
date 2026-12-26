@@ -600,6 +600,10 @@ export interface ElectronBridge {
     wsSettingsRead: () => Promise<{ success: true; exists: false } | { success: true; exists: true; text: string } | { success: false; error: 'no-workspace' | 'untrusted' | 'bad-dir' | 'bad-target' | 'bad-text' | 'read-failed' }>;
     /** Ollama model yöneticisi (yalnız yerel uç nokta). Çekme/silme `confirmed: true` ister (arayüz onayı). */
     appendLesson?: (req: { text: string; confirmed: boolean }) => Promise<{ success: boolean; file?: string; error?: 'invalid' | 'empty' | 'too-big' | 'failed' | 'not-confirmed' | 'no-root' }>;
+    libraryStatus?: () => Promise<{ folder: string; files: number; chunks: number; truncated: boolean }>;
+    libraryChoose?: () => Promise<{ folder: string; files: number; chunks: number; truncated: boolean }>;
+    libraryClear?: () => Promise<{ folder: string; files: number; chunks: number; truncated: boolean }>;
+    librarySearch?: (query: string) => Promise<{ success: boolean; error?: string; hits: { file: string; text: string }[] }>;
     systemMemory?: () => Promise<{ totalGB: number; freeGB: number }>;
     ollamaList: () => Promise<{ success: boolean; error?: string; models: { name: string; size: number; modified: string; params: string }[] }>;
     ollamaPull: (req: { name: string; confirmed: boolean }) => Promise<{ success: boolean; error?: string; message?: string }>;

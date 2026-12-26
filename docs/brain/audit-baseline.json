@@ -63,12 +63,17 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/ai/ai.cjs",
-   "n": 4,
+   "n": 6,
    "sev": "düşük"
   },
   {
    "k": "PERF-SYNC-FS|electron/ai/command-file.cjs",
    "n": 4,
+   "sev": "düşük"
+  },
+  {
+   "k": "PERF-SYNC-FS|electron/ai/library.cjs",
+   "n": 2,
    "sev": "düşük"
   },
   {

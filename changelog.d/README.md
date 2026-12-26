@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261226-094312-referans-kitaplik-627b|feat · Referans kitaplık]] → [[doc-sync]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

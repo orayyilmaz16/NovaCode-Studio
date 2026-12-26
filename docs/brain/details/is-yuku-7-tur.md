@@ -41,7 +41,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 - [x] **G22 (kısmi) · Çok katmanlı proje hafızası (M):** `AGENTS.md`/`NOVA.md` benzeri dosyaya ek: klasör bazlı hafıza dosyaları (alt klasördeki kural yalnız o klasörde çalışırken yüklenir), kullanıcı genel hafızası (tüm projeler, yerel). Hangi hafızanın yüklendiği bağlam önizlemesinde yazar. *Risk düşük.*
 - [x] **G23 · Uzun sohbet özeti (M):** bağlam bütçesi aşılırken en eski iletiler atılmak yerine yerel modelle özetlenir (isteğe bağlı, kapalı varsayılan); özet sohbette görünür ve düzenlenebilir. *Risk düşük.*
 - [x] **G24 · Bağlam anlık görüntüsü ve yeniden kullanım (S):** "bu bağlam setini kaydet" (dosya listesi + talimat) ve başka sohbette tek tıkla yükle. *Risk düşük.*
-- [ ] **G25 · Belge/URL bağlamı: yerel kütüphane (M):** kullanıcının seçtiği yerel belge klasörü (PDF yok, md/txt/html) "referans kitaplık" olarak dizinlenir; sohbette `@kitaplık` ile aranır. İnternetten otomatik çekme **yok**; kullanıcı dosyayı kendisi koyar. *Risk düşük.*
+- [x] **G25 (kısmi) · Belge/URL bağlamı: yerel kütüphane (M):** kullanıcının seçtiği yerel belge klasörü (PDF yok, md/txt/html) "referans kitaplık" olarak dizinlenir; sohbette `@kitaplık` ile aranır. İnternetten otomatik çekme **yok**; kullanıcı dosyayı kendisi koyar. *Risk düşük.*
 
 ## 4. Çoklu ajan ve orkestrasyon
 - [ ] **G26 · Paralel ajan oturumları, ayrı çalışma ağacında (L):** birden fazla ajan görevi aynı anda, her biri kendi `git worktree`'sinde; çakışma yok, bitince "değişiklikleri birleştir" akışı (mevcut çakışma çözücü). Worktree yöneticisi (F10) üzerine kurulur. *Risk orta.*
