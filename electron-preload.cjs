@@ -324,6 +324,16 @@ contextBridge.exposeInMainWorld('electronAPI', {
     }
   },
   // Çalışma klasörü güveni ve kalıcı rızalar (electron/security/trust.cjs). Ekleme yok: yalnız açık klasöre güven verme ve kaldırma.
+  // Çoklu klasör çalışma alanı (G69): yol göndermek yok; klasörü ana süreç seçtirir, ekleme onaylıdır
+  workspaceRoots: {
+    list: () => ipcRenderer.invoke('ws:roots'),
+    pick: () => ipcRenderer.invoke('ws:rootPick'),
+    add: (req) => ipcRenderer.invoke('ws:rootAdd', req),
+    remove: (req) => ipcRenderer.invoke('ws:rootRemove', req),
+    exportFile: () => ipcRenderer.invoke('ws:rootsExport'),
+    importFile: () => ipcRenderer.invoke('ws:rootsImport'),
+    importApply: (req) => ipcRenderer.invoke('ws:rootsImportApply', req)
+  },
   trust: {
     status: () => ipcRenderer.invoke('trust:status'),
     grant: () => ipcRenderer.invoke('trust:grant'),

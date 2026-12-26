@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261226-174840-coklu-klasor-7728|feat · Çoklu klasör çalışma alanı (kısmi)]] → [[settings]] · [[git-github]] · [[search-palette]]
 - [[20261226-173454-yapisal-arama-a4b7|feat · Yapısal arama/değiştirme]] → [[preview]] · [[search-palette]] · [[terminal]]
 - [[20261226-171352-ajan-hata-ayiklama-0f62|feat · Ajanla hata ayıklama]] → [[debugging]] · [[monitoring]] · [[preview]]
 - [[20261226-165712-ag-yok-kipi-4209|feat · Ağ yok kipi (kısmi)]] → [[devcontainer]]

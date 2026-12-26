@@ -45,6 +45,6 @@ Güvenilmeyen klasörde `lsp:start` `trust-required` döner, `lsp:status` `restr
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
 - **Denetleyen testler:** `lsp.test.cjs`
 - **İzlediği kod:** `src/services/lspClient.ts`, `src/services/lspStore.ts`, `src/components/HoverTip.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **İlgili kararlar (tahmini):** [[karar-2026-11#12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)|12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#26.12.2026 — Çoklu klasör çalışma alanı (G69) kök kümesi + yol doğrulaması genişlemesi, ağaç/LSP/ajan kapsam dışı (kurucu talimatıyla not gösterilmeden uygulandı)|26.12.2026 — Çoklu klasör çalışma alanı (G69): kök küme…]] · [[karar-2026-11#12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)|12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

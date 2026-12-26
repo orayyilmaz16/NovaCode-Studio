@@ -55,17 +55,26 @@ function relInside(rootReal, targetReal, allowRoot) {
   return !(rel === '..' || rel.startsWith('..' + path.sep) || path.isAbsolute(rel));
 }
 
-function createGuards(getRoot, fsImpl = fs) {
+// getExtra (G69, isteğe bağlı): ana kökün yanında geçerli EK köklerin listesi (roots.cjs'in doğruladığı gerçek yollar). Ek kök yoksa davranış eskisiyle aynıdır.
+function createGuards(getRoot, fsImpl = fs, getExtra = null) {
   const rootReal = () => {
     const r = getRoot();
     return r && isValidPath(r) ? realpathNearest(r, true, fsImpl) : null;
   };
+  const extraReal = () => {
+    if (typeof getExtra !== 'function') return [];
+    const out = [];
+    for (const e of getExtra() || []) { if (typeof e === 'string' && isValidPath(e)) { const r = realpathNearest(e, true, fsImpl); if (r) out.push(r); } }
+    return out;
+  };
   const check = (p, allowRoot, followLast) => {
     if (!isValidPath(p)) return false;
     const root = rootReal();
-    if (!root) return false;
+    if (!root) return false; // ana kök yoksa ek kökler de geçersiz
     const target = realpathNearest(p, followLast, fsImpl);
-    return !!target && relInside(root, target, allowRoot);
+    if (!target) return false;
+    if (relInside(root, target, allowRoot)) return true;
+    return extraReal().some((r) => relInside(r, target, allowRoot));
   };
   return {
     isValidPath,

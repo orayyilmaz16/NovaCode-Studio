@@ -212,6 +212,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron/security/roots.cjs",
+   "n": 3,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron/security/secrets.cjs",
    "n": 3,
    "sev": "düşük"
