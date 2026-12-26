@@ -1220,6 +1220,39 @@ export const AI_TEXT = {
   setDesc_aiExplainModel: {
     tr: "Kod açıklama, hata analizi, sohbet özeti ve satır nedeni için küçük, hızlı bir yerel model (ör. qwen2.5-coder:1.5b). Boşsa ya da model kurulu değilse otomatik seçilir. Sohbet ve ajan modelleri sohbet panelinden ayrı seçilir.", en: "A small, fast local model for code explanations, error analysis, chat summaries and line reasons (e.g. qwen2.5-coder:1.5b). If empty or not installed, one is picked automatically. Chat and agent models are chosen separately in the chat panel.", de: "Ein kleines, schnelles lokales Modell für Code-Erklärungen, Fehleranalyse, Chat-Zusammenfassungen und Zeilenbegründungen (z. B. qwen2.5-coder:1.5b). Leer oder nicht installiert: automatische Wahl. Chat- und Agent-Modelle werden separat im Chat-Panel gewählt.", ru: "Небольшая быстрая локальная модель для объяснения кода, анализа ошибок, сводок чата и причин строк (например, qwen2.5-coder:1.5b). Если пусто или не установлена, выбирается автоматически. Модели чата и агента выбираются отдельно в панели чата.", ar: "نموذج محلي صغير وسريع لشرح الشيفرة وتحليل الأخطاء وملخصات المحادثة وأسباب الأسطر (مثل qwen2.5-coder:1.5b). إذا كان فارغًا أو غير مثبّت يُختار تلقائيًا. تُختار نماذج المحادثة والوكيل بشكل منفصل في لوحة المحادثة.", es: "Un modelo local pequeño y rápido para explicar código, analizar errores, resumir chats y razonar líneas (p. ej. qwen2.5-coder:1.5b). Si está vacío o no instalado, se elige automáticamente. Los modelos de chat y agente se eligen aparte en el panel de chat.", fr: "Un petit modèle local rapide pour expliquer le code, analyser les erreurs, résumer les discussions et justifier les lignes (ex. qwen2.5-coder:1.5b). Vide ou non installé : choix automatique. Les modèles de chat et d’agent se choisissent séparément dans le panneau de chat.", az: "Kod izahı, xəta təhlili, söhbət xülasəsi və sətir səbəbi üçün kiçik, sürətli yerli model (məs. qwen2.5-coder:1.5b). Boşdursa və ya quraşdırılmayıbsa avtomatik seçilir. Söhbət və agent modelləri söhbət panelində ayrıca seçilir.",
   },
+  lsAsk: {
+    tr: "Bu oturumdan ders çıkar", en: "Learn from this session", de: "Aus dieser Sitzung lernen", ru: "Извлечь уроки из сессии", ar: "استخلاص دروس من هذه الجلسة", es: "Sacar lecciones de esta sesión", fr: "Tirer des leçons de cette session", az: "Bu sessiyadan dərs çıxar",
+  },
+  lsBusy: {
+    tr: "Özetleniyor…", en: "Summarising…", de: "Wird zusammengefasst…", ru: "Подведение итогов…", ar: "جارٍ التلخيص…", es: "Resumiendo…", fr: "Résumé en cours…", az: "Xülasə edilir…",
+  },
+  lsFailed: {
+    tr: "Ders çıkarılamadı (model kurulu mu?).", en: "Could not extract lessons (is a model installed?).", de: "Keine Lehren erkannt (ist ein Modell installiert?).", ru: "Не удалось извлечь уроки (установлена ли модель?).", ar: "تعذّر استخلاص الدروس (هل النموذج مثبّت؟).", es: "No se pudieron sacar lecciones (¿hay un modelo instalado?).", fr: "Impossible de tirer des leçons (un modèle est-il installé ?).", az: "Dərs çıxarıla bilmədi (model quraşdırılıb?).",
+  },
+  lsTitle: {
+    tr: "Önerilen ders (düzenleyebilirsin)", en: "Suggested lesson (you can edit it)", de: "Vorgeschlagene Lehre (bearbeitbar)", ru: "Предложенный урок (можно править)", ar: "الدرس المقترح (يمكنك تعديله)", es: "Lección sugerida (puedes editarla)", fr: "Leçon suggérée (modifiable)", az: "Təklif olunan dərs (redaktə edə bilərsən)",
+  },
+  lsAdd: {
+    tr: "Proje hafızasına ekle", en: "Add to project memory", de: "Zum Projektgedächtnis hinzufügen", ru: "Добавить в память проекта", ar: "أضف إلى ذاكرة المشروع", es: "Añadir a la memoria del proyecto", fr: "Ajouter à la mémoire du projet", az: "Layihə yaddaşına əlavə et",
+  },
+  lsConfirm: {
+    tr: "Bu metin proje klasöründeki hafıza dosyasının sonuna eklenecek ve sonraki ajan çalıştırmalarında modele gönderilecek. Devam edilsin mi?", en: "This text will be appended to the project memory file in your folder and sent to the model in later agent runs. Continue?", de: "Dieser Text wird an die Projektgedächtnis-Datei in deinem Ordner angehängt und in späteren Agentenläufen an das Modell gesendet. Fortfahren?", ru: "Текст будет добавлен в файл памяти проекта в вашей папке и будет отправляться модели при следующих запусках агента. Продолжить?", ar: "سيُضاف هذا النص إلى ملف ذاكرة المشروع في مجلدك ويُرسل إلى النموذج في عمليات الوكيل اللاحقة. المتابعة؟", es: "Este texto se añadirá al archivo de memoria del proyecto en tu carpeta y se enviará al modelo en futuras ejecuciones del agente. ¿Continuar?", fr: "Ce texte sera ajouté au fichier de mémoire du projet dans votre dossier et envoyé au modèle lors des prochaines exécutions de l’agent. Continuer ?", az: "Bu mətn qovluğundakı layihə yaddaşı faylının sonuna əlavə olunacaq və sonrakı agent işlərində modelə göndəriləcək. Davam edilsin?",
+  },
+  lsAdded: {
+    tr: "Eklendi: {file}", en: "Added: {file}", de: "Hinzugefügt: {file}", ru: "Добавлено: {file}", ar: "تمت الإضافة: {file}", es: "Añadido: {file}", fr: "Ajouté : {file}", az: "Əlavə edildi: {file}",
+  },
+  lsTooBig: {
+    tr: "Hafıza dosyası zaten çok büyük (8000 karakter); önce eski notları sadeleştir.", en: "The memory file is already too big (8000 characters); trim old notes first.", de: "Die Gedächtnisdatei ist schon zu groß (8000 Zeichen); kürze zuerst alte Notizen.", ru: "Файл памяти уже слишком большой (8000 символов); сначала сократите старые заметки.", ar: "ملف الذاكرة كبير بالفعل (8000 حرف)؛ اختصر الملاحظات القديمة أولًا.", es: "El archivo de memoria ya es demasiado grande (8000 caracteres); recorta primero las notas antiguas.", fr: "Le fichier de mémoire est déjà trop gros (8000 caractères) ; réduisez d’abord les anciennes notes.", az: "Yaddaş faylı artıq çox böyükdür (8000 simvol); əvvəlcə köhnə qeydləri qısalt.",
+  },
+  lsAddFailed: {
+    tr: "Eklenemedi.", en: "Could not add.", de: "Konnte nicht hinzugefügt werden.", ru: "Не удалось добавить.", ar: "تعذّرت الإضافة.", es: "No se pudo añadir.", fr: "Ajout impossible.", az: "Əlavə edilə bilmədi.",
+  },
+  lsClose: {
+    tr: "Vazgeç", en: "Dismiss", de: "Verwerfen", ru: "Отмена", ar: "إلغاء", es: "Descartar", fr: "Ignorer", az: "Ləğv et",
+  },
+  lsNote: {
+    tr: "Oturumun son iletileri (sırlar maskelenir) yalnız yerel Ollama'ya gider, saklanmaz. Hiçbir şey sen onaylamadan yazılmaz.", en: "The last messages of the session (secrets masked) go only to your local Ollama and are not stored. Nothing is written until you confirm.", de: "Die letzten Nachrichten der Sitzung (Geheimnisse maskiert) gehen nur an dein lokales Ollama und werden nicht gespeichert. Ohne deine Bestätigung wird nichts geschrieben.", ru: "Последние сообщения сессии (секреты маскируются) уходят только в ваш локальный Ollama и не сохраняются. Без вашего подтверждения ничего не записывается.", ar: "تُرسل آخر رسائل الجلسة (مع إخفاء الأسرار) إلى Ollama المحلي فقط ولا تُخزَّن. لا يُكتب شيء قبل تأكيدك.", es: "Los últimos mensajes de la sesión (secretos enmascarados) van solo a tu Ollama local y no se guardan. No se escribe nada hasta que confirmes.", fr: "Les derniers messages de la session (secrets masqués) vont uniquement à votre Ollama local et ne sont pas conservés. Rien n’est écrit sans votre confirmation.", az: "Sessiyanın son mesajları (sirlər maskalanır) yalnız yerli Ollama-ya gedir və saxlanmır. Sən təsdiqləməmiş heç nə yazılmır.",
+  },
 } satisfies Record<string, Dict>;
 
 export type AiTextKey = keyof typeof AI_TEXT;

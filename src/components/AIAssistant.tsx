@@ -5,6 +5,8 @@ import { SpeakMsg } from './SpeakMsg';
 import { branchAt, editFromMessage, relatedBranches } from '../services/chatBranch';
 import { BranchBar } from './BranchBar';
 import { SummaryCard } from './SummaryCard';
+import { LessonCard } from './LessonCard';
+import { hasFailureSignal } from '../services/lessons';
 import { ContextChips } from './ContextChips';
 import { planSummary, summarize, withSummary } from '../services/chatSummary';
 import { trackApproval, trackRun } from '../services/usageStats';
@@ -990,6 +992,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       </div>
 
       {session?.summary && <SummaryCard summary={session.summary} onChange={(text) => setSessions((all) => all.map((s) => (s.id === session.id && s.summary ? { ...s, summary: { ...s.summary, text, edited: true } } : s)))} onClear={() => setSessions((all) => all.map((s) => (s.id === session.id ? { ...s, summary: undefined } : s)))} />}
+      {session && hasWorkspace && !busy && hasFailureSignal(session.messages) && <LessonCard key={session.id} messages={session.messages} />}
       {session && <BranchBar items={relatedBranches(sessions, session)} activeId={session.id} onPick={(id) => { if (!busy) setActiveId(id); }} />}
 
       {/* Uyarılar */}

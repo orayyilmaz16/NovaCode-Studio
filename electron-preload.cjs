@@ -250,6 +250,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     wsSettingsRead: () => ipcRenderer.invoke('ai:wsSettingsRead'),
     ollamaList: () => ipcRenderer.invoke('ai:ollamaList'),
     systemMemory: () => ipcRenderer.invoke('ai:systemMemory'),
+    appendLesson: (req) => ipcRenderer.invoke('ai:appendLesson', req),
     ollamaPull: (req) => ipcRenderer.invoke('ai:ollamaPull', req),
     ollamaPullCancel: () => ipcRenderer.invoke('ai:ollamaPullCancel'),
     ollamaDelete: (req) => ipcRenderer.invoke('ai:ollamaDelete', req),

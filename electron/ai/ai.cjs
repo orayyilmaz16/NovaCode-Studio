@@ -25,7 +25,7 @@ const projMem = require('./project-memory.cjs');
 const { TOOLS, FILE_EDIT_TOOLS, killTree, scrubSecrets, resolveInRoot, isSafeCommand, isRiskyPath, clip, runTool } = require('./ai-tools.cjs');
 const { PROVIDERS, isLoopback, safeBase, callOpenAI, extractToolCalls, setStall } = require('./ai-provider.cjs');
 const {
-  loadProjectInstructions, describeProjectInstructions, thinkingOf, cleanInstructions, cleanPersona, INSIGHT_MODEL_RE, parseInsight, isTinyModel,
+  loadProjectInstructions, findProjectInstructions, describeProjectInstructions, thinkingOf, cleanInstructions, cleanPersona, INSIGHT_MODEL_RE, parseInsight, isTinyModel,
   EXPLAIN_MAX_CONTEXT, CODE_ASK, buildExplainPrompt, cleanExplain, buildSystem,
 } = require('./ai-prompts.cjs');
 
@@ -380,6 +380,15 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
     const user = projMem.describeUserMemory();
     const folders = r ? projMem.countFolderMemories(r) : 0;
     return proj || user || folders ? { ...(proj || { file: '', chars: 0, truncated: false, max: 0 }), user, folders } : null;
+  });
+  // Ders ekleme (G9): yalnız açık onayla (confirmed === true); metin ≤1200, sırlar temizlenir, yalnız proje yönerge dosyasının sonuna eklenir
+  ipcMain.handle('ai:appendLesson', (_e, req) => {
+    const o = req && typeof req === 'object' ? req : {};
+    if (o.confirmed !== true) return { success: false, error: 'not-confirmed' };
+    const r = getRoot();
+    if (!r) return { success: false, error: 'no-root' };
+    const d = new Date(); const p = (n) => String(n).padStart(2, '0');
+    return projMem.appendLesson(r, typeof o.text === 'string' ? o.text : '', findProjectInstructions, scrubSecrets, `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}`);
   });
   ipcMain.handle('ai:runs', () => board.snapshot());
   // Eylem günlüğü (yalnız bellekte): runId doğrulanır; çıktı sır maskeli. markdown: dışa aktarma için hazır metin
