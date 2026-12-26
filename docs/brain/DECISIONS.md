@@ -11,12 +11,12 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[devcontainer]] (3): [[DECISIONS#26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol eşlemesi (G75), katı ağ yok (G14)|26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol …]] · [[DECISIONS#26.12.2026 — Açık işler kapsayıcı zaman aşımı kimlikle öldürülür (G75), yarım worktree'ler otomatik süpürülür (G26)|26.12.2026 — Açık işler: kapsayıcı zaman aşımı …]] · [[DECISIONS#26.12.2026 — Ajan komutları geliştirme kapsayıcısında (G75) docker exec, onaylı başlatma, ayrıcalıksız (yeni bağımlılık yok)|26.12.2026 — Ajan komutları geliştirme kapsayıc…]]
 - [[testing]] (3): [[DECISIONS#26.12.2026 — Çoklu klasör çalışma alanı (G69) kök kümesi + yol doğrulaması genişlemesi, ağaç/LSP/ajan kapsam dışı (kurucu talimatıyla not gösterilmeden uygulandı)|26.12.2026 — Çoklu klasör çalışma alanı (G69): …]] · [[DECISIONS#24.12.2026 — Eklenti imzası yerel doğrulama çekirdeği + yerel TOFU + `nova-ext` aracı; mağaza ertelendi, geliştirici modu kalır (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Eklenti imzası: yerel doğrulama çe…]] · [[DECISIONS#24.12.2026 — Git geçmişi arama/süzgeç, sanallaştırma, stash ve bisect (yerel, ana süreçte doğrulanmış)|24.12.2026 — Git geçmişi: arama/süzgeç, sanalla…]]
 - [[ci-cd]] (2): [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52…]] · [[DECISIONS#24.12.2026 — Erişilebilirlik denetimi (a11y audit), özellik e2e'si, odak tuzağı sağlamlaştırma|24.12.2026 — Erişilebilirlik denetimi (a11y:aud…]]
-- [[editor-tools]] (2): [[DECISIONS#24.12.2026 — Küçük işler + erişilebilirlik turu ortak onay köprüsü, roving tabindex, kontrast/açık tema AA, Agent Window "hatayı yapay zekâya sor", textbuffer son satır sonu, a11y-audit genişletme (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Küçük işler + erişilebilirlik turu…]] · [[DECISIONS#24.12.2026 — Yeni/silinen/izlenmeyen dosyada satır seçimi, CRLF uyarısı, kalıcı başarı mesajı (veri cihazdan çıkmaz)|24.12.2026 — Yeni/silinen/izlenmeyen dosyada sa…]]
 - [[git-github]] (2): [[DECISIONS#26.12.2026 — Paralel ajan oturumları ayrı git worktree'de (G26; yeni bağımlılık yok, veri cihazdan çıkmaz)|26.12.2026 — Paralel ajan oturumları ayrı git w…]] · [[DECISIONS#24.12.2026 — Git geçmişi arama/süzgeç, sanallaştırma, stash ve bisect (yerel, ana süreçte doğrulanmış)|24.12.2026 — Git geçmişi: arama/süzgeç, sanalla…]]
 - [[mcp]] (2): [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52…]] · [[DECISIONS#26.12.2026 — NovaCode yerel MCP sunucusu (G60) salt okunur, loopback, belirteçli, her açılışta kapalı (yeni bağımlılık yok, veri cihazdan çıkmaz)|26.12.2026 — NovaCode yerel MCP sunucusu (G60):…]]
 - [[search-palette]] (2): [[DECISIONS#26.12.2026 — Yapısal arama/değiştirme (G64) prettier ayrıştırıcıları, örnekle desen, yeni bağımlılık yok|26.12.2026 — Yapısal arama/değiştirme (G64): pr…]] · [[DECISIONS#24.12.2026 — Git geçmişi arama/süzgeç, sanallaştırma, stash ve bisect (yerel, ana süreçte doğrulanmış)|24.12.2026 — Git geçmişi: arama/süzgeç, sanalla…]]
 - [[agent-board]] (1): [[DECISIONS#24.12.2026 — Çakışma çözücü, fark editörü kenar çubuğundan satır seçimi, büyük blok sayfalama, yürütme biti, ortak onay penceresi (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Çakışma çözücü, fark editörü kenar…]]
 - [[brain-maintenance]] (1): [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]]
+- [[collab-invite]] (1): [[DECISIONS#26.12.2026 — Eşzamanlama sunucusunda oda başına belge boyutu sınırı|26.12.2026 — Eşzamanlama sunucusunda oda başına…]]
 - [[data-viewers]] (1): [[DECISIONS#24.12.2026 — Görüntüleyiciler beşinci tur 64 MB akışlı JSON, SQLite sütun süzme (parametreli LIKE), görsel yan yana/üst üste karşılaştırma, CSV dosyaya aktarma, "bu dosyada" rozeti, gerçek Electron e2e (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Görüntüleyiciler beşinci tur: 64 M…]]
 - [[debugging]] (1): [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]]
 <!-- vault:topics:end -->
@@ -45,6 +45,11 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Karar:** son 30 açılışın/kapanışın ms değerleri yerelde `perf-history.json`a yazılır (rıza gerektirmez: kişisel veri yok, ağa çıkmaz); `npm run perf:report` özetler. Vite `server.warmup` ve `optimizeDeps.include` ölçümde yarar sağlamadığı için eklenmedi. Tailwind taraması `src` + `index.html` ile sınırlandı.
 - **Gerekçe:** ölçmeden hızlandırma tahmindir; dev açılışında asıl yavaşlık Tailwind'in depo geneli taramasıydı (−%12).
 - **Geri dönüş:** `perf-history.json`u silmek yeter; `style.css` ilk satırı eski `@import "tailwindcss";` haline alınabilir.
+
+## 26.12.2026 — Eşzamanlama sunucusunda oda başına belge boyutu sınırı
+- **Karar:** `NOVA_SYNC_MAX_DOC_BYTES` (varsayılan 64 MB toplam güncelleme); aşan bağlantı 1009 ile kapatılır.
+- **Neden:** ileti başına 5 MB sınırı vardı ama oda toplamı sınırsızdı; tek katılımcı belleği (DoS) şişirebilirdi. Veri yalnız bellekte olduğundan tek koruma budur.
+- **Geri dönüş:** ortam değişkeniyle yükseltilir; meşru kullanımda (tuş vuruşu başına ~onlarca bayt) sınıra ulaşılmaz.
 
 ## 26.12.2026 — F11 imleç sohbeti/satır yorumu: geçici veri + yurt dışı sunucuda açık rıza (kurucu kararı)
 - **Karar (kurucu, kalıcı onay):** F11 yapılır; kişisel veri yalnız geçici (bellek) tutulur; eşzamanlama sunucusu yurt dışındaysa kullanıcının açık rızası (KVKK m.9) şarttır, sunucu Türkiye'deyse (kullanıcı beyanı) ya da yerelse rıza gerekmez; sunucuyu Türkiye'ye taşımak tercih edilen çözümdür.
@@ -198,14 +203,8 @@ Karar: Arama metni git'e tek argüman (`--grep=<metin>`, `--fixed-strings`) olar
 - **Neden:** denetimin ilk koşusu 4 gerçek erişilebilirlik hatası buldu (paletten Tab ile kaçış, silince kaybolan odak, adsız yazı alanı, takılan sürükleme). Kontrast için tasarım jetonları değil yalnız AA'nın hemen altındaki değerler ayarlandı (zinc-500 #8c8c8c, motion-hint opaklık 1).
 - **Sonuç:** yeni bağımlılık, yeni renk/gölge/animasyon yok; veri cihazdan çıkmaz (ekran metnindeki yol rapora yazılmaz). Açık: seçili satır zemininde ikincil metin ve Ayarlar satır numaraları AA altı (token kararı kurucuda). Gerçek ekran okuyucuyla (NVDA/Narrator) denenmedi.
 
-## 24.12.2026 — Yeni/silinen/izlenmeyen dosyada satır seçimi, CRLF uyarısı, kalıcı başarı mesajı (veri cihazdan çıkmaz)
-- **Karar (kurucu onayı):** satır bazlı sahneleme yeni, silinen ve izlenmeyen dosyaları da kapsar. Yama bağlamı olmadığından indeks içeriği ana süreçte hesaplanır (`wholeFileResult`), blob `hash-object` + `update-index` ile yazılır; renderer yine yalnız (blok, satır numaraları) + damga gönderir, çalışma ağacına dokunulmaz.
-- **Güvenlik:** `discard` bu türlerde reddedilir; `SECRET_FILE` dosyalar sahnelenmez; yol doğrulama, damga (`stale`), taban içerik eşleşmesi korunur. Yeni IPC yok (git-scope sınıflandırması değişmedi).
-- **CRLF:** `ls-files --eol` ile indeks/çalışma ağacı uyuşmazlığı ve karışık satır sonu uyarısı döner; işlem engellenmez.
-- **Veri/KVKK:** yalnız yerel git/dosya; yeni saklama, analitik ya da yurt dışı aktarım yok.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (180) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (181) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

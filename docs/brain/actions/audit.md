@@ -4,7 +4,7 @@ purpose: Sürekli denetim: güvenlik açıkları, performans kayıpları, hatala
 reads: [BRAIN, AUDIT, BACKLOG, security-kvkk]
 writes: [BACKLOG, DECISIONS, AGENT]
 watches: [scripts/audit-scan.mjs, scripts/release-verify.mjs]
-enforcedBy: [scripts/tests/sbom.test.cjs, scripts/tests/audit.test.cjs, scripts/tests/obsidian.test.cjs, scripts/tests/session-restore.test.cjs, scripts/tests/accept-review.test.cjs, scripts/tests/release-verify.test.cjs]
+enforcedBy: [scripts/tests/syncserver-docsize.test.cjs, scripts/tests/sbom.test.cjs, scripts/tests/audit.test.cjs, scripts/tests/obsidian.test.cjs, scripts/tests/session-restore.test.cjs, scripts/tests/accept-review.test.cjs, scripts/tests/release-verify.test.cjs]
 triggers: ["denetim", "tara", "zaafiyet", "güvenlik açığı", "performans", "bugfix", "audit"]
 type: aksiyon
 ---
@@ -57,9 +57,10 @@ Yeni bildirim (GHSA-rwwr-mcmf-whxp) `plist` 3.x için yama sunmadı; bağımlıl
 
 - **Okur:** [[BRAIN]] · [[docs/brain/AUDIT|AUDIT]] · [[BACKLOG]] · [[security-kvkk]]
 - **Yazar:** [[BACKLOG]] · [[DECISIONS]] · [[AGENT]]
-- **Denetleyen testler:** `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`, `release-verify.test.cjs`
+- **Denetleyen testler:** `syncserver-docsize.test.cjs`, `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`, `release-verify.test.cjs`
 - **İzlediği kod:** `scripts/audit-scan.mjs`, `scripts/release-verify.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[obsidian]] (test ×1) · [[wiki]] (test ×1)
+- **Açık işler:** [[20261226-193911-is-yuku-7-dilim-83-2368|26.12.2026 · is-yuku-7-dilim-83]]: büyük dosya bölme (App/AIAssistant/FileTree/GitPanel) yapısal iş olarak sürüyor.
 - **İlgili kararlar (tahmini):** [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52), IDE M…]] · [[DECISIONS#24.12.2026 — Küçük işler + erişilebilirlik turu ortak onay köprüsü, roving tabindex, kontrast/açık tema AA, Agent Window "hatayı yapay zekâya sor", textbuffer son satır sonu, a11y-audit genişletme (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Küçük işler + erişilebilirlik turu: ortak …]] · [[DECISIONS#24.12.2026 — Erişilebilirlik denetimi (a11y audit), özellik e2e'si, odak tuzağı sağlamlaştırma|24.12.2026 — Erişilebilirlik denetimi (a11y:audit), öze…]] · [[karar-2026-12#22.12.2026 — Denetim kabul listesi 16 kayıt kurucu onayına geçti|22.12.2026 — Denetim kabul listesi: 16 kayıt kurucu ona…]] · [[karar-2026-12#22.12.2026 — e2e live Kaynak Denetimi senaryosu yapılmadı|22.12.2026 — e2e:live: Kaynak Denetimi senaryosu yapılm…]]
 - **Son sürümler (tahmini):** [[v1.37.1]] · [[v1.37.0]] · [[v1.33.1]]
 - **Harita:** [[MAP]]
@@ -77,3 +78,8 @@ Yeni bildirim (GHSA-rwwr-mcmf-whxp) `plist` 3.x için yama sunmadı; bağımlıl
 ## SBOM (21.12.2026)
 - `npm run sbom` üretim bağımlılıklarının CycloneDX 1.5 SBOM'unu `sbom.cdx.json` dosyasına yazar (`npm sbom --omit dev`; `package-lock.json`'dan, ağ yok; çıktı `.gitignore`'da). Amaç: tedarik zinciri şeffaflığı, sürümde incelemek isteyenler için. Test: `sbom.test.cjs`.
 - **Release'e ek dosya:** `release-desktop` işi `npm sbom --package-lock-only ...` ile `release/sbom.cdx.json` üretir ve Release'e ekler; adım `continue-on-error`'dır (SBOM düşerse sürüm engellenmez). Yerel betik de aynı komutu kullanır. **İmza (21.12.2026, kurucu onayıyla):** `release-desktop` işi, Release'ten önce kurulum dosyalarını ve `sbom.cdx.json`'u `actions/attest-build-provenance` (tam SHA'ya sabit) ile imzalar; `id-token`/`attestations` izni yalnız bu işte, adım `continue-on-error` (sürümü engellemez). Doğrulama: `gh attestation verify <dosya> -R orayyilmaz16/NovaCode-Studio`. KVKK/şeffaflık: kamu Sigstore kaydına dosya özeti, depo, iş akışı ve commit kimliği yazılır; kişisel veri yok. **İlk gerçek imza sonraki sürümde doğrulanmalı** (iş akışı yerelde sınanamaz).
+
+## Tarama turu (26.12.2026)
+- `npm audit` (üretim) 0 açık; `npm run audit`: güvenlik 0, performans orta 6 (yalnız büyük dosya: yapısal, ayrı iş), kalite orta 0. `shell:true` yalnız `qa-sweep.mjs`'te (sabit komutlar), `innerHTML`/`dangerouslySetInnerHTML` yok.
+- `ipc:girdi` "yol doğrulayıcısı görünmeyen" 6 işleyici elle incelendi, **hepsi güvenli (yanlış pozitif)**: `git:worktreeAdd/Remove` (`validNewDir`/`removable` listeyle), `ssh:transferDrop` (mutlak yol süzgeci + onay penceresi), `extsb:search` (`NAME_RE`), `workspace:recent-forget` (yalnız listeden süzer), `viewer:copyPath` (katı JSON yol biçimi).
+- **Gerçek bulgu giderildi:** `sync-server.mjs` oda başına toplam güncelleme sınırı yoktu; tek katılımcı 5 MB'lık iletilerle sunucu belleğini şişirebilirdi (F11 yorumları dâhil). `NOVA_SYNC_MAX_DOC_BYTES` (varsayılan 64 MB) aşılınca bağlantı 1009 ile kapanır. Test: `syncserver-docsize.test.cjs`.

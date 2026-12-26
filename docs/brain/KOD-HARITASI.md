@@ -91,7 +91,7 @@ type: harita
 | `electron/workspace/wsl.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
 | `electron/workspace/zip.cjs` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs` |
 | `scripts/a11y-audit.cjs` | [[qa-automation]] | `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs` |
-| `scripts/audit-scan.mjs` | [[docs/brain/actions/audit|audit]] | `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`, `release-verify.test.cjs` |
+| `scripts/audit-scan.mjs` | [[docs/brain/actions/audit|audit]] | `syncserver-docsize.test.cjs`, `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`, `release-verify.test.cjs` |
 | `scripts/auto-commit-lib.mjs` | [[autopilot]] | `autopilot.test.cjs`, `autocommit.test.cjs`, `autocommit-subject.test.cjs`, `autofix.test.cjs`, `triage.test.cjs`, `pr-summary.test.cjs` |
 | `scripts/auto-commit.mjs` | [[autopilot]] | `autopilot.test.cjs`, `autocommit.test.cjs`, `autocommit-subject.test.cjs`, `autofix.test.cjs`, `triage.test.cjs`, `pr-summary.test.cjs` |
 | `scripts/autopilot-lib.mjs` | [[qa-agile]] | `autopilot.test.cjs`, `repo-meta.test.cjs` |
@@ -113,7 +113,7 @@ type: harita
 | `scripts/pre-push.mjs` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
 | `scripts/project-sync.mjs` | [[qa-agile]] | `autopilot.test.cjs`, `repo-meta.test.cjs` |
 | `scripts/release-draft.mjs` | [[versioning]] | `release-draft.test.cjs`, `release.test.cjs`, `changelog-fragments.test.cjs`, `release-beta.test.cjs` |
-| `scripts/release-verify.mjs` | [[docs/brain/actions/audit|audit]] | `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`, `release-verify.test.cjs` |
+| `scripts/release-verify.mjs` | [[docs/brain/actions/audit|audit]] | `syncserver-docsize.test.cjs`, `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`, `release-verify.test.cjs` |
 | `scripts/release.mjs` | [[release]] · [[versioning]] | `release.test.cjs`, `release-beta.test.cjs`, `release-draft.test.cjs`, `changelog-fragments.test.cjs` |
 | `scripts/render-bench.mjs` | [[performance]] | `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs` |
 | `scripts/run-tests.mjs` | [[testing]] | `coverage-gaps.test.cjs`, `test-fix.test.cjs`, `run-tests.test.cjs`, `testrun.test.cjs`, `testparse.test.cjs`, `boot-check.test.cjs` |
@@ -898,6 +898,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `symbol-search.test.cjs` | [[search-palette]] |
 | `sync-main.test.cjs` | [[merge-conflicts]] |
 | `sync.test.cjs` | [[sync-deploy]] |
+| `syncserver-docsize.test.cjs` | [[docs/brain/actions/audit|audit]] |
 | `syncserver-github.test.cjs` | [[sync-deploy]] |
 | `syncserver.test.cjs` | [[sync-deploy]] |
 | `task-history.test.cjs` | [[search-palette]] |
