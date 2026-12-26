@@ -152,6 +152,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron/mcp/mcp-ide-server.cjs",
+   "n": 3,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron/mcp/mcp-store.cjs",
    "n": 2,
    "sev": "düşük"

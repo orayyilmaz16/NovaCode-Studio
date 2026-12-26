@@ -46,6 +46,11 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Gerekçe:** ölçmeden hızlandırma tahmindir; dev açılışında asıl yavaşlık Tailwind'in depo geneli taramasıydı (−%12).
 - **Geri dönüş:** `perf-history.json`u silmek yeter; `style.css` ilk satırı eski `@import "tailwindcss";` haline alınabilir.
 
+## 26.12.2026 — NovaCode yerel MCP sunucusu (G60): salt okunur, loopback, belirteçli, her açılışta kapalı (yeni bağımlılık yok, veri cihazdan çıkmaz)
+- **Karar:** IDE'nin çalışma klasörünü harici yerel istemcilere yalnız okuma araçlarıyla (list_dir/read_file/search_text) 127.0.0.1 üzerinde sunmak; kullanıcı kararıyla tasarım notu ayrıca sunulmadan uygulandı.
+- **Neden:** yerel ajanlar/IDE'ler aynı bağlamı kullanabilsin; yazma/komut yüzeyi açılmazsa risk küçük kalır. Güvenlik katmanları: varsayılan kapalı + onay, belirteç, Origin/Host denetimi, resolveInRoot, scrubSecrets, hız sınırı.
+- **Sonuç:** KVKK: veri cihazdan çıkmaz; bağlanan istemci sorumluluğu onay metninde. Yazma aracı eklemek ya da loopback dışına açmak yeni karar + güvenlik incelemesi ister.
+
 ## 24.12.2026 — Küçük işler + erişilebilirlik turu: ortak onay köprüsü, roving tabindex, kontrast/açık tema AA, Agent Window "hatayı yapay zekâya sor", textbuffer son satır sonu, a11y-audit genişletme (yeni bağımlılık yok, veri cihazdan çıkmaz)
 - **Karar (kurucu onayı):** (1) `edit_lines` son gerçek satırı değiştirince sondaki satır sonunu düşürüyordu: değiştirilen aralık satır sonuyla bitiyorsa gövdeye de satır sonu verilir. (2) `window.confirm` kalmadı: bileşenler `useConfirm`, düz servisler `askConfirm` (`confirmBridge.ts`, `HelpLayer` içinde `ConfirmHost`); **işleyici yoksa onay VERİLMEZ** (yıkıcı işlem onaysız yapılmaz). (3) `uiTextOpenItems.ts` dağıtıldı (kullanılmayan 4 anahtar silindi, kalanlar `uiTextTerm`/`uiTextExtSandbox`'a; eşik gevşetilmedi, 8 dil metni kaybolmadı). (4) Agent Window terminalinde ana terminaldeki `TerminalAskDialog` aynen (açık onay, sır uyarısı, son 200 satır); onaydan sonra Agent Window sohbetine gider. (5) Kontrast: seçili satır ikincil metni `zinc-300`, Ayarlar sayaçları `zinc-500`, palet yolu seçiliyken `zinc-400`; açık temada açık vurgu tonları (indigo 50-300, gül/kehribar/zümrüt 300-400) mevcut koyu tonlara eşlendi, açık `zinc-500` #666666. (6) `role="radio"` grupları roving tabindex + ok tuşları (`radioNav.ts`); Yeni proje X/Vazgeç ayrıldı. (7) `a11y-audit` açık temayı ve Git/Eklentiler/MCP/terminal/SSH/Bağlantılar ekranlarını gezer. (8) Sorun bildir ve Yenilikler rozeti gerçek Electron'da `E2E_ONLY=support` ile denendi (tarayıcı açma çağrısı ana süreçte saplamayla yakalanır).
 - **Neden:** önceki turdan kalan açık işler; kullanıcı tehlikeli işlemde onay penceresi görmeli, klavye kullanıcısı seçenek gruplarında tek durakla ok tuşlarıyla gezmeli, açık tema okunur olmalı.
@@ -236,26 +241,8 @@ Kurucu "eksik özellikleri ekle" dedi; Git paneli ve terminal denetlendi. Stash,
 ## 23.12.2026 — Yardım ve erişilebilirlik: kısayol hızlı başvurusu, Başlarken listesi, ekran okuyucu duyuruları, yüksek kontrast
 Kurucu "eksik özellikleri ekle" dedi; onboarding/yardım/erişilebilirlik denetiminde dört boşluk bulundu ve cihaz içi, bağımlılıksız kapatıldı: (1) Ctrl+F1 salt okunur kısayol hızlı başvurusu (sabit tuşlar dahil, etkin eşleme, aranabilir); (2) karşılamada 6 adımlık Başlarken listesi; (3) `aria-live` duyuru servisi (sekme değişti, kaydedildi); (4) `prefers-contrast`/`forced-colors` CSS. Neden: düzenleyici yalnız özelleştirilebilir komutları gösteriyordu, ipuçları sabit tuş yazıyordu, ekran okuyucu için uygulama düzeyinde bildirim ve Windows Yüksek Karşıtlık desteği yoktu. KVKK: yalnız adım kimlikleri + gizli bayrağı `localStorage`'da; ağ, IPC, analitik yok (testle korunur). Ayarlar şeması ve komut paleti çekirdeği değişmedi (palete tek komut eklendi); `F1` işleyicisi artık değiştirici tuş yokken palet açar (Ctrl+F1 çakışmasın). Ayrıntı: [[docs/brain/actions/shortcuts|shortcuts]].
 
-## 23.12.2026 — i18n dil başına parçalama: derleme zamanı dönüştürücüsü, kaynak biçimi aynı
-15.12.2026'daki erteleme kararı geri alındı. Sözlük biçimi (anahtar → 8 dilli nesne), `t()` imzası ve 500+ çağrı yeri değişmedi; bunun yerine Vite eklentisi (`scripts/vite-i18n-split.mjs`) derlemede her sözlükte yalnız tr'yi bırakıp 7 dili dil başına sanal parçalara ayırır; `t()` senkron kalır, açılışta etkin dilin paketi ilk çizimden önce iner, dil değişince tembel iner ve bağlam değeriyle yeniden çizim tetiklenir. Seçenekler: (a) kaynağı dil başına dosyalara bölmek (reddedildi: tip, `brain.mjs`, `i18n.test`, 8 dil birlikte düzenleme akışı bozulurdu), (b) regex ile ayıklama (reddedildi: yanlış ayıklama riski), (c) AST dönüşümü + eşdeğerlik testi (seçildi). TypeScript 7 yerel sürümün JS API'si olmadığından Vite'ın oxc `parseSync`'i kullanıldı (yeni bağımlılık yok). Kanıt: `i18n-split.test.cjs` 2452 anahtar x 8 dil = 19.616 değerde birebir eşdeğerlik. Geri alma: `NOVA_I18N_SPLIT=0`. Ayrıntı: [[i18n]], ölçüm: [[performance]]. KVKK: kişisel veri yok, yeni dış istek yok (parçalar aynı kökenden).
-
-### 25.12.2026 — Şablon mağazası yerine yerel şablon paketi (F36) ve F11 ertelemesi
-- **Karar:** Topluluk şablon mağazası (barındırma, imza) kurulmadı; yerine kullanıcının seçtiği yerel `.json` şablon paketinden proje oluşturma eklendi (sınırlı, yalnız metin dosyası, komut/ağ yok). Canlı işbirliğinde satır yorumu/imleç sohbeti (F11) yapılmadı.
-- **Gerekçe:** Mağaza barındırma ve yayıncı imzası kurucu kararıdır; yerel paket ücretsiz ve veri dışarı çıkarmaz. F11 varlık odası ve yorum verisi (kimlik, ileti içeriği, saklama) KVKK kararı gerektirir; karar olmadan kişisel veri akışı eklenmez.
-- **Geri dönüş:** `template-pack.cjs` ve `tpl:pack*` IPC kayıtlarını kaldırmak yeterli; mevcut şablonlar etkilenmez.
-
-### 25.12.2026 — Ajan kısıtlama profili otonomi ayarının üstünde ek kafes (G7/G16)
-- **Karar:** Ajana "tam / danış (salt okunur) / tek klasör / yalnız testler" profili eklendi; profil otonomi ayarını gevşetmez, yalnız daraltır ve ana süreçte doğrulanır. Ağ/yıkıcı/yetkili komutlar tam otonomide bile onay ister; sır içeren yazma/komut otomatik onaylanmaz; eylem günlüğü yalnız bellekte tutulur.
-- **Gerekçe:** Ajan güçlendikçe (7. iş yükü) önce güvenlik taban çizgisi gerekir; kural tabanlı sınıflandırıcı yerel ve deterministik, model kararına bağlı değil. Günlüğü kalıcı yazmamak KVKK saklama yükünü sıfırlar.
-- **Geri dönüş:** `agent-guard.cjs` çağrılarını `ai-tools.cjs`/`ai.cjs`'ten kaldırmak yeterli; varsayılan profil zaten "tam" olduğundan mevcut davranış korunur.
-
-### 25.12.2026 — Ajan doğrulama kapısı yalnız otonom izin listesindeki komutları üretir (G5)
-- **Karar:** Bitirmeden önce doğrulama (typecheck/lint/test) isteğe bağlıdır (varsayılan kapalı), komutlar yalnız `isSafeCommand` izin listesindeki biçimlerde üretilir ve `run_command` onay/güven/profil kurallarından geçer; oturum izni yalnız düzenleme araçlarına verilir, komutlara asla.
-- **Gerekçe:** Doğrulama ajanın "bitti" demesini güvenilir kılar ama proje betiği çalıştırmak risklidir; mevcut güvenlik yolunu yeniden kullanmak yeni saldırı yüzeyi açmaz.
-- **Geri dönüş:** `aiAgentVerify` kapalı kalır; kod `ai.cjs` içindeki tek blokta.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (158) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (159) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

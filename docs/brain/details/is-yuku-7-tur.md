@@ -71,7 +71,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 
 ## 9. MCP, eklentiler ve araçlar
 - [x] **G59 (kısmi) · MCP araç kataloğu ve izin matrisi (M):** bağlı sunucuların araçları tek tabloda; araç bazında "her zaman sor / bu oturum izin / kapalı"; ajan profiline (G7) bağlanır. *Risk düşük.*
-- [ ] **G60 · Yerel MCP sunucusu olarak IDE (L):** NovaCode'un kendi araçlarını (dosya oku, ara, sembol, terminal son çıktısı) **yalnız yerel** (stdio/loopback) MCP sunucusu olarak sunar; harici istemciler bağlanabilir. Varsayılan kapalı, belirteçli, salt okunur başlar. KVKK: dışarı çıkmaz. *Risk yüksek (güvenlik incelemesi şart).*
+- [x] **G60 (kısmi) · Yerel MCP sunucusu olarak IDE (L):** NovaCode'un kendi araçlarını (dosya oku, ara, sembol, terminal son çıktısı) **yalnız yerel** (stdio/loopback) MCP sunucusu olarak sunar; harici istemciler bağlanabilir. Varsayılan kapalı, belirteçli, salt okunur başlar. KVKK: dışarı çıkmaz. *Risk yüksek (güvenlik incelemesi şart).*
 - [ ] **G61 · Eklenti API: ajan aracı kaydı (L):** eklentiler kullanıcı onayıyla ajana yeni araç ekleyebilir (izin bildirimi `ext-sandbox` kurallarıyla; salt okunur varsayılan). *Risk yüksek.*
 - [x] **G62 · Araç sonucu önbelleği (S):** aynı oturumda aynı salt okunur araç çağrısı (dosya oku/ara) dosya değişmedikçe önbellekten gelir; token ve süre tasarrufu. *Risk düşük.*
 

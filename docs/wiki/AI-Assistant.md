@@ -230,3 +230,6 @@ Settings > AI > Agent evaluations reads task definitions from `.nova/evals/*.jso
 
 ## Dependency security scan
 Settings > AI > Dependency security scan runs `npm audit` after you confirm (package names and versions go to the npm registry; your code does not), explains the findings with your local model and drafts an upgrade plan (non-breaking fixes first, breaking ones flagged). The agent only gets the upgrade if you click "Hand the upgrade to the agent", and it still asks approval for every file and command. npm projects only (needs `package-lock.json`).
+
+## Serve NovaCode as an MCP server
+Settings > AI > Serve NovaCode as an MCP server lets other tools on your computer (local agents, IDEs) see the open workspace **read-only**: list folders, read files, search. It is off by default and every time the app starts; turning it on asks for confirmation. It listens only on `127.0.0.1` and needs a token that changes on every start (copy it from the same panel). There is no writing and no command tool; secret files stay blocked. The connecting program decides what it does with what it reads, so share the token only with programs you trust.

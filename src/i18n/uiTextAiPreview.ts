@@ -403,6 +403,36 @@ export const AIP_TEXT = {
   daNoAdvice: {
     tr: "Yerel model açıklama üretemedi; bulgu listesi yukarıda.", en: "The local model could not write an explanation; the findings are listed above.", de: "Das lokale Modell konnte keine Erklärung erstellen; die Befunde stehen oben.", ru: "Локальная модель не смогла составить пояснение; список находок выше.", ar: "تعذّر على النموذج المحلي كتابة شرح؛ قائمة النتائج أعلاه.", es: "El modelo local no pudo redactar una explicación; los hallazgos están arriba.", fr: "Le modèle local n’a pas pu rédiger d’explication ; les résultats sont listés ci-dessus.", az: "Yerli model izah yaza bilmədi; tapıntılar yuxarıdadır.",
   },
+  imTitle: {
+    tr: "NovaCode'u MCP sunucusu olarak sun", en: "Serve NovaCode as an MCP server", de: "NovaCode als MCP-Server bereitstellen", ru: "Предоставить NovaCode как MCP-сервер", ar: "إتاحة NovaCode كخادم MCP", es: "Ofrecer NovaCode como servidor MCP", fr: "Exposer NovaCode comme serveur MCP", az: "NovaCode-u MCP serveri kimi təqdim et",
+  },
+  imDesc: {
+    tr: "Bu bilgisayardaki başka araçların (yerel ajanlar, IDE'ler) açık çalışma klasörünü salt okunur görmesine izin verir: klasör listele, dosya oku, ara. Yalnız bu cihazdan (127.0.0.1) ve belirteçle erişilir; yazma ve komut yok. Uygulama her açıldığında kapalı başlar.", en: "Lets other tools on this computer (local agents, IDEs) see the open workspace read-only: list folders, read files, search. Reachable only from this device (127.0.0.1) with a token; no writing and no commands. It starts off every time the app opens.", de: "Erlaubt anderen Werkzeugen auf diesem Computer (lokale Agenten, IDEs), den offenen Arbeitsordner schreibgeschützt zu sehen: Ordner auflisten, Dateien lesen, suchen. Nur von diesem Gerät (127.0.0.1) und mit Token erreichbar; kein Schreiben, keine Befehle. Startet bei jedem App-Start deaktiviert.", ru: "Позволяет другим программам на этом компьютере (локальным агентам, IDE) видеть открытую рабочую папку только для чтения: список папок, чтение файлов, поиск. Доступ только с этого устройства (127.0.0.1) и по токену; без записи и команд. При каждом запуске приложения выключено.", ar: "يسمح لأدوات أخرى على هذا الحاسوب (وكلاء محليون، بيئات تطوير) برؤية مجلد العمل المفتوح للقراءة فقط: عرض المجلدات وقراءة الملفات والبحث. الوصول من هذا الجهاز فقط (127.0.0.1) وبرمز؛ بلا كتابة ولا أوامر. يبدأ معطّلًا في كل مرة يُفتح فيها التطبيق.", es: "Permite que otras herramientas de este equipo (agentes locales, IDE) vean la carpeta de trabajo abierta en solo lectura: listar carpetas, leer archivos, buscar. Solo accesible desde este dispositivo (127.0.0.1) y con token; sin escritura ni comandos. Siempre arranca desactivado.", fr: "Permet à d’autres outils de cet ordinateur (agents locaux, IDE) de voir le dossier de travail ouvert en lecture seule : lister, lire, rechercher. Accessible uniquement depuis cet appareil (127.0.0.1) avec un jeton ; ni écriture ni commandes. Désactivé à chaque démarrage de l’application.", az: "Bu kompüterdəki digər alətlərin (yerli agentlər, IDE-lər) açıq iş qovluğunu yalnız oxumaq üçün görməsinə icazə verir: qovluq siyahısı, fayl oxuma, axtarış. Yalnız bu cihazdan (127.0.0.1) və tokenlə əlçatandır; yazma və əmr yoxdur. Tətbiq hər açılanda söndürülmüş başlayır.",
+  },
+  imEnable: {
+    tr: "Sunucuyu aç", en: "Start server", de: "Server starten", ru: "Запустить сервер", ar: "تشغيل الخادم", es: "Iniciar servidor", fr: "Démarrer le serveur", az: "Serveri aç",
+  },
+  imDisable: {
+    tr: "Sunucuyu kapat", en: "Stop server", de: "Server stoppen", ru: "Остановить сервер", ar: "إيقاف الخادم", es: "Detener servidor", fr: "Arrêter le serveur", az: "Serveri bağla",
+  },
+  imConfirm: {
+    tr: "Bağlanan program, çalışma klasöründeki gizli olmayan dosyaları okuyabilir ve bunları kendi yapay zekâsına/sunucusuna gönderebilir; bu, onun sorumluluğundadır. Belirteci yalnız güvendiğin programlarla paylaş. Açılsın mı?", en: "The connecting program can read the non-secret files of your workspace and may send them to its own AI or server; that is its responsibility. Share the token only with programs you trust. Start the server?", de: "Das verbundene Programm kann die nicht geheimen Dateien deines Arbeitsordners lesen und an seine eigene KI bzw. seinen Server senden; dafür ist es selbst verantwortlich. Teile den Token nur mit vertrauenswürdigen Programmen. Server starten?", ru: "Подключённая программа сможет читать несекретные файлы рабочей папки и отправлять их своему ИИ или серверу; это её ответственность. Делитесь токеном только с доверенными программами. Запустить сервер?", ar: "يمكن للبرنامج المتصل قراءة الملفات غير السرية في مجلد العمل وقد يرسلها إلى ذكائه الاصطناعي أو خادمه؛ وهذه مسؤوليته. شارك الرمز مع البرامج الموثوقة فقط. تشغيل الخادم؟", es: "El programa conectado puede leer los archivos no secretos de tu carpeta de trabajo y enviarlos a su propia IA o servidor; eso es responsabilidad suya. Comparte el token solo con programas de confianza. ¿Iniciar el servidor?", fr: "Le programme connecté peut lire les fichiers non secrets de votre dossier de travail et les envoyer à sa propre IA ou son serveur ; cela relève de sa responsabilité. Ne partagez le jeton qu’avec des programmes de confiance. Démarrer le serveur ?", az: "Qoşulan proqram iş qovluğundakı gizli olmayan faylları oxuya və öz süni intellektinə/serverinə göndərə bilər; bu onun məsuliyyətidir. Tokeni yalnız etibar etdiyin proqramlarla paylaş. Server açılsın?",
+  },
+  imUrl: {
+    tr: "Adres", en: "Address", de: "Adresse", ru: "Адрес", ar: "العنوان", es: "Dirección", fr: "Adresse", az: "Ünvan",
+  },
+  imToken: {
+    tr: "Belirteç (her açışta yenilenir)", en: "Token (renewed on every start)", de: "Token (bei jedem Start erneuert)", ru: "Токен (обновляется при каждом запуске)", ar: "الرمز (يتجدد عند كل تشغيل)", es: "Token (se renueva en cada inicio)", fr: "Jeton (renouvelé à chaque démarrage)", az: "Token (hər açılışda yenilənir)",
+  },
+  imCopy: {
+    tr: "Belirteci kopyala", en: "Copy token", de: "Token kopieren", ru: "Копировать токен", ar: "نسخ الرمز", es: "Copiar token", fr: "Copier le jeton", az: "Tokeni kopyala",
+  },
+  imCopied: {
+    tr: "Kopyalandı", en: "Copied", de: "Kopiert", ru: "Скопировано", ar: "تم النسخ", es: "Copiado", fr: "Copié", az: "Kopyalandı",
+  },
+  imFailed: {
+    tr: "Sunucu başlatılamadı.", en: "The server could not be started.", de: "Der Server konnte nicht gestartet werden.", ru: "Не удалось запустить сервер.", ar: "تعذّر تشغيل الخادم.", es: "No se pudo iniciar el servidor.", fr: "Le serveur n’a pas pu démarrer.", az: "Server başladıla bilmədi.",
+  },
 } satisfies Record<string, Dict>;
 
 export type AipTextKey = keyof typeof AIP_TEXT;
