@@ -12,6 +12,7 @@ import type { GroupId } from '../services/splitLayout';
 import { isScrollSyncOn, onScrollSyncChange, registerScrollEditor, setScrollSync } from '../services/scrollSync';
 import { setCursor } from '../services/cursorStore';
 import { setCompletionConfig, setCompletionMonaco } from '../services/aiCompletion';
+import { attachNextEdit } from '../services/nextEditMonaco';
 import { setHttpMonaco } from '../services/httpClient';
 import { comparableImages, hasViewerToggle, viewerKind } from '../services/viewerKind';
 // Yalnız ilgili sekme türü açılınca yüklenir (açılış paketinden çıkarıldı, ölçüm: docs/brain/details/performance-ilk-render.md)
@@ -902,6 +903,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
             defaultValue={getInitialContent ? getInitialContent(activeFile) : activeFile.content || ''}
             onMount={(ed, mon) => {
               attachBookmarks(ed, mon); // yer imleri: Ctrl+Alt+K / L / J
+              attachNextEdit(ed, mon); // sonraki düzenleme tahmini (G32; Ayarlar'dan açılır, model yok)
               attachEnvMask(ed); // .env değerleri maskeli (G73); aç/kapa: palet 'Gizli değerleri göster/gizle'
               // Öneriyi satır satır kabul et (Tab = tümü, Ctrl+→ = kelime Monaco'da hazır)
               ed.addCommand(mon.KeyMod.CtrlCmd | mon.KeyMod.Alt | mon.KeyCode.RightArrow, () => ed.trigger('nova', 'editor.action.inlineSuggest.acceptNextLine', {}), 'inlineSuggestionVisible');

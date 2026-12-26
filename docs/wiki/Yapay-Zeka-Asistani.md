@@ -254,3 +254,6 @@ Ajan görevleri sen çalışırken arka planda sürer; Ajanlar penceresi onları
 
 ## Alt görev devri
 **Ayarlar > Yapay zekâ > Alt görev devri** bölümünden aynı anda kaç alt ajan çalışabileceğini seç (varsayılan kapalı, öneri 2). Açıkken ajan büyük işi en çok 4 bağımsız alt göreve bölebilir. Önce planı onaylarsın; her alt görev kendi ajan oturumunda (klasör git deposuysa ayrı çalışma ağacında) koşar, Ajanlar panosunda "↳ başlık" olarak görünür, onay istekleri ana sohbette çıkar. Ana ajana her sonucun kısa özeti döner; değişiklikler kendiliğinden birleşmez, aynı ayar sayfasından sen birleştirirsin.
+
+## Sonraki düzenleme tahmini
+**Ayarlar > Yapay zekâ > Sonraki düzenleme tahmini** (varsayılan kapalı). Bir satırdaki bir parçayı değiştirip (örneğin `userName` → `userId`) durduğunda, dosyada aynı parçanın geçtiği sonraki yer altı çizilir: **Tab** oraya atlar, tekrar **Tab** uygular ve sıradakine geçer, **Esc** vazgeçer. Yalnız anlamlı tek satırlık değişikliklere tepki verir, öneri kutusu açıkken devreye girmez ve model kullanmaz: hiçbir veri cihazdan çıkmaz.

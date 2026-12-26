@@ -1,0 +1,22 @@
+---
+type: ayrinti
+parent: editor-tools
+purpose: Sonraki düzenleme tahmini (G32): satır içi net değişiklikten örüntü, aday bulma, Tab/Esc akışı, kalite eşikleri, gizlilik
+---
+# Sonraki düzenleme tahmini (G32)
+
+Ayarlar > Yapay zekâ > "Sonraki düzenleme tahmini" (`NextEditPanel.tsx`, yerel anahtar `nova.nextEdit`, **varsayılan kapalı**). Mantık `src/services/nextEdit.ts` (saf, testli), Monaco bağlantısı `nextEditMonaco.ts` (`EditorArea` onMount'unda `attachNextEdit`).
+
+- **Örüntü:** imleç bir satıra geldiğinde satır metni "taban" alınır; yazmayı ~0,7 sn bırakınca taban ile şimdiki satır karşılaştırılır (`derivePattern`): ortak ön/son ek atılır, tanımlayıcı ortasındaki değişiklik kelimenin tamamına genişler → "eski parça → yeni parça".
+- **Kalite eşiği (gürültü):** yalnız tek satır; eski parça 2–60 karakter ve en az bir harf/rakam; yeni parça boş olmamalı (silme/yalnız ekleme önerilmez); çok satırlı, boşluk/noktalama-only elenir. Aday yoksa ya da dosyada >50 yer kalıyorsa (rename aracı daha uygun) ya da >20 000 satırsa öneri yok. Tanımlayıcı parçaları tam kelime eşleşir; diğerleri düz metin (regex kaçışlı). Yeni parçası zaten yerinde olan yer atlanır.
+- **Akış:** sonraki yer noktalı altı çizgiyle işaretlenir (üzerine gelince "{eski} → {yeni} · N yer kaldı · Tab · Esc"). **Tab** = oraya atla ve seç, **Tab** = uygula ve sıradakine geç (Ctrl+Z ile geri alınır), **Esc** = vazgeç. Tab yalnız öneri/snippet kutusu yokken devralınır; geri alma/yineleme, satır değişimi ve belge değişimi öneriyi kapatır; belge bu arada değiştiyse uygulanmaz.
+- **Gizlilik/KVKK:** model ve ağ yok; metin yalnız renderer belleğinde işlenir, hiçbir yere yazılmaz/gönderilmez, ek veri saklanmaz. Test: `scripts/tests/next-edit.test.cjs`.
+- **Sınır:** model tabanlı genelleme (benzer ama aynı olmayan düzenleme) yok; yalnız aynı parçanın tekrarı. Gerçek editörde elle denenmedi.
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Üst aksiyon:** [[editor-tools]]
+- **Kardeş notlar:** [[editor-nav-4-tur]] · [[env-maske]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->

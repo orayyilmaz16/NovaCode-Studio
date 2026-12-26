@@ -43,6 +43,6 @@ Büyük dosya görünümü (gerçek 5 MB+ dosya, odak/okuma), sekme grubu pencer
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[editor-tools]]
-- **Kardeş notlar:** [[env-maske]]
+- **Kardeş notlar:** [[env-maske]] · [[sonraki-duzenleme]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

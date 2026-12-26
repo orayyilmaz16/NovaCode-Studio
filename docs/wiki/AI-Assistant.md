@@ -254,3 +254,6 @@ Turn on **Settings > AI > Use a separate worktree** and each agent task runs in 
 
 ## Subtask delegation
 Under **Settings > AI > Subtask delegation** choose how many sub-agents may run at once (off by default, 2 recommended). The agent can then split a big job into up to 4 independent subtasks. You approve the plan first; each subtask runs in its own agent session (in a separate worktree when the folder is a git repository), shows on the Agents board as "↳ title", and its approval requests appear in the main chat. The main agent gets a short summary of each result; the changes are never merged automatically, you merge them from the same settings page.
+
+## Next edit suggestion
+Turn on **Settings > AI > Next edit suggestion** (off by default). After you change a piece of a line (for example rename `userName` to `userId`) and pause, the next place in the file with the same piece is underlined: **Tab** jumps there, **Tab** again applies it and moves to the next one, **Esc** dismisses. It only reacts to meaningful single-line changes, never fires with a suggestion box open, and uses no model: nothing leaves your device.
