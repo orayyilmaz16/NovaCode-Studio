@@ -59,7 +59,7 @@ Kısayol düzenleyicisine **Ön ayar** seçici eklendi: Varsayılan (VS Code), J
 - **İzlediği kod:** `src/services/aiLive.ts`, `src/services/shortcutSheet.ts`, `src/components/ShortcutSheet.tsx`, `src/services/gettingStarted.ts`, `src/components/GettingStarted.tsx`, `src/services/announcer.ts`, `src/components/HelpLayer.tsx`, `src/services/keybindings.ts`, `src/services/shortcutHandler.ts`, `src/components/KeybindingsEditor.tsx`, `src/i18n/uiTextHelp.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[settings]] (kod ×2, test ×1) · [[smart-welcome]] (kod ×2, test ×1) · [[ui-design]] (kod ×2, test ×1) · [[i18n]] (kod ×1)
 - **Açık işler:** [[20261226-071234-is-yuku-7-dilim-42-4c87|26.12.2026 · is-yuku-7-dilim-42]]: NVDA/Narrator ile elle denenmedi; Alt+Y/N yeniden atanamaz.
-- **İlgili kararlar (tahmini):** [[DECISIONS#23.12.2026 — Yardım ve erişilebilirlik kısayol hızlı başvurusu, Başlarken listesi, ekran okuyucu duyuruları, yüksek kontrast|23.12.2026 — Yardım ve erişilebilirlik: kısayol hızlı b…]]
+- **İlgili kararlar (tahmini):** [[karar-2026-12#23.12.2026 — Yardım ve erişilebilirlik kısayol hızlı başvurusu, Başlarken listesi, ekran okuyucu duyuruları, yüksek kontrast|23.12.2026 — Yardım ve erişilebilirlik: kısayol hızlı b…]]
 - **Son sürümler (tahmini):** [[v1.36.0]] · [[v1.24.0]] · [[v1.5.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

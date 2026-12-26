@@ -5,7 +5,10 @@
 // Eklenti verisi güvenilmeyen girdidir.
 
 export const EXT_API_VERSION = 1;
-export const EXT_PERMISSIONS = ['workspace.read', 'workspace.search'] as const;
+export const EXT_PERMISSIONS = ['workspace.read', 'workspace.search', 'agent.tool'] as const;
+/** Eklenti ajan aracı (G61) sınırları: giriş/çıktı düz metin, sınırlı. */
+export const EXT_TOOL_LIMITS = { maxTools: 5, inputChars: 2000, outputChars: 8000, descChars: 200 } as const;
+const TOOL_RE = /^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$/;
 export type ExtPermission = (typeof EXT_PERMISSIONS)[number];
 export type ExtMethod = 'window.showMessage' | 'workspace.readActiveFileText' | 'workspace.search';
 
@@ -73,12 +76,14 @@ const MAIN_RE = /^[A-Za-z0-9_-][A-Za-z0-9_./-]{0,78}\.js$/;
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 export interface ExtCommand { id: string; title: string }
+export interface ExtTool { name: string; description: string }
 export interface ExtManifest {
   name: string;
   version: string;
   main: string;
   permissions: ExtPermission[];
   commands: ExtCommand[];
+  tools: ExtTool[];
 }
 export type Checked<T> = { ok: true; value: T } | { ok: false; error: string };
 const bad = (error: string): { ok: false; error: string } => ({ ok: false, error });
@@ -115,9 +120,20 @@ export function validateManifest(raw: unknown, rawBytes?: number): Checked<ExtMa
     }
   }
   const commands: ExtCommand[] = [];
+  const tools: ExtTool[] = [];
   const c = raw.contributes;
   if (c !== undefined) {
-    if (!isPlainObject(c) || onlyKeys(c, ['commands'])) return bad('contributes');
+    if (!isPlainObject(c) || onlyKeys(c, ['commands', 'tools'])) return bad('contributes');
+    if (c.tools !== undefined) {
+      if (!Array.isArray(c.tools) || c.tools.length > EXT_TOOL_LIMITS.maxTools) return bad('tools');
+      if (c.tools.length && !perms.includes('agent.tool')) return bad('tool-permission'); // ajana araç eklemek açık izin ister
+      for (const it of c.tools) {
+        if (!isPlainObject(it) || onlyKeys(it, ['name', 'description'])) return bad('tool-shape');
+        if (typeof it.name !== 'string' || it.name.length > 30 || !TOOL_RE.test(it.name) || tools.some((x) => x.name === it.name)) return bad('tool-name');
+        if (!isLabel(it.description, EXT_TOOL_LIMITS.descChars)) return bad('tool-description');
+        tools.push({ name: it.name, description: (it.description as string).trim() });
+      }
+    }
     if (c.commands !== undefined) {
       if (!Array.isArray(c.commands) || c.commands.length > EXT_LIMITS.maxCommands) return bad('commands');
       for (const it of c.commands) {
@@ -128,7 +144,7 @@ export function validateManifest(raw: unknown, rawBytes?: number): Checked<ExtMa
       }
     }
   }
-  return { ok: true, value: { name: raw.name, version: raw.version, main: raw.main, permissions: perms, commands } };
+  return { ok: true, value: { name: raw.name, version: raw.version, main: raw.main, permissions: perms, commands, tools } };
 }
 
 /** JSON benzeri değer: yalnız düz nesne/dizi/string/sonlu sayı/bool/null; derinlik ve bayt sınırlı, döngü yok, ayrıcalıklı anahtar yok. */
@@ -157,13 +173,13 @@ export function boundedJsonSize(v: unknown, maxBytes: number = EXT_LIMITS.messag
 export type ExtToHost =
   | { t: 'ready' }
   | { t: 'crash' }
-  | { t: 'done'; id: number }
+  | { t: 'done'; id: number; output?: string }
   | { t: 'fail'; id: number; reason: string }
   | { t: 'pong'; n: number }
   | { t: 'call'; id: number; method: ExtMethod; args: unknown[] };
 export type HostToExt =
   | { t: 'activate' }
-  | { t: 'run'; id: number; command: string }
+  | { t: 'run'; id: number; command: string; input?: string }
   | { t: 'ping'; n: number }
   | { t: 'result'; id: number; ok: boolean; value?: string; error?: string };
 
@@ -176,7 +192,10 @@ export function parseExtMessage(raw: unknown): Checked<ExtToHost> {
   switch (raw.t) {
     case 'ready': return onlyKeys(raw, ['t']) ? bad('message-keys') : { ok: true, value: { t: 'ready' } };
     case 'crash': return onlyKeys(raw, ['t']) ? bad('message-keys') : { ok: true, value: { t: 'crash' } };
-    case 'done': return onlyKeys(raw, ['t', 'id']) || !isId(raw.id) ? bad('message-done') : { ok: true, value: { t: 'done', id: raw.id } };
+    case 'done': {
+      if (onlyKeys(raw, ['t', 'id', 'output']) || !isId(raw.id) || (raw.output !== undefined && typeof raw.output !== 'string')) return bad('message-done');
+      return { ok: true, value: raw.output === undefined ? { t: 'done', id: raw.id } : { t: 'done', id: raw.id, output: raw.output.replace(BIDI, '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, ' ').slice(0, EXT_TOOL_LIMITS.outputChars) } };
+    }
     case 'fail': {
       if (onlyKeys(raw, ['t', 'id', 'reason']) || !isId(raw.id) || typeof raw.reason !== 'string') return bad('message-fail');
       return { ok: true, value: { t: 'fail', id: raw.id, reason: raw.reason.replace(BIDI, '').replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, 200) } };

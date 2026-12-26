@@ -135,6 +135,13 @@ function workerBoot() {
         handlers.set(id, fn);
       }
     }),
+    // Ajan aracı (G61): manifest `agent.tool` izni + contributes.tools gerekir; işleyici metin alır, metin döndürür (≤8000 karakter)
+    agent: Object.freeze({
+      registerTool: function (name, fn) {
+        if (typeof name !== 'string' || typeof fn !== 'function') throw new TypeError('agent.registerTool(name, handler)');
+        handlers.set('tool:' + name, fn);
+      }
+    }),
     window: Object.freeze({ showMessage: function (text) { return rpc('window.showMessage', [String(text)]); } }),
     workspace: Object.freeze({
       readActiveFileText: function () { return rpc('workspace.readActiveFileText', []); },
@@ -165,8 +172,8 @@ function workerBoot() {
       var h = handlers.get(m.command);
       var id = m.id;
       if (!h) { send({ t: 'fail', id: id, reason: 'no-handler' }); return; }
-      Promise.resolve().then(function () { return h(); }).then(
-        function () { send({ t: 'done', id: id }); },
+      Promise.resolve().then(function () { return h(typeof m.input === 'string' ? m.input : undefined); }).then(
+        function (v) { if (typeof m.input === 'string' && typeof v === 'string') send({ t: 'done', id: id, output: v.slice(0, 8000) }); else send({ t: 'done', id: id }); },
         function (e) { send({ t: 'fail', id: id, reason: String((e && e.message) || e).slice(0, 200) }); }
       );
     }

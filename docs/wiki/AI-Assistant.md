@@ -233,3 +233,6 @@ Settings > AI > Dependency security scan runs `npm audit` after you confirm (pac
 
 ## Serve NovaCode as an MCP server
 Settings > AI > Serve NovaCode as an MCP server lets other tools on your computer (local agents, IDEs) see the open workspace **read-only**: list folders, read files, search. It is off by default and every time the app starts; turning it on asks for confirmation. It listens only on `127.0.0.1` and needs a token that changes on every start (copy it from the same panel). There is no writing and no command tool; secret files stay blocked. The connecting program decides what it does with what it reads, so share the token only with programs you trust.
+
+## Extension tools for the agent
+A local extension can add tools for the agent if its `extension.json` asks for the `agent.tool` permission and lists them under `contributes.tools` (you see the permission when you approve the extension). In the extension, `nova.agent.registerTool('name', async (text) => 'result')` receives and returns plain text only. The agent asks for your approval **on every call**, the output is treated as untrusted content, and the read-only, folder and tests profiles keep these tools off.

@@ -105,7 +105,7 @@ function normalizeProfile(p) {
 function checkProfile(profile, tool, rel, isSafeCommandFn, command) {
   const p = profile || { mode: 'full' };
   if (p.mode === 'full') return null;
-  const isMcp = String(tool).startsWith('mcp__');
+  const isMcp = String(tool).startsWith('mcp__') || String(tool).startsWith('ext__'); // eklenti araçları (G61) MCP ile aynı profil kurallarına tabidir
   const isWrite = WRITE_TOOLS.has(tool);
   if (p.mode === 'readonly') {
     if (isWrite || tool === 'run_command' || isMcp) return 'Salt okunur profil (danış kipi): bu araç kapalı. Yalnız list_dir, read_file ve search_text kullan; değişiklik gerekiyorsa kullanıcıya öner.';

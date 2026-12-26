@@ -265,6 +265,7 @@ async function runToolRaw(name, input, ctx) {
     }
     default:
       if (name.startsWith('mcp__') && ctx.mcp) return clip(await ctx.mcp.callFromAgent(name, input, { approve, signal: ctx.signal }));
+      if (name.startsWith('ext__') && ctx.extTools) return clip(await ctx.extTools.call(name, input, { approve, signal: ctx.signal }));
       throw new Error('Bilinmeyen araç: ' + name);
   }
 }

@@ -233,3 +233,6 @@ Ayarlar > Yapay zekâ > Bağımlılık güvenlik taraması, onayından sonra `np
 
 ## NovaCode'u MCP sunucusu olarak sunma
 Ayarlar > Yapay zekâ > NovaCode'u MCP sunucusu olarak sun, bilgisayarındaki başka araçların (yerel ajanlar, IDE'ler) açık çalışma klasörünü **salt okunur** görmesini sağlar: klasör listele, dosya oku, ara. Varsayılan ve her uygulama açılışında kapalıdır; açarken onay ister. Yalnız `127.0.0.1` üzerinde dinler ve her açılışta değişen bir belirteç ister (aynı panelden kopyalanır). Yazma ve komut aracı yoktur; gizli dosyalar engelli kalır. Bağlanan programın okuduğuyla ne yaptığı onun sorumluluğundadır; belirteci yalnız güvendiğin programlarla paylaş.
+
+## Ajan için eklenti araçları
+Yerel bir eklenti, `extension.json` içinde `agent.tool` iznini isteyip araçlarını `contributes.tools` altında listelerse ajana araç ekleyebilir (izni eklentiyi onaylarken görürsün). Eklentide `nova.agent.registerTool('ad', async (metin) => 'sonuç')` yalnız düz metin alır ve verir. Ajan **her çağrıda** onayını ister, çıktı güvenilmeyen içerik sayılır; danış, klasör ve testler profillerinde bu araçlar kapalı kalır.

@@ -22,6 +22,6 @@ Kurucu onaylı tasarım: [[eklenti-imza-magaza-tasarimi]] (bölüm 9: kararlar).
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[extensions]]
-- **Kardeş notlar:** [[eklenti-api-tasarimi]] · [[eklenti-imza-magaza-tasarimi]]
+- **Kardeş notlar:** [[eklenti-ajan-araclari]] · [[eklenti-api-tasarimi]] · [[eklenti-imza-magaza-tasarimi]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

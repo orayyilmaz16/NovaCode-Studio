@@ -252,6 +252,13 @@ contextBridge.exposeInMainWorld('electronAPI', {
     systemMemory: () => ipcRenderer.invoke('ai:systemMemory'),
     evalList: () => ipcRenderer.invoke('ai:evalList'),
     evalCheck: (req) => ipcRenderer.invoke('ai:evalCheck', req),
+    extToolsSet: (list) => ipcRenderer.invoke('ai:extToolsSet', list),
+    extToolResult: (id, ok, text) => ipcRenderer.invoke('ai:extToolResult', id, ok, text),
+    onExtToolCall: (cb) => {
+      const h = (_e, req) => cb(req);
+      ipcRenderer.on('ai:extToolCall', h);
+      return () => ipcRenderer.removeListener('ai:extToolCall', h);
+    },
     ideMcpStatus: () => ipcRenderer.invoke('ai:ideMcpStatus'),
     ideMcpSet: (req) => ipcRenderer.invoke('ai:ideMcpSet', req),
     auditRun: (req) => ipcRenderer.invoke('ai:auditRun', req),

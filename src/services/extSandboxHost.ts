@@ -3,7 +3,7 @@
 // Her gelen ileti extSandboxPolicy.ts'ten geçer (boyut, şema, izin kapısı, hız, bekleyen çağrı sınırı); ihlalde çerçeve KALDIRILIR (Worker ölür)
 // ve eklenti bu oturumda (aynı kod özetiyle) yeniden başlatılmaz. Çerçeve sayfası ana süreçteki `nova-ext:` protokolünden gelir (başlık CSP'li).
 import {
-  DEFAULT_MEM_LIMITS, EXT_LIMITS, authorizeCall, canQueueCall, capReadResult, capSearchResults, formatExtMessage, hbPong, hbSample, hbTick, newHeartbeat, parseExtMessage, parseSearchArgs, parseSearchOpts, parseShowMessageArgs, rateAllow, slowNoticeAllowed, windowAllow,
+  DEFAULT_MEM_LIMITS, EXT_LIMITS, EXT_TOOL_LIMITS, authorizeCall, canQueueCall, capReadResult, capSearchResults, formatExtMessage, hbPong, hbSample, hbTick, newHeartbeat, parseExtMessage, parseSearchArgs, parseSearchOpts, parseShowMessageArgs, rateAllow, slowNoticeAllowed, windowAllow,
   type ExtHealth, type ExtSearchOpts, type MemLimits, type ExtManifest, type ExtMethod, type ExtPermission, type Heartbeat, type HostToExt
 } from './extSandboxPolicy';
 
@@ -43,7 +43,7 @@ interface Instance {
   rate: { start: number; count: number };
   searchRate: { start: number; count: number };
   calls: Set<number>;
-  runs: Map<number, { resolve: (r: { ok: boolean; reason?: string }) => void; timer: ReturnType<typeof setTimeout> }>;
+  runs: Map<number, { resolve: (r: { ok: boolean; reason?: string; output?: string }) => void; timer: ReturnType<typeof setTimeout> }>;
   nextRun: number;
   startTimer: ReturnType<typeof setTimeout> | null;
   startResolve: ((ok: boolean) => void) | null;
@@ -118,12 +118,25 @@ export class ExtHost {
     const inst = this.inst.get(name);
     if (!inst || inst.state !== 'ready') return Promise.resolve({ ok: false, reason: 'not-running' });
     if (!inst.manifest.commands.some((c) => c.id === command)) return Promise.resolve({ ok: false, reason: 'unknown-command' });
+    return this.dispatch(inst, command);
+  }
+
+  /** Ajan aracını çalıştırır (G61): yalnız manifestte beyan edilmiş + `agent.tool` izni verilmiş araç; giriş/çıktı düz metin ve sınırlı. */
+  callTool(name: string, tool: string, input: string): Promise<{ ok: boolean; reason?: string; output?: string }> {
+    const inst = this.inst.get(name);
+    if (!inst || inst.state !== 'ready') return Promise.resolve({ ok: false, reason: 'not-running' });
+    if (!inst.granted.includes('agent.tool') || !inst.manifest.tools.some((x) => x.name === tool)) return Promise.resolve({ ok: false, reason: 'unknown-tool' });
+    if (typeof input !== 'string' || input.length > EXT_TOOL_LIMITS.inputChars) return Promise.resolve({ ok: false, reason: 'bad-input' });
+    return this.dispatch(inst, `tool:${tool}`, input);
+  }
+
+  private dispatch(inst: Instance, command: string, input?: string): Promise<{ ok: boolean; reason?: string; output?: string }> {
     if (!canQueueCall(inst.runs.size)) return Promise.resolve({ ok: false, reason: 'busy' });
     const id = inst.nextRun++;
     return new Promise((resolve) => {
       const timer = setTimeout(() => { this.kill(inst, 'timeout'); }, EXT_LIMITS.callTimeoutMs);
       inst.runs.set(id, { resolve, timer });
-      this.post(inst, { t: 'run', id, command });
+      this.post(inst, input === undefined ? { t: 'run', id, command } : { t: 'run', id, command, input });
     });
   }
 
@@ -204,7 +217,7 @@ export class ExtHost {
         if (!r) return;
         clearTimeout(r.timer);
         inst.runs.delete(m.id);
-        r.resolve(m.t === 'done' ? { ok: true } : { ok: false, reason: m.reason });
+        r.resolve(m.t === 'done' ? (m.output === undefined ? { ok: true } : { ok: true, output: m.output }) : { ok: false, reason: m.reason });
         return;
       }
       case 'call':

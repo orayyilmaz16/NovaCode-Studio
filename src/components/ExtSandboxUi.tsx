@@ -10,7 +10,7 @@ import { useFocusTrap } from '../services/useFocusTrap';
 import { useConfirm } from './ConfirmDialog';
 
 const tx = (k: string) => t(k as Parameters<typeof t>[0]);
-const PERM_KEY: Record<string, string> = { 'workspace.read': 'esbPermRead', 'workspace.search': 'esbPermSearch' };
+const PERM_KEY: Record<string, string> = { 'workspace.read': 'esbPermRead', 'workspace.search': 'esbPermSearch', 'agent.tool': 'esbPermAgentTool' };
 const NAME_RE = /^[a-z0-9][a-z0-9-]{0,39}$/; // extSandboxPolicy.ts ile aynı (ana süreç yine doğrular)
 
 // Eklenti şablonu: ad sor → uygulama içi onay (useConfirm) → ana süreç yazar (var olanın üzerine yazmaz). Metin düz metin.
