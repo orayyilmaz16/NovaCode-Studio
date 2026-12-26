@@ -678,6 +678,39 @@ export const DEV_TEXT = {
   crNote: {
     tr: "Fark yalnız yerel modele gider (sırlar maskelenir), saklanmaz. 'Düzeltmeye çevir' ajanı başlatır; düzenleme onayına tabidir.", en: "The diff goes only to the local model (secrets masked) and is not stored. 'Turn into a fix' starts the agent; edits still need your approval.", de: "Der Diff geht nur an das lokale Modell (Geheimnisse maskiert) und wird nicht gespeichert. 'In Korrektur umwandeln' startet den Agenten; Änderungen brauchen weiterhin deine Freigabe.", ru: "Дифф уходит только в локальную модель (секреты скрыты) и не сохраняется. «Превратить в исправление» запускает агента; правки по-прежнему требуют подтверждения.", ar: "تُرسل الفروقات إلى النموذج المحلي فقط (الأسرار مخفية) ولا تُخزَّن. «تحويل إلى إصلاح» يبدأ الوكيل؛ وتبقى التعديلات بحاجة إلى موافقتك.", es: "El diff solo va al modelo local (secretos enmascarados) y no se guarda. 'Convertir en corrección' inicia el agente; las ediciones siguen requiriendo tu aprobación.", fr: "Le diff va uniquement au modèle local (secrets masqués) et n’est pas conservé. « Transformer en correction » lance l’agent ; les modifications nécessitent toujours votre accord.", az: "Fərq yalnız yerli modelə gedir (sirlər maskalanır), saxlanmır. 'Düzəlişə çevir' agenti işə salır; redaktələr yenə də təsdiqinizi tələb edir.",
   },
+  csRun: {
+    tr: "Commit bölme önerisi", en: "Suggest commit split", de: "Commit-Aufteilung vorschlagen", ru: "Предложить разбиение на коммиты", ar: "اقتراح تقسيم الإيداع", es: "Sugerir división de commits", fr: "Suggérer un découpage en commits", az: "Commit bölgüsü təklif et",
+  },
+  csBusy: {
+    tr: "Gruplanıyor…", en: "Grouping…", de: "Gruppiere…", ru: "Группировка…", ar: "جارٍ التجميع…", es: "Agrupando…", fr: "Regroupement…", az: "Qruplaşdırılır…",
+  },
+  csFew: {
+    tr: "Bölmek için en az 3 değişen dosya gerekir.", en: "At least 3 changed files are needed to split.", de: "Zum Aufteilen sind mindestens 3 geänderte Dateien nötig.", ru: "Для разбиения нужно минимум 3 изменённых файла.", ar: "يلزم 3 ملفات معدّلة على الأقل للتقسيم.", es: "Se necesitan al menos 3 archivos modificados para dividir.", fr: "Il faut au moins 3 fichiers modifiés pour découper.", az: "Bölmək üçün ən azı 3 dəyişmiş fayl lazımdır.",
+  },
+  csFailed: {
+    tr: "Öneri alınamadı (model kurulu mu?).", en: "Could not get a suggestion (is a model installed?).", de: "Kein Vorschlag erhalten (ist ein Modell installiert?).", ru: "Не удалось получить предложение (установлена ли модель?).", ar: "تعذّر الحصول على اقتراح (هل النموذج مثبّت؟).", es: "No se pudo obtener una sugerencia (¿hay un modelo instalado?).", fr: "Impossible d’obtenir une suggestion (un modèle est-il installé ?).", az: "Təklif alınmadı (model quraşdırılıb?).",
+  },
+  csStage: {
+    tr: "Bu grubu sahnele", en: "Stage this group", de: "Diese Gruppe stagen", ru: "Добавить группу в индекс", ar: "تجهيز هذه المجموعة", es: "Preparar este grupo", fr: "Indexer ce groupe", az: "Bu qrupu hazırla",
+  },
+  csConfirm: {
+    tr: "Sahnedeki diğer {n} dosya sahneden çıkarılacak (dosyalar değişmez, yalnız sahneleme). Devam edilsin mi?", en: "The other {n} staged file(s) will be unstaged (files are not changed, only staging). Continue?", de: "Die anderen {n} gestageten Dateien werden aus dem Index genommen (Dateien bleiben unverändert). Fortfahren?", ru: "Остальные {n} файл(ов) в индексе будут убраны из индекса (файлы не меняются). Продолжить?", ar: "سيتم إلغاء تجهيز {n} ملف(ات) أخرى (لا تتغير الملفات، فقط التجهيز). المتابعة؟", es: "Los otros {n} archivo(s) preparados se quitarán del área de preparación (los archivos no cambian). ¿Continuar?", fr: "Les {n} autres fichier(s) indexé(s) seront retirés de l’index (les fichiers ne changent pas). Continuer ?", az: "Hazırlanmış digər {n} fayl hazırlıqdan çıxarılacaq (fayllar dəyişmir). Davam edilsin?",
+  },
+  csStaged: {
+    tr: "Grup sahnelendi; commit mesajı taslağa yazıldı.", en: "Group staged; the commit message draft was filled in.", de: "Gruppe gestaget; Commit-Nachricht als Entwurf eingetragen.", ru: "Группа добавлена в индекс; черновик сообщения заполнен.", ar: "تم تجهيز المجموعة وكتابة مسودة رسالة الإيداع.", es: "Grupo preparado; se rellenó el borrador del mensaje.", fr: "Groupe indexé ; le brouillon du message a été rempli.", az: "Qrup hazırlandı; commit mesajı qaralaması dolduruldu.",
+  },
+  csDropped: {
+    tr: "{n} uydurma/yinelenen yol atıldı.", en: "{n} invented or duplicate path(s) dropped.", de: "{n} erfundene oder doppelte Pfade verworfen.", ru: "Отброшено {n} вымышленных или повторяющихся путей.", ar: "تم تجاهل {n} مسار مختلق أو مكرر.", es: "Se descartaron {n} ruta(s) inventadas o duplicadas.", fr: "{n} chemin(s) inventé(s) ou en double ignoré(s).", az: "{n} uydurma və ya təkrar yol atıldı.",
+  },
+  csSkipped: {
+    tr: "{n} dosya (gizli ya da sınır dışı) listeye alınmadı.", en: "{n} file(s) (secret or over the limit) were left out.", de: "{n} Datei(en) (geheim oder über dem Limit) wurden ausgelassen.", ru: "Пропущено файлов: {n} (секретные или сверх лимита).", ar: "تم استبعاد {n} ملف (سري أو فوق الحد).", es: "Se omitieron {n} archivo(s) (secretos o sobre el límite).", fr: "{n} fichier(s) (secrets ou au-delà de la limite) exclu(s).", az: "{n} fayl (gizli və ya limitdən artıq) siyahıya alınmadı.",
+  },
+  csRest: {
+    tr: "Diğer değişiklikler", en: "Other changes", de: "Weitere Änderungen", ru: "Прочие изменения", ar: "تغييرات أخرى", es: "Otros cambios", fr: "Autres changements", az: "Digər dəyişikliklər",
+  },
+  csNote: {
+    tr: "Yalnız dosya yolları yerel modele gider (içerik gitmez), saklanmaz. Öneri kesin değildir; sahneleme senin onayınla yapılır.", en: "Only file paths go to the local model (no contents) and nothing is stored. The suggestion is not final; staging happens only with your approval.", de: "Nur Dateipfade gehen an das lokale Modell (keine Inhalte), nichts wird gespeichert. Der Vorschlag ist nicht verbindlich; Staging erfolgt nur mit deiner Zustimmung.", ru: "В локальную модель уходят только пути файлов (без содержимого), ничего не сохраняется. Предложение не окончательное; индексирование — только с вашего подтверждения.", ar: "تُرسل مسارات الملفات فقط إلى النموذج المحلي (دون المحتوى) ولا يُخزَّن شيء. الاقتراح غير نهائي؛ ولا يتم التجهيز إلا بموافقتك.", es: "Solo las rutas de archivo van al modelo local (sin contenido) y no se guarda nada. La sugerencia no es definitiva; la preparación solo ocurre con tu aprobación.", fr: "Seuls les chemins de fichiers vont au modèle local (pas le contenu) et rien n’est conservé. La suggestion n’est pas définitive ; l’indexation n’a lieu qu’avec votre accord.", az: "Yerli modelə yalnız fayl yolları gedir (məzmun yox), heç nə saxlanmır. Təklif qəti deyil; hazırlıq yalnız sənin təsdiqinlə edilir.",
+  },
 } satisfies Record<string, Dict>;
 
 export type DevTextKey = keyof typeof DEV_TEXT;

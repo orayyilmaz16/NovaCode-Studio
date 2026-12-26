@@ -107,3 +107,6 @@ Yerel değişiklik ve kurulu yerel model varken Git panelinde "Değişiklikleri 
 
 ## Çakışmalarda yapay zekâ önerisi
 Çakışma çözücüde her blokta "Yapay zekâ önerisi" var (yerel model gerekir). Her tarafın ne yaptığını özetler ve Bizimki, Onlarınki ya da İkisi önerir. "Öneriyi seç" yalnız seçimi doldurur; sen onaylamadan hiçbir şey yazılmaz. Kod birleştirip yazmaz, gizli dosyalarda hiç kullanılmaz.
+
+## Commit bölme önerisi
+3 ya da daha çok değişen dosya ve yerel model varken Git panelinde "Commit bölme önerisi" çıkar. Yerel modele yalnız dosya yolları gider (içerik değil; gizli dosyalar hariç). Önerilen her grup dosyalarıyla görünür; "Bu grubu sahnele" yalnız o grubu sahneler (sahnedeki diğer dosyaları çıkarmadan önce sorar) ve commit mesajını doldurur. Senin yerine commit atılmaz.

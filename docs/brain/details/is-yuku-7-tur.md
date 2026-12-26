@@ -84,7 +84,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 - [x] **G55 (kısmi) · Çakışma çözümü önerisi (M):** birleştirme çakışmasında iki tarafın amacını özetleyip önerilen çözümü fark olarak sunar; kabul edilmeden yazılmaz. Çakışma çözücü (mevcut) üzerine. *Risk düşük.*
 - [x] **G56 · Commit geçmişi soru-cevap (M):** "bu satırı kim neden değiştirdi?" blame + commit iletisi + fark üzerinden yerel model yanıtı. *Risk düşük.*
 - [x] **G57 · Sürüm notu taslağı (S):** iki etiket arası commit/PR listesinden TR+EN sürüm notu taslağı (`changelog:add` komutu çıktısıyla uyumlu), insan onayıyla. *Risk düşük.*
-- [ ] **G58 · Commit bölme önerisi (M):** büyük çalışma ağacı değişikliğini mantıksal commit'lere bölme önerisi (blok sahneleme altyapısıyla): dosya/parça gruplarını önerir, kullanıcı onaylar. *Risk düşük.*
+- [x] **G58 (kısmi) · Commit bölme önerisi (M):** büyük çalışma ağacı değişikliğini mantıksal commit'lere bölme önerisi (blok sahneleme altyapısıyla): dosya/parça gruplarını önerir, kullanıcı onaylar. *Risk düşük.*
 
 ## 9. MCP, eklentiler ve araçlar
 - [x] **G59 (kısmi) · MCP araç kataloğu ve izin matrisi (M):** bağlı sunucuların araçları tek tabloda; araç bazında "her zaman sor / bu oturum izin / kapalı"; ajan profiline (G7) bağlanır. *Risk düşük.*

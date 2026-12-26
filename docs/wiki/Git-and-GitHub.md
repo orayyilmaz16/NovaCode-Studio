@@ -107,3 +107,6 @@ With local changes and a local model installed, the Git panel shows "Review chan
 
 ## AI hint for merge conflicts
 In the conflict resolver each block has "AI suggestion" (needs a local model). It summarises what each side does and recommends Ours, Theirs or Both. "Select suggestion" only fills the choice; nothing is written until you confirm. It never writes merged code and is never used on secret files.
+
+## Suggest commit split
+With 3 or more changed files and a local model, the Git panel offers "Suggest commit split". Only file paths are sent (no contents; secret files are left out). Each suggested group shows its files; "Stage this group" stages just that group (after asking before it unstages other staged files) and fills in the commit message. Nothing is committed for you.
