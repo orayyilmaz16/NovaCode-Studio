@@ -13,7 +13,7 @@ export const validSymbolQuery = (q: string): boolean => q.length >= SYM_MIN && q
 /** Aranacak ifade: tanım anahtar sözcüğü + (isteğe bağlı değiştiriciler) + adın içinde sorgu. ReDoS'a karşı iç içe nicelik yok. */
 export function symbolRegex(q: string): string | null {
   if (!validSymbolQuery(q)) return null;
-  const esc = q.replace(/[$]/g, '\\$');
+  const esc = q.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&'); // doğrulanmış sorguda yalnız $ olabilir; yine de tüm özel karakterler (ters bölü dahil) kaçırılır
   return `\\b(?:${KW})\\s+${NAME}*${esc}${NAME}*`;
 }
 
@@ -24,7 +24,7 @@ const LINE_RE = new RegExp(`\\b(${KW})\\s+(${NAME}+)`);
 export function parseSymbolLine(text: string): { name: string; kind: string } | null {
   const m = LINE_RE.exec(text);
   if (!m) return null;
-  const kind = m[1].replace(/\s+/g, ' ').replace('*', '');
+  const kind = m[1].replace(/\s+/g, ' ').replace(/\*/g, '');
   if (/^(const|let|var)$/.test(kind) && !/=\s*(async\s*)?(\([^)]*\)|[\p{L}\p{N}_$]+)\s*=>|=\s*(async\s+)?function\b|=\s*class\b/u.test(text.slice(m.index))) return null;
   return { name: m[2], kind };
 }
