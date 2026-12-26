@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: 7. iş yükü dilim 49: G39 model önerileri ve bellek uygunluğu (kısmi). Açık: Ollama kurulum sihirbazı/bağlantısı yok; GPU belleği hesaba katılmaz; model listesi sabit. <!-- alan: ai-assistant -->
 - 26.12.2026: 7. iş yükü dilim 48: G58 commit bölme (kısmi, dosya düzeyinde). Açık: blok/parça bazlı bölme yok; gruplama yol/ada dayanır; gerçek Ollama ile elle denenmedi. <!-- alan: git-github -->
 - 26.12.2026: 7. iş yükü dilim 47: G55 çakışma önerisi (kısmi). Açık: serbest birleşik metin önerisi yok (çözücü yalnız ours/theirs/both/base); gerçek Ollama ile elle denenmedi. <!-- alan: git-github -->
 - 26.12.2026: 7. iş yükü dilim 46: G37 kod inceleme (kısmi). Açık: yalnız çalışma ağacı (dal/PR farkı yok); uzun farkın ilk bölümü; gerçek Ollama ile elle denenmedi. <!-- alan: git-github -->
@@ -169,5 +170,4 @@ Kurallar:
 - 26.12.2026: 7. iş yükü dilim 42: G79 ajan erişilebilirliği (kısmi). Açık: NVDA/Narrator ile elle denenmedi; Alt+Y/N yeniden atanamaz. <!-- alan: shortcuts -->
 - 26.12.2026: 7. iş yükü dilim 41: G68 geçmiş kaynak etiketi (kısmi). Ajan yazmaları artık yerel geçmişe giriyor. Açık: biçimlendirici etiketi yok, terminal/dış araç değişikliği izlenmez, eski sürümler 'Kullanıcı'. <!-- alan: text-buffer -->
 - 26.12.2026: 7. iş yükü dilim 40: G80 palet AI komutları (kısmi). Açık: G37 kod inceleme modu yok; Ctrl+K dışında yeni kısayol atanmadı; seçim yokken eylem sessizce çalışmaz. <!-- alan: search-palette -->
-- 26.12.2026: 7. iş yükü dilim 39: G59 MCP araç kapatma (kısmi; yalnız kısıtlar). Açık: sunucu bazında toplu kapatma, çalışma alanı başına politika, 'her zaman izin ver' bilerek yok. <!-- alan: mcp -->
 <!-- durum:end -->

@@ -206,3 +206,6 @@ Sohbet paneli odaktayken `Alt+Y` en eski bekleyen eylemi onaylar, `Alt+N` redded
 
 ## Açıklamalar için ayrı model
 Ayarlar > Yapay zekâ > Açıklama ve özet modeli: kod açıklama, hata analizi, sohbet özeti ve "bu satır neden böyle" için küçük, hızlı bir yerel model. Boş bırakırsan (ya da model kurulu değilse) otomatik seçilir. Sohbet, ajan ve tamamlama modelleri ayrıca ayarlanır.
+
+## Önerilen yerel modeller
+Ayarlar > Yapay zekâ > Ollama yöneticisi, önerilen Qwen2.5-Coder modellerini tipik rolü, yaklaşık boyutu ve belleğine uyup uymadığıyla ("uygun", "sınırda", "bellek yetersiz") listeler. "Seç" yalnız adı kutuya yazar; indirme onayından sonra başlar, indirmeyi Ollama yapar (internet kotası ve disk kullanır).

@@ -640,6 +640,8 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
   // Ollama model yöneticisi (yalnız loopback; ollama-manager.cjs). Çekme internet indirmesi başlatır: confirmed === true zorunlu.
   const ollama = ollamaMgr.create({ safeBase, isLoopback });
   ipcMain.handle('ai:ollamaList', () => ollama.list());
+  // Yaklaşık sistem belleği (GB): yalnız model uygunluğu ipucu için; argüman almaz, yalnız iki sayı döner
+  ipcMain.handle('ai:systemMemory', () => { const os = require('os'); return { totalGB: Math.round((os.totalmem() / 1e9) * 10) / 10, freeGB: Math.round((os.freemem() / 1e9) * 10) / 10 }; });
   ipcMain.handle('ai:ollamaPull', async (_e, req) => {
     const o = req && typeof req === 'object' ? req : {};
     if (o.confirmed !== true) return { success: false, error: 'not-confirmed' };

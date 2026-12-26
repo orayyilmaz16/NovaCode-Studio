@@ -59,7 +59,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 - [x] **G36 (kısmi) · Belgelendirme üretici (S):** fonksiyon/sınıf için JSDoc/docstring önerisi (yalnız eksikse), toplu "belgesiz dışa aktarımlar" listesi. *Risk düşük.*
 - [x] **G37 (kısmi) · Kod inceleme modu (M):** açık değişiklikler (çalışma ağacı ya da dal farkı) için model satır yorumları üretir (hata, stil, güvenlik); "yorumu düzeltmeye çevir" ajan görevi. PR panelinde de aynı motor. *Risk düşük.*
 - [x] **G38 · Hata açıklayıcı (S):** Sorunlar panelindeki hata ve terminaldeki yığın izi üzerinde "bunu açıkla / düzelt" eylemi; ilgili satır bağlama kendiliğinden eklenir (önizlemeyle). *Risk düşük.*
-- [ ] **G39 · Yerel model sağlığı ve kurulum sihirbazı (M):** Ollama kurulu/çalışıyor mu, önerilen model, indirme ilerlemesi, bellek yeterli mi (yaklaşık), tek tıkla `ollama pull`. Dışa gidiş: yalnız kullanıcının Ollama'sı; ağdan model indirme Ollama'nın işidir (belgede yazar). *Risk düşük.*
+- [x] **G39 (kısmi) · Yerel model sağlığı ve kurulum sihirbazı (M):** Ollama kurulu/çalışıyor mu, önerilen model, indirme ilerlemesi, bellek yeterli mi (yaklaşık), tek tıkla `ollama pull`. Dışa gidiş: yalnız kullanıcının Ollama'sı; ağdan model indirme Ollama'nın işidir (belgede yazar). *Risk düşük.*
 
 ## 6. Sohbet deneyimi
 - [x] **G40 · Sohbet dalları (S):** bir iletiden dal oluştur (alternatif yanıt dene), dallar arasında geçiş; saklama mevcut oturum deposunda. *Risk düşük.*
