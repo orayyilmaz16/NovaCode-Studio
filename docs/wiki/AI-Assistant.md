@@ -248,3 +248,6 @@ Settings > AI > Local semantic code index splits your workspace into pieces and 
 
 ## Background agent tasks
 Agent tasks keep running in the background while you work; the Agents window shows them. Only one agent writes files in a folder at a time: a second agent waits up to 90 seconds for its turn and is then refused, so two agents never overwrite each other. When a task finishes (or fails) you get a desktop notification with the label and counts (files changed, commands, seconds) if the app is in the background or the task took 20 seconds or more; clicking it brings the window forward. No prompt or output text is put in the notification.
+
+## Parallel agent sessions (separate worktree)
+Turn on **Settings > AI > Use a separate worktree** and each agent task runs in its own git worktree and branch outside your project, so several agents can work in parallel without touching your files. When a task finishes you can show its diff, **merge** it into your current branch, **undo the merge** (only if nothing newer was committed) or **discard** it; each asks for confirmation. Your folder must be the root of a trusted git repository with at least one commit, and uncommitted changes are not visible to the agent. Conflicts open in the Git panel's conflict resolver. Nothing is pushed anywhere.

@@ -78,9 +78,10 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 554 |
-| `electron-preload.cjs` | 565 |
+| `electron-preload.cjs` | 568 |
 | `electron/ai/agent-flow.cjs` | 84 |
 | `electron/ai/agent-guard.cjs` | 172 |
+| `electron/ai/agent-worktree.cjs` | 144 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-pr.cjs` | 147 |
 | `electron/ai/ai-prompts.cjs` | 180 |
@@ -88,7 +89,7 @@
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
 | `electron/ai/ai-tools.cjs` | 273 |
-| `electron/ai/ai.cjs` | 857 |
+| `electron/ai/ai.cjs` | 879 |
 | `electron/ai/checkpoints.cjs` | 120 |
 | `electron/ai/command-file.cjs` | 127 |
 | `electron/ai/completion.cjs` | 182 |
@@ -181,12 +182,12 @@
 |---|---|
 | `src/App.tsx` | 2006 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 1107 |
+| `src/types.ts` | 1112 |
 
 ### Bileşenler
 | Dosya | Satır |
 |---|---|
-| `src/components/AIAssistant.tsx` | 1259 |
+| `src/components/AIAssistant.tsx` | 1260 |
 | `src/components/AccordionMenu.tsx` | 187 |
 | `src/components/ActionLog.tsx` | 42 |
 | `src/components/ActivityBar.tsx` | 86 |
@@ -199,6 +200,7 @@
 | `src/components/AgentSidePanes.tsx` | 421 |
 | `src/components/AgentTerminal.tsx` | 306 |
 | `src/components/AgentWindow.tsx` | 710 |
+| `src/components/AgentWorktreePanel.tsx` | 55 |
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 114 |
@@ -327,7 +329,7 @@
 | `src/components/SaveAsTemplate.tsx` | 76 |
 | `src/components/SearchPanel.tsx` | 746 |
 | `src/components/SemIndexPanel.tsx` | 38 |
-| `src/components/SettingsPage.tsx` | 1181 |
+| `src/components/SettingsPage.tsx` | 1182 |
 | `src/components/SftpTransfers.tsx` | 128 |
 | `src/components/ShortcutSheet.tsx` | 62 |
 | `src/components/SidebarSection.tsx` | 68 |
@@ -634,7 +636,7 @@
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 1269 |
 | `src/i18n/uiTextAiChat.ts` | 257 |
-| `src/i18n/uiTextAiPreview.ts` | 551 |
+| `src/i18n/uiTextAiPreview.ts` | 614 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
 | `src/i18n/uiTextComp.ts` | 395 |
@@ -766,6 +768,7 @@
 | `scripts/tests/agent-touched.test.cjs` | 33 |
 | `scripts/tests/agent-window-ipc.test.cjs` | 115 |
 | `scripts/tests/agent-window.test.cjs` | 177 |
+| `scripts/tests/agent-worktree.test.cjs` | 61 |
 | `scripts/tests/ai-button.test.cjs` | 130 |
 | `scripts/tests/ai-commit.test.cjs` | 219 |
 | `scripts/tests/ai-complete.test.cjs` | 205 |
@@ -1085,7 +1088,7 @@
 | Grup | Kanallar |
 |---|---|
 | agent | `agent:always-on-top`, `agent:context`, `agent:github-clone`, `agent:is-open`, `agent:open`, `agent:open-recent`, `agent:pick-folder`, `agent:prewarm`, `agent:to-main` |
-| ai | `ai:actionLog`, `ai:appendLesson`, `ai:approve`, `ai:auditRun`, `ai:cancel`, `ai:commandDelete`, `ai:commandList`, `ai:commandWrite`, `ai:commands`, `ai:commitMessage`, `ai:commitMessageCancel`, `ai:complete`, `ai:completeCancel`, `ai:completeWarm`, `ai:cpApply`, `ai:cpList`, `ai:cpPlan`, `ai:evalCheck`, `ai:evalList`, `ai:explain`, `ai:explainCancel`, `ai:extToolResult`, `ai:extToolsSet`, `ai:history`, `ai:historyClear`, `ai:historyEnable`, `ai:ideMcpSet`, `ai:ideMcpStatus`, `ai:insight`, `ai:libraryChoose`, `ai:libraryClear`, `ai:librarySearch`, `ai:libraryStatus`, `ai:modelContext`, `ai:ollamaDelete`, `ai:ollamaList`, `ai:ollamaModels`, `ai:ollamaPull`, `ai:ollamaPullCancel`, `ai:prDraft`, `ai:prDraftCancel`, `ai:projectInstructions`, `ai:run`, `ai:runs`, `ai:runsClear`, `ai:searchExpand`, `ai:searchExpandCancel`, `ai:semBuild`, `ai:semCancel`, `ai:semClear`, `ai:semSearch`, `ai:semStatus`, `ai:shellSuggest`, `ai:systemMemory`, `ai:transcribe`, `ai:whisperModels`, `ai:wsSettingsRead`, `ai:wsSettingsWrite` |
+| ai | `ai:actionLog`, `ai:appendLesson`, `ai:approve`, `ai:auditRun`, `ai:cancel`, `ai:commandDelete`, `ai:commandList`, `ai:commandWrite`, `ai:commands`, `ai:commitMessage`, `ai:commitMessageCancel`, `ai:complete`, `ai:completeCancel`, `ai:completeWarm`, `ai:cpApply`, `ai:cpList`, `ai:cpPlan`, `ai:evalCheck`, `ai:evalList`, `ai:explain`, `ai:explainCancel`, `ai:extToolResult`, `ai:extToolsSet`, `ai:history`, `ai:historyClear`, `ai:historyEnable`, `ai:ideMcpSet`, `ai:ideMcpStatus`, `ai:insight`, `ai:libraryChoose`, `ai:libraryClear`, `ai:librarySearch`, `ai:libraryStatus`, `ai:modelContext`, `ai:ollamaDelete`, `ai:ollamaList`, `ai:ollamaModels`, `ai:ollamaPull`, `ai:ollamaPullCancel`, `ai:prDraft`, `ai:prDraftCancel`, `ai:projectInstructions`, `ai:run`, `ai:runs`, `ai:runsClear`, `ai:searchExpand`, `ai:searchExpandCancel`, `ai:semBuild`, `ai:semCancel`, `ai:semClear`, `ai:semSearch`, `ai:semStatus`, `ai:shellSuggest`, `ai:systemMemory`, `ai:transcribe`, `ai:whisperModels`, `ai:wsSettingsRead`, `ai:wsSettingsWrite`, `ai:wtAct`, `ai:wtList`, `ai:wtPreview` |
 | analytics | `analytics:mark-asked`, `analytics:payload`, `analytics:set-consent`, `analytics:status` |
 | app | `app:openLink`, `app:quit`, `app:reveal` |
 | crashlog | `crashlog:clear`, `crashlog:count`, `crashlog:text` |

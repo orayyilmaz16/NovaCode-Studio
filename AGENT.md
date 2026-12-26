@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: 7. iş yükü G26 (kısmi): ajan görevi ayrı git worktree'de (agent-worktree.cjs, AgentWorktreePanel; birleştir/geri al/at onaylı). Açık: yarım ağaçlar elle atılır; squash yok; gerçek ajanla elle denenmedi. <!-- alan: agent-board -->
 - 26.12.2026: 7. iş yükü G4 (kısmi): klasör yazma kilidi (run-board.claimWriter, 90 sn bekleme) + bitiş bildirimi (Notification) + pano komut sayısı. Açık: ayrı 'kuyrukta' durumu yok; yeniden başlatmada devam yok; gerçek ajan/bildirimle elle denenmedi. <!-- alan: agent-board -->
 - 26.12.2026: 7. iş yükü G18 (kısmi): yerel anlamsal kod dizini (semindex.cjs, SemIndexPanel, @code, ai:sem*). Açık: otomatik tazeleme yok; sembol/AST yok; gerçek gömme modeliyle elle denenmedi (testler sahte yerel sunucu). <!-- alan: search-palette -->
 - 26.12.2026: 7. iş yükü G35 (kısmi): tarifler (recipes.cjs, RecipePicker, search:recipes); tarif yalnız alan doldurur, uygulama mevcut önizlemede. Açık: satır bazlı (çok satırlı/AST yok); ajan tarifi toplu değişiklik setini kendisi üretmez, sohbete gider; gerçek ajanla elle denenmedi. <!-- alan: search-palette -->
@@ -165,5 +166,4 @@ Kurallar:
 - 26.12.2026: 7. iş yükü G60 (kısmi): yerel MCP sunucusu (mcp-ide-server.cjs, IdeMcpPanel, ai:ideMcpStatus/ideMcpSet); salt okunur 3 araç, loopback+belirteç, her açılışta kapalı. Açık: sembol/terminal çıktısı araçları, resources/prompts, stdio kipi yok; gerçek bir MCP istemcisiyle elle denenmedi. <!-- alan: mcp -->
 - 26.12.2026: 7. iş yükü G52 (kısmi): onaylı npm audit + yerel model yükseltme planı + tıklayınca ajana devir (depAudit.ts, DepAuditPanel, ai:auditRun). Açık: pip-audit yok; geçmiş tutulmaz; ajanı kendiliğinden başlatmaz; gerçek Ollama/ajanla elle denenmedi. <!-- alan: ai-assistant -->
 - 26.12.2026: Bakım: PR #682/#683 (dependabot: osv-scanner 2.8.1, js-yaml 5.6.1) birleşti; fork PR #687 düzeltmesi aynen uygulandı; 42 birleşmiş + 6 wip yerel dal temizlendi (wip'ler archive/wip-ajan-N etiketi), eski uzak dallar silindi. Açık: @lydell/node-pty 1.2.0 yalnız beta (güncellenmedi). <!-- alan: qa-automation -->
-- 26.12.2026: 7. iş yükü dilim 58: kasa bakımı (kod değişmedi). ai-ajan-akis ve is-yuku-7-tur bölündü; 6./8./12. bölüm durumları artık is-yuku-7-tur-sohbet-git-olcum notunda işaretlenir. <!-- alan: ai-assistant -->
 <!-- durum:end -->

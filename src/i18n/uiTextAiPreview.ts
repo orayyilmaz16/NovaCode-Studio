@@ -544,6 +544,69 @@ export const AIP_TEXT = {
   abCmds: {
     tr: "{n} komut", en: "{n} commands", de: "{n} Befehle", ru: "команд: {n}", ar: "{n} أوامر", es: "{n} comandos", fr: "{n} commandes", az: "{n} əmr",
   },
+  wtTitle: {
+    tr: "Ajanı ayrı çalışma ağacında çalıştır", en: "Run the agent in a separate worktree", de: "Agent in separatem Arbeitsbaum ausführen", ru: "Запускать агента в отдельном рабочем дереве", ar: "تشغيل الوكيل في شجرة عمل منفصلة", es: "Ejecutar el agente en un árbol de trabajo separado", fr: "Exécuter l’agent dans un arbre de travail séparé", az: "Agenti ayrıca iş ağacında işlət",
+  },
+  wtDesc: {
+    tr: "Açıkken her ajan görevi kendi git çalışma ağacında ve dalında çalışır; ana klasörüne dokunmaz, birden çok ajan çakışmadan paralel çalışabilir. Bitince farkı görür, birleştirirsin ya da atarsın. Klasör git deposunun kökü olmalı ve en az bir commit içermeli; kaydedilmemiş değişikliklerin ajanın ağacında görünmez.", en: "When on, each agent task runs in its own git worktree and branch; it does not touch your main folder, and several agents can work in parallel without clashing. When it finishes you see the diff and merge or discard it. The folder must be the root of a git repository with at least one commit; your uncommitted changes are not visible in the agent's tree.", de: "Wenn aktiv, läuft jede Agentenaufgabe in einem eigenen Git-Arbeitsbaum und Branch; dein Hauptordner bleibt unberührt, mehrere Agenten arbeiten parallel ohne Konflikte. Danach siehst du den Diff und führst zusammen oder verwirfst. Der Ordner muss die Wurzel eines Git-Repos mit mindestens einem Commit sein; nicht committete Änderungen sind im Baum des Agenten nicht sichtbar.", ru: "Если включено, каждая задача агента выполняется в собственном git-worktree и ветке; основная папка не затрагивается, несколько агентов работают параллельно без конфликтов. По завершении вы видите diff и сливаете или отбрасываете. Папка должна быть корнем git-репозитория хотя бы с одним коммитом; незакоммиченные изменения в дереве агента не видны.", ar: "عند التفعيل تعمل كل مهمة وكيل في شجرة عمل git وفرع خاصين بها؛ لا تمسّ مجلدك الرئيسي ويمكن لعدة وكلاء العمل بالتوازي دون تعارض. عند الانتهاء ترى الفروق وتدمجها أو تتجاهلها. يجب أن يكون المجلد جذر مستودع git وفيه التزام واحد على الأقل؛ تغييراتك غير الملتزم بها لا تظهر في شجرة الوكيل.", es: "Activado, cada tarea del agente se ejecuta en su propio árbol de trabajo y rama de git; no toca tu carpeta principal y varios agentes pueden trabajar en paralelo sin chocar. Al terminar ves el diff y fusionas o descartas. La carpeta debe ser la raíz de un repositorio git con al menos un commit; tus cambios sin confirmar no se ven en el árbol del agente.", fr: "Activé, chaque tâche d’agent s’exécute dans son propre arbre de travail et sa propre branche git ; votre dossier principal n’est pas touché et plusieurs agents travaillent en parallèle sans conflit. À la fin vous voyez le diff et fusionnez ou rejetez. Le dossier doit être la racine d’un dépôt git avec au moins un commit ; vos modifications non commitées ne sont pas visibles dans l’arbre de l’agent.", az: "Açıq olanda hər agent tapşırığı öz git iş ağacında və budağında işləyir; əsas qovluğuna toxunmur, bir neçə agent toqquşmadan paralel işləyə bilər. Bitəndə fərqi görür, birləşdirir və ya atırsan. Qovluq ən azı bir commit olan git deposunun kökü olmalıdır; commit olunmamış dəyişikliklərin agentin ağacında görünmür.",
+  },
+  wtToggle: {
+    tr: "Ayrı çalışma ağacı kullan", en: "Use a separate worktree", de: "Separaten Arbeitsbaum verwenden", ru: "Использовать отдельное рабочее дерево", ar: "استخدام شجرة عمل منفصلة", es: "Usar un árbol de trabajo separado", fr: "Utiliser un arbre de travail séparé", az: "Ayrıca iş ağacı istifadə et",
+  },
+  wtEmpty: {
+    tr: "Henüz ayrı çalışma ağacında bir ajan görevi yok.", en: "No agent task in a separate worktree yet.", de: "Noch keine Agentenaufgabe in einem separaten Arbeitsbaum.", ru: "Пока нет задач агента в отдельных рабочих деревьях.", ar: "لا توجد مهمة وكيل في شجرة عمل منفصلة بعد.", es: "Aún no hay tareas del agente en un árbol de trabajo separado.", fr: "Aucune tâche d’agent dans un arbre de travail séparé pour l’instant.", az: "Hələ ayrıca iş ağacında agent tapşırığı yoxdur.",
+  },
+  wtState: {
+    tr: "{s} · {n} dosya", en: "{s} · {n} files", de: "{s} · {n} Dateien", ru: "{s} · файлов: {n}", ar: "{s} · {n} ملفات", es: "{s} · {n} archivos", fr: "{s} · {n} fichiers", az: "{s} · {n} fayl",
+  },
+  wtSRunning: {
+    tr: "çalışıyor", en: "running", de: "läuft", ru: "выполняется", ar: "قيد التشغيل", es: "en curso", fr: "en cours", az: "işləyir",
+  },
+  wtSReady: {
+    tr: "birleştirmeye hazır", en: "ready to merge", de: "bereit zum Zusammenführen", ru: "готово к слиянию", ar: "جاهز للدمج", es: "listo para fusionar", fr: "prêt à fusionner", az: "birləşdirməyə hazır",
+  },
+  wtSEmpty: {
+    tr: "değişiklik yok", en: "no changes", de: "keine Änderungen", ru: "без изменений", ar: "بلا تغييرات", es: "sin cambios", fr: "aucun changement", az: "dəyişiklik yoxdur",
+  },
+  wtSMerged: {
+    tr: "birleştirildi", en: "merged", de: "zusammengeführt", ru: "слито", ar: "تم الدمج", es: "fusionado", fr: "fusionné", az: "birləşdirildi",
+  },
+  wtSOther: {
+    tr: "kapalı", en: "closed", de: "geschlossen", ru: "закрыто", ar: "مغلق", es: "cerrado", fr: "fermé", az: "bağlı",
+  },
+  wtDiff: {
+    tr: "Farkı göster", en: "Show diff", de: "Diff anzeigen", ru: "Показать diff", ar: "عرض الفروق", es: "Ver diff", fr: "Voir le diff", az: "Fərqi göstər",
+  },
+  wtMerge: {
+    tr: "Birleştir", en: "Merge", de: "Zusammenführen", ru: "Слить", ar: "دمج", es: "Fusionar", fr: "Fusionner", az: "Birləşdir",
+  },
+  wtUndo: {
+    tr: "Birleştirmeyi geri al", en: "Undo merge", de: "Zusammenführung rückgängig", ru: "Отменить слияние", ar: "التراجع عن الدمج", es: "Deshacer fusión", fr: "Annuler la fusion", az: "Birləşdirməni geri al",
+  },
+  wtDiscard: {
+    tr: "At", en: "Discard", de: "Verwerfen", ru: "Отбросить", ar: "تجاهل", es: "Descartar", fr: "Rejeter", az: "At",
+  },
+  wtConfirmMerge: {
+    tr: "Ajanın dalı şu an açık olan dalına birleştirilecek. Çakışma olursa çakışma çözücü açılır. Birleştirmeden sonra \"Birleştirmeyi geri al\" ile önceki commit'e dönebilirsin. Devam edilsin mi?", en: "The agent's branch will be merged into your current branch. If there are conflicts the conflict resolver opens. After merging you can go back to the previous commit with \"Undo merge\". Continue?", de: "Der Branch des Agenten wird in deinen aktuellen Branch zusammengeführt. Bei Konflikten öffnet sich der Konfliktlöser. Danach kannst du mit \"Zusammenführung rückgängig\" zum vorherigen Commit zurück. Fortfahren?", ru: "Ветка агента будет слита в вашу текущую ветку. При конфликтах откроется разрешение конфликтов. После слияния можно вернуться к прежнему коммиту через «Отменить слияние». Продолжить?", ar: "سيُدمج فرع الوكيل في فرعك الحالي. عند وجود تعارضات يُفتح محلّ التعارضات. بعد الدمج يمكنك العودة إلى الالتزام السابق عبر \"التراجع عن الدمج\". المتابعة؟", es: "La rama del agente se fusionará en tu rama actual. Si hay conflictos se abre el resolvedor. Tras fusionar puedes volver al commit anterior con \"Deshacer fusión\". ¿Continuar?", fr: "La branche de l’agent sera fusionnée dans votre branche actuelle. En cas de conflit, le résolveur s’ouvre. Après la fusion, « Annuler la fusion » ramène au commit précédent. Continuer ?", az: "Agentin budağı hazırkı budağına birləşdiriləcək. Toqquşma olsa toqquşma həlledicisi açılır. Birləşdirdikdən sonra \"Birləşdirməni geri al\" ilə əvvəlki commit-ə qayıda bilərsən. Davam edilsin?",
+  },
+  wtConfirmUndo: {
+    tr: "Birleştirme geri alınacak: dal, birleştirmeden önceki commit'e sert sıfırlanır. Yalnız hiçbir yeni commit/değişiklik yoksa yapılır. Devam edilsin mi?", en: "The merge will be undone: the branch is hard-reset to the commit before the merge. This only happens if there are no newer commits or changes. Continue?", de: "Die Zusammenführung wird rückgängig gemacht: der Branch wird hart auf den Commit vor der Zusammenführung zurückgesetzt. Nur wenn es keine neueren Commits oder Änderungen gibt. Fortfahren?", ru: "Слияние будет отменено: ветка жёстко сбросится на коммит до слияния. Выполняется только если нет новых коммитов и изменений. Продолжить?", ar: "سيُتراجع عن الدمج: يُعاد الفرع بالقوة إلى الالتزام السابق للدمج. يحدث ذلك فقط إن لم تكن هناك التزامات أو تغييرات أحدث. المتابعة؟", es: "Se deshará la fusión: la rama vuelve (reset --hard) al commit previo a la fusión. Solo ocurre si no hay commits ni cambios más nuevos. ¿Continuar?", fr: "La fusion sera annulée : la branche est remise (reset --hard) au commit précédant la fusion. Uniquement s’il n’y a ni commit ni modification plus récents. Continuer ?", az: "Birləşdirmə geri alınacaq: budaq birləşdirmədən əvvəlki commit-ə sərt sıfırlanır. Yalnız daha yeni commit/dəyişiklik yoxdursa edilir. Davam edilsin?",
+  },
+  wtConfirmDiscard: {
+    tr: "Ajanın çalışma ağacı ve dalı silinecek; birleştirilmemiş değişiklikler kaybolur. Devam edilsin mi?", en: "The agent's worktree and branch will be deleted; unmerged changes are lost. Continue?", de: "Arbeitsbaum und Branch des Agenten werden gelöscht; nicht zusammengeführte Änderungen gehen verloren. Fortfahren?", ru: "Рабочее дерево и ветка агента будут удалены; неслитые изменения пропадут. Продолжить?", ar: "ستُحذف شجرة عمل الوكيل وفرعه؛ وتضيع التغييرات غير المدموجة. المتابعة؟", es: "Se eliminarán el árbol de trabajo y la rama del agente; los cambios sin fusionar se pierden. ¿Continuar?", fr: "L’arbre de travail et la branche de l’agent seront supprimés ; les changements non fusionnés sont perdus. Continuer ?", az: "Agentin iş ağacı və budağı silinəcək; birləşdirilməmiş dəyişikliklər itir. Davam edilsin?",
+  },
+  wtOk: {
+    tr: "Tamam.", en: "Done.", de: "Fertig.", ru: "Готово.", ar: "تم.", es: "Hecho.", fr: "Terminé.", az: "Hazırdır.",
+  },
+  wtConflict: {
+    tr: "Çakışma var: Git panelindeki çakışma çözücüyle çöz.", en: "There are conflicts: resolve them with the conflict resolver in the Git panel.", de: "Es gibt Konflikte: im Git-Panel mit dem Konfliktlöser lösen.", ru: "Есть конфликты: разрешите их в панели Git.", ar: "توجد تعارضات: عالجها بمحلّ التعارضات في لوحة Git.", es: "Hay conflictos: resuélvelos con el resolvedor del panel Git.", fr: "Il y a des conflits : résolvez-les avec le résolveur du panneau Git.", az: "Toqquşma var: Git panelindəki toqquşma həlledicisi ilə həll et.",
+  },
+  wtMainDirty: {
+    tr: "Ana klasörde kaydedilmemiş değişiklik ya da yarım kalan bir git işlemi var; önce onu bitir.", en: "The main folder has uncommitted changes or an unfinished git operation; finish that first.", de: "Im Hauptordner gibt es nicht committete Änderungen oder eine unfertige Git-Operation; schließe das zuerst ab.", ru: "В основной папке есть незакоммиченные изменения или незавершённая операция git; сначала завершите её.", ar: "في المجلد الرئيسي تغييرات غير ملتزم بها أو عملية git غير مكتملة؛ أنهِها أولًا.", es: "La carpeta principal tiene cambios sin confirmar o una operación git sin terminar; termínala primero.", fr: "Le dossier principal a des changements non commités ou une opération git inachevée ; terminez-la d’abord.", az: "Əsas qovluqda commit olunmamış dəyişiklik və ya yarımçıq git əməliyyatı var; əvvəlcə onu bitir.",
+  },
+  wtFailedAct: {
+    tr: "İşlem tamamlanamadı.", en: "The action did not complete.", de: "Die Aktion wurde nicht abgeschlossen.", ru: "Действие не выполнено.", ar: "لم يكتمل الإجراء.", es: "La acción no se completó.", fr: "L’action n’a pas abouti.", az: "Əməliyyat tamamlanmadı.",
+  },
 } satisfies Record<string, Dict>;
 
 export type AipTextKey = keyof typeof AIP_TEXT;

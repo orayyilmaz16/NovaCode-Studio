@@ -248,3 +248,6 @@ Ayarlar > Yapay zekâ > Yerel anlamsal kod dizini, çalışma klasörünü parç
 
 ## Arka plan ajan görevleri
 Ajan görevleri sen çalışırken arka planda sürer; Ajanlar penceresi onları gösterir. Bir klasörde aynı anda yalnız bir ajan dosya yazar: ikinci ajan sırasını en çok 90 saniye bekler, sonra reddedilir; böylece iki ajan birbirinin işini ezmez. Görev bitince (ya da hata verince) uygulama arka plandaysa ya da görev 20 saniye veya daha uzun sürdüyse etiket ve sayılarla (değişen dosya, komut, saniye) masaüstü bildirimi gelir; tıklayınca pencere öne gelir. Bildirime istem veya çıktı metni konmaz.
+
+## Paralel ajan oturumları (ayrı çalışma ağacı)
+**Ayarlar > Yapay zekâ > Ayrı çalışma ağacı kullan** açıksa her ajan görevi, projenin dışında kendi git çalışma ağacında ve dalında çalışır; birden çok ajan dosyalarına dokunmadan paralel ilerler. Görev bitince farkı gösterebilir, mevcut dalına **birleştirebilir**, **birleştirmeyi geri alabilir** (yalnız sonrasında yeni commit yoksa) ya da **atabilirsin**; hepsi onay ister. Klasör güvenilir bir git deposunun kökü olmalı ve en az bir commit içermeli; kaydedilmemiş değişikliklerin ajana görünmez. Çakışmalar Git panelindeki çakışma çözücüde açılır. Hiçbir şey uzağa itilmez.

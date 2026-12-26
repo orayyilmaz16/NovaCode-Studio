@@ -88,6 +88,7 @@ const MSG = {
   notifDone: { tr: 'Ajan görevi bitti', en: 'Agent task finished', de: 'Agentenaufgabe abgeschlossen', ru: 'Задача агента завершена', ar: 'انتهت مهمة الوكيل', es: 'Tarea del agente terminada', fr: 'Tâche de l’agent terminée', az: 'Agent tapşırığı bitdi' },
   notifError: { tr: 'Ajan görevi hatayla bitti', en: 'Agent task ended with an error', de: 'Agentenaufgabe mit Fehler beendet', ru: 'Задача агента завершилась ошибкой', ar: 'انتهت مهمة الوكيل بخطأ', es: 'La tarea del agente terminó con un error', fr: 'La tâche de l’agent s’est terminée par une erreur', az: 'Agent tapşırığı xətayla bitdi' },
   notifBody: { tr: '{files} dosya değişti, {cmds} komut, {sec} sn', en: '{files} files changed, {cmds} commands, {sec} s', de: '{files} Dateien geändert, {cmds} Befehle, {sec} s', ru: 'Изменено файлов: {files}, команд: {cmds}, {sec} с', ar: 'تغيّرت {files} ملفات، {cmds} أوامر، {sec} ث', es: '{files} archivos cambiados, {cmds} comandos, {sec} s', fr: '{files} fichiers modifiés, {cmds} commandes, {sec} s', az: '{files} fayl dəyişdi, {cmds} əmr, {sec} san' },
+  wtFailed: { tr: 'Ayrı çalışma ağacı oluşturulamadı ({why}). Klasör güvenilir bir git deposunun kökü ve en az bir commit içermeli; ayarı kapatıp tekrar dene.', en: 'Could not create the separate worktree ({why}). The folder must be the root of a trusted git repository with at least one commit; turn the setting off and retry.', de: 'Der separate Arbeitsbaum konnte nicht erstellt werden ({why}). Der Ordner muss die Wurzel eines vertrauenswürdigen Git-Repos mit mindestens einem Commit sein; Einstellung ausschalten und erneut versuchen.', ru: 'Не удалось создать отдельное рабочее дерево ({why}). Папка должна быть корнем доверенного git-репозитория хотя бы с одним коммитом; отключите настройку и повторите.', ar: 'تعذّر إنشاء شجرة عمل منفصلة ({why}). يجب أن يكون المجلد جذر مستودع git موثوق به وفيه التزام واحد على الأقل؛ عطّل الإعداد وأعد المحاولة.', es: 'No se pudo crear el árbol de trabajo separado ({why}). La carpeta debe ser la raíz de un repositorio git de confianza con al menos un commit; desactiva el ajuste y reinténtalo.', fr: 'Impossible de créer l’arbre de travail séparé ({why}). Le dossier doit être la racine d’un dépôt git de confiance avec au moins un commit ; désactivez l’option et réessayez.', az: 'Ayrıca iş ağacı yaradıla bilmədi ({why}). Qovluq etibarlı git deposunun kökü olmalı və ən azı bir commit olmalıdır; ayarı söndürüb yenidən cəhd et.' },
   fileLocked: { tr: 'Bu dosya şu anda başka bir ajan ({agent}) tarafından değiştiriliyor; yazma reddedildi. O ajan bitince yeniden dene ya da başka bir dosyayla devam et.', en: 'This file is currently being changed by another agent ({agent}); the write was refused. Retry when that agent finishes, or continue with another file.', de: 'Diese Datei wird gerade von einem anderen Agenten ({agent}) geändert; das Schreiben wurde abgelehnt. Versuche es erneut, wenn er fertig ist, oder arbeite an einer anderen Datei weiter.', ru: 'Этот файл сейчас изменяет другой агент ({agent}); запись отклонена. Повторите, когда он завершит работу, или продолжайте с другим файлом.', ar: 'يقوم وكيل آخر ({agent}) بتعديل هذا الملف حاليًا؛ رُفضت الكتابة. أعد المحاولة بعد انتهائه أو تابع بملف آخر.', es: 'Otro agente ({agent}) está modificando este archivo; se rechazó la escritura. Reintenta cuando termine o continúa con otro archivo.', fr: 'Un autre agent ({agent}) modifie ce fichier ; l\'écriture est refusée. Réessaie quand il aura fini ou continue avec un autre fichier.', az: 'Bu faylı hazırda başqa agent ({agent}) dəyişir; yazma rədd edildi. O bitəndə yenidən cəhd et və ya başqa faylla davam et.' },
   consentTitle: { tr: 'Veriler {host} adresine gönderilecek', en: 'Data will be sent to {host}', de: 'Daten werden an {host} gesendet', ru: 'Данные будут отправлены на {host}', ar: 'ستُرسل البيانات إلى {host}', es: 'Los datos se enviarán a {host}', fr: 'Les données seront envoyées à {host}', az: 'Məlumatlar {host} ünvanına göndəriləcək' },
   consentBody: {
@@ -162,6 +163,7 @@ const { COMPLETION_MODEL, completions, COMPLETION_KEEP_ALIVE, COMPLETION_NUM_CTX
 function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, localHistory }) {
   // Eklenti ajan araçları (G61): kayıt renderer'dan gelir (biçim burada doğrulanır); çağrı her seferinde onay ister
   const extTools = require('./ext-agent-tools.cjs').create({ getWindow });
+  const awt = runGit ? require('./agent-worktree.cjs').createManager({ runGit, dataDir: require('path').join(require('electron').app.getPath('userData'), 'agent-wt') }) : null;
   const checkpoints = require('./checkpoints.cjs');
   const send = (channel, payload) => {
     const w = getWindow();
@@ -188,7 +190,16 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
     const emit = (ev) => send('ai:event', { runId, ...ev });
     const run = { abort: new AbortController(), pending: new Map(), procs: new Set(), memSeen: new Set() };
     runs.set(runId, run);
-    if (req.mode === 'agent') { board.start(runId, { label: req.label, root: getRoot() }); send('ai:runs', board.snapshot()); }
+    // Paralel ajan oturumu (G26): ajan ana ağaca dokunmadan kendi git worktree'sinde çalışır (yalnız ajan kipi, yerel git deposu kökü, güvenilir klasör)
+    let wtEntry = null;
+    const origRoot = getRoot();
+    if (req.worktree === true && req.mode === 'agent' && awt && origRoot) {
+      const made = await awt.create({ root: origRoot, id: runId, labelText: req.label });
+      if (!made.ok) { runs.delete(runId); send('ai:event', { runId, type: 'error', error: tx('wtFailed', typeof req.lang === 'string' ? req.lang : 'tr').replace('{why}', made.error) }); return { success: false, error: 'worktree' }; }
+      wtEntry = made.entry;
+    }
+    const runRoot = wtEntry ? wtEntry.dir : origRoot;
+    if (req.mode === 'agent') { board.start(runId, { label: req.label, root: runRoot }); send('ai:runs', board.snapshot()); }
     insightAbort?.abort(); // arka plandaki başlık üretimi yeni yanıtın önünü tıkamasın
     const approve = (info) => new Promise((resolve) => {
       const id = Math.random().toString(36).slice(2, 10);
@@ -205,7 +216,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
       const cfg = { base: safeBase(provider), // adres sabit (yerel Ollama); renderer adres belirleyemez
  key, model: String(req.model || '').slice(0, 120), maxTokens: Math.min(Math.max(Number(req.maxTokens) || 4096, 256), 32000), temperature: thinkingOf(req.thinking).temp[req.mode === 'agent' ? 'agent' : 'ask'] }; // düşük sıcaklık: kod ve Türkçe dilbilgisinde daha tutarlı
       if (!cfg.model) throw new Error('Model adı boş.');
-      const root = getRoot();
+      const root = runRoot;
       const agent = req.mode === 'agent' && !!root;
       let system = buildSystem({ root, lang: req.lang, agent, project: (agent || req.useProject ? loadProjectInstructions(root) : '') + projMem.loadUserMemory(), extra: cleanPersona(req.persona) + cleanInstructions(req.instructions), thinking: req.thinking, autonomy: req.autonomy });
 
@@ -252,7 +263,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
         // Ajan yazmadan önce eski içerik yerel geçmişe 'agent' kaynağıyla alınır (G68); hata kaydı engellemez
         snap: (file) => { checkpoints.record(runId, root, run.cpN, file); return localHistory ? localHistory.snapshot(file, undefined, 'agent').catch(() => false) : Promise.resolve(false); }, // + kontrol noktası (G2)
         procs: run.procs,
-        trusted: isTrustedFolder(root),
+        trusted: isTrustedFolder(origRoot || root),
         requestTrust() {
           if (!this._trustP) {
             this._trustP = approve({ tool: 'trust', summary: tx('trustTitle', uiLang) + ' ' + path.basename(root || ''), preview: tx('trustBody', uiLang) }).then((ok) => {
@@ -397,6 +408,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
       for (const c of run.procs) killTree(c);
       runs.delete(runId);
       board.setStatus(runId, 'cancelled'); // bitiş yolu atlandıysa kayıt asılı kalmasın (bitmişse dokunmaz)
+      if (wtEntry) { try { await awt.finish(runId); } catch { /* commit edilemedi: ağaç durur, kullanıcı panelden görür */ } }
       if (req.mode === 'agent') { const fin = board.get(runId); if (fin) { getHistory().record(fin); notifyFinished(fin, uiLang); } } // ayar kapalıysa hiçbir şey yazılmaz
       send('ai:runs', board.snapshot());
     }
@@ -497,6 +509,16 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
     if (!root || typeof query !== 'string' || !query.trim()) return { success: false, error: 'empty', hits: [] };
     const r = await sem.query(root, query, { base: semBase(), signal: AbortSignal.timeout(30000), scrub: scrubSecrets });
     return { success: r.ok, error: r.error, hits: r.hits };
+  });
+  // Ajan çalışma ağaçları (G26): liste/fark salt okunur; birleştir/geri al/at `confirmed === true` ister, kimlik biçimi doğrulanır (yol renderer'dan gelmez)
+  const wtId = (v) => (typeof v === 'string' && /^[A-Za-z0-9-]{4,40}$/.test(v) ? v : '');
+  ipcMain.handle('ai:wtList', async () => (awt ? awt.list() : []));
+  ipcMain.handle('ai:wtPreview', async (_e, id) => (awt && typeof id === 'string' && wtId(id) ? awt.preview(id, scrubSecrets) : { ok: false, error: 'invalid' }));
+  ipcMain.handle('ai:wtAct', async (_e, req) => {
+    const o = req && typeof req === 'object' ? req : {};
+    if (!awt || !wtId(o.id) || !['merge', 'undo', 'discard'].includes(o.action)) return { ok: false, error: 'invalid' };
+    if (o.confirmed !== true) return { ok: false, error: 'not-confirmed' };
+    return o.action === 'merge' ? awt.merge(o.id) : o.action === 'undo' ? awt.undoMerge(o.id) : awt.discard(o.id);
   });
   ipcMain.handle('ai:libraryStatus', () => libStatus());
   ipcMain.handle('ai:libraryChoose', async () => {
