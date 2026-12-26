@@ -83,7 +83,7 @@
 		{
 			"id": "alan-electron-ai",
 			"type": "text",
-			"text": "## `electron/ai` (5)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[extensions]] · [[git-github]] · [[terminal]]",
+			"text": "## `electron/ai` (6)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[extensions]] · [[git-github]] · [[search-palette]] · [[terminal]]",
 			"x": 1280,
 			"y": 0,
 			"width": 400,

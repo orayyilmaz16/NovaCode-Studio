@@ -603,6 +603,11 @@ export interface ElectronBridge {
     appendLesson?: (req: { text: string; confirmed: boolean }) => Promise<{ success: boolean; file?: string; error?: 'invalid' | 'empty' | 'too-big' | 'failed' | 'not-confirmed' | 'no-root' }>;
     evalList?: () => Promise<{ success: boolean; error?: string; evals: { name: string; prompt: string; checks: { type: string; command: string }[] }[]; errors: string[] }>;
     evalCheck?: (req: { name: string; confirmedCommands: boolean }) => Promise<{ success: boolean; error?: string; results?: { label: string; status: 'pass' | 'fail' | 'skipped'; detail: string }[] }>;
+    semStatus?: () => Promise<{ ready: boolean; files: number; chunks: number; model: string; at: number; truncated: boolean; building: boolean; done: number; total: number; error: string }>;
+    semBuild?: (req: { confirmed: boolean }) => Promise<{ success: boolean; error?: 'not-confirmed' | 'no-root' | 'busy' }>;
+    semCancel?: () => Promise<{ success: boolean }>;
+    semClear?: () => Promise<{ ready: boolean; files: number; chunks: number }>;
+    semSearch?: (query: string) => Promise<{ success: boolean; error?: string; hits: { file: string; startLine: number; endLine: number; score: number; text: string }[] }>;
     cpList?: (runId: string) => Promise<{ turn: number; files: string[] }[]>;
     cpPlan?: (runId: string, turn: number) => Promise<{ rel: string; action: 'restore' | 'delete'; skipped: boolean; userChanged: boolean; same: boolean; before: string | null; current: string | null }[]>;
     cpApply?: (req: { runId: string; turn: number; files: string[]; confirmed: boolean }) => Promise<{ success: boolean; error?: 'not-confirmed' | 'invalid'; restored?: string[]; failed?: { rel: string; reason: string }[] }>;

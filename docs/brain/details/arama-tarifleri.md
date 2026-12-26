@@ -23,6 +23,6 @@ Sınır: dönüşümler metin tabanlıdır (sözdizimi ağacı yok, bkz. G64); a
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[search-palette]]
-- **Kardeş notlar:** [[gorev-gecmisi]] · [[search-akilli-ai-gecmis]] · [[sembol-arama]]
+- **Kardeş notlar:** [[anlamsal-kod-dizini]] · [[gorev-gecmisi]] · [[search-akilli-ai-gecmis]] · [[sembol-arama]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

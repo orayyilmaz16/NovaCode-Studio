@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261226-150058-anlamsal-kod-dizini-8d84|feat · Anlamsal kod dizini]] → [[settings]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[testing]]
 - [[20261226-145046-yeniden-duzenleme-tarifleri-bb90|feat · Yeniden düzenleme tarifleri]] → [[preview]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[search-palette]]
 - [[20261226-142556-ajan-kontrol-noktalari-7a53|feat · Kontrol noktaları]] → [[preview]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[http-client]]
 - [[20261226-134945-eklenti-ajan-araclari-eeaa|feat · Eklenti ajan araçları]] → [[extensions]] · [[docs/brain/actions/ai-assistant|ai-assistant]]

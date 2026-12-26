@@ -502,6 +502,45 @@ export const AIP_TEXT = {
   rcCb: {
     tr: "callback → async/await (ajan)", en: "callback → async/await (agent)", de: "Callback → async/await (Agent)", ru: "callback → async/await (агент)", ar: "callback ← async/await (الوكيل)", es: "callback → async/await (agente)", fr: "callback → async/await (agent)", az: "callback → async/await (agent)",
   },
+  siTitle: {
+    tr: "Yerel anlamsal kod dizini", en: "Local semantic code index", de: "Lokaler semantischer Code-Index", ru: "Локальный семантический индекс кода", ar: "فهرس الكود الدلالي المحلي", es: "Índice semántico de código local", fr: "Index sémantique de code local", az: "Yerli semantik kod indeksi",
+  },
+  siDesc: {
+    tr: "Çalışma klasörünü yerel bir gömme modeliyle (Ollama) parçalar ve vektörler; sohbette @code yazınca \"X nerede?\" sorusuna en ilgili kod parçaları eklenir. Gizli ve ikili dosyalar hariçtir.", en: "Splits the workspace into pieces and embeds them with a local embedding model (Ollama); type @code in chat and the most relevant code pieces are added for questions like \"where is X?\". Secret and binary files are excluded.", de: "Teilt den Arbeitsordner in Stücke und bettet sie mit einem lokalen Embedding-Modell (Ollama) ein; mit @code im Chat werden die relevantesten Codestücke für Fragen wie \"wo ist X?\" ergänzt. Geheime und binäre Dateien sind ausgeschlossen.", ru: "Разбивает рабочую папку на части и векторизует их локальной моделью эмбеддингов (Ollama); напишите @code в чате, и к вопросам вроде «где X?» добавятся самые релевантные фрагменты кода. Секретные и двоичные файлы исключены.", ar: "يقسّم مجلد العمل إلى أجزاء ويحوّلها إلى متجهات بنموذج تضمين محلي (Ollama)؛ اكتب @code في المحادثة لتُضاف أنسب أجزاء الكود لأسئلة مثل \"أين X؟\". الملفات السرية والثنائية مستثناة.", es: "Divide la carpeta de trabajo en fragmentos y los vectoriza con un modelo de embeddings local (Ollama); escribe @code en el chat y se añaden los fragmentos más relevantes para preguntas como \"¿dónde está X?\". Se excluyen archivos secretos y binarios.", fr: "Découpe le dossier de travail en morceaux et les vectorise avec un modèle d’embeddings local (Ollama) ; écrivez @code dans le chat pour ajouter les extraits les plus pertinents aux questions du type « où est X ? ». Fichiers secrets et binaires exclus.", az: "İş qovluğunu hissələrə bölür və yerli embedding modeli (Ollama) ilə vektorlaşdırır; söhbətdə @code yazsan \"X haradadır?\" kimi suallara ən uyğun kod parçaları əlavə olunur. Gizli və ikili fayllar xaric edilir.",
+  },
+  siBuild: {
+    tr: "Dizini kur / güncelle", en: "Build / update index", de: "Index erstellen / aktualisieren", ru: "Создать / обновить индекс", ar: "إنشاء / تحديث الفهرس", es: "Crear / actualizar índice", fr: "Créer / mettre à jour l’index", az: "İndeksi qur / yenilə",
+  },
+  siCancel: {
+    tr: "İptal", en: "Cancel", de: "Abbrechen", ru: "Отмена", ar: "إلغاء", es: "Cancelar", fr: "Annuler", az: "Ləğv et",
+  },
+  siClear: {
+    tr: "Dizini sil", en: "Delete index", de: "Index löschen", ru: "Удалить индекс", ar: "حذف الفهرس", es: "Eliminar índice", fr: "Supprimer l’index", az: "İndeksi sil",
+  },
+  siStatus: {
+    tr: "{files} dosya, {chunks} parça · model: {model}", en: "{files} files, {chunks} pieces · model: {model}", de: "{files} Dateien, {chunks} Stücke · Modell: {model}", ru: "Файлов: {files}, фрагментов: {chunks} · модель: {model}", ar: "{files} ملفات، {chunks} أجزاء · النموذج: {model}", es: "{files} archivos, {chunks} fragmentos · modelo: {model}", fr: "{files} fichiers, {chunks} morceaux · modèle : {model}", az: "{files} fayl, {chunks} parça · model: {model}",
+  },
+  siNone: {
+    tr: "Dizin yok.", en: "No index yet.", de: "Noch kein Index.", ru: "Индекса ещё нет.", ar: "لا يوجد فهرس بعد.", es: "Aún no hay índice.", fr: "Pas encore d’index.", az: "Hələ indeks yoxdur.",
+  },
+  siBusy: {
+    tr: "Dizinleniyor… {done}/{total} dosya", en: "Indexing… {done}/{total} files", de: "Indexierung… {done}/{total} Dateien", ru: "Индексация… файлов {done}/{total}", ar: "جارٍ الفهرسة… {done}/{total} ملفات", es: "Indexando… {done}/{total} archivos", fr: "Indexation… {done}/{total} fichiers", az: "İndekslənir… {done}/{total} fayl",
+  },
+  siConfirm: {
+    tr: "Dosya içerikleri yalnızca bu bilgisayardaki Ollama'ya gömme için gönderilir (ağa çıkmaz). Dizin çalışma klasöründeki .nova-cache içinde vektör olarak durur, kod metni saklanmaz. Başlatılsın mı?", en: "File contents are sent only to the Ollama on this computer for embedding (nothing leaves the machine). The index stays as vectors in .nova-cache in the workspace; code text is not stored. Start?", de: "Dateiinhalte gehen nur an das Ollama auf diesem Computer zur Einbettung (nichts verlässt den Rechner). Der Index bleibt als Vektoren in .nova-cache im Arbeitsordner; Codetext wird nicht gespeichert. Starten?", ru: "Содержимое файлов отправляется только в Ollama на этом компьютере для векторизации (ничто не покидает машину). Индекс хранится как векторы в .nova-cache в рабочей папке; текст кода не сохраняется. Начать?", ar: "يُرسل محتوى الملفات إلى Ollama على هذا الحاسوب فقط للتضمين (لا شيء يغادر الجهاز). يبقى الفهرس كمتجهات في .nova-cache داخل مجلد العمل؛ ولا يُخزَّن نص الكود. البدء؟", es: "El contenido de los archivos solo se envía al Ollama de este equipo para vectorizar (nada sale de la máquina). El índice queda como vectores en .nova-cache dentro de la carpeta de trabajo; no se guarda el texto del código. ¿Empezar?", fr: "Le contenu des fichiers n’est envoyé qu’à l’Ollama de cet ordinateur pour la vectorisation (rien ne quitte la machine). L’index reste sous forme de vecteurs dans .nova-cache du dossier de travail ; le texte du code n’est pas conservé. Démarrer ?", az: "Fayl məzmunu yalnız bu kompüterdəki Ollama-ya vektorlaşdırma üçün göndərilir (heç nə maşından çıxmır). İndeks iş qovluğundakı .nova-cache içində vektor kimi qalır; kod mətni saxlanmır. Başladılsın?",
+  },
+  siNoModel: {
+    tr: "Gömme modeli bulunamadı. Terminalde `ollama pull nomic-embed-text` yazıp tekrar dene.", en: "No embedding model found. Run `ollama pull nomic-embed-text` in a terminal and try again.", de: "Kein Embedding-Modell gefunden. Führe `ollama pull nomic-embed-text` im Terminal aus und versuche es erneut.", ru: "Модель эмбеддингов не найдена. Выполните в терминале `ollama pull nomic-embed-text` и повторите.", ar: "لم يُعثر على نموذج تضمين. نفّذ `ollama pull nomic-embed-text` في الطرفية ثم أعد المحاولة.", es: "No se encontró un modelo de embeddings. Ejecuta `ollama pull nomic-embed-text` en una terminal e inténtalo de nuevo.", fr: "Aucun modèle d’embeddings trouvé. Lancez `ollama pull nomic-embed-text` dans un terminal puis réessayez.", az: "Embedding modeli tapılmadı. Terminalda `ollama pull nomic-embed-text` yazıb yenidən cəhd et.",
+  },
+  siNotLocal: {
+    tr: "Ollama adresi bu bilgisayarda değil; güvenlik için dizin yalnız yerel Ollama ile kurulur.", en: "The Ollama address is not on this computer; for safety the index is built only with a local Ollama.", de: "Die Ollama-Adresse liegt nicht auf diesem Computer; aus Sicherheitsgründen wird der Index nur mit lokalem Ollama erstellt.", ru: "Адрес Ollama не на этом компьютере; для безопасности индекс строится только с локальным Ollama.", ar: "عنوان Ollama ليس على هذا الحاسوب؛ للأمان يُبنى الفهرس بـ Ollama المحلي فقط.", es: "La dirección de Ollama no está en este equipo; por seguridad el índice solo se crea con un Ollama local.", fr: "L’adresse d’Ollama n’est pas sur cet ordinateur ; par sécurité l’index n’est créé qu’avec un Ollama local.", az: "Ollama ünvanı bu kompüterdə deyil; təhlükəsizlik üçün indeks yalnız yerli Ollama ilə qurulur.",
+  },
+  siFailed: {
+    tr: "Dizin kurulamadı (Ollama çalışıyor mu?).", en: "The index could not be built (is Ollama running?).", de: "Der Index konnte nicht erstellt werden (läuft Ollama?).", ru: "Не удалось построить индекс (запущен ли Ollama?).", ar: "تعذّر بناء الفهرس (هل Ollama يعمل؟).", es: "No se pudo crear el índice (¿está Ollama en marcha?).", fr: "L’index n’a pas pu être créé (Ollama tourne-t-il ?).", az: "İndeks qurula bilmədi (Ollama işləyirmi?).",
+  },
+  siTruncated: {
+    tr: "Sınıra ulaşıldı, bazı dosyalar dışarıda.", en: "Limit reached, some files are left out.", de: "Limit erreicht, einige Dateien fehlen.", ru: "Достигнут лимит, часть файлов не вошла.", ar: "تم بلوغ الحد، وبعض الملفات خارج الفهرس.", es: "Se alcanzó el límite, algunos archivos quedan fuera.", fr: "Limite atteinte, certains fichiers sont exclus.", az: "Limitə çatıldı, bəzi fayllar kənarda qaldı.",
+  },
 } satisfies Record<string, Dict>;
 
 export type AipTextKey = keyof typeof AIP_TEXT;
