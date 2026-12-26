@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261226-190823-py-debug-next-edit-model-4972|feat · Ajan hata ayıklama ve düzenleme tahmini]] → [[debugging]] · [[smart-welcome]]
 - [[20261226-185454-kalici-cp-yapisal-tarif-2826|improve · Ajan ve arama]] → [[updates]] · [[http-client]] · [[search-palette]]
 - [[20261226-184419-kuyruk-yol-katiag-7c06|improve · Ajan]] → [[devcontainer]] · [[agent-board]] · [[preview]]
 - [[20261226-182653-alt-gorev-baglam-cb4e|improve · Alt görevler]] → [[brain-maintenance]] · [[http-client]]

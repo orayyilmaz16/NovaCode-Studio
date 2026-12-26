@@ -33,6 +33,23 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
     ok(N.findNext(Array.from({ length: 80 }, () => 'userName'), { oldFrag: 'userName', newFrag: 'u' }, 1) === null, 'çok belirsizse (>50 yer) öneri yok');
     ok(N.findNext(['a.b', 'a_b', 'a.b'], { oldFrag: 'a.b', newFrag: 'c' }, 1).line === 3, 'noktalı parça düz metin olarak eşleşir (regex enjeksiyonu yok)');
     ok(N.findNext(['(x+', '(x+'], { oldFrag: '(x+', newFrag: 'y' }, 1).line === 2, 'regex özel karakterleri kaçışlanır');
+    // --- model destekli genelleme (G32) ---
+    const ls = ['const userList = [];', 'const orderList = [];', 'function f() {', '  return userList.length;', '}', 'let n = 1;'];
+    const pat = { oldFrag: 'userList', newFrag: 'users' };
+    const mc = N.modelContext(ls, pat, 1);
+    ok(/^OLD: userList\nNEW: users\nEdited line: 1\n\n1: const userList/.test(mc) && mc.split('\n').length <= 83, 'model bağlamı: değişiklik + numaralı satırlar (≤80)');
+    const big = Array.from({ length: 500 }, (_, k) => `satir ${k + 1}`);
+    ok(N.modelContext(big, pat, 250).split('\n').filter((l) => /^\d+: /.test(l)).length === 80 && /^210: /m.test(N.modelContext(big, pat, 250)) && /^250: /m.test(N.modelContext(big, pat, 250)) && !/^1: /m.test(N.modelContext(big, pat, 250)), 'büyük dosyada düzenlenen satır çevresinde 80 satırlık pencere');
+    const good = N.parseModelEdit('```json\n{"line": 2, "old": "orderList", "new": "orders"}\n```', ls, 1);
+    ok(good && good.line === 2 && good.start === 6 && good.end === 15 && good.newFrag === 'orders' && good.left === 1, 'geçerli model yanıtı (kod çiti içinde de) aday olur');
+    const pm = (o) => N.parseModelEdit(JSON.stringify(o), ls, 1);
+    ok(pm({ line: 0 }) === null && pm({ line: 1, old: 'userList', new: 'x' }) === null && pm({ line: 99, old: 'a', new: 'b' }) === null && pm({ line: 2, old: 'yokBu', new: 'b' }) === null && pm({ line: 2, old: 'orderList', new: 'orderList' }) === null && pm({ line: 2, old: 'orderList', new: '' }) === null && pm({ line: 2, old: 'orderList', new: 'a\nb' }) === null && pm({ line: '2', old: 5, new: 'x' }) === null && pm({ line: 2.5, old: 'x', new: 'y' }) === null && pm({ line: 2, old: 'o'.repeat(61), new: 'x' }) === null, 'geçersiz/uydurma yanıtlar reddedilir (satır 0, düzenlenen satır, aralık dışı, satırda olmayan parça, aynı/boş/çok satırlı, tür hatası, uzun)');
+    ok(N.parseModelEdit('düz metin', ls, 1) === null && N.parseModelEdit('{bozuk', ls, 1) === null && N.parseModelEdit('', ls, 1) === null, 'JSON olmayan yanıt reddedilir');
+    const mon = rd('src/services/nextEditMonaco.ts'); const pan = rd('src/components/NextEditPanel.tsx'); const pr = rd('electron/ai/ai-prompts.cjs');
+    ok(/modelOn\(\)/.test(mon) && /getVersionId\(\) !== ver/.test(mon) && /parseModelEdit\(r\.text/.test(mon) && /NEXT_EDIT_MODEL_KEY = 'nova\.nextEditModel'/.test(mon) && /disabled=\{!on\}/.test(pan), 'model yolu varsayılan kapalı, bayat yanıtı atar, ayar ana anahtara bağlı');
+    ok(/'next-edit'/.test(pr) && /Object\.prototype\.hasOwnProperty\.call\(CODE_ASK/.test(rd('electron/ai/ai.cjs')), 'ana süreçte next-edit türü tanımlı (yerel modele gider, loopback)');
+    const txt = rd('src/i18n/uiTextAiPreview.ts'); const ii = txt.indexOf('  neModel: {');
+    ok(ii > 0 && ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((x) => new RegExp(`\\b${x}:`).test(txt.slice(ii, txt.indexOf('\n  },', ii)))), 'neModel 8 dilde');
   } finally { await vite.close(); }
   const mon = rd('src/services/nextEditMonaco.ts');
   ok(/getItem\(NEXT_EDIT_KEY\) === '1'/.test(mon) && /if \(!enabled\(\)/.test(mon), 'varsayılan kapalı; her hesapta ayar denetlenir');

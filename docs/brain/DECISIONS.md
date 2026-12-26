@@ -5,7 +5,7 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 <!-- vault:topics:start -->
 **Konular (tahmini, aksiyon tetikleyicilerine göre):**
 
-- [[docs/brain/actions/ai-assistant|ai-assistant]] (11): [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]] · [[DECISIONS#26.12.2026 — Eklenti ajan araçlarına şema katmanı (G61)|26.12.2026 — Eklenti ajan araçlarına şema katma…]] · [[DECISIONS#26.12.2026 — Çoklu klasör çalışma alanı (G69) kök kümesi + yol doğrulaması genişlemesi, ağaç/LSP/ajan kapsam dışı (kurucu talimatıyla not gösterilmeden uygulandı)|26.12.2026 — Çoklu klasör çalışma alanı (G69): …]] …(+8)
+- [[docs/brain/actions/ai-assistant|ai-assistant]] (12): [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]] · [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]] · [[DECISIONS#26.12.2026 — Eklenti ajan araçlarına şema katmanı (G61)|26.12.2026 — Eklenti ajan araçlarına şema katma…]] …(+9)
 - [[extensions]] (4): [[DECISIONS#26.12.2026 — Eklenti ajan araçlarına şema katmanı (G61)|26.12.2026 — Eklenti ajan araçlarına şema katma…]] · [[DECISIONS#26.12.2026 — Eklenti ajan araçları (G61) `agent.tool` izni, her çağrıda onay, yalnız düz metin (yeni bağımlılık yok, veri cihazdan çıkmaz)|26.12.2026 — Eklenti ajan araçları (G61): `agen…]] · [[DECISIONS#24.12.2026 — Eklenti imzası yerel doğrulama çekirdeği + yerel TOFU + `nova-ext` aracı; mağaza ertelendi, geliştirici modu kalır (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Eklenti imzası: yerel doğrulama çe…]] …(+1)
 - [[docs/brain/actions/audit|audit]] (3): [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52…]] · [[DECISIONS#24.12.2026 — Küçük işler + erişilebilirlik turu ortak onay köprüsü, roving tabindex, kontrast/açık tema AA, Agent Window "hatayı yapay zekâya sor", textbuffer son satır sonu, a11y-audit genişletme (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Küçük işler + erişilebilirlik turu…]] · [[DECISIONS#24.12.2026 — Erişilebilirlik denetimi (a11y audit), özellik e2e'si, odak tuzağı sağlamlaştırma|24.12.2026 — Erişilebilirlik denetimi (a11y:aud…]]
 - [[devcontainer]] (3): [[DECISIONS#26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol eşlemesi (G75), katı ağ yok (G14)|26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol …]] · [[DECISIONS#26.12.2026 — Açık işler kapsayıcı zaman aşımı kimlikle öldürülür (G75), yarım worktree'ler otomatik süpürülür (G26)|26.12.2026 — Açık işler: kapsayıcı zaman aşımı …]] · [[DECISIONS#26.12.2026 — Ajan komutları geliştirme kapsayıcısında (G75) docker exec, onaylı başlatma, ayrıcalıksız (yeni bağımlılık yok)|26.12.2026 — Ajan komutları geliştirme kapsayıc…]]
@@ -18,7 +18,7 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[agent-board]] (1): [[DECISIONS#24.12.2026 — Çakışma çözücü, fark editörü kenar çubuğundan satır seçimi, büyük blok sayfalama, yürütme biti, ortak onay penceresi (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Çakışma çözücü, fark editörü kenar…]]
 - [[brain-maintenance]] (1): [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]]
 - [[data-viewers]] (1): [[DECISIONS#24.12.2026 — Görüntüleyiciler beşinci tur 64 MB akışlı JSON, SQLite sütun süzme (parametreli LIKE), görsel yan yana/üst üste karşılaştırma, CSV dosyaya aktarma, "bu dosyada" rozeti, gerçek Electron e2e (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Görüntüleyiciler beşinci tur: 64 M…]]
-- [[explorer]] (1): [[DECISIONS#24.12.2026 — Editör + gezgin dördüncü tur büyük dosya salt okunur parça görünümü (`fs readChunk`), sekme grubu klasör kapsamı, son değişenler önayarı (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Editör + gezgin dördüncü tur: büyü…]]
+- [[debugging]] (1): [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]]
 <!-- vault:topics:end -->
 
 ### 25.12.2026 — Terminalde "# istek" komut önerisi varsayılan kapalı
@@ -45,6 +45,10 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Karar:** son 30 açılışın/kapanışın ms değerleri yerelde `perf-history.json`a yazılır (rıza gerektirmez: kişisel veri yok, ağa çıkmaz); `npm run perf:report` özetler. Vite `server.warmup` ve `optimizeDeps.include` ölçümde yarar sağlamadığı için eklenmedi. Tailwind taraması `src` + `index.html` ile sınırlandı.
 - **Gerekçe:** ölçmeden hızlandırma tahmindir; dev açılışında asıl yavaşlık Tailwind'in depo geneli taramasıydı (−%12).
 - **Geri dönüş:** `perf-history.json`u silmek yeter; `style.css` ilk satırı eski `@import "tailwindcss";` haline alınabilir.
+
+## 26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)
+- **Karar:** Python için debugpy/DAP yerine stdlib sarmalayıcı (yeni bağımlılık yok); model katmanı yalnız yerel Ollama ve açık ayarla, yanıt doğrulanmadan gösterilmez.
+- **Neden:** debugpy kullanıcıya `pip install` yükler ve geniş yetenek (ifade yürütme) getirir; sarmalayıcı salt okunur sözleşmeyi (`__repr__`/property çalıştırmama, ifade kısıtı) korur. Model çıktısı güvenilmez girdidir: yalnız satırda birebir bulunan kısa parça kabul edilir.
 
 ## 26.12.2026 — Kontrol noktası kalıcılığı (G2), yapısal tarifler (G35), dizin otomatik tazeleme (G18)
 - **Karar:** kontrol noktaları 7 gün yerelde kalıcı (yalnız aynı klasör açıkken yüklenir); tarifler yapısal arama alanlarını doldurabilir; dizin tazeleme açık seçimle ve yalnız kurulu dizinde, dakikada bir.
@@ -204,14 +208,8 @@ Karar: Arama metni git'e tek argüman (`--grep=<metin>`, `--fixed-strings`) olar
 - **Ölçüm:** açılış paketi 1141,0 → 1113,2 KB (gzip 341,5 → 333,4) NotebookView/DbView/DiffHunks tembel (ayrıntı: details/performance-ilk-render). Gerçek Electron'da denenmedi.
 - **Sonuç:** testler `editor-nav4.test.cjs`, `fs-handlers.test.cjs`; ayrıntı notu `docs/brain/details/editor-nav-4-tur.md`.
 
-## 24.12.2026 — Terminal dördüncü tur: isteğe bağlı kabuk entegrasyonu (OSC 133), başarısız komutu yapay zekâya sorma (açık onaylı), bölme düzeni saklama, renkli HTML kopyası
-- **Karar (kurucu onayı):** `terminalShellIntegration` varsayılan KAPALI. Açıkken yeni PTY oturumuna geçici betik verilir (PowerShell `-EncodedCommand`, bash `--rcfile`, zsh `ZDOTDIR`); kullanıcının profil dosyalarına (`$PROFILE`, `.bashrc`, `.zshrc`) **yazılmaz**, CMD/WSL/SSH desteklenmez. Statik betikler yalnız uygulama verisi klasöründe (`shell-integration/`, simge bağı reddedilir). `pty:start` yalnız katı `integration === true` kabul eder (ipc-input-report işaretçisi korunur). Enter-tabanlı sezgi yedek olarak kalır.
-- **KVKK / yapay zekâ:** "Hatayı yapay zekâya sor" yalnız çıkış kodu ≠ 0 blokta, **açık onay penceresi** ile; son 200 satır (≤12.000 karakter), klasör yolu eklenmez, `looksSensitive` uyarısı gözden geçirme onayı ister, yalnız Sohbet kipi (araç yok), vazgeçince hiçbir şey gitmez. Alıcı yerel Ollama; `:cloud` modelde pencere internet/yurt dışı uyarısı verir. Bölme düzeni `localStorage`'da klasör yolunun özetiyle saklanır (düz yol yok, en çok 40 klasör). Renkli HTML yalnız panoya gider, `dompurify` ile temizlenir.
-- **Alternatifler:** profil dosyasına kanca yazmak (kullanıcı dosyasına müdahale, reddedildi); çıktıyı otomatik yapay zekâya göndermek (onaysız veri çıkışı, reddedildi); `oiSplit*` anahtarlarını silmek (i18n-split %40 eşiğini bozuyor: `uiTextOpenItems` %47, silinmedi).
-- **Doğrulama:** birim testleri (gerçek xterm tamponu, gerçek PowerShell ve Git Bash PTY'si) + gerçek Electron `E2E_ONLY=termx`. zsh ve Linux/macOS'ta denenmedi. Ayrıntı: [[terminal-kabuk-entegrasyonu]].
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (178) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (179) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

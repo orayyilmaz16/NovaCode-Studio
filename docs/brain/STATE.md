@@ -85,7 +85,7 @@
 | `electron/ai/agent-worktree.cjs` | 159 |
 | `electron/ai/ai-commit.cjs` | 287 |
 | `electron/ai/ai-pr.cjs` | 147 |
-| `electron/ai/ai-prompts.cjs` | 180 |
+| `electron/ai/ai-prompts.cjs` | 182 |
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
@@ -116,6 +116,7 @@
 | `electron/dev/lsp-edit.cjs` | 54 |
 | `electron/dev/lsp.cjs` | 310 |
 | `electron/dev/notebook-kernel.cjs` | 212 |
+| `electron/dev/py-inspect.cjs` | 122 |
 | `electron/dev/testrun.cjs` | 176 |
 | `electron/git/diff-text.cjs` | 25 |
 | `electron/git/git-conflicts.cjs` | 363 |
@@ -308,7 +309,7 @@
 | `src/components/ModelComparePanel.tsx` | 46 |
 | `src/components/ModelMenu.tsx` | 85 |
 | `src/components/NewProjectDialog.tsx` | 116 |
-| `src/components/NextEditPanel.tsx` | 17 |
+| `src/components/NextEditPanel.tsx` | 20 |
 | `src/components/NotebookView.tsx` | 198 |
 | `src/components/OllamaManager.tsx` | 122 |
 | `src/components/OpenApiView.tsx` | 87 |
@@ -519,8 +520,8 @@
 | `src/services/monacoShim.ts` | 28 |
 | `src/services/namedLayouts.ts` | 78 |
 | `src/services/newProject.ts` | 3 |
-| `src/services/nextEdit.ts` | 49 |
-| `src/services/nextEditMonaco.ts` | 71 |
+| `src/services/nextEdit.ts` | 73 |
+| `src/services/nextEditMonaco.ts` | 84 |
 | `src/services/notebook.ts` | 173 |
 | `src/services/ollamaAdvice.ts` | 37 |
 | `src/services/ollamaModels.ts` | 29 |
@@ -647,7 +648,7 @@
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 1269 |
 | `src/i18n/uiTextAiChat.ts` | 257 |
-| `src/i18n/uiTextAiPreview.ts` | 782 |
+| `src/i18n/uiTextAiPreview.ts` | 785 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
 | `src/i18n/uiTextComp.ts` | 395 |
@@ -961,7 +962,7 @@
 | `scripts/tests/model-route.test.cjs` | 38 |
 | `scripts/tests/named-layouts.test.cjs` | 46 |
 | `scripts/tests/netguard.test.cjs` | 91 |
-| `scripts/tests/next-edit.test.cjs` | 46 |
+| `scripts/tests/next-edit.test.cjs` | 63 |
 | `scripts/tests/not-dogrula.test.cjs` | 50 |
 | `scripts/tests/notebook.test.cjs` | 135 |
 | `scripts/tests/obsidian.test.cjs` | 94 |
@@ -992,6 +993,7 @@
 | `scripts/tests/prompt-history.test.cjs` | 40 |
 | `scripts/tests/prompt-library.test.cjs` | 106 |
 | `scripts/tests/pty.test.cjs` | 131 |
+| `scripts/tests/py-inspect.test.cjs` | 39 |
 | `scripts/tests/quick-open-query.test.cjs` | 51 |
 | `scripts/tests/radio-nav.test.cjs` | 57 |
 | `scripts/tests/recent-commands.test.cjs` | 31 |

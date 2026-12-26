@@ -20,3 +20,5 @@ Ayarlar > Yapay zekâ > "Sonraki düzenleme tahmini" (`NextEditPanel.tsx`, yerel
 - **Kardeş notlar:** [[editor-nav-4-tur]] · [[env-maske]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+**Model genellemesi (26.12.2026, isteğe bağlı):** Ayarlar'da "kural eşleşmezse yerel modelden öner" (`nova.nextEditModel`, varsayılan kapalı, ana anahtara bağlı). Kural bulamazsa düzenlenen satır çevresindeki ≤80 satır ve OLD/NEW parçası `explain('next-edit')` ile YALNIZ yerel Ollama'ya gider (sır maskeli, saklanmaz). Yanıt tek satır JSON olmalı; `parseModelEdit` doğrular (satır aralıkta ve düzenlenen satır değil, `old` o satırda birebir, parçalar ≤60, tek satır); yanıt gelene dek belge/imleç değiştiyse atılır; öneri yine Tab ile iki adımda uygulanır. KVKK: veri cihazdan çıkmaz, kullanıcı rızası = ayarı açmak. Test: `next-edit.test.cjs`.

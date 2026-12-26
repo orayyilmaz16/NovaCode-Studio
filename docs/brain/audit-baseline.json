@@ -152,6 +152,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron/dev/py-inspect.cjs",
+   "n": 2,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron/dev/testrun.cjs",
    "n": 1,
    "sev": "düşük"

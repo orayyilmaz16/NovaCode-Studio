@@ -3,8 +3,8 @@ action: debugging
 purpose: Hata ayıklayıcı (Node/JavaScript): kesme noktası, adım adım, değişkenler, çağrı yığını
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, settings]
 writes: [CHANGELOG, DECISIONS, testing]
-watches: [electron/dev/, src/services/debugStore.ts, src/components/DebugConsolePanel.tsx, src/components/DebugPanel.tsx, src/services/debugAi.ts, src/services/debugEditor.ts]
-enforcedBy: [scripts/tests/agent-debug.test.cjs, scripts/tests/debug.test.cjs, scripts/tests/debug-ai.test.cjs]
+watches: [electron/dev/py-inspect.cjs, electron/dev/, src/services/debugStore.ts, src/components/DebugConsolePanel.tsx, src/components/DebugPanel.tsx, src/services/debugAi.ts, src/services/debugEditor.ts]
+enforcedBy: [scripts/tests/py-inspect.test.cjs, scripts/tests/agent-debug.test.cjs, scripts/tests/debug.test.cjs, scripts/tests/debug-ai.test.cjs]
 triggers: ["debug", "hata ayıklama", "kesme noktası", "breakpoint", "F5", "inspector"]
 type: aksiyon
 ---
@@ -54,11 +54,11 @@ Güvenilmeyen klasörde `dbg:start` hiç başlamaz; hata ayıklama konsoluna `tr
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[i18n]] · [[settings]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
-- **Denetleyen testler:** `agent-debug.test.cjs`, `debug.test.cjs`, `debug-ai.test.cjs`
-- **İzlediği kod:** `electron/dev/`, `src/services/debugStore.ts`, `src/components/DebugConsolePanel.tsx`, `src/components/DebugPanel.tsx`, `src/services/debugAi.ts`, `src/services/debugEditor.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `py-inspect.test.cjs`, `agent-debug.test.cjs`, `debug.test.cjs`, `debug-ai.test.cjs`
+- **İzlediği kod:** `electron/dev/py-inspect.cjs`, `electron/dev/`, `src/services/debugStore.ts`, `src/components/DebugConsolePanel.tsx`, `src/components/DebugPanel.tsx`, `src/services/debugAi.ts`, `src/services/debugEditor.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[editor-tools]] (kod ×1) · [[http-client]] (kod ×1) · [[notebook]] (kod ×1)
-- **Açık işler:** [[20261226-171353-is-yuku-7-dilim-72-0525|26.12.2026 · is-yuku-7-dilim-72]]: yalnız Node/JS; koşullu kesme noktası/adım yok
-- **İlgili kararlar (tahmini):** [[karar-2026-12#04.12.2026 — Hata ayıklama YZ açıklaması yalnız yerel model|04.12.2026 — Hata ayıklama YZ açıklaması yalnız yerel m…]] · [[karar-2026-11#12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)|12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)]]
+- **Açık işler:** [[20261226-190824-is-yuku-7-dilim-81-e5b5|26.12.2026 · is-yuku-7-dilim-81]]: Python'da adım/koşullu kesme noktası yok, ifade yürütme yok; model önerisi gerçek modelle… · [[20261226-171353-is-yuku-7-dilim-72-0525|26.12.2026 · is-yuku-7-dilim-72]]: yalnız Node/JS; koşullu kesme noktası/adım yok
+- **İlgili kararlar (tahmini):** [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) ve model…]] · [[karar-2026-12#04.12.2026 — Hata ayıklama YZ açıklaması yalnız yerel model|04.12.2026 — Hata ayıklama YZ açıklaması yalnız yerel m…]] · [[karar-2026-11#12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)|12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)]]
 - **Son sürümler (tahmini):** [[v1.18.0]] · [[v1.10.1]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
@@ -69,3 +69,4 @@ Güvenilmeyen klasörde `dbg:start` hiç başlamaz; hata ayıklama konsoluna `tr
 - Kullanıcının kendi hata ayıklama oturumu açıksa ajan girmez (`busy`); ajan oturumu süresince olaylar arayüze gitmez, kullanıcının kesme noktaları korunup geri yüklenir. Zaman aşımı 3–60 sn (varsayılan 20), sonunda süreç ağacı sonlandırılır. Kesme noktasına ulaşılmazsa program çıktısı (son 4000 karakter) döner.
 - Sınır: yalnız Node/JS; koşullu kesme noktası ve adım yok; kapsayıcı açıkken bile ana makinede çalışır (onay metni belirtir). Test: `agent-debug.test.cjs` (gerçek Node oturumu).
 
+**Python ajan hata ayıklaması (26.12.2026, G50):** `debug_inspect` `.py` dosyalarında `electron/dev/py-inspect.cjs` kullanır: yeni bağımlılık YOK (debugpy değil), geçici bir stdlib sarmalayıcı `sys.settrace` ile ilk kesme satırında yığın (yalnız kök içi çerçeveler) + yerel/genel değişken özetini yazıp süreci sonlandırır. `__repr__`/property ÇALIŞTIRILMAZ (yerleşik türler değer, diğerleri `<Tür>`); izleme ifadeleri yalnız `ad`, `.öznitelik` (`__dict__`'ten), `[sayı]`, `['anahtar']`; gizli ad maskelenir; kabuksuz spawn, güvenli env, zaman aşımında ağaç öldürülür; her çağrıda onay (exec). Adım/koşullu kesme noktası yok. Test: `py-inspect.test.cjs` (gerçek python).
