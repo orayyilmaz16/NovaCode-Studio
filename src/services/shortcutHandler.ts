@@ -10,7 +10,7 @@ import type { MutableRefObject } from 'react';
 type Flag = (fn: (v: boolean) => boolean) => void;
 
 export interface ShortcutActions {
-  setPalette: (m: '' | '>' | ':') => void;
+  setPalette: (m: '' | '>' | ':' | '#') => void;
   recordHabit: (a: 'palette' | 'quickOpen' | 'settings' | 'terminal') => void;
   pickSidebarForce: (id: 'search' | 'extensions') => void;
   currentRootPath: string | null;
@@ -61,6 +61,7 @@ export function createShortcutHandler(get: () => ShortcutActions): (e: KeyboardE
     switch (cmd) {
       case 'commandPalette': return go(() => { recordHabit('palette'); setPalette('>'); });
       case 'quickOpen': return go(() => { recordHabit('quickOpen'); setPalette(''); });
+      case 'symbolSearch': return go(() => setPalette('#'));
       case 'goLine': return go(() => setPalette(':'));
       case 'findInFiles': return go(() => { if (currentRootPath) pickSidebarForce('search'); }); // 'search' pickSidebarForce içinde sayılır
       case 'extensions': return go(() => pickSidebarForce('extensions'));

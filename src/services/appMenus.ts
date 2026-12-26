@@ -30,7 +30,7 @@ export interface MenuContext {
   hasFile: boolean; hasRoot: boolean; canPreview: boolean; canDebug: boolean; dbgIdle: boolean; fewTabs: boolean; isSplit: boolean;
   setShowRightPanel: Setter<'preview' | 'ai' | null>;
   setShowRemote: Setter<boolean>;
-  setPalette: Setter<null | '' | '>' | ':' | '*' | 'theme'>;
+  setPalette: Setter<null | '' | '>' | ':' | '*' | '#' | 'theme'>;
   setSidebarVisible: Setter<boolean>;
   setShowBottomTerminal: Setter<boolean>;
   setLayoutOpen: Setter<boolean>;

@@ -1486,6 +1486,12 @@ export const THEME_TEXT = {
   taskRunTimes: {
     tr: "{n} kez", en: "{n}×", de: "{n}×", ru: "{n} раз", ar: "{n} مرة", es: "{n} veces", fr: "{n} fois", az: "{n} dəfə",
   },
+  cpSymHint: {
+    tr: "Sınıf, işlev ya da tür adının en az 2 harfini yaz (yalnız harf, rakam, _ ve $).", en: "Type at least 2 characters of a class, function or type name (letters, digits, _ and $ only).", de: "Mindestens 2 Zeichen eines Klassen-, Funktions- oder Typnamens eingeben (nur Buchstaben, Ziffern, _ und $).", ru: "Введите минимум 2 символа имени класса, функции или типа (только буквы, цифры, _ и $).", ar: "اكتب حرفين على الأقل من اسم صنف أو دالة أو نوع (أحرف وأرقام و _ و $ فقط).", es: "Escribe al menos 2 caracteres de un nombre de clase, función o tipo (solo letras, dígitos, _ y $).", fr: "Saisissez au moins 2 caractères d’un nom de classe, fonction ou type (lettres, chiffres, _ et $ uniquement).", az: "Sinif, funksiya və ya tip adının ən azı 2 simvolunu yaz (yalnız hərf, rəqəm, _ və $).",
+  },
+  cpHintSymbol: {
+    tr: "sembol ara", en: "symbols", de: "Symbole", ru: "символы", ar: "رموز", es: "símbolos", fr: "symboles", az: "simvollar",
+  },
 } satisfies Record<string, Dict>;
 
 export type ThemeTextKey = keyof typeof THEME_TEXT;

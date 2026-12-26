@@ -18,6 +18,6 @@ purpose: Görev çalıştırıcı geçmişi: son çalıştırılan görevler, te
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[search-palette]]
-- **Kardeş notlar:** [[search-akilli-ai-gecmis]]
+- **Kardeş notlar:** [[search-akilli-ai-gecmis]] · [[sembol-arama]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

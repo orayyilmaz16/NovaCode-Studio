@@ -19,6 +19,7 @@ export interface KbCommand {
 export const COMMANDS: KbCommand[] = [
   { id: 'commandPalette', labelKey: 'cpTitle', def: 'Ctrl+Shift+P', scope: 'app' },
   { id: 'quickOpen', labelKey: 'cmdQuickOpen', def: 'Ctrl+P', scope: 'app' },
+  { id: 'symbolSearch', labelKey: 'cmdSymbolSearch', def: 'Ctrl+T', scope: 'app' },
   { id: 'goLine', labelKey: 'cmdGoToLine', def: 'Ctrl+G', scope: 'app' },
   { id: 'findInFiles', labelKey: 'cmdFindInFiles', def: 'Ctrl+Shift+F', scope: 'app' },
   { id: 'extensions', labelKey: 'extTitle', def: 'Ctrl+Shift+X', scope: 'app' },

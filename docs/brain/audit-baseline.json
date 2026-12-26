@@ -37,6 +37,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-DYN-RE|src/services/symbolSearch.ts",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-LS-WRITE|src/components/SearchPanel.tsx",
    "n": 1,
    "sev": "düşük"

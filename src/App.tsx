@@ -254,7 +254,7 @@ export function App() {
   // (aşağıdaki blok) App'i o ayar değişince yeniden çizer; yan etkiler useSettingsEffect ile, olay işleyicileri getSettings() ile okur.
   const setSetting = useSettingsActions().set;
   const getSettings = useSettingsGetter();
-  const [palette, setPalette] = useState<null | '' | '>' | ':' | '*' | 'theme'>(null);
+  const [palette, setPalette] = useState<null | '' | '>' | ':' | '*' | '#' | 'theme'>(null);
   const themeOrig = useRef({ editorTheme: 'auto', extTheme: '' }); // tema seçici açılırken özgün tema (Esc ile geri yüklenir)
   const [updateDlg, setUpdateDlg] = useState<null | 'update' | 'notes'>(null);
   const { installed: extInstalled } = useExtensions();
