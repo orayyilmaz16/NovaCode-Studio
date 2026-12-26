@@ -4,7 +4,7 @@ purpose: Özel metin tamponu (piece table) ve ajanın edit_lines aracı
 reads: [CLAUDE, PROJECT, security-kvkk]
 writes: [CHANGELOG, DECISIONS, testing]
 watches: [src/services/snippetFromSelection.ts, src/services/useSnippetDraft.ts, src/services/snippetsIo.ts, electron/workspace/textbuffer.cjs, electron/workspace/history.cjs, electron/workspace/snippets.cjs, src/components/TimelinePanel.tsx, src/components/SnippetsEditor.tsx, src/components/EditorArea.tsx, src/services/editorBridge.ts, src/services/prettierCore.ts, src/services/userSnippets.ts, src/workers/prettier.worker.ts, src/services/formatter.ts]
-enforcedBy: [scripts/tests/snippet-from-selection.test.cjs, scripts/tests/snippets-io.test.cjs, scripts/tests/textbuffer.test.cjs, scripts/tests/history.test.cjs, scripts/tests/snippets.test.cjs]
+enforcedBy: [scripts/tests/history-source.test.cjs, scripts/tests/snippet-from-selection.test.cjs, scripts/tests/snippets-io.test.cjs, scripts/tests/textbuffer.test.cjs, scripts/tests/history.test.cjs, scripts/tests/snippets.test.cjs]
 triggers: ["text buffer", "piece table", "edit_lines", "satır düzenleme"]
 type: aksiyon
 ---
@@ -37,12 +37,16 @@ Editörde kod seçiliyken bağlam menüsünde **"Seçimi snippet'e dönüştür"
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
-- **Denetleyen testler:** `snippet-from-selection.test.cjs`, `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs`
+- **Denetleyen testler:** `history-source.test.cjs`, `snippet-from-selection.test.cjs`, `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs`
 - **İzlediği kod:** `src/services/snippetFromSelection.ts`, `src/services/useSnippetDraft.ts`, `src/services/snippetsIo.ts`, `electron/workspace/textbuffer.cjs`, `electron/workspace/history.cjs`, `electron/workspace/snippets.cjs`, `src/components/TimelinePanel.tsx`, `src/components/SnippetsEditor.tsx`, `src/components/EditorArea.tsx`, `src/services/editorBridge.ts`, `src/services/prettierCore.ts`, `src/services/userSnippets.ts`, `src/workers/prettier.worker.ts`, `src/services/formatter.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[editor-tools]] (kod ×1) · [[preview]] (kod ×1)
+- **Açık işler:** [[20261226-070501-is-yuku-7-dilim-41-4414|26.12.2026 · is-yuku-7-dilim-41]]: biçimlendirici etiketi yok, terminal/dış araç değişikliği izlenmez, eski sürümler 'Kullan…
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 
 ## Snippet dışa/içe aktarma (21.12.2026)
 - **Ne:** Snippet düzenleyicisinde **Dışa aktar** (kutudaki JSON'u `nova-snippets.json` olarak indirir) ve **İçe aktar** (seçilen `.json` dosyasını kutuya yükler; en çok 256 KB, düz nesne olarak ayrışmalı). İçe aktarılan metin yalnız kutuya yazılır; kullanıcı **Kaydet**'e basınca ana süreç `snippets:save` ile doğrular. Yeni IPC yok: `src/services/snippetsIo.ts` (saf denetim + Blob indirmesi). Test: `snippets-io.test.cjs`.
 - **KVKK:** veri = kullanıcının kendi snippet dosyası (kişisel veri beklenmez, ama kullanıcı ne yazarsa dosyadadır); amaç = yedekleme/taşıma; hukuki sebep = kullanıcının açık eylemi; hiçbir yere gönderilmez, uygulama kopya saklamaz.
+
+## Yerel geçmiş kaynak etiketi (G68)
+`history.snapshot(yol, yeniİçerik, kaynak)`: sürümün yerine geçen değişikliği kim yaptı — `user` (kayıt), `agent` (ajan write/edit/replace; yazmadan önce `ctx.snap`), `delete` (silme). Etiket sürümün yanında `sources.json`'da (`{zaman: kaynak}`), budama ile birlikte temizlenir; dosya yoksa/bozuksa hepsi `user`. Zaman çizelgesi panelinde Tümü/Kullanıcı/Ajan süzgeci ve satır etiketi. Ajan düzenlemeleri artık yerel geçmişe de girer (önceden girmiyordu: geri alınabilirlik kazanımı). Açık: biçimlendirici ayrı etiketlenmez (kullanıcı kaydı sayılır), terminal komutu ya da dış araç değişiklikleri izlenmez, eski sürümler 'Kullanıcı' görünür.

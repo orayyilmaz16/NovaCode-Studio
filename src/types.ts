@@ -876,7 +876,7 @@ export interface ElectronBridge {
   createFolder: (folderPath: string) => Promise<{ success: boolean; error?: string }>;
   deleteItem: (targetPath: string, opts?: { permanent?: boolean }) => Promise<{ success: boolean; error?: string; trashed?: boolean; trashFailed?: boolean }>;
   history?: {
-    list: (filePath: string) => Promise<{ id: string; time: number; size: number }[]>;
+    list: (filePath: string) => Promise<{ id: string; time: number; size: number; source?: 'user' | 'agent' | 'delete' }[]>;
     read: (filePath: string, id: string) => Promise<{ success: boolean; content?: string }>;
     deleted: () => Promise<{ path: string; versions: number; last: number }[]>;
     clear: (scope: 'file' | 'workspace' | 'all', filePath?: string) => Promise<{ success: boolean }>;

@@ -454,7 +454,7 @@ function registerDeferredModules() {
   mcpManager.startAll().catch(() => {}); // kullanıcı + güvenilen çalışma klasörü sunucuları; hata biri diğerini durdurmaz
   perf.mark('deferred-core-loaded');
   aiModule = require('./electron/ai/ai.cjs');
-  aiModule.register({ getWindow: aiWindow, getRoot: () => workspaceRoot, runGit: runGitCommand, github, isValidPath: withinWorkspace, getMcp: () => mcpManager });
+  aiModule.register({ getWindow: aiWindow, getRoot: () => workspaceRoot, runGit: runGitCommand, github, isValidPath: withinWorkspace, getMcp: () => mcpManager, localHistory });
   mcpHost = require('./electron/mcp/mcp-host.cjs').register({ ipcMain, userDir: app.getPath('userData'), getRoot: () => workspaceRoot, runTool: aiModule._test.runTool, approve: (i) => mcpManager.approveUi(i) });
   perf.mark('deferred-modules-done');
   perf.flush();

@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261226-070501-is-yuku-7-dilim-41-4414|26.12.2026 · is-yuku-7-dilim-41]] → [[text-buffer]]
 - [[20261226-065407-is-yuku-7-dilim-40-07cf|26.12.2026 · is-yuku-7-dilim-40]] → [[search-palette]]
 - [[20261226-061013-is-yuku-7-dilim-39-71bd|26.12.2026 · is-yuku-7-dilim-39]] → [[mcp]]
 - [[20261226-054645-is-yuku-7-dilim-38-3d5b|26.12.2026 · is-yuku-7-dilim-38]] → [[search-palette]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261224-083755-eklenti-imza-8d50|24.12.2026 · eklenti-imza]] → [[extensions]]
 - [[20261224-062235-a11y-audit-e2e-44b3|24.12.2026 · a11y-audit-e2e]] → [[qa-automation]]
 - [[20261224-061709-terminal-dorduncu-tur-4873|24.12.2026 · terminal-dorduncu-tur]] → [[terminal]]
-- [[20261224-060916-urun-bakim-sorun-bildir-56f7|24.12.2026 · urun-bakim-sorun-bildir]] → [[updates]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

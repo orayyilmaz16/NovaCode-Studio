@@ -98,7 +98,7 @@ purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı
 - [x] **G65 · Dosya ağacında ajan değişiklik işaretleri (S):** son ajan turunda değişen dosyalar gezgin ve sekmede rozetle işaretlenir; "tümünü incele" düğmesi. *Risk düşük.*
 - [x] **G66 · Çalışma alanı genelinde TODO panosu (S):** mevcut TODO bulucu + sahip/etiket süzgeci + "ajanla çöz" eylemi. *Risk düşük.*
 - [ ] **G67 · Sekme grupları ve adlandırılmış düzenler (M):** kullanıcı düzenleri (sekme grupları, panel yerleşimi) adla kaydedilir, komut paletinden geçilir ("odak", "inceleme", "hata ayıklama"). *Risk düşük.*
-- [ ] **G68 · Zaman çizelgesi: ajan ve kullanıcı değişiklikleri (M):** dosya geçmişinde (yerel geçmiş) değişikliğin kaynağı etiketlenir (kullanıcı / ajan / biçimlendirici); süz. *Risk düşük.*
+- [x] **G68 (kısmi) · Zaman çizelgesi: ajan ve kullanıcı değişiklikleri (M):** dosya geçmişinde (yerel geçmiş) değişikliğin kaynağı etiketlenir (kullanıcı / ajan / biçimlendirici); süz. *Risk düşük.*
 - [ ] **G69 · Çoklu klasör çalışma alanı (L):** tek pencerede birden çok kök klasör (`.code-workspace` benzeri açık biçim); arama/git/LSP kök başına. Yol doğrulaması kök kümesine genişler (güvenlik testleri güncellenir). *Risk yüksek (yol doğrulama).*
 - [x] **G70 · Sürükle-bırak: dosyayı sohbete/ajana ekle (S):** gezgin ve sekmeden sohbete bırakılan dosya @-anması olarak eklenir. *Risk düşük.*
 

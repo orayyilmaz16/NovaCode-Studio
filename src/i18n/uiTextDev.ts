@@ -621,6 +621,21 @@ export const DEV_TEXT = {
   cvBranches: {
     tr: "alınmayan dal", en: "branches not taken", de: "nicht genommene Zweige", ru: "непройденные ветви", ar: "فروع لم تُنفَّذ", es: "ramas no tomadas", fr: "branches non prises", az: "keçilməyən budaqlar",
   },
+  tlSrcAll: {
+    tr: "Tümü", en: "All", de: "Alle", ru: "Все", ar: "الكل", es: "Todos", fr: "Tous", az: "Hamısı",
+  },
+  tlSrcUser: {
+    tr: "Kullanıcı", en: "You", de: "Du", ru: "Вы", ar: "أنت", es: "Tú", fr: "Vous", az: "Siz",
+  },
+  tlSrcAgent: {
+    tr: "Ajan", en: "Agent", de: "Agent", ru: "Агент", ar: "الوكيل", es: "Agente", fr: "Agent", az: "Agent",
+  },
+  tlSrcDelete: {
+    tr: "Silme", en: "Deletion", de: "Löschen", ru: "Удаление", ar: "حذف", es: "Eliminación", fr: "Suppression", az: "Silmə",
+  },
+  tlSrcNote: {
+    tr: "Etiket, bu sürümün yerine geçen değişikliği kimin yaptığını gösterir. Eski sürümler 'Kullanıcı' görünür.", en: "The label shows who made the change that replaced this version. Older versions show as 'You'.", de: "Das Label zeigt, wer die Änderung gemacht hat, die diese Version ersetzt hat. Ältere Versionen erscheinen als 'Du'.", ru: "Метка показывает, кто внёс изменение, заменившее эту версию. Старые версии помечены как «Вы».", ar: "تُظهر التسمية من أجرى التغيير الذي حلّ محل هذه النسخة. تظهر النسخ القديمة باسم «أنت».", es: "La etiqueta muestra quién hizo el cambio que sustituyó esta versión. Las versiones antiguas aparecen como 'Tú'.", fr: "L’étiquette indique qui a fait la modification qui a remplacé cette version. Les anciennes versions apparaissent comme « Vous ».", az: "Etiket bu versiyanı əvəz edən dəyişikliyi kimin etdiyini göstərir. Köhnə versiyalar 'Siz' kimi görünür.",
+  },
 } satisfies Record<string, Dict>;
 
 export type DevTextKey = keyof typeof DEV_TEXT;

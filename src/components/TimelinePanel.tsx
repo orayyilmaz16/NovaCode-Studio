@@ -6,7 +6,9 @@ import { languageFromName } from '../services/lang';
 import { useFocusTrap } from '../services/useFocusTrap';
 import { useConfirm } from './ConfirmDialog';
 
-interface Version { id: string; time: number; size: number }
+interface Version { id: string; time: number; size: number; source?: 'user' | 'agent' | 'delete' }
+type SrcFilter = 'all' | 'user' | 'agent';
+const SRC_KEY = { user: 'tlSrcUser', agent: 'tlSrcAgent', delete: 'tlSrcDelete' } as const;
 interface DeletedFile { path: string; versions: number; last: number }
 
 interface Props {
@@ -35,6 +37,8 @@ export const TimelinePanel: React.FC<Props> = ({ filePath, enabled, getCurrent, 
   const [versions, setVersions] = useState<Version[]>([]);
   const [deleted, setDeleted] = useState<DeletedFile[]>([]);
   const [busy, setBusy] = useState(false);
+  const [srcFilter, setSrcFilter] = useState<SrcFilter>('all');
+  const shown = srcFilter === 'all' ? versions : versions.filter((v) => (v.source ?? 'user') === srcFilter);
   const [deletedTarget, setDeletedTarget] = useState<string | null>(null); // seçili silinmiş dosya (sürümleri listelenir)
   const target = tab === 'file' ? filePath : deletedTarget;
 
@@ -127,16 +131,25 @@ export const TimelinePanel: React.FC<Props> = ({ filePath, enabled, getCurrent, 
               )}
               {target && (tab === 'file' || deletedTarget) && (
                 versions.length === 0 ? <p className="text-[13px] text-zinc-400">{t('tlEmpty')}</p> : (
+                  <>
+                  <div className="mb-2 flex items-center gap-1" role="group" aria-label={t('tlSrcNote')}>
+                    {(['all', 'user', 'agent'] as const).map((k) => (
+                      <button key={k} aria-pressed={srcFilter === k} onClick={() => setSrcFilter(k)} className={`motion-fade px-2 h-6 rounded text-[11.5px] ${srcFilter === k ? 'bg-zinc-800 text-zinc-100' : 'text-zinc-400 hover:text-zinc-200'}`}>{k === 'all' ? t('tlSrcAll') : t(SRC_KEY[k])}</button>
+                    ))}
+                  </div>
                   <ul>
-                    {versions.map((v) => (
+                    {shown.map((v) => (
                       <li key={v.id} className="flex items-center gap-2 rounded px-2 py-1.5 hover:bg-zinc-800/50">
                         <span className="flex-1 text-[13px]">{fmtTime(v.time)}</span>
+                        <span className="shrink-0 text-[11px] text-zinc-400" title={t('tlSrcNote')}>{t(SRC_KEY[v.source ?? 'user'])}</span>
                         <span className="shrink-0 text-[11px] text-zinc-500">{fmtSize(v.size)}</span>
                         <button className="btn-ghost" onClick={() => void compare(v)}>{t('tlCompare')}</button>
                         <button className="btn-ghost" disabled={busy} onClick={() => void restore(v)}>{t('tlRestore')}</button>
                       </li>
                     ))}
                   </ul>
+                  <p className="mt-2 text-[11px] text-zinc-500">{t('tlSrcNote')}</p>
+                  </>
                 )
               )}
             </div>
