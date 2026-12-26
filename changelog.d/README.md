@@ -23,11 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261226-124843-kasa-notlari-bolundu-2-c9cf|docs · Kasa notları bölündü (2)]] → [[monitoring]] · [[obsidian]] · [[docs/brain/actions/ai-assistant|ai-assistant]]
-- [[20261226-123949-ajan-degerlendirme-d948|feat · Ajan değerlendirmeleri]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[testing]]
-- [[20261226-123151-ajan-degisiklik-inceleme-922b|feat · Ajanın değişikliklerini incele]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[git-github]] · [[terminal]]
-- [[20261226-122117-sembol-baglami-e82c|feat · Sembol bağlamı (@refs)]] → [[brain-maintenance]] · [[search-palette]]
-- [[20261226-094312-referans-kitaplik-627b|feat · Referans kitaplık]] → [[doc-sync]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
