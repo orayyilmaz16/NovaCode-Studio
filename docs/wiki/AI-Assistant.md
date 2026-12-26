@@ -239,3 +239,6 @@ A local extension can add tools for the agent if its `extension.json` asks for t
 
 ## Checkpoints: undo an agent step
 When the agent has written files, a "Checkpoints" link appears under its message. Pick a step and "Go back to before this step": you see which files come back, which created ones are deleted, and files **you** changed after the agent are flagged and left unselected. Restoring asks for confirmation and saves the current version to local history first, so it can be undone too. Checkpoints live in memory only (gone when the app closes) and do not track files changed by commands the agent ran.
+
+## Refactoring recipes
+In the Search panel's Replace area, the **Recipes** list fills the search and replace fields from a recipe (built in, or your own JSON files in `.nova/recipes/`). Nothing is applied by the recipe itself: "Replace all" shows the usual line-by-line preview and you choose the lines. Recipes with a `prompt` (for example `var` → `const/let`, callback → async/await) are handed to the agent only when you pick them, and the agent asks for your approval on every file change. Example file: `{ "name": "Remove console.log", "search": { "query": "console\\.log\\(.*\\);?", "replacement": "", "regex": true, "include": "src/**/*.js" } }`.

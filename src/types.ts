@@ -546,6 +546,7 @@ export interface ElectronBridge {
     smart: (opts: { terms: string[]; caseSensitive?: boolean; include?: string; exclude?: string; id?: string }) => Promise<SmartSearchResult>;
     cancel: (id: string) => Promise<{ success: boolean }>;
     replace: (opts: ReplaceOpts) => Promise<ReplaceResult>;
+    recipes?: () => Promise<{ recipes: { id: string; source: 'builtin' | 'file'; kind: 'search' | 'prompt'; name?: string; description?: string; search?: { query: string; replacement: string; regex: boolean; caseSensitive: boolean; wholeWord: boolean; include: string; exclude: string }; prompt?: string }[]; errors: number }>;
   };
   analytics: {
     status: () => Promise<{ configured: boolean; enabled: boolean; asked: boolean }>;

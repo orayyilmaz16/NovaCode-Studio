@@ -239,3 +239,6 @@ Yerel bir eklenti, `extension.json` içinde `agent.tool` iznini isteyip araçlar
 
 ## Kontrol noktaları: ajan adımını geri al
 Ajan dosya yazdıysa mesajının altında "Kontrol noktaları" bağlantısı çıkar. Bir adım seçip "Bu adımdan öncesine dön"dersen hangi dosyaların geri geleceğini, ajanın oluşturduklarının silineceğini görürsün; ajandan sonra **senin** değiştirdiğin dosyalar işaretlenir ve seçili gelmez. Geri yükleme onay ister ve şimdiki hâli önce yerel geçmişe alır, yani o da geri alınabilir. Kontrol noktaları yalnız bellekte durur (uygulama kapanınca silinir) ve ajanın çalıştırdığı komutların değiştirdiği dosyaları izlemez.
+
+## Yeniden düzenleme tarifleri
+Arama panelinin Değiştir alanındaki **Tarifler** listesi, arama ve değiştirme alanlarını bir tarife göre doldurur (yerleşik ya da `.nova/recipes/` içindeki kendi JSON dosyaların). Tarifin kendisi hiçbir şey uygulamaz: "Tümünü değiştir" her zamanki satır satır önizlemeyi açar ve satırları sen seçersin. `prompt` içeren tarifler (ör. `var` → `const/let`, callback → async/await) yalnız seçersen ajana gider ve ajan her dosya değişikliği için onayını ister. Örnek dosya: `{ "name": "console.log sil", "search": { "query": "console\\.log\\(.*\\);?", "replacement": "", "regex": true, "include": "src/**/*.js" } }`.

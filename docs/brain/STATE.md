@@ -78,7 +78,7 @@
 | Dosya | Satır |
 |---|---|
 | `electron-main.cjs` | 554 |
-| `electron-preload.cjs` | 559 |
+| `electron-preload.cjs` | 560 |
 | `electron/ai/agent-flow.cjs` | 84 |
 | `electron/ai/agent-guard.cjs` | 172 |
 | `electron/ai/ai-commit.cjs` | 287 |
@@ -161,9 +161,10 @@
 | `electron/workspace/history.cjs` | 190 |
 | `electron/workspace/json-index.cjs` | 277 |
 | `electron/workspace/preview.cjs` | 78 |
+| `electron/workspace/recipes.cjs` | 63 |
 | `electron/workspace/search-glob.cjs` | 87 |
 | `electron/workspace/search-rules.cjs` | 7 |
-| `electron/workspace/search.cjs` | 429 |
+| `electron/workspace/search.cjs` | 431 |
 | `electron/workspace/snippets.cjs` | 106 |
 | `electron/workspace/sqlite.cjs` | 232 |
 | `electron/workspace/template-pack.cjs` | 76 |
@@ -179,7 +180,7 @@
 |---|---|
 | `src/App.tsx` | 2006 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 1101 |
+| `src/types.ts` | 1102 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -315,6 +316,7 @@
 | `src/components/PromptParamForm.tsx` | 71 |
 | `src/components/PtyView.tsx` | 333 |
 | `src/components/RailSection.tsx` | 51 |
+| `src/components/RecipePicker.tsx` | 37 |
 | `src/components/RemoteDialog.tsx` | 323 |
 | `src/components/RemoteMenu.tsx` | 164 |
 | `src/components/RemoteReconnect.tsx` | 208 |
@@ -322,7 +324,7 @@
 | `src/components/ResizableBody.tsx` | 139 |
 | `src/components/ResizeHandle.tsx` | 108 |
 | `src/components/SaveAsTemplate.tsx` | 76 |
-| `src/components/SearchPanel.tsx` | 744 |
+| `src/components/SearchPanel.tsx` | 746 |
 | `src/components/SettingsPage.tsx` | 1180 |
 | `src/components/SftpTransfers.tsx` | 128 |
 | `src/components/ShortcutSheet.tsx` | 62 |
@@ -630,7 +632,7 @@
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 1266 |
 | `src/i18n/uiTextAiChat.ts` | 257 |
-| `src/i18n/uiTextAiPreview.ts` | 482 |
+| `src/i18n/uiTextAiPreview.ts` | 509 |
 | `src/i18n/uiTextAiTools.ts` | 106 |
 | `src/i18n/uiTextCollabInvite.ts` | 35 |
 | `src/i18n/uiTextComp.ts` | 395 |
@@ -970,6 +972,7 @@
 | `scripts/tests/recent-commands.test.cjs` | 31 |
 | `scripts/tests/recent-files.test.cjs` | 37 |
 | `scripts/tests/recent-forget.test.cjs` | 64 |
+| `scripts/tests/recipes.test.cjs` | 55 |
 | `scripts/tests/release-beta.test.cjs` | 157 |
 | `scripts/tests/release-draft.test.cjs` | 36 |
 | `scripts/tests/release-verify.test.cjs` | 18 |
@@ -1099,7 +1102,7 @@
 | ports | `ports:kill`, `ports:list` |
 | preview | `preview:drop`, `preview:put` |
 | pty | `pty:available`, `pty:profiles`, `pty:resize`, `pty:saveText`, `pty:start`, `pty:stop`, `pty:write` |
-| search | `search:cancel`, `search:files`, `search:replace`, `search:smart`, `search:text` |
+| search | `search:cancel`, `search:files`, `search:recipes`, `search:replace`, `search:smart`, `search:text` |
 | secrets | `secrets:get`, `secrets:has`, `secrets:set` |
 | snippets | `snippets:load`, `snippets:read`, `snippets:save` |
 | sql | `sql:exportCsv`, `sql:query`, `sql:tables` |
@@ -1399,6 +1402,7 @@
 | [[ai-sohbet-arama-sablon]] | `docs/brain/details/ai-sohbet-arama-sablon.md` | Sohbette arama (Ctrl+F), parametreli şablon, iletiden şablon ve şablonu .nova/commands'a yazma ayrıntıları |
 | [[ai-sohbet-ozellikleri]] | `docs/brain/details/ai-sohbet-ozellikleri.md` | Sohbet özellikleri ayrıntıları: dışa/içe aktarma, düşünme izi, sesli okuma, yer imleri, dallar, özet, bağlam seçici, proje hafızası (ai-ajan-akis notundan taşındı) |
 | [[ajan-eval-kosucusu]] | `docs/brain/details/ajan-eval-kosucusu.md` | Ajan değerlendirme (eval) koşucusu: .nova/evals tanımları, doğrulama kontrolleri, güvenlik sınırları (G76) |
+| [[arama-tarifleri]] | `docs/brain/details/arama-tarifleri.md` | Toplu yeniden düzenleme tarifleri (G35): .nova/recipes, yerleşik tarifler, arama paneli önizleme akışı, ajana devir, güvenlik |
 | [[ci-cd-gecmis]] | `docs/brain/details/ci-cd-gecmis.md` | CI/CD aksiyonunun tarihli geçmişi: denetim düzeltmeleri, PR #66 incelemesi, masaüstü derleme güvenilirliği |
 | [[cpu-profil]] | `docs/brain/details/cpu-profil.md` | CPU profil yorumlayıcı: .cpuprofile dosyasından en pahalı işlevler ve kural tabanlı öneriler (7. iş yükü G53) |
 | [[editor-nav-4-tur]] | `docs/brain/details/editor-nav-4-tur.md` | Editör + gezgin dördüncü tur (24.12.2026): değişen dosya gezintisi, sekme grubu kapsamı, süzgeç dışlama, son değişenler, kısayollar, snippet uyarısı, büyük dosya görünümü |

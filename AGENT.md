@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 26.12.2026: 7. iş yükü G35 (kısmi): tarifler (recipes.cjs, RecipePicker, search:recipes); tarif yalnız alan doldurur, uygulama mevcut önizlemede. Açık: satır bazlı (çok satırlı/AST yok); ajan tarifi toplu değişiklik setini kendisi üretmez, sohbete gider; gerçek ajanla elle denenmedi. <!-- alan: search-palette -->
 - 26.12.2026: 7. iş yükü G2 (kısmi): ajan kontrol noktaları (checkpoints.cjs, CheckpointBar, ai:cpList/cpPlan/cpApply); bellekte, onaylı, kullanıcı değişikliği korumalı. Açık: kalıcı değil; run_command dosya etkileri izlenmiyor; git durumu geri alınmaz; gerçek ajanla elle denenmedi. <!-- alan: agent-board -->
 - 26.12.2026: 7. iş yükü G61 (kısmi): eklenti ajan araçları (agent.tool izni, nova.agent.registerTool, ext-agent-tools.cjs, ai:extToolsSet/extToolResult/extToolCall); her çağrıda onay, düz metin. Açık: şema/yetki katmanı yok (yalnız metin); nova-ext init şablonu yok; gerçek eklentiyle uçtan uca elle denenmedi. <!-- alan: extensions -->
 - 26.12.2026: G60 düzeltmesi: search_text sorgusu MCP tarafında kaçışlanıp motora verilir (CodeQL js/regex-injection, PR #765 sonrası). Açık: yok. <!-- alan: mcp -->
@@ -165,5 +166,4 @@ Kurallar:
 - 26.12.2026: 7. iş yükü dilim 58: kasa bakımı (kod değişmedi). ai-ajan-akis ve is-yuku-7-tur bölündü; 6./8./12. bölüm durumları artık is-yuku-7-tur-sohbet-git-olcum notunda işaretlenir. <!-- alan: ai-assistant -->
 - 26.12.2026: 7. iş yükü dilim 57: G76 ajan eval koşucusu (kısmi). Yeni IPC ai:evalList/evalCheck. Açık: ajan turunu kendiliğinden başlatıp beklemez; çoklu model tablo/geçmiş yok; kontrol türleri sınırlı; gerçek ajanla elle denenmedi. <!-- alan: agent-board -->
 - 26.12.2026: 7. iş yükü dilim 56: G28 gözden geçiren ajan (kısmi): ajanın dokunduğu dosyalarla sınırlı inceleme. Açık: ayrı gözden geçiren yönerge/model seçimi yok; kendiliğinden başlamaz; yalnız çalışma ağacı. <!-- alan: git-github -->
-- 26.12.2026: 7. iş yükü dilim 55: G19 sembol bağlamı @refs (kısmi). Açık: çağırdıkları (callees) yok; metin tabanlı (LSP doğruluğu yok); ad çakışmasında ayrım yok. <!-- alan: search-palette -->
 <!-- durum:end -->

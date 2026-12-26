@@ -237,6 +237,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron/workspace/recipes.cjs",
+   "n": 2,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron/workspace/sqlite.cjs",
    "n": 1,
    "sev": "düşük"
