@@ -6,6 +6,62 @@
 
 ### en
 
+## 1.41.0 - 26.12.2026
+<!-- level: minor -->
+### Türkçe
+#### Yeni özellikler
+- **CPU profil yorumlayıcı:** .cpuprofile dosyasında en pahalı işlevler, dosya/satır ve sade ipuçları; salt okunur, cihazda kalır.
+- **Uzun sohbet özeti:** bağlam bütçesi aşılınca atılan eski iletiler yerel modelle özetlenir (ayar, kapalı varsayılan); özet sohbette görünür ve düzenlenir.
+- **Satırın geçmişi:** sağ tık ile 'bu satırı kim, neden değiştirdi?'; blame, commit iletisi ve farktan yerel model açıklar.
+- **Kapsam boşluğu avcısı:** Test sekmesi lcov/istanbul raporundan kapsanmayan satır ve dalları listeler; 'Test öner' ajanı tam o satırlar için başlatır.
+- **Akıllı bağlam seçici:** soru yazarken içe aktarılan, adı eşleşen ve son açılan dosyalar çip olarak önerilir; basınca @dosya eklenir, otomatik ekleme yok.
+- **Hafıza katmanları:** genel hafıza (~/.nova/NOVA.md) ve klasör hafızaları (alt klasörde NOVA.md/AGENTS.md, ajan o klasörde çalışırken yüklenir); bağlam satırı sayıları gösterir.
+- **Çalışma alanında sembol ara:** Ctrl+T (ya da paletten #) ile tüm dosyalarda sınıf/işlev/tür tanımını ada göre bul, satırda aç.
+- **MCP aracını ajana kapat:** MCP ayrıntısında her aracı tek tıkla ajandan gizle; kapalı araç çağrılsa da çalışmaz.
+- **Paletten yapay zekâ komutları:** satır içi düzenle, açıkla, basitleştir, performans/güvenlik, belge yorumu ve yorumdan kod artık komut paletinde ('Yapay zekâ: …').
+- **Geçmişte değişikliği kim yaptı:** zaman çizelgesinde sürümler Kullanıcı/Ajan/Silme diye etiketlenir ve süzülür; ajan düzenlemeleri artık yerel geçmişe de alınır (geri yüklenebilir).
+- **Klavyeyle onay ve ekran okuyucu:** Alt+Y onayla, Alt+N reddet (riskli eylemler hariç); akan yanıt okutulmaz, yalnız 'onay bekliyor' ve 'yanıt tamamlandı' duyurulur.
+- **Açıklama ve özet için ayrı model:** Ayarlar'dan kod açıklama, hata analizi ve sohbet özeti için küçük bir yerel model seç; boşsa otomatik.
+- **Adlandırılmış düzenler:** komut paletinden Odak, İnceleme ve Hata ayıklama düzenlerine geç; mevcut panel düzenini kaydedip sonra geri çağır.
+- **.env değerleri maskeli:** .env dosyalarında değerler gri çubukla kapanır (ekran paylaşımı için); palette 'göster/gizle' ile oturumluk açılır.
+- **Yapay zekâ ile kod inceleme:** Git panelinde değişikliklerin satır yorumlarını (hata/stil/güvenlik) yerel modelle al; yorumu tek tıkla düzeltme görevine çevir.
+- **Çakışmada yapay zekâ önerisi:** çakışma çözücüde her blok için iki tarafın amacı özetlenir ve Bizimki/Onlarınki/İkisi önerilir; sen seçip onaylarsın.
+- **Commit bölme önerisi:** çok dosyalı değişikliği mantıksal commit gruplarına ayırmayı yerel modelden iste; grubu tek tıkla sahnele ve mesajını doldur (yalnız yollar gider).
+- **Önerilen yerel modeller:** Ollama yöneticisinde modeller rolü, boyutu ve belleğine uygunluğuyla listelenir; seçince adı kutuya yazılır, indirme yine onayla başlar.
+- **Model karşılaştırma:** aynı soruyu iki kurulu yerel modele sor, yanıtları yan yana ve satır benzerliğiyle gör (Ayarlar > Yapay zekâ).
+- **Ajan panosu görünümü:** Ajanlar penceresinde Liste/Pano geçişi; çalıştırmalar Sürüyor, İnceleme ve Bitti sütunlarında görünür.
+- **Oturumdan ders çıkarma:** hatalı ajan/sohbet oturumundan yerel modelle kısa dersler çıkarılır; düzenleyip onaylarsan proje hafızasına (NOVA.md) eklenir.
+
+#### Belgeler
+- **Kasa notları bölündü:** git-github ve terminal aksiyon notları ayrıntı notlarına taşındı; kasa sağlığı iyileşti.
+
+### English
+#### New features
+- **CPU profile viewer:** a .cpuprofile file shows the most expensive functions with file/line and plain hints; read-only, stays on device.
+- **Long chat summary:** when the context budget is exceeded, trimmed older messages are summarized by the local model (setting, off by default); the summary is visible and editable.
+- **Line history:** right-click 'who changed this line, and why?'; the local model explains it from blame, the commit message and the diff.
+- **Coverage gap hunter:** the Test tab lists uncovered lines and branches from an lcov/istanbul report; 'Suggest tests' starts the agent on exactly those lines.
+- **Smart context picker:** while you type, imported, name-matching and recently opened files are suggested as chips; click adds @file, nothing is added automatically.
+- **Memory layers:** global memory (~/.nova/NOVA.md) and folder memories (NOVA.md/AGENTS.md in a subfolder, loaded when the agent works there); the context line shows the counts.
+- **Go to symbol in workspace:** Ctrl+T (or # in the palette) finds class/function/type definitions by name across all files and opens them at the line.
+- **Block an MCP tool for the agent:** hide any tool from the agent in MCP details; a blocked tool will not run even if called.
+- **AI commands in the palette:** inline edit, explain, simplify, performance/security, doc comment and code-from-comment are now in the command palette ('AI: …').
+- **Who made the change:** Timeline versions are labelled You/Agent/Deletion and filterable; agent edits are now also saved to local history (restorable).
+- **Keyboard approval and screen reader:** Alt+Y approve, Alt+N deny (risky actions excluded); streaming text is not read, only 'approval needed' and 'response finished' are announced.
+- **Separate model for explanations and summaries:** pick a small local model in Settings for code explanations, error analysis and chat summaries; automatic when empty.
+- **Named layouts:** switch to Focus, Review and Debugging layouts from the command palette; save your current panel layout and recall it later.
+- **Masked .env values:** values in .env files are covered by a grey bar (for screen sharing); reveal per session from the palette.
+- **AI code review:** get line comments (bug/style/security) on your changes from the local model in the Git panel; turn a comment into a fix task in one click.
+- **AI hint for merge conflicts:** the conflict resolver summarises each side's intent per block and suggests Ours/Theirs/Both; you select and confirm.
+- **Commit split suggestion:** ask the local model to group a many-file change into logical commits; stage a group in one click and fill its message (only paths are sent).
+- **Recommended local models:** the Ollama manager lists models with their role, size and memory fit; selecting fills the name box and the download still needs your confirmation.
+- **Model comparison:** ask the same question to two installed local models and see answers side by side with a line-similarity summary (Settings > AI).
+- **Agent board view:** List/Board switch in the Agents window; runs appear in In progress, Review and Done columns.
+- **Lessons from a session:** the local model drafts short lessons from a failed agent/chat session; edit and confirm to append them to project memory (NOVA.md).
+
+#### Documentation
+- **Vault notes split:** the git-github and terminal action notes were split into detail notes, improving vault health.
+
 ## 1.40.0 - 25.12.2026
 <!-- level: minor -->
 ### Türkçe
