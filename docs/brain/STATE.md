@@ -363,7 +363,7 @@
 | `src/services/analytics.ts` | 72 |
 | `src/services/announcer.ts` | 55 |
 | `src/services/appHelpers.ts` | 39 |
-| `src/services/appMenus.ts` | 244 |
+| `src/services/appMenus.ts` | 254 |
 | `src/services/blame.ts` | 9 |
 | `src/services/bookmarkEditor.ts` | 42 |
 | `src/services/bookmarks.ts` | 81 |
@@ -479,6 +479,7 @@
 | `src/services/mdExport.ts` | 64 |
 | `src/services/mdOutline.ts` | 109 |
 | `src/services/monacoShim.ts` | 28 |
+| `src/services/namedLayouts.ts` | 78 |
 | `src/services/newProject.ts` | 3 |
 | `src/services/notebook.ts` | 173 |
 | `src/services/ollamaModels.ts` | 29 |
@@ -577,7 +578,7 @@
 | `src/services/useHabits.ts` | 5 |
 | `src/services/usePanelActions.ts` | 81 |
 | `src/services/usePanelSizes.ts` | 25 |
-| `src/services/usePanelState.ts` | 23 |
+| `src/services/usePanelState.ts` | 53 |
 | `src/services/useResizableWidth.ts` | 94 |
 | `src/services/useRowWindow.ts` | 67 |
 | `src/services/useSaveFile.ts` | 132 |
@@ -628,7 +629,7 @@
 | `src/i18n/uiTextGitLines.ts` | 27 |
 | `src/i18n/uiTextGitLocal.ts` | 81 |
 | `src/i18n/uiTextHabits.ts` | 234 |
-| `src/i18n/uiTextHelp.ts` | 153 |
+| `src/i18n/uiTextHelp.ts` | 183 |
 | `src/i18n/uiTextMcp.ts` | 408 |
 | `src/i18n/uiTextMcpDetail.ts` | 112 |
 | `src/i18n/uiTextMcpDx.ts` | 58 |
@@ -894,6 +895,7 @@
 | `scripts/tests/md-export.test.cjs` | 32 |
 | `scripts/tests/md-outline.test.cjs` | 93 |
 | `scripts/tests/model-route.test.cjs` | 38 |
+| `scripts/tests/named-layouts.test.cjs` | 46 |
 | `scripts/tests/netguard.test.cjs` | 91 |
 | `scripts/tests/not-dogrula.test.cjs` | 50 |
 | `scripts/tests/notebook.test.cjs` | 135 |

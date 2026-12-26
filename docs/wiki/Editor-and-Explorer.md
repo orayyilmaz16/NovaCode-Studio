@@ -162,3 +162,6 @@ Type `>` then "AI" in the command palette to run the editor's AI actions (inline
 
 ## Who changed it (Timeline)
 In the Timeline each version shows who replaced it: You, Agent or Deletion. Filter by All / You / Agent. Agent edits are now saved to local history too, so you can restore a file after an agent changed it. Older versions show as 'You'.
+
+## Named layouts
+In the command palette type `>` then "Layout": Focus (everything closed), Review (Git sidebar), Debugging (debug sidebar + terminal), or "Save current layout" to keep your own. Saved layouts appear in the same list and can be deleted there. Only panel visibility is saved, not open tabs or panel widths.

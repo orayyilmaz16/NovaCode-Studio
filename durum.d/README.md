@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261226-073223-is-yuku-7-dilim-44-8c3c|26.12.2026 · is-yuku-7-dilim-44]] → [[ui-design]]
 - [[20261226-071947-is-yuku-7-dilim-43-e418|26.12.2026 · is-yuku-7-dilim-43]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261226-071234-is-yuku-7-dilim-42-4c87|26.12.2026 · is-yuku-7-dilim-42]] → [[docs/brain/actions/shortcuts|shortcuts]]
 - [[20261226-070501-is-yuku-7-dilim-41-4414|26.12.2026 · is-yuku-7-dilim-41]] → [[text-buffer]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261224-090111-goruntuleyici-5-tur-1050|24.12.2026 · goruntuleyici-5-tur]] → [[data-viewers]]
 - [[20261224-085442-eklenti-api-ikinci-tur-b14f|24.12.2026 · eklenti-api-ikinci-tur]] → [[extensions]]
 - [[20261224-083755-eklenti-imza-8d50|24.12.2026 · eklenti-imza]] → [[extensions]]
-- [[20261224-062235-a11y-audit-e2e-44b3|24.12.2026 · a11y-audit-e2e]] → [[qa-automation]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
