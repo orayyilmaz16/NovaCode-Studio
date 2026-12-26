@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.42.0 | 26.12.2026 | minor | 4 new, 1 improved: Reference library | [v1.42.0](../../release-notes/v1.42.0.md) |
 | v1.41.0 | 26.12.2026 | minor | 21 new: CPU profile viewer | [v1.41.0](../../release-notes/v1.41.0.md) |
 | v1.40.0 | 25.12.2026 | minor | 34 new, 4 improved: Pull request panel | [v1.40.0](../../release-notes/v1.40.0.md) |
 | v1.39.0 | 25.12.2026 | minor | 8 new, 1 improved: Theme editor | [v1.39.0](../../release-notes/v1.39.0.md) |
