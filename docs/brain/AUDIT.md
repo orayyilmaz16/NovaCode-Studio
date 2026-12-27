@@ -115,7 +115,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - **Kasa sağlık skoru: 90/100** (ceza: yaklaşan boyut −10)
 - Kabul listesi inceleyeni: kurucu 16
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
-- Yaklaşan (≥ 16 KB): [[actions/agent-board|agent-board]] 17 KB, [[actions/ai-assistant|ai-assistant]] 19 KB, [[actions/audit|audit]] 16 KB, [[actions/data-viewers|data-viewers]] 19 KB, [[actions/editor-tools|editor-tools]] 19 KB, [[actions/extensions|extensions]] 19 KB, [[actions/performance|performance]] 16 KB, [[actions/qa-automation|qa-automation]] 17 KB, [[actions/search-palette|search-palette]] 16 KB, [[actions/ui-design|ui-design]] 18 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 19 KB
+- Yaklaşan (≥ 16 KB): [[actions/agent-board|agent-board]] 17 KB, [[actions/ai-assistant|ai-assistant]] 19 KB, [[actions/audit|audit]] 16 KB, [[actions/data-viewers|data-viewers]] 19 KB, [[actions/editor-tools|editor-tools]] 19 KB, [[actions/extensions|extensions]] 19 KB, [[actions/performance|performance]] 16 KB, [[actions/qa-automation|qa-automation]] 18 KB, [[actions/search-palette|search-palette]] 16 KB, [[actions/ui-design|ui-design]] 18 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 19 KB
 - Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok

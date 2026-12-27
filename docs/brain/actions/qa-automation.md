@@ -90,7 +90,7 @@ CSV (gerçek fareyle hücre seçme/kopyalama, süzme, dosyaya aktarma: görünen
 - **Denetleyen testler:** `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs`
 - **İzlediği kod:** `scripts/e2e-live.cjs`, `scripts/a11y-audit.cjs`, `scripts/lib/a11y-rules.cjs`, `scripts/triage.mjs`, `electron/app/crashlog.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[autopilot]] (test ×1) · [[monitoring]] (test ×1)
-- **Açık işler:** [[20261227-064623-is-yuku-7-dilim-85b-57d6|27.12.2026 · is-yuku-7-dilim-85b]]: render-bench yerelde main'de de tavanı aşıyor (ortam farkı, CI'da denetlenir). · [[20261226-130446-bakim-bagimlilik-dal-8b14|26.12.2026 · bakim-bagimlilik-dal]]: @lydell/node-pty 1.2.0 yalnız beta (güncellenmedi).
+- **Açık işler:** [[20261227-082701-is-yuku-7-dilim-89-f82b|27.12.2026 · is-yuku-7-dilim-89]]: ajan penceresinin (ayrı BrowserWindow) arayüzü elle/DOM ile gezilmedi; model komutu bozar… · [[20261227-064623-is-yuku-7-dilim-85b-57d6|27.12.2026 · is-yuku-7-dilim-85b]]: render-bench yerelde main'de de tavanı aşıyor (ortam farkı, CI'da denetlenir). · [[20261226-130446-bakim-bagimlilik-dal-8b14|26.12.2026 · bakim-bagimlilik-dal]]: @lydell/node-pty 1.2.0 yalnız beta (güncellenmedi).
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Otomatik arayüz duman testi (smoke ui)|06.12.2026 — Otomatik arayüz duman testi (smoke:ui)]]
 - **Son sürümler (tahmini):** [[v1.19.2]]
 - **Harita:** [[MAP]]
@@ -102,3 +102,5 @@ CSV (gerçek fareyle hücre seçme/kopyalama, süzme, dosyaya aktarma: görünen
 
 ## e2e-live notu (27.12.2026)
 `e2e-live.cjs`: `realClick` fare hareketinden sonra 150 ms bekler (hover ile açılan eylem düğmeleri) ve `click` öğeyi tıklamadan önce `scrollIntoView` ile görünür alana getirir. **Kök neden (27.12.2026):** "Dal karşılaştır" bölümündeki 10 denetim, Git paneli listesi kaydırılmış olduğu için düğme kırpılmışken tıklandığından (nokta GitHub hesap kartına düşüyordu) başarısızdı; ürün hatası değil, test eksiğiydi (#798 öncesinde de vardı). Tam e2e 317/317, `E2E_ONLY=git` 59/59.
+
+**Gerçek modelle ajan e2e (27.12.2026):** `E2E_ONLY=agentreal node scripts/e2e-live.cjs` gerçek Electron'da ana süreçteki ajan döngüsünü (`ai:run`, gerçek onay IPC'si) yerel `qwen2.5-coder:7b` ile sınar (Ollama ve model yoksa atlanır; `E2E_MODEL` ile değişir; varsayılan paketin parçası DEĞİL, çünkü model çıktısı deterministik değil ve yavaş). Sözleşme denetlenir, model kalitesi değil: komut onay ister, dosya etkisi kontrol noktasında listelenir ve geri alma depoyu komut öncesi temiz duruma döndürür, reddedilen komut dosyayı değiştirmez, `debug_inspect` onay ister ve depoyu değiştirmez. Ajan kipi çalışma klasörü ister: harness klasörü `openRecentFolder` ile açar (açılmazsa model araçsız düz sohbet eder). Komut istemde birebir verilir; model iki denemede de yapamazsa komut denetimleri atlanır (bilgi satırı). Ajan **penceresinin** (ayrı BrowserWindow) DOM'u bu bölümde gezilmez.
