@@ -48,6 +48,15 @@ Kasa tamamen yereldir; ağa gidilmez. Belgelerde kişisel veri, anahtar, token y
 ## Ayrıntılar (22.12.2026)
 Tuvaller (TEST, IPC, RAPOR), Kasa.base ve PANO, rapor merkezi, sağlık skoru, özellik şeması, grafik tohumu, canlı Obsidian denetimi ve md koruma ayrıntıları: [[details/obsidian-gorunum-ve-dogrulama|obsidian-gorunum-ve-dogrulama]]. Şablonlar, tuval gezintisi kutusu ve yeni grafik görünümleri de orada (22.12.2026).
 
+## Güncel akış: değişiklikten kasaya (27.12.2026, v1.43 hazırlığı)
+Bir iş bitince kasa şu sırayla kendiliğinden güncel kalır; elle yalnız ilk iki adım yazılır.
+1. **Aksiyon notu** (`docs/brain/actions/<alan>.md`): davranış/kural; yeni kod dosyası aksiyonun `watches:` alanına girer (watch-coverage testi), notun boyutu < 19,5 KB (büyüyenin ayrıntısı `details/`). **Karar** `DECISIONS.md` en üste (tarihli), **devir notu** `npm run durum:add` (açık iş `Açık: …` ile haritaya düşer), **sürüm notu** `npm run changelog:add` (tr+en).
+2. **Üretilenler** (`npm run brain`): `STATE`, `MAP`(+canvas'lar), `AUDIT`, `vault:*` blokları, "Açık işler" ve "İlgili kararlar" bağlantıları, wiki aynası. Denetim: `brain:check`, `obsidian:check`, `docs:check`, `docs:secrets`.
+3. **Sürüm** (`release.mjs prepare`, günlük `auto-release.yml` ya da elle *Run workflow*): `changelog.d/` parçaları → `CHANGELOG.md` + `release-notes/vX.Y.Z.md` + [[VERSIONS]] + `MAP`'in "Sürümler" satırı + `CLAUDE.md`/`AGENT.md` sürüm blokları; PR birleşince CI etiket + GitHub Release.
+4. **Haftalık bekçi** ([[obsidian-bekci]]): bayat belge, kod kayması, boyut bütçesi, wiki kayması; tek issue.
+
+Son turun (v1.43.0 adayı) kasadaki izleri: ortak düzenlemede sohbet/yorum ([[collab-invite]]), sunucu oda sınırları (`NOVA_SYNC_MAX_DOC_BYTES`, `NOVA_SYNC_MAX_COMMENTS`; [[sync-deploy]]), Python ajan hata ayıklama + koşullu/adım/ifade ([[debugging]]), `run_command` etkilerinin kontrol noktasıyla geri alınması ve döngü bekçisi ([[agent-board]], [[ai-ajan-akis]]), G32 tutarlılık denetimi ([[editor-tools]]), büyük dosya bölmeleri ve App.tsx bölmesi ([[ui-design]], [[actions/audit|audit]]). Gerçek yerel modelle (qwen2.5-coder:7b) deneme sonuçları ilgili aksiyon notlarında. Obsidian'da bunları görmek için **Graph view**'de bu notlardan birini aç → *Local graph* derinlik 2.
+
 ## Bölme ve bağ bakımı (23.12.2026)
 Aksiyon notu 14 KB'ı geçmeden tarihli bölümlerini `docs/brain/details/` altındaki ilgili ayrıntı notuna taşı (ön yazı `type: ayrinti`, `parent: <aksiyon>`); aksiyon notunda yalnız kural ve kısa özet kalır. Taşırken bir bölümün sonu bir sonraki `##` başlığı ya da `<!-- vault:links:start -->
 ## Bağlantılar (otomatik)

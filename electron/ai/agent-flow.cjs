@@ -44,6 +44,31 @@ function createToolCache(statFn) {
   };
 }
 
+// ---------- Döngü bekçisi: aynı çağrı, aynı sonuç ----------
+/**
+ * Model aynı aracı aynı girdiyle ve aynı sonuçla üst üste çağırıyorsa (gerçek qwen2.5-coder:7b denemesinde görüldü: hata mesajını okuyup aynı çağrıyı 6 kez yineledi),
+ * `limit`. çağrı ÇALIŞTIRILMAZ (onay penceresi de açılmaz); model farklı yaklaşım denemeye yönlendirilir. Dosya yazan araç/komut sonucu değiştirebileceğinden
+ * `reset()` ile sayaçlar temizlenir. Yalnız aynı imza + birebir aynı çıktı sayılır; farklı sonuç veren tekrar (ör. testin düzeldiği) sayaca girmez.
+ */
+function createLoopGuard(limit = 3) {
+  const seen = new Map(); // imza -> { out, n }
+  const sig = (tool, input) => { let j = ''; try { j = JSON.stringify(input || {}); } catch { j = '?'; } return `${tool}|${j.slice(0, 1200)}`; };
+  return {
+    check(tool, input) {
+      const e = seen.get(sig(tool, input));
+      if (!e || e.n < limit - 1) return null;
+      return `Döngü uyarısı: ${tool} aracını aynı girdiyle ${e.n} kez çağırdın ve hep aynı sonucu aldın; bu çağrı tekrar çalıştırılmadı. Sonucu dikkatle oku (hata/uyarı metni ne diyor?), girdiyi değiştir ya da farklı bir araç/yaklaşım dene; çözemiyorsan kullanıcıya sor. / Loop warning: ${tool} was called ${e.n} times with identical input and output; not re-run. Change the input or approach, or ask the user.`;
+    },
+    record(tool, input, out) {
+      const k = sig(tool, input); const e = seen.get(k);
+      if (e && e.out === out) e.n++; else seen.set(k, { out, n: 1 });
+      if (seen.size > 50) seen.delete(seen.keys().next().value);
+    },
+    reset() { seen.clear(); },
+    get size() { return seen.size; }
+  };
+}
+
 // ---------- Doğrulama komutlarını bulma (G5) ----------
 const SCRIPT_ORDER = ['typecheck', 'type-check', 'lint', 'test'];
 /**
@@ -81,4 +106,4 @@ function stepSummary(calls) {
   return calls.slice(0, 8).map((c) => `${c.name}${c.target ? ' ' + String(c.target).replace(/[\u0000-\u001f]/g, ' ').slice(0, 80) : ''}`).join('\n');
 }
 
-module.exports = { createToolCache, detectVerifyCommands, buildVerifyMessage, stepSummary, CACHEABLE };
+module.exports = { createLoopGuard, createToolCache, detectVerifyCommands, buildVerifyMessage, stepSummary, CACHEABLE };

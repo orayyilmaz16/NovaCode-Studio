@@ -80,7 +80,7 @@
 | `electron-main.cjs` | 557 |
 | `electron-preload.cjs` | 582 |
 | `electron/ai/agent-container.cjs` | 79 |
-| `electron/ai/agent-flow.cjs` | 84 |
+| `electron/ai/agent-flow.cjs` | 109 |
 | `electron/ai/agent-guard.cjs` | 182 |
 | `electron/ai/agent-worktree.cjs` | 159 |
 | `electron/ai/ai-commit.cjs` | 287 |
@@ -90,7 +90,7 @@
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
 | `electron/ai/ai-tools.cjs` | 314 |
-| `electron/ai/ai.cjs` | 969 |
+| `electron/ai/ai.cjs` | 974 |
 | `electron/ai/checkpoints.cjs` | 190 |
 | `electron/ai/cmd-effects.cjs` | 96 |
 | `electron/ai/command-file.cjs` | 127 |
@@ -793,7 +793,7 @@
 | `scripts/tests/agent-ctr-extras.test.cjs` | 42 |
 | `scripts/tests/agent-debug.test.cjs` | 81 |
 | `scripts/tests/agent-delegate.test.cjs` | 93 |
-| `scripts/tests/agent-flow.test.cjs` | 128 |
+| `scripts/tests/agent-flow.test.cjs` | 143 |
 | `scripts/tests/agent-guard.test.cjs` | 116 |
 | `scripts/tests/agent-kanban.test.cjs` | 29 |
 | `scripts/tests/agent-nonet.test.cjs` | 39 |

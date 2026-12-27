@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 27.12.2026: Ajan döngü bekçisi (aynı çağrı+aynı sonuç 3. kez çalışmaz; engel hata sayılır, mevcut tekrar izleyicisi ajanı durdurur); wiki/SECURITY/Obsidian akış notu güncellendi. Önceki raporda 'tekrar koruması var' demiştim: yalnız başarısız çağrı tekrarı korunuyordu, başarılı-ama-aynı sonuç korunmuyordu; düzeltildi. Açık: ajan penceresi arayüzünün 7B ile elle gezilmesi. <!-- alan: ai-assistant -->
 - 27.12.2026: qwen2.5-coder:7b ile gerçek ajan döngüsü denendi: debug_inspect (koşul/adım/izleme), run_command geri alma uçtan uca, G32 (4 örnekte 3 kabul, 1 hatalı satır doğrulayıcıyla reddedildi). Bulunan hata: geçersiz conditions anahtarı sessiz yok sayılıyordu → uyarı eklendi. Açık: tam arayüzlü ajan penceresi 7B ile elle denenmedi; 7B aynı hatalı çağrıyı tekrarlayabiliyor (model sınırı). <!-- alan: debugging -->
 - 27.12.2026: Python hata ayıklama: koşullu kesme noktası/N. isabet/adım (into-over-out)/güvenli ifade yürütme eklendi; run_command dosya etkileri kontrol noktasına yazılır (git geçmişi yalnız raporlanır); sync sunucusu yorum sayısı sınırı; G32 tutarlılık denetimi. Açık: ajan akışları gerçek modelle denenemedi (yerel 0.5b model araç çağrısı kuramıyor); komut etkisi izleme yalnız git deposunda; Python'da değer yazma yok (bilinçli). <!-- alan: debugging -->
 - 27.12.2026: e2e-live 'Dal karşılaştır' hatası giderildi: kök neden kaydırılmış listede kırpılmış düğmeye tıklamaydı (test eksiği); click artık scrollIntoView yapar, tam e2e 317/317. Açık: render-bench yerelde main'de de tavanı aşıyor (ortam farkı, CI'da denetlenir). <!-- alan: qa-automation -->
@@ -165,5 +166,4 @@ Kurallar:
 - 26.12.2026: F11 imleç sohbeti + satır yorumu (kurucu kararıyla; geçici veri, yurt dışı sunucuda açık rıza). Açık: sunucu istemci davranışını zorlayamaz (yorum şişirme); gerçek iki istemciyle elle denenmedi; aydınlatma metni hukuk onayı bekler. <!-- alan: collab-invite -->
 - 26.12.2026: G50 Python denetimi + G32 model genellemesi. Açık: Python'da adım/koşullu kesme noktası yok, ifade yürütme yok; model önerisi gerçek modelle elle denenmedi. <!-- alan: debugging -->
 - 26.12.2026: G2 kalıcı kontrol noktaları, G35 yapısal tarif, G18 otomatik tazeleme. Açık: run_command dosya etkileri/git durumu geri alınmaz; gerçek modelle/ajanla elle denenmedi. <!-- alan: search-palette -->
-- 26.12.2026: G4 queued, G75 yol eşlemesi, G14 katı ağ yok. Açık: yol eşlemesi yalnız kök yolu çevirir (başka bağlama yok); gerçek ajanla elle denenmedi. <!-- alan: devcontainer -->
 <!-- durum:end -->
