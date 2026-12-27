@@ -36,6 +36,7 @@ file('/home/u/proj/bin.dat', 'ab\0cd'); file('/home/u/proj/node_modules/x.js', '
 M.set('/home/u/proj/escape', { t: 'link', target: '/etc' });
 M.set('/home/u/proj/escape-file', { t: 'link', target: '/etc/passwd' });
 
+const serverOpened = [];
 const dirname = (p) => path.posix.dirname(p);
 function resolve(p, follow = true, depth = 0) {
   if (depth > 20) return null;
@@ -52,6 +53,7 @@ const attrsOf = (e) => ({ mode: e.t === 'dir' ? 0o040755 : e.t === 'link' ? 0o12
 
 function sftpServer(sftp) {
   const handles = new Map();
+  const opened = serverOpened; // OPENDIR çağrı kaydı (ağaç taraması bütçe testi)
   let n = 0;
   const newHandle = (v) => { const h = Buffer.from(String(++n).padStart(4, '0')); handles.set(h.toString(), v); return h; };
   const st = (id, code) => sftp.status(id, code);
@@ -63,7 +65,7 @@ function sftpServer(sftp) {
   const statLike = (follow) => (id, p) => { const r = resolve(p, follow); const e = r && M.get(r); return e ? sftp.attrs(id, attrsOf(e)) : st(id, STATUS_CODE.NO_SUCH_FILE); };
   sftp.on('STAT', statLike(true));
   sftp.on('LSTAT', statLike(false));
-  sftp.on('OPENDIR', (id, p) => { const r = resolve(p); const e = M.get(r); if (!e || e.t !== 'dir') return st(id, STATUS_CODE.NO_SUCH_FILE); sftp.handle(id, newHandle({ dir: r, done: false })); });
+  sftp.on('OPENDIR', (id, p) => { opened.push(p); const r = resolve(p); const e = M.get(r); if (!e || e.t !== 'dir') return st(id, STATUS_CODE.NO_SUCH_FILE); sftp.handle(id, newHandle({ dir: r, done: false })); });
   sftp.on('READDIR', (id, h) => {
     const x = handles.get(h.toString());
     if (!x || x.done) return st(id, STATUS_CODE.EOF);
@@ -182,6 +184,16 @@ const mkServer = (hostKey) => new Server({ hostKeys: [hostKey] }, (client) => {
   ok(ws.tree.find((x) => x.name === 'escape').children.length === 0, 'symlink klasörün içine inilmez');
 
   const R = (p) => `ssh://${id}${p}`;
+  // Ağaç bütçesi (1500) bitince kalan alt klasörler hiç okunmamalı (gerçek makine denemesi: C:/Windows'ta 395 gereksiz readdir, 8,9 sn → 0,6 sn)
+  dir('/home/u/proj/big');
+  for (let i = 0; i < 80; i++) { dir(`/home/u/proj/big/d${i}`); for (let j = 0; j < 30; j++) file(`/home/u/proj/big/d${i}/f${j}.txt`, 'x'); }
+  serverOpened.length = 0;
+  const bigTree = await mod.fs.readDir(R('/home/u/proj/big'));
+  const count = (n) => (Array.isArray(n) ? n : []).reduce((a, x) => a + 1 + count(x.children), 0);
+  const bigOpened = serverOpened.filter((p) => p.startsWith('/home/u/proj/big/d')).length;
+  ok(count(bigTree) <= 1500 && count(bigTree) > 1000, 'ağaç bütçesi aşılmaz: ' + count(bigTree) + ' öğe');
+  ok(bigOpened > 0 && bigOpened < 80, 'bütçe bitince kalan alt klasörler okunmaz: ' + bigOpened + '/80 klasör açıldı');
+  for (const k of [...M.keys()]) if (k.startsWith('/home/u/proj/big')) M.delete(k);
   // 7) okuma
   // Uzak arama (gerçek SSH/SFTP protokolü üstünden): eşleşir, symlink/NUL/node_modules atlanır, kökün dışına çıkmaz
   const sr = await require_fs().searchText({ query: 'merhaba' });

@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261227-161650-ssh-agac-butce-cd66|fix · Uzak klasör ağacı daha hızlı açılır]] → [[remote-ssh]] · [[search-palette]] · [[docs/brain/actions/audit|audit]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
