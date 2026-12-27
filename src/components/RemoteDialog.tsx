@@ -17,7 +17,7 @@ const tx = (k: RemoteTextKey, h = '') => t(k).replace('{h}', h);
 // Ana süreçten gelen hata kodu -> yerelleştirilmiş metin anahtarı (ham hata metni arayüze sızmaz)
 const ERR: Record<string, RemoteTextKey> = {
   'auth-failed': 'rmErrAuth', 'secret-required': 'rmErrAuth', passphrase: 'rmErrPass', 'host-not-found': 'rmErrNotFound', refused: 'rmErrRefused',
-  timeout: 'rmErrTimeout', unreachable: 'rmErrUnreachable', 'no-agent': 'rmErrAgent', 'bad-key': 'rmErrKey', 'host-key-rejected': 'rmErrReject',
+  timeout: 'rmErrTimeout', unreachable: 'rmErrUnreachable', 'no-agent': 'rmErrAgent', 'sftp-unavailable': 'rmErrSftp', 'bad-key': 'rmErrKey', 'host-key-rejected': 'rmErrReject',
   'no-ssh2': 'rmErrNoLib', 'invalid-host': 'rmErrInvalid', 'key-not-picked': 'rmErrInvalid', 'no-folder': 'rmErrFolder', 'not-a-folder': 'rmErrFolder', 'bad-path': 'rmErrFolder'
 };
 const errKey = (code?: string): RemoteTextKey => (code && ERR[code]) || 'rmErrGeneric';

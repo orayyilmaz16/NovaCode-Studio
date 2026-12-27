@@ -16,7 +16,7 @@ export const shouldReconnect = (reason: string): boolean => reason !== 'closed';
 export const reconnectMode = (auth: string | undefined): 'silent' | 'ask' => (auth === 'agent' ? 'silent' : 'ask');
 
 // Yeniden denemenin anlamsız ya da güvensiz olduğu hata kodları (kimlik/anahtar/güvenlik sorunu: bekleyince düzelmez)
-const FATAL = new Set(['host-key-changed', 'host-key-rejected', 'auth-failed', 'no-agent', 'bad-key', 'secret-required', 'passphrase', 'unknown-host', 'invalid-host', 'no-ssh2', 'too-many']);
+const FATAL = new Set(['host-key-changed', 'host-key-rejected', 'auth-failed', 'no-agent', 'sftp-unavailable', 'bad-key', 'secret-required', 'passphrase', 'unknown-host', 'invalid-host', 'no-ssh2', 'too-many']);
 export const isFatalReconnectError = (code?: string): boolean => !!code && FATAL.has(code);
 
 export type AfterAttempt = { kind: 'retry'; delay: number } | { kind: 'stop'; reason: 'fatal' | 'exhausted' };

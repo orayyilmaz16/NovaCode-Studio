@@ -107,10 +107,10 @@ function sftpServer(sftp) {
 const genHostKey = () => { for (let i = 0; i < 50; i++) { const k = utils.generateKeyPairSync('ed25519').private; if (!(utils.parseKey(k) instanceof Error)) return k; } throw new Error('geçerli anahtar üretilemedi'); };
 const hostKeyA = genHostKey();
 const mkServer = (hostKey) => new Server({ hostKeys: [hostKey] }, (client) => {
-  client.on('authentication', (ctx) => (ctx.method === 'password' && ctx.username === 'tester' && ctx.password === 'pw' ? ctx.accept() : ctx.reject(['password'])));
+  client.on('authentication', (ctx) => (ctx.method === 'password' && (ctx.username === 'tester' || ctx.username === 'nosftp') && ctx.password === 'pw' ? (client.__user = ctx.username, ctx.accept()) : ctx.reject(['password'])));
   client.on('ready', () => client.on('session', (accept) => {
     const session = accept();
-    session.on('sftp', (acc) => sftpServer(acc()));
+    session.on('sftp', (acc, rej) => (client.__user === 'nosftp' ? rej() : sftpServer(acc()))); // 'nosftp' kullanıcısı: giriş olur, SFTP alt sistemi kapalı
     session.on('pty', (acc) => acc && acc());
     session.on('window-change', (acc) => acc && acc());
     session.on('shell', (acc) => { const ch = acc(); ch.write('welcome\r\n'); ch.on('data', (d) => ch.write('echo:' + d.toString())); });
@@ -170,6 +170,10 @@ const mkServer = (hostKey) => new Server({ hostKeys: [hostKey] }, (client) => {
   const conn = await ipc('ssh:connect', id, 'pw');
   ok(conn.success && conn.home === '/home/u', 'doğru parola ile bağlanır; ana dizin: ' + conn.home);
   ok(!events.some((e) => e.type === 'hostkey'), 'bilinen parmak izi tekrar sorulmaz');
+  // Giriş tamam ama sunucuda SFTP kapalıysa genel hata değil 'sftp-unavailable' dönmeli (gerçek makine denemesi)
+  const ns = await ipc('ssh:hostSave', { name: 'SftpYok', host: '127.0.0.1', port: port, user: 'nosftp', auth: 'password', root: '/home/u/proj' });
+  const nsRes = await ipc('ssh:connect', ns.host.id, 'pw');
+  ok(!nsRes.success && nsRes.error === 'sftp-unavailable', 'SFTP kapalı sunucu sftp-unavailable döner: ' + nsRes.error);
   // Ajan ulaşılamıyorsa genel hata değil 'no-agent' dönmeli (Windows'ta boru adı sabit olduğundan yalnız Unix soketiyle sınanır)
   if (process.platform !== 'win32') {
     const keepSock = process.env.SSH_AUTH_SOCK;
