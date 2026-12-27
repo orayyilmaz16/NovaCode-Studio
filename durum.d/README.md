@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261227-161702-ssh-gercek-deneme-5015|27.12.2026 · ssh-gercek-deneme]] → [[remote-ssh]]
 - [[20261227-082701-is-yuku-7-dilim-89-f82b|27.12.2026 · is-yuku-7-dilim-89]] → [[qa-automation]]
 - [[20261227-075318-is-yuku-7-dilim-88-e7f0|27.12.2026 · is-yuku-7-dilim-88]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261227-073754-is-yuku-7-dilim-87-f04e|27.12.2026 · is-yuku-7-dilim-87]] → [[debugging]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261226-145047-is-yuku-7-dilim-64-b7ab|26.12.2026 · is-yuku-7-dilim-64]] → [[search-palette]]
 - [[20261226-142557-is-yuku-7-dilim-63-d9df|26.12.2026 · is-yuku-7-dilim-63]] → [[agent-board]]
 - [[20261226-134946-is-yuku-7-dilim-62-130c|26.12.2026 · is-yuku-7-dilim-62]] → [[extensions]]
-- [[20261226-134110-is-yuku-7-dilim-61-8167|26.12.2026 · is-yuku-7-dilim-61]] → [[mcp]]
 - [[20261226-133311-is-yuku-7-dilim-60-517c|26.12.2026 · is-yuku-7-dilim-60]] → [[mcp]]
 - [[20261226-131641-is-yuku-7-dilim-59-d247|26.12.2026 · is-yuku-7-dilim-59]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261226-130446-bakim-bagimlilik-dal-8b14|26.12.2026 · bakim-bagimlilik-dal]] → [[qa-automation]]
