@@ -2541,7 +2541,8 @@ async function gitHistoryE2E() {
 async function agentReal() {
   console.log('\n== Ajan: gerçek Electron + gerçek yerel model ==');
   const MODEL = process.env.E2E_MODEL || 'qwen2.5-coder:7b';
-  const tags = await fetch('http://127.0.0.1:11434/api/tags').then((r) => r.json()).catch(() => null);
+  // Yalnız yerel Ollama (loopback, düz HTTP; TLS yok): Node http modülüyle okunur
+  const tags = await new Promise((resolve) => { const rq = require('http').get({ host: '127.0.0.1', port: 11434, path: '/api/tags', timeout: 3000 }, (res) => { let b = ''; res.on('data', (d) => { b += d; }); res.on('end', () => { try { resolve(JSON.parse(b)); } catch { resolve(null); } }); }); rq.on('error', () => resolve(null)); rq.on('timeout', () => { rq.destroy(); resolve(null); }); });
   if (!tags || !(tags.models || []).some((m) => m.name === MODEL)) { console.log(`atlandı  Ollama ya da ${MODEL} yok`); return; }
   const { execFileSync } = require('child_process');
   const git = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8', windowsHide: true });
