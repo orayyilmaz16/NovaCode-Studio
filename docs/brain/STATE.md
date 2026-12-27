@@ -89,7 +89,7 @@
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
-| `electron/ai/ai-tools.cjs` | 313 |
+| `electron/ai/ai-tools.cjs` | 314 |
 | `electron/ai/ai.cjs` | 969 |
 | `electron/ai/checkpoints.cjs` | 190 |
 | `electron/ai/cmd-effects.cjs` | 96 |
@@ -117,7 +117,7 @@
 | `electron/dev/lsp-edit.cjs` | 54 |
 | `electron/dev/lsp.cjs` | 310 |
 | `electron/dev/notebook-kernel.cjs` | 212 |
-| `electron/dev/py-inspect.cjs` | 279 |
+| `electron/dev/py-inspect.cjs` | 280 |
 | `electron/dev/testrun.cjs` | 176 |
 | `electron/git/diff-text.cjs` | 25 |
 | `electron/git/git-conflicts.cjs` | 363 |
@@ -1012,7 +1012,7 @@
 | `scripts/tests/prompt-history.test.cjs` | 40 |
 | `scripts/tests/prompt-library.test.cjs` | 106 |
 | `scripts/tests/pty.test.cjs` | 131 |
-| `scripts/tests/py-inspect.test.cjs` | 74 |
+| `scripts/tests/py-inspect.test.cjs` | 76 |
 | `scripts/tests/quick-open-query.test.cjs` | 51 |
 | `scripts/tests/radio-nav.test.cjs` | 57 |
 | `scripts/tests/recent-commands.test.cjs` | 31 |
