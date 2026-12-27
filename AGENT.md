@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 27.12.2026: SFTP kapalıyken ayrı 8 dilli hata (sftp-unavailable). Açık: parola yöntemi ve bağlantı kopması sonuçları kullanıcıdan teyit bekliyor. <!-- alan: remote-ssh -->
 - 27.12.2026: Ajan kapalıyken genel hata yerine no-agent mesajı. Açık: bağlantı kopması ve parola yöntemi gerçek makinede elle sınanmadı. <!-- alan: remote-ssh -->
 - 27.12.2026: Windows OpenSSH + ssh-agent gerçek denemesi: giriş, SFTP, terminal çalıştı; ağaç bütçe sonrası gereksiz readdir düzeltildi. Açık: SFTP açılamayınca ayrı hata mesajı (8 dil); parola yöntemi, ajan kapalı hatası, bağlantı kopması elle sınanmadı. <!-- alan: remote-ssh -->
 - 27.12.2026: Gerçek Electron + gerçek yerel 7B ile ajan e2e (E2E_ONLY=agentreal): komut onayı, kontrol noktası geri alma, ret, debug_inspect geçti (iki koşuda kararlı). Açık: ajan penceresinin (ayrı BrowserWindow) arayüzü elle/DOM ile gezilmedi; model komutu bozarsa komut denetimleri atlanır. <!-- alan: qa-automation -->
@@ -169,5 +170,4 @@ Kurallar:
 - 27.12.2026: e2e-live 'Dal karşılaştır' hatası giderildi: kök neden kaydırılmış listede kırpılmış düğmeye tıklamaydı (test eksiği); click artık scrollIntoView yapar, tam e2e 317/317. Açık: render-bench yerelde main'de de tavanı aşıyor (ortam farkı, CI'da denetlenir). <!-- alan: qa-automation -->
 - 27.12.2026: App.tsx 2006→1196 satır (7 bileşen + useAppEffects), tüm büyük dosya bulguları kapandı; tsc/test/build/smoke yeşil. Açık: e2e-live 'Dal karşılaştır' 10 denetimi main'de de başarısız (bölmeden önce de), kök neden araştırılıyor; render-bench yerelde main'de de tavanı aşıyor (ortam). <!-- alan: audit -->
 - 26.12.2026: Büyük dosya bölme: FileTree/GitPanel/AIAssistant + uiTextTheme/uiTextAi <1200 satır, denetim orta 6→1. Açık: App.tsx (2007 satır) bölünmedi; bölünen arayüzler gerçek uygulamada elle gezilmedi. <!-- alan: audit -->
-- 26.12.2026: Güvenlik/performans taraması: npm audit 0, 6 IPC işareti yanlış pozitif, sync sunucusuna oda boyutu sınırı eklendi. Açık: büyük dosya bölme (App/AIAssistant/FileTree/GitPanel) yapısal iş olarak sürüyor. <!-- alan: audit -->
 <!-- durum:end -->
