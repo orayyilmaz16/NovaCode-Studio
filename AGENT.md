@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 27.12.2026: GitHub Device Flow girişi gerçek hesapla denendi, sorun bildirilmedi. Açık: beta/kararlı güncelleme kanalı gerçek istemcide denenmedi (beta ön sürümü onay ister). <!-- alan: git-github -->
 - 27.12.2026: Gerçek makine denemesi tamamlandı (ajan, parola, kopma/yeniden bağlanma sorunsuz; kullanıcı bildirimi). Açık: anahtar dosyası yöntemi gerçek makinede denenmedi. <!-- alan: remote-ssh -->
 - 27.12.2026: SFTP kapalıyken ayrı 8 dilli hata (sftp-unavailable). Açık: parola yöntemi ve bağlantı kopması sonuçları kullanıcıdan teyit bekliyor. <!-- alan: remote-ssh -->
 - 27.12.2026: Ajan kapalıyken genel hata yerine no-agent mesajı. Açık: bağlantı kopması ve parola yöntemi gerçek makinede elle sınanmadı. <!-- alan: remote-ssh -->
@@ -169,5 +170,4 @@ Kurallar:
 - 27.12.2026: qwen2.5-coder:7b ile gerçek ajan döngüsü denendi: debug_inspect (koşul/adım/izleme), run_command geri alma uçtan uca, G32 (4 örnekte 3 kabul, 1 hatalı satır doğrulayıcıyla reddedildi). Bulunan hata: geçersiz conditions anahtarı sessiz yok sayılıyordu → uyarı eklendi. Açık: tam arayüzlü ajan penceresi 7B ile elle denenmedi; 7B aynı hatalı çağrıyı tekrarlayabiliyor (model sınırı). <!-- alan: debugging -->
 - 27.12.2026: Python hata ayıklama: koşullu kesme noktası/N. isabet/adım (into-over-out)/güvenli ifade yürütme eklendi; run_command dosya etkileri kontrol noktasına yazılır (git geçmişi yalnız raporlanır); sync sunucusu yorum sayısı sınırı; G32 tutarlılık denetimi. Açık: ajan akışları gerçek modelle denenemedi (yerel 0.5b model araç çağrısı kuramıyor); komut etkisi izleme yalnız git deposunda; Python'da değer yazma yok (bilinçli). <!-- alan: debugging -->
 - 27.12.2026: e2e-live 'Dal karşılaştır' hatası giderildi: kök neden kaydırılmış listede kırpılmış düğmeye tıklamaydı (test eksiği); click artık scrollIntoView yapar, tam e2e 317/317. Açık: render-bench yerelde main'de de tavanı aşıyor (ortam farkı, CI'da denetlenir). <!-- alan: qa-automation -->
-- 27.12.2026: App.tsx 2006→1196 satır (7 bileşen + useAppEffects), tüm büyük dosya bulguları kapandı; tsc/test/build/smoke yeşil. Açık: e2e-live 'Dal karşılaştır' 10 denetimi main'de de başarısız (bölmeden önce de), kök neden araştırılıyor; render-bench yerelde main'de de tavanı aşıyor (ortam). <!-- alan: audit -->
 <!-- durum:end -->
