@@ -81,6 +81,7 @@ function create({ getWindow, userDataDir, ignoredDirs, tmpPrefix, languageFromEx
     const lvl = e && e.level;
     if (e && e.sshCode) return e.sshCode;
     if (/passphrase/i.test(m)) return 'passphrase';
+    if (lvl === 'agent' || /Failed to connect to agent/i.test(m)) return 'no-agent'; // ajan kapalı/ulaşılamıyor (gerçek makine denemesi: genel hataya düşüyordu)
     if (lvl === 'client-authentication' || /All configured authentication methods failed/i.test(m)) return 'auth-failed';
     if (lvl === 'client-timeout' || /Timed out/i.test(m)) return 'timeout';
     if (e && e.code === 'ENOTFOUND') return 'host-not-found';

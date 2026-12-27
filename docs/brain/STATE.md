@@ -147,7 +147,7 @@
 | `electron/remote/ssh-search.cjs` | 75 |
 | `electron/remote/ssh-transfer.cjs` | 231 |
 | `electron/remote/ssh-tunnel.cjs` | 65 |
-| `electron/remote/ssh.cjs` | 707 |
+| `electron/remote/ssh.cjs` | 708 |
 | `electron/security/external-url.cjs` | 23 |
 | `electron/security/ipc-guard.cjs` | 44 |
 | `electron/security/netguard.cjs` | 122 |
@@ -1059,7 +1059,7 @@
 | `scripts/tests/ssh-flow.test.cjs` | 255 |
 | `scripts/tests/ssh-reconnect.test.cjs` | 63 |
 | `scripts/tests/ssh-search.test.cjs` | 86 |
-| `scripts/tests/ssh-sftp.test.cjs` | 345 |
+| `scripts/tests/ssh-sftp.test.cjs` | 354 |
 | `scripts/tests/ssh-transfer.test.cjs` | 95 |
 | `scripts/tests/ssh-tunnel.test.cjs` | 78 |
 | `scripts/tests/ssh-xfer-ui.test.cjs` | 53 |

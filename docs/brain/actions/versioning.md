@@ -106,7 +106,6 @@ v1.36.0-beta.1 etiketi CI kalitesinde kırıldı (vault beta notunu yetim saydı
 - **Denetleyen testler:** `release-draft.test.cjs`, `release.test.cjs`, `changelog-fragments.test.cjs`, `release-beta.test.cjs`
 - **İzlediği kod:** `scripts/release.mjs`, `scripts/release-draft.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[release]] (kod ×1, test ×2)
-- **Açık işler:** [[20261225-202216-is-yuku-7-dilim-31-32e4|25.12.2026 · is-yuku-7-dilim-31]]: parçasız eski aralıklar boş çıkar.
 - **İlgili kararlar (tahmini):** [[karar-2026-12#23.12.2026 — Beta (ön sürüm) kanalı `vX.Y.Z-beta.N` ayrı hat, kararlı hat bozulmaz|23.12.2026 — Beta (ön sürüm) kanalı: `vX.Y.Z-beta.N` ay…]] · [[karar-2026-12#06.12.2026 — Depo About ve etiketleri (kurucu isteği)|06.12.2026 — Depo About ve etiketleri (kurucu isteği)]] · [[karar-2026-12#04.12.2026 — Release hattı hızlandırma (kurucu isteği)|04.12.2026 — Release hattı hızlandırma (kurucu isteği)]] · [[karar-2026-11#29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)|29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)]] · [[karar-2026-11#28.11.2026 (Sürüm hattı bot birleşmesi etiketi ve yayını tetiklemez)|28.11.2026 (Sürüm hattı: bot birleşmesi etiketi ve yayı…]]
 - **Son sürümler (tahmini):** [[v1.33.0]] · [[v1.9.2]] · [[v1.9.1]]
 - **Harita:** [[MAP]]

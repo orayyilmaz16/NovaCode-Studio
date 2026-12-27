@@ -170,6 +170,15 @@ const mkServer = (hostKey) => new Server({ hostKeys: [hostKey] }, (client) => {
   const conn = await ipc('ssh:connect', id, 'pw');
   ok(conn.success && conn.home === '/home/u', 'doğru parola ile bağlanır; ana dizin: ' + conn.home);
   ok(!events.some((e) => e.type === 'hostkey'), 'bilinen parmak izi tekrar sorulmaz');
+  // Ajan ulaşılamıyorsa genel hata değil 'no-agent' dönmeli (Windows'ta boru adı sabit olduğundan yalnız Unix soketiyle sınanır)
+  if (process.platform !== 'win32') {
+    const keepSock = process.env.SSH_AUTH_SOCK;
+    process.env.SSH_AUTH_SOCK = path.join(os.tmpdir(), 'nova-yok-ajan-' + process.pid + '.sock');
+    const ag = await ipc('ssh:hostSave', { name: 'Ajan', host: '127.0.0.1', port: port, user: 'tester', auth: 'agent', root: '/home/u/proj' });
+    const agRes = await ipc('ssh:connect', ag.host.id, '');
+    ok(!agRes.success && agRes.error === 'no-agent', 'ulaşılamayan ajan no-agent döner: ' + agRes.error);
+    if (keepSock === undefined) delete process.env.SSH_AUTH_SOCK; else process.env.SSH_AUTH_SOCK = keepSock;
+  }
 
   // 5) klasör seçici
   const br = await ipc('ssh:browse', id, '/home/u/proj');

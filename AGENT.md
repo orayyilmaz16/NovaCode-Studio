@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 27.12.2026: Ajan kapalıyken genel hata yerine no-agent mesajı. Açık: bağlantı kopması ve parola yöntemi gerçek makinede elle sınanmadı. <!-- alan: remote-ssh -->
 - 27.12.2026: Windows OpenSSH + ssh-agent gerçek denemesi: giriş, SFTP, terminal çalıştı; ağaç bütçe sonrası gereksiz readdir düzeltildi. Açık: SFTP açılamayınca ayrı hata mesajı (8 dil); parola yöntemi, ajan kapalı hatası, bağlantı kopması elle sınanmadı. <!-- alan: remote-ssh -->
 - 27.12.2026: Gerçek Electron + gerçek yerel 7B ile ajan e2e (E2E_ONLY=agentreal): komut onayı, kontrol noktası geri alma, ret, debug_inspect geçti (iki koşuda kararlı). Açık: ajan penceresinin (ayrı BrowserWindow) arayüzü elle/DOM ile gezilmedi; model komutu bozarsa komut denetimleri atlanır. <!-- alan: qa-automation -->
 - 27.12.2026: Ajan döngü bekçisi (aynı çağrı+aynı sonuç 3. kez çalışmaz; engel hata sayılır, mevcut tekrar izleyicisi ajanı durdurur); wiki/SECURITY/Obsidian akış notu güncellendi. Önceki raporda 'tekrar koruması var' demiştim: yalnız başarısız çağrı tekrarı korunuyordu, başarılı-ama-aynı sonuç korunmuyordu; düzeltildi. Açık: ajan penceresi arayüzünün 7B ile elle gezilmesi. <!-- alan: ai-assistant -->
@@ -169,5 +170,4 @@ Kurallar:
 - 27.12.2026: App.tsx 2006→1196 satır (7 bileşen + useAppEffects), tüm büyük dosya bulguları kapandı; tsc/test/build/smoke yeşil. Açık: e2e-live 'Dal karşılaştır' 10 denetimi main'de de başarısız (bölmeden önce de), kök neden araştırılıyor; render-bench yerelde main'de de tavanı aşıyor (ortam). <!-- alan: audit -->
 - 26.12.2026: Büyük dosya bölme: FileTree/GitPanel/AIAssistant + uiTextTheme/uiTextAi <1200 satır, denetim orta 6→1. Açık: App.tsx (2007 satır) bölünmedi; bölünen arayüzler gerçek uygulamada elle gezilmedi. <!-- alan: audit -->
 - 26.12.2026: Güvenlik/performans taraması: npm audit 0, 6 IPC işareti yanlış pozitif, sync sunucusuna oda boyutu sınırı eklendi. Açık: büyük dosya bölme (App/AIAssistant/FileTree/GitPanel) yapısal iş olarak sürüyor. <!-- alan: audit -->
-- 26.12.2026: F11 imleç sohbeti + satır yorumu (kurucu kararıyla; geçici veri, yurt dışı sunucuda açık rıza). Açık: sunucu istemci davranışını zorlayamaz (yorum şişirme); gerçek iki istemciyle elle denenmedi; aydınlatma metni hukuk onayı bekler. <!-- alan: collab-invite -->
 <!-- durum:end -->
