@@ -3,7 +3,7 @@
 // Geri alma yalnız ajanın dokunduğu dosyaları kapsar; kullanıcı ajandan SONRA bir dosyayı değiştirdiyse (şimdiki içerik ≠ ajanın bıraktığı) o dosya
 // `userChanged` işaretlenir ve ancak açıkça seçilirse ezilir (arayüz varsayılan seçmez, fark gösterir). Geri yüklemeden önce şimdiki içerik yerel geçmişe alınır
 // (geri alma da geri alınabilir). Veri bellekte tutulur ve (configure ile dizin verilirse) uygulama verisi altına 7 gün kalıcı yazılır (yalnız bu cihaz; yeniden açılışta geri alma sürer); cihazdan çıkmaz.
-// Diskten yüklenen kayıt YALNIZ kaydedildiği çalışma klasörü şu an açıksa geçerlidir (değiştirilmiş dosya başka kökü işaret edemez). Sınır: run_command'ın dosya etkileri izlenmez.
+// Diskten yüklenen kayıt YALNIZ kaydedildiği çalışma klasörü şu an açıksa geçerlidir (değiştirilmiş dosya başka kökü işaret edemez). run_command'ın dosya etkileri cmd-effects.cjs ile komut sonrası `recordBefore` ile eklenir (yalnız git deposunda; git geçmişi geri alınmaz).
 // Test: scripts/tests/checkpoints.test.cjs
 const fs = require('fs');
 const path = require('path');
@@ -93,6 +93,27 @@ function record(runId, root, turn, file) {
   return true;
 }
 
+/** Dosya komut tarafından zaten değiştirildiğinden eski içerik dışarıdan verilir (cmd-effects): `before` metin ya da null (dosya yoktu); `skipped` = içerik alınamadı. */
+function recordBefore(runId, root, turn, file, before, skipped) {
+  if (typeof runId !== 'string' || !root || !Number.isInteger(turn)) return false;
+  let r = store.get(runId);
+  if (!r) {
+    if (store.size >= MAX_RUNS) store.delete(store.keys().next().value);
+    r = { root, turns: new Map(), bytes: 0 };
+    store.set(runId, r);
+  }
+  let t = r.turns.get(turn);
+  if (!t) { t = new Map(); r.turns.set(turn, t); }
+  if (t.has(file)) return true;
+  const files = new Set(); for (const m of r.turns.values()) for (const k of m.keys()) files.add(k);
+  if (!files.has(file) && files.size >= MAX_FILES_PER_RUN) return false;
+  const size = typeof before === 'string' ? Buffer.byteLength(before) : 0;
+  if (skipped || before === undefined || totalBytes() + size > MAX_TOTAL) { t.set(file, { before: null, after: undefined, skipped: true }); return false; }
+  r.bytes += size;
+  t.set(file, { before, after: undefined, skipped: false });
+  return true;
+}
+
 /** Adımdaki yazmalar bitince çağrılır: ajanın bıraktığı içeriği kaydeder (kullanıcı değişikliğini ayırt etmek için). */
 function seal(runId, turn) {
   const r = store.get(runId); const t = r && r.turns.get(turn);
@@ -166,4 +187,4 @@ async function apply(runId, fromTurn, picks, { resolve, snap }) {
 }
 
 const clear = (runId) => { store.delete(runId); const f = fileOf(runId); if (f) { try { fs.unlinkSync(f); } catch { /* yok */ } } };
-module.exports = { configure, record, seal, list, plan, apply, clear, _store: store, MAX_FILE };
+module.exports = { configure, record, recordBefore, seal, list, plan, apply, clear, _store: store, MAX_FILE };

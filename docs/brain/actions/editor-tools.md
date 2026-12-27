@@ -78,4 +78,4 @@ Komut paleti **"Sembolü yeniden adlandır (tüm projede, önizlemeli)"**: imle�
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 
-Sonraki düzenleme tahmini (G32; aynı parçanın sonraki geçtiği yeri Tab ile atla/uygula, model yok): [[sonraki-duzenleme]].
+Sonraki düzenleme tahmini (G32; aynı parçanın sonraki geçtiği yeri Tab ile atla/uygula, model yok): [[sonraki-duzenleme]]. Model yanıtı tutarlılık denetiminden geçer (gerçek qwen2.5-coder:0.5b denemesi: satırı yarım düzelten yanıt reddedilir; `old` kullanıcının değişikliğini içeriyorsa `new` tüm eski→yeni değişimleri içermeli).

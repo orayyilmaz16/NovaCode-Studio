@@ -57,6 +57,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron/ai/cmd-effects.cjs",
+   "n": 2,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron/ai/command-file.cjs",
    "n": 4,
    "sev": "düşük"

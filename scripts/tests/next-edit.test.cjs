@@ -45,6 +45,14 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
     const pm = (o) => N.parseModelEdit(JSON.stringify(o), ls, 1);
     ok(pm({ line: 0 }) === null && pm({ line: 1, old: 'userList', new: 'x' }) === null && pm({ line: 99, old: 'a', new: 'b' }) === null && pm({ line: 2, old: 'yokBu', new: 'b' }) === null && pm({ line: 2, old: 'orderList', new: 'orderList' }) === null && pm({ line: 2, old: 'orderList', new: '' }) === null && pm({ line: 2, old: 'orderList', new: 'a\nb' }) === null && pm({ line: '2', old: 5, new: 'x' }) === null && pm({ line: 2.5, old: 'x', new: 'y' }) === null && pm({ line: 2, old: 'o'.repeat(61), new: 'x' }) === null, 'geçersiz/uydurma yanıtlar reddedilir (satır 0, düzenlenen satır, aralık dışı, satırda olmayan parça, aynı/boş/çok satırlı, tür hatası, uzun)');
     ok(N.parseModelEdit('düz metin', ls, 1) === null && N.parseModelEdit('{bozuk', ls, 1) === null && N.parseModelEdit('', ls, 1) === null, 'JSON olmayan yanıt reddedilir');
+    // tutarlılık denetimi (gerçek qwen2.5-coder:0.5b çıktısından: satırın yalnız bir kısmı düzeltilmiş)
+    const ls2 = ['const a = itemz.length;', 'const last = itemz[itemz.length - 1];', 'const k = 1;'];
+    const p2 = { oldFrag: 'itemz', newFrag: 'items' };
+    const bad = N.parseModelEdit('{"line": 2, "old": "const last = itemz[itemz.length - 1];", "new": "const last = items[itemz.length - 1];"}', ls2, 1, p2);
+    const goodAll = N.parseModelEdit('{"line": 2, "old": "const last = itemz[itemz.length - 1];", "new": "const last = items[items.length - 1];"}', ls2, 1, p2);
+    const goodFrag = N.parseModelEdit('{"line": 2, "old": "itemz", "new": "items"}', ls2, 1, p2);
+    const free = N.parseModelEdit('{"line": 3, "old": "const k", "new": "let k"}', ls2, 1, p2);
+    ok(bad === null && goodAll && goodAll.newFrag.includes('items.length') && goodFrag && goodFrag.newFrag === 'items' && free && free.newFrag === 'let k', 'tutarlılık: yarım düzeltilmiş model yanıtı reddedilir; tam/parça/ilgisiz-geçerli yanıt kabul edilir');
     const mon = rd('src/services/nextEditMonaco.ts'); const pan = rd('src/components/NextEditPanel.tsx'); const pr = rd('electron/ai/ai-prompts.cjs');
     ok(/modelOn\(\)/.test(mon) && /getVersionId\(\) !== ver/.test(mon) && /parseModelEdit\(r\.text/.test(mon) && /NEXT_EDIT_MODEL_KEY = 'nova\.nextEditModel'/.test(mon) && /disabled=\{!on\}/.test(pan), 'model yolu varsayılan kapalı, bayat yanıtı atar, ayar ana anahtara bağlı');
     ok(/'next-edit'/.test(pr) && /Object\.prototype\.hasOwnProperty\.call\(CODE_ASK/.test(rd('electron/ai/ai.cjs')), 'ana süreçte next-edit türü tanımlı (yerel modele gider, loopback)');

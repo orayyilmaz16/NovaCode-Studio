@@ -44,6 +44,8 @@ const MAX_CONNS_PER_IP = intEnv('NOVA_SYNC_MAX_CONNS_PER_IP', 20);
 const MAX_ROOMS = intEnv('NOVA_SYNC_MAX_ROOMS', 500);
 // Oda başına toplam güncelleme baytı: tek katılımcı 5 MB'lık iletilerle sunucu belleğini şişiremez (yorum/sohbet dâhil). Aşan bağlantı 1009 ile kapanır.
 const MAX_DOC_BYTES = intEnv('NOVA_SYNC_MAX_DOC_BYTES', 64 * 1024 * 1024);
+// Satır yorumları (istemci Y.Array 'nova-comments', en çok 200): sunucu da sınırı uygular; payı aşan bağlantı kapatılır (yorum şişirme).
+const MAX_COMMENTS = intEnv('NOVA_SYNC_MAX_COMMENTS', 250);
 const ROOM_TTL_MS = intEnv('NOVA_SYNC_ROOM_TTL_MS', 60_000);
 const FAIL_LIMIT = 10; // pencere içinde izin verilen başarısız deneme
 const FAIL_WINDOW_MS = 60_000;
@@ -411,7 +413,7 @@ server.on('upgrade', async (req, socket, head) => {
         stats.bytesIn += msg.byteLength || msg.length || 0;
         try {
           handleMessage(conn, doc, new Uint8Array(msg));
-          if (doc.bytes > MAX_DOC_BYTES) { stats.rejects.limit += 1; closeConn(doc, conn, 1009); }
+          if (doc.bytes > MAX_DOC_BYTES || doc.getArray('nova-comments').length > MAX_COMMENTS) { stats.rejects.limit += 1; closeConn(doc, conn, 1009); }
         } catch (e) {
           stats.errors += 1;
           closeConn(doc, conn, 1003); // bozuk Yjs/awareness mesajı süreci düşürmez
