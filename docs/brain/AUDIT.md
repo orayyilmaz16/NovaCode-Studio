@@ -14,7 +14,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 
 ## Önceki taramaya göre
 - Yeni/artan: yok
-- Giderilen: `PERF-BIGFILE src/App.tsx`
+- Giderilen: yok
 
 ## Güvenlik
 | Önem | Kural | Konum | Sorun |
