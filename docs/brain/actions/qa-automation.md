@@ -99,3 +99,6 @@ CSV (gerçek fareyle hücre seçme/kopyalama, süzme, dosyaya aktarma: görünen
 ## Canlı denetim ve erişilebilirlik taraması (17.12.2026)
 - `npm run live:check` (`scripts/live-check.cjs`): gerçek Electron + CDP ile notebook, SQLite, .http ve Mermaid akışlarını sürer; ayrıntı [[testing]] ve [[notebook]].
 - `npm run a11y:scan` (`scripts/a11y-scan.cjs`, `-- --warn-only` ile çıkış kodu 0): karşılama, editör, defter, SQLite, .http, komut paleti ve ayarlar ekranlarında adsız düğme, etiketsiz form alanı, alt'sız görsel, adsız iletişim kutusu, pozitif tabindex, yinelenen id ve html lang kurallarını sayar (yeni bağımlılık yok, axe değil). Son tarama: 0 bulgu (yeni defter/SQLite alanlarındaki 2 etiket eksiği aynı turda düzeltildi). Kapsam dışı: renk karşıtlığı ve ekran okuyucuyla elle deneme.
+
+## e2e-live notu (27.12.2026)
+`e2e-live.cjs` `realClick` fare hareketinden sonra 150 ms bekler (hover ile açılan eylem düğmeleri). Yerel "Dal karşılaştır" bölümü denetimleri main'de de (öncesinde #798'de) başarısızdı; kök neden bu turda araştırıldı, sonucu Durum notunda.

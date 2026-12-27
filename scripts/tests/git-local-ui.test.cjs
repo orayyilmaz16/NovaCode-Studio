@@ -1,5 +1,6 @@
 // Yerel Git arayüz bağlantıları: oturumsuz panel, uzak eylemlerin kapalı sayılması, geçmiş sayfalama, satır seçimi ve HEAD karşılaştırma kablolaması.
 // Vite SSR ile gerçek .ts dosyaları yüklenir; bileşen kaynağı da metin olarak denetlenir. Çalıştırma: node scripts/tests/git-local-ui.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 
@@ -45,9 +46,9 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g,
     ok(/useHeadCompareRequest/.test(panel) && /ref: 'HEAD', worktree: true/.test(panel), 'gezgin HEAD karşılaştırma isteği panelde işlenir');
     const tree = read('src/components/FileTree.tsx');
     ok(/glCompareHead/.test(tree) && /onFileHistory\?\.\(item, 'head'\)/.test(tree), 'gezgin sağ tık menüsünde "Git HEAD ile karşılaştır"');
-    const app = read('src/App.tsx');
+    const app = appSource();
     ok(/requestHeadCompare\(rel\)/.test(app) && /mode\?: 'head'/.test(app), 'App.tsx eFileHistory head kipini köprüye iletir');
-    ok(app.split('\n').length <= 2030, 'App.tsx satır bütçesi aşılmadı', String(app.split('\n').length));
+    ok(require('./_app-src.cjs').appLines() <= 2030, 'App.tsx satır bütçesi aşılmadı', String(require('./_app-src.cjs').appLines()));
     const hunks = read('src/components/DiffHunks.tsx');
     ok(/gitApplyLines/.test(hunks) && /input[\s\S]{0,80}data-line/.test(hunks) && /aria-expanded=\{lineOpen === i\}/.test(hunks), 'satır seçimi: onay kutuları, aria-expanded, gitApplyLines');
     ok(/e\.ctrlKey \|\| e\.metaKey/.test(hunks) && /ArrowDown/.test(hunks) && /Escape/.test(hunks), 'satır seçimi klavyeyle sürülür (Ctrl+Enter, oklar, Esc)');

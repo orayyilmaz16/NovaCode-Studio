@@ -1,5 +1,6 @@
 // Son açılan dosyalar (src/services/recentFiles.ts): sıra, yineleme, sınır, listede olmayan yol, depo hatası, paletin bağlantısı.
 // Çalıştırma: node scripts/tests/recent-files.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 let fails = 0;
@@ -30,7 +31,7 @@ const ROOT = path.join(__dirname, '..', '..');
   ok(!threw, 'depo erişimi hata verirse akış durmaz');
 
   const pal = fs.readFileSync(path.join(ROOT, 'src/components/CommandPalette.tsx'), 'utf8');
-  const app = fs.readFileSync(path.join(ROOT, 'src/App.tsx'), 'utf8');
+  const app = appSource();
   ok(/orderByRecent\(files, loadRecent\(\)\)/.test(pal) && /q \? files :/.test(pal), 'palet yalnız boş sorguda son açılanları öne alır');
   ok(/if \(file\.path\) pushRecent\(file\.path\)/.test(app), 'dosya açma yolu son açılanı kaydeder');
   console.log(fails ? `\n${fails} hata` : '\nrecent-files testleri geçti');

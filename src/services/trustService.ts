@@ -2,7 +2,7 @@
 // Web sürümünde güven kavramı yoktur: her zaman güvenilir sayılır.
 import { useSyncExternalStore } from 'react';
 
-interface TrustState {
+export interface TrustState {
   root: string;
   trusted: boolean;
   /** Güven penceresi açık mı. */

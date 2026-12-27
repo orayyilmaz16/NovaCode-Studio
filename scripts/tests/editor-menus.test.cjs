@@ -1,5 +1,6 @@
 // Editör: sekme bağlam menüsü (toplu kapatma, yol kopyalama), girinti göstergesi menüsü ve satır/metin dönüştürme komutları.
 // Çalıştırma: node scripts/tests/editor-menus.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..', '..');
@@ -80,7 +81,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
   ok(/<TabContextMenu /.test(area), 'EditorArea sekme menüsünü çizer');
   const menu = rd('src/components/TabContextMenu.tsx');
   ok(/closeTargets\(/.test(menu) && /flushEditorChanges\(\)/.test(menu) && /navigator\.clipboard\.writeText/.test(menu) && /'new-right'/.test(menu), 'menü: toplu kapatma, bekleyen yazımı aktarma, yol kopyalama, sağa bölme');
-  ok(/aria-haspopup="menu"/.test(rd('src/components/StatusIndent.tsx')) && /<StatusIndent /.test(rd('src/App.tsx')), 'girinti göstergesi düğmedir (aria) ve durum çubuğuna bağlı');
+  ok(/aria-haspopup="menu"/.test(rd('src/components/StatusIndent.tsx')) && /<StatusIndent /.test(appSource()), 'girinti göstergesi düğmedir (aria) ve durum çubuğuna bağlı');
   ok(/editorToolCommands\(\)/.test(rd('src/services/appMenus.ts')), 'komut paleti dönüştürme komutlarını içerir');
   ok(!/localStorage|fetch\(|sendBeacon|XMLHttpRequest/.test(rd('src/services/textTransforms.ts') + rd('src/services/tabMenu.ts') + rd('src/services/indentTools.ts') + rd('src/services/editorToolCommands.ts')), 'KVKK: yeni servisler depolama/ağ kullanmaz');
 

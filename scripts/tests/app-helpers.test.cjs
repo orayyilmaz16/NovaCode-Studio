@@ -1,4 +1,5 @@
 // App kabuğundan ayrılan yardımcılar (src/services/appHelpers.ts): yol taşıma (B-10), sqlite adı, ağaç içerik güncelleme, readText biçimleri.
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 let fails = 0;
@@ -30,7 +31,7 @@ const ROOT = path.join(__dirname, '..', '..');
   const e = await run({ readFile: async () => { throw new Error('köprü koptu'); } }); ok(!e.ok && e.error === 'köprü koptu', 'readText: fırlatılan hata yakalanır');
   const f = await run({ readFile: async () => null }); ok(!f.ok && f.error === 'unknown', 'readText: beklenmeyen yanıt → unknown');
   ok(JSON.stringify(m.customRunCommands({ runCommandNode: 'bun', runCommandGo: 0, runCommandPhp: null })) === JSON.stringify({ node: 'bun', ts: '', python: '', go: '', php: '' }) && m.customRunCommands({}).python === '', 'customRunCommands: boş/eksik/sayı ayarı → boş metin, doldurulan korunur');
-  const app = fs.readFileSync(path.join(ROOT, 'src/App.tsx'), 'utf8');
+  const app = appSource();
   ok(/from '\.\/services\/appHelpers'/.test(app) && !/function remapPath|const setNodeContent|async function readText|const isSqliteName/.test(app), 'App.tsx yardımcıları servisten alır, yerel kopya yok');
   console.log(fails ? `\n${fails} test BAŞARISIZ` : '\nTüm appHelpers testleri geçti');
 })();

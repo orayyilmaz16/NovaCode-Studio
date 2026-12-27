@@ -1,5 +1,6 @@
 // "Denemek için tıkla" bağlantıları (src/services/tryActions.ts): yalnız sabit eylem listesi; Markdown/App/WhatsNew bağlantıları.
 // Çalışma: node scripts/tests/try-actions.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 let fails = 0;
@@ -21,7 +22,7 @@ global.window = { dispatchEvent: (e) => { seen.push(e); return true; } };
     ok(seen.length === 1 && seen[0].type === 'nova:try' && seen[0].detail === 'palette', 'requestTry olay yayar');
     const md = rd('src/components/Markdown.tsx');
     ok(/const act = parseTryLink\(url\)/.test(md) && /if \(act\) requestTry\(act\)/.test(md) && /\^https:\\\/\\\//.test(md), 'Markdown: https dışarı, nova-try yalnız ayrıştırıcıdan geçerse eyleme gider (başka şema açılmaz)');
-    const app = rd('src/App.tsx');
+    const app = appSource();
     const blk = app.slice(app.indexOf('addEventListener(TRY_EVENT'), app.indexOf('addEventListener(TRY_EVENT') + 50);
     ok(/id === 'palette'/.test(app) && /id === 'snippets'/.test(app) && /id === 'timeline'/.test(app) && /else return;/.test(app) && blk.length > 0, 'App: bilinen kimlikler eşlenir, bilinmeyen sessizce atlanır');
     ok(A.TRY_ACTIONS.every((id) => new RegExp(`id === '${id}'`).test(app)), 'listedeki her eylemin App karşılığı var');

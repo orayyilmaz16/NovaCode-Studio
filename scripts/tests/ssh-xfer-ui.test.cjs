@@ -1,5 +1,6 @@
 // SFTP klasör aktarımı / sürdürme / ağ dönüşü / uzak görsel arayüz testleri (src/services/sftpTransfer.ts yardımcıları + bileşen kaynak denetimi).
 // Çalıştırma: node scripts/tests/ssh-xfer-ui.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 
@@ -40,9 +41,9 @@ const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
     ok(/phase === 'term'/.test(rr) && /rxfTermReopen/.test(rr) && /MAX_REOPEN/.test(rr) && /sendTerminalWhenReady/.test(rr), 'terminal yeniden açma TEKLİFİ (kendiliğinden açılmaz, üst sınır var)');
     ok(!/localStorage|sessionStorage|console\./.test(rr), 'yeniden bağlanma bileşeni gizli bilgi/oturum depolamaz');
     ok(/hostKeyAnswer\(ev\.reqId, false\)/.test(rr) && /hostkey-changed/.test(rr), 'parmak izi kuralları aynen: yeni/değişen parmak izinde otomatik bağlanma durur');
-    const app = read('src/App.tsx');
+    const app = appSource();
     ok(/shells: ev\.shells/.test(app), 'App: kopma olayı açık terminal sayısını taşır');
-    ok(app.split('\n').length <= 2030, 'App.tsx satır bütçesi');
+    ok(require('./_app-src.cjs').appLines() <= 2030, 'App.tsx satır bütçesi');
     const iv = read('src/components/ImageView.tsx');
     ok(!/startsWith\('ssh:\/\/'\)/.test(iv) && /readDataUrl\(file, \{ viewer: true \}\)/.test(iv) && /<img/.test(iv) && !/dangerouslySetInnerHTML/.test(iv), 'görsel görüntüleyici: uzak yol da readDataUrl ile, yalnız <img> (SVG satır içi basılmaz)');
     const fsIpc = read('electron/workspace/fs-ipc.cjs');

@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 27.12.2026 08:43 · auto/is-yuku-7-dilim-85
+<!-- sig:c2NyaXB0cy9lMmUtbGl2ZS5janMsc2NyaXB0cy90 -->
+- Alan: [[actions/qa-automation|qa-automation]], [[actions/testing|testing]], [[actions/explorer|explorer]], [[actions/i18n|i18n]], [[actions/terminal|terminal]], [[actions/ui-design|ui-design]], [[actions/security-kvkk|security-kvkk]], [[actions/text-buffer|text-buffer]]
+- Kod (48): `scripts/e2e-live.cjs`, `scripts/tests/agent-window.test.cjs`, `scripts/tests/app-helpers.test.cjs`, `scripts/tests/app-size.test.cjs`, `scripts/tests/blame.test.cjs`, `scripts/tests/bookmarks.test.cjs`, `scripts/tests/connectors.test.cjs`, `scripts/tests/editor-explorer.test.cjs`, `scripts/tests/editor-menus.test.cjs`, `scripts/tests/editor-nav4.test.cjs`, `scripts/tests/environments.test.cjs`, `scripts/tests/file-tree-utils.test.cjs` … (+36)
+- Belge (15): `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/git-github.md`, `docs/brain/actions/motion.md`, `docs/brain/actions/qa-automation.md`, `docs/brain/actions/search-palette.md` … (+7)
+- Durum: ⚠ eksik belge: kodun sahibi aksiyon notu güncellenmedi: docs/brain/actions/security-kvkk.md, docs/brain/actions/text-buffer.md
+
 ## 23.12.2026 22:49 · auto/ozellikler-toplu-3
 <!-- sig:c2NyaXB0cy9lMmUtbGl2ZS5janMsfCxkb2NzL2Jy -->
 - Alan: [[actions/qa-automation|qa-automation]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ui-design|ui-design]]
 - Kod (2): `src/App.tsx`, `src/services/appMenus.ts`
 - Belge (8): `AGENT.md`, `changelog.d/README.md`, `docs/brain/MAP.md`, `docs/brain/actions/audit.md`, `durum.d/20261210-000006-eski-06-aaaa.md`, `durum.d/README.md`, `changelog.d/20261215-132053-menu-kurucu-tasima-b364.md`, `durum.d/20261215-132024-menu-kurucu-tasima-dc6f.md`
-- Durum: ✓ belgelendi
-
-## 14.12.2026 15:11 · auto/20261214-103858
-<!-- sig:ZWxlY3Ryb24tbWFpbi5janMsZWxlY3Ryb24vYXBw -->
-- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/updates|updates]], [[actions/git-github|git-github]], [[actions/ui-design|ui-design]], [[actions/audit|audit]], [[actions/testing|testing]], [[actions/i18n|i18n]]
-- Kod (17): `electron-main.cjs`, `electron/app/update.cjs`, `electron/git/github.cjs`, `electron/mcp/mcp.cjs`, `scripts/audit-scan.mjs`, `scripts/tests/electron-hardening.test.cjs`, `scripts/tests/mcp-sidebar.test.cjs`, `src/App.tsx`, `src/components/ResizeHandle.tsx`, `electron/security/external-url.cjs`, `scripts/tests/external-url.test.cjs`, `scripts/tests/i18n-chunks.test.cjs` … (+5)
-- Belge (23): `AGENT.md`, `changelog.d/README.md`, `docs/brain/BACKLOG.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/git-github.md`, `docs/brain/actions/i18n.md` … (+15)
 - Durum: ✓ belgelendi

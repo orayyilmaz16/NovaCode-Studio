@@ -1,5 +1,6 @@
 // Görevler ve gezgin eklenti noktası (src/services/tasks.ts): şema doğrulama, ${file} vb. yer tutucular ve kabuk enjeksiyonu reddi.
 // Çalıştırma: node scripts/tests/tasks.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const path = require('path');
 const fs = require('fs');
 let fails = 0;
@@ -36,7 +37,7 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     ok((await T.loadItemTasks(null)).length === 0 && (await T.loadItemTasks('ssh://h/p')).length === 0, 'klasör yokken ve uzak (ssh://) çalışma alanında menü görevi yok');
     ok(await T.runItemTask(v.tasks[1], { path: 'C:\\x\\a;b.txt', name: 'a;b.txt' }, 'C:\\x') === false, 'güvensiz yolda runItemTask hiçbir şey çalıştırmadan false döner');
     ok(await T.runItemTask(v.tasks[1], { name: 'yolsuz' }, 'C:\\x') === false, 'yolu olmayan öğe için false');
-    const app = fs.readFileSync(path.join(root, 'src/App.tsx'), 'utf8');
+    const app = appSource();
     const tree = fs.readFileSync(path.join(root, 'src/components/FileTree.tsx'), 'utf8');
     ok(/loadItemTasks=\{eLoadItemTasks\}/.test(app) && /runItemTask\(task, item, rootRef\.current\)/.test(app), 'App görevleri gezgine bağlar; çalıştırma runTask güven denetiminden geçer');
     ok(/loadItemTasks\?\.\(\)\.then\(setItemTasks\)/.test(tree) && /showsFor\(x, item\.type === 'folder'\)/.test(tree), 'gezgin menü açılırken görevleri yükler ve türe göre süzer');

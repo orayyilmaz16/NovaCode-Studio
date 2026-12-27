@@ -1,5 +1,6 @@
 // Terminal "…" menüsü ve yana/alta konum testi: saf mantık (terminalMenu.ts) derlenip çalıştırılır; arayüz bağlantıları sözleşme olarak denetlenir.
 // Çalıştırma: node scripts/tests/terminal-menu.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -93,7 +94,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
   ok(/overflow-y-auto overflow-x-hidden py-1/.test(aw), 'sağ panel içeriği kısalınca kendi içinde kayar');
   ok(/\.aw-body \.aw-rail \{ transition-property:/.test(read('src/style.css')), 'CSS: şerit geçişi torun seçiciyle (sarmalayıcı sonrası)');
   ok((aw.match(/runTarget=\{runTarget\}/g) || []).length === 2, 'AgentWindow: runTarget iki konuma da iletilir');
-  ok(/runTarget=\{activeView\?\.path/.test(read('src/App.tsx')), 'App: etkin editör dosyası terminale verilir');
+  ok(/runTarget=\{activeView\?\.path/.test(appSource()), 'App: etkin editör dosyası terminale verilir');
   ok(!/dangerouslySetInnerHTML|innerHTML|eval\(/.test(dock), 'AgentTerminal: ham HTML yok');
 
   // ---------- Metinler ----------

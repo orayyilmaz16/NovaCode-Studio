@@ -1,6 +1,7 @@
 // "Yenilikler" karşılaması testi (src/services/whatsNew.ts): ilk kurulum/güncelleme/aynı sürüm kararı, sürüm karşılaştırma,
 // iki dilli not dosyasından dil seçimi, gömülü gerçek not dosyaları, atlanan sürümler, bozuk girdi, gizlilik (ağ yok).
 // Çalıştırma: node scripts/tests/whats-new.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const path = require('path');
 const fs = require('fs');
 let fails = 0;
@@ -56,7 +57,7 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     const schema = JSON.parse(fs.readFileSync(path.join(root, 'src', 'services', 'settingsSchema.json'), 'utf8'));
     const def = (schema.settings || schema.items || Object.values(schema).find(Array.isArray) || []).find((x) => x.id === 'whatsNewOnUpdate');
     ok(def && def.default === true && def.type === 'toggle', 'ayar: whatsNewOnUpdate varsayılan açık');
-    const app = fs.readFileSync(path.join(root, 'src', 'App.tsx'), 'utf8');
+    const app = appSource();
     ok(!/<WhatsNew\b/.test(app) && /<ProductHost\b/.test(app), 'App: pencere zorla açılmaz; ProductHost rozetle yönetir (24.12.2026)');
     const host = fs.readFileSync(path.join(root, 'src', 'components', 'ProductHost.tsx'), 'utf8');
     ok(/noteLaunch\(localStorage/.test(host) && !/setWin\([^)]*\)\s*;?\s*\}\s*catch/.test(host), 'ProductHost: açılışta yalnız rozet bekletir');

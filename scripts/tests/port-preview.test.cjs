@@ -1,5 +1,6 @@
 // Port → uygulama içi önizleme (src/services/ports.ts, PortsPanel, App, Preview): olay, yerel adres süzgeci, arayüz bağlantıları.
 // Çalışma: node scripts/tests/port-preview.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 let fails = 0;
@@ -19,7 +20,7 @@ global.window = { dispatchEvent: (e) => { seen.push(e); return true; } };
     ok(seen.length === 1 && seen[0].type === 'nova:preview-url' && seen[0].detail === 'http://localhost:5173', 'istek: yalnız localhost + port adresi taşır');
     P.requestPreviewUrl(0); P.requestPreviewUrl(70000); P.requestPreviewUrl(1.5);
     ok(seen.slice(1).every((e) => e.detail === 'http://localhost'), 'geçersiz portta düz localhost (dış adres üretilemez)');
-    const app = rd('src/App.tsx');
+    const app = appSource();
     const m = /http:\\\/\\\/localhost\(:\\d\{1,5\}\)\?\$/.test(app);
     ok(m && /addEventListener\(PREVIEW_URL_EVENT/.test(app) && /setShowRightPanel\('preview'\)/.test(app), 'App: yalnız http://localhost[:port] kabul eder, sağ paneli önizlemeye alır');
     const re = /^http:\/\/localhost(:\d{1,5})?$/;

@@ -1,6 +1,7 @@
 // Ortam menüsü (Bu bilgisayar / Bulut / GitHub / Tünel / WSL / SSH) ve sol şerit açılır bölümleri testi.
 // Saf mantık (environments.ts) TypeScript'ten derlenip çalıştırılır; WSL yardımcıları doğrudan yüklenir; geri kalanı sözleşme denetimidir.
 // Çalıştırma: node scripts/tests/environments.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -72,7 +73,7 @@ const picker = read('src/components/LocationPicker.tsx');
 ok(/buildEnvironmentItems\(/.test(picker) && /onOpenWsl/.test(picker), 'LocationPicker: satırlar saf fonksiyondan, WSL bağlı');
 ok(/ArrowDown/.test(picker) && /ArrowUp/.test(picker) && /Home/.test(picker), 'LocationPicker: ok tuşlarıyla gezinme');
 ok(/aria-disabled=\{it\.disabled \? true : undefined\}/.test(picker), 'LocationPicker: pasif satır aria-disabled');
-const app = read('src/App.tsx') + '\n' + read('src/services/useWorkspaceOpen.ts'); // çalışma alanı açma useWorkspaceOpen.ts'te (22.12.2026)
+const app = appSource() + '\n' + read('src/services/useWorkspaceOpen.ts'); // çalışma alanı açma useWorkspaceOpen.ts'te (22.12.2026)
 ok((app.match(/onOpenWsl=\{\(d\) => void handleOpenWsl\(d\)\}/g) || []).length === 2 && /const handleOpenWsl = async/.test(app), 'App: iki AIAssistant WSL işleyicisine bağlı');
 ok(/onOpenWsl=\{\(d\) => void api\?\.wsl\?\.pickFolder\(d\)/.test(read('src/AgentApp.tsx')), 'AgentApp: WSL bağlı');
 ok(/onOpenWsl=\{onOpenWsl\}/.test(read('src/components/AIAssistant.tsx')), 'AIAssistant: onOpenWsl iletilir');

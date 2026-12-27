@@ -1,4 +1,5 @@
 // Yer imleri: saf mantık (bookmarks.ts) + editör bağlantısı ve durum çubuğu satır sonu (kaynak denetimi).
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..', '..');
@@ -37,11 +38,11 @@ const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) faile
   const sc = rd('src/components/StatusCursor.tsx');
   ok(/export const StatusEol/.test(sc) && /setEol\(other\)/.test(sc), 'durum çubuğu: satır sonu göstergesi tıklayınca çevirir');
   ok(/pushEOL\(kind === 'CRLF' \? 1 : 0\)/.test(rd('src/services/editorBridge.ts')), 'editorBridge: pushEOL ile geri alınabilir çevirme');
-  ok(/<StatusEol \/>/.test(rd('src/App.tsx')), 'App durum çubuğuna satır sonunu ekler');
+  ok(/<StatusEol \/>/.test(appSource()), 'App durum çubuğuna satır sonunu ekler');
 
   const pal = rd('src/components/CommandPalette.tsx');
   ok(/mode === '\*'/.test(pal) && /bookmarkEntries\(loadBookmarks\(\)\)/.test(pal) && /onOpenAt/.test(pal), 'palet: * modu yer imlerini listeler, seçince dosyayı satırda açar');
-  ok(/cmdBookmarks/.test(rd('src/services/appMenus.ts')) && /onOpenAt=/.test(rd('src/App.tsx')), 'Git menüsünde Yer imleri…; App satırda açma bağlı');
+  ok(/cmdBookmarks/.test(rd('src/services/appMenus.ts')) && /onOpenAt=/.test(appSource()), 'Git menüsünde Yer imleri…; App satırda açma bağlı');
 
   if (failed) { console.error(`${failed} denetim BAŞARISIZ`); process.exit(1); }
   console.log('Yer imi ve satır sonu testleri geçti');
