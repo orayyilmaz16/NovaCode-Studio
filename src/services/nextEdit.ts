@@ -57,7 +57,7 @@ export function modelContext(lines: string[], pat: EditPattern, fromLine: number
   return `OLD: ${pat.oldFrag}\nNEW: ${pat.newFrag}\nEdited line: ${fromLine}\n\n${body}`;
 }
 /** Model yanıtı → doğrulanmış aday (aksi null): satır aralıkta ve düzenlenen satır değil, `old` o satırda birebir geçer, parçalar ≤MAX_FRAG, new boş değil ve old'dan farklı. */
-export function parseModelEdit(text: string, lines: string[], fromLine: number): NextEdit | null {
+export function parseModelEdit(text: string, lines: string[], fromLine: number, pat?: EditPattern): NextEdit | null {
   const m = /\{[^{}]*\}/.exec(String(text || ''));
   if (!m) return null;
   let j: { line?: unknown; old?: unknown; new?: unknown };
@@ -69,5 +69,10 @@ export function parseModelEdit(text: string, lines: string[], fromLine: number):
   if (oldFrag.length < 1 || oldFrag.length > MAX_FRAG || newFrag.length < 1 || newFrag.length > MAX_FRAG || oldFrag === newFrag || /[\r\n]/.test(oldFrag + newFrag) || !oldFrag.trim() || !newFrag.trim()) return null;
   const start = lines[line - 1].indexOf(oldFrag);
   if (start < 0) return null;
+  // Tutarlılık (gerçek küçük modelle denemede çıktı: satırın yalnız bir kısmı düzeltilmiş, geri kalanı bozuk): model parçası kullanıcının değişikliğini içeriyorsa
+  // `new` tam olarak 'old içindeki TÜM eski→yeni değişimleri' olmalı; aksi halde öneri uydurmadır, gösterilmez.
+  if (pat && pat.oldFrag && oldFrag.includes(pat.oldFrag)) {
+    if (newFrag !== oldFrag.split(pat.oldFrag).join(pat.newFrag)) return null;
+  }
   return { oldFrag, newFrag, line, start, end: start + oldFrag.length, left: 1 };
 }

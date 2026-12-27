@@ -41,7 +41,7 @@ export function attachNextEdit(ed: any, mon: any) {
     void explain('next-edit', modelContext(lines, pat, ln)).then((r) => {
       const mm = ed.getModel(); const pp = ed.getPosition();
       if (!r.ok || !mm || mm.isDisposed() || mm.getVersionId() !== ver || !pp || pp.lineNumber !== ln) return;
-      const cand2 = parseModelEdit(r.text, mm.getLinesContent(), ln);
+      const cand2 = parseModelEdit(r.text, mm.getLinesContent(), ln, pat);
       if (cand2) show(cand2);
     });
   };

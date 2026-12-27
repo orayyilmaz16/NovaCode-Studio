@@ -172,6 +172,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
   const awt = runGit ? require('./agent-worktree.cjs').createManager({ runGit, dataDir: require('path').join(require('electron').app.getPath('userData'), 'agent-wt') }) : null;
   if (awt) setTimeout(() => { awt.sweep().catch(() => {}); }, 30000); // yarım kalan ağaçlar (G26)
   const checkpoints = require('./checkpoints.cjs');
+  const cmdEffects = require('./cmd-effects.cjs');
   try { const ud = require('electron').app.getPath('userData'); if (typeof ud === 'string' && ud) checkpoints.configure({ dir: require('path').join(ud, 'checkpoints'), getRoot }); } catch { /* bellek kipi */ } // 7 gün yerel kalıcılık (G2)
   const send = (channel, payload) => {
     const w = getWindow();
@@ -276,6 +277,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
         // Ajan yazmadan önce eski içerik yerel geçmişe 'agent' kaynağıyla alınır (G68); hata kaydı engellemez
         snap: (file) => { checkpoints.record(runId, root, run.cpN, file); return localHistory ? localHistory.snapshot(file, undefined, 'agent').catch(() => false) : Promise.resolve(false); }, // + kontrol noktası (G2)
         procs: run.procs,
+        cmdFx: { begin: (r) => cmdEffects.begin(r), finish: async (st) => { const res = await cmdEffects.end(st, (abs, before, skipped) => checkpoints.recordBefore(runId, root, run.cpN, abs, before, skipped)); checkpoints.seal(runId, run.cpN); return cmdEffects.note(res); } }, // run_command dosya etkileri → kontrol noktası
         trusted: isTrustedFolder(origRoot || root),
         requestTrust() {
           if (!this._trustP) {

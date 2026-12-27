@@ -89,9 +89,10 @@
 | `electron/ai/ai-provider.cjs` | 202 |
 | `electron/ai/ai-search.cjs` | 103 |
 | `electron/ai/ai-shell.cjs` | 88 |
-| `electron/ai/ai-tools.cjs` | 306 |
-| `electron/ai/ai.cjs` | 967 |
-| `electron/ai/checkpoints.cjs` | 169 |
+| `electron/ai/ai-tools.cjs` | 313 |
+| `electron/ai/ai.cjs` | 969 |
+| `electron/ai/checkpoints.cjs` | 190 |
+| `electron/ai/cmd-effects.cjs` | 96 |
 | `electron/ai/command-file.cjs` | 127 |
 | `electron/ai/completion.cjs` | 182 |
 | `electron/ai/evals.cjs` | 85 |
@@ -116,7 +117,7 @@
 | `electron/dev/lsp-edit.cjs` | 54 |
 | `electron/dev/lsp.cjs` | 310 |
 | `electron/dev/notebook-kernel.cjs` | 212 |
-| `electron/dev/py-inspect.cjs` | 122 |
+| `electron/dev/py-inspect.cjs` | 279 |
 | `electron/dev/testrun.cjs` | 176 |
 | `electron/git/diff-text.cjs` | 25 |
 | `electron/git/git-conflicts.cjs` | 363 |
@@ -532,7 +533,7 @@
 | `src/services/monacoShim.ts` | 28 |
 | `src/services/namedLayouts.ts` | 78 |
 | `src/services/newProject.ts` | 3 |
-| `src/services/nextEdit.ts` | 73 |
+| `src/services/nextEdit.ts` | 78 |
 | `src/services/nextEditMonaco.ts` | 84 |
 | `src/services/notebook.ts` | 173 |
 | `src/services/ollamaAdvice.ts` | 37 |
@@ -844,6 +845,7 @@
 | `scripts/tests/check-links.test.cjs` | 100 |
 | `scripts/tests/checkpoints-persist.test.cjs` | 40 |
 | `scripts/tests/checkpoints.test.cjs` | 62 |
+| `scripts/tests/cmd-effects.test.cjs` | 49 |
 | `scripts/tests/code-ask.test.cjs` | 48 |
 | `scripts/tests/code-review.test.cjs` | 69 |
 | `scripts/tests/collab-invite.test.cjs` | 65 |
@@ -979,7 +981,7 @@
 | `scripts/tests/model-route.test.cjs` | 38 |
 | `scripts/tests/named-layouts.test.cjs` | 47 |
 | `scripts/tests/netguard.test.cjs` | 91 |
-| `scripts/tests/next-edit.test.cjs` | 63 |
+| `scripts/tests/next-edit.test.cjs` | 71 |
 | `scripts/tests/not-dogrula.test.cjs` | 50 |
 | `scripts/tests/notebook.test.cjs` | 135 |
 | `scripts/tests/obsidian.test.cjs` | 94 |
@@ -1010,7 +1012,7 @@
 | `scripts/tests/prompt-history.test.cjs` | 40 |
 | `scripts/tests/prompt-library.test.cjs` | 106 |
 | `scripts/tests/pty.test.cjs` | 131 |
-| `scripts/tests/py-inspect.test.cjs` | 39 |
+| `scripts/tests/py-inspect.test.cjs` | 74 |
 | `scripts/tests/quick-open-query.test.cjs` | 51 |
 | `scripts/tests/radio-nav.test.cjs` | 57 |
 | `scripts/tests/recent-commands.test.cjs` | 31 |
@@ -1068,7 +1070,7 @@
 | `scripts/tests/symbol-search.test.cjs` | 53 |
 | `scripts/tests/sync-main.test.cjs` | 135 |
 | `scripts/tests/sync.test.cjs` | 58 |
-| `scripts/tests/syncserver-docsize.test.cjs` | 31 |
+| `scripts/tests/syncserver-docsize.test.cjs` | 42 |
 | `scripts/tests/syncserver-github.test.cjs` | 157 |
 | `scripts/tests/syncserver.test.cjs` | 90 |
 | `scripts/tests/task-history.test.cjs` | 50 |
@@ -1124,7 +1126,7 @@
 | Dosya | Satır |
 |---|---|
 | `server/analytics-server.mjs` | 135 |
-| `server/sync-server.mjs` | 449 |
+| `server/sync-server.mjs` | 451 |
 
 ## IPC kanalları
 | Grup | Kanallar |

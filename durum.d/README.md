@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261227-070751-is-yuku-7-dilim-86-093d|27.12.2026 · is-yuku-7-dilim-86]] → [[debugging]]
 - [[20261227-064623-is-yuku-7-dilim-85b-57d6|27.12.2026 · is-yuku-7-dilim-85b]] → [[qa-automation]]
 - [[20261227-053134-is-yuku-7-dilim-85-536c|27.12.2026 · is-yuku-7-dilim-85]] → [[docs/brain/actions/audit|audit]]
 - [[20261226-195638-is-yuku-7-dilim-84-0686|26.12.2026 · is-yuku-7-dilim-84]] → [[docs/brain/actions/audit|audit]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261226-133311-is-yuku-7-dilim-60-517c|26.12.2026 · is-yuku-7-dilim-60]] → [[mcp]]
 - [[20261226-131641-is-yuku-7-dilim-59-d247|26.12.2026 · is-yuku-7-dilim-59]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261226-130446-bakim-bagimlilik-dal-8b14|26.12.2026 · bakim-bagimlilik-dal]] → [[qa-automation]]
-- [[20261226-124844-is-yuku-7-dilim-58-d0b1|26.12.2026 · is-yuku-7-dilim-58]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261226-123950-is-yuku-7-dilim-57-d116|26.12.2026 · is-yuku-7-dilim-57]] → [[agent-board]]
 - [[20261226-123151-is-yuku-7-dilim-56-f956|26.12.2026 · is-yuku-7-dilim-56]] → [[git-github]]
 - [[20261226-122117-is-yuku-7-dilim-55-4a0f|26.12.2026 · is-yuku-7-dilim-55]] → [[search-palette]]

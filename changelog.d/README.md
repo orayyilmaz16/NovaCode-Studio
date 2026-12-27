@@ -23,6 +23,9 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261227-070423-ajan-komut-geri-al-e2b4|feat · Ajan komutları geri alınabilir]] → [[git-github]] · [[preview]] · [[source-control]]
+- [[20261227-070203-sync-yorum-siniri-2e09|improve · Eşzamanlama sunucusu]] → [[sync-deploy]] · [[collab-invite]] · [[git-github]]
+- [[20261227-070203-python-adim-kosul-cc55|feat · Python hata ayıklama]] → [[debugging]]
 - [[20261227-053133-app-bolme-ec11|improve · Bakım]]
 - [[20261226-195637-buyuk-dosya-bolme-ab4f|improve · Bakım]] → [[explorer]] · [[git-github]] · [[terminal]]
 - [[20261226-193910-sync-oda-siniri-bc71|fix · Güvenlik]] → [[security-kvkk]] · [[sync-deploy]] · [[collab-invite]]
