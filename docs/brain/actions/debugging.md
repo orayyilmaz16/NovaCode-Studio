@@ -59,7 +59,7 @@ Güvenilmeyen klasörde `dbg:start` hiç başlamaz; hata ayıklama konsoluna `tr
 - **Komşu aksiyonlar:** [[editor-tools]] (kod ×1) · [[http-client]] (kod ×1) · [[notebook]] (kod ×1)
 - **Açık işler:** [[20261227-073754-is-yuku-7-dilim-87-f04e|27.12.2026 · is-yuku-7-dilim-87]]: tam arayüzlü ajan penceresi 7B ile elle denenmedi; 7B aynı hatalı çağrıyı tekrarlayabiliy… · [[20261227-070751-is-yuku-7-dilim-86-093d|27.12.2026 · is-yuku-7-dilim-86]]: ajan akışları gerçek modelle denenemedi (yerel 0.5b model araç çağrısı kuramıyor); komut … · [[20261226-190824-is-yuku-7-dilim-81-e5b5|26.12.2026 · is-yuku-7-dilim-81]]: Python'da adım/koşullu kesme noktası yok, ifade yürütme yok; model önerisi gerçek modelle… · [[20261226-171353-is-yuku-7-dilim-72-0525|26.12.2026 · is-yuku-7-dilim-72]]: yalnız Node/JS; koşullu kesme noktası/adım yok
 - **İlgili kararlar (tahmini):** [[DECISIONS#27.12.2026 — Python hata ayıklama genişlemesi, komut etkilerinin geri alınması, yorum sayısı sınırı|27.12.2026 — Python hata ayıklama genişlemesi, komut et…]] · [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) ve model…]] · [[karar-2026-12#04.12.2026 — Hata ayıklama YZ açıklaması yalnız yerel model|04.12.2026 — Hata ayıklama YZ açıklaması yalnız yerel m…]] · [[karar-2026-11#12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)|12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)]]
-- **Son sürümler (tahmini):** [[v1.18.0]] · [[v1.10.1]]
+- **Son sürümler (tahmini):** [[v1.43.0]] · [[v1.18.0]] · [[v1.10.1]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 

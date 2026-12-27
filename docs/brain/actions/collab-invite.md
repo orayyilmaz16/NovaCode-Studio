@@ -46,7 +46,7 @@ Gezgin satırında, o dosyada olan katılımcıların renkli noktaları (en çok
 - **Komşu aksiyonlar:** [[data-viewers]] (test ×1) · [[sqlite-viewer]] (test ×1) · [[i18n]] (kod ×1) · [[settings]] (kod ×1)
 - **Açık işler:** [[20261226-192636-is-yuku-7-dilim-82-10f1|26.12.2026 · is-yuku-7-dilim-82]]: sunucu istemci davranışını zorlayamaz (yorum şişirme); gerçek iki istemciyle elle denenme…
 - **İlgili kararlar (tahmini):** [[DECISIONS#26.12.2026 — Eşzamanlama sunucusunda oda başına belge boyutu sınırı|26.12.2026 — Eşzamanlama sunucusunda oda başına belge b…]] · [[karar-2026-12#10.12.2026 (Ortak düzenleme oturum akışı, ad doğrulama; token ödünleşimi daraldı)|10.12.2026 (Ortak düzenleme: oturum akışı, ad doğrulama…]] · [[karar-2026-12#10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etiketi)|10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etik…]] · [[karar-2026-12#10.12.2026 (Ortak düzenleme GitHub girişi ister)|10.12.2026 (Ortak düzenleme GitHub girişi ister)]]
-- **Son sürümler (tahmini):** [[v1.37.0]] · [[v1.35.0]] · [[v1.30.0]]
+- **Son sürümler (tahmini):** [[v1.43.0]] · [[v1.37.0]] · [[v1.35.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 
