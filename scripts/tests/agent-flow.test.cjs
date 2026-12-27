@@ -60,6 +60,21 @@ const mkRoot = (files = {}) => { const d = fs.mkdtempSync(path.join(os.tmpdir(),
   ok(/HATA/.test(e1) && cache.size >= 1, 'hata sonucu önbelleğe girmez (istisna)');
   ok(!cache.isCacheable('write_file') && !cache.isCacheable('run_command') && F.createToolCache(fs.statSync).get('write_file', {}, root0) === undefined, 'yazma/komut önbelleklenmez');
 
+  // 1b) Döngü bekçisi: aynı çağrı + aynı sonuç 3. kez çalıştırılmaz; farklı girdi/sonuç, sıfırlama sayacı temizler
+  const lgd = F.createLoopGuard(3);
+  const inp = { file: 'a.py', lines: [8] };
+  lgd.record('debug_inspect', inp, 'sonuc'); lgd.record('debug_inspect', { ...inp }, 'sonuc');
+  ok(typeof lgd.check('debug_inspect', inp) === 'string' && /Döngü uyarısı/.test(lgd.check('debug_inspect', inp)) && /Loop warning/.test(lgd.check('debug_inspect', inp)), 'döngü bekçisi: aynı girdi + aynı sonuç 2 kez görüldüyse 3. çağrı çalıştırılmaz (TR+EN yönlendirme)');
+  ok(lgd.check('debug_inspect', { file: 'a.py', lines: [9] }) === null && lgd.check('read_file', inp) === null, 'döngü bekçisi: farklı girdi ya da farklı araç engellenmez');
+  const lgb = F.createLoopGuard(3); lgb.record('run_command', { command: 'npm test' }, 'FAIL'); lgb.record('run_command', { command: 'npm test' }, 'PASS');
+  ok(lgb.check('run_command', { command: 'npm test' }) === null, 'döngü bekçisi: sonuç değiştiyse (test düzeldi) sayaç sıfırdan başlar');
+  lgd.reset(); ok(lgd.check('debug_inspect', inp) === null && lgd.size === 0, 'döngü bekçisi: reset (dosya yazıldı) sayaçları temizler');
+  // bekçi engeli hata sayılır → mevcut hata izleyicisi 3. tekrarda ajanı durdurur (gerçek 7B döngüsünün zinciri: çağır, çağır, engel, engel, engel → dur)
+  const trk = require(path.join(ROOT, 'electron/ai/agent-guard.cjs')).createFailureTracker(3); const lgz = F.createLoopGuard(3); const verdicts = [];
+  for (let i = 0; i < 6; i++) { const hint = lgz.check('debug_inspect', inp); if (!hint) lgz.record('debug_inspect', inp, 'ayni'); verdicts.push(trk.record('debug_inspect', inp, !!hint)); }
+  ok(verdicts.includes('stop') && verdicts.indexOf('stop') === 4, 'bekçi + hata izleyicisi: 2 çalıştırma, 3. ve 4. çağrı engel (uyarı), 5. çağrıda ajan durur', verdicts.join());
+  const src = fs.readFileSync(path.join(ROOT, 'electron/ai/ai.cjs'), 'utf8');
+  ok(/flow\.createLoopGuard\(3\)/.test(src) && /loopGuard\.check\(u\.name, u\.input\)/.test(src) && /loopGuard\.reset\(\)/.test(src), 'ai.cjs: bekçi çağrıdan önce denetler, yazma/komut etkisinde sıfırlar');
   // 2) Doğrulama komutları: ürettikleri komutlar otonom izin listesinde olmalı
   const det = (files) => F.detectVerifyCommands({ readText: (r) => (files[r] != null ? files[r] : null), exists: (r) => files[r] != null });
   const c1 = det({ 'package.json': JSON.stringify({ scripts: { test: 'x', lint: 'y', typecheck: 'z', build: 'b', evil: 'rm -rf /' } }) });

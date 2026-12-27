@@ -23,6 +23,8 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261227-075317-beyin-kasa-guncel-2fc3|docs · Belgeler]] → [[debugging]] · [[obsidian]] · [[doc-sync]]
+- [[20261227-075316-ajan-dongu-bekcisi-e43f|improve · Ajan döngü bekçisi]] → [[preview]]
 - [[20261227-073753-py-kosul-uyari-4ac5|improve · Python hata ayıklama]] → [[debugging]] · [[testing]]
 - [[20261227-070423-ajan-komut-geri-al-e2b4|feat · Ajan komutları geri alınabilir]] → [[git-github]] · [[preview]] · [[source-control]]
 - [[20261227-070203-sync-yorum-siniri-2e09|improve · Eşzamanlama sunucusu]] → [[sync-deploy]] · [[collab-invite]] · [[git-github]]

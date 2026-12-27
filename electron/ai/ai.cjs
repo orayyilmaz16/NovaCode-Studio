@@ -340,6 +340,7 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
       const tracker = guard.createFailureTracker(req.maxRepeat);
       let halted = false;
       let verifyRounds = 0;
+      const loopGuard = flow.createLoopGuard(3); let loopHint = null; // döngü bekçisi (aynı çağrı/aynı sonuç)
       for (let step = 0; step < (agent ? maxSteps : 1); step++) {
         const turn = await call(cfg, system, messages, agent ? [...TOOLS, ...(delegateOn ? [DELEGATE_TOOL] : []), ...mcpTools, ...extTools.defs()] : null, (text) => emit({ type: 'text', text }), run.abort.signal);
         total.in += turn.usage.in; total.out += turn.usage.out;
@@ -408,7 +409,11 @@ function register({ getWindow, getRoot, runGit, github, isValidPath, getMcp, loc
           if (held) { out = tx('fileLocked', uiLang).replace('{agent}', held); isError = true; }
           else if (rootHeld) { out = tx('rootLocked', uiLang).replace('{agent}', rootHeld); isError = true; held = rootHeld; }
           else if (u.name === 'delegate_tasks' && delegateOn) { try { out = await delegate(u.input); } catch (err) { out = 'Hata: ' + err.message; isError = true; } }
-          else try { out = await runTool(u.name, u.input, ctx); } catch (err) { out = 'Hata: ' + err.message; isError = true; }
+          else if ((loopHint = loopGuard.check(u.name, u.input))) { out = loopHint; isError = true; } // aynı çağrı + aynı sonuç: çalıştırma, onay isteme, modeli yönlendir
+          else {
+            try { out = await runTool(u.name, u.input, ctx); } catch (err) { out = 'Hata: ' + err.message; isError = true; }
+            if (FILE_EDIT_TOOLS.has(u.name) || (typeof out === 'string' && out.includes('[komut etkisi]'))) loopGuard.reset(); else loopGuard.record(u.name, u.input, String(out));
+          }
           if (FILE_EDIT_TOOLS.has(u.name)) checkpoints.seal(runId, run.cpN);
           if (typeof out === 'string' && out.startsWith('Kullanıcı reddetti') && run.denyReason) { out += ` Gerekçe (kullanıcı): ${run.denyReason}`; run.denyReason = ''; } // ajan aynı hatayı tekrarlamasın
           // Komut hata koduyla bittiyse (derleme/test başarısız) kart kırmızı görünsün; model çıktıyı yine okur
