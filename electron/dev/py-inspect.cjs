@@ -45,7 +45,8 @@ def ev(node, frame, budget):
         n = node.id
         if n in frame.f_locals: return frame.f_locals[n]
         if n in frame.f_globals: return frame.f_globals[n]
-        raise Unsafe('name-not-found')
+        have = [k for k in list(frame.f_locals) + [g for g in frame.f_globals if g not in frame.f_locals] if not k.startswith('__') and not SECRET.search(k) and type(frame.f_locals.get(k, frame.f_globals.get(k))).__name__ not in ('module', 'function', 'type', 'builtin_function_or_method')]
+        raise Unsafe('name-not-found: ' + n + ' (mevcut: ' + ', '.join(have[:12]) + ')')
     if t is ast.Attribute:
         cur = ev(node.value, frame, budget)
         if node.attr.startswith('_'): raise Unsafe('private-attribute')
@@ -241,8 +242,8 @@ async function inspect({ root, file, lines, watch, args, timeoutMs, env, conditi
   if (!ls.length) return { success: false, error: 'no-lines' };
   const exprs = (Array.isArray(watch) ? watch : []).map((e) => String(e || '').slice(0, 120)).filter((e) => e.trim()).slice(0, 8);
   // Koşullu kesme noktası (satır → güvenli ifade), N. isabette dur, durduktan sonra en çok 20 adım (into/over/out). İfadeler harness'ta AST beyaz listesiyle değerlendirilir; gizli ad içeren ifade reddedilir.
-  const cond = {};
-  if (conditions && typeof conditions === 'object') for (const [k, v] of Object.entries(conditions).slice(0, 5)) { const n = Number(k); if (ls.includes(n) && typeof v === 'string' && v.trim() && v.length <= 120) cond[n] = v.trim(); }
+  const cond = {}; const ignoredConditions = []; // geçersiz anahtar (satır no değil / lines içinde yok) sessiz yok sayılmaz: modele bildirilir
+  if (conditions && typeof conditions === 'object') for (const [k, v] of Object.entries(conditions).slice(0, 5)) { const n = Number(k); if (Number.isInteger(n) && ls.includes(n) && typeof v === 'string' && v.trim() && v.length <= 120) cond[n] = v.trim(); else ignoredConditions.push(String(k).slice(0, 30)); }
   const hit = Math.min(1000, Math.max(1, Math.round(Number(hitCount)) || 1));
   const nSteps = Math.min(20, Math.max(0, Math.round(Number(steps)) || 0));
   const mode = ['into', 'over', 'out'].includes(stepMode) ? stepMode : 'into';
@@ -271,8 +272,8 @@ async function inspect({ root, file, lines, watch, args, timeoutMs, env, conditi
     const timer = setTimeout(() => { timedOut = true; try { killTree(child.pid); } catch { /* */ } }, wait);
     await done; clearTimeout(timer);
     let res = null; try { res = JSON.parse(fs.readFileSync(outFile, 'utf8')); } catch { /* durmadı */ }
-    if (res && res.hit) return { success: true, hit: true, reason: 'breakpoint', stack: res.stack, vars: res.vars, watch: res.watch, steps: res.steps || [], final: res.final || null, ended: !!res.ended, line: res.line, output };
-    return { success: true, hit: false, exited: !timedOut, timedOut, condError: res && res.condError ? res.condError : null, output };
+    if (res && res.hit) return { success: true, hit: true, reason: 'breakpoint', stack: res.stack, vars: res.vars, watch: res.watch, steps: res.steps || [], final: res.final || null, ended: !!res.ended, line: res.line, ignoredConditions, lines: ls, output };
+    return { success: true, hit: false, exited: !timedOut, timedOut, condError: res && res.condError ? res.condError : null, ignoredConditions, lines: ls, output };
   } finally { cleanup(); }
 }
 
