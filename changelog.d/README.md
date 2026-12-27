@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261227-162838-ssh-ajan-hata-68a9|fix · SSH ajanı kapalıyken doğru hata]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[remote-ssh]]
 - [[20261227-161650-ssh-agac-butce-cd66|fix · Uzak klasör ağacı daha hızlı açılır]] → [[remote-ssh]] · [[search-palette]] · [[docs/brain/actions/audit|audit]]
 
 Bağlam: [[MAP]]
