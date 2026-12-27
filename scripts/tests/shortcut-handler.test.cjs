@@ -1,5 +1,6 @@
 // Genel kısayol işleyicisi (src/services/shortcutHandler.ts, App.tsx'ten taşındı): tuş → eylem eşlemesi, terminal ve F tuşu davranışı.
 // Çalıştırma: node scripts/tests/shortcut-handler.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const path = require('path');
 const fs = require('fs');
 let fails = 0;
@@ -56,7 +57,7 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     // tanımsız tuş sessizce yok sayılır
     calls.length = 0;
     ok(key('q') === false && calls.length === 0, 'eşleşmeyen tuş hiçbir şey yapmaz');
-    const src = fs.readFileSync(path.join(root, 'src/App.tsx'), 'utf8');
+    const src = appSource();
     ok(/createShortcutHandler\(/.test(src) && !/case 'commandPalette'/.test(src), 'App.tsx işleyiciyi shortcutHandler.ts\'ten kullanır (gövde App içinde değil)');
   } finally {
     await vite.close();

@@ -1,5 +1,6 @@
 // Bağlayıcılar sayfası: katalog bütünlüğü, yapılandırma ekleme/çıkarma (saf mantık), 8 dil ve bağlantılar.
 // Çalıştırma: node scripts/tests/connectors.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -74,7 +75,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
   ok(catKeys.every((k) => keys.includes(k)), 'kategori anahtarları tanımlı');
   const aw = read('src/components/AgentWindow.tsx');
   ok(/nova:connectors/.test(read('src/components/ConnectorsHost.tsx')) && /nova:connectors/.test(aw) && !/view === 'connectors'/.test(aw), 'Agent Window yan gezinmesi bağımsız pencereyi olayla açar');
-  ok(/<ConnectorsHost/.test(read('src/App.tsx')) && /<ConnectorsHost/.test(read('src/AgentApp.tsx')), 'pencere ana uygulamada ve Agent Window kökünde bağlı');
+  ok(/<ConnectorsHost/.test(appSource()) && /<ConnectorsHost/.test(read('src/AgentApp.tsx')), 'pencere ana uygulamada ve Agent Window kökünde bağlı');
   ok(/const needsLogin/.test(page) && /const isLinked/.test(page) && /needsLogin\(s, c\.token\)\) return/.test(page) && !/state === 'ready' && <span/.test(page), 'girişsiz "hazır" sunucu bağlı sayılmaz, Giriş yap gösterilir');
   ok(/backdrop-blur/.test(page) && /createPortal/.test(page), 'pencere bulanık arka planlı modal (portal)');
   ok(/mcp:marketList/.test(read('electron/mcp/mcp.cjs')) && /marketResolve/.test(read('electron-preload.cjs')) && !/pluginScan|pickDir/.test(read('electron/mcp/mcp.cjs') + read('electron-preload.cjs') + read('electron-main.cjs')), 'pazaryeri IPC + preload bağlı, yerel klasör tarama kalktı');

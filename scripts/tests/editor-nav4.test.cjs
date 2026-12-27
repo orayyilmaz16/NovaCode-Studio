@@ -1,6 +1,7 @@
 // Editör + gezgin dördüncü tur: değişen dosya gezintisi (izlenmeyen klasör, alt klasör öneki), sekme grubu klasör kapsamı + "mevcut sekmeleri kapat",
 // tür süzgeci dışlama / "yalnız klasörler", "son N dakikada değişenler" önayarı, değişen gezinti kısayolları, snippet gizli değer uyarısı,
 // büyük dosya salt okunur parça görünümü, tembel yükleme ve 8 dilli sözlük. Çalıştırma: node scripts/tests/editor-nav4.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -56,7 +57,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     if (gitOk) ok(prefix === 'a/b/', 'git rev-parse --show-prefix: "a/b/" biçimi');
     const gsrc = rd('electron/git/git.cjs');
     ok(/'rev-parse', '--show-prefix'/.test(gsrc) && /prefix: prefixRes\.success/.test(gsrc), 'ana süreç: git:status önek döndürür');
-    ok(/buildGitDecor/.test(rd('src/App.tsx')) && /expandUntracked/.test(rd('src/components/EditorNavHost.tsx')), 'App gezgin işaretini, gezinti klasör genişletmeyi kullanır');
+    ok(/buildGitDecor/.test(appSource()) && /expandUntracked/.test(rd('src/components/EditorNavHost.tsx')), 'App gezgin işaretini, gezinti klasör genişletmeyi kullanır');
 
     // ---- 2) Sekme grupları: klasör kapsamı + mevcut sekmeleri kapat
     const T = await vite.ssrLoadModule('/src/services/tabSets.ts');
@@ -87,7 +88,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     log.length = 0; let called = false;
     r = await T.restoreSet({ ...set, paths: ['C:/yok/c.ts'] }, deps({ closeOthers: async () => { called = true; return true; } }));
     ok(!called && r.opened === 0, 'geri yükle: açılacak dosya yoksa "hepsini kapat" çalışmaz (veri kaybı yok)');
-    const app = rd('src/App.tsx');
+    const app = appSource();
     ok(/const closeExcept = async \(keep/.test(app) && /confirmDirty\(drop\.filter\(\(f\) => f\.isModified && !f\.diff\)\)/.test(app) && /closeTabs=\{closeExcept\}/.test(app), 'App: grup dışı kapatma kirli sekmeyi Kaydet/Kaydetme/İptal ile sorar');
     const dlg = rd('src/components/TabSetsDialog.tsx');
     ok(/saveSet\(store\(\), name, paths, activePath, Date\.now\(\), folderOnly \? rootPath : null\)/.test(dlg) && /closeOthers: closeOld && closeTabs/.test(dlg) && /r\.cancelled/.test(dlg), 'pencere: "yalnız bu klasör" ve "sekmeleri kapat" seçenekleri bağlı, vazgeçme işlenir');

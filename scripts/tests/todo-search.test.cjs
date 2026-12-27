@@ -1,5 +1,6 @@
 'use strict';
 // "TODO ve FIXME ara" (21.12.2026): hazır düzenli ifade doğru satırları yakalar; palet, menü, arama paneli ve 8 dil bağlı.
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
@@ -14,7 +15,7 @@ for (const s of ['todos.length', 'autodoc', 'TODOS', 'XXXL']) ok(!re.test(s), `y
 const seed = /query: TODO_QUERY, regex: true, n: \(prev\?\.n \?\? 0\) \+ 1/.test(src);
 ok(seed, 'her çağrıda n artar (aynı sorgu yeniden uygulanabilir)');
 ok(/findTodos/.test(rd('src/services/appMenus.ts')) && /id: 'findTodos'/.test(rd('src/services/appMenus.ts')), 'palet komutu ve menü satırı var');
-ok(/findTodos: \(\) => \{ if \(!rootRef\.current\) return;/.test(rd('src/App.tsx')), 'klasör yokken çalışmaz');
+ok(/findTodos: \(\) => \{ if \(!rootRef\.current\) return;/.test(appSource()), 'klasör yokken çalışmaz');
 ok(/seed\?\.n\]/.test(rd('src/components/SearchPanel.tsx')) && /setCase\(true\)/.test(rd('src/components/SearchPanel.tsx')), 'arama paneli tohumu uygular (regex, tam eşleşme kapalı)');
 const m = /cmdFindTodos: \{([\s\S]*?)\n  \},/.exec(rd('src/i18n/uiText.ts'));
 ok(m && ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}: "`).test(m[1])), 'cmdFindTodos 8 dilde');

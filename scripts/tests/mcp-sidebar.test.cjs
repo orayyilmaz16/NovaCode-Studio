@@ -1,6 +1,7 @@
 // MCP hızlı kenar çubuğu testleri: özet/rozet/hızlı eylem mantığı, dış depo (abonelik, hata dayanıklılığı), panel ve simge çıktısı,
 // 8 dilde metin bütünlüğü ve App entegrasyonunun (etkinlik çubuğu, panel, menü, komut paleti) kayma koruması.
 // Çalıştırma: node scripts/tests/mcp-sidebar.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 let fails = 0;
@@ -117,7 +118,7 @@ const tool = (n) => ({ name: n, description: n });
     ok(/actMcp: \{\s*tr: "[^"]+", en: "[^"]+", de: "[^"]+", ru: "[^"]+", ar: "[^"]+", es: "[^"]+", fr: "[^"]+", az: "[^"]+"/.test(act), 'metin: actMcp 8 dilde (açılışta gerekir, ana sözlükte)');
 
     // ---- App entegrasyonu kayma koruması
-    const app = fs.readFileSync(path.join(root, 'src/App.tsx'), 'utf8') + fs.readFileSync(path.join(root, 'src/services/appMenus.ts'), 'utf8') + fs.readFileSync(path.join(root, 'src/services/panelLayout.ts'), 'utf8') + fs.readFileSync(path.join(root, 'src/services/usePanelState.ts'), 'utf8') + fs.readFileSync(path.join(root, 'src/components/ActivityBar.tsx'), 'utf8'); // etkinlik çubuğu ActivityBar.tsx'e taşındı (22.12.2026); menü/palet appMenus.ts'e (15.12.2026), sekme türü ve karar mantığı panelLayout.ts'e taşındı (18.12.2026)
+    const app = appSource() + fs.readFileSync(path.join(root, 'src/services/appMenus.ts'), 'utf8') + fs.readFileSync(path.join(root, 'src/services/panelLayout.ts'), 'utf8') + fs.readFileSync(path.join(root, 'src/services/usePanelState.ts'), 'utf8') + fs.readFileSync(path.join(root, 'src/components/ActivityBar.tsx'), 'utf8'); // etkinlik çubuğu ActivityBar.tsx'e taşındı (22.12.2026); menü/palet appMenus.ts'e (15.12.2026), sekme türü ve karar mantığı panelLayout.ts'e taşındı (18.12.2026)
     ok((app.match(/'debug' \| 'mcp'/g) || []).length === 1 && /useState<SidebarTab>\('files'\)/.test(app), 'App: kenar çubuğu sekme türü tek yerde (SidebarTab) tanımlı, "mcp" içerir ve durum onu kullanır');
     ok(/(pickSidebar|onPick)\('mcp'\)/.test(app) && /McpActivityIcon/.test(app) && /activeSidebarTab === 'mcp'/.test(app), 'App: etkinlik çubuğu düğmesi ve panel dalı var');
     ok(/L\.pickSidebarForce\('mcp'\)/.test(app) && /id: 'mcp'/.test(app), 'App: Görünüm menüsü ve komut paleti girdisi var');

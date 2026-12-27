@@ -1,5 +1,6 @@
 // SSH yeniden bağlanma ve SFTP aktarım arayüzü testleri (src/services/sshReconnect.ts, sftpTransfer.ts + bileşen kaynak denetimi).
 // Çalıştırma: node scripts/tests/ssh-reconnect.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 
@@ -47,7 +48,7 @@ const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
     ok(/hostkey-changed/.test(rr) && /hostKeyAnswer\(ev\.reqId, false\)/.test(rr), 'parmak izi değişirse/yeni onay gerekirse otomatik bağlanma durur ve onay REDDEDİLİR');
     const host = read('src/components/TunnelHost.tsx');
     ok(/nova:sftp/.test(host) && /nova:ssh-lost/.test(host) && /initial=\{lostSeen\}/.test(host), 'TunnelHost: SFTP ve yeniden bağlanma olayları, tembel yüklemede ilk olay kaybolmaz');
-    const app = read('src/App.tsx');
+    const app = appSource();
     ok(/nova:ssh-lost/.test(app) && /ev\.reason !== 'closed'/.test(app), 'App: yalnız kullanıcı kapatmadıysa kopma bildirimi');
     const pre = read('electron-preload.cjs');
     ok(['transferUpload', 'transferDownload', 'transferCancel', 'transferList'].every((k) => pre.includes(k + ':')), 'preload: aktarım köprüsü');

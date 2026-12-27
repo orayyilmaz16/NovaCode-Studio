@@ -1,5 +1,6 @@
 // Yardım ve erişilebilirlik: kısayol hızlı başvurusu, "Başlarken" listesi, ekran okuyucu duyuruları, yüksek kontrast CSS.
 // Çalıştırma: node scripts/tests/help-a11y.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 let fails = 0;
@@ -139,7 +140,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
   }
 
   // ---- bağlantılar ve CSS
-  const app = read('src/App.tsx');
+  const app = appSource();
   ok(/<HelpLayer openFiles=\{openFiles\} activeFileId=\{activeFileId\} \/>/.test(app), 'App.tsx: HelpLayer bağlı (tek satır)');
   ok(/GettingStarted/.test(read('src/components/LandingPage.tsx')), 'karşılama: Başlarken listesi çizilir');
   ok(/shortcutSheet/.test(read('src/services/appMenus.ts')) && /openShortcutSheet/.test(read('src/services/appMenus.ts')), 'palet ve Yardım menüsü hızlı başvuruyu açar');

@@ -1,6 +1,7 @@
 // Editör + gezgin üçüncü tur: gezgin tür süzgeci, sekme grupları, "Kaydedilmedi" işaretinin geri alınca kalkması, girinti çevirme geri alma,
 // arama kapsam önayarları, kalıcı "yalnız değişenler" ayarı ve değişen dosyalar gezintisi.
 // Çalıştırma: node scripts/tests/editor-explorer.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..', '..');
@@ -39,7 +40,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     h = mk(file({ isModified: false }));
     ok(D.settleDirty(h.ref, h.setOpen, 'a', 'saved') === true && h.ref.current[0].isModified === false, 'kirli: zaten temizse yeniden kirli işaretlenmez');
     ok(D.settleDirty(h.ref, h.setOpen, 'yok', 'x') === false, 'kirli: bilinmeyen sekme');
-    const app = rd('src/App.tsx');
+    const app = appSource();
     ok(/settleDirty\(openFilesRef, setOpenFiles, id, newContent\)\) markDirty\(id\)/.test(app), 'App: içerik bildirimi önce settleDirty, olmazsa markDirty');
     const sv = rd('src/services/useSaveFile.ts');
     ok(/isModified: typedMeanwhile/.test(sv), 'kaydetme yolu: yazma sürerken yazıldıysa kirli kalır (değişmedi)');

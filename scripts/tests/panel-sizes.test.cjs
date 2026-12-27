@@ -1,12 +1,13 @@
 'use strict';
 // usePanelSizes (App.tsx bölmesi, 21.12.2026): anahtarlar ve varsayılanlar eskisiyle AYNI olmalı (kullanıcının kayıtlı boyutları bozulmasın).
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 let fails = 0;
 const ok = (c, m) => { if (c) console.log('ok  ' + m); else { fails++; console.log('FAIL ' + m); } };
 const hook = fs.readFileSync(path.join(ROOT, 'src', 'services', 'usePanelSizes.ts'), 'utf8');
-const app = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+const app = appSource();
 for (const [k, d] of [['nova.sidebarWidth', 256], ['nova.terminalHeight', 208], ['nova.previewWidth', 560], ['nova.aiWidth', 380]]) {
   ok(new RegExp(`\\['${k.replace('.', '\\.')}', ${d}\\]`).test(hook), `${k} anahtarı ve varsayılan ${d} değişmedi`);
 }

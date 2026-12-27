@@ -1,5 +1,6 @@
 // Ajan penceresi sözleşme testi: 8 dil, App bağlantısı (yan panelle karşılıklı dışlama), hareket/duyarlılık CSS'i, güvenlik (ham HTML yok).
 // Çalıştırma: node scripts/tests/agent-window.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -36,7 +37,7 @@ ok(/Escape/.test(comp) && /TEXTAREA/.test(comp), 'Esc kapatır ama mesaj kutusun
 ok(/pointer-events-none/.test(comp), 'pencere kalıcı (arka plan etkileşimli)');
 
 // ---------- App bağlantısı ----------
-const app = read('src/App.tsx') + '\n' + read('src/services/appMenus.ts') + '\n' + read('src/services/usePanelState.ts') + '\n' + read('src/services/usePanelActions.ts'); // menü ve palet tanımı appMenus.ts'e taşındı (15.12.2026)
+const app = appSource() + '\n' + read('src/services/appMenus.ts') + '\n' + read('src/services/usePanelState.ts') + '\n' + read('src/services/usePanelActions.ts'); // menü ve palet tanımı appMenus.ts'e taşındı (15.12.2026)
 ok(/const toggleAgent = /.test(app) && /agentOpen/.test(app), 'App: toggleAgent ve agentOpen var');
 ok(/showRightPanel === 'ai'\) setAgentOpen\(false\)/.test(app), 'yan panel AI açılınca ajan penceresi kapanır (sohbet deposu çakışmaz)');
 ok(/setShowRightPanel\(closeInlineAi\)/.test(app) && /p === 'ai' \? null : p/.test(read('src/services/panelLayout.ts')), 'pencere açılınca yan panel AI kapanır (closeInlineAi: yalnız ai kapanır, önizleme kalır)');
@@ -96,10 +97,10 @@ ok(/\.aw-rail\[data-open="false"\]/.test(read('src/style.css')) && /aw-scrim\[da
   ok(/agent:state', open\)/.test(main) && !/webContents\.send\('agent:state', true\);\s*\n\}/.test(main), 'durum olayı pencere gösterilince/gizlenince gider (yüklenirken değil)');
   ok(/prewarm: \(on\) => ipcRenderer\.invoke\('agent:prewarm', !!on\)/.test(pre) && /setAlwaysOnTop: \(on\) => ipcRenderer\.invoke\('agent:always-on-top', !!on\)/.test(pre), 'preload köprüsü boolean zorlar');
   // App bağlantısı
-  const app2 = read('src/App.tsx');
+  const app2 = appSource();
   ok(/useSettingValue\('agentWinPrewarm'\) !== false/.test(app2) && /useSettingValue\('agentWinAlwaysOnTop'\) === true/.test(app2) && /useSettingValue\('agentWinButton'\) !== false/.test(app2), 'App üç ayarı okur (varsayılanlar şemayla aynı)');
   ok(/requestIdleCallback[\s\S]*?aw\.prewarm\(true\)/.test(app2) && /aw\.prewarm\(false\)/.test(app2), 'ön ısıtma açılış sakinleşince (boşta) başlar, ayar kapanınca bırakılır');
-  ok(/setAlwaysOnTop\(agentWinOnTop\)/.test(app2), 'her zaman üstte ayarı ana sürece iletilir');
+  ok(/setAlwaysOnTop\(onTop\)/.test(app2), 'her zaman üstte ayarı ana sürece iletilir');
   // Ajan penceresi hızlı ilk çizim
   const aa = read('src/AgentApp.tsx');
   ok(/setRoot\(ctx\.root\);\s*\n\s*setReady\(true\);/.test(aa), 'ilk çizim yalnız klasör yoluna bağlı; ağaç/git arkadan gelir');
@@ -146,7 +147,7 @@ ok(/\.aw-rail\[data-open="false"\]/.test(read('src/style.css')) && /aw-scrim\[da
   const ssh = read('electron/remote/ssh.cjs');
   const main2 = read('electron-main.cjs');
   const pre2 = read('electron-preload.cjs');
-  const app2 = read('src/App.tsx');
+  const app2 = appSource();
   const usedR = [...remote.matchAll(/\bt\('(\w+)'\)/g)].map((m) => m[1]);
   ok(usedR.every((k) => keys.includes(k)), 'AgentRemote: kullanılan tüm anahtarlar tanımlı', usedR.filter((k) => !keys.includes(k)).join());
   const usedG = [...panes.matchAll(/\bt\('(\w+)'\)/g)].map((m) => m[1]);

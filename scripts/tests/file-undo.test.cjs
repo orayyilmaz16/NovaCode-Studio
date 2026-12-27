@@ -1,5 +1,6 @@
 // Gezgin geri alma (src/services/fileUndo.ts): yığın sınırı, ters işlem planı, kaynak bağları, 8 dilli metinler.
 // Çalıştırma: node scripts/tests/file-undo.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 let fails = 0;
@@ -39,12 +40,12 @@ const rd = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
   ok(/\[currentRootPath\]\);/.test(ops) && /undoRef\.current = \[\]/.test(ops), 'çalışma klasörü değişince yığın sıfırlanır');
   ok(/existed = await api\.readDirectory\(parent\)/.test(ops) && /if \(made && !existed\) record\(\{ kind: 'create'/.test(ops), 'oluştur: yalnız önceden olmayan öğe geri alma yığınına yazılır (var olan dosya çöpe gitmez)');
   ok(/handleCompare = async/.test(ops) && /liveContent\.current\.get\(f\.id\)/.test(ops) && /diff:compare:/.test(ops), 'karşılaştır: iki dosya okunur, kaydedilmemiş içerik önceliklidir, fark sekmesi açılır');
-  ok(/many\.length === 2 && many\.every\(\(i\) => i\.type === 'file'/.test(rd('src/components/FileTree.tsx')) && /onCompare=\{eCompare\}/.test(rd('src/App.tsx')), 'karşılaştır: yalnız tam iki dosya seçiliyken etkin, App bağlar');
+  ok(/many\.length === 2 && many\.every\(\(i\) => i\.type === 'file'/.test(rd('src/components/FileTree.tsx')) && /onCompare=\{eCompare\}/.test(appSource()), 'karşılaştır: yalnız tam iki dosya seçiliyken etkin, App bağlar');
   const tree = rd('src/components/FileTree.tsx');
   ok(/expCopyName/.test(rd('src/components/FileTree.tsx')) && /expCopyPaths/.test(rd('src/components/FileTree.tsx')) && /expProperties/.test(rd('src/components/FileTree.tsx')), 'gezgin menüsü: adı kopyala, yolları kopyala (çoklu seçim) ve Özellikler var');
   ok(/e\.altKey && !e\.shiftKey[^\n]*'Enter'[^\n]*onProperties/.test(rd('src/components/FileTree.tsx')) && /e\.altKey && e\.shiftKey[^\n]*'c'/.test(rd('src/components/FileTree.tsx')), 'gezgin klavyesi: Alt+Enter Özellikler, Shift+Alt+C yolu kopyalar');
   ok(/e\.key\.toLowerCase\(\) === 'z'/.test(tree) && /closest\?\.\('input, textarea'\)/.test(tree) && /t\('expUndo'\)/.test(tree), 'Ctrl+Z (giriş alanında devre dışı) ve menü satırı var');
-  ok(/onUndo=\{eUndo\}/.test(rd('src/App.tsx')) && /canUndo=\{undoCount > 0\}/.test(rd('src/App.tsx')), 'App geri almayı gezgine bağlar');
+  ok(/onUndo=\{eUndo\}/.test(appSource()) && /canUndo=\{undoCount > 0\}/.test(appSource()), 'App geri almayı gezgine bağlar');
   const ui = rd('src/i18n/uiText.ts');
   ok(['expUndo', 'expUndone', 'expUndoFail'].every((k) => new RegExp(`${k}: \\{\\n\\s+tr: [^\\n]*en: [^\\n]*de: [^\\n]*ru: [^\\n]*ar: [^\\n]*es: [^\\n]*fr: [^\\n]*az: `).test(ui)), 'geri alma metinleri 8 dilde');
   console.log(fails ? `\n${fails} test BAŞARISIZ` : '\nTüm geri alma testleri geçti');

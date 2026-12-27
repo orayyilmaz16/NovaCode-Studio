@@ -1,5 +1,6 @@
 // Konum sekmesi (Bu bilgisayar / klasör) sözleşme testi: 8 dil, ana süreç yetki kontrolleri, preload köprüsü, App/AgentApp bağlantısı, erişilebilirlik.
 // Çalıştırma: node scripts/tests/location-picker.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -42,7 +43,7 @@ const types = read('src/types.ts');
 ok(/pickFolder:/.test(types) && /openRecent:/.test(types), 'types: pickFolder/openRecent tanımlı');
 
 // ---------- Renderer bağlantısı ----------
-const app = read('src/App.tsx');
+const app = appSource();
 ok(/kind === 'workspace-opened'/.test(app) && /applyWorkspace\(data as/.test(app), 'App: workspace-opened çalışma alanını uygular');
 ok((app.match(/onPickFolder=\{handleOpenFolderDialog\}/g) || []).length === 2, 'App: iki AIAssistant da klasör seçimine bağlı');
 const agentApp = read('src/AgentApp.tsx');

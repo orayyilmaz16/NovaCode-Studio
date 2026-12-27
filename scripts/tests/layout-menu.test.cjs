@@ -1,5 +1,6 @@
 // "Düzeni özelleştir" penceresi (VS Code benzeri): statik sözleşme + 8 dil + ayar şeması.
 // Çalıştırma: node scripts/tests/layout-menu.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..', '..');
@@ -7,7 +8,7 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 let fails = 0;
 const ok = (c, m) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m); };
 
-const app = read('src/App.tsx') + '\n' + read('src/services/appMenus.ts') + '\n' + read('src/services/usePanelActions.ts') + '\n' + read('src/services/shortcutHandler.ts'); // kısayol işleyicisi shortcutHandler.ts'e taşındı; menü ve palet tanımı appMenus.ts'e taşındı (15.12.2026); tam ekran/Zen/panel eylemleri usePanelActions.ts'te (22.12.2026)
+const app = appSource() + '\n' + read('src/services/appMenus.ts') + '\n' + read('src/services/usePanelActions.ts') + '\n' + read('src/services/shortcutHandler.ts'); // kısayol işleyicisi shortcutHandler.ts'e taşındı; menü ve palet tanımı appMenus.ts'e taşındı (15.12.2026); tam ekran/Zen/panel eylemleri usePanelActions.ts'te (22.12.2026)
 const shell = read('src/services/useShellListeners.ts'); // Zen, tam ekran, yoğunluk dinleyicileri App.tsx'ten buraya taşındı
 const menu = read('src/components/LayoutMenu.tsx');
 const pal = read('src/components/CommandPalette.tsx');

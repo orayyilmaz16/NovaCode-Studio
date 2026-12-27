@@ -186,7 +186,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 2006 |
+| `src/App.tsx` | 1196 |
 | `src/main.tsx` | 46 |
 | `src/types.ts` | 1131 |
 
@@ -212,6 +212,13 @@
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 114 |
+| `src/components/AppEditorColumn.tsx` | 204 |
+| `src/components/AppFloatingPanels.tsx` | 152 |
+| `src/components/AppHeader.tsx` | 175 |
+| `src/components/AppOverlays.tsx` | 245 |
+| `src/components/AppRightPanels.tsx` | 83 |
+| `src/components/AppSidebar.tsx` | 194 |
+| `src/components/AppStatusBar.tsx` | 139 |
 | `src/components/ApprovalLines.tsx` | 50 |
 | `src/components/BranchBar.tsx` | 21 |
 | `src/components/BranchPicker.tsx` | 204 |
@@ -609,6 +616,7 @@
 | `src/services/tryActions.ts` | 14 |
 | `src/services/updateService.ts` | 31 |
 | `src/services/usageStats.ts` | 37 |
+| `src/services/useAppEffects.ts` | 96 |
 | `src/services/useBackgroundUpdates.ts` | 28 |
 | `src/services/useCollabToken.ts` | 67 |
 | `src/services/useConsoleLogs.ts` | 43 |
@@ -727,7 +735,7 @@
 | `scripts/docker-docs.mjs` | 93 |
 | `scripts/draft-notes.mjs` | 165 |
 | `scripts/durum-add.mjs` | 39 |
-| `scripts/e2e-live.cjs` | 2545 |
+| `scripts/e2e-live.cjs` | 2547 |
 | `scripts/egress-scan.mjs` | 83 |
 | `scripts/error-loop.mjs` | 66 |
 | `scripts/fake-ssh-server.cjs` | 158 |
@@ -775,6 +783,7 @@
 ### Testler
 | Dosya | Satır |
 |---|---|
+| `scripts/tests/_app-src.cjs` | 9 |
 | `scripts/tests/a11y-audit.test.cjs` | 88 |
 | `scripts/tests/accept-review.test.cjs` | 30 |
 | `scripts/tests/agent-board.test.cjs` | 81 |
@@ -792,7 +801,7 @@
 | `scripts/tests/agent-timeline.test.cjs` | 35 |
 | `scripts/tests/agent-touched.test.cjs` | 33 |
 | `scripts/tests/agent-window-ipc.test.cjs` | 115 |
-| `scripts/tests/agent-window.test.cjs` | 177 |
+| `scripts/tests/agent-window.test.cjs` | 178 |
 | `scripts/tests/agent-worktree-sweep.test.cjs` | 34 |
 | `scripts/tests/agent-worktree.test.cjs` | 61 |
 | `scripts/tests/ai-button.test.cjs` | 130 |
@@ -808,16 +817,16 @@
 | `scripts/tests/ai-security.test.cjs` | 84 |
 | `scripts/tests/ai-tools.test.cjs` | 84 |
 | `scripts/tests/analytics.test.cjs` | 143 |
-| `scripts/tests/app-helpers.test.cjs` | 36 |
+| `scripts/tests/app-helpers.test.cjs` | 37 |
 | `scripts/tests/app-size.test.cjs` | 21 |
 | `scripts/tests/audit.test.cjs` | 71 |
 | `scripts/tests/autocommit-subject.test.cjs` | 39 |
 | `scripts/tests/autocommit.test.cjs` | 138 |
 | `scripts/tests/autofix.test.cjs` | 41 |
 | `scripts/tests/autopilot.test.cjs` | 94 |
-| `scripts/tests/blame.test.cjs` | 40 |
+| `scripts/tests/blame.test.cjs` | 41 |
 | `scripts/tests/block-rerun.test.cjs` | 50 |
-| `scripts/tests/bookmarks.test.cjs` | 48 |
+| `scripts/tests/bookmarks.test.cjs` | 49 |
 | `scripts/tests/boot-check.test.cjs` | 43 |
 | `scripts/tests/breadcrumb-menu.test.cjs` | 37 |
 | `scripts/tests/bulk-rename.test.cjs` | 42 |
@@ -849,7 +858,7 @@
 | `scripts/tests/composer-picker.test.cjs` | 38 |
 | `scripts/tests/confirm-dialog.test.cjs` | 70 |
 | `scripts/tests/conflict-ai.test.cjs` | 42 |
-| `scripts/tests/connectors.test.cjs` | 89 |
+| `scripts/tests/connectors.test.cjs` | 90 |
 | `scripts/tests/context-mentions.test.cjs` | 67 |
 | `scripts/tests/context-meter.test.cjs` | 51 |
 | `scripts/tests/context-sets.test.cjs` | 44 |
@@ -872,15 +881,15 @@
 | `scripts/tests/docsync.test.cjs` | 112 |
 | `scripts/tests/draft-notes.test.cjs` | 86 |
 | `scripts/tests/e2e-live.test.cjs` | 28 |
-| `scripts/tests/editor-explorer.test.cjs` | 179 |
-| `scripts/tests/editor-menus.test.cjs` | 89 |
-| `scripts/tests/editor-nav4.test.cjs` | 234 |
+| `scripts/tests/editor-explorer.test.cjs` | 180 |
+| `scripts/tests/editor-menus.test.cjs` | 90 |
+| `scripts/tests/editor-nav4.test.cjs` | 235 |
 | `scripts/tests/egress.test.cjs` | 45 |
 | `scripts/tests/electron-hardening.test.cjs` | 67 |
 | `scripts/tests/electron-layout.test.cjs` | 48 |
 | `scripts/tests/electron-misc.test.cjs` | 138 |
 | `scripts/tests/env-mask.test.cjs` | 47 |
-| `scripts/tests/environments.test.cjs` | 101 |
+| `scripts/tests/environments.test.cjs` | 102 |
 | `scripts/tests/error-loop.test.cjs` | 46 |
 | `scripts/tests/evals.test.cjs` | 49 |
 | `scripts/tests/explorer-smart.test.cjs` | 103 |
@@ -894,8 +903,8 @@
 | `scripts/tests/extensions.test.cjs` | 86 |
 | `scripts/tests/external-url.test.cjs` | 15 |
 | `scripts/tests/file-ops.test.cjs` | 71 |
-| `scripts/tests/file-tree-utils.test.cjs` | 48 |
-| `scripts/tests/file-undo.test.cjs` | 51 |
+| `scripts/tests/file-tree-utils.test.cjs` | 49 |
+| `scripts/tests/file-undo.test.cjs` | 52 |
 | `scripts/tests/formatter.test.cjs` | 158 |
 | `scripts/tests/from-comment.test.cjs` | 29 |
 | `scripts/tests/fs-handlers.test.cjs` | 316 |
@@ -904,11 +913,11 @@
 | `scripts/tests/git-compare.test.cjs` | 135 |
 | `scripts/tests/git-conflicts.test.cjs` | 233 |
 | `scripts/tests/git-gutter.test.cjs` | 219 |
-| `scripts/tests/git-history-ui.test.cjs` | 112 |
+| `scripts/tests/git-history-ui.test.cjs` | 113 |
 | `scripts/tests/git-history.test.cjs` | 189 |
 | `scripts/tests/git-hunks.test.cjs` | 178 |
 | `scripts/tests/git-lines.test.cjs` | 159 |
-| `scripts/tests/git-local-ui.test.cjs` | 67 |
+| `scripts/tests/git-local-ui.test.cjs` | 68 |
 | `scripts/tests/git-numstat.test.cjs` | 68 |
 | `scripts/tests/git-paging.test.cjs` | 118 |
 | `scripts/tests/git-primary.test.cjs` | 151 |
@@ -923,12 +932,12 @@
 | `scripts/tests/github-pr.test.cjs` | 33 |
 | `scripts/tests/github.test.cjs` | 502 |
 | `scripts/tests/habits.test.cjs` | 172 |
-| `scripts/tests/help-a11y.test.cjs` | 152 |
+| `scripts/tests/help-a11y.test.cjs` | 153 |
 | `scripts/tests/history-filter.test.cjs` | 27 |
 | `scripts/tests/history-source.test.cjs` | 57 |
 | `scripts/tests/history.test.cjs` | 66 |
 | `scripts/tests/http-client.test.cjs` | 80 |
-| `scripts/tests/i18n-chunks.test.cjs` | 24 |
+| `scripts/tests/i18n-chunks.test.cjs` | 25 |
 | `scripts/tests/i18n-split.test.cjs` | 121 |
 | `scripts/tests/i18n.test.cjs` | 107 |
 | `scripts/tests/injection-scan.test.cjs` | 84 |
@@ -942,11 +951,11 @@
 | `scripts/tests/kasa-bekci.test.cjs` | 78 |
 | `scripts/tests/keybinding-presets.test.cjs` | 34 |
 | `scripts/tests/keybindings.test.cjs` | 154 |
-| `scripts/tests/layout-menu.test.cjs` | 76 |
+| `scripts/tests/layout-menu.test.cjs` | 77 |
 | `scripts/tests/lessons.test.cjs` | 62 |
 | `scripts/tests/library.test.cjs` | 48 |
 | `scripts/tests/line-why.test.cjs` | 49 |
-| `scripts/tests/location-picker.test.cjs` | 63 |
+| `scripts/tests/location-picker.test.cjs` | 64 |
 | `scripts/tests/lsp-rename.test.cjs` | 53 |
 | `scripts/tests/lsp.test.cjs` | 104 |
 | `scripts/tests/mcp-diagnose.test.cjs` | 179 |
@@ -957,7 +966,7 @@
 | `scripts/tests/mcp-mock-server.cjs` | 97 |
 | `scripts/tests/mcp-oauth.test.cjs` | 291 |
 | `scripts/tests/mcp-session-allow.test.cjs` | 58 |
-| `scripts/tests/mcp-sidebar.test.cjs` | 133 |
+| `scripts/tests/mcp-sidebar.test.cjs` | 134 |
 | `scripts/tests/mcp-template.test.cjs` | 54 |
 | `scripts/tests/mcp-tool-policy.test.cjs` | 44 |
 | `scripts/tests/mcp-transport.test.cjs` | 166 |
@@ -968,7 +977,7 @@
 | `scripts/tests/md-outline.test.cjs` | 93 |
 | `scripts/tests/model-compare.test.cjs` | 38 |
 | `scripts/tests/model-route.test.cjs` | 38 |
-| `scripts/tests/named-layouts.test.cjs` | 46 |
+| `scripts/tests/named-layouts.test.cjs` | 47 |
 | `scripts/tests/netguard.test.cjs` | 91 |
 | `scripts/tests/next-edit.test.cjs` | 63 |
 | `scripts/tests/not-dogrula.test.cjs` | 50 |
@@ -980,14 +989,14 @@
 | `scripts/tests/openapi-spec.test.cjs` | 107 |
 | `scripts/tests/palettes.test.cjs` | 76 |
 | `scripts/tests/panel-layout.test.cjs` | 59 |
-| `scripts/tests/panel-sizes.test.cjs` | 22 |
+| `scripts/tests/panel-sizes.test.cjs` | 23 |
 | `scripts/tests/parquet-view.test.cjs` | 43 |
 | `scripts/tests/partial-edit.test.cjs` | 150 |
 | `scripts/tests/paths.test.cjs` | 88 |
 | `scripts/tests/perf.test.cjs` | 90 |
 | `scripts/tests/pinned-tabs.test.cjs` | 47 |
 | `scripts/tests/plan-board.test.cjs` | 41 |
-| `scripts/tests/port-preview.test.cjs` | 35 |
+| `scripts/tests/port-preview.test.cjs` | 36 |
 | `scripts/tests/ports.test.cjs` | 101 |
 | `scripts/tests/pr-summary.test.cjs` | 35 |
 | `scripts/tests/pre-push.test.cjs` | 25 |
@@ -1005,7 +1014,7 @@
 | `scripts/tests/quick-open-query.test.cjs` | 51 |
 | `scripts/tests/radio-nav.test.cjs` | 57 |
 | `scripts/tests/recent-commands.test.cjs` | 31 |
-| `scripts/tests/recent-files.test.cjs` | 37 |
+| `scripts/tests/recent-files.test.cjs` | 38 |
 | `scripts/tests/recent-forget.test.cjs` | 64 |
 | `scripts/tests/recipes.test.cjs` | 62 |
 | `scripts/tests/release-beta.test.cjs` | 157 |
@@ -1036,22 +1045,22 @@
 | `scripts/tests/settings-search.test.cjs` | 53 |
 | `scripts/tests/settings-selectors.test.cjs` | 173 |
 | `scripts/tests/shell-integration.test.cjs` | 163 |
-| `scripts/tests/shortcut-handler.test.cjs` | 66 |
-| `scripts/tests/sidebar-responsive.test.cjs` | 106 |
-| `scripts/tests/smart-welcome.test.cjs` | 89 |
-| `scripts/tests/snippet-from-selection.test.cjs` | 43 |
+| `scripts/tests/shortcut-handler.test.cjs` | 67 |
+| `scripts/tests/sidebar-responsive.test.cjs` | 107 |
+| `scripts/tests/smart-welcome.test.cjs` | 90 |
+| `scripts/tests/snippet-from-selection.test.cjs` | 44 |
 | `scripts/tests/snippets-io.test.cjs` | 28 |
 | `scripts/tests/snippets.test.cjs` | 22 |
 | `scripts/tests/source-control.test.cjs` | 44 |
 | `scripts/tests/speak.test.cjs` | 43 |
 | `scripts/tests/sqlite-viewer.test.cjs` | 122 |
 | `scripts/tests/ssh-flow.test.cjs` | 255 |
-| `scripts/tests/ssh-reconnect.test.cjs` | 62 |
+| `scripts/tests/ssh-reconnect.test.cjs` | 63 |
 | `scripts/tests/ssh-search.test.cjs` | 86 |
 | `scripts/tests/ssh-sftp.test.cjs` | 333 |
 | `scripts/tests/ssh-transfer.test.cjs` | 95 |
 | `scripts/tests/ssh-tunnel.test.cjs` | 78 |
-| `scripts/tests/ssh-xfer-ui.test.cjs` | 52 |
+| `scripts/tests/ssh-xfer-ui.test.cjs` | 53 |
 | `scripts/tests/ssh.test.cjs` | 108 |
 | `scripts/tests/stored-number.test.cjs` | 47 |
 | `scripts/tests/struct-search.test.cjs` | 75 |
@@ -1064,7 +1073,7 @@
 | `scripts/tests/syncserver.test.cjs` | 90 |
 | `scripts/tests/task-history.test.cjs` | 50 |
 | `scripts/tests/task-templates.test.cjs` | 36 |
-| `scripts/tests/tasks.test.cjs` | 49 |
+| `scripts/tests/tasks.test.cjs` | 50 |
 | `scripts/tests/template-fresh.test.cjs` | 27 |
 | `scripts/tests/template-pack.test.cjs` | 63 |
 | `scripts/tests/templates.test.cjs` | 91 |
@@ -1072,7 +1081,7 @@
 | `scripts/tests/terminal-blocks.test.cjs` | 289 |
 | `scripts/tests/terminal-errors.test.cjs` | 30 |
 | `scripts/tests/terminal-layout.test.cjs` | 114 |
-| `scripts/tests/terminal-menu.test.cjs` | 210 |
+| `scripts/tests/terminal-menu.test.cjs` | 211 |
 | `scripts/tests/terminal-nl.test.cjs` | 77 |
 | `scripts/tests/terminal-osc.test.cjs` | 361 |
 | `scripts/tests/terminal-record.test.cjs` | 47 |
@@ -1087,14 +1096,14 @@
 | `scripts/tests/theme-slots.test.cjs` | 73 |
 | `scripts/tests/think-trace.test.cjs` | 40 |
 | `scripts/tests/todo-board.test.cjs` | 32 |
-| `scripts/tests/todo-search.test.cjs` | 22 |
+| `scripts/tests/todo-search.test.cjs` | 23 |
 | `scripts/tests/token-guides.test.cjs` | 53 |
 | `scripts/tests/topdocs.test.cjs` | 157 |
-| `scripts/tests/tree-visibility.test.cjs` | 146 |
+| `scripts/tests/tree-visibility.test.cjs` | 147 |
 | `scripts/tests/triage.test.cjs` | 63 |
 | `scripts/tests/trust-dialog.test.cjs` | 135 |
 | `scripts/tests/trust.test.cjs` | 95 |
-| `scripts/tests/try-actions.test.cjs` | 31 |
+| `scripts/tests/try-actions.test.cjs` | 32 |
 | `scripts/tests/update.test.cjs` | 291 |
 | `scripts/tests/usage-stats.test.cjs` | 51 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
@@ -1104,7 +1113,7 @@
 | `scripts/tests/viewers.test.cjs` | 175 |
 | `scripts/tests/virtual-tree.test.cjs` | 19 |
 | `scripts/tests/watch-coverage.test.cjs` | 30 |
-| `scripts/tests/whats-new.test.cjs` | 65 |
+| `scripts/tests/whats-new.test.cjs` | 66 |
 | `scripts/tests/wiki.test.cjs` | 65 |
 | `scripts/tests/workflow-tools.test.cjs` | 77 |
 | `scripts/tests/workspace-roots.test.cjs` | 99 |

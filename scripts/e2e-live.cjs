@@ -89,7 +89,7 @@ async function launch(recent = [], seed = {}, pre = []) {
   const ctxs = new Map(); // yürütme bağlamları (çerçeve içi değerlendirme için): id -> { frameId, origin, isDefault }
   ws.on('message', (m) => { const d = JSON.parse(m); if (d.method === 'Runtime.executionContextCreated') ctxs.set(d.params.context.id, d.params.context); else if (d.method === 'Runtime.executionContextDestroyed') ctxs.delete(d.params.executionContextId); else if (d.method === 'Runtime.executionContextsCleared') ctxs.clear(); });
   const ev = async (expr) => { const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (!r.result) throw new Error('CDP: ' + JSON.stringify(r.error || r).slice(0, 200)); if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 300)); return r.result.result.value; };
-  const realClick = async (x, y) => { for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 }); };
+  const realClick = async (x, y) => { for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) { await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 }); if (type === 'mouseMoved') await new Promise((r) => setTimeout(r, 150)); } }; // hover ile açılan eylem düğmeleri (pointer-events) için fare hareketi oturmadan basılmaz
   /** Sayfada işlev çalıştırır; argümanlar koda GÖMÜLMEZ, değer olarak geçer (kod enjeksiyonu yok). */
   let globalId = null;
   const call = async (fn, ...args) => {
@@ -1459,7 +1459,9 @@ async function gitLocal() {
     ok(await waitFor(() => bodyHas(/Dal karşılaştır/), 4000) || !!(await app.ev(`!!document.querySelector('[aria-label="Dal karşılaştır"]')`)), 'dal karşılaştır düğmesi var');
 
     // --- Dal karşılaştırma (gerçek arayüz) ---
+    console.log('DIAG önce', JSON.stringify(await app.ev(`(() => { const b = document.querySelector('[aria-label="Dal karşılaştır"]'); if (!b) return 'yok'; const r = b.getBoundingClientRect(); const el = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); const rr = (e) => { const q = e.getBoundingClientRect(); return [Math.round(q.x), Math.round(q.y), Math.round(q.width), Math.round(q.height)].join(','); }; const chain = []; let p = el; for (let i = 0; i < 6 && p; i++, p = p.parentElement) chain.push(p.tagName + ':' + rr(p) + ':' + getComputedStyle(p).overflow + ':' + getComputedStyle(p).position); const bch = []; p = b; for (let i = 0; i < 7 && p; i++, p = p.parentElement) bch.push(p.tagName + ':' + rr(p) + ':' + getComputedStyle(p).position + ':' + getComputedStyle(p).pointerEvents + ':' + getComputedStyle(p).opacity); return { chain, bch, vh: innerHeight, rect: [r.x, r.y, r.width, r.height], pressed: b.getAttribute('aria-pressed'), top: el ? el.tagName + '|' + (el.getAttribute('aria-label') || '') + '|' + (el.className || '').toString().slice(0, 60) : null, iw: innerWidth }; })()`)));
     ok(await app.click('Dal karşılaştır'), 'karşılaştırma açıldı'); await sleep(1200);
+    console.log('DIAG sonra', JSON.stringify(await app.ev(`(() => { const b = document.querySelector('[aria-label="Dal karşılaştır"]'); return { pressed: b && b.getAttribute('aria-pressed'), n: document.querySelectorAll('[aria-label="Dal karşılaştır"]').length, sec: !!document.querySelector('section[aria-label="Dal karşılaştır"]') }; })()`)));
     ok(await app.ev(`!!document.querySelector('section[aria-label="Dal karşılaştır"]')`), 'karşılaştırma bölümü görünür');
     ok(await setSelect('Temel dal', 'main'), 'temel dal seçildi'); await sleep(300);
     ok(await setSelect('Karşılaştırılan', 'ozellik'), 'karşılaştırılan dal seçildi');

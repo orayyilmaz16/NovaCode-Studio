@@ -1,6 +1,7 @@
 // Kenar çubuğu duyarlılık testleri (statik + bileşen): kapsayıcı adı, panellerde genişliğe göre sınıflar, başlıkların taşmaması,
 // ResizeHandle klavye/çift tık davranışı. Gerçek piksel ölçümü değildir; sınıf sözleşmesini ve sürükleme mantığını doğrular.
 // Çalıştırma: node scripts/tests/sidebar-responsive.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 
@@ -9,7 +10,7 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 let fails = 0;
 const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };
 
-const app = read('src/App.tsx');
+const app = appSource();
 ok(/style=\{\{ width: sbCss \}\} className="@container\/sp /.test(app), 'App: kenar çubuğu iç kapsayıcısı @container/sp (tüm paneller genişliğe göre uyar)');
 ok(/onReset=\{\(\) => setSidebarWidth\(256\)\}/.test(app), 'App: kenar çubuğu tutamacı çift tıkla 256 px varsayılana döner');
 ok(/clamp\(sidebarRight \? w - d : w \+ d, 180, 560\)/.test(app), 'App: genişlik 180–560 px ile sınırlı');

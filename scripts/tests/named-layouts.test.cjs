@@ -1,5 +1,6 @@
 // Adlandırılmış düzenler (G67): src/services/namedLayouts.ts saf mantığı + usePanelState/palet bağlantıları + 8 dil.
 // Çalıştırma: node scripts/tests/named-layouts.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 let fails = 0;
@@ -38,7 +39,7 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
   ok(/setTerminalMaximized\(l\.terminal && l\.termMax\)/.test(hook) && /resolveLayout\(key, loadLayouts\(\)\)/.test(hook), 'uygulama: terminal yoksa büyütme kapalı; çözümleme güvenli');
   const menus = rd('src/services/appMenus.ts');
   ok(/layoutFocus/.test(menus) && /layoutReview/.test(menus) && /layoutDebug/.test(menus) && /layoutSave/.test(menus) && /loadLayouts\(\)/.test(menus), 'palet: hazır düzenler, kaydet, kayıtlı düzenler');
-  ok(rd('src/App.tsx').split('\n').length <= 2030, 'App.tsx satır bütçesi');
+  ok(require('./_app-src.cjs').appLines() <= 2030, 'App.tsx satır bütçesi');
   const txt = rd('src/i18n/uiTextHelp.ts');
   const keys = ['lyGroup', 'lyFocus', 'lyReview', 'lyDebug', 'lySave', 'lyDelete', 'lyApplied', 'lySaved', 'lyDeleted', 'lyFull'];
   ok(keys.every((k) => { const i = txt.indexOf(`  ${k}: {`); if (i < 0) return false; const b = txt.slice(i, txt.indexOf('\n  },', i) + 1); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((x) => new RegExp(`\\b${x}:`).test(b)); }), 'metinler 8 dilde');

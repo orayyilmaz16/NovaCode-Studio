@@ -3,6 +3,7 @@
 // Çalıştırma: node scripts/tests/tree-visibility.test.cjs
 //
 // Çalıştırma: node scripts/tests/fs-handlers.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const Module = require('module');
 const fs = require('fs');
 const os = require('os');
@@ -127,7 +128,7 @@ const find = (items, name) => (items || []).find((e) => e.name === name);
 
   // renderer bağları
   const ft = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'components', 'FileTree.tsx'), 'utf8');
-  const app = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'App.tsx'), 'utf8');
+  const app = appSource();
   const treeSync = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'services', 'useTreeSync.ts'), 'utf8'); // ağaç eşitleme kancası
   const ui = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'i18n', 'uiText.ts'), 'utf8');
   const pre = fs.readFileSync(path.join(__dirname, '..', '..', 'electron-preload.cjs'), 'utf8');

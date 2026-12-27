@@ -1,5 +1,6 @@
 // "Seçimi snippet'e dönüştür": saf işlevler (src/services/snippetFromSelection.ts), ana süreç doğrulayıcısından geçiş ve arayüz bağı.
 // Çalışma: node scripts/tests/snippet-from-selection.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 let fails = 0;
@@ -36,7 +37,7 @@ const rd = (p) => fs.readFileSync(path.join(root, p), 'utf8');
     // Arayüz bağı
     const ea = rd('src/components/EditorArea.tsx');
     ok(/nova\.snippetFromSelection/.test(ea) && /precondition: 'editorHasSelection'/.test(ea) && /requestSnippetDraft\(m\.getValueInRange\(sel\)/.test(ea), 'EditorArea: bağlam menüsü eylemi yalnız seçim varken, seçimi taslağa gönderir');
-    ok(/useSnippetDraft\(openSnDlg\)/.test(rd('src/App.tsx')) && /draft=\{snDraft\.draft\}/.test(rd('src/App.tsx')), 'App: taslak dinlenir ve Snippet penceresine verilir');
+    ok(/useSnippetDraft\(openSnDlg\)/.test(appSource()) && /draft=\{snDraft\.draft\}/.test(appSource()), 'App: taslak dinlenir ve Snippet penceresine verilir');
     ok(/mergeDraft\(base, draft\.name, draft\.entry, SAMPLE\)/.test(rd('src/components/SnippetsEditor.tsx')), 'SnippetsEditor: taslak mevcut parçalara eklenir (kaydetmeden yazılmaz)');
   } finally { await vite.close(); }
   console.log(fails ? `\n${fails} test başarısız` : '\nsnippet-from-selection testleri geçti');

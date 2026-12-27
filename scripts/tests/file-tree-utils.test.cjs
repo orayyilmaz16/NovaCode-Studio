@@ -1,4 +1,5 @@
 // Dosya ağacı yardımcıları (src/services/fileTreeUtils.ts, App.tsx'ten taşındı): bulma, düzleştirme, derinlik koruması, App bağı.
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 let fails = 0;
@@ -24,8 +25,8 @@ const ROOT = path.join(__dirname, '..', '..');
   ok(m.duplicateName('dir.v2', ['dir.v2'], true) === 'dir.v2 copy', 'duplicateName: klasörde uzantı aranmaz');
   ok(m.duplicateName('.env', ['.env']) === '.env copy' && m.duplicateName('arşiv.tar.gz', []) === 'arşiv.tar copy.gz', 'duplicateName: nokta ile başlayan dosya ve çift uzantı');
   ok(m.duplicateName('A.TXT', ['a copy.txt', 'A.TXT']) === 'A copy 2.TXT', 'duplicateName: büyük/küçük harfe duyarsız çakışma');
-  const app = fs.readFileSync(path.join(ROOT, 'src/App.tsx'), 'utf8');
-  ok(/import \{ getAllFiles \} from '\.\/services\/fileTreeUtils'/.test(app) && !/const findItem = /.test(app) && !/const getAllFiles = /.test(app), 'App.tsx yardımcıları servisten alır, yerel kopya yok');
+  const app = appSource();
+  ok(/import \{ getAllFiles \} from '\.\.\/services\/fileTreeUtils'/.test(app) && !/const findItem = /.test(app) && !/const getAllFiles = /.test(app), 'App.tsx yardımcıları servisten alır, yerel kopya yok');
   // Çoğalt: menü satırı, App bağı, köprü ve 8 dilli metin
   const rd = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
   ok(/expDuplicate'\)[^\n]*onDuplicate\?\.\(item\)/.test(rd('src/components/FileTree.tsx')) && /onDuplicate=\{eDuplicate\}/.test(app), 'Çoğalt: bağlam menüsü satırı App\'e bağlı');

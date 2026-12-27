@@ -1,5 +1,6 @@
 // Git geçmişi arayüzü: pencereleme hesabı (sanallaştırma), iki sürüm seçimi, stash adı eşliği, metinler (8 dil) ve kablolama.
 // Vite SSR ile gerçek .ts dosyaları yüklenir. Çalıştırma: node scripts/tests/git-history-ui.test.cjs
+const { appSource } = require('./_app-src.cjs');
 const fs = require('fs');
 const path = require('path');
 
@@ -102,7 +103,7 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g,
     const hist = read('src/components/GitHistory.tsx');
     ok(/useRowWindow/.test(hist) && /aria-setsize/.test(hist) && /flat \? \[\]/.test(hist), 'GitHistory: sanallaştırma, aria-setsize/posinset ve düz (arama) kipi');
     ok(!/transition[^'"`]*\d+ms|duration-\[\d+/.test(read('src/components/GitStashPanel.tsx') + read('src/components/GitBisectPanel.tsx') + read('src/components/GitHistoryFilter.tsx')), 'yeni bileşenlerde sabit ms geçiş yok');
-    ok(read('src/App.tsx').split('\n').length <= 2030, 'App.tsx satır bütçesi aşılmadı');
+    ok(require('./_app-src.cjs').appLines() <= 2030, 'App.tsx satır bütçesi aşılmadı');
     const pre = read('electron-preload.cjs');
     ok(['git:stashRename', 'git:bisectState', 'git:bisectStart', 'git:bisectMark', 'git:bisectReset'].every((c) => pre.includes(`'${c}'`)) && /gitLog: \(repoPath, limit, all, skip, opts\)/.test(pre), 'preload: yeni kanallar ve gitLog opts');
   } finally {

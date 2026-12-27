@@ -1,53 +1,5 @@
-import React, { lazy, useState, useEffect, useRef, useMemo, useCallback, useSyncExternalStore } from 'react';
-import {
-  Settings,
-  Sparkles,
-  Columns,
-  GitBranch,
-  GitCommitHorizontal,
-  FolderOpen,
-  Search,
-  PanelLeft,
-  PanelBottom,
-  LayoutPanelLeft,
-  PanelTop,
-  PanelRight,
-  Maximize,
-  Focus,
-  AlignHorizontalSpaceAround,
-  ArrowUp,
-  Circle,
-  Rows3,
-  StretchHorizontal,
-  Activity,
-  UserRound,
-  RefreshCcw,
-  Bot,
-  Server
-} from 'lucide-react';
-import { FileTree } from './components/FileTree';
+import React, { useState, useEffect, useRef, useMemo, useCallback, useSyncExternalStore } from 'react';
 import { buildGitDecor } from './services/gitScope';
-import { EditorArea } from './components/EditorArea';
-const Terminal = lazy(() => import('./components/Terminal').then((m) => ({ default: m.Terminal })));
-const KeybindingsEditor = lazy(() => import('./components/KeybindingsEditor').then((m) => ({ default: m.KeybindingsEditor })));
-const Preview = lazy(() => import('./components/Preview').then((m) => ({ default: m.Preview })));
-const AIAssistant = lazy(() => import('./components/AIAssistant').then((m) => ({ default: m.AIAssistant })));
-const AgentWindow = lazy(() => import('./components/AgentWindow').then((m) => ({ default: m.AgentWindow })));
-const LandingPage = lazy(() => import('./components/LandingPage').then((m) => ({ default: m.LandingPage })));
-import { SplashScreen } from './components/SplashScreen';
-const GitPanel = lazy(() => import('./components/GitPanel').then((m) => ({ default: m.GitPanel })));
-const GithubAccount = lazy(() => import('./components/GithubAccount').then((m) => ({ default: m.GithubAccount })));
-import { Logo } from './components/Logo';
-const SettingsPage = lazy(() => import('./components/SettingsPage').then((m) => ({ default: m.SettingsPage })));
-const NewProjectDialog = lazy(() => import('./components/NewProjectDialog').then((m) => ({ default: m.NewProjectDialog })));
-const TrustDialog = lazy(() => import('./components/TrustDialog').then((m) => ({ default: m.TrustDialog })));
-const McpApprovalDialog = lazy(() => import('./components/McpApprovalDialog').then((m) => ({ default: m.McpApprovalDialog })));
-const ExtSandboxUi = lazy(() => import('./components/ExtSandboxUi').then((m) => ({ default: m.ExtSandboxUi })));
-const McpUndoToast = lazy(() => import('./components/McpUndoToast').then((m) => ({ default: m.McpUndoToast })));
-const McpAskDialog = lazy(() => import('./components/McpAskDialog').then((m) => ({ default: m.McpAskDialog })));
-const McpPanel = lazy(() => import('./components/McpPanel').then((m) => ({ default: m.McpPanel })));
-const TrustBadge = lazy(() => import('./components/TrustDialog').then((m) => ({ default: m.TrustBadge })));
-const RemoteDialog = lazy(() => import('./components/RemoteDialog').then((m) => ({ default: m.RemoteDialog })));
 import { useTrust } from './services/trustService';
 import { useExtSandbox } from './services/useExtSandbox';
 import { useSettingValue, useSettingsActions, useSettingsEffect, useSettingsGetter } from './services/SettingsContext';
@@ -62,40 +14,22 @@ import { useFullscreenState, useDensityAttribute, useZenShortcuts, useLocalhostU
 import { PREVIEW_URL_EVENT } from './services/ports';
 import { TRY_EVENT } from './services/tryActions';
 import { useUsageTracking } from './services/useUsageTracking';
-import { HelpLayer } from './components/HelpLayer'; import { StatusIndent } from './components/StatusIndent'; import { settleDirty } from './services/dirtyState'; import { EditorNavHost } from './components/EditorNavHost';
-import { useMcpTip } from './components/McpActivity';
-import { ActivityBar } from './components/ActivityBar';
+  import { settleDirty } from './services/dirtyState'; import { useMcpTip } from './components/McpActivity';
 import { buildAppMenus, buildPaletteCommands } from './services/appMenus';
-const SearchPanel = lazy(() => import('./components/SearchPanel').then((m) => ({ default: m.SearchPanel })));
-import { TunnelHost } from './components/TunnelHost';
-import { ConnectorsHost } from './components/ConnectorsHost';
-const RemoteMenu = lazy(() => import('./components/RemoteMenu').then((m) => ({ default: m.RemoteMenu })));
-const CommitHistoryMenu = lazy(() => import('./components/CommitHistoryMenu').then((m) => ({ default: m.CommitHistoryMenu })));
-const CompletionMenu = lazy(() => import('./components/CompletionMenu').then((m) => ({ default: m.CompletionMenu })));
-const BranchPicker = lazy(() => import('./components/BranchPicker').then((m) => ({ default: m.BranchPicker })));
-const TaskPicker = lazy(() => import('./components/TaskPicker').then((m) => ({ default: m.TaskPicker })));
-const DebugPanel = lazy(() => import('./components/DebugPanel').then((m) => ({ default: m.DebugPanel })));
-const TimelinePanel = lazy(() => import('./components/TimelinePanel').then((m) => ({ default: m.TimelinePanel })));
-const SnippetsEditor = lazy(() => import('./components/SnippetsEditor').then((m) => ({ default: m.SnippetsEditor })));
-const ExtensionsPanel = lazy(() => import('./components/ExtensionsPanel').then((m) => ({ default: m.ExtensionsPanel })));
 import type { PaletteCommand } from './components/CommandPalette';
-const CommandPalette = lazy(() => import('./components/CommandPalette').then((m) => ({ default: m.CommandPalette })));
 import { requestSettingsTarget } from './services/settingsNav';
-import { goToLine, runEditorAction, flushEditorChanges, registerFormatSettings } from './services/editorBridge';
-import { MenuBar, type MenuGroup } from './components/MenuBar';
-import { WindowControls } from './components/WindowControls';
+import { goToLine, runEditorAction, flushEditorChanges } from './services/editorBridge';
+import { type MenuGroup } from './components/MenuBar';
 import { runDefaultTests } from './services/testRunStore';
-import { loadItemTasks, runItemTask, runTask } from './services/tasks';
+import { loadItemTasks, runItemTask } from './services/tasks';
 import './i18n/uiTextDev'; // hata ayıklama/dil sunucusu/terminal metinleri (menü ve komutlarda gerekir)
 import './i18n/uiTextRemote'; // uzak sunucu (SSH) metinleri (menü, komut ve durum çubuğunda gerekir)
 import { getDebugState, initDebug, isDebuggable, setLocationHandler, startDebug, stopDebug, subscribeDebug } from './services/debugStore';
-import { UpdateDialog, UpdateIndicator } from './components/UpdateDialog';
 import { checkForUpdates } from './services/updateService';
-import { BUILTIN_THEMES, listExtThemes, useExtensions } from './services/extensionsService';
+import { listExtThemes, useExtensions } from './services/extensionsService';
 import { sendTerminal, sendTerminalWhenReady, runCommandFor } from './services/terminalBridge';
-import { baseName, languageFromName, languageLabel } from './services/lang';
-import { LayoutMenu } from './components/LayoutMenu';
-import { ResizeHandle, clamp, loadStoredNumber, saveStoredNumber } from './components/ResizeHandle';
+import { baseName, languageFromName } from './services/lang';
+import { clamp, loadStoredNumber, saveStoredNumber } from './components/ResizeHandle';
 import { usePanelSizes } from './services/usePanelSizes';
 import { usePanelState } from './services/usePanelState';
 import { useSnippetDraft } from './services/useSnippetDraft';
@@ -119,26 +53,29 @@ import { requestFileHistory, requestHeadCompare } from './services/fileHistoryBr
 import { useGitRefresh } from './services/useGitRefresh';
 import './i18n/uiTextScm';
 import './i18n/uiTextComp'; // oturum, onay ve günlük metinleri (açılışta gerekir)
-import { LazyPanel } from './components/ErrorBoundary';
-import { UnsavedDialog, RestoreSessionDialog, AnalyticsConsentDialog, type UnsavedChoice } from './components/AppDialogs';
+import { type UnsavedChoice } from './components/AppDialogs';
 import { track } from './services/analytics';
-import { timeAgo } from './services/timeAgo';
-import { StatusProblems, StatusCursor, StatusBlame, StatusEol, StatusCompletion, StatusLsp, StatusFormatter } from './components/StatusCursor';
 import { useEvent } from './services/useEvent';
 import { useFocusTrap } from './services/useFocusTrap';
-import { ProductHost } from './components/ProductHost';
-import { forgetRecentFolder, getRecentFolders } from './services/recentFolders';
+import { getRecentFolders } from './services/recentFolders';
 import { pushRecent } from './services/recentFiles';
 import { createShortcutHandler } from './services/shortcutHandler';
 import { recordHabit, type HabitAction } from './services/habits'; // akıllı karşılama: cihaz içi alışkanlık sayacı (yalnız özellik kimliği)
 import { NEW_PROJECT_EVENT } from './services/newProject';
 import { useDevContainer } from './services/useDevContainer';
-import { getAllFiles } from './services/fileTreeUtils';
 import { wantsLargeView } from './services/largeFile';
 import { readText, isBinaryViewName, customRunCommands, type ReadResult } from './services/appHelpers';
 import { reloadSnippets } from './services/userSnippets';
 import { rememberClosed, popClosed } from './services/session';
 import { useSessionPersistence } from './services/useSessionPersistence';
+import { AppStatusBar } from './components/AppStatusBar';
+import { AppFloatingPanels } from './components/AppFloatingPanels';
+import { AppHeader } from './components/AppHeader';
+import { AppOverlays } from './components/AppOverlays';
+import { AppEditorColumn } from './components/AppEditorColumn';
+import { AppSidebar } from './components/AppSidebar';
+import { AppRightPanels } from './components/AppRightPanels';
+import { runSandboxed, useFormatSettings, useAgentWindowEffects, useDiffTabRefresh } from './services/useAppEffects';
 
 const useDebugStatus = () => useSyncExternalStore(subscribeDebug, () => getDebugState().status, () => getDebugState().status);
 // Ayar anahtar grupları (P-13): modül düzeyinde sabit; useSettingsEffect bu dizilere göre yeniden kurulur.
@@ -793,22 +730,6 @@ export function App() {
   };
 
   // Kaydedilmemiş (diskte olmayan) JS'i uygulamanın sayfasında DEĞİL, sandbox'lı bir iframe'de çalıştırır (uygulama API'lerine erişemez)
-  const runSandboxed = (code: string) => {
-    const frame = document.createElement('iframe');
-    frame.setAttribute('sandbox', 'allow-scripts');
-    frame.style.display = 'none';
-    const done = () => { window.removeEventListener('message', onMsg); frame.remove(); };
-    const onMsg = (e: MessageEvent) => {
-      if (e.source !== frame.contentWindow || !e.data || e.data.nova !== 2) return;
-      addLog(e.data.level === 'error' ? 'error' : e.data.level === 'warn' ? 'warn' : e.data.level === 'info' ? 'info' : 'log', String(e.data.text).slice(0, 2000));
-    };
-    window.addEventListener('message', onMsg);
-    const src = JSON.stringify(code).replace(/</g, '\\u003c');
-    frame.srcdoc = `<script>var send=function(l,a){parent.postMessage({nova:2,level:l,text:[].slice.call(a).map(function(x){try{return typeof x==='object'?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(' ')},'*')};['log','info','warn','error'].forEach(function(l){console[l]=function(){send(l,arguments)}});try{(0,eval)(${src})}catch(e){send('error',[e&&e.message||e])}<\/script>`;
-    document.body.appendChild(frame);
-    window.setTimeout(done, 8000);
-  };
-
   const handleRunCode = () => {
     track('code_run');
     recordHabit('run');
@@ -819,7 +740,7 @@ export function App() {
     if (current.path) { runActiveFile(); return; }
     if (current.language === 'javascript') {
       addLog('info', t('appRunning').replace('{n}', current.name));
-      runSandboxed(current.content || '');
+      runSandboxed(current.content || '', addLog);
       setShowBottomTerminal(true);
     } else {
       addLog('warn', t('mnRunNoFile'));
@@ -852,24 +773,7 @@ export function App() {
   const agentWinPrewarm = useSettingValue('agentWinPrewarm') !== false;
   const agentWinOnTop = useSettingValue('agentWinAlwaysOnTop') === true;
   const agentButtonVisible = aiButtonVisible && agentWinButton;
-  // Agent Window ön ısıtma: açılış sakinleşince (boşta) gizli yüklenir; ayar kapanırsa gizli pencere bırakılır
-  useEffect(() => {
-    const aw = window.electronAPI?.agentWin;
-    if (!aw) return;
-    if (!agentWinPrewarm) { void aw.prewarm(false); return; }
-    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (h: number) => void });
-    let h = 0; let tm = 0;
-    const go = () => void aw.prewarm(true);
-    if (ric.requestIdleCallback) h = ric.requestIdleCallback(go, { timeout: 4000 }); else tm = window.setTimeout(go, 2500);
-    return () => { if (h && ric.cancelIdleCallback) ric.cancelIdleCallback(h); if (tm) clearTimeout(tm); };
-  }, [agentWinPrewarm]);
-  useEffect(() => { void window.electronAPI?.agentWin?.setAlwaysOnTop(agentWinOnTop); }, [agentWinOnTop]);
-  useEffect(() => {
-    const aw = window.electronAPI?.agentWin;
-    if (!aw) return;
-    void aw.isOpen().then(setAgentWinOpen).catch(() => undefined);
-    return aw.onState(setAgentWinOpen);
-  }, []);
+  useAgentWindowEffects(agentWinPrewarm, agentWinOnTop, setAgentWinOpen);
   // Ajan penceresinde uzak klasör açıldı: ana süreçteki etkin bağlantıdan çalışma alanı ana pencerede de kurulur
   const adoptRemoteFromAgent = useEvent(async () => {
     const api = window.electronAPI;
@@ -996,35 +900,7 @@ export function App() {
     }
   };
 
-  // Açık fark sekmeleri (çalışma ağacı/sahne) git durumu değişince tazelenir
-  useEffect(() => {
-    const api = window.electronAPI;
-    if (!api?.gitDiffFile) return;
-    const tabs = openFilesRef.current.filter((f) => f.diff?.source);
-    if (tabs.length === 0) return;
-    let off = false;
-    void Promise.all(
-      tabs.map(async (f) => {
-        const s = f.diff!.source!;
-        return { id: f.id, r: await api.gitDiffFile(s.repo, { path: s.path, orig: s.orig, staged: s.staged }) };
-      })
-    ).then((res) => {
-      if (off) return;
-      setOpenFiles((prev) =>
-        prev.map((f) => {
-          const hit = res.find((x) => x.id === f.id);
-          if (!hit || !hit.r.success || !f.diff) return f;
-          const original = hit.r.original ?? '';
-          const modified = hit.r.modified ?? '';
-          const note = hit.r.binary ? 'binary' : hit.r.tooLarge ? 'tooLarge' : undefined;
-          if (original === f.diff.original && modified === f.diff.modified && note === f.diff.note) return f;
-          return { ...f, diff: { ...f.diff, original, modified, note } };
-        })
-      );
-    });
-    return () => { off = true; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gitStatus]);
+  useDiffTabRefresh(openFilesRef, setOpenFiles, gitStatus);
 
   const openFileAt = async (path: string, line?: number) => {
     setShowLanding(false);
@@ -1096,20 +972,7 @@ export function App() {
   }, []);
 
   const openDocs = (path: string) => void window.electronAPI?.github.openExternal(`https://github.com/orayyilmaz16/NovaCode-Studio${path}`);
-  // Biçimlendirme ayarları (Prettier): editorBridge bunları kayıtta ve elle biçimlendirmede okur; proje .prettierrc varsa o önceliklidir
-  useEffect(() => {
-    registerFormatSettings(() => {
-      const v = getSettings();
-      const tc = String(v.formatTrailingComma);
-      return {
-        printWidth: Math.max(40, Math.min(200, Number(v.formatPrintWidth) || 100)),
-        semi: v.formatSemi !== false,
-        singleQuote: v.formatSingleQuote === true,
-        trailingComma: tc === 'es5' || tc === 'none' ? tc : 'all',
-        useProjectConfig: v.formatProjectConfig !== false
-      };
-    });
-  }, [getSettings]);
+  useFormatSettings(getSettings);
   // target: kategori kimliği (ör. 'files') ya da tek bir ayar kimliği (ör. 'formatOnSave'): ayar açılır, satıra kaydırılır ve vurgulanır
   const openSettingsAt = (target: string) => {
     requestSettingsTarget(target);
@@ -1307,698 +1170,25 @@ export function App() {
   return (
     <div className="flex flex-col h-dvh w-screen overflow-hidden bg-nv-side text-zinc-300 font-sans relative">
       {/* Açılış animasyonu */}
-      {showSplash && <SplashScreen ready={recentLoaded} onFinish={() => setShowSplash(false)} />}
-
-      {/* Ayarlar: uygulamanın üstünde, ayrı pencere (z-katmanı: bkz. ui-design.md → Katman sırası) */}
-      {showSettings && (
-        <div className="app-no-drag fixed inset-0 z-[150] flex items-center justify-center bg-black/65 p-3 sm:p-6" onMouseDown={() => setShowSettings(false)}>
-          <div
-            ref={settingsRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label={t('setTitle')}
-            onMouseDown={(e) => e.stopPropagation()}
-            className="flex w-[min(1120px,100%)] h-[min(780px,100%)] rounded-xl border border-nv-border bg-nv-editor overflow-hidden"
-          >
-            <LazyPanel><SettingsPage onClose={() => setShowSettings(false)} onOpenExtensions={() => { setShowSettings(false); pickSidebarForce('extensions'); }} /></LazyPanel>
-          </div>
-        </div>
-      )}
-
-      {unsavedAsk && (
-        <UnsavedDialog
-          names={unsavedAsk.files.map((x) => x.name)}
-          hasUntitled={unsavedAsk.files.some((x) => !x.path)}
-          onChoose={(c) => { unsavedAsk.resolve(c); setUnsavedAsk(null); }}
-        />
-      )}
-      {analytics.ask && !restoreOffer && (
-        <AnalyticsConsentDialog
-          onAllow={() => { setSetting('analyticsEnabled', true); analytics.answered(); }}
-          onDecline={analytics.answered}
-        />
-      )}
-      {restoreOffer && (
-        <RestoreSessionDialog
-          tabs={restoreOffer.tabs.length}
-          unsaved={restoreOffer.tabs.filter((x) => x.draft !== undefined).length}
-          onRestore={() => void restoreSession(restoreOffer)}
-          onDismiss={dismissRestore}
-        />
-      )}
-
-      {npOpen && <LazyPanel><NewProjectDialog onClose={() => setNpOpen(false)} onCreated={applyWorkspace} /></LazyPanel>}
-      {trustState.root && !trustState.trusted && trustState.prompt && <LazyPanel><TrustDialog /></LazyPanel>}
-      <TunnelHost onOpened={applyWorkspace} onOpenRemote={() => setShowRemote(true)} />
-      <ConnectorsHost />
-      <LazyPanel><McpApprovalDialog /></LazyPanel>
-      <LazyPanel><McpAskDialog /></LazyPanel>
-      <LazyPanel><McpUndoToast /></LazyPanel>
-      {extSandboxOn && <LazyPanel><ExtSandboxUi /></LazyPanel>}
-      {showKeybindings && <LazyPanel><KeybindingsEditor onClose={() => setShowKeybindings(false)} /></LazyPanel>}
-      <HelpLayer openFiles={openFiles} activeFileId={activeFileId} /><EditorNavHost openFiles={openFiles} activeFileId={activeFileId} rootPath={currentRootPath} gitStatus={gitStatus} closeTabs={closeExcept} />
-      {remoteMenu && (
-        <LazyPanel>
-          <RemoteMenu
-            repo={currentRootPath}
-            branch={gitStatus.branch}
-            hasRemote={gitStatus.hasRemote}
-            onClose={() => setRemoteMenu(false)}
-            onOpenSsh={() => setShowRemote(true)}
-            onRunInTerminal={(command) => { setShowBottomTerminal(true); void sendTerminalWhenReady({ action: 'run', command }); }}
-          />
-        </LazyPanel>
-      )}
-      {showRemote && <LazyPanel><RemoteDialog onClose={() => setShowRemote(false)} onOpened={applyWorkspace} /></LazyPanel>}
-
-      {updateDlg && <UpdateDialog initialTab={updateDlg} autoDownload={updateAutoDownload} onClose={() => setUpdateDlg(null)} />}
-
-      {layoutOpen && (
-        <LayoutMenu
-          onClose={() => setLayoutOpen(false)}
-          onReset={() => {
-            setSetting('sidebarPosition', 'left');
-            setSetting('activityBarVisible', true);
-            setSetting('statusBarVisible', true);
-            setSetting('menuBarVisible', true);
-            setSetting('aiButtonVisible', true);
-            setSetting('centeredLayout', false);
-            setSetting('quickInputPosition', 'top');
-            setSetting('layoutDensity', 'default');
-            setSidebarVisible(true);
-            if (zen) toggleZen();
-          }}
-          sections={[
-            { id: 'vis', caption: t('layoutVisibility'), rows: [
-              { id: 'menubar', kind: 'toggle', label: t('layoutMenuBar'), icon: <PanelTop size={15} />, checked: menuBarVisible, disabled: zen, run: () => setSetting('menuBarVisible', !menuBarSetting) },
-              { id: 'activity', kind: 'toggle', label: t('layoutActivityBar'), icon: <Activity size={15} />, checked: activityBarVisible, disabled: zen, run: () => setSetting('activityBarVisible', !activityBarSetting) },
-              { id: 'sidebar', kind: 'toggle', label: t('layoutSidebar'), icon: <PanelLeft size={15} />, checked: sidebarShown, shortcut: 'Ctrl+B', run: () => setSidebarVisible((v) => !v) },
-              { id: 'secondary', kind: 'toggle', label: t('layoutSecondary'), icon: <PanelRight size={15} />, checked: aiOpen, shortcut: 'Ctrl+Shift+L', run: toggleAI },
-              { id: 'panel', kind: 'toggle', label: t('layoutPanel'), icon: <PanelBottom size={15} />, checked: showBottomTerminal, shortcut: 'Ctrl+`', disabled: !currentRootPath, hint: !currentRootPath ? t('mnHintNoFolder') : undefined, run: () => { recordHabit('terminal'); setShowBottomTerminal((v) => !v); } },
-              { id: 'status', kind: 'toggle', label: t('layoutStatusBar'), icon: <Rows3 size={15} />, checked: statusBarVisible, disabled: zen, run: () => setSetting('statusBarVisible', !statusBarSetting) },
-              { id: 'aibtn', kind: 'toggle', label: t('layoutAiButton'), icon: <Sparkles size={15} />, checked: aiButtonVisible, hint: t('layoutAiButtonHint'), run: () => setSetting('aiButtonVisible', !aiButtonVisible) },
-            ] },
-            { id: 'pos', caption: t('layoutSidebarPosCap'), rows: [
-              { id: 'pos-left', kind: 'radio', label: t('optLeft'), icon: <PanelLeft size={15} />, checked: !sidebarRight, run: () => setSetting('sidebarPosition', 'left') },
-              { id: 'pos-right', kind: 'radio', label: t('optRight'), icon: <PanelRight size={15} />, checked: sidebarRight, run: () => setSetting('sidebarPosition', 'right') },
-            ] },
-            { id: 'qi', caption: t('layoutQuickInput'), rows: [
-              { id: 'qi-top', kind: 'radio', label: t('optTop'), icon: <ArrowUp size={15} />, checked: !quickInputCenter, run: () => setSetting('quickInputPosition', 'top') },
-              { id: 'qi-center', kind: 'radio', label: t('optCenter'), icon: <Circle size={15} />, checked: quickInputCenter, run: () => setSetting('quickInputPosition', 'center') },
-            ] },
-            { id: 'dens', caption: t('layoutDensity'), rows: [
-              { id: 'dens-default', kind: 'radio', label: t('optDefault'), icon: <Rows3 size={15} />, checked: layoutDensity === 'default', run: () => setSetting('layoutDensity', 'default') },
-              { id: 'dens-compact', kind: 'radio', label: t('optCompact'), icon: <StretchHorizontal size={15} />, checked: layoutDensity === 'compact', run: () => setSetting('layoutDensity', 'compact') },
-            ] },
-            { id: 'modes', caption: t('layoutModes'), rows: [
-              { id: 'fullscreen', kind: 'toggle', label: t('layoutFullScreen'), icon: <Maximize size={15} />, checked: isFullScreen, shortcut: 'F11', run: toggleFullScreen },
-              { id: 'zen', kind: 'toggle', label: t('layoutZen'), icon: <Focus size={15} />, checked: zen, shortcut: 'Ctrl+K+Z', hint: t('layoutZenHint'), run: toggleZen },
-              { id: 'centered', kind: 'toggle', label: t('layoutCentered'), icon: <AlignHorizontalSpaceAround size={15} />, checked: centeredLayout, run: () => setSetting('centeredLayout', !centeredLayout) },
-            ] },
-          ]}
-        />
-      )}
-
-      {palette !== null && (
-        <LazyPanel>
-        <CommandPalette
-          key={palette} // mod değişince (ör. komuttan tema seçiciye) palet yeniden kurulur: eski yazı kalmaz
-          initial={palette === 'theme' ? '' : palette}
-          themes={palette === 'theme' ? [...BUILTIN_THEMES.map((b) => ({ id: b.id, label: b.label })), ...extThemeList.map((th) => ({ id: th.id, label: th.label, ext: th.ext }))] : undefined}
-          currentTheme={activeThemeId}
-          onThemePreview={previewTheme}
-          onThemeRevert={revertTheme}
-          centered={quickInputCenter}
-          rootPath={currentRootPath}
-          commands={paletteCommands}
-          fallbackFiles={getAllFiles(files).filter((f) => !f.ignored).map((f) => f.path ?? f.name)}
-          onOpenFile={(p) => void openFileAt(p)}
-          onGoToLine={goToLine} onOpenAt={(p, l) => void openFileAt(p, l)}
-          onClose={() => setPalette(null)}
-        />
-        </LazyPanel>
-      )}
+      <AppOverlays showSplash={showSplash} recentLoaded={recentLoaded} setShowSplash={setShowSplash} showSettings={showSettings} setShowSettings={setShowSettings} settingsRef={settingsRef} pickSidebarForce={pickSidebarForce} unsavedAsk={unsavedAsk} setUnsavedAsk={setUnsavedAsk} analytics={analytics} restoreOffer={restoreOffer} setSetting={setSetting} restoreSession={restoreSession} dismissRestore={dismissRestore} npOpen={npOpen} setNpOpen={setNpOpen} applyWorkspace={applyWorkspace} trustState={trustState} setShowRemote={setShowRemote} extSandboxOn={extSandboxOn} showKeybindings={showKeybindings} setShowKeybindings={setShowKeybindings} openFiles={openFiles} activeFileId={activeFileId} currentRootPath={currentRootPath} gitStatus={gitStatus} closeExcept={closeExcept} remoteMenu={remoteMenu} setRemoteMenu={setRemoteMenu} setShowBottomTerminal={setShowBottomTerminal} showRemote={showRemote} updateDlg={updateDlg} updateAutoDownload={updateAutoDownload} setUpdateDlg={setUpdateDlg} layoutOpen={layoutOpen} setLayoutOpen={setLayoutOpen} setSidebarVisible={setSidebarVisible} zen={zen} toggleZen={toggleZen} menuBarVisible={menuBarVisible} menuBarSetting={menuBarSetting} activityBarVisible={activityBarVisible} activityBarSetting={activityBarSetting} sidebarShown={sidebarShown} aiOpen={aiOpen} toggleAI={toggleAI} showBottomTerminal={showBottomTerminal} statusBarVisible={statusBarVisible} statusBarSetting={statusBarSetting} aiButtonVisible={aiButtonVisible} sidebarRight={sidebarRight} quickInputCenter={quickInputCenter} layoutDensity={layoutDensity} isFullScreen={isFullScreen} toggleFullScreen={toggleFullScreen} centeredLayout={centeredLayout} palette={palette} extThemeList={extThemeList} activeThemeId={activeThemeId} previewTheme={previewTheme} revertTheme={revertTheme} paletteCommands={paletteCommands} files={files} openFileAt={openFileAt} setPalette={setPalette} />
 
       {/* Başlık çubuğu: ince kenarlıklı, yuvarlak çerçeve; üstteki dar boşluk da pencereyi sürüklemeye yarar */}
-      <div className="app-drag absolute inset-x-0 top-0 h-[var(--frame)] z-10" aria-hidden />
-      <header
-        className="@container app-drag relative grid grid-cols-[minmax(0,1fr)_auto_minmax(max-content,1fr)] items-center gap-[var(--frame)] h-9 mx-[var(--frame)] mt-[var(--frame)] select-none shrink-0"
-        // Duyarlı üç bölge (kap sorguları, başlık genişliğine göre): sol (logo + menü) · orta (arama, ortalı) · sağ (düğmeler + pencere denetimleri).
-        // Dar kapta önce klasör/önizleme/ayarlar grubu, sonra arama yazısı ve yapay zekâ bölmesi gizlenir; bu eylemler menü ve kısayollarda durur.
-      >
-        <div className="flex items-center h-full min-w-0 max-w-full justify-self-start overflow-hidden rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side">
-          <div className="flex items-center pl-3 pr-1 h-full shrink-0"><Logo size={18} /></div>
-          <span className="hdr-sep app-no-drag" aria-hidden />
-          {menuBarVisible && <MenuBar menus={menus} compact={compactMenu} />}
-        </div>
-
-        {/* Orta: arama hapı; yanında hapa bağlı olmayan ayrı yapay zekâ ve ajan düğmeleri (üzerine gelince etiketi açılır, VS Code "Open in Agents" gibi) */}
-        <div className="app-no-drag flex items-center self-center min-w-0 max-w-full">
-        <div className="cmd-pill app-no-drag flex items-stretch min-w-9 w-9 @xl:w-[clamp(180px,24cqw,340px)] h-7 self-center rounded-[var(--frame-r)] float-card bg-nv-side border border-nv-border overflow-hidden">
-          <button
-            onClick={() => { recordHabit('quickOpen'); setPalette(''); }}
-            title={`${t('cpTitle')} (Ctrl+P)`}
-            aria-label={t('cpTitle')}
-            className="cmd-search flex-1 min-w-0 flex items-center justify-center gap-2 px-2.5 text-[12px] text-zinc-400"
-          >
-            <Search size={13} className="cmd-search-icon shrink-0" />
-            <span className="hidden @xl:inline truncate min-w-0">
-              {showLanding
-                ? t('actHome')
-                : activeFile
-                  ? `${activeFile.name}${activeFile.isModified ? ' •' : ''}${projectName ? ` — ${projectName}` : ''}`
-                  : projectName || 'NovaCode Studio'}
-            </span>
-            <kbd className="cmd-kbd hidden @3xl:inline-flex ms-auto shrink-0">Ctrl P</kbd>
-          </button>
-        </div>
-          <button
-            onClick={toggleAI}
-            title={`${t('actAI')} (Ctrl+Shift+L)`}
-            aria-label={t('actAI')}
-            aria-pressed={aiOpen}
-            aria-hidden={!aiButtonVisible || undefined}
-            tabIndex={aiButtonVisible ? 0 : -1}
-            data-active={aiOpen}
-            data-hidden={!aiButtonVisible}
-            className="ai-pill-btn hdr-ai-btn hidden @xl:inline-grid float-card bg-nv-side border border-nv-border rounded-[var(--frame-r)] h-7"
-          >
-            <span className="hdr-ai-icon"><Sparkles size={13} /></span>
-            <span className="hdr-ai-label">{t('actAI')}</span>
-          </button>
-          <button
-            onClick={toggleAgent}
-            title={t('agentWinName')}
-            aria-label={t('agentWinName')}
-            aria-pressed={agentOpen || agentWinOpen}
-            aria-hidden={!agentButtonVisible || undefined}
-            tabIndex={agentButtonVisible ? 0 : -1}
-            data-active={agentOpen || agentWinOpen}
-            data-hidden={!agentButtonVisible}
-            className="ai-pill-btn hdr-ai-btn hidden @xl:inline-grid float-card bg-nv-side border border-nv-border rounded-[var(--frame-r)] h-7"
-          >
-            <span className="hdr-ai-icon"><Bot size={14} /></span>
-            <span className="hdr-ai-label">{t('agentWinName')}</span>
-          </button>
-        </div>
-
-        <div className="hdr-right flex items-center justify-end h-full shrink-0 max-w-full justify-self-end overflow-hidden rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side">
-        <div className="app-no-drag flex items-center justify-end gap-1.5 shrink-0 ps-1.5 pe-1 py-1 h-full">
-          <div className="hdr-group hidden @3xl:inline-flex">
-          <button onClick={handleOpenFolderDialog} title={`${t('openFolder')} (Ctrl+O)`} aria-label={t('openFolder')} className="hdr-btn">
-            <FolderOpen size={15} />
-          </button>
-          <button
-            onClick={() => { if (canPreview) setShowRightPanel(showRightPanel === 'preview' ? null : 'preview'); }}
-            {...dis(!canPreview, `${t('tbPreview')} — ${t('mnHintHtml')}`)}
-            title={canPreview ? t('tbPreview') : `${t('tbPreview')} — ${t('mnHintHtml')}`}
-            aria-label={t('tbPreview')}
-            data-active={showRightPanel === 'preview'}
-            className="hdr-btn"
-          >
-            <Columns size={15} />
-          </button>
-          {!activityBarVisible && (
-            <button
-              onClick={() => {
-                setShowLanding(false);
-                recordHabit('settings'); setShowSettings((v) => !v);
-              }}
-              title={`${t('actSettings')} (Ctrl+,)`}
-              aria-label={t('actSettings')}
-              data-active={showSettings}
-              className="hdr-btn"
-            >
-              <Settings size={15} />
-            </button>
-          )}
-          </div>
-          <div className="hdr-group inline-flex">
-          <button onClick={() => setSidebarVisible((v) => !v)} title={t('tbSidebar')} aria-label={t('tbSidebar')} data-active={sidebarShown} className="hdr-btn">
-            <PanelLeft size={15} />
-          </button>
-          <button
-            onClick={() => { if (currentRootPath) { recordHabit('terminal'); setShowBottomTerminal((v) => !v); } }}
-            {...dis(!currentRootPath, `${t('tbTerminal')} — ${t('mnHintNoFolder')}`)}
-            title={currentRootPath ? t('tbTerminal') : `${t('tbTerminal')} — ${t('mnHintNoFolder')}`}
-            aria-label={t('tbTerminal')}
-            data-active={showBottomTerminal}
-            className="hdr-btn"
-          >
-            <PanelBottom size={15} />
-          </button>
-          <button
-            onClick={() => setLayoutOpen((v) => !v)}
-            title={t('layoutCustomize')}
-            aria-label={t('layoutCustomize')}
-            aria-haspopup="dialog"
-            aria-expanded={layoutOpen}
-            data-active={layoutOpen}
-            className="hdr-btn"
-          >
-            <LayoutPanelLeft size={15} />
-          </button>
-          </div>
-        </div>
-        {isElectron && <span className="hdr-sep app-no-drag" aria-hidden />}
-        {isElectron && <WindowControls />}
-        </div>
-      </header>
+      <AppHeader menuBarVisible={menuBarVisible} menus={menus} compactMenu={compactMenu} setPalette={setPalette} showLanding={showLanding} activeFile={activeFile} projectName={projectName} toggleAI={toggleAI} aiOpen={aiOpen} aiButtonVisible={aiButtonVisible} toggleAgent={toggleAgent} agentOpen={agentOpen} agentWinOpen={agentWinOpen} agentButtonVisible={agentButtonVisible} handleOpenFolderDialog={handleOpenFolderDialog} canPreview={canPreview} setShowRightPanel={setShowRightPanel} showRightPanel={showRightPanel} dis={dis} activityBarVisible={activityBarVisible} setShowLanding={setShowLanding} setShowSettings={setShowSettings} showSettings={showSettings} setSidebarVisible={setSidebarVisible} sidebarShown={sidebarShown} currentRootPath={currentRootPath} setShowBottomTerminal={setShowBottomTerminal} showBottomTerminal={showBottomTerminal} setLayoutOpen={setLayoutOpen} layoutOpen={layoutOpen} isElectron={isElectron} />
 
       {/* Çalışma alanı */}
       <div className={`relative flex flex-1 min-h-0 overflow-hidden px-[var(--frame)] pt-[var(--frame)] ${!statusBarVisible ? 'pb-[var(--frame)]' : ''} ${sidebarRight ? 'flex-row-reverse' : ''}`}>
         {/* Etkinlik çubuğu */}
-        {activityBarVisible && (
-          <ActivityBar
-            sidebarRight={sidebarRight} sidebarShown={sidebarShown} activeSidebarTab={activeSidebarTab} hasFolder={!!currentRootPath}
-            changeCount={changeCount} debugPaused={dbgStatus === 'paused'} mcpTip={mcpTip} showLanding={showLanding} showSettings={showSettings} auth={auth}
-            onPick={pickSidebar}
-            onHome={() => { setShowSettings(false); setShowLanding(!showLanding); }}
-            onSettings={() => { setShowLanding(false); recordHabit('settings'); setShowSettings((v) => !v); }}
-          />
-        )}
-
-        {/* Kenar çubuğu (kapanırken genişlik animasyonla daralır) */}
-        {compactLeft && sidebarShown && <div className="absolute inset-0 z-20 bg-black/30 animate-fade-in" onClick={() => setSidebarVisible(false)} aria-hidden />}
-        <div
-          className={`sidebar-shell h-full shrink-0 overflow-hidden ${compactLeft ? 'absolute z-30 top-[var(--frame)] bottom-0' : ''}`}
-          data-open={sidebarShown}
-          data-side={sidebarRight ? 'right' : 'left'}
-          style={{ width: sidebarShown ? sbCss : 0, ...(compactLeft ? { [sidebarRight ? 'right' : 'left']: `calc(var(--frame) + ${activityBarVisible ? 50 : 0}px)` } : {}) }}
-        >
-          {(sbMounted || sidebarShown) && (
-            <div style={{ width: sbCss }} className="@container/sp h-full rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side overflow-hidden">
-              {activeSidebarTab === 'files' && (
-                <div key="files" className="animate-sidebar-in h-full">
-                  <FileTree
-                    isLoading={isLoadingProject}
-                    gitDecor={gitDecor} gitRepo={gitStatus.isRepo}
-                    files={files}
-                    openFiles={openFiles}
-                    activeFileId={activeFileId}
-                    rootName={projectName}
-                    rootPath={currentRootPath}
-                    density={treeDensity === 'comfortable' ? 'comfortable' : treeDensity === 'spacious' ? 'spacious' : 'compact'}
-                    indentGuides={treeIndentGuides}
-                    showOpenEditors={showOpenEditors}
-                    onSelectFile={eTreeSelect}
-                    onCloseOpenFile={eCloseTab}
-                    onCreate={eCreate}
-                    onMove={eMove}
-                    onCloseAll={eCloseAll}
-                    onCloseFolder={eCloseFolder}
-                    onOpenInTerminal={eTerm}
-                    onOpenRecent={eRecent}
-                    onRename={eRename}
-                    onDuplicate={eDuplicate}
-                    onPaste={ePaste}
-                    canUndo={undoCount > 0}
-                    onUndo={eUndo}
-                    onProperties={eProperties}
-                    onCompare={eCompare}
-                    onImport={eImport}
-                    onZip={eZip}
-                    onUnzip={eUnzip} loadItemTasks={eLoadItemTasks} onRunItemTask={eRunItemTask}
-                    onFileHistory={eFileHistory}
-                    onDelete={eDelete}
-                    onRefresh={eRefresh}
-                    onLoadChildren={loadLazyChildren}
-                    onOpenFolder={eOpenFolder}
-                    onOpenFiles={eOpenFiles}
-                  />
-                </div>
-              )}
-              {activeSidebarTab === 'extensions' && (
-                <div key="extensions" className="animate-sidebar-in h-full">
-                  <LazyPanel><ExtensionsPanel /></LazyPanel>
-                </div>
-              )}
-              {activeSidebarTab === 'search' && (
-                <div key="search" className="animate-sidebar-in h-full">
-                  <LazyPanel><SearchPanel hasFolder={!!currentRootPath} rootPath={currentRootPath} seed={searchSeed} openPaths={openFiles.filter((f) => f.path && !f.diff).map((f) => f.path as string)} gitStatus={gitStatus} onOpenResult={(p, line) => void openFileAt(p, line)} dirtyPaths={openFiles.filter((f) => f.isModified && f.path).map((f) => f.path as string)} /></LazyPanel>
-                </div>
-              )}
-              {activeSidebarTab === 'git' && (
-                <div key="git" className="animate-sidebar-in h-full flex flex-col">
-                  <div className="h-9 flex items-center ps-3 @min-[240px]/sp:ps-4 pe-2 text-[11px] uppercase tracking-wide text-zinc-400 shrink-0 min-w-0"><span className="truncate">{t('actGit')}</span></div>
-                  <LazyPanel><GithubAccount /></LazyPanel>
-                  <div className="flex-1 min-h-0">
-                    <LazyPanel><GitPanel status={gitStatus} currentRepoPath={currentRootPath} onRefresh={() => refreshGitStatus()} onLog={(type, text) => addLog(type, text)} onOpenDiff={openDiffTab} onOpenFile={(p) => void openFileAt(p)} onPicker={setPicker} notice={gitNotice} /></LazyPanel>
-                  </div>
-                </div>
-              )}
-              {activeSidebarTab === 'mcp' && (
-                <div key="mcp" className="animate-sidebar-in h-full">
-                  <LazyPanel><McpPanel onOpenSettings={() => openSettingsAt('mcp')} /></LazyPanel>
-                </div>
-              )}
-              {activeSidebarTab === 'debug' && (
-                <div key="debug" className="animate-sidebar-in h-full">
-                  <LazyPanel><DebugPanel rootPath={currentRootPath} activeFile={activeFile ? { path: activeFile.path, name: activeFile.name } : null} onOpenFile={(p, line) => void openFileAt(p, line)} /></LazyPanel>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-        {/* Kenar çubuğu (açıkken) veya etkinlik çubuğu (kapalıyken) ile editör arası boşluk: sabit 8 px, açıkken sürükleme tutamacı ortada */}
-        <div className="sidebar-gap h-full shrink-0 overflow-hidden flex justify-center" style={{ width: compactLeft ? 4 : 8 }}>
-          {sidebarShown && !compactLeft && <ResizeHandle direction="horizontal" title={t('appSidebarWidth')} onResize={(d) => setSidebarWidth((w) => clamp(sidebarRight ? w - d : w + d, 180, 560))} onReset={() => setSidebarWidth(256)} />}
-        </div>
+      <AppSidebar activityBarVisible={activityBarVisible} sidebarRight={sidebarRight} sidebarShown={sidebarShown} activeSidebarTab={activeSidebarTab} currentRootPath={currentRootPath} changeCount={changeCount} dbgStatus={dbgStatus} mcpTip={mcpTip} showLanding={showLanding} showSettings={showSettings} auth={auth} pickSidebar={pickSidebar} setShowSettings={setShowSettings} setShowLanding={setShowLanding} compactLeft={compactLeft} setSidebarVisible={setSidebarVisible} sbCss={sbCss} sbMounted={sbMounted} isLoadingProject={isLoadingProject} gitDecor={gitDecor} gitStatus={gitStatus} files={files} openFiles={openFiles} activeFileId={activeFileId} projectName={projectName} treeDensity={treeDensity} treeIndentGuides={treeIndentGuides} showOpenEditors={showOpenEditors} eTreeSelect={eTreeSelect} eCloseTab={eCloseTab} eCreate={eCreate} eMove={eMove} eCloseAll={eCloseAll} eCloseFolder={eCloseFolder} eTerm={eTerm} eRecent={eRecent} eRename={eRename} eDuplicate={eDuplicate} ePaste={ePaste} undoCount={undoCount} eUndo={eUndo} eProperties={eProperties} eCompare={eCompare} eImport={eImport} eZip={eZip} eUnzip={eUnzip} eLoadItemTasks={eLoadItemTasks} eRunItemTask={eRunItemTask} eFileHistory={eFileHistory} eDelete={eDelete} eRefresh={eRefresh} loadLazyChildren={loadLazyChildren} eOpenFolder={eOpenFolder} eOpenFiles={eOpenFiles} searchSeed={searchSeed} openFileAt={openFileAt} refreshGitStatus={refreshGitStatus} addLog={addLog} openDiffTab={openDiffTab} setPicker={setPicker} gitNotice={gitNotice} openSettingsAt={openSettingsAt} activeFile={activeFile} setSidebarWidth={setSidebarWidth} />
 
         {/* Ana sütun: görünüm (ayarlar / karşılama / editör) + terminal paneli (oturumlar panel gizliyken de canlı kalır) */}
-        <div className="flex flex-col flex-1 h-full min-w-0 rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-editor overflow-hidden">
-          <div className="flex-1 min-h-0 flex flex-col min-w-0">
-            {showLanding ? (
-          <LazyPanel><LandingPage
-            onNewFile={eLpNewFile}
-            onOpenFiles={eLpOpenFiles}
-            onOpenFolder={eOpenFolderDialog}
-            onOpenRemote={eLpRemote}
-            onOpenGit={eLpGit}
-            onOpenAI={eLpAI}
-            onOpenTerminal={eLpTerminal} onOpenRecent={eLpRecent} recentFolders={recentFolders} onForgetRecent={(p) => void forgetRecentFolder(p).then(() => loadRecent(true))}
-            hasFolder={!!currentRootPath}
-            onSmartAction={eLpHabit}
-            githubLogin={auth.connected ? auth.profile?.login : null}
-            showOnStartup={welcomeOnStartup}
-            onToggleStartup={eLpStartup}
-          /></LazyPanel>
-            ) : (
-              <div ref={groupsRef} className={`flex flex-1 min-h-0 min-w-0 ${stackCol ? 'flex-col' : 'flex-row'} ${centeredLayout && !split ? 'w-full max-w-[1000px] mx-auto' : ''}`}>
-                <div className="flex min-w-0 min-h-0" style={split ? { flex: `0 0 ${(splitRatio * 100).toFixed(2)}%` } : { flex: '1 1 0%' }}>
-                  <EditorArea
-                    groupId="a"
-                    split={!!split}
-                    focused={!split || split.focus === 'a'}
-                    poolFiles={openFiles}
-                    onFocusGroup={eFocusGroup}
-                    onDropTab={eDropTab}
-                    onSplitRight={split ? undefined : eSplitRight}
-                    onOpenPath={eOpenPath}
-                    openFiles={groupFiles ? groupFiles.a : openFiles}
-                    activeFileId={split ? split.aActive : activeFileId}
-                    onSelectTab={eSelectA}
-                    onCloseTab={eCloseA}
-                    onNewFile={eNewFile}
-                    onOpenFolder={eOpenFolder}
-                    onOpenFiles={eOpenFiles}
-                    rootPath={currentRootPath}
-                    rootName={projectName}
-                    onChangeContent={eChangeContent}
-                    onDirty={eDirty}
-                    getInitialContent={eInitial}
-                    onReloadDisk={eReload}
-                    onKeepMine={eKeep}
-                    onSaveFile={eSave}
-                    onRunCode={eRun}
-                    canPreview={previewable}
-                    previewOpen={showRightPanel === 'preview'}
-                    onTogglePreview={eTogglePreview}
-                    collab={collabCfg}
-                  />
-                </div>
-                {split && groupFiles && (
-                  <>
-                    <ResizeHandle direction={stackCol ? 'vertical' : 'horizontal'} title={t('cmdSplitRight')} onResize={resizeGroups} />
-                    <div className="flex flex-1 min-w-0 min-h-0">
-                      <EditorArea
-                        groupId="b"
-                        split
-                        focused={split.focus === 'b'}
-                        poolFiles={openFiles}
-                        onFocusGroup={eFocusGroup}
-                        onDropTab={eDropTab}
-                        onCloseSplit={eCloseSplit}
-                        onOpenPath={eOpenPath}
-                        openFiles={groupFiles.b}
-                        activeFileId={split.bActive}
-                        onSelectTab={eSelectB}
-                        onCloseTab={eCloseB}
-                        onNewFile={eNewFile}
-                        rootPath={currentRootPath}
-                        rootName={projectName}
-                        onChangeContent={eChangeContent}
-                        onDirty={eDirty}
-                        getInitialContent={eInitial}
-                        onReloadDisk={eReload}
-                        onKeepMine={eKeep}
-                        onSaveFile={eSave}
-                        onRunCode={eRun}
-                        canPreview={previewable}
-                        previewOpen={showRightPanel === 'preview'}
-                        onTogglePreview={eTogglePreview}
-                      />
-                    </div>
-                  </>
-                )}
-              </div>
-            )}
-          </div>
-
-          {showBottomTerminal && (
-            <ResizeHandle
-              direction="vertical"
-              title={t('appTerminalHeight')}
-              onResize={(d) => {
-                setTerminalMaximized(false);
-                setTerminalHeight((h) => clamp(h - d, 120, 640));
-              }}
-            />
-          )}
-          <div
-            data-terminal=""
-            className="terminal-shell shrink-0 overflow-hidden border-nv-border"
-            style={{ height: showBottomTerminal ? (terminalMaximized ? '70%' : terminalHeight) : 0 }}
-          >
-            <LazyPanel><Terminal
-              logs={logs}
-              onClear={eClearLogs}
-              cwd={currentRootPath}
-              branch={gitStatus.isRepo && terminalShowBranch ? gitStatus.branch : null}
-              visible={showBottomTerminal}
-              maximized={terminalMaximized}
-              onToggleMaximize={eToggleTermMax}
-              onClose={eCloseTerm}
-              onOpenFolder={eOpenFolderDialog}
-            /></LazyPanel>
-          </div>
-        </div>
+      <AppEditorColumn showLanding={showLanding} eLpNewFile={eLpNewFile} eLpOpenFiles={eLpOpenFiles} eOpenFolderDialog={eOpenFolderDialog} eLpRemote={eLpRemote} eLpGit={eLpGit} eLpAI={eLpAI} eLpTerminal={eLpTerminal} eLpRecent={eLpRecent} recentFolders={recentFolders} loadRecent={loadRecent} currentRootPath={currentRootPath} eLpHabit={eLpHabit} auth={auth} welcomeOnStartup={welcomeOnStartup} eLpStartup={eLpStartup} groupsRef={groupsRef} stackCol={stackCol} centeredLayout={centeredLayout} split={split} splitRatio={splitRatio} openFiles={openFiles} eFocusGroup={eFocusGroup} eDropTab={eDropTab} eSplitRight={eSplitRight} eOpenPath={eOpenPath} groupFiles={groupFiles} activeFileId={activeFileId} eSelectA={eSelectA} eCloseA={eCloseA} eNewFile={eNewFile} eOpenFolder={eOpenFolder} eOpenFiles={eOpenFiles} projectName={projectName} eChangeContent={eChangeContent} eDirty={eDirty} eInitial={eInitial} eReload={eReload} eKeep={eKeep} eSave={eSave} eRun={eRun} previewable={previewable} showRightPanel={showRightPanel} eTogglePreview={eTogglePreview} collabCfg={collabCfg} resizeGroups={resizeGroups} eCloseSplit={eCloseSplit} eSelectB={eSelectB} eCloseB={eCloseB} showBottomTerminal={showBottomTerminal} setTerminalMaximized={setTerminalMaximized} setTerminalHeight={setTerminalHeight} terminalMaximized={terminalMaximized} terminalHeight={terminalHeight} logs={logs} eClearLogs={eClearLogs} gitStatus={gitStatus} terminalShowBranch={terminalShowBranch} eToggleTermMax={eToggleTermMax} eCloseTerm={eCloseTerm} />
 
         {/* Sağ panel: önizleme veya yapay zekâ */}
-        {!showLanding && showRightPanel === 'preview' && canPreview && (
-          <>
-          {compactRight && <div className="absolute inset-0 z-20 bg-black/30 animate-fade-in" onClick={() => setShowRightPanel(null)} aria-hidden />}
-          <div className={compactRight ? 'absolute right-[var(--frame)] top-[var(--frame)] bottom-0 z-30 flex max-w-[calc(100%-var(--frame))]' : 'contents'}>
-            <ResizeHandle direction="horizontal" title={t('tbPreview')} onResize={(d) => setPreviewWidth((w) => clamp(w - d, 320, 1200))} />
-            <div style={{ width: compactRight ? `min(${previewWidth}px, calc(100vw - 56px))` : `min(${previewWidth}px, 50vw)` }} className="animate-side-panel h-full rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side overflow-hidden shrink-0 min-w-0">
-              <LazyPanel><Preview
-                file={activeView}
-                rootPath={currentRootPath}
-                live={previewLive}
-                localUrl={localUrl}
-                openRequest={previewReq}
-                onClose={() => setShowRightPanel(null)}
-                onOpenFile={(p) => void openFileAt(p)}
-              /></LazyPanel>
-            </div>
-          </div>
-          </>
-        )}
-
-        {!showLanding && showRightPanel === 'ai' && (
-          <>
-          {compactRight && <div className="absolute inset-0 z-20 bg-black/30 animate-fade-in" onClick={() => setShowRightPanel(null)} aria-hidden />}
-          <div className={compactRight ? 'absolute right-[var(--frame)] top-[var(--frame)] bottom-0 z-30 flex max-w-[calc(100%-var(--frame))]' : 'contents'}>
-          <ResizeHandle direction="horizontal" title={t('aiTitle')} onResize={(d) => setAiWidth((w) => clamp(w - d, 300, 720))} />
-          <div style={{ width: compactRight ? `min(${aiWidth}px, calc(100vw - 56px))` : `min(${aiWidth}px, 40vw)` }} className="animate-side-panel h-full rounded-[var(--frame-r)] float-card border border-nv-border overflow-hidden shrink-0 min-w-0">
-            <LazyPanel>
-            <AIAssistant
-              activeFile={activeView}
-              hasWorkspace={!!currentRootPath}
-              rootPath={currentRootPath}
-              onOpenFile={(p) => void openFileAt(p)}
-              onOpenSettings={() => openSettingsAt('ai')}
-              onPickFolder={handleOpenFolderDialog}
-              onOpenRecent={(p) => void handleOpenRecent(p)}
-              onOpenRemote={() => setShowRemote(true)}
-              onOpenWsl={(d) => void handleOpenWsl(d)}
-            />
-            </LazyPanel>
-          </div>
-          </div>
-          </>
-        )}
+      <AppRightPanels showLanding={showLanding} showRightPanel={showRightPanel} canPreview={canPreview} compactRight={compactRight} setShowRightPanel={setShowRightPanel} setPreviewWidth={setPreviewWidth} previewWidth={previewWidth} activeView={activeView} currentRootPath={currentRootPath} previewLive={previewLive} localUrl={localUrl} previewReq={previewReq} openFileAt={openFileAt} setAiWidth={setAiWidth} aiWidth={aiWidth} openSettingsAt={openSettingsAt} handleOpenFolderDialog={handleOpenFolderDialog} handleOpenRecent={handleOpenRecent} setShowRemote={setShowRemote} handleOpenWsl={handleOpenWsl} />
       </div>
 
-      {agentOpen && !showLanding && (
-        <LazyPanel>
-          <AgentWindow
-            onClose={() => setAgentOpen(false)}
-            onDock={() => { setShowRightPanel('ai'); }}
-            onOpenSettings={() => openSettingsAt('ai')}
-            hasWorkspace={!!currentRootPath}
-            rootPath={currentRootPath ?? ''}
-            rootName={currentRootPath ? (currentRootPath.split(/[\\/]/).filter(Boolean).pop() ?? '') : ''}
-            changes={gitStatus.files ?? []}
-            git={gitStatus}
-            onRemoteOpened={applyWorkspace}
-            onGitChanged={() => void refreshGitStatusRef.current()}
-            runTarget={activeView?.path ? { path: activeView.path, language: activeView.language } : null}
-            files={files}
-            onOpenFile={(p) => { setAgentOpen(false); void openFileAt(/^([a-zA-Z]:|[\/])/.test(p) ? p : `${currentRootPath}/${p}`); }}
-          >
-            <AIAssistant
-              preferAgent
-              activeFile={activeView}
-              hasWorkspace={!!currentRootPath}
-              rootPath={currentRootPath}
-              onOpenFile={(p) => window.dispatchEvent(new CustomEvent('nova:aw-view', { detail: p }))}
-              onOpenSettings={() => { setAgentOpen(false); openSettingsAt('ai'); }}
-              onPickFolder={handleOpenFolderDialog}
-              onOpenRecent={(p) => void handleOpenRecent(p)}
-              onOpenRemote={() => window.dispatchEvent(new Event('nova:open-remote'))}
-              onOpenWsl={(d) => void handleOpenWsl(d)}
-              onOpenRepo={window.electronAPI?.github?.repoBrowse ? async (full) => { window.dispatchEvent(new CustomEvent('nova:aw-repo', { detail: full })); return null; } : undefined}
-              onConnectGithub={() => window.dispatchEvent(new Event('nova:open-github-profile'))}
-            />
-          </AgentWindow>
-        </LazyPanel>
-      )}
-
-      {histMenu && currentRootPath && gitStatus.isRepo && (
-        <LazyPanel>
-          <CommitHistoryMenu anchor={histMenu} repo={currentRootPath} branch={gitStatus.branch} hasRemote={gitStatus.hasRemote} ahead={gitStatus.ahead} behind={gitStatus.behind} gitPanelOpen={sidebarShown && activeSidebarTab === 'git'} onClose={() => setHistMenu(null)} onOpenGit={() => pickSidebar('git')} />
-        </LazyPanel>
-      )}
-
-      {compMenu && (
-        <LazyPanel>
-          <CompletionMenu anchor={compMenu} onClose={() => setCompMenu(null)} onOpenSettings={() => openSettingsAt('ai')} />
-        </LazyPanel>
-      )}
-
-      {taskPicker && currentRootPath && (
-        <LazyPanel>
-          <TaskPicker
-            root={currentRootPath}
-            onClose={() => setTaskPicker(false)}
-            onPick={(task) => {
-              setTaskPicker(false);
-              setShowBottomTerminal(true);
-              void runTask(task, currentRootPath);
-            }}
-          />
-        </LazyPanel>
-      )}
-
-      {devDlg === 'timeline' && (
-        <LazyPanel>
-          <TimelinePanel
-            filePath={activeFile && !activeFile.diff ? activeFile.path ?? null : null}
-            enabled={localHistoryOn}
-            getCurrent={() => (activeFile ? getContent(activeFile) : '')}
-            onOpenDiff={openDiffTab}
-            onRestore={restoreFromHistory}
-            onClose={() => setDevDlg(null)}
-          />
-        </LazyPanel>
-      )}
-      {devDlg === 'snippets' && (
-        <LazyPanel>
-          <SnippetsEditor hasFolder={!!currentRootPath} draft={snDraft.draft} onSaved={() => void reloadSnippets()} onClose={() => { setDevDlg(null); snDraft.clear(); }} />
-        </LazyPanel>
-      )}
-
-      {picker && currentRootPath && gitStatus.isRepo && (
-        <LazyPanel>
-          <BranchPicker repo={currentRootPath} mode={picker} current={gitStatus.branch} onClose={() => setPicker(null)} onResult={(r) => pushGitNotice(r.ok, r.text)} />
-        </LazyPanel>
-      )}
-
-      {/* Durum çubuğu: yalnız anlamlı bilgiler */}
-      {statusBarVisible && (
-        <footer className="@container h-6 m-[var(--frame)] rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-side overflow-hidden flex items-center justify-between text-[12px] text-zinc-400 select-none shrink-0">
-          <div className="flex items-center h-full min-w-0 overflow-hidden">
-            <button
-              className={`status-item ${remoteHost ? 'bg-indigo-600 text-white' : ''}`}
-              onClick={() => setRemoteMenu(true)}
-              title={remoteHost ? t('rmStatusOn').replace('{h}', remoteHost.name) : t('rmStatusIdle')}
-              aria-label={remoteHost ? t('rmStatusOn').replace('{h}', remoteHost.name) : t('rmStatusIdle')}
-            >
-              <Server size={12} />
-              {remoteHost && <span className="font-mono">SSH: {remoteHost.name}</span>}
-            </button>
-            {gitStatus.isRepo && (
-              <>
-                <button className="status-item" onClick={() => setPicker('checkout')} title={t('scmBranchTip')} aria-label={t('scmBranchTip')}>
-                  <GitBranch size={12} />
-                  <span className="font-mono">{gitStatus.branch}</span>
-                </button>
-                {gitStatus.hasRemote && (
-                  <button className="status-item" onClick={() => void statusBarSync()} title={t('scmSyncTip')} aria-label={t('scmSyncTip')}>
-                    <RefreshCcw size={12} className={syncing ? 'animate-spin' : ''} />
-                    {gitStatus.behind || gitStatus.ahead ? (
-                      <span className="font-mono">
-                        ↓{gitStatus.behind ?? 0} ↑{gitStatus.ahead ?? 0}
-                      </span>
-                    ) : null}
-                  </button>
-                )}
-                {changeCount > 0 && (
-                  <button className="status-item" onClick={() => pickSidebar('git')} title={t('actGit')}>
-                    <span className="text-amber-400">±{changeCount}</span>
-                  </button>
-                )}
-              </>
-            )}
-            {trustState.root && !trustState.trusted && <LazyPanel><TrustBadge /></LazyPanel>}
-            <StatusProblems onOpen={openProblems} />
-            <button className="status-item" onClick={() => pickSidebar('git')} title={auth.connected && auth.profile ? `@${auth.profile.login}` : t('actAccountOff')}>
-              <UserRound size={12} />
-              <span>{auth.connected && auth.profile ? `@${auth.profile.login}` : t('actAccountOff')}</span>
-            </button>
-          </div>
-          <div className="flex items-center h-full min-w-0 overflow-hidden">
-            {noticeShown && gitNotice && <span className={`status-item ${gitNotice.ok ? 'text-emerald-300' : 'text-rose-300'} max-w-[40vw] truncate`} title={gitNotice.text}>{gitNotice.text}</span>}
-            <ProductHost onAllNotes={() => setUpdateDlg('notes')} /><UpdateIndicator onOpen={() => setUpdateDlg('update')} />
-            {activeFile?.isModified && <span className="status-item text-amber-300">{t('stUnsaved')}</span>}
-            {gitStatus.isRepo && currentRootPath && (
-              <button
-                className="status-item"
-                data-active={!!histMenu}
-                onClick={(e) => {
-                  const r = e.currentTarget.getBoundingClientRect();
-                  setHistMenu(histMenu ? null : { x: r.left + r.width / 2, y: r.top });
-                }}
-                title={lastCommit ? `${t('histLastCommit')}: ${lastCommit.author}${lastCommit.ts ? ` · ${new Date(lastCommit.ts).toLocaleString()}` : ''}` : t('histTip')}
-                aria-label={t('histTip')}
-                aria-haspopup="dialog"
-                aria-expanded={!!histMenu}
-              >
-                <GitCommitHorizontal size={13} />
-                {lastCommit && (
-                  <span className="hidden @2xl:inline max-w-[220px] truncate" data-tick={agoTick}>
-                    {lastCommit.author}{lastCommit.ts ? ` · ${timeAgo(lastCommit.ts)}` : lastCommit.when ? ` · ${lastCommit.when}` : ''}
-                  </span>
-                )}
-              </button>
-            )}
-            {activeFile && (
-              <>
-                {!activeFile.diff && <StatusCursor onOpen={() => setPalette(':')} />}
-                <StatusIndent fallbackSize={tabSize} />
-                <span className="status-item hidden @lg:inline-flex">UTF-8</span>
-                {!activeFile.diff && currentRootPath && activeFile.path && gitStatus.isRepo && <StatusBlame repo={currentRootPath} filePath={activeFile.path} />}
-                {!activeFile.diff && <StatusEol />}
-                {!activeFile.diff && <StatusCompletion onOpenMenu={setCompMenu} />}
-                {!activeFile.diff && <StatusFormatter fileName={activeFile.name} onOpenSettings={() => openSettingsAt('formatOnSave')} />}
-                <StatusLsp fileName={activeFile.name} />
-                <span className="status-item">{activeFile.language ? languageLabel(activeFile.language) : t('stPlain')}</span>
-              </>
-            )}
-          </div>
-        </footer>
-      )}
+      <AppFloatingPanels agentOpen={agentOpen} showLanding={showLanding} setAgentOpen={setAgentOpen} setShowRightPanel={setShowRightPanel} openSettingsAt={openSettingsAt} currentRootPath={currentRootPath} gitStatus={gitStatus} applyWorkspace={applyWorkspace} refreshGitStatusRef={refreshGitStatusRef} activeView={activeView} files={files} openFileAt={openFileAt} handleOpenFolderDialog={handleOpenFolderDialog} handleOpenRecent={handleOpenRecent} handleOpenWsl={handleOpenWsl} histMenu={histMenu} sidebarShown={sidebarShown} activeSidebarTab={activeSidebarTab} setHistMenu={setHistMenu} pickSidebar={pickSidebar} compMenu={compMenu} setCompMenu={setCompMenu} taskPicker={taskPicker} setTaskPicker={setTaskPicker} setShowBottomTerminal={setShowBottomTerminal} devDlg={devDlg} activeFile={activeFile} localHistoryOn={localHistoryOn} getContent={getContent} openDiffTab={openDiffTab} restoreFromHistory={restoreFromHistory} setDevDlg={setDevDlg} snDraft={snDraft} picker={picker} setPicker={setPicker} pushGitNotice={pushGitNotice} />
+      <AppStatusBar statusBarVisible={statusBarVisible} remoteHost={remoteHost} setRemoteMenu={setRemoteMenu} gitStatus={gitStatus} setPicker={setPicker} statusBarSync={statusBarSync} syncing={syncing} changeCount={changeCount} pickSidebar={pickSidebar} trustState={trustState} openProblems={openProblems} auth={auth} noticeShown={noticeShown} gitNotice={gitNotice} setUpdateDlg={setUpdateDlg} activeFile={activeFile} currentRootPath={currentRootPath} histMenu={histMenu} setHistMenu={setHistMenu} lastCommit={lastCommit} agoTick={agoTick} setPalette={setPalette} tabSize={tabSize} setCompMenu={setCompMenu} openSettingsAt={openSettingsAt} />
     </div>
   );
 }
