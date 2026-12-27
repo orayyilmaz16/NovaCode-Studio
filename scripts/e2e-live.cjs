@@ -104,7 +104,7 @@ async function launch(recent = [], seed = {}, pre = []) {
   };
   /** Metne ya da aria-label/title'a göre öğeyi bulur, GERÇEK fare olayıyla tıklar (düz click() ağaç/pano öğelerinde yetmez). */
   const click = async (txt) => {
-    const pos = await call(`function (txt) { const e = [...document.querySelectorAll('button,[role=button],[role=treeitem],div,span')].find((x) => x.children.length < 4 && !x.disabled && ((x.innerText || '').trim() === txt || x.getAttribute('aria-label') === txt || x.title === txt)); if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) }; }`, txt);
+    const pos = await call(`function (txt) { const e = [...document.querySelectorAll('button,[role=button],[role=treeitem],div,span')].find((x) => x.children.length < 4 && !x.disabled && ((x.innerText || '').trim() === txt || x.getAttribute('aria-label') === txt || x.title === txt)); if (!e) return null; try { e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch { /* kaydırma yok */ } const r = e.getBoundingClientRect(); return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) }; }`, txt); // kaydırılmış listede öğe kırpılmış olabilir: önce görünür alana getir
     if (!pos) return false; await realClick(pos.x, pos.y); return true;
   };
   /** Metni İÇEREN en küçük (yaprağa en yakın) görünür öğeye gerçek fare ile tıklar; argüman koda gömülmez. */
@@ -1459,9 +1459,7 @@ async function gitLocal() {
     ok(await waitFor(() => bodyHas(/Dal karşılaştır/), 4000) || !!(await app.ev(`!!document.querySelector('[aria-label="Dal karşılaştır"]')`)), 'dal karşılaştır düğmesi var');
 
     // --- Dal karşılaştırma (gerçek arayüz) ---
-    console.log('DIAG önce', JSON.stringify(await app.ev(`(() => { const b = document.querySelector('[aria-label="Dal karşılaştır"]'); if (!b) return 'yok'; const r = b.getBoundingClientRect(); const el = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); const rr = (e) => { const q = e.getBoundingClientRect(); return [Math.round(q.x), Math.round(q.y), Math.round(q.width), Math.round(q.height)].join(','); }; const chain = []; let p = el; for (let i = 0; i < 6 && p; i++, p = p.parentElement) chain.push(p.tagName + ':' + rr(p) + ':' + getComputedStyle(p).overflow + ':' + getComputedStyle(p).position); const bch = []; p = b; for (let i = 0; i < 7 && p; i++, p = p.parentElement) bch.push(p.tagName + ':' + rr(p) + ':' + getComputedStyle(p).position + ':' + getComputedStyle(p).pointerEvents + ':' + getComputedStyle(p).opacity); return { chain, bch, vh: innerHeight, rect: [r.x, r.y, r.width, r.height], pressed: b.getAttribute('aria-pressed'), top: el ? el.tagName + '|' + (el.getAttribute('aria-label') || '') + '|' + (el.className || '').toString().slice(0, 60) : null, iw: innerWidth }; })()`)));
     ok(await app.click('Dal karşılaştır'), 'karşılaştırma açıldı'); await sleep(1200);
-    console.log('DIAG sonra', JSON.stringify(await app.ev(`(() => { const b = document.querySelector('[aria-label="Dal karşılaştır"]'); return { pressed: b && b.getAttribute('aria-pressed'), n: document.querySelectorAll('[aria-label="Dal karşılaştır"]').length, sec: !!document.querySelector('section[aria-label="Dal karşılaştır"]') }; })()`)));
     ok(await app.ev(`!!document.querySelector('section[aria-label="Dal karşılaştır"]')`), 'karşılaştırma bölümü görünür');
     ok(await setSelect('Temel dal', 'main'), 'temel dal seçildi'); await sleep(300);
     ok(await setSelect('Karşılaştırılan', 'ozellik'), 'karşılaştırılan dal seçildi');

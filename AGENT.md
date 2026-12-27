@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 27.12.2026: e2e-live 'Dal karşılaştır' hatası giderildi: kök neden kaydırılmış listede kırpılmış düğmeye tıklamaydı (test eksiği); click artık scrollIntoView yapar, tam e2e 317/317. Açık: render-bench yerelde main'de de tavanı aşıyor (ortam farkı, CI'da denetlenir). <!-- alan: qa-automation -->
 - 27.12.2026: App.tsx 2006→1196 satır (7 bileşen + useAppEffects), tüm büyük dosya bulguları kapandı; tsc/test/build/smoke yeşil. Açık: e2e-live 'Dal karşılaştır' 10 denetimi main'de de başarısız (bölmeden önce de), kök neden araştırılıyor; render-bench yerelde main'de de tavanı aşıyor (ortam). <!-- alan: audit -->
 - 26.12.2026: Büyük dosya bölme: FileTree/GitPanel/AIAssistant + uiTextTheme/uiTextAi <1200 satır, denetim orta 6→1. Açık: App.tsx (2007 satır) bölünmedi; bölünen arayüzler gerçek uygulamada elle gezilmedi. <!-- alan: audit -->
 - 26.12.2026: Güvenlik/performans taraması: npm audit 0, 6 IPC işareti yanlış pozitif, sync sunucusuna oda boyutu sınırı eklendi. Açık: büyük dosya bölme (App/AIAssistant/FileTree/GitPanel) yapısal iş olarak sürüyor. <!-- alan: audit -->
@@ -165,5 +166,4 @@ Kurallar:
 - 26.12.2026: G4 queued, G75 yol eşlemesi, G14 katı ağ yok. Açık: yol eşlemesi yalnız kök yolu çevirir (başka bağlama yok); gerçek ajanla elle denenmedi. <!-- alan: devcontainer -->
 - 26.12.2026: G27 alt ajana ana hedef özeti + ortak bağlam. Açık: araç çıktıları/dosya durumu aktarılmaz; gerçek modelle elle denenmedi. <!-- alan: agent-board -->
 - 26.12.2026: G61 şema katmanı (params + ana süreçte doğrulama). Açık: ayrı okuma/yazma yetki düzeyi yok; gerçek eklentiyle elle denenmedi. <!-- alan: extensions -->
-- 26.12.2026: G52 pip-audit + G60 resources/stdio köprüsü. Açık: pip-audit ciddiyet bilgisi vermez; köprü asar içinden çalışmaz (repodan node ile); gerçek istemciyle denenmedi. <!-- alan: mcp -->
 <!-- durum:end -->
