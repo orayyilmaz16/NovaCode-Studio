@@ -2535,11 +2535,81 @@ async function gitHistoryE2E() {
   } finally { await app.close(); rmTmp(wsDir); rmTmp(app.profile); }
 }
 
+// ---- 27.12.2026: ajan, GERÇEK Electron + gerçek yerel model (E2E_ONLY=agentreal; Ollama ve qwen2.5-coder:7b gerekir, yoksa atlanır) ----
+// Ana süreçteki gerçek ajan döngüsü (ai:run): onay olayları gerçek IPC ile verilir. Model çıktısı deterministik değildir; bu yüzden araçların GÜVENLİK ve geri alma sözleşmesi denetlenir
+// (onay istendi mi, komut etkisi kontrol noktasına yazıldı mı, geri alma depoyu eski haline döndürdü mü, reddedilince dosya değişmedi mi); modelin akıl yürütme kalitesi ölçülmez.
+async function agentReal() {
+  console.log('\n== Ajan: gerçek Electron + gerçek yerel model ==');
+  const MODEL = process.env.E2E_MODEL || 'qwen2.5-coder:7b';
+  // Yalnız yerel Ollama (loopback, düz HTTP; TLS yok): Node http modülüyle okunur
+  const tags = await new Promise((resolve) => { const rq = require('http').get({ host: '127.0.0.1', port: 11434, path: '/api/tags', timeout: 3000 }, (res) => { let b = ''; res.on('data', (d) => { b += d; }); res.on('end', () => { try { resolve(JSON.parse(b)); } catch { resolve(null); } }); }); rq.on('error', () => resolve(null)); rq.on('timeout', () => { rq.destroy(); resolve(null); }); });
+  if (!tags || !(tags.models || []).some((m) => m.name === MODEL)) { console.log(`atlandı  Ollama ya da ${MODEL} yok`); return; }
+  const { execFileSync } = require('child_process');
+  const git = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8', windowsHide: true });
+  const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-agent-'));
+  git(wsDir, 'init', '-q'); git(wsDir, 'config', 'user.email', 'a@b.c'); git(wsDir, 'config', 'user.name', 'a'); git(wsDir, 'config', 'commit.gpgsign', 'false');
+  fs.writeFileSync(path.join(wsDir, 'shop.py'), ['def price(item):', '    return item["qty"] * item["unit"]', '', 'cart = [{"qty": 2, "unit": 5}, {"qty": 3, "unit": 4}]', 'total = 0', 'for it in cart:', '    p = price(it)', '    total = total + p', 'print("toplam", total)', ''].join('\n'));
+  fs.writeFileSync(path.join(wsDir, 'notes.txt'), 'eski not\n');
+  git(wsDir, 'add', '-A'); git(wsDir, 'commit', '-q', '-m', 'ilk');
+  const trustKey = (() => { const p = fs.realpathSync(wsDir); return process.platform === 'win32' ? p.toLowerCase() : p; })();
+  const app = await launch([wsDir], { 'ai-trust.json': JSON.stringify({ folders: [trustKey], consent: [], bases: [], names: {} }) });
+  try {
+    await waitFor(() => app.ev(`!!window.electronAPI && !!window.electronAPI.ai`), 30000);
+    // Ajan kipi çalışma klasörü ister (ana süreçte root): klasör gerçek IPC ile açılır
+    const opened = await app.call(`async function (p) { return window.electronAPI.openRecentFolder(p); }`, wsDir);
+    ok(!!opened && opened.success !== false, 'çalışma klasörü ana süreçte açılır (ajan kipi için)', JSON.stringify(opened).slice(0, 160));
+    await sleep(1500);
+    // Sayfada bir ajan koşusu başlatır, olayları toplar, onay isteklerine `answer` ile yanıt verir.
+    const runAgent = (runId, prompt, answer) => app.call(`async function (runId, prompt, answer, model) {
+      const evs = []; const approvals = [];
+      const off = window.electronAPI.ai.onEvent((e) => { if (e.runId !== runId) return; evs.push(e); if (e.type === 'approval') { approvals.push({ tool: e.tool, summary: String(e.summary || '').slice(0, 160) }); window.electronAPI.ai.approve(runId, e.id, answer); } });
+      const t0 = Date.now();
+      await window.electronAPI.ai.run({ runId, mode: 'agent', model, lang: 'tr', maxSteps: 6, allowCommands: true, profile: { mode: 'full' }, messages: [{ role: 'user', text: prompt }] });
+      for (let i = 0; i < 240 && !evs.some((e) => e.type === 'done' || e.type === 'error'); i++) await new Promise((r) => setTimeout(r, 500));
+      off();
+      return { approvals, types: evs.map((e) => e.type), text: evs.filter((e) => e.type === 'text').map((e) => e.text).join('').slice(0, 600), error: (evs.find((e) => e.type === 'error') || {}).error || '', done: evs.some((e) => e.type === 'done'), sec: Math.round((Date.now() - t0) / 1000) };
+    }`, runId, prompt, answer, MODEL);
+    // 1) Komut: onay istenir; onaylanınca dosyalar değişir, kontrol noktası geri almayı sağlar
+    // Komut metni istemde BİREBİR verilir (model komut uydurmasın); yine de model çağırmazsa/bozuk yazarsa 2 kez denenir, yine olmazsa denetimler atlanır (model davranışı)
+    const CMD = `node -e "const fs=require('fs');fs.appendFileSync('notes.txt','yeni satir');fs.renameSync('shop.py','shop_old.py')"`;
+    let r1 = null;
+    for (let k = 0; k < 2; k++) {
+      r1 = await runAgent('e2e-agent-cmd' + (k ? k : ''), 'run_command aracını TAM OLARAK şu komutla çağır, başka hiçbir şey yapma: ' + CMD, true);
+      if (git(wsDir, 'status', '--porcelain').trim()) { r1.runId = 'e2e-agent-cmd' + (k ? k : ''); break; }
+    }
+    console.log('  [bilgi] 1. koşu:', JSON.stringify({ approvals: r1.approvals, sn: r1.sec, hata: r1.error, types: [...new Set(r1.types)], metin: r1.text.slice(0, 300) }).slice(0, 700));
+    ok(r1.done && !r1.error, 'ajan koşusu hatasız biter (gerçek model, gerçek IPC)', r1.error);
+    if (!git(wsDir, 'status', '--porcelain').trim()) console.log('  [bilgi] model iki denemede de komutu çalıştırıp dosyaları değiştiremedi (model davranışı); komut denetimleri atlandı');
+    else {
+      ok(r1.approvals.some((a) => a.tool === 'run_command'), 'komut için onay istendi');
+      const cps = await app.call(`async function (id) { return window.electronAPI.ai.cpList(id); }`, r1.runId);
+      ok(Array.isArray(cps) && cps.some((c) => c.files && c.files.length), 'komutun dosya etkileri kontrol noktasında listelenir', JSON.stringify(cps).slice(0, 200));
+      const turn = cps.length ? cps[0].turn : 0;
+      const plan = await app.call(`async function (id, t) { return window.electronAPI.ai.cpPlan(id, t); }`, r1.runId, turn);
+      ok(plan.length >= 1 && plan.every((p) => !p.userChanged), 'geri alma planı kullanıcı değişikliği işaretlemez', JSON.stringify(plan).slice(0, 200));
+      const res = await app.call(`async function (id, t, files) { return window.electronAPI.ai.cpApply({ runId: id, turn: t, files, confirmed: true }); }`, r1.runId, turn, plan.map((p) => p.rel));
+      ok(res && (res.restored || []).length >= 1 && !(res.failed || []).length, 'kontrol noktası geri alma uygulanır', JSON.stringify(res).slice(0, 200));
+      ok(git(wsDir, 'status', '--porcelain').trim() === '', 'geri alma sonrası depo komut öncesi temiz duruma döner', git(wsDir, 'status', '--porcelain'));
+    }
+    // 2) Reddedilen komut: dosyalar değişmez
+    const before = git(wsDir, 'status', '--porcelain');
+    const r2 = await runAgent('e2e-agent-deny', 'notes.txt dosyasını run_command aracıyla sil (rm notes.txt).', false);
+    ok(r2.done || !!r2.error, 'reddedilen komut koşusu sonlanır');
+    ok(fs.existsSync(path.join(wsDir, 'notes.txt')) && git(wsDir, 'status', '--porcelain') === before, 'onay reddedilince dosyalar değişmez (' + (r2.approvals.length ? 'onay istendi' : 'model komut çağırmadı') + ')');
+    // 3) Python hata ayıklama: onay istenir, depo değişmez
+    const r3 = await runAgent('e2e-agent-dbg', 'debug_inspect aracıyla shop.py dosyasında satır 8 için kesme noktası koy ve total değişkenini izle; sonucu söyle.', true);
+    console.log('  [bilgi] 3. koşu:', JSON.stringify({ approvals: r3.approvals, sn: r3.sec, metin: r3.text.slice(0, 160) }).slice(0, 380));
+    ok(r3.done && !r3.error, 'hata ayıklama koşusu hatasız biter', r3.error);
+    if (!r3.approvals.some((a) => a.tool === 'debug_inspect')) console.log('  [bilgi] model debug_inspect çağırmadı (model davranışı)');
+    ok(git(wsDir, 'status', '--porcelain').trim() === '', 'salt okunur hata ayıklama depoyu değiştirmedi');
+  } finally { await app.close(); try { fs.rmSync(wsDir, { recursive: true, force: true }); } catch { /* */ } }
+}
+
 (async () => {
   if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('dist/ yok: önce npm run build'); process.exit(1); }
   const srv = await serveDist().catch(() => { console.error(`127.0.0.1:${PORT} dolu (geliştirme sunucusu açık olabilir); E2E_PORT=<boş port> ile yeniden dene`); process.exit(1); });
   const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets' | 'explorer' | 'extsandbox' | 'bigtree' | 'newui' | 'git' | 'exthealth' | 'ssh' | 'features' | 'support' | 'viewers' | 'git3' | 'git2': yalnız o bölümü çalıştırır
-  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'kbpreset') await kbPreset(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'exthealth') await extHealth(); if (only === 'ssh') await sshRemote(); if (!only || only === 'newui') await newUi(); if (!only || only === 'git') await gitLocal(); if (only === 'features') await features(); if (only === 'termx') await termX(); if (only === 'support') await supportFlows(); if (only === 'extapi') await extApi(); if (only === 'viewers') await viewers(); if (only === 'git3') await gitConflicts(); if (only === 'git2') await gitHistoryE2E(); }
+  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'kbpreset') await kbPreset(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'exthealth') await extHealth(); if (only === 'ssh') await sshRemote(); if (!only || only === 'newui') await newUi(); if (!only || only === 'git') await gitLocal(); if (only === 'features') await features(); if (only === 'termx') await termX(); if (only === 'support') await supportFlows(); if (only === 'agentreal') await agentReal(); if (only === 'extapi') await extApi(); if (only === 'viewers') await viewers(); if (only === 'git3') await gitConflicts(); if (only === 'git2') await gitHistoryE2E(); }
   finally { srv.close(); }
   console.log(fails ? `\n${fails} denetim BAŞARISIZ` : '\nUçtan uca denetimlerin hepsi geçti');
 })().catch((e) => { console.error('HATA', e.message); process.exit(1); });
