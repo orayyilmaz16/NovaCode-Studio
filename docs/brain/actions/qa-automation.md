@@ -90,7 +90,7 @@ CSV (gerçek fareyle hücre seçme/kopyalama, süzme, dosyaya aktarma: görünen
 - **Denetleyen testler:** `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs`
 - **İzlediği kod:** `scripts/e2e-live.cjs`, `scripts/a11y-audit.cjs`, `scripts/lib/a11y-rules.cjs`, `scripts/triage.mjs`, `electron/app/crashlog.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[autopilot]] (test ×1) · [[monitoring]] (test ×1)
-- **Açık işler:** [[20261226-130446-bakim-bagimlilik-dal-8b14|26.12.2026 · bakim-bagimlilik-dal]]: @lydell/node-pty 1.2.0 yalnız beta (güncellenmedi).
+- **Açık işler:** [[20261227-064623-is-yuku-7-dilim-85b-57d6|27.12.2026 · is-yuku-7-dilim-85b]]: render-bench yerelde main'de de tavanı aşıyor (ortam farkı, CI'da denetlenir). · [[20261226-130446-bakim-bagimlilik-dal-8b14|26.12.2026 · bakim-bagimlilik-dal]]: @lydell/node-pty 1.2.0 yalnız beta (güncellenmedi).
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Otomatik arayüz duman testi (smoke ui)|06.12.2026 — Otomatik arayüz duman testi (smoke:ui)]]
 - **Son sürümler (tahmini):** [[v1.19.2]]
 - **Harita:** [[MAP]]
@@ -101,4 +101,4 @@ CSV (gerçek fareyle hücre seçme/kopyalama, süzme, dosyaya aktarma: görünen
 - `npm run a11y:scan` (`scripts/a11y-scan.cjs`, `-- --warn-only` ile çıkış kodu 0): karşılama, editör, defter, SQLite, .http, komut paleti ve ayarlar ekranlarında adsız düğme, etiketsiz form alanı, alt'sız görsel, adsız iletişim kutusu, pozitif tabindex, yinelenen id ve html lang kurallarını sayar (yeni bağımlılık yok, axe değil). Son tarama: 0 bulgu (yeni defter/SQLite alanlarındaki 2 etiket eksiği aynı turda düzeltildi). Kapsam dışı: renk karşıtlığı ve ekran okuyucuyla elle deneme.
 
 ## e2e-live notu (27.12.2026)
-`e2e-live.cjs` `realClick` fare hareketinden sonra 150 ms bekler (hover ile açılan eylem düğmeleri). Yerel "Dal karşılaştır" bölümü denetimleri main'de de (öncesinde #798'de) başarısızdı; kök neden bu turda araştırıldı, sonucu Durum notunda.
+`e2e-live.cjs`: `realClick` fare hareketinden sonra 150 ms bekler (hover ile açılan eylem düğmeleri) ve `click` öğeyi tıklamadan önce `scrollIntoView` ile görünür alana getirir. **Kök neden (27.12.2026):** "Dal karşılaştır" bölümündeki 10 denetim, Git paneli listesi kaydırılmış olduğu için düğme kırpılmışken tıklandığından (nokta GitHub hesap kartına düşüyordu) başarısızdı; ürün hatası değil, test eksiğiydi (#798 öncesinde de vardı). Tam e2e 317/317, `E2E_ONLY=git` 59/59.
