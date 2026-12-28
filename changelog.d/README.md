@@ -23,13 +23,8 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261228-141144-yenilikler-otomatik-acilir-69f0|improve · Yenilikler]] → [[updates]] · [[settings]] · [[versioning]]
-- [[20261228-140224-kurulum-ekrani-arka-plan-7d34|fix · Güncelleme ekranı]] → [[updates]] · [[http-client]]
-- [[20261228-105349-beta-yenilikler-2eb8|fix · Yenilikler (beta)]] → [[updates]] · [[versioning]] · [[release]]
-- [[20261228-105348-fark-indirme-ve-beta-notlari-b5d8|fix · Güncelleme indirmesi]] → [[updates]] · [[git-github]] · [[source-control]]
-- [[20261228-102003-surum-secimi-ezilmesi-3f11|fix · Sürüm seçici]] → [[updates]] · [[docs/brain/actions/audit|audit]] · [[source-control]]
-- [[20261228-093224-kurulum-penceresi-f0f1|improve · Kurulum penceresi]] → [[updates]] · [[settings]] · [[smart-welcome]]
-- [[20261228-085721-guncelleme-ekrani-3b17|improve · Güncelleme ekranı]] → [[updates]] · [[motion]] · [[ui-design]]
+- [[20261228-153046-kanal-aciklamasi-8ffd|improve · Güncelleme kanalı]] → [[updates]] · [[settings]] · [[i18n]]
+- [[20261228-152127-beta-kanali-yalniz-beta-967e|improve · Güncelleme kanalı]] → [[updates]] · [[versioning]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

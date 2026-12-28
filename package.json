@@ -1,7 +1,11 @@
 {
   "name": "novacode-studio",
   "productName": "NovaCode Studio",
+<<<<<<< HEAD
   "version": "1.44.0-beta.1",
+=======
+  "version": "1.44.0",
+>>>>>>> origin/main
   "novaGithubClientId": "Ov23libmIBCtfaaE8qON",
   "description": "Profesyonel Masaüstü ve Web Destekli Kod Editörü",
   "license": "MIT",

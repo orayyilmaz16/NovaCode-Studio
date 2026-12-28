@@ -4,8 +4,13 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.43.2** (patch, 28.12.2026) · notlar `release-notes/v1.43.2.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Yeni özellikler: Sürüm seçici
+**Son sürüm v1.44.0** (minor, 28.12.2026) · notlar `release-notes/v1.44.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Düzeltmeler: Sürüm seçici
+- Düzeltmeler: Güncelleme indirmesi
+- Düzeltmeler: Yenilikler (beta)
+- Düzeltmeler: Güncelleme ekranı
+- İyileştirmeler: Güncelleme ekranı
+- … ve 2 madde daha (`release-notes/v1.44.0.md`)
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
@@ -155,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 28.12.2026: Beta kanalı yalnız beta öneriyor (kararlı sürüm önerilmez). Açık: ayarlardaki kanal açıklama metni (8 dil) bu davranışı henüz anlatmıyor; gerçek betada denenmedi. <!-- alan: updates -->
 - 28.12.2026: Yenilikler penceresi güncelleme sonrası kendiliğinden açılıyor (gerçek Electron'da doğrulandı). Açık: beta.4 ile gerçek beta güncellemesinde (UpdateScreen arka plan indirmesi + pencere) kullanıcıda doğrulanacak. <!-- alan: updates -->
 - 28.12.2026: Arka planda inen güncellemede kurulum ekranı foreground eksikliğiyle açılmıyordu, düzeltildi. Açık: beta.3'te Yenilikler rozeti/penceresi kullanıcıda görülmedi; rozetin çıkıp çıkmadığı ve pencerenin kendiliğinden açılması isteği kurucudan netleşecek. <!-- alan: updates -->
 - 28.12.2026: Beta.2 gerçek makine bulguları düzeltildi: GitHub çoklu aralık 501 (fark indirme çöküyordu), eski blockmap önbelleği, betada Yenilikler. Açık: düzeltme yeni bir betayla (beta.3) kullanıcıda doğrulanacak; indirme hızı gerçek ağda ölçülmedi. <!-- alan: updates -->
@@ -164,5 +170,4 @@ Kurallar:
 - 28.12.2026: Sürüm seçici (Güncelleme penceresi → Sürümler): belirli/eski sürüme geçiş, sürümün kendi Release klasöründen generic kaynakla. Açık: NSIS sessiz kurulumun eski sürüm üstüne yazması gerçek makinede denenmedi; denemek için yeni beta çıkar (onay ister). <!-- alan: updates -->
 - 28.12.2026: Beta güncelleme yolu gerçek istemcide doğrulandı (1.43.1 → 1.43.2-beta.1). Açık: kararlı kanalın betayı görmediği denenmedi; beta/ssh-duzeltmeleri ve beta/guncelleme-denemesi dalları silinebilir (onay ister). <!-- alan: versioning -->
 - 28.12.2026: Beta kanalı ayarı denetime ulaşmıyordu (loadSettings().updateChannel undefined); düzeltildi. Açık: 1.43.0 ve v1.43.1-beta.1 bu hatayı taşıyor; beta güncellemenin gerçek istemcide denenmesi için düzeltmeli kararlı 1.43.1'e geçip ardından yeni bir beta (beta.2) çıkarmak gerekir (onay ister). <!-- alan: versioning -->
-- 28.12.2026: v1.43.1-beta.1 ön sürümü çıktı (28.12.2026; beta/ssh-duzeltmeleri dalı, main'e birleştirilmez; Release ön sürüm, latest hâlâ v1.43.0). Açık: Beta kanalından güncellemenin gerçek istemcide (Ayarlar → Güncelle) denenmesi; kararlı kanalın betayı görmediğinin doğrulanması; deneme bitince beta dalı silinir. <!-- alan: versioning -->
 <!-- durum:end -->
