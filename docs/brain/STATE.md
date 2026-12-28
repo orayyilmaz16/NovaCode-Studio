@@ -112,7 +112,7 @@
 | `electron/app/crashlog.cjs` | 111 |
 | `electron/app/perf.cjs` | 136 |
 | `electron/app/update-helper.cjs` | 143 |
-| `electron/app/update.cjs` | 343 |
+| `electron/app/update.cjs` | 350 |
 | `electron/dev/debug.cjs` | 310 |
 | `electron/dev/http-client.cjs` | 93 |
 | `electron/dev/lsp-edit.cjs` | 54 |
@@ -1110,7 +1110,7 @@
 | `scripts/tests/try-actions.test.cjs` | 32 |
 | `scripts/tests/update-channel.test.cjs` | 36 |
 | `scripts/tests/update-helper.test.cjs` | 178 |
-| `scripts/tests/update.test.cjs` | 466 |
+| `scripts/tests/update.test.cjs` | 479 |
 | `scripts/tests/usage-stats.test.cjs` | 51 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
 | `scripts/tests/vault.test.cjs` | 498 |

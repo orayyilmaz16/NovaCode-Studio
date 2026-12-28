@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261228-152127-beta-kanali-yalniz-beta-967e|improve · Güncelleme kanalı]] → [[updates]] · [[versioning]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
