@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 28.12.2026: v1.43.1-beta.1 ön sürümü çıktı (28.12.2026; beta/ssh-duzeltmeleri dalı, main'e birleştirilmez; Release ön sürüm, latest hâlâ v1.43.0). Açık: Beta kanalından güncellemenin gerçek istemcide (Ayarlar → Güncelle) denenmesi; kararlı kanalın betayı görmediğinin doğrulanması; deneme bitince beta dalı silinir. <!-- alan: versioning -->
 - 27.12.2026: GitHub Device Flow girişi gerçek hesapla denendi, sorun bildirilmedi. Açık: beta/kararlı güncelleme kanalı gerçek istemcide denenmedi (beta ön sürümü onay ister). <!-- alan: git-github -->
 - 27.12.2026: Gerçek makine denemesi tamamlandı (ajan, parola, kopma/yeniden bağlanma sorunsuz; kullanıcı bildirimi). Açık: anahtar dosyası yöntemi gerçek makinede denenmedi. <!-- alan: remote-ssh -->
 - 27.12.2026: SFTP kapalıyken ayrı 8 dilli hata (sftp-unavailable). Açık: parola yöntemi ve bağlantı kopması sonuçları kullanıcıdan teyit bekliyor. <!-- alan: remote-ssh -->
@@ -169,5 +170,4 @@ Kurallar:
 - 27.12.2026: Ajan döngü bekçisi (aynı çağrı+aynı sonuç 3. kez çalışmaz; engel hata sayılır, mevcut tekrar izleyicisi ajanı durdurur); wiki/SECURITY/Obsidian akış notu güncellendi. Önceki raporda 'tekrar koruması var' demiştim: yalnız başarısız çağrı tekrarı korunuyordu, başarılı-ama-aynı sonuç korunmuyordu; düzeltildi. Açık: ajan penceresi arayüzünün 7B ile elle gezilmesi. <!-- alan: ai-assistant -->
 - 27.12.2026: qwen2.5-coder:7b ile gerçek ajan döngüsü denendi: debug_inspect (koşul/adım/izleme), run_command geri alma uçtan uca, G32 (4 örnekte 3 kabul, 1 hatalı satır doğrulayıcıyla reddedildi). Bulunan hata: geçersiz conditions anahtarı sessiz yok sayılıyordu → uyarı eklendi. Açık: tam arayüzlü ajan penceresi 7B ile elle denenmedi; 7B aynı hatalı çağrıyı tekrarlayabiliyor (model sınırı). <!-- alan: debugging -->
 - 27.12.2026: Python hata ayıklama: koşullu kesme noktası/N. isabet/adım (into-over-out)/güvenli ifade yürütme eklendi; run_command dosya etkileri kontrol noktasına yazılır (git geçmişi yalnız raporlanır); sync sunucusu yorum sayısı sınırı; G32 tutarlılık denetimi. Açık: ajan akışları gerçek modelle denenemedi (yerel 0.5b model araç çağrısı kuramıyor); komut etkisi izleme yalnız git deposunda; Python'da değer yazma yok (bilinçli). <!-- alan: debugging -->
-- 27.12.2026: e2e-live 'Dal karşılaştır' hatası giderildi: kök neden kaydırılmış listede kırpılmış düğmeye tıklamaydı (test eksiği); click artık scrollIntoView yapar, tam e2e 317/317. Açık: render-bench yerelde main'de de tavanı aşıyor (ortam farkı, CI'da denetlenir). <!-- alan: qa-automation -->
 <!-- durum:end -->
