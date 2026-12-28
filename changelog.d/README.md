@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261228-053129-guncelleme-kanali-beta-e428|fix · Beta güncelleme kanalı çalışıyor]] → [[updates]] · [[settings]] · [[versioning]]
 - [[20261227-164418-ssh-sftp-kapali-mesaj-fc9a|fix · SFTP kapalıyken açık mesaj]] → [[i18n]] · [[remote-ssh]]
 - [[20261227-162838-ssh-ajan-hata-68a9|fix · SSH ajanı kapalıyken doğru hata]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[remote-ssh]]
 - [[20261227-161650-ssh-agac-butce-cd66|fix · Uzak klasör ağacı daha hızlı açılır]] → [[remote-ssh]] · [[search-palette]] · [[docs/brain/actions/audit|audit]]
