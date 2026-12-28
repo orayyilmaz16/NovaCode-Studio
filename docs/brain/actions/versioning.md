@@ -3,7 +3,7 @@ action: versioning
 purpose: SemVer sürümleme otomasyonu: patch/minor/major kararı, sürüm notları, sürüm geçmişi, etiket ve GitHub Release
 reads: [CLAUDE, AGENT, CHANGELOG, release, ci-cd]
 writes: [CHANGELOG, VERSIONS, DECISIONS, AGENT]
-watches: [scripts/release.mjs, scripts/release-draft.mjs]
+watches: [scripts/release.mjs, scripts/release-draft.mjs, scripts/beta-release.mjs]
 enforcedBy: [scripts/tests/release-draft.test.cjs, scripts/tests/release.test.cjs, scripts/tests/changelog-fragments.test.cjs, scripts/tests/release-beta.test.cjs, scripts/tests/update-channel.test.cjs]
 triggers: ["sürüm", "versiyon", "major", "minor", "patch", "bugfix", "etiket", "tag", "release", "changelog"]
 type: aksiyon
@@ -93,6 +93,9 @@ Ayarlar → Güncelleme kanalı → Beta seçenlere `vX.Y.Z-beta.N` ön sürüml
 - **Geri alma:** yanlış beta etiketi atıldıysa etiketi silme; Release'i GitHub'da taslağa/silmeye çek ve yeni `beta.N+1` çıkar (kararlı etiketlere `--force` yasağı geçerli). Hazırlanmış ama etiketlenmemiş beta için `package.json`/lock'u önceki commit'ten al, `release-notes/vX.Y.Z-beta.N.md`'yi sil.
 - **KVKK:** yeni veri yok. Güncelleme denetiminde yine yalnız IP ve sürüm github.com'a gider (bkz. [[updates]]); beta kanalı seçimi kullanıcı ayarıdır, sunucuya yazılmaz.
 
+## Otomatik yayın: onay sorulmaz (28.12.2026)
+**Kurucu kalıcı izni:** beta ve kararlı sürümler ayrı hatlarda, **onay sorulmadan** otomatik çıkar. Kararlı: mevcut otomasyon (Stop hook `prepare` → PR → CI → etiket + Release; elle `gh workflow run auto-release.yml`). Beta: `npm run beta:release` (`scripts/beta-release.mjs`): `origin/main`'den taze `beta/otomatik-<zaman>` dalı (birleştirme çakışması olmaz) → `prepare --channel beta` → `brain`/`top-docs`/`brain:check` → commit+push → `release-beta.yml` `dry_run=true` (karar doğrulanır) → `dry_run=false` → `ci-cd.yml` bitene kadar bekler → Release'in ön sürüm + `beta.yml` içerdiğini doğrular. Bekleyen madde yoksa beta çıkmaz (hata değil, bilgi). `--dry-run` yalnız hazırlığı gösterir. Yapay zekâ bir iş dilimini bitirince ve test gerekiyorsa betayı, tamamlanmış parti için kararlıyı sormadan çıkarır; sonucu (sürüm, CI, Release durumu) raporlar. Sınırlar değişmedi: MAJOR otomatik çıkmaz, `--force` yok, CI yeşil olmadan "yayında" denmez, beta dalı main'e birleşmez, etiket/Release silme ve geri alma yine onay ister.
+
 ## Beta kanalı gerçek istemcide: ayar okunmuyordu (28.12.2026)
 Kurulu 1.43.0'da Ayarlar → Güncelleme kanalı = Beta seçiliyken `v1.43.1-beta.1` bulunmadı. Neden: `updateService.checkForUpdates` kanalı `loadSettings().updateChannel` diye okuyordu, ama `loadSettings()` `{ values }` döndürür; değer hep `undefined`, yani `beta:false` gidiyor, uygulama kararlıyı denetliyordu (v1.36'dan beri; ana süreç ve `update.test.cjs` `beta` bayrağını doğru işlediği için testler yakalamadı). Düzeltme: `isBetaChannel()` (`loadSettings().values.updateChannel`), `reportIssue.ts` aynı; test `update-channel.test.cjs`. **Ders:** beta/kararlı yolunu uçtan uca (ayar → IPC bayrağı) sına; yalnız ana süreci sınamak yetmez. Beta güncellemeyi denemek için istemcinin düzeltmeli bir sürümde olması gerekir (1.43.0 ve `1.43.1-beta.1` hatalı).
 
@@ -110,10 +113,11 @@ v1.36.0-beta.1 etiketi CI kalitesinde kırıldı (vault beta notunu yetim saydı
 - **İlgili notlar:** [[SKILL|nova-release becerisi]]
 - **Ayrıntı notları:** [[versioning-bulut-etiket]]
 - **Denetleyen testler:** `release-draft.test.cjs`, `release.test.cjs`, `changelog-fragments.test.cjs`, `release-beta.test.cjs`, `update-channel.test.cjs`
-- **İzlediği kod:** `scripts/release.mjs`, `scripts/release-draft.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İzlediği kod:** `scripts/release.mjs`, `scripts/release-draft.mjs`, `scripts/beta-release.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[release]] (kod ×1, test ×2) · [[updates]] (test ×1)
 - **Açık işler:** [[20261228-073201-beta-istemcide-dogrulandi-b05f|28.12.2026 · beta-istemcide-dogrulandi]]: kararlı kanalın betayı görmediği denenmedi; beta/ssh-duzeltmeleri ve beta/guncelleme-dene… · [[20261228-053129-beta-kanali-ayar-hatasi-ca7e|28.12.2026 · beta-kanali-ayar-hatasi]]: 1.43.0 ve v1.43.1-beta.1 bu hatayı taşıyor; beta güncellemenin gerçek istemcide denenmesi… · [[20261228-052029-beta-1-43-1-yayinda-70d9|28.12.2026 · beta-1-43-1-yayinda]]: Beta kanalından güncellemenin gerçek istemcide (Ayarlar → Güncelle) denenmesi; kararlı ka…
-- **İlgili kararlar (tahmini):** [[DECISIONS#28.12.2026 — Sürümler listesi yalnız kendi kanalının sürümlerini gösterir|28.12.2026 — Sürümler listesi yalnız kendi kanalının sü…]] · [[DECISIONS#28.12.2026 — Beta kanalı kararlı sürüm önermez|28.12.2026 — Beta kanalı kararlı sürüm önermez]] · [[DECISIONS#28.12.2026 — Sürüm seçici eski/belirli sürüme geçiş sürümün kendi Release klasöründen|28.12.2026 — Sürüm seçici: eski/belirli sürüme geçiş sü…]] · [[karar-2026-12#23.12.2026 — Beta (ön sürüm) kanalı `vX.Y.Z-beta.N` ayrı hat, kararlı hat bozulmaz|23.12.2026 — Beta (ön sürüm) kanalı: `vX.Y.Z-beta.N` ay…]] · [[karar-2026-12#06.12.2026 — Depo About ve etiketleri (kurucu isteği)|06.12.2026 — Depo About ve etiketleri (kurucu isteği)]]
+- **Son devir notları:** [[20261228-173358-beta-otomasyon-e859|28.12.2026 · beta-otomasyon]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#28.12.2026 — Beta ve kararlı sürümler onay sorulmadan otomatik çıkar|28.12.2026 — Beta ve kararlı sürümler onay sorulmadan o…]] · [[DECISIONS#28.12.2026 — Sürümler listesi yalnız kendi kanalının sürümlerini gösterir|28.12.2026 — Sürümler listesi yalnız kendi kanalının sü…]] · [[DECISIONS#28.12.2026 — Beta kanalı kararlı sürüm önermez|28.12.2026 — Beta kanalı kararlı sürüm önermez]] · [[DECISIONS#28.12.2026 — Sürüm seçici eski/belirli sürüme geçiş sürümün kendi Release klasöründen|28.12.2026 — Sürüm seçici: eski/belirli sürüme geçiş sü…]] · [[karar-2026-12#23.12.2026 — Beta (ön sürüm) kanalı `vX.Y.Z-beta.N` ayrı hat, kararlı hat bozulmaz|23.12.2026 — Beta (ön sürüm) kanalı: `vX.Y.Z-beta.N` ay…]]
 - **Son sürümler (tahmini):** [[v1.44.0]] · [[v1.43.2]] · [[v1.33.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -42,6 +42,7 @@
 | `durum:dogrula` | `node scripts/open-items.mjs` |
 | `changelog:add` | `node scripts/changelog-add.mjs` |
 | `release:draft` | `node scripts/release-draft.mjs` |
+| `beta:release` | `node scripts/beta-release.mjs` |
 | `brain` | `node scripts/brain.mjs` |
 | `brain:check` | `node scripts/brain.mjs --check` |
 | `links:check` | `node scripts/check-links.mjs` |
@@ -722,6 +723,7 @@
 | `scripts/auto-fix-brain.mjs` | 100 |
 | `scripts/autopilot-lib.mjs` | 278 |
 | `scripts/backfill-overlay.mjs` | 19 |
+| `scripts/beta-release.mjs` | 82 |
 | `scripts/boot-check.cjs` | 95 |
 | `scripts/brain.mjs` | 368 |
 | `scripts/changelog-add.mjs` | 24 |

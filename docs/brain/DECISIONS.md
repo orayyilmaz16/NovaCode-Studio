@@ -5,10 +5,10 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 <!-- vault:topics:start -->
 **Konular (tahmini, aksiyon tetikleyicilerine göre):**
 
-- [[docs/brain/actions/ai-assistant|ai-assistant]] (10): [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]] · [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]] · [[DECISIONS#26.12.2026 — Eklenti ajan araçlarına şema katmanı (G61)|26.12.2026 — Eklenti ajan araçlarına şema katma…]] …(+7)
+- [[docs/brain/actions/ai-assistant|ai-assistant]] (9): [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]] · [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]] · [[DECISIONS#26.12.2026 — Eklenti ajan araçlarına şema katmanı (G61)|26.12.2026 — Eklenti ajan araçlarına şema katma…]] …(+6)
+- [[versioning]] (4): [[DECISIONS#28.12.2026 — Beta ve kararlı sürümler onay sorulmadan otomatik çıkar|28.12.2026 — Beta ve kararlı sürümler onay soru…]] · [[DECISIONS#28.12.2026 — Sürümler listesi yalnız kendi kanalının sürümlerini gösterir|28.12.2026 — Sürümler listesi yalnız kendi kana…]] · [[DECISIONS#28.12.2026 — Beta kanalı kararlı sürüm önermez|28.12.2026 — Beta kanalı kararlı sürüm önermez]] …(+1)
 - [[devcontainer]] (3): [[DECISIONS#26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol eşlemesi (G75), katı ağ yok (G14)|26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol …]] · [[DECISIONS#26.12.2026 — Açık işler kapsayıcı zaman aşımı kimlikle öldürülür (G75), yarım worktree'ler otomatik süpürülür (G26)|26.12.2026 — Açık işler: kapsayıcı zaman aşımı …]] · [[DECISIONS#26.12.2026 — Ajan komutları geliştirme kapsayıcısında (G75) docker exec, onaylı başlatma, ayrıcalıksız (yeni bağımlılık yok)|26.12.2026 — Ajan komutları geliştirme kapsayıc…]]
 - [[updates]] (3): [[DECISIONS#28.12.2026 — Güncelleme sonrası yeniden açılış arayüz paketleri devDependencies, yalnız 7 locale|28.12.2026 — Güncelleme sonrası yeniden açılış:…]] · [[DECISIONS#28.12.2026 — Yenilikler penceresi güncellemeden sonra kendiliğinden açılır|28.12.2026 — Yenilikler penceresi güncellemeden…]] · [[DECISIONS#28.12.2026 — Sürüm seçici eski/belirli sürüme geçiş sürümün kendi Release klasöründen|28.12.2026 — Sürüm seçici: eski/belirli sürüme …]]
-- [[versioning]] (3): [[DECISIONS#28.12.2026 — Sürümler listesi yalnız kendi kanalının sürümlerini gösterir|28.12.2026 — Sürümler listesi yalnız kendi kana…]] · [[DECISIONS#28.12.2026 — Beta kanalı kararlı sürüm önermez|28.12.2026 — Beta kanalı kararlı sürüm önermez]] · [[DECISIONS#28.12.2026 — Sürüm seçici eski/belirli sürüme geçiş sürümün kendi Release klasöründen|28.12.2026 — Sürüm seçici: eski/belirli sürüme …]]
 - [[debugging]] (2): [[DECISIONS#27.12.2026 — Python hata ayıklama genişlemesi, komut etkilerinin geri alınması, yorum sayısı sınırı|27.12.2026 — Python hata ayıklama genişlemesi, …]] · [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]]
 - [[docs/brain/actions/audit|audit]] (1): [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52…]]
 - [[brain-maintenance]] (1): [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]]
@@ -45,6 +45,11 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Karar:** son 30 açılışın/kapanışın ms değerleri yerelde `perf-history.json`a yazılır (rıza gerektirmez: kişisel veri yok, ağa çıkmaz); `npm run perf:report` özetler. Vite `server.warmup` ve `optimizeDeps.include` ölçümde yarar sağlamadığı için eklenmedi. Tailwind taraması `src` + `index.html` ile sınırlandı.
 - **Gerekçe:** ölçmeden hızlandırma tahmindir; dev açılışında asıl yavaşlık Tailwind'in depo geneli taramasıydı (−%12).
 - **Geri dönüş:** `perf-history.json`u silmek yeter; `style.css` ilk satırı eski `@import "tailwindcss";` haline alınabilir.
+
+## 28.12.2026 — Beta ve kararlı sürümler onay sorulmadan otomatik çıkar
+- **Karar (kurucu kalıcı izni):** Beta ve kararlı sürümler ayrı hatlarda, her seferinde onay istenmeden çıkarılır. Beta için `npm run beta:release` (taze dal, tek komut, CI bitene kadar bekler); kararlı için mevcut `auto-release` hattı.
+- **Neden:** Her sürüm için onay sormak denemeyi yavaşlatıyordu; kurucu sonuçların raporlanmasını yeterli buldu.
+- **Sonuç:** Sınırlar aynı: MAJOR otomatik değil, `--force` yok, silme/geri alma onaylı, CI yeşil olmadan "yayında" denmez.
 
 ## 28.12.2026 — Sürümler listesi yalnız kendi kanalının sürümlerini gösterir
 - **Karar (kurucu isteği):** Beta kanalında yalnız beta, Kararlı kanalda yalnız kararlı sürümler listelenir. Kanallar arası geçiş Ayarlar'daki kanal seçimiyle yapılır.
@@ -183,13 +188,8 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Neden:** geniş etkili toplu değişiklikte önizleme zorunluluğunu tek yerde tutmak; depodan gelen dosyaya yazma yetkisi vermemek.
 - **Sonuç:** tarifler satır bazlıdır (çok satırlı/sözdizimi tabanlı dönüşüm G64 ile gelir); ajan tarifi kalitesi modele bağlı.
 
-## 26.12.2026 — Ajan kontrol noktaları (G2): bellekte, adım bazlı, kullanıcı değişikliği korumalı geri alma (yeni bağımlılık yok, veri cihazdan çıkmaz)
-- **Karar:** ajanın yazma adımlarından önce eski içerik bellekte saklanır; geri yükleme planı gösterilir, ajandan sonra kullanıcının değiştirdiği dosya varsayılan seçilmez, uygulama onay + yerel geçmiş anlık görüntüsü ister. `git stash create` yerine dosya düzeyi bellek kaydı seçildi.
-- **Neden:** yalnız ajanın dokunduğu dosyaları geri almak, kullanıcı işini ezmemek ve git durumuna (indeks/dal) dokunmamak; kalıcı saklama gizli içeriği diske yazma riski doğurur.
-- **Sonuç:** uygulama kapanınca kontrol noktaları gider; `run_command` etkileri izlenmez (belgelendi). Kalıcı/komut izleyen sürüm yeni karar ister.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (190) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (191) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->
