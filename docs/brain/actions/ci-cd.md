@@ -15,7 +15,7 @@ type: aksiyon
 `.github/workflows/security.yml`: CodeQL, gitleaks, dependency review, haftalık `npm audit`. Güncel iş listesi: [[STATE]].
 
 ## Kurallar
-- Çalışma zamanı bağımlılıkları `npm audit --omit=dev --audit-level=moderate`, tümü `--audit-level=high`. Yalnız dev araç zincirini etkileyen `moderate` bulgu kabul edilir ([[DECISIONS]]).
+- Çalışma zamanı bağımlılıkları `npm audit --audit-level=moderate` (arayüz paketleri artık devDependencies; dist’e gömülü oldukları için tümü taranır), tümü `--audit-level=high`. Yalnız dev araç zincirini etkileyen `moderate` bulgu kabul edilir ([[DECISIONS]]).
 - Tüm işlerde `timeout-minutes` var; PR koşuları `cancel-in-progress`.
 - `chore(auto)` commit'leri patch sürüm alır; `docs/ci/test` sürüm çıkarmaz. Elle yükseltilmiş sürüm: [[release]].
 - Döngü koruması: aynı hata iki kez tekrarlanırsa dur ve raporla ([[AGENT]] §8).

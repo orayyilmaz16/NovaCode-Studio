@@ -45,4 +45,24 @@ ok(modules.every((f) => globRe.test(f)), 'glob tüm modülleri kapsıyor');
 const gh = fs.readFileSync(path.join(ROOT, 'electron/git/github.cjs'), 'utf8');
 ok(gh.includes("require('../../package.json')") && fs.existsSync(path.join(ROOT, 'package.json')), 'github.cjs package.json yolu iki seviye yukarı');
 
+// Kurulum boyutu: ana süreçte require edilen her dış paket `dependencies` içinde olmalı (pakete girer); arayüz paketleri (vite dist'e gömer)
+// `devDependencies`te kalır, yoksa asar ~230 MB olur ve güncelleme sonrası yeniden açılış uzar (28.12.2026). Tersi: dev'e taşınan paket kurulu uygulamada bulunmaz.
+{
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  const builtin = new Set(require('module').builtinModules);
+  const used = new Set();
+  for (const f of [...modules, ...ENTRIES]) {
+    const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    for (const m of text.matchAll(/require\((['"])([^./'"][^'"]*)\1\)/g)) {
+      const name = m[2].startsWith('node:') ? '' : m[2].startsWith('@') ? m[2].split('/').slice(0, 2).join('/') : m[2].split('/')[0];
+      if (name && name !== 'electron' && !builtin.has(name)) used.add(name);
+    }
+  }
+  const missing = [...used].filter((n) => !(pkg.dependencies || {})[n]);
+  ok(missing.length === 0, 'ana sürecin kullandığı dış paketlerin hepsi dependencies içinde (pakete girer)', missing.join(', '));
+  const heavy = ['monaco-editor', 'mermaid', 'react', 'react-dom', 'lucide-react', 'yjs', 'y-monaco', '@xterm/xterm'].filter((n) => (pkg.dependencies || {})[n]);
+  ok(heavy.length === 0, 'yalnız arayüzde kullanılan büyük paketler dependencies içinde değil (dist\'e gömülür; asar şişmez)', heavy.join(', '));
+  ok(Array.isArray(pkg.build.electronLanguages) && pkg.build.electronLanguages.length >= 7, 'yalnız desteklenen diller pakete girer (electronLanguages)');
+}
+
 console.log(fails ? `${fails} test başarısız` : 'tüm testler geçti');

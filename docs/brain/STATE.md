@@ -890,7 +890,7 @@
 | `scripts/tests/editor-nav4.test.cjs` | 235 |
 | `scripts/tests/egress.test.cjs` | 45 |
 | `scripts/tests/electron-hardening.test.cjs` | 67 |
-| `scripts/tests/electron-layout.test.cjs` | 48 |
+| `scripts/tests/electron-layout.test.cjs` | 68 |
 | `scripts/tests/electron-misc.test.cjs` | 138 |
 | `scripts/tests/env-mask.test.cjs` | 47 |
 | `scripts/tests/environments.test.cjs` | 102 |

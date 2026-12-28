@@ -116,7 +116,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Kasa sağlığı (Obsidian notları)
 - **Kasa sağlık skoru: 85/100** (ceza: bölünmesi gereken not −5, yaklaşan boyut −10)
 - Kabul listesi inceleyeni: kurucu 16
-- Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): [[actions/updates|updates]] 24 KB → konu bölümlerini `docs/brain/details/` ayrıntı notuna taşı
+- Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): [[actions/updates|updates]] 25 KB → konu bölümlerini `docs/brain/details/` ayrıntı notuna taşı
 - Yaklaşan (≥ 16 KB): [[actions/agent-board|agent-board]] 17 KB, [[actions/ai-assistant|ai-assistant]] 19 KB, [[actions/audit|audit]] 16 KB, [[actions/data-viewers|data-viewers]] 19 KB, [[actions/editor-tools|editor-tools]] 19 KB, [[actions/extensions|extensions]] 19 KB, [[actions/performance|performance]] 16 KB, [[actions/qa-automation|qa-automation]] 18 KB, [[actions/search-palette|search-palette]] 16 KB, [[actions/ui-design|ui-design]] 18 KB, [[actions/versioning|versioning]] 16 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 19 KB
 - Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
@@ -129,4 +129,4 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 1197, `src/components/SettingsPage.tsx` 1186, `src/i18n/uiTextAi.ts` 1182, `src/components/FileTree.tsx` 1154, `src/i18n/uiTextTheme.ts` 1151, `src/types.ts` 1147
-- Üretim paketi (dist varsa): toplam JS 11440 KB; en büyük: xterm-BXnN4agy.js 322 KB, babel-CzenBvJ4.js 312 KB, babel-BChUdTLU.js 311 KB, index-6n5uomQN.js 304 KB
+- Üretim paketi (dist varsa): toplam JS 11476 KB; en büyük: xterm-BXnN4agy.js 322 KB, babel-CzenBvJ4.js 312 KB, babel-BChUdTLU.js 311 KB, index-BDALdTVP.js 310 KB
