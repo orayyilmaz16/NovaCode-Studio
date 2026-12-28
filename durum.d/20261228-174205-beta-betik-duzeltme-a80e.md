@@ -1,0 +1,1 @@
+- 28.12.2026: beta-release.mjs ilk gerçek çalıştırmada düzeltildi (git grep çıkış kodu hatası, hatada beta dalında bırakma). Açık: betik tam akışıyla henüz bir kez uçtan uca bitmedi. <!-- alan: versioning -->

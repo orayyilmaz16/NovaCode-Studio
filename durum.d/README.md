@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261228-174205-beta-betik-duzeltme-a80e|28.12.2026 · beta-betik-duzeltme]] → [[versioning]]
 - [[20261228-173358-beta-otomasyon-e859|28.12.2026 · beta-otomasyon]] → [[versioning]]
 - [[20261228-172407-surumler-kanala-gore-fc51|28.12.2026 · surumler-kanala-gore]] → [[updates]]
 - [[20261228-161526-kurulum-boyutu-51a8|28.12.2026 · kurulum-boyutu]] → [[updates]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261226-091022-is-yuku-7-dilim-52-a274|26.12.2026 · is-yuku-7-dilim-52]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261226-085747-is-yuku-7-dilim-51-fc0f|26.12.2026 · is-yuku-7-dilim-51]] → [[agent-board]]
 - [[20261226-084812-is-yuku-7-dilim-50-8694|26.12.2026 · is-yuku-7-dilim-50]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
-- [[20261226-083345-is-yuku-7-dilim-49-1a73|26.12.2026 · is-yuku-7-dilim-49]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

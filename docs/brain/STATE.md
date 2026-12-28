@@ -723,7 +723,7 @@
 | `scripts/auto-fix-brain.mjs` | 100 |
 | `scripts/autopilot-lib.mjs` | 278 |
 | `scripts/backfill-overlay.mjs` | 19 |
-| `scripts/beta-release.mjs` | 82 |
+| `scripts/beta-release.mjs` | 87 |
 | `scripts/boot-check.cjs` | 95 |
 | `scripts/brain.mjs` | 368 |
 | `scripts/changelog-add.mjs` | 24 |
