@@ -113,9 +113,9 @@ type: harita
 | `scripts/perf-report.cjs` | [[performance]] | `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs` |
 | `scripts/pre-push.mjs` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
 | `scripts/project-sync.mjs` | [[qa-agile]] | `autopilot.test.cjs`, `repo-meta.test.cjs` |
-| `scripts/release-draft.mjs` | [[versioning]] | `release-draft.test.cjs`, `release.test.cjs`, `changelog-fragments.test.cjs`, `release-beta.test.cjs` |
+| `scripts/release-draft.mjs` | [[versioning]] | `release-draft.test.cjs`, `release.test.cjs`, `changelog-fragments.test.cjs`, `release-beta.test.cjs`, `update-channel.test.cjs` |
 | `scripts/release-verify.mjs` | [[docs/brain/actions/audit|audit]] | `syncserver-docsize.test.cjs`, `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`, `release-verify.test.cjs` |
-| `scripts/release.mjs` | [[release]] · [[versioning]] | `release.test.cjs`, `release-beta.test.cjs`, `release-draft.test.cjs`, `changelog-fragments.test.cjs` |
+| `scripts/release.mjs` | [[release]] · [[versioning]] | `release.test.cjs`, `release-beta.test.cjs`, `release-draft.test.cjs`, `changelog-fragments.test.cjs`, `update-channel.test.cjs` |
 | `scripts/render-bench.mjs` | [[performance]] | `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs` |
 | `scripts/run-tests.mjs` | [[testing]] | `coverage-gaps.test.cjs`, `test-fix.test.cjs`, `run-tests.test.cjs`, `testrun.test.cjs`, `testparse.test.cjs`, `boot-check.test.cjs` |
 | `scripts/ssh-live.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
@@ -947,6 +947,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `trust-dialog.test.cjs` | [[security-kvkk]] |
 | `trust.test.cjs` | [[security-kvkk]] |
 | `try-actions.test.cjs` | [[updates]] |
+| `update-channel.test.cjs` | [[versioning]] |
 | `update.test.cjs` | [[updates]] |
 | `usage-stats.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
 | `vault-hook.test.cjs` | [[obsidian]] |
