@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 28.12.2026 22:30 · main
+<!-- sig:fCxBR0VOVC5tZCxkb2NzL2JyYWluL01BUC5tZCxk -->
+- Alan: —
+- Kod (0): —
+- Belge (6): `AGENT.md`, `docs/brain/MAP.md`, `docs/brain/actions/updates.md`, `durum.d/20261226-085747-is-yuku-7-dilim-51-fc0f.md`, `durum.d/README.md`, `durum.d/20261228-192926-kurulum-suresi-olcum-fd48.md`
+- Durum: ✓ yalnız belge değişti
+
 ## 27.12.2026 08:43 · auto/is-yuku-7-dilim-85
 <!-- sig:c2NyaXB0cy9lMmUtbGl2ZS5janMsc2NyaXB0cy90 -->
 - Alan: [[actions/qa-automation|qa-automation]], [[actions/testing|testing]], [[actions/explorer|explorer]], [[actions/i18n|i18n]], [[actions/terminal|terminal]], [[actions/ui-design|ui-design]], [[actions/security-kvkk|security-kvkk]], [[actions/text-buffer|text-buffer]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/ui-design|ui-design]], [[actions/testing|testing]]
 - Kod (7): `scripts/perf-bench.cjs`, `scripts/tests/agent-window.test.cjs`, `scripts/tests/layout-menu.test.cjs`, `scripts/tests/mcp-sidebar.test.cjs`, `src/App.tsx`, `src/services/appMenus.ts`, `src/services/useSessionPersistence.ts`
 - Belge (15): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/i18n.md`, `docs/brain/actions/performance.md` … (+7)
-- Durum: ✓ belgelendi
-
-## 15.12.2026 16:21 · auto/20261215-032522
-<!-- sig:c3JjL0FwcC50c3gsc3JjL3NlcnZpY2VzL2FwcE1l -->
-- Alan: [[actions/ui-design|ui-design]]
-- Kod (2): `src/App.tsx`, `src/services/appMenus.ts`
-- Belge (8): `AGENT.md`, `changelog.d/README.md`, `docs/brain/MAP.md`, `docs/brain/actions/audit.md`, `durum.d/20261210-000006-eski-06-aaaa.md`, `durum.d/README.md`, `changelog.d/20261215-132053-menu-kurucu-tasima-b364.md`, `durum.d/20261215-132024-menu-kurucu-tasima-dc6f.md`
 - Durum: ✓ belgelendi
