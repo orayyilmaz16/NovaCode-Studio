@@ -13,7 +13,7 @@ Son tarama: 28.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: `PERF-SYNC-FS` electron/app/update.cjs, `Q-EMPTY-CATCH` electron/app/update-helper.cjs, `SEC-HTTP` electron/app/update-helper.cjs
+- Yeni/artan: yok
 - Giderilen: yok
 
 ## Güvenlik
