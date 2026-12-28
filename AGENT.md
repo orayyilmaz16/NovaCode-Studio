@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 28.12.2026: Gerçek NSIS ölçümü (ayrı appId, yalıtılmış): temiz kurulum 8,5 sn, güncelleme 10,4 sn; payload 368 MB, yalnız LZMA çıkarma 5,7 sn (taban). İlk açılış 1,1–1,6 sn. 5 sn hedefi tam yeniden kurulumla olmaz; asar-only güncelleme gömülü asar bütünlük doğrulaması (fuse) yüzünden güvenlik gevşetmeden yapılamaz. electron-builder fark-indirme modunda compression=store boyutu değiştirmedi. Açık: kullanıcı makinesinde yeni installMs (önceki 32,5 sn) ölçülecek. <!-- alan: updates -->
 - 28.12.2026: Beta kanalında yeni beta yoksa pencere bunu açıkça söylüyor. beta-release.mjs 'bekleyen madde yok' durumunu doğru bildiriyor. <!-- alan: updates -->
 - 28.12.2026: beta-release.mjs ilk gerçek çalıştırmada düzeltildi (git grep çıkış kodu hatası, hatada beta dalında bırakma). Açık: betik tam akışıyla henüz bir kez uçtan uca bitmedi. <!-- alan: versioning -->
 - 28.12.2026: Beta yayını otomatikleşti (npm run beta:release). Kurucu kalıcı izni: beta ve kararlı sürümler onay sorulmadan çıkar. <!-- alan: versioning -->
@@ -165,5 +166,4 @@ Kurallar:
 - 28.12.2026: Yenilikler penceresi güncelleme sonrası kendiliğinden açılıyor (gerçek Electron'da doğrulandı). Açık: beta.4 ile gerçek beta güncellemesinde (UpdateScreen arka plan indirmesi + pencere) kullanıcıda doğrulanacak. <!-- alan: updates -->
 - 28.12.2026: Arka planda inen güncellemede kurulum ekranı foreground eksikliğiyle açılmıyordu, düzeltildi. Açık: beta.3'te Yenilikler rozeti/penceresi kullanıcıda görülmedi; rozetin çıkıp çıkmadığı ve pencerenin kendiliğinden açılması isteği kurucudan netleşecek. <!-- alan: updates -->
 - 28.12.2026: Beta.2 gerçek makine bulguları düzeltildi: GitHub çoklu aralık 501 (fark indirme çöküyordu), eski blockmap önbelleği, betada Yenilikler. Açık: düzeltme yeni bir betayla (beta.3) kullanıcıda doğrulanacak; indirme hızı gerçek ağda ölçülmedi. <!-- alan: updates -->
-- 28.12.2026: Güncelleme ekranı ve sürüm seçici yalıtılmış gerçek Electron'da denendi (hata bulundu ve düzeltildi). Açık: paketli uygulamayla gerçek NSIS kurulumu ve kurulum aralığı penceresinin gerçek kurulumda davranışı kullanıcının beta güncellemesiyle denenecek; Linux/macOS elle denenmedi. <!-- alan: updates -->
 <!-- durum:end -->
