@@ -6,20 +6,20 @@ Son tarama: 28.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 ## Özet
 | Alan | Bulgu |
 |---|---|
-| Güvenlik | kritik 0 · yüksek 0 · orta 0 · düşük 0 |
-| Performans | kritik 0 · yüksek 0 · orta 0 · düşük 147 |
-| Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 32 |
+| Güvenlik | kritik 0 · yüksek 0 · orta 0 · düşük 1 |
+| Performans | kritik 0 · yüksek 0 · orta 0 · düşük 151 |
+| Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 34 |
 
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: yok
+- Yeni/artan: `PERF-SYNC-FS` electron/app/update.cjs, `Q-EMPTY-CATCH` electron/app/update-helper.cjs, `SEC-HTTP` electron/app/update-helper.cjs
 - Giderilen: yok
 
 ## Güvenlik
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| — | — | — | Bulgu yok |
+| düşük | SEC-HTTP | `electron/app/update-helper.cjs:50` | Şifresiz http:// adresi |
 
 ## Performans
 | Önem | Kural | Konum | Sorun |
@@ -46,6 +46,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-SYNC-FS | `electron/app/analytics.cjs:52,69` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/app/crashlog.cjs:87,90` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/app/perf.cjs:59,122,130` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (3×) |
+| düşük | PERF-SYNC-FS | `electron/app/update.cjs:92,94,99…(+1)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (4×) |
 | düşük | PERF-SYNC-FS | `electron/dev/debug.cjs:137` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/dev/lsp.cjs:50` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/dev/notebook-kernel.cjs:83` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
@@ -88,6 +89,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | Q-ANY | `src/services/nextEditMonaco.ts:14,49,55` | `any` kullanımı (strict tip güvenliği) (3×) |
 | düşük | Q-CONSOLE | `src/components/StructuralSearch.tsx:9` | Kalan console.log |
 | düşük | Q-CONSOLE | `src/i18n/uiTextAiPreview.ts:683` | Kalan console.log |
+| düşük | Q-EMPTY-CATCH | `electron/app/update-helper.cjs:55,69` | Boş catch: hata yutuluyor (2×) |
 | düşük | Q-EMPTY-CATCH | `src/components/StructuralSearch.tsx:10` | Boş catch: hata yutuluyor |
 | düşük | Q-TODO | `electron/workspace/ext-sandbox.cjs:316,335,336` | Açık TODO/FIXME (3×) |
 | düşük | Q-TODO | `src/i18n/uiText.ts:354` | Açık TODO/FIXME |
@@ -115,13 +117,13 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - **Kasa sağlık skoru: 90/100** (ceza: yaklaşan boyut −10)
 - Kabul listesi inceleyeni: kurucu 16
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
-- Yaklaşan (≥ 16 KB): [[actions/agent-board|agent-board]] 17 KB, [[actions/ai-assistant|ai-assistant]] 19 KB, [[actions/audit|audit]] 16 KB, [[actions/data-viewers|data-viewers]] 19 KB, [[actions/editor-tools|editor-tools]] 19 KB, [[actions/extensions|extensions]] 19 KB, [[actions/performance|performance]] 16 KB, [[actions/qa-automation|qa-automation]] 18 KB, [[actions/search-palette|search-palette]] 16 KB, [[actions/ui-design|ui-design]] 18 KB, [[actions/updates|updates]] 16 KB, [[actions/versioning|versioning]] 16 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 19 KB
+- Yaklaşan (≥ 16 KB): [[actions/agent-board|agent-board]] 17 KB, [[actions/ai-assistant|ai-assistant]] 19 KB, [[actions/audit|audit]] 16 KB, [[actions/data-viewers|data-viewers]] 19 KB, [[actions/editor-tools|editor-tools]] 19 KB, [[actions/extensions|extensions]] 19 KB, [[actions/performance|performance]] 16 KB, [[actions/qa-automation|qa-automation]] 18 KB, [[actions/search-palette|search-palette]] 16 KB, [[actions/ui-design|ui-design]] 18 KB, [[actions/updates|updates]] 19 KB, [[actions/versioning|versioning]] 16 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 19 KB
 - Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 0 not): yok
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): analytics, doc-sync, lsp, merge-conflicts, sync-deploy, testing
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/336
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/337
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 

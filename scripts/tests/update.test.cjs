@@ -7,6 +7,11 @@
 const Module = require('module');
 const { EventEmitter } = require('events');
 const path = require('path');
+const fs = require('fs');
+const os = require('os');
+const tmpDirs = [];
+const newTmp = () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-upd-')); tmpDirs.push(d); return d; };
+let TMP = newTmp();
 
 const MOD = path.join(__dirname, '..', '..', 'electron/app/update.cjs');
 const API = 'https://api.github.com/repos/orayyilmaz16/NovaCode-Studio';
@@ -20,7 +25,7 @@ const netCalls = [];
 let netRoute = () => { throw new TypeError('fetch failed: ağ kapalı (test)'); };
 const res = (status, body) => ({ ok: status >= 200 && status < 300, status, json: async () => body });
 const electron = {
-  app: { isPackaged: false, getVersion: () => '1.10.1' },
+  app: { isPackaged: false, getVersion: () => '1.10.1', getPath: () => TMP },
   ipcMain: { handle: (ch, fn) => { handlers[ch] = fn; } },
   net: { fetch: async (url) => { netCalls.push(String(url)); return netRoute(String(url)); } },
   shell: { openExternal: async (u) => { opened.push(String(u)); } }
@@ -51,10 +56,11 @@ Module._load = function (req, ...rest) {
   return origLoad.call(this, req, ...rest);
 };
 
-const win = { isDestroyed: () => false, webContents: { send: (ch, payload) => sent.push({ ch, payload }) } };
+const win = { isDestroyed: () => false, getBounds: () => ({ x: 100, y: 200, width: 800, height: 600 }), webContents: { send: (ch, payload) => sent.push({ ch, payload }) } };
 
 // Her senaryo yeni bir modül örneği açar (durum ve önbellek sıfırlanır).
-function load(feed) {
+function load(feed, helper) {
+  TMP = newTmp();
   if (feed === undefined) delete process.env.NOVA_UPDATE_FEED; else process.env.NOVA_UPDATE_FEED = feed;
   delete require.cache[MOD];
   for (const k of Object.keys(handlers)) delete handlers[k];
@@ -62,7 +68,7 @@ function load(feed) {
   sent.length = 0;
   global.__novaAutoDownload = undefined;
   const mod = require(MOD);
-  mod.register({ getWindow: () => win, timing: { graceMs: 30, watchdogMs: 300 } });
+  mod.register({ getWindow: () => win, timing: { graceMs: 30, watchdogMs: 300 }, helper });
   return mod;
 }
 const lastState = () => sent.filter((e) => e.ch === 'update:state').pop().payload;
@@ -301,6 +307,82 @@ const section = (t) => console.log(`\n# ${t}`);
   up.last.emit('error', new Error('net::ERR_INTERNET_DISCONNECTED'));
   ok(lastState().status === 'error' && lastState().foreground === false, 'hata olunca foreground kapanır');
 
+  // ---------------------------------------------------------------- kurulum aralığı penceresi (yardımcı süreç) entegrasyonu
+  section('kurulum aralığı penceresi: sıra, hata yolları, süre ölçümü');
+  const hc = [];
+  const mkHelper = (o = {}) => ({
+    buildPlan: (a) => { if (o.planThrows) throw new Error('plan patladı'); hc.push(['plan', a]); return { kind: 'x' }; },
+    usable: () => o.usable !== false,
+    launch: () => { hc.push(['launch']); return { kill: () => hc.push(['kill']) }; }
+  });
+  const readyInstall = async (helper, dlOpts, quit) => {
+    hc.length = 0;
+    load(FEED, helper);
+    netRoute = (u) => (/\/releases\/tags\/v/.test(u) ? res(200, { body: '' }) : (() => { throw new Error('beklenmeyen: ' + u); })());
+    await handlers['update:check']({}, {});
+    up.last.emit('update-available', { version: '2.0.0' });
+    up.last.quitAndInstall = (a, b) => { hc.push(['quit', a, b]); if (quit) quit(); };
+    await handlers['update:download']({}, dlOpts);
+    up.last.emit('download-progress', { percent: 100, transferred: 81700000, total: 81700000, bytesPerSecond: 1 });
+    up.last.emit('update-downloaded', {});
+  };
+  await readyInstall(mkHelper(), { lang: 'de' });
+  ok(await waitFor(() => hc.some((c) => c[0] === 'quit')), 'indirme bitince kurulum başlar');
+  ok(hc.map((c) => c[0]).join() === 'plan,launch,quit', 'sıra: önce yardımcı pencere planı ve başlatma, sonra quitAndInstall');
+  const pl = hc.find((c) => c[0] === 'plan')[1];
+  ok(pl.pid === process.pid && pl.lang === 'de' && pl.from === '1.10.1' && pl.to === '2.0.0' && pl.sizeBytes === 81700000, 'plan: pid, dil, eski/yeni sürüm ve boyut doğru');
+  ok(pl.exeName === path.basename(process.execPath, path.extname(process.execPath)) && pl.center.x === 500 && pl.center.y === 500 && pl.expectedMs === 20000, 'plan: exe adı, pencere merkezi, varsayılan 20 sn beklenti');
+  const marker = JSON.parse(fs.readFileSync(path.join(TMP, 'update-install.json'), 'utf8'));
+  ok(marker.from === '1.10.1' && marker.to === '2.0.0' && Math.abs(Date.now() - marker.startedAt) < 5000, 'kurulum işareti diske yazılır (sonraki açılışta süre ölçümü için)');
+
+  await readyInstall(mkHelper(), { lang: 'xx' });
+  await waitFor(() => hc.some((c) => c[0] === 'plan'));
+  ok(hc.find((c) => c[0] === 'plan')[1].lang === 'en', 'geçersiz dil yok sayılır (en)');
+
+  await readyInstall(mkHelper(), {}, () => { throw new Error('quit patladı'); });
+  ok(await waitFor(() => hc.some((c) => c[0] === 'kill')) && lastState().status === 'error', 'quitAndInstall patlarsa yardımcı pencere kapatılır ve hata bildirilir');
+
+  await readyInstall(mkHelper(), {});
+  ok(await waitFor(() => hc.some((c) => c[0] === 'kill'), 3000) && lastState().status === 'ready', 'kurulum başlamazsa (bekçi) yardımcı pencere kapatılır, durum ready');
+
+  await readyInstall(mkHelper({ planThrows: true }), {});
+  ok(await waitFor(() => hc.some((c) => c[0] === 'quit')), 'yardımcı plan hatası kurulumu ENGELLEMEZ');
+  await readyInstall(mkHelper({ usable: false }), {});
+  ok(await waitFor(() => hc.some((c) => c[0] === 'quit')) && !hc.some((c) => c[0] === 'launch'), 'PowerShell yok/kullanılamaz: pencere açılmaz, kurulum sürer');
+  await readyInstall(undefined, {});
+  ok(await waitFor(() => hc.some((c) => c[0] === 'quit')) && !hc.some((c) => c[0] === 'plan'), 'yardımcı yoksa (geliştirme/paketsiz) kurulum olduğu gibi sürer');
+
+  // süre ölçümü: yeni sürüm ilk açılışta işareti okur, süreyi kaydeder, sonraki plan bunu kullanır
+  load(FEED, mkHelper());
+  fs.writeFileSync(path.join(TMP, 'update-install.json'), JSON.stringify({ startedAt: Date.now() - 12000, from: '1.9.0', to: '1.10.1' }));
+  const keepTmp = TMP;
+  delete require.cache[MOD];
+  for (const k of Object.keys(handlers)) delete handlers[k];
+  require(MOD).register({ getWindow: () => win, timing: { graceMs: 30, watchdogMs: 300 }, helper: mkHelper() });
+  const tm = JSON.parse(fs.readFileSync(path.join(keepTmp, 'update-timing.json'), 'utf8'));
+  ok(tm.installMs >= 11500 && tm.installMs <= 16000 && !fs.existsSync(path.join(keepTmp, 'update-install.json')), 'ilk açılışta kurulum süresi (~12 sn) kaydedilir ve işaret silinir');
+  fs.writeFileSync(path.join(keepTmp, 'update-install.json'), JSON.stringify({ startedAt: Date.now() - 500, from: '1.9.0', to: '1.10.1' }));
+  fs.rmSync(path.join(keepTmp, 'update-timing.json'));
+  delete require.cache[MOD];
+  for (const k of Object.keys(handlers)) delete handlers[k];
+  require(MOD).register({ getWindow: () => win, timing: { graceMs: 30, watchdogMs: 300 }, helper: mkHelper() });
+  ok(!fs.existsSync(path.join(keepTmp, 'update-timing.json')) && !fs.existsSync(path.join(keepTmp, 'update-install.json')), 'saçma kısa süre (500 ms) kaydedilmez; işaret yine silinir');
+  fs.writeFileSync(path.join(keepTmp, 'update-install.json'), JSON.stringify({ startedAt: Date.now() - 20000, from: '1.9.0', to: '9.9.9' }));
+  delete require.cache[MOD];
+  for (const k of Object.keys(handlers)) delete handlers[k];
+  require(MOD).register({ getWindow: () => win, timing: { graceMs: 30, watchdogMs: 300 }, helper: mkHelper() });
+  ok(!fs.existsSync(path.join(keepTmp, 'update-timing.json')), 'hedef sürüm açılan sürüm değilse (kurulum başarısız) süre kaydedilmez');
+  fs.writeFileSync(path.join(keepTmp, 'update-timing.json'), JSON.stringify({ installMs: 12000 }));
+  hc.length = 0;
+  netRoute = (u) => (/\/releases\/tags\/v/.test(u) ? res(200, { body: '' }) : (() => { throw new Error('beklenmeyen: ' + u); })());
+  await handlers['update:check']({}, {});
+  up.last.emit('update-available', { version: '2.0.0' });
+  up.last.quitAndInstall = () => { hc.push(['quit']); };
+  await handlers['update:download']({}, {});
+  up.last.emit('update-downloaded', {});
+  await waitFor(() => hc.some((c) => c[0] === 'plan'));
+  ok(hc.find((c) => c[0] === 'plan')[1].expectedMs === 12000, 'sonraki kurulum planı ölçülen süreyi (12 sn) kullanır');
+
   // ---------------------------------------------------------------- sürüm seçici (geri/belirli sürüme geçiş)
   section('sürüm seçici: karşılaştırma ve liste');
   const { cmpVer } = require(MOD);
@@ -358,6 +440,7 @@ const section = (t) => console.log(`\n# ${t}`);
   await handlers['update:check']({}, {});
   ok(up.feeds.length === feedsAfter, 'sabitleme yokken denetim kaynağa dokunmaz');
 
+  for (const d of tmpDirs) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* sorun değil */ } }
   // Bütün denetimler bittikten sonra modül kancasını bırak.
   Module._load = origLoad;
   delete process.env.NOVA_UPDATE_FEED;

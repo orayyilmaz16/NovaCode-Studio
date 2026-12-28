@@ -112,6 +112,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron/app/update.cjs",
+   "n": 4,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron/dev/debug.cjs",
    "n": 1,
    "sev": "düşük"
@@ -302,6 +307,11 @@
    "sev": "düşük"
   },
   {
+   "k": "Q-EMPTY-CATCH|electron/app/update-helper.cjs",
+   "n": 2,
+   "sev": "düşük"
+  },
+  {
    "k": "Q-EMPTY-CATCH|src/components/StructuralSearch.tsx",
    "n": 1,
    "sev": "düşük"
@@ -324,6 +334,11 @@
   {
    "k": "Q-TODO|src/services/todoSearch.ts",
    "n": 4,
+   "sev": "düşük"
+  },
+  {
+   "k": "SEC-HTTP|electron/app/update-helper.cjs",
+   "n": 1,
    "sev": "düşük"
   }
  ]

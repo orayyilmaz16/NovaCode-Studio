@@ -210,8 +210,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   update: {
     state: () => ipcRenderer.invoke('update:state'),
     check: (opts) => ipcRenderer.invoke('update:check', opts),
-    download: () => ipcRenderer.invoke('update:download'),
-    install: () => ipcRenderer.invoke('update:install'),
+    download: (opts) => ipcRenderer.invoke('update:download', opts),
+    install: (opts) => ipcRenderer.invoke('update:install', opts),
     releases: () => ipcRenderer.invoke('update:releases'),
     versions: (opts) => ipcRenderer.invoke('update:versions', opts),
     switchTo: (opts) => ipcRenderer.invoke('update:switch', opts),
