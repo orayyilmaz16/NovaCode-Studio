@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.43.2 - 28.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Sürüm seçici:** Güncelleme penceresindeki yeni Sürümler sekmesinden istediğin sürüme geçebilir, eski bir sürüme geri dönebilirsin (kararlı ve beta kanalında). Beta'dan kararlıya inmek için de bu yol kullanılır; dosyaların ve ayarların silinmez.
+
+### English
+#### New features
+- **Version picker:** the new Versions tab in the update window lets you switch to any version or roll back to an older one (on both Stable and Beta). It is also how you go from Beta back to Stable; your files and settings are not deleted.
+
 ## 1.43.1 - 28.12.2026
 <!-- level: patch -->
 ### Türkçe
