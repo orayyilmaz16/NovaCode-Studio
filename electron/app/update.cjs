@@ -214,11 +214,11 @@ function register({ getWindow, timing, helper }) {
     if (!supported()) return { success: false, supported: false, error: 'unsupported', current: app.getVersion(), versions: [] };
     try {
       const beta = !!(opts && opts.beta === true);
-      const list = await fetchJson(`${API}/releases?per_page=40`);
+      const list = await fetchJson(`${API}/releases?per_page=100`);
       const current = app.getVersion();
       const versions = (Array.isArray(list) ? list : []).filter((r) => r && !r.draft)
         .map((r) => ({ version: String(r.tag_name || '').replace(/^v/, ''), prerelease: !!r.prerelease, date: String(r.published_at || ''), url: String(r.html_url || '') }))
-        .filter((v) => VER_RE.test(v.version) && (beta || !v.prerelease))
+        .filter((v) => VER_RE.test(v.version) && v.prerelease === beta) // beta kanalı yalnız betaları, kararlı kanal yalnız kararlıları listeler
         .map((v) => ({ ...v, current: v.version === current }));
       return { success: true, supported: true, current, versions };
     } catch (e) {
