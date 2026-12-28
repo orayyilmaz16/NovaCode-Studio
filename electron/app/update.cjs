@@ -271,7 +271,8 @@ function register({ getWindow, timing, helper }) {
     // Güvenlik: kurulum yalnız indirilmiş ve doğrulanmış paket için, tek kez çağrılır
     if (state.status !== 'ready' || installStarted) return false;
     installStarted = true;
-    setState({ status: 'installing' }, send);
+    // foreground: arka planda (otomatik) inen güncellemede de "Yeniden başlat ve güncelle" tam pencere ekranı göstersin (gerçek denemede görünmüyordu)
+    setState({ status: 'installing', foreground: true }, send);
     helperProc = startHelper();
     const run = () => {
       markInstall(state.latest);

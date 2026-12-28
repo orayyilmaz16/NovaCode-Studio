@@ -231,6 +231,7 @@ const section = (t) => console.log(`\n# ${t}`);
   ok(up.check === 1 && (await handlers['update:state']({})).status === 'ready', 'hazır paket varken yeniden denetleme durumu bozmaz');
   const inst = await handlers['update:install']({});
   ok(inst.success === true && (await handlers['update:state']({})).status === 'installing', 'kullanıcı "yeniden başlat"a basınca kurulum başlar (durum installing)');
+  ok((await handlers['update:state']({})).foreground === true, 'arka planda inen güncellemede de kurulum ekranı görünsün (foreground true)');
   ok(await waitFor(() => up.quit.length === 1), 'düğmeyle kurulum gecikmesiz başlar');
   ok(JSON.stringify(up.quit) === JSON.stringify([[true, true]]), 'düğmeyle kurulum da sessiz + yeniden aç (quitAndInstall(true, true))');
   ok((await handlers['update:install']({})).success === false, 'kurulum başlamışken düğmeye tekrar basmak ikinci kurulum başlatmaz');
