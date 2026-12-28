@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261228-052029-beta-1-43-1-yayinda-70d9|28.12.2026 · beta-1-43-1-yayinda]] → [[versioning]]
 - [[20261227-192005-github-giris-denendi-fa6d|27.12.2026 · github-giris-denendi]] → [[git-github]]
 - [[20261227-165259-ssh-deneme-bitti-522d|27.12.2026 · ssh-deneme-bitti]] → [[remote-ssh]]
 - [[20261227-164422-ssh-sftp-mesaj-efc5|27.12.2026 · ssh-sftp-mesaj]] → [[remote-ssh]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261226-054645-is-yuku-7-dilim-38-3d5b|26.12.2026 · is-yuku-7-dilim-38]] → [[search-palette]]
 - [[20261226-053733-is-yuku-7-dilim-37-28a0|26.12.2026 · is-yuku-7-dilim-37]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261226-052551-is-yuku-7-dilim-36-a385|26.12.2026 · is-yuku-7-dilim-36]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
-- [[20261226-051820-is-yuku-7-dilim-35-02bc|26.12.2026 · is-yuku-7-dilim-35]] → [[testing]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
