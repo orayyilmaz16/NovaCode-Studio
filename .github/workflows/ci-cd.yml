@@ -71,7 +71,7 @@ jobs:
         run: npm audit --audit-level=high
 
       - name: Çalışma zamanı bağımlılıkları (moderate+ build'i durdurur)
-        run: npm audit --omit=dev --audit-level=moderate
+        run: npm audit --audit-level=moderate
 
       - name: Web build
         run: npm run build

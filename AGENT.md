@@ -160,6 +160,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 28.12.2026: Kurulum boyutu küçültüldü (arayüz paketleri devDependencies, 7 locale). Açık: yeni installMs gerçek makinede ölçülecek (önceki 24,6 sn); ilk güncellemede fark indirme normalden büyük olabilir (dosya düzeni değişti). SBOM yalnız ana süreç paketlerini listeler. <!-- alan: updates -->
 - 28.12.2026: Beta kanalı yalnız beta öneriyor (kararlı sürüm önerilmez). Açık: ayarlardaki kanal açıklama metni (8 dil) bu davranışı henüz anlatmıyor; gerçek betada denenmedi. <!-- alan: updates -->
 - 28.12.2026: Yenilikler penceresi güncelleme sonrası kendiliğinden açılıyor (gerçek Electron'da doğrulandı). Açık: beta.4 ile gerçek beta güncellemesinde (UpdateScreen arka plan indirmesi + pencere) kullanıcıda doğrulanacak. <!-- alan: updates -->
 - 28.12.2026: Arka planda inen güncellemede kurulum ekranı foreground eksikliğiyle açılmıyordu, düzeltildi. Açık: beta.3'te Yenilikler rozeti/penceresi kullanıcıda görülmedi; rozetin çıkıp çıkmadığı ve pencerenin kendiliğinden açılması isteği kurucudan netleşecek. <!-- alan: updates -->
@@ -169,5 +170,4 @@ Kurallar:
 - 28.12.2026: Tam pencere güncelleme ekranı eklendi (indirme/hazırlık). Açık: editör kapanıp yeniden açılana kadarki kurulum aralığı hâlâ pencere göstermiyor (ayrı yardımcı pencere kararı bekliyor); ekran görsel olarak gerçek güncellemede denenmedi. <!-- alan: updates -->
 - 28.12.2026: Sürüm seçici (Güncelleme penceresi → Sürümler): belirli/eski sürüme geçiş, sürümün kendi Release klasöründen generic kaynakla. Açık: NSIS sessiz kurulumun eski sürüm üstüne yazması gerçek makinede denenmedi; denemek için yeni beta çıkar (onay ister). <!-- alan: updates -->
 - 28.12.2026: Beta güncelleme yolu gerçek istemcide doğrulandı (1.43.1 → 1.43.2-beta.1). Açık: kararlı kanalın betayı görmediği denenmedi; beta/ssh-duzeltmeleri ve beta/guncelleme-denemesi dalları silinebilir (onay ister). <!-- alan: versioning -->
-- 28.12.2026: Beta kanalı ayarı denetime ulaşmıyordu (loadSettings().updateChannel undefined); düzeltildi. Açık: 1.43.0 ve v1.43.1-beta.1 bu hatayı taşıyor; beta güncellemenin gerçek istemcide denenmesi için düzeltmeli kararlı 1.43.1'e geçip ardından yeni bir beta (beta.2) çıkarmak gerekir (onay ister). <!-- alan: versioning -->
 <!-- durum:end -->

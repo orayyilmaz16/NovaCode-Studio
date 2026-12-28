@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261228-161526-kurulum-boyutu-hizli-acilis-ad93|improve · Güncelleme hızı]] → [[updates]] · [[ui-design]]
 - [[20261228-153046-kanal-aciklamasi-8ffd|improve · Güncelleme kanalı]] → [[updates]] · [[settings]] · [[i18n]]
 - [[20261228-152127-beta-kanali-yalniz-beta-967e|improve · Güncelleme kanalı]] → [[updates]] · [[versioning]]
 

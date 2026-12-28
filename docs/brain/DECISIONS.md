@@ -7,10 +7,9 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 
 - [[docs/brain/actions/ai-assistant|ai-assistant]] (11): [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]] · [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]] · [[DECISIONS#26.12.2026 — Eklenti ajan araçlarına şema katmanı (G61)|26.12.2026 — Eklenti ajan araçlarına şema katma…]] …(+8)
 - [[devcontainer]] (3): [[DECISIONS#26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol eşlemesi (G75), katı ağ yok (G14)|26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol …]] · [[DECISIONS#26.12.2026 — Açık işler kapsayıcı zaman aşımı kimlikle öldürülür (G75), yarım worktree'ler otomatik süpürülür (G26)|26.12.2026 — Açık işler: kapsayıcı zaman aşımı …]] · [[DECISIONS#26.12.2026 — Ajan komutları geliştirme kapsayıcısında (G75) docker exec, onaylı başlatma, ayrıcalıksız (yeni bağımlılık yok)|26.12.2026 — Ajan komutları geliştirme kapsayıc…]]
+- [[updates]] (3): [[DECISIONS#28.12.2026 — Güncelleme sonrası yeniden açılış arayüz paketleri devDependencies, yalnız 7 locale|28.12.2026 — Güncelleme sonrası yeniden açılış:…]] · [[DECISIONS#28.12.2026 — Yenilikler penceresi güncellemeden sonra kendiliğinden açılır|28.12.2026 — Yenilikler penceresi güncellemeden…]] · [[DECISIONS#28.12.2026 — Sürüm seçici eski/belirli sürüme geçiş sürümün kendi Release klasöründen|28.12.2026 — Sürüm seçici: eski/belirli sürüme …]]
 - [[debugging]] (2): [[DECISIONS#27.12.2026 — Python hata ayıklama genişlemesi, komut etkilerinin geri alınması, yorum sayısı sınırı|27.12.2026 — Python hata ayıklama genişlemesi, …]] · [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]]
 - [[extensions]] (2): [[DECISIONS#26.12.2026 — Eklenti ajan araçlarına şema katmanı (G61)|26.12.2026 — Eklenti ajan araçlarına şema katma…]] · [[DECISIONS#26.12.2026 — Eklenti ajan araçları (G61) `agent.tool` izni, her çağrıda onay, yalnız düz metin (yeni bağımlılık yok, veri cihazdan çıkmaz)|26.12.2026 — Eklenti ajan araçları (G61): `agen…]]
-- [[mcp]] (2): [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52…]] · [[DECISIONS#26.12.2026 — NovaCode yerel MCP sunucusu (G60) salt okunur, loopback, belirteçli, her açılışta kapalı (yeni bağımlılık yok, veri cihazdan çıkmaz)|26.12.2026 — NovaCode yerel MCP sunucusu (G60):…]]
-- [[updates]] (2): [[DECISIONS#28.12.2026 — Yenilikler penceresi güncellemeden sonra kendiliğinden açılır|28.12.2026 — Yenilikler penceresi güncellemeden…]] · [[DECISIONS#28.12.2026 — Sürüm seçici eski/belirli sürüme geçiş sürümün kendi Release klasöründen|28.12.2026 — Sürüm seçici: eski/belirli sürüme …]]
 - [[versioning]] (2): [[DECISIONS#28.12.2026 — Beta kanalı kararlı sürüm önermez|28.12.2026 — Beta kanalı kararlı sürüm önermez]] · [[DECISIONS#28.12.2026 — Sürüm seçici eski/belirli sürüme geçiş sürümün kendi Release klasöründen|28.12.2026 — Sürüm seçici: eski/belirli sürüme …]]
 - [[docs/brain/actions/audit|audit]] (1): [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52…]]
 - [[brain-maintenance]] (1): [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]]
@@ -18,6 +17,7 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[collab-invite]] (1): [[DECISIONS#26.12.2026 — Eşzamanlama sunucusunda oda başına belge boyutu sınırı|26.12.2026 — Eşzamanlama sunucusunda oda başına…]]
 - [[git-github]] (1): [[DECISIONS#26.12.2026 — Paralel ajan oturumları ayrı git worktree'de (G26; yeni bağımlılık yok, veri cihazdan çıkmaz)|26.12.2026 — Paralel ajan oturumları ayrı git w…]]
 - [[lsp]] (1): [[DECISIONS#26.12.2026 — Çoklu klasör çalışma alanı (G69) kök kümesi + yol doğrulaması genişlemesi, ağaç/LSP/ajan kapsam dışı (kurucu talimatıyla not gösterilmeden uygulandı)|26.12.2026 — Çoklu klasör çalışma alanı (G69): …]]
+- [[mcp]] (1): [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52…]]
 - [[motion]] (1): [[DECISIONS#27.12.2026 — App.tsx bölmesi sunumsal bloklar bileşene, bağımsız efektler kancaya|27.12.2026 — App.tsx bölmesi: sunumsal bloklar …]]
 <!-- vault:topics:end -->
 
@@ -45,6 +45,11 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Karar:** son 30 açılışın/kapanışın ms değerleri yerelde `perf-history.json`a yazılır (rıza gerektirmez: kişisel veri yok, ağa çıkmaz); `npm run perf:report` özetler. Vite `server.warmup` ve `optimizeDeps.include` ölçümde yarar sağlamadığı için eklenmedi. Tailwind taraması `src` + `index.html` ile sınırlandı.
 - **Gerekçe:** ölçmeden hızlandırma tahmindir; dev açılışında asıl yavaşlık Tailwind'in depo geneli taramasıydı (−%12).
 - **Geri dönüş:** `perf-history.json`u silmek yeter; `style.css` ilk satırı eski `@import "tailwindcss";` haline alınabilir.
+
+## 28.12.2026 — Güncelleme sonrası yeniden açılış: arayüz paketleri devDependencies, yalnız 7 locale
+- **Karar:** vite'in `dist`e gömdüğü arayüz paketleri (monaco, react, mermaid, lucide, yjs…) `devDependencies`e taşındı; yalnız ana sürecin kullandıkları `dependencies`te. `electronLanguages` desteklenen dillerle sınırlı.
+- **Neden:** Kurucu ölçümü: kapanış→açılış 24,6 sn. `app.asar` 230 MB'ın büyük kısmı aynı kodun ikinci kopyasıydı.
+- **Sonuç:** Açılmış boyut 600→368 MB, kurulum dosyası 160,7→118,5 MB. Güvenlik kapsamı azalmadı: `npm audit` artık `--omit=dev` olmadan tüm ağacı tarar. Yeni bağımlılık yok.
 
 ## 28.12.2026 — Beta kanalı kararlı sürüm önermez
 - **Karar (kurucu isteği):** Beta kanalındaki kullanıcıya Güncelle yalnız beta sürümlerini önerir. Kararlıya geçmek için kanal değiştirilir ya da Sürümler sekmesinden seçilir.
@@ -183,13 +188,8 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Neden:** ajanı genişletmek isteyen eklentiler olsun ama yeni yetki yüzeyi (ağ, dosya yazma) açılmasın; onay yorgunluğu yerine güvenlik öncelikli.
 - **Sonuç:** otomatik onay yoluyla eklenti aracı çalışmaz; salt okunur/yazan ayrımı için şema/yetki katmanı eklemek yeni karar ister.
 
-## 26.12.2026 — NovaCode yerel MCP sunucusu (G60): salt okunur, loopback, belirteçli, her açılışta kapalı (yeni bağımlılık yok, veri cihazdan çıkmaz)
-- **Karar:** IDE'nin çalışma klasörünü harici yerel istemcilere yalnız okuma araçlarıyla (list_dir/read_file/search_text) 127.0.0.1 üzerinde sunmak; kullanıcı kararıyla tasarım notu ayrıca sunulmadan uygulandı.
-- **Neden:** yerel ajanlar/IDE'ler aynı bağlamı kullanabilsin; yazma/komut yüzeyi açılmazsa risk küçük kalır. Güvenlik katmanları: varsayılan kapalı + onay, belirteç, Origin/Host denetimi, resolveInRoot, scrubSecrets, hız sınırı.
-- **Sonuç:** KVKK: veri cihazdan çıkmaz; bağlanan istemci sorumluluğu onay metninde. Yazma aracı eklemek ya da loopback dışına açmak yeni karar + güvenlik incelemesi ister.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (188) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (189) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->
