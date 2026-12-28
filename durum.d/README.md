@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261228-141530-yenilikler-otomatik-0d3a|28.12.2026 · yenilikler-otomatik]] → [[updates]]
 - [[20261228-140225-beta3-bulgulari-debc|28.12.2026 · beta3-bulgulari]] → [[updates]]
 - [[20261228-105350-beta2-bulgulari-0c60|28.12.2026 · beta2-bulgulari]] → [[updates]]
 - [[20261228-102004-guncelleme-gercek-deneme-2cb4|28.12.2026 · guncelleme-gercek-deneme]] → [[updates]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261226-080846-is-yuku-7-dilim-47-8412|26.12.2026 · is-yuku-7-dilim-47]] → [[git-github]]
 - [[20261226-075902-is-yuku-7-dilim-46-0d38|26.12.2026 · is-yuku-7-dilim-46]] → [[git-github]]
 - [[20261226-074838-is-yuku-7-dilim-45-0dd4|26.12.2026 · is-yuku-7-dilim-45]] → [[editor-tools]]
-- [[20261226-073223-is-yuku-7-dilim-44-8c3c|26.12.2026 · is-yuku-7-dilim-44]] → [[ui-design]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

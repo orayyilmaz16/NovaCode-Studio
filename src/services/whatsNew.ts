@@ -109,6 +109,11 @@ export function clearPending(store: Pick<Storage, 'removeItem'>): void {
   try { store.removeItem(PENDING_KEY); } catch { /* yok say */ }
 }
 
+/** Bu açılışta yeni bir güncelleme mi bekliyor? (önceki bekleyen kayıt yok ya da hedef sürüm değişti) — pencere yalnız o zaman kendiliğinden açılır. */
+export function isNewPending(before: WhatsNewPending | null, after: WhatsNewPending | null): boolean {
+  return !!after && (!before || before.to !== after.to);
+}
+
 /** Açılışta çağrılır: son görülen sürümü günceller; güncelleme varsa (ve ayar açıksa) rozeti bekletir. Bekleyen aralığı döner. */
 export function noteLaunch(store: StoreLike & Pick<Storage, 'removeItem'>, current: string, enabled: boolean): WhatsNewPending | null {
   const prev = readSeen(store);

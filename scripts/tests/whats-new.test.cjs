@@ -34,6 +34,8 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
       const b = await W.loadNotes('1.43.3-beta.1', '1.43.3-beta.2', 'tr', files);
       ok(b.length === 1 && b[0].version === '1.43.3-beta.2', 'beta.1 -> beta.2: yalnız beta.2 notu');
     }
+    ok(W.isNewPending(null, { from: '1.0.0', to: '1.0.1' }) === true && W.isNewPending({ from: '1.0.0', to: '1.0.1' }, { from: '1.0.0', to: '1.0.1' }) === false
+      && W.isNewPending({ from: '1.0.0', to: '1.0.1' }, { from: '1.0.1', to: '1.0.2' }) === true && W.isNewPending(null, null) === false, 'pencere yalnız yeni güncellemede kendiliğinden açılır (aynı bekleyen kayıt tekrar açmaz)');
     // depo
     const mem = new Map(); const store = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => { mem.set(k, String(v)); } };
     W.markSeen(store, '1.19.8'); ok(W.readSeen(store) === '1.19.8' && mem.size === 1 && mem.has(W.SEEN_KEY), 'tek anahtar: son görülen sürüm');
