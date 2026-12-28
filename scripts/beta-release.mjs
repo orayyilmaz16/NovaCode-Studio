@@ -16,7 +16,11 @@ const OWNER_REPO = 'orayyilmaz16/NovaCode-Studio';
 function run(cmd, a, { allowFail = false, quiet = false } = {}) {
   const r = spawnSync(cmd, a, { encoding: 'utf8', shell: process.platform === 'win32' && cmd === 'npm' });
   if (!quiet && r.stdout && !allowFail) { /* çıktı gerekirse çağıran yazar */ }
-  if (r.status !== 0 && !allowFail) { console.error(`HATA: ${cmd} ${a.join(' ')}\n${(r.stderr || r.stdout || '').trim().slice(-600)}`); process.exit(1); }
+  if (r.status !== 0 && !allowFail) {
+    console.error(`HATA: ${cmd} ${a.join(' ')}\n${(r.stderr || r.stdout || '').trim().slice(-600)}`);
+    if (global.__origBranch) { spawnSync('git', ['reset', '-q', '--hard']); spawnSync('git', ['checkout', '-q', global.__origBranch]); } // hata olunca kullanıcıyı beta dalında bırakma
+    process.exit(1);
+  }
   return { ok: r.status === 0, out: `${r.stdout || ''}${r.stderr || ''}`.trim() };
 }
 const git = (...a) => run('git', a);
@@ -25,6 +29,7 @@ const say = (m) => console.log(`beta-release: ${m}`);
 
 if (git('status', '--porcelain').out) { console.error('HATA: çalışma ağacı temiz değil; önce değişiklikleri commit et/kaldır.'); process.exit(1); }
 const orig = git('rev-parse', '--abbrev-ref', 'HEAD').out;
+global.__origBranch = orig;
 git('fetch', '-q', '--tags', 'origin');
 const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12);
 const branch = `beta/otomatik-${stamp}`;
@@ -46,7 +51,7 @@ run('git', ['checkout', '-q', '--', '.obsidian/graph.json'], { allowFail: true }
 const chk = run('npm', ['run', 'brain:check', '--silent'], { allowFail: true });
 if (!chk.ok) { say(`brain:check başarısız, durdu:\n${chk.out.slice(-400)}`); finish(1); }
 git('add', '-A', 'package.json', 'package-lock.json', 'release-notes', 'docs/brain');
-if (git('grep', '-lE', '^(<<<<<<<|>>>>>>>) ', '--', 'package.json', 'package-lock.json', 'docs/brain').out) { say('çakışma işareti bulundu, durdu'); finish(1); }
+if (run('git', ['grep', '-lE', '^(<<<<<<<|>>>>>>>) ', '--', 'package.json', 'package-lock.json', 'docs/brain'], { allowFail: true }).out) { say('çakışma işareti bulundu, durdu'); finish(1); }
 run('git', ['-c', 'core.hooksPath=/dev/null', 'commit', '-q', '-m', `chore(beta): ${tag} hazırlığı\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`]);
 git('push', '-q', '-u', 'origin', branch);
 
