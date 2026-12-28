@@ -1,0 +1,1 @@
+- 28.12.2026: Beta güncelleme yolu gerçek istemcide doğrulandı (1.43.1 → 1.43.2-beta.1). Açık: kararlı kanalın betayı görmediği denenmedi; beta/ssh-duzeltmeleri ve beta/guncelleme-denemesi dalları silinebilir (onay ister). <!-- alan: versioning -->
