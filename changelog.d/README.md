@@ -23,8 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261228-173357-beta-otomasyon-51f0|docs · Sürüm otomasyonu]] → [[versioning]] · [[autopilot]] · [[doc-sync]]
-- [[20261228-172406-surumler-kanala-gore-157a|improve · Sürümler listesi]] → [[settings]] · [[docs/brain/actions/audit|audit]] · [[versioning]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

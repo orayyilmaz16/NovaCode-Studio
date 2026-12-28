@@ -6,6 +6,22 @@
 
 ### en
 
+## 1.44.2 - 28.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Sürümler listesi:** Beta kanalında yalnız beta sürümleri, Kararlı kanalda yalnız kararlı sürümler listelenir. Öbür tarafa geçmek için Ayarlar'dan kanalı değiştirirsin.
+
+#### Belgeler
+- **Sürüm otomasyonu:** Beta yayını tek komutla (`npm run beta:release`) baştan sona otomatik.
+
+### English
+#### Improvements
+- **Versions list:** the Beta channel lists only beta versions and the Stable channel only stable ones. To go to the other side, change the channel in Settings.
+
+#### Documentation
+- **Release automation:** beta releases now run end to end with one command (`npm run beta:release`).
+
 ## 1.44.1 - 28.12.2026
 <!-- level: patch -->
 ### Türkçe
