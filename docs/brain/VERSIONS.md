@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.43.1 | 28.12.2026 | patch | 4 fix: Remote folder tree opens faster | [v1.43.1](../../release-notes/v1.43.1.md) |
 | v1.43.0 | 27.12.2026 | minor | 21 new, 3 fix, 8 improved: Dependency security scan | [v1.43.0](../../release-notes/v1.43.0.md) |
 | v1.42.1 | 26.12.2026 | patch | 1 fix, 1 improved: Test fix | [v1.42.1](../../release-notes/v1.42.1.md) |
 | v1.42.0 | 26.12.2026 | minor | 4 new, 1 improved: Reference library | [v1.42.0](../../release-notes/v1.42.0.md) |
