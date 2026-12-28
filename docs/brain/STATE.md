@@ -111,7 +111,7 @@
 | `electron/app/analytics.cjs` | 152 |
 | `electron/app/crashlog.cjs` | 111 |
 | `electron/app/perf.cjs` | 136 |
-| `electron/app/update.cjs` | 262 |
+| `electron/app/update.cjs` | 263 |
 | `electron/dev/debug.cjs` | 310 |
 | `electron/dev/http-client.cjs` | 93 |
 | `electron/dev/lsp-edit.cjs` | 54 |
@@ -189,7 +189,7 @@
 |---|---|
 | `src/App.tsx` | 1196 |
 | `src/main.tsx` | 46 |
-| `src/types.ts` | 1144 |
+| `src/types.ts` | 1146 |
 
 ### Bileşenler
 | Dosya | Satır |
@@ -216,7 +216,7 @@
 | `src/components/AppEditorColumn.tsx` | 204 |
 | `src/components/AppFloatingPanels.tsx` | 152 |
 | `src/components/AppHeader.tsx` | 175 |
-| `src/components/AppOverlays.tsx` | 245 |
+| `src/components/AppOverlays.tsx` | 247 |
 | `src/components/AppRightPanels.tsx` | 83 |
 | `src/components/AppSidebar.tsx` | 194 |
 | `src/components/AppStatusBar.tsx` | 139 |
@@ -377,6 +377,7 @@
 | `src/components/TunnelDialog.tsx` | 132 |
 | `src/components/TunnelHost.tsx` | 37 |
 | `src/components/UpdateDialog.tsx` | 193 |
+| `src/components/UpdateScreen.tsx` | 82 |
 | `src/components/UsageStatsPanel.tsx` | 26 |
 | `src/components/WhatsNew.tsx` | 93 |
 | `src/components/WindowControls.tsx` | 48 |
@@ -657,7 +658,7 @@
 ### i18n
 | Dosya | Satır |
 |---|---|
-| `src/i18n/uiText.ts` | 1041 |
+| `src/i18n/uiText.ts` | 1071 |
 | `src/i18n/uiTextAgentBoard.ts` | 107 |
 | `src/i18n/uiTextAgentWin.ts` | 902 |
 | `src/i18n/uiTextAi.ts` | 1181 |
@@ -1107,7 +1108,7 @@
 | `scripts/tests/trust.test.cjs` | 95 |
 | `scripts/tests/try-actions.test.cjs` | 32 |
 | `scripts/tests/update-channel.test.cjs` | 36 |
-| `scripts/tests/update.test.cjs` | 348 |
+| `scripts/tests/update.test.cjs` | 365 |
 | `scripts/tests/usage-stats.test.cjs` | 51 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
 | `scripts/tests/vault.test.cjs` | 498 |
@@ -1173,7 +1174,7 @@
 **Olaylar (ana süreç → arayüz):** `agent:request`, `agent:state`, `ai:event`, `ai:extToolCall`, `ai:ollamaPull`, `ai:runs`, `analytics:set-lang`, `analytics:track`, `app:close-pending`, `app:close-request`, `app:close-response`, `crashlog:report`, `dbg:event`, `extsb:changed`, `fs:watch-change`, `git:changed`, `github:auth`, `lsp:event`, `mcp:event`, `pty:data`, `pty:exit`, `ssh:event`, `term:cwd`, `term:exit`, `term:output`, `term:ready`, `testrun:event`, `trust:changed`, `update:state`, `win:maximized`
 
 ## i18n
-- 1974 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 1984 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 158 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

@@ -24,7 +24,7 @@ const FEED = !app.isPackaged ? process.env.NOVA_UPDATE_FEED || '' : '';
 let updater = null;
 // Kanal: 'stable' = setup (.exe) ile kurulu uygulama → denetle/indir/kur; 'dev' = kaynaktan çalışan geliştirme sürümü → hiç denetleme yapmaz.
 const channel = () => (app.isPackaged || FEED ? 'stable' : 'dev');
-let state = { status: 'idle', current: app.getVersion(), latest: '', notes: '', percent: 0, transferred: 0, total: 0, speed: 0, error: '', checkedAt: 0, supported: false, channel: 'dev', releaseUrl: '', downgrade: false };
+let state = { status: 'idle', current: app.getVersion(), latest: '', notes: '', percent: 0, transferred: 0, total: 0, speed: 0, error: '', checkedAt: 0, supported: false, channel: 'dev', releaseUrl: '', downgrade: false, foreground: false };
 
 const VER_RE = /^(\d+)\.(\d+)\.(\d+)(?:-beta\.(\d+))?$/;
 // Sürüm karşılaştırma: aynı X.Y.Z'de beta < kararlı. -1 | 0 | 1; geçersiz biçim → 0.
@@ -100,7 +100,7 @@ function register({ getWindow, timing }) {
     const u = getUpdater();
     if (u.__novaBound) return u;
     u.__novaBound = true;
-    u.on('checking-for-update', () => setState({ status: 'checking', error: '' }, send));
+    u.on('checking-for-update', () => setState({ status: 'checking', error: '', foreground: false }, send));
     u.on('update-available', async (info) => {
       if (state.status === 'ready' || state.status === 'downloading') return;
       setState({ status: 'available', latest: info.version, notes: '', percent: 0, checkedAt: Date.now(), downgrade: cmpVer(info.version, app.getVersion()) < 0 }, send);
@@ -108,13 +108,13 @@ function register({ getWindow, timing }) {
       if (state.latest === info.version) setState({ notes }, send);
       if (global.__novaAutoDownload) void u.downloadUpdate().catch(() => undefined);
     });
-    u.on('update-not-available', (info) => setState({ status: 'none', latest: info.version, checkedAt: Date.now(), downgrade: false }, send));
+    u.on('update-not-available', (info) => setState({ status: 'none', latest: info.version, checkedAt: Date.now(), downgrade: false, foreground: false }, send));
     u.on('download-progress', (p) => setState({ status: 'downloading', percent: Math.round(p.percent || 0), transferred: p.transferred || 0, total: p.total || 0, speed: p.bytesPerSecond || 0 }, send));
     u.on('update-downloaded', () => {
       setState({ status: 'ready', percent: 100 }, send);
       if (installAfterDownload) startInstall(graceMs);
     });
-    u.on('error', (e) => { console.warn('Güncelleme hatası:', e && e.message); setState({ status: 'error', error: errCode(e) }, send); });
+    u.on('error', (e) => { console.warn('Güncelleme hatası:', e && e.message); setState({ status: 'error', error: errCode(e), foreground: false }, send); });
     return u;
   };
 
@@ -184,7 +184,8 @@ function register({ getWindow, timing }) {
   ipcMain.handle('update:download', async () => {
     if (!supported() || state.status !== 'available') return state;
     installAfterDownload = true; // indirme bitince kendiliğinden kur ve yeniden aç
-    try { setState({ status: 'downloading', percent: 0 }, send); await bind().downloadUpdate(); } catch (e) { installAfterDownload = false; console.warn('İndirme hatası:', e && e.message); setState({ status: 'error', error: errCode(e) }, send); }
+    // foreground: kullanıcı kendisi başlattı → arayüz tam pencere güncelleme ekranı gösterir (arka plan indirmesinde göstermez)
+    try { setState({ status: 'downloading', percent: 0, foreground: true }, send); await bind().downloadUpdate(); } catch (e) { installAfterDownload = false; console.warn('İndirme hatası:', e && e.message); setState({ status: 'error', error: errCode(e), foreground: false }, send); }
     return state;
   });
 
@@ -195,9 +196,9 @@ function register({ getWindow, timing }) {
     installStarted = true;
     setState({ status: 'installing' }, send);
     const run = () => {
-      try { bind().quitAndInstall(true, true); } catch (e) { console.warn('Kurulum başlatılamadı:', e && e.message); installStarted = false; installAfterDownload = false; setState({ status: 'error', error: 'failed' }, send); return; }
+      try { bind().quitAndInstall(true, true); } catch (e) { console.warn('Kurulum başlatılamadı:', e && e.message); installStarted = false; installAfterDownload = false; setState({ status: 'error', error: 'failed', foreground: false }, send); return; }
       // Uygulama kapanmadıysa (kurulum başlamadı): hazır duruma dön, kullanıcı yeniden deneyebilsin
-      setTimeout(() => { if (state.status === 'installing') { installStarted = false; installAfterDownload = false; setState({ status: 'ready' }, send); } }, watchdogMs).unref();
+      setTimeout(() => { if (state.status === 'installing') { installStarted = false; installAfterDownload = false; setState({ status: 'ready', foreground: false }, send); } }, watchdogMs).unref();
     };
     if (delayMs > 0) setTimeout(run, delayMs); else setImmediate(run);
     return true;

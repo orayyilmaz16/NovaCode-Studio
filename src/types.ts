@@ -376,6 +376,8 @@ export interface UpdateState {
   releaseUrl: string;
   /** Bulunan sürüm kurulu sürümden ESKİ (sürüm seçiciyle geri dönüş). */
   downgrade: boolean;
+  /** İndirmeyi kullanıcı başlattı: arayüz tam pencere güncelleme ekranı gösterir (arka plan indirmesinde false). */
+  foreground: boolean;
 }
 
 /** Sürüm seçicide listelenen yayın (yalnız numara, tarih, adres; notlar ayrı alınır). */

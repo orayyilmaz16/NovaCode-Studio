@@ -618,6 +618,13 @@ button.status-item:hover {
   from { opacity: 0; transform: translateX(-4px); }
   to { opacity: 1; transform: none; }
 }
+/* Güncelleme ekranı: ilerleme çubuğunda akan parlama (yalnız "çalışıyor" göstergesi, --dur-loop) ve arka plandaki editör iskeleti */
+@keyframes updShimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes updSkel { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.upd-bar { position: relative; overflow: hidden; }
+.upd-bar::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.28), transparent); animation: updShimmer var(--dur-loop) linear infinite; }
+.upd-skel { animation: updSkel calc(var(--dur-loop) * 2) var(--ease-inout) infinite; }
+@media (prefers-reduced-motion: reduce) { .upd-bar::after, .upd-skel { animation: none; } }
 @keyframes splashOut {
   to { opacity: 0; }
 }
