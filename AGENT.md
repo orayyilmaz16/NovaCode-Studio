@@ -157,6 +157,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 28.12.2026: Beta yayını otomatikleşti (npm run beta:release). Kurucu kalıcı izni: beta ve kararlı sürümler onay sorulmadan çıkar. <!-- alan: versioning -->
 - 28.12.2026: Sürümler listesi kanala göre ayrıldı (beta: yalnız beta, kararlı: yalnız kararlı). Açık: gerçek makinede denenmedi. <!-- alan: updates -->
 - 28.12.2026: Kurulum boyutu küçültüldü (arayüz paketleri devDependencies, 7 locale). Açık: yeni installMs gerçek makinede ölçülecek (önceki 24,6 sn); ilk güncellemede fark indirme normalden büyük olabilir (dosya düzeni değişti). SBOM yalnız ana süreç paketlerini listeler. <!-- alan: updates -->
 - 28.12.2026: Beta kanalı yalnız beta öneriyor (kararlı sürüm önerilmez). Açık: ayarlardaki kanal açıklama metni (8 dil) bu davranışı henüz anlatmıyor; gerçek betada denenmedi. <!-- alan: updates -->
@@ -166,5 +167,4 @@ Kurallar:
 - 28.12.2026: Güncelleme ekranı ve sürüm seçici yalıtılmış gerçek Electron'da denendi (hata bulundu ve düzeltildi). Açık: paketli uygulamayla gerçek NSIS kurulumu ve kurulum aralığı penceresinin gerçek kurulumda davranışı kullanıcının beta güncellemesiyle denenecek; Linux/macOS elle denenmedi. <!-- alan: updates -->
 - 28.12.2026: Kurulum aralığı penceresi (ayrı yardımcı süreç) eklendi; Windows gerçek makinede denendi, Linux sahte zenity ile. Açık: paketli uygulamayla gerçek NSIS kurulumunda ve gerçek Linux/macOS'ta denenmedi (yeni beta ile denenmeli, onay ister). <!-- alan: updates -->
 - 28.12.2026: Tam pencere güncelleme ekranı eklendi (indirme/hazırlık). Açık: editör kapanıp yeniden açılana kadarki kurulum aralığı hâlâ pencere göstermiyor (ayrı yardımcı pencere kararı bekliyor); ekran görsel olarak gerçek güncellemede denenmedi. <!-- alan: updates -->
-- 28.12.2026: Sürüm seçici (Güncelleme penceresi → Sürümler): belirli/eski sürüme geçiş, sürümün kendi Release klasöründen generic kaynakla. Açık: NSIS sessiz kurulumun eski sürüm üstüne yazması gerçek makinede denenmedi; denemek için yeni beta çıkar (onay ister). <!-- alan: updates -->
 <!-- durum:end -->
