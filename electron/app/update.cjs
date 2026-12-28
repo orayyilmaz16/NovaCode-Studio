@@ -114,12 +114,15 @@ function logoPng() {
   return logoCache || null;
 }
 
+// Kullanıcı bir sürüm seçtiyse (update:switch) bu süre boyunca arka plan/otomatik denetim seçimi ezmez (deneme: onay metnini okurken durum "yeni sürüm" ile değişiyordu)
+const PIN_HOLD_MS = 10 * 60 * 1000;
 const INSTALL_GRACE_MS = 1500; // %100 görünsün ve oturum taslakları (800 ms'lik erteleme) diske yazılsın
 const INSTALL_WATCHDOG_MS = 45000; // kurulum başlamadıysa 'ready'ye dön: kullanıcı yeniden deneyebilsin
 
 function register({ getWindow, timing, helper }) {
   const graceMs = (timing && timing.graceMs) ?? INSTALL_GRACE_MS;
   const watchdogMs = (timing && timing.watchdogMs) ?? INSTALL_WATCHDOG_MS;
+  const pinHoldMs = (timing && timing.pinHoldMs) ?? PIN_HOLD_MS;
   let installAfterDownload = false; // yalnız kullanıcı "indir"e bastıysa
   let installStarted = false;
   let uiLang = 'en'; // yardımcı pencere metinleri için (arayüz dili, indir/kur çağrısıyla gelir)
@@ -169,6 +172,7 @@ function register({ getWindow, timing, helper }) {
     global.__novaAutoDownload = !!(opts && opts.autoDownload);
     // İndirilmiş (hazır) veya indirilen güncelleme varken yeniden denetleme: durumu bozmaz
     if (['checking', 'downloading', 'ready', 'installing'].includes(state.status)) return state;
+    if (updater && updater.__novaPinned && state.status === 'available' && Date.now() - (updater.__novaPinnedAt || 0) < pinHoldMs) return state;
     restoreFeed(bind());
     // Kanal: beta = ön sürümler (GitHub "pre-release") de aday olur; varsayılan kararlı. Normal denetim geri sürüme geçmez; geri/belirli sürüm yalnız sürüm seçiciyle (update:switch).
     bind().allowPrerelease = !!(opts && opts.beta === true);
@@ -211,6 +215,7 @@ function register({ getWindow, timing, helper }) {
     global.__novaAutoDownload = false;
     const u = bind();
     u.__novaPinned = true;
+    u.__novaPinnedAt = Date.now();
     u.allowDowngrade = true;
     u.setFeedURL({
       provider: 'generic',
