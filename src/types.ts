@@ -374,6 +374,17 @@ export interface UpdateState {
   /** 'stable' = kurulu uygulama (gerçek güncelleme); 'dev' = kaynaktan çalışan sürüm (yalnız yayınla karşılaştırır). */
   channel: 'stable' | 'dev';
   releaseUrl: string;
+  /** Bulunan sürüm kurulu sürümden ESKİ (sürüm seçiciyle geri dönüş). */
+  downgrade: boolean;
+}
+
+/** Sürüm seçicide listelenen yayın (yalnız numara, tarih, adres; notlar ayrı alınır). */
+export interface SelectableVersion {
+  version: string;
+  prerelease: boolean;
+  date: string;
+  url: string;
+  current: boolean;
 }
 
 export interface ReleaseInfo {
@@ -570,6 +581,8 @@ export interface ElectronBridge {
     download: () => Promise<UpdateState>;
     install: () => Promise<{ success: boolean }>;
     releases: () => Promise<{ success: boolean; error?: string; releases: ReleaseInfo[] }>;
+    versions: (opts?: { beta?: boolean }) => Promise<{ success: boolean; supported: boolean; error?: string; current: string; versions: SelectableVersion[] }>;
+    switchTo: (opts: { version: string }) => Promise<UpdateState>;
     runtimeLatest: () => Promise<{ success: boolean; supported: boolean; error?: string; electron?: string; chrome?: string; node?: string }>;
     onState: (callback: (s: UpdateState) => void) => () => void;
   };

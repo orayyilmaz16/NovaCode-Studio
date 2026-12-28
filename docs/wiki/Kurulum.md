@@ -14,7 +14,7 @@ Paketlerin hiçbiri imzalı değildir.
 - **macOS:** ilk açılışta "yine de aç" onayı ister. İmzasız macOS'ta otomatik güncelleme yoktur; yeni sürümü elle indirirsin.
 
 ## Güncelleme
-Güncellemeler GitHub Releases üzerinden gelir. Açılışta denetim açık, otomatik indirme kapalıdır; "İndir ve güncelle"ye basınca sihirbaz açılmadan arka planda kurulur ve editör yeni sürümle yeniden açılır (kaydedilmemiş değişiklikler taslak olarak geri gelir). Güncellemeden sonraki ilk açılışta durum çubuğunda sessiz bir "Yenilikler" rozeti çıkar (pencere zorla açılmaz; Yardım → Yenilikler ile de açılır); Ayarlar → Hakkında'dan kapatılabilir. Aynı yerden Kararlı ya da Beta güncelleme kanalını seçersin.
+Güncellemeler GitHub Releases üzerinden gelir. Açılışta denetim açık, otomatik indirme kapalıdır; "İndir ve güncelle"ye basınca sihirbaz açılmadan arka planda kurulur ve editör yeni sürümle yeniden açılır (kaydedilmemiş değişiklikler taslak olarak geri gelir). Güncellemeden sonraki ilk açılışta durum çubuğunda sessiz bir "Yenilikler" rozeti çıkar (pencere zorla açılmaz; Yardım → Yenilikler ile de açılır); Ayarlar → Hakkında'dan kapatılabilir. Aynı yerden Kararlı ya da Beta güncelleme kanalını seçersin. Güncelleme penceresindeki **Sürümler** sekmesinden istediğin bir sürüme geçebilir, eski bir sürüme de dönebilirsin (Beta kanalında ön sürümler de listelenir); dosyaların ve ayarların silinmez, ama eski sürüm yeni ayarları tanımayabilir.
 
 ## Kaynaktan çalıştırma
 ```bash

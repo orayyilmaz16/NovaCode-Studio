@@ -617,6 +617,36 @@ export const UI_TEXT = {
   updNoNotes: {
     tr: "Bu sürüm için not yok.", en: "No notes for this release.", de: "Keine Hinweise für diese Version.", ru: "Для этого выпуска нет примечаний.", ar: "لا توجد ملاحظات لهذا الإصدار.", es: "No hay notas para esta versión.", fr: "Aucune note pour cette version.", az: "Bu buraxılış üçün qeyd yoxdur.",
   },
+  updTabVersions: {
+    tr: "Sürümler", en: "Versions", de: "Versionen", ru: "Версии", ar: "الإصدارات", es: "Versiones", fr: "Versions", az: "Versiyalar",
+  },
+  updVersionsHint: {
+    tr: "Kurulu sürüm dışında istediğin bir sürüme geçebilirsin; eski sürüme de dönebilirsin. Beta kanalındaysan ön sürümler de listelenir. Dosyaların ve ayarların silinmez.", en: "You can switch to any version, including older ones. On the Beta channel, pre-releases are listed too. Your files and settings are not deleted.", de: "Du kannst zu jeder Version wechseln, auch zu älteren. Im Beta-Kanal werden auch Vorabversionen angezeigt. Deine Dateien und Einstellungen werden nicht gelöscht.", ru: "Ты можешь перейти на любую версию, в том числе на более старую. В бета-канале показаны и предварительные версии. Твои файлы и настройки не удаляются.", ar: "يمكنك الانتقال إلى أي إصدار، بما في ذلك الأقدم. في قناة بيتا تظهر الإصدارات التجريبية أيضًا. لا تُحذف ملفاتك ولا إعداداتك.", es: "Puedes cambiar a cualquier versión, también a una anterior. En el canal Beta se listan además las versiones preliminares. Tus archivos y ajustes no se borran.", fr: "Tu peux passer à n’importe quelle version, y compris plus ancienne. Sur le canal Bêta, les préversions sont aussi listées. Tes fichiers et réglages ne sont pas supprimés.", az: "İstədiyin versiyaya, o cümlədən köhnəsinə keçə bilərsən. Beta kanalında ilkin versiyalar da göstərilir. Faylların və ayarların silinmir.",
+  },
+  updSwitchTo: {
+    tr: "Bu sürüme geç", en: "Switch to this version", de: "Zu dieser Version wechseln", ru: "Перейти на эту версию", ar: "الانتقال إلى هذا الإصدار", es: "Cambiar a esta versión", fr: "Passer à cette version", az: "Bu versiyaya keç",
+  },
+  updRollbackTo: {
+    tr: "Bu sürüme geri dön", en: "Go back to this version", de: "Zu dieser Version zurückkehren", ru: "Вернуться к этой версии", ar: "العودة إلى هذا الإصدار", es: "Volver a esta versión", fr: "Revenir à cette version", az: "Bu versiyaya geri qayıt",
+  },
+  updBetaTag: {
+    tr: "Beta", en: "Beta", de: "Beta", ru: "Бета", ar: "بيتا", es: "Beta", fr: "Bêta", az: "Beta",
+  },
+  updDowngradeAvail: {
+    tr: "Eski sürüme dönülecek: v{v}", en: "Rolling back to an older version: v{v}", de: "Rückkehr zu einer älteren Version: v{v}", ru: "Возврат к старой версии: v{v}", ar: "العودة إلى إصدار أقدم: v{v}", es: "Se volverá a una versión anterior: v{v}", fr: "Retour à une version plus ancienne : v{v}", az: "Köhnə versiyaya qayıdılacaq: v{v}",
+  },
+  updDowngradeDownload: {
+    tr: "İndir ve geri dön", en: "Download and roll back", de: "Herunterladen und zurückwechseln", ru: "Скачать и вернуться", ar: "تنزيل والعودة", es: "Descargar y volver", fr: "Télécharger et revenir", az: "Yüklə və geri qayıt",
+  },
+  updDowngradeNote: {
+    tr: "Eski sürüme dönüyorsun. Dosyaların ve ayarların silinmez; ama eski sürüm yeni sürümde eklenen ayarları tanımayabilir.", en: "You are going back to an older version. Your files and settings are not deleted, but the older version may not recognise settings added in newer ones.", de: "Du kehrst zu einer älteren Version zurück. Deine Dateien und Einstellungen bleiben erhalten, aber die ältere Version kennt neuere Einstellungen eventuell nicht.", ru: "Ты возвращаешься к старой версии. Файлы и настройки не удаляются, но старая версия может не распознать настройки, добавленные в новых.", ar: "ستعود إلى إصدار أقدم. لن تُحذف ملفاتك ولا إعداداتك، لكن قد لا يتعرّف الإصدار الأقدم على الإعدادات المضافة في الإصدارات الأحدث.", es: "Vas a volver a una versión anterior. Tus archivos y ajustes no se borran, pero la versión anterior puede no reconocer los ajustes añadidos en las nuevas.", fr: "Tu reviens à une version plus ancienne. Tes fichiers et réglages ne sont pas supprimés, mais l’ancienne version peut ne pas reconnaître les réglages ajoutés depuis.", az: "Köhnə versiyaya qayıdırsan. Faylların və ayarların silinmir, amma köhnə versiya yenilərdə əlavə olunan ayarları tanımaya bilər.",
+  },
+  updVersionsFailed: {
+    tr: "Sürüm listesi alınamadı. İnternet bağlantını kontrol et.", en: "Could not load the version list. Check your internet connection.", de: "Versionsliste konnte nicht geladen werden. Prüfe deine Internetverbindung.", ru: "Не удалось загрузить список версий. Проверь интернет.", ar: "تعذّر تحميل قائمة الإصدارات. تحقق من الاتصال.", es: "No se pudo cargar la lista de versiones. Revisa tu conexión.", fr: "Impossible de charger la liste des versions. Vérifie ta connexion.", az: "Versiya siyahısı yüklənmədi. Bağlantını yoxla.",
+  },
+  updNoVersions: {
+    tr: "Listelenecek sürüm yok.", en: "No versions to list.", de: "Keine Versionen zum Anzeigen.", ru: "Нет версий для отображения.", ar: "لا توجد إصدارات للعرض.", es: "No hay versiones que mostrar.", fr: "Aucune version à afficher.", az: "Göstəriləcək versiya yoxdur.",
+  },
   updReleasesFailed: {
     tr: "Sürüm notları alınamadı. İnternet bağlantını kontrol et.", en: "Could not load release notes. Check your internet connection.", de: "Versionshinweise konnten nicht geladen werden. Prüfe deine Internetverbindung.", ru: "Не удалось загрузить примечания. Проверь интернет.", ar: "تعذّر تحميل ملاحظات الإصدار. تحقق من الاتصال.", es: "No se pudieron cargar las notas. Revisa tu conexión.", fr: "Impossible de charger les notes de version. Vérifie ta connexion.", az: "Buraxılış qeydləri yüklənmədi. Bağlantını yoxla.",
   },

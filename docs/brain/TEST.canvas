@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **336** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **22**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **336** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **23**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -513,7 +513,7 @@
 		{
 			"id": "t-updates",
 			"type": "text",
-			"text": "## updates (4 test)\n\n[[updates]]\n\n`try-actions` · `update` · `whats-new` · `product-support`",
+			"text": "## updates (5 test)\n\n[[updates]]\n\n`try-actions` · `update` · `update-channel` · `whats-new` · `product-support`",
 			"x": 1560,
 			"y": 2568,
 			"width": 440,

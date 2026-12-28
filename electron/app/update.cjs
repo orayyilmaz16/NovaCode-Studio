@@ -7,6 +7,10 @@
 //   (test için NOVA_UPDATE_FEED=<url> ile yerel/generic besleme verilebilir).
 // - Gizlilik/KVKK: denetim github.com'a gider (IP, uygulama sürümü, platform; kişisel veri yok). Yalnız kullanıcı isteğiyle
 //   veya "açılışta denetle" ayarı açıksa yapılır. İndirme kullanıcı onayıyla başlar (otomatik indirme ayarı varsayılan kapalı).
+// - Sürüm seçimi (geri sürüm dahil): `update:versions` GitHub'daki sürümleri listeler, `update:switch` seçilen sürümün KENDİ Release klasörünü
+//   (…/releases/download/vX.Y.Z/latest.yml | beta.yml) generic kaynak yapıp `allowDowngrade` açar; sonrası normal akış (indir → kur).
+//   Sürüm numarası katı biçimle (X.Y.Z veya X.Y.Z-beta.N) doğrulanır, adres yalnız sabit OWNER/REPO'dan kurulur (rastgele adres yok).
+//   Normal denetim (`update:check`) kaynağı tekrar GitHub sağlayıcısına alır ve geri sürümü kapatır.
 // - Sürüm notları GitHub API'den MARKDOWN olarak alınır (HTML basılmaz); arayüz güvenli biçimde çizer.
 const { app, ipcMain, net, shell } = require('electron');
 const { safeHttpsUrl } = require('../security/external-url.cjs');
@@ -20,7 +24,17 @@ const FEED = !app.isPackaged ? process.env.NOVA_UPDATE_FEED || '' : '';
 let updater = null;
 // Kanal: 'stable' = setup (.exe) ile kurulu uygulama → denetle/indir/kur; 'dev' = kaynaktan çalışan geliştirme sürümü → hiç denetleme yapmaz.
 const channel = () => (app.isPackaged || FEED ? 'stable' : 'dev');
-let state = { status: 'idle', current: app.getVersion(), latest: '', notes: '', percent: 0, transferred: 0, total: 0, speed: 0, error: '', checkedAt: 0, supported: false, channel: 'dev', releaseUrl: '' };
+let state = { status: 'idle', current: app.getVersion(), latest: '', notes: '', percent: 0, transferred: 0, total: 0, speed: 0, error: '', checkedAt: 0, supported: false, channel: 'dev', releaseUrl: '', downgrade: false };
+
+const VER_RE = /^(\d+)\.(\d+)\.(\d+)(?:-beta\.(\d+))?$/;
+// Sürüm karşılaştırma: aynı X.Y.Z'de beta < kararlı. -1 | 0 | 1; geçersiz biçim → 0.
+function cmpVer(a, b) {
+  const x = VER_RE.exec(String(a)), y = VER_RE.exec(String(b));
+  if (!x || !y) return 0;
+  for (let i = 1; i <= 3; i++) { const d = Number(x[i]) - Number(y[i]); if (d) return d < 0 ? -1 : 1; }
+  const bx = x[4] === undefined ? Infinity : Number(x[4]), by = y[4] === undefined ? Infinity : Number(y[4]);
+  return bx === by ? 0 : bx < by ? -1 : 1;
+}
 
 const supported = () => app.isPackaged || !!FEED;
 
@@ -89,12 +103,12 @@ function register({ getWindow, timing }) {
     u.on('checking-for-update', () => setState({ status: 'checking', error: '' }, send));
     u.on('update-available', async (info) => {
       if (state.status === 'ready' || state.status === 'downloading') return;
-      setState({ status: 'available', latest: info.version, notes: '', percent: 0, checkedAt: Date.now() }, send);
+      setState({ status: 'available', latest: info.version, notes: '', percent: 0, checkedAt: Date.now(), downgrade: cmpVer(info.version, app.getVersion()) < 0 }, send);
       const notes = await notesFor(info.version);
       if (state.latest === info.version) setState({ notes }, send);
       if (global.__novaAutoDownload) void u.downloadUpdate().catch(() => undefined);
     });
-    u.on('update-not-available', (info) => setState({ status: 'none', latest: info.version, checkedAt: Date.now() }, send));
+    u.on('update-not-available', (info) => setState({ status: 'none', latest: info.version, checkedAt: Date.now(), downgrade: false }, send));
     u.on('download-progress', (p) => setState({ status: 'downloading', percent: Math.round(p.percent || 0), transferred: p.transferred || 0, total: p.total || 0, speed: p.bytesPerSecond || 0 }, send));
     u.on('update-downloaded', () => {
       setState({ status: 'ready', percent: 100 }, send);
@@ -115,9 +129,55 @@ function register({ getWindow, timing }) {
     global.__novaAutoDownload = !!(opts && opts.autoDownload);
     // İndirilmiş (hazır) veya indirilen güncelleme varken yeniden denetleme: durumu bozmaz
     if (['checking', 'downloading', 'ready', 'installing'].includes(state.status)) return state;
-    // Kanal: beta = ön sürümler (GitHub "pre-release") de aday olur; varsayılan kararlı. Geri sürüme (downgrade) hiçbir kanalda geçilmez.
+    restoreFeed(bind());
+    // Kanal: beta = ön sürümler (GitHub "pre-release") de aday olur; varsayılan kararlı. Normal denetim geri sürüme geçmez; geri/belirli sürüm yalnız sürüm seçiciyle (update:switch).
     bind().allowPrerelease = !!(opts && opts.beta === true);
     try { await bind().checkForUpdates(); } catch (e) { setState({ status: 'error', error: errCode(e) }, send); }
+    return state;
+  });
+
+  // Seçilen sürümden önce kaynak GitHub sağlayıcısındaysa dokunma; sürüm seçimi kaynağı sabitlediyse geri al.
+  function restoreFeed(u) {
+    if (!u.__novaPinned) return;
+    u.__novaPinned = false;
+    u.allowDowngrade = false;
+    u.setFeedURL(FEED ? { provider: 'generic', url: FEED } : { provider: 'github', owner: OWNER, repo: REPO });
+  }
+
+  // Sürüm seçici: kararlı sürümler her zaman, ön sürümler yalnız beta kanalında listelenir. Yalnız sürüm numarası/tarih/adres döner.
+  ipcMain.handle('update:versions', async (_e, opts) => {
+    if (!supported()) return { success: false, supported: false, error: 'unsupported', current: app.getVersion(), versions: [] };
+    try {
+      const beta = !!(opts && opts.beta === true);
+      const list = await fetchJson(`${API}/releases?per_page=40`);
+      const current = app.getVersion();
+      const versions = (Array.isArray(list) ? list : []).filter((r) => r && !r.draft)
+        .map((r) => ({ version: String(r.tag_name || '').replace(/^v/, ''), prerelease: !!r.prerelease, date: String(r.published_at || ''), url: String(r.html_url || '') }))
+        .filter((v) => VER_RE.test(v.version) && (beta || !v.prerelease))
+        .map((v) => ({ ...v, current: v.version === current }));
+      return { success: true, supported: true, current, versions };
+    } catch (e) {
+      return { success: false, supported: true, error: errCode(e), current: app.getVersion(), versions: [] };
+    }
+  });
+
+  // Seçilen sürüme geç (yeni ya da eski): kaynağı o sürümün Release klasörüne sabitler, geri sürüme izin verir, denetler.
+  // Sonuç normal 'available' durumudur (downgrade bayrağıyla); indirme/kurulum mevcut akışla (indir → sessiz kur → yeniden aç).
+  ipcMain.handle('update:switch', async (_e, opts) => {
+    if (!supported()) return state;
+    const version = String((opts && opts.version) || '');
+    if (!VER_RE.test(version)) { setState({ status: 'error', error: 'failed' }, send); return state; }
+    if (['checking', 'downloading', 'ready', 'installing'].includes(state.status)) return state;
+    global.__novaAutoDownload = false;
+    const u = bind();
+    u.__novaPinned = true;
+    u.allowDowngrade = true;
+    u.setFeedURL({
+      provider: 'generic',
+      url: FEED ? `${FEED.replace(/\/$/, '')}/v${version}` : `https://github.com/${OWNER}/${REPO}/releases/download/v${version}`,
+      channel: /-beta\./.test(version) ? 'beta' : 'latest'
+    });
+    try { await u.checkForUpdates(); } catch (e) { setState({ status: 'error', error: errCode(e) }, send); }
     return state;
   });
 
@@ -199,4 +259,4 @@ function register({ getWindow, timing }) {
   });
 }
 
-module.exports = { register };
+module.exports = { register, cmpVer };

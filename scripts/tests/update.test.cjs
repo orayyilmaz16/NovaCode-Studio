@@ -284,6 +284,63 @@ const section = (t) => console.log(`\n# ${t}`);
   up.last.emit('update-available', { version: '2.0.0' });
   ok(await waitFor(() => up.download === 1), 'autoDownload açıkken bulunan güncelleme kendiliğinden indirilir');
 
+  // ---------------------------------------------------------------- sürüm seçici (geri/belirli sürüme geçiş)
+  section('sürüm seçici: karşılaştırma ve liste');
+  const { cmpVer } = require(MOD);
+  ok(cmpVer('1.9.0', '1.10.0') === -1 && cmpVer('1.43.1', '1.43.1') === 0 && cmpVer('2.0.0', '1.99.9') === 1, 'sürüm karşılaştırma sayısal (1.9.0 < 1.10.0)');
+  ok(cmpVer('1.43.2-beta.1', '1.43.1') === 1 && cmpVer('1.43.2-beta.1', '1.43.2') === -1 && cmpVer('1.43.2-beta.2', '1.43.2-beta.10') === -1, 'beta, kendi kararlısından küçük; beta numaraları sayısal');
+  load(undefined);
+  const vDev = await handlers['update:versions']({}, { beta: true });
+  ok(vDev.success === false && vDev.supported === false && vDev.versions.length === 0, 'geliştirme kanalında sürüm listesi boş ve ağ isteği yok');
+  load(FEED);
+  const mk = (tag, pre, draft) => ({ tag_name: tag, prerelease: !!pre, draft: !!draft, published_at: '2026-12-01T00:00:00Z', html_url: `https://github.com/orayyilmaz16/NovaCode-Studio/releases/tag/${tag}` });
+  netRoute = (u) => (u === `${API}/releases?per_page=40` ? res(200, [mk('v1.11.0'), mk('v1.11.1-beta.1', true), mk('v1.10.1'), mk('v1.12.0', false, true), mk('nightly'), mk('v1.9.0')]) : (() => { throw new Error('beklenmeyen istek: ' + u); })());
+  const vStable = await handlers['update:versions']({}, { beta: false });
+  ok(vStable.success === true && vStable.versions.map((v) => v.version).join() === '1.11.0,1.10.1,1.9.0', 'kararlı kanalda ön sürüm, taslak ve geçersiz etiket listelenmez');
+  const vBeta = await handlers['update:versions']({}, { beta: true });
+  ok(vBeta.versions.map((v) => v.version).join() === '1.11.0,1.11.1-beta.1,1.10.1,1.9.0' && vBeta.versions[1].prerelease === true, 'beta kanalında ön sürümler de listelenir');
+  ok(vBeta.versions.filter((v) => v.current).map((v) => v.version).join() === '1.10.1' && vBeta.current === '1.10.1', 'kurulu sürüm current işaretlidir');
+  netRoute = () => { throw new Error('net::ERR_INTERNET_DISCONNECTED'); };
+  const vNet = await handlers['update:versions']({}, { beta: true });
+  ok(vNet.success === false && vNet.error === 'network' && vNet.versions.length === 0, 'liste alınamazsa network hatası bildirilir');
+
+  section('sürüm seçici: seçilen sürüme geçiş');
+  load(FEED);
+  netRoute = (u) => (/\/releases\/tags\/v/.test(u) ? res(200, { body: 'not' }) : (() => { throw new Error('beklenmeyen istek: ' + u); })());
+  for (const bad of ['', 'abc', '1.2', '1.2.3-rc.1', '1.2.3/../../evil', 'v1.2.3', '1.2.3-beta.1; calc', 5, null, undefined]) {
+    const r = await handlers['update:switch']({}, { version: bad });
+    ok(r.status === 'error' && r.error === 'failed', `geçersiz sürüm reddedilir: ${JSON.stringify(bad)}`);
+  }
+  ok(up.check === 0 && up.feeds.length === 0, 'geçersiz sürümde kaynak değişmez, denetim başlamaz');
+  const s1 = await handlers['update:switch']({}, { version: '1.9.0' });
+  const f1 = up.feeds[up.feeds.length - 1];
+  ok(f1.provider === 'generic' && f1.url === `${FEED}/v1.9.0` && f1.channel === 'latest', 'kararlı sürüm: kaynak o sürümün klasörü, kanal latest');
+  ok(up.last.allowDowngrade === true && up.check === 1 && s1.status === 'checking', 'geri sürüme izin açılır ve denetim başlar');
+  const chk0 = up.check;
+  await handlers['update:switch']({}, { version: '1.8.0' });
+  ok(up.check === chk0, 'denetim sürerken ikinci geçiş isteği yok sayılır');
+  up.last.emit('update-available', { version: '1.9.0' });
+  ok(lastState().status === 'available' && lastState().downgrade === true, 'eski sürüm bulununca downgrade bayrağı true');
+  up.last.emit('update-not-available', { version: '1.9.0' });
+  await handlers['update:switch']({}, { version: '1.10.0-beta.2' });
+  ok(up.feeds[up.feeds.length - 1].channel === 'beta', 'beta sürüm: kanal beta (beta.yml)');
+  up.last.emit('update-available', { version: '1.10.0-beta.2' });
+  ok(lastState().downgrade === true, '1.10.0-beta.2, kurulu 1.10.1\'den eski sayılır (downgrade)');
+  up.last.emit('update-not-available', { version: '1.10.0-beta.2' });
+  await handlers['update:switch']({}, { version: '1.11.0' });
+  up.last.emit('update-available', { version: '1.11.0' });
+  ok(lastState().status === 'available' && lastState().downgrade === false, 'yeni sürüm seçilirse downgrade false');
+  up.last.emit('update-not-available', { version: '1.11.0' });
+  const feedsBefore = up.feeds.length;
+  await handlers['update:check']({}, {});
+  const fr = up.feeds[up.feeds.length - 1];
+  ok(up.feeds.length === feedsBefore + 1 && fr.provider === 'generic' && fr.url === FEED && up.last.allowDowngrade === false,
+    'normal denetim kaynağı eski haline alır ve geri sürümü kapatır');
+  const feedsAfter = up.feeds.length;
+  up.last.emit('update-not-available', { version: '1.10.1' });
+  await handlers['update:check']({}, {});
+  ok(up.feeds.length === feedsAfter, 'sabitleme yokken denetim kaynağa dokunmaz');
+
   // Bütün denetimler bittikten sonra modül kancasını bırak.
   Module._load = origLoad;
   delete process.env.NOVA_UPDATE_FEED;

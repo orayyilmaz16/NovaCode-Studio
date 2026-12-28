@@ -126,5 +126,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 1197, `src/components/SettingsPage.tsx` 1186, `src/i18n/uiTextAi.ts` 1182, `src/components/FileTree.tsx` 1154, `src/i18n/uiTextTheme.ts` 1151, `src/types.ts` 1132
+- En büyük kaynak dosyalar: `src/App.tsx` 1197, `src/components/SettingsPage.tsx` 1186, `src/i18n/uiTextAi.ts` 1182, `src/components/FileTree.tsx` 1154, `src/i18n/uiTextTheme.ts` 1151, `src/types.ts` 1145
 - Üretim paketi (dist varsa): toplam JS 11440 KB; en büyük: xterm-BXnN4agy.js 322 KB, babel-CzenBvJ4.js 312 KB, babel-BChUdTLU.js 311 KB, index-6n5uomQN.js 304 KB

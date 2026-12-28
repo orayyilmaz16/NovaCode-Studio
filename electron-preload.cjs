@@ -213,6 +213,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     download: () => ipcRenderer.invoke('update:download'),
     install: () => ipcRenderer.invoke('update:install'),
     releases: () => ipcRenderer.invoke('update:releases'),
+    versions: (opts) => ipcRenderer.invoke('update:versions', opts),
+    switchTo: (opts) => ipcRenderer.invoke('update:switch', opts),
     runtimeLatest: () => ipcRenderer.invoke('update:runtime-latest'),
     onState: (callback) => {
       const listener = (_event, data) => callback(data);
