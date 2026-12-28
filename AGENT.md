@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 28.12.2026: Beta.2 gerçek makine bulguları düzeltildi: GitHub çoklu aralık 501 (fark indirme çöküyordu), eski blockmap önbelleği, betada Yenilikler. Açık: düzeltme yeni bir betayla (beta.3) kullanıcıda doğrulanacak; indirme hızı gerçek ağda ölçülmedi. <!-- alan: updates -->
 - 28.12.2026: Güncelleme ekranı ve sürüm seçici yalıtılmış gerçek Electron'da denendi (hata bulundu ve düzeltildi). Açık: paketli uygulamayla gerçek NSIS kurulumu ve kurulum aralığı penceresinin gerçek kurulumda davranışı kullanıcının beta güncellemesiyle denenecek; Linux/macOS elle denenmedi. <!-- alan: updates -->
 - 28.12.2026: Kurulum aralığı penceresi (ayrı yardımcı süreç) eklendi; Windows gerçek makinede denendi, Linux sahte zenity ile. Açık: paketli uygulamayla gerçek NSIS kurulumunda ve gerçek Linux/macOS'ta denenmedi (yeni beta ile denenmeli, onay ister). <!-- alan: updates -->
 - 28.12.2026: Tam pencere güncelleme ekranı eklendi (indirme/hazırlık). Açık: editör kapanıp yeniden açılana kadarki kurulum aralığı hâlâ pencere göstermiyor (ayrı yardımcı pencere kararı bekliyor); ekran görsel olarak gerçek güncellemede denenmedi. <!-- alan: updates -->
@@ -164,5 +165,4 @@ Kurallar:
 - 28.12.2026: v1.43.1-beta.1 ön sürümü çıktı (28.12.2026; beta/ssh-duzeltmeleri dalı, main'e birleştirilmez; Release ön sürüm, latest hâlâ v1.43.0). Açık: Beta kanalından güncellemenin gerçek istemcide (Ayarlar → Güncelle) denenmesi; kararlı kanalın betayı görmediğinin doğrulanması; deneme bitince beta dalı silinir. <!-- alan: versioning -->
 - 27.12.2026: GitHub Device Flow girişi gerçek hesapla denendi, sorun bildirilmedi. Açık: beta/kararlı güncelleme kanalı gerçek istemcide denenmedi (beta ön sürümü onay ister). <!-- alan: git-github -->
 - 27.12.2026: Gerçek makine denemesi tamamlandı (ajan, parola, kopma/yeniden bağlanma sorunsuz; kullanıcı bildirimi). Açık: anahtar dosyası yöntemi gerçek makinede denenmedi. <!-- alan: remote-ssh -->
-- 27.12.2026: SFTP kapalıyken ayrı 8 dilli hata (sftp-unavailable). Açık: parola yöntemi ve bağlantı kopması sonuçları kullanıcıdan teyit bekliyor. <!-- alan: remote-ssh -->
 <!-- durum:end -->

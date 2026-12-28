@@ -149,7 +149,7 @@ function register({ getWindow, timing, helper }) {
       setState({ status: 'available', latest: info.version, notes: '', percent: 0, checkedAt: Date.now(), downgrade: cmpVer(info.version, app.getVersion()) < 0 }, send);
       const notes = await notesFor(info.version);
       if (state.latest === info.version) setState({ notes }, send);
-      if (global.__novaAutoDownload) void u.downloadUpdate().catch(() => undefined);
+      if (global.__novaAutoDownload) void dropStaleBlockmap(u).then(() => u.downloadUpdate()).catch(() => undefined);
     });
     u.on('update-not-available', (info) => setState({ status: 'none', latest: info.version, checkedAt: Date.now(), downgrade: false, foreground: false }, send));
     u.on('download-progress', (p) => setState({ status: 'downloading', percent: Math.round(p.percent || 0), transferred: p.transferred || 0, total: p.total || 0, speed: p.bytesPerSecond || 0 }, send));
@@ -179,6 +179,20 @@ function register({ getWindow, timing, helper }) {
     try { await bind().checkForUpdates(); } catch (e) { setState({ status: 'error', error: errCode(e) }, send); }
     return state;
   });
+
+  // GitHub dosya sunucusu çoklu aralık isteğine 501 döner; "generic" sağlayıcı bunu varsayılan ister ve fark indirme çöküp tam pakete düşer
+  // (gerçek denemede: geri dönüşte 34 MB yerine 153 MB). Seçili sürüm GitHub adresindeyse tek aralığa zorla.
+  function singleRange(u) {
+    try { Promise.resolve(u.clientPromise).then((p) => { if (p && p.runtimeOptions) p.runtimeOptions = { ...p.runtimeOptions, isUseMultipleRangeRequest: false }; }).catch(() => undefined); } catch { /* sürüm eski */ }
+  }
+  // Fark indirmenin "eski" blockmap'i önbellekten okunur; indirilip kurulmamış bir sürümden kalan blockmap kurulu installer.exe ile uyuşmaz ve
+  // fark indirme sağlama hatasıyla tam pakete düşer. Önbelleği silince eski blockmap kurulu sürümün yayınından (küçük dosya) alınır.
+  async function dropStaleBlockmap(u) {
+    try {
+      const h = await u.getOrCreateDownloadHelper();
+      if (h && h.cacheDir) fs.rmSync(path.join(h.cacheDir, 'current.blockmap'), { force: true });
+    } catch { /* önbellek yok ya da güncelleyici sürümü farklı: tam indirme yedeği zaten var */ }
+  }
 
   // Seçilen sürümden önce kaynak GitHub sağlayıcısındaysa dokunma; sürüm seçimi kaynağı sabitlediyse geri al.
   function restoreFeed(u) {
@@ -222,6 +236,7 @@ function register({ getWindow, timing, helper }) {
       url: FEED ? `${FEED.replace(/\/$/, '')}/v${version}` : `https://github.com/${OWNER}/${REPO}/releases/download/v${version}`,
       channel: /-beta\./.test(version) ? 'beta' : 'latest'
     });
+    if (!FEED) singleRange(u);
     try { await u.checkForUpdates(); } catch (e) { setState({ status: 'error', error: errCode(e) }, send); }
     return state;
   });
@@ -231,7 +246,7 @@ function register({ getWindow, timing, helper }) {
     if (!supported() || state.status !== 'available') return state;
     installAfterDownload = true; // indirme bitince kendiliğinden kur ve yeniden aç
     // foreground: kullanıcı kendisi başlattı → arayüz tam pencere güncelleme ekranı gösterir (arka plan indirmesinde göstermez)
-    try { setState({ status: 'downloading', percent: 0, foreground: true }, send); await bind().downloadUpdate(); } catch (e) { installAfterDownload = false; console.warn('İndirme hatası:', e && e.message); setState({ status: 'error', error: errCode(e), foreground: false }, send); }
+    try { setState({ status: 'downloading', percent: 0, foreground: true }, send); await dropStaleBlockmap(bind()); await bind().downloadUpdate(); } catch (e) { installAfterDownload = false; console.warn('İndirme hatası:', e && e.message); setState({ status: 'error', error: errCode(e), foreground: false }, send); }
     return state;
   });
 

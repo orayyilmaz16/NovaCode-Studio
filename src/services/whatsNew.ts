@@ -15,13 +15,21 @@ export function parseVersion(v: string): [number, number, number] | null {
   return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
 }
 
-/** a > b ise 1, a < b ise -1, eşitse 0; ayrıştırılamazsa 0. */
+/** Ön sürüm sırası: 1.2.3-beta.N → N; kararlı sürüm her betadan yenidir (Infinity). */
+function preRank(v: string): number {
+  const m = /^v?\d+\.\d+\.\d+-beta\.(\d+)/.exec(String(v).trim());
+  return m ? Number(m[1]) : Infinity;
+}
+
+/** a > b ise 1, a < b ise -1, eşitse 0; ayrıştırılamazsa 0. Aynı X.Y.Z'de beta, kararlıdan eskidir (1.43.3-beta.2 < 1.43.3). */
 export function compareVersions(a: string, b: string): number {
   const x = parseVersion(a);
   const y = parseVersion(b);
   if (!x || !y) return 0;
   for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i] ? 1 : -1;
-  return 0;
+  const pa = preRank(a);
+  const pb = preRank(b);
+  return pa === pb ? 0 : pa > pb ? 1 : -1;
 }
 
 export type StoreLike = Pick<Storage, 'getItem' | 'setItem'>;
@@ -68,7 +76,7 @@ export interface WhatsNewEntry { version: string; date: string; body: string }
 export async function loadNotes(from: string, to: string, lang: string, files: Record<string, Loader> = FILES): Promise<WhatsNewEntry[]> {
   const found: { version: string; load: Loader }[] = [];
   for (const [p, load] of Object.entries(files)) {
-    const m = /v(\d+\.\d+\.\d+)\.md$/.exec(p);
+    const m = /v(\d+\.\d+\.\d+(?:-beta\.\d+)?)\.md$/.exec(p);
     if (!m) continue;
     if (compareVersions(m[1], from) > 0 && compareVersions(m[1], to) <= 0) found.push({ version: m[1], load });
   }

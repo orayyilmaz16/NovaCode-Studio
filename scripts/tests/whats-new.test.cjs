@@ -22,6 +22,18 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     ok(W.decide('1.19.8', '1.19.7') === 'same', 'sürüm geri gitti: gösterme');
     ok(W.decide('1.19.7', '') === 'same' && W.decide('1.19.7', 'dev') === 'same', 'geçersiz güncel sürüm: gösterme');
     ok(W.compareVersions('1.10.0', '1.9.0') === 1 && W.compareVersions('1.2.3', '1.2.3') === 0, 'sürüm karşılaştırma sayısal (1.10 > 1.9)');
+    // beta sürümleri (gerçek denemede: beta'da güncelleme sonrası Yenilikler hiç çıkmıyordu)
+    ok(W.decide('1.43.2', '1.43.3-beta.1') === 'show' && W.decide('1.43.3-beta.1', '1.43.3-beta.2') === 'show', 'betaya ve betadan betaya geçiş gösterilir');
+    ok(W.decide('1.43.3-beta.2', '1.43.3-beta.1') === 'same' && W.decide('1.43.3-beta.2', '1.43.3-beta.2') === 'same', 'beta geri dönüş/aynı sürüm: gösterme');
+    ok(W.decide('1.43.3-beta.2', '1.43.3') === 'show' && W.decide('1.43.3', '1.43.3-beta.3') === 'same', 'beta -> kararlı gösterilir, kararlı -> eski beta gösterilmez');
+    {
+      const L = (v) => async () => `# NovaCode Studio v${v}\nPatch · 28.12.2026\n\n## Türkçe\n\nNot ${v}\n\n## English\n\nNote ${v}\n`;
+      const files = { '../../release-notes/v1.43.3-beta.1.md': L('1.43.3-beta.1'), '../../release-notes/v1.43.3-beta.2.md': L('1.43.3-beta.2'), '../../release-notes/v1.43.2.md': L('1.43.2'), '../../release-notes/v1.43.3.md': L('1.43.3') };
+      const a = await W.loadNotes('1.43.2', '1.43.3-beta.2', 'tr', files);
+      ok(a.map((e) => e.version).join() === '1.43.3-beta.2,1.43.3-beta.1', 'kararlıdan beta.2\'ye: iki beta notu gelir, kararlı 1.43.3 gelmez', JSON.stringify(a.map((e) => e.version)));
+      const b = await W.loadNotes('1.43.3-beta.1', '1.43.3-beta.2', 'tr', files);
+      ok(b.length === 1 && b[0].version === '1.43.3-beta.2', 'beta.1 -> beta.2: yalnız beta.2 notu');
+    }
     // depo
     const mem = new Map(); const store = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => { mem.set(k, String(v)); } };
     W.markSeen(store, '1.19.8'); ok(W.readSeen(store) === '1.19.8' && mem.size === 1 && mem.has(W.SEEN_KEY), 'tek anahtar: son görülen sürüm');
