@@ -3,11 +3,7 @@
 > Bu dosya `scripts/brain.mjs` tarafından koddan üretilir; **elle düzenleme**. Yenilemek için `npm run brain`. Bkz. [[BRAIN]].
 
 ## Sürümler
-<<<<<<< HEAD
-- Uygulama: **1.44.0-beta.1**
-=======
-- Uygulama: **1.44.0**
->>>>>>> origin/main
+- Uygulama: **1.44.1-beta.1**
 - Electron ^45.8.2 · React ^19.3.1 · Vite ^8.4.5 · TypeScript ~7.1.2 · Tailwind ^4.3.5
 - Monaco: `@monaco-editor/react` ^4.7.0, `monaco-editor` ^0.58.0
 - GitHub OAuth Client ID tanımlı: evet
