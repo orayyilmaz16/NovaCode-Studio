@@ -41,6 +41,7 @@ const prep = run('node', ['scripts/release.mjs', 'prepare', '--channel', 'beta',
 if (!prep.ok) { say(`beta çıkmaz: ${prep.out.split('\n').pop()}`); finish(2); }
 const m = /→ (v?\d+\.\d+\.\d+-beta\.\d+)/.exec(prep.out);
 const tag = m ? (m[1].startsWith('v') ? m[1] : `v${m[1]}`) : '';
+if (!tag && /taban belirlenemedi/.test(prep.out)) { say('beta çıkmaz: bekleyen (yayınlanmamış) madde yok; önce bir değişiklik + changelog parçası ekle'); finish(2); }
 if (!tag) { say(`sürüm okunamadı: ${prep.out}`); finish(1); }
 say(`hazırlandı: ${tag}`);
 if (DRY) { say('--dry-run: commit/push yapılmadı'); git('checkout', '-q', '--', '.'); run('git', ['clean', '-fdq', 'release-notes'], { allowFail: true }); finish(0); }
