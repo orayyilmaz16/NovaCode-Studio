@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261228-085721-guncelleme-ekrani-3b17|improve · Güncelleme ekranı]] → [[updates]] · [[motion]] · [[ui-design]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

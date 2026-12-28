@@ -15,6 +15,7 @@ import { HelpLayer } from './HelpLayer';
 import { EditorNavHost } from './EditorNavHost';
 import { sendTerminalWhenReady } from '../services/terminalBridge';
 import { UpdateDialog } from './UpdateDialog';
+import { UpdateScreen } from './UpdateScreen';
 import { LayoutMenu } from './LayoutMenu';
 import { PanelTop, Activity, PanelLeft, PanelRight, PanelBottom, Rows3, Sparkles, ArrowUp, Circle, StretchHorizontal, Maximize, Focus, AlignHorizontalSpaceAround } from 'lucide-react';
 import { recordHabit } from '../services/habits';
@@ -173,6 +174,7 @@ export function AppOverlays({ showSplash, recentLoaded, setShowSplash, showSetti
       )}
       {showRemote && <LazyPanel><RemoteDialog onClose={() => setShowRemote(false)} onOpened={applyWorkspace} /></LazyPanel>}
 
+      <UpdateScreen />
       {updateDlg && <UpdateDialog initialTab={updateDlg} autoDownload={updateAutoDownload} onClose={() => setUpdateDlg(null)} />}
 
       {layoutOpen && (

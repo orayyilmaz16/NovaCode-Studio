@@ -647,6 +647,36 @@ export const UI_TEXT = {
   updNoVersions: {
     tr: "Listelenecek sürüm yok.", en: "No versions to list.", de: "Keine Versionen zum Anzeigen.", ru: "Нет версий для отображения.", ar: "لا توجد إصدارات للعرض.", es: "No hay versiones que mostrar.", fr: "Aucune version à afficher.", az: "Göstəriləcək versiya yoxdur.",
   },
+  updScrTitle: {
+    tr: "Güncelleniyor", en: "Updating", de: "Wird aktualisiert", ru: "Обновление", ar: "جارٍ التحديث", es: "Actualizando", fr: "Mise à jour en cours", az: "Yenilənir",
+  },
+  updScrTitleBack: {
+    tr: "Eski sürüme dönülüyor", en: "Rolling back", de: "Rückkehr zur älteren Version", ru: "Возврат к старой версии", ar: "جارٍ العودة إلى إصدار أقدم", es: "Volviendo a la versión anterior", fr: "Retour à la version précédente", az: "Köhnə versiyaya qayıdılır",
+  },
+  updStepDownload: {
+    tr: "İndiriliyor", en: "Downloading", de: "Herunterladen", ru: "Скачивание", ar: "جارٍ التنزيل", es: "Descargando", fr: "Téléchargement", az: "Yüklənir",
+  },
+  updStepVerify: {
+    tr: "Doğrulanıyor", en: "Verifying", de: "Überprüfen", ru: "Проверка", ar: "جارٍ التحقق", es: "Verificando", fr: "Vérification", az: "Yoxlanılır",
+  },
+  updStepInstall: {
+    tr: "Kuruluyor, editör yeniden açılacak", en: "Installing, the editor will reopen", de: "Installation läuft, der Editor öffnet sich neu", ru: "Установка, редактор откроется снова", ar: "جارٍ التثبيت، سيُعاد فتح المحرر", es: "Instalando, el editor se reabrirá", fr: "Installation, l’éditeur va se rouvrir", az: "Quraşdırılır, redaktor yenidən açılacaq",
+  },
+  updPreparing: {
+    tr: "Hazırlanıyor…", en: "Preparing…", de: "Wird vorbereitet…", ru: "Подготовка…", ar: "جارٍ التحضير…", es: "Preparando…", fr: "Préparation…", az: "Hazırlanır…",
+  },
+  updEtaSec: {
+    tr: "kalan ~{n} sn", en: "~{n} s left", de: "noch ~{n} s", ru: "осталось ~{n} с", ar: "المتبقي ~{n} ث", es: "quedan ~{n} s", fr: "~{n} s restantes", az: "qalan ~{n} san",
+  },
+  updEtaMin: {
+    tr: "kalan ~{n} dk", en: "~{n} min left", de: "noch ~{n} Min.", ru: "осталось ~{n} мин", ar: "المتبقي ~{n} د", es: "quedan ~{n} min", fr: "~{n} min restantes", az: "qalan ~{n} dəq",
+  },
+  updScrNote: {
+    tr: "Editör kapanıp güncellenir ve kendiliğinden yeniden açılır. Kaydedilmemiş değişikliklerin taslak olarak geri gelir.", en: "The editor closes, updates and reopens by itself. Unsaved changes come back as drafts.", de: "Der Editor schließt sich, aktualisiert sich und öffnet sich von selbst wieder. Nicht gespeicherte Änderungen kommen als Entwürfe zurück.", ru: "Редактор закроется, обновится и откроется сам. Несохранённые изменения вернутся как черновики.", ar: "يُغلق المحرر ويتحدّث ثم يُعاد فتحه تلقائيًا. تعود التغييرات غير المحفوظة كمسودات.", es: "El editor se cierra, se actualiza y se reabre solo. Los cambios sin guardar vuelven como borradores.", fr: "L’éditeur se ferme, se met à jour et se rouvre tout seul. Les modifications non enregistrées reviennent en brouillons.", az: "Redaktor bağlanır, yenilənir və özü yenidən açılır. Saxlanmamış dəyişikliklər qaralama kimi geri qayıdır.",
+  },
+  updScrBackground: {
+    tr: "Arka planda sürdür", en: "Continue in background", de: "Im Hintergrund fortsetzen", ru: "Продолжить в фоне", ar: "المتابعة في الخلفية", es: "Continuar en segundo plano", fr: "Continuer en arrière-plan", az: "Arxa planda davam et",
+  },
   updReleasesFailed: {
     tr: "Sürüm notları alınamadı. İnternet bağlantını kontrol et.", en: "Could not load release notes. Check your internet connection.", de: "Versionshinweise konnten nicht geladen werden. Prüfe deine Internetverbindung.", ru: "Не удалось загрузить примечания. Проверь интернет.", ar: "تعذّر تحميل ملاحظات الإصدار. تحقق من الاتصال.", es: "No se pudieron cargar las notas. Revisa tu conexión.", fr: "Impossible de charger les notes de version. Vérifie ta connexion.", az: "Buraxılış qeydləri yüklənmədi. Bağlantını yoxla.",
   },

@@ -284,6 +284,23 @@ const section = (t) => console.log(`\n# ${t}`);
   up.last.emit('update-available', { version: '2.0.0' });
   ok(await waitFor(() => up.download === 1), 'autoDownload açıkken bulunan güncelleme kendiliğinden indirilir');
 
+  // ---------------------------------------------------------------- tam pencere güncelleme ekranı (foreground)
+  section('güncelleme ekranı: kullanıcı başlattıysa foreground');
+  load(FEED);
+  netRoute = (u) => (/\/releases\/tags\/v/.test(u) ? res(200, { body: '' }) : (() => { throw new Error('beklenmeyen istek: ' + u); })());
+  await handlers['update:check']({}, { autoDownload: true });
+  up.last.emit('update-available', { version: '2.0.0' });
+  await waitFor(() => up.download === 1);
+  ok(lastState().foreground === false, 'arka plan (otomatik) indirmesi tam pencere ekranı istemez (foreground false)');
+  up.last.emit('update-not-available', { version: '2.0.0' });
+  load(FEED);
+  await handlers['update:check']({}, {});
+  up.last.emit('update-available', { version: '2.0.0' });
+  await handlers['update:download']({});
+  ok(lastState().status === 'downloading' && lastState().foreground === true, 'kullanıcı "indir"e basınca foreground true');
+  up.last.emit('error', new Error('net::ERR_INTERNET_DISCONNECTED'));
+  ok(lastState().status === 'error' && lastState().foreground === false, 'hata olunca foreground kapanır');
+
   // ---------------------------------------------------------------- sürüm seçici (geri/belirli sürüme geçiş)
   section('sürüm seçici: karşılaştırma ve liste');
   const { cmpVer } = require(MOD);
