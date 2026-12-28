@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261228-070046-beta-guncelleme-denemesi-5aa5|improve · Beta güncelleme denemesi]] → [[updates]] · [[versioning]] · [[release]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
