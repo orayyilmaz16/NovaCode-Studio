@@ -334,7 +334,7 @@
 | `src/components/PresenceBadge.tsx` | 24 |
 | `src/components/Preview.tsx` | 392 |
 | `src/components/ProblemsPanel.tsx` | 104 |
-| `src/components/ProductHost.tsx` | 104 |
+| `src/components/ProductHost.tsx` | 117 |
 | `src/components/PromptLibrary.tsx` | 166 |
 | `src/components/PromptParamForm.tsx` | 71 |
 | `src/components/PtyView.tsx` | 333 |
@@ -653,7 +653,7 @@
 | `src/services/viewerClipboard.ts` | 10 |
 | `src/services/viewerKind.ts` | 26 |
 | `src/services/viewerTools.ts` | 242 |
-| `src/services/whatsNew.ts` | 122 |
+| `src/services/whatsNew.ts` | 127 |
 | `src/services/workspaceSettings.ts` | 33 |
 
 ### i18n
@@ -1119,7 +1119,7 @@
 | `scripts/tests/viewers.test.cjs` | 175 |
 | `scripts/tests/virtual-tree.test.cjs` | 19 |
 | `scripts/tests/watch-coverage.test.cjs` | 30 |
-| `scripts/tests/whats-new.test.cjs` | 78 |
+| `scripts/tests/whats-new.test.cjs` | 80 |
 | `scripts/tests/wiki.test.cjs` | 65 |
 | `scripts/tests/workflow-tools.test.cjs` | 77 |
 | `scripts/tests/workspace-roots.test.cjs` | 99 |

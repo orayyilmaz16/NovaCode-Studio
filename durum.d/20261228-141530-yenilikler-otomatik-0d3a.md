@@ -1,0 +1,1 @@
+- 28.12.2026: Yenilikler penceresi güncelleme sonrası kendiliğinden açılıyor (gerçek Electron'da doğrulandı). Açık: beta.4 ile gerçek beta güncellemesinde (UpdateScreen arka plan indirmesi + pencere) kullanıcıda doğrulanacak. <!-- alan: updates -->

@@ -6,7 +6,7 @@ import '../i18n/uiTextProduct';
 import { WhatsNew } from './WhatsNew';
 import { useFocusTrap } from '../services/useFocusTrap';
 import { useSettingValue, useSettingsActions, useSettingsGetter } from '../services/SettingsContext';
-import { WHATS_NEW_EVENT, clearPending, loadNotes, noteLaunch, readPending, type WhatsNewEntry, type WhatsNewPending } from '../services/whatsNew';
+import { WHATS_NEW_EVENT, clearPending, isNewPending, loadNotes, noteLaunch, readPending, type WhatsNewEntry, type WhatsNewPending } from '../services/whatsNew';
 import { REPORT_ISSUE_EVENT, buildIssueUrl, collectIssueInfo, openIssueDraft, type IssueInfo } from '../services/reportIssue';
 
 // Ürün/bakım köprüsü (App.tsx'e mantık eklememek için tek bileşende): "Yenilikler" rozeti + penceresi ve "Sorun bildir" onay penceresi.
@@ -57,11 +57,17 @@ export const ProductHost: React.FC<{ onAllNotes: () => void }> = ({ onAllNotes }
   const [pending, setPending] = useState<WhatsNewPending | null>(null);
   const [win, setWin] = useState<null | { from: string; to: string; entries: WhatsNewEntry[] }>(null);
   const [issue, setIssue] = useState<IssueInfo | null>(null);
+  const freshRef = useRef(false); // bu açılışta yeni güncelleme bulundu: pencere bir kez kendiliğinden açılır
 
   // Açılışta (yalnız masaüstü): son görülen sürümü güncelle, güncelleme varsa rozeti beklet. Pencere açılmaz.
   useEffect(() => {
     if (!window.electronAPI || typeof __APP_VERSION__ !== 'string') return;
-    try { setPending(noteLaunch(localStorage, __APP_VERSION__, getSettings().whatsNewOnUpdate !== false)); } catch { /* depo yok: rozet atlanır */ }
+    try {
+      const before = readPending(localStorage);
+      const after = noteLaunch(localStorage, __APP_VERSION__, getSettings().whatsNewOnUpdate !== false);
+      if (isNewPending(before, after)) freshRef.current = true; // çift çalışmada (geliştirme kipi) ikinci çağrı bayrağı silmesin
+      setPending(after);
+    } catch { /* depo yok: rozet atlanır */ }
   }, []);
   useEffect(() => { if (!enabled) setPending(null); }, [enabled]);
 
@@ -73,6 +79,13 @@ export const ProductHost: React.FC<{ onAllNotes: () => void }> = ({ onAllNotes }
     setPending(null);
     void loadNotes(p?.from ?? '0.0.0', cur, getUiLang()).then((entries) => setWin({ from: p?.from ?? entries[entries.length - 1]?.version ?? cur, to: cur, entries }));
   }, []);
+
+  // Güncellemeden sonraki ilk açılışta pencere bir kez açılır (rozet de kalır); açılış ekranı bitsin diye kısa gecikme
+  useEffect(() => {
+    if (!pending || !freshRef.current) return;
+    const id = window.setTimeout(() => { freshRef.current = false; openNotes(); }, 1800);
+    return () => window.clearTimeout(id);
+  }, [pending, openNotes]);
 
   useEffect(() => {
     const a = () => openNotes();
