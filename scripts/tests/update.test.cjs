@@ -32,7 +32,7 @@ const electron = {
 };
 
 // Sahte güncelleyici: her örnek yeni bir EventEmitter; olaylar testte elle yayınlanır.
-const up = { last: null, check: 0, download: 0, quit: [], feeds: [], checkFails: '', downloadFails: false };
+const up = { cacheDir: '', last: null, check: 0, download: 0, quit: [], feeds: [], checkFails: '', downloadFails: false };
 function makeUpdater() {
   const u = new EventEmitter();
   u.checkForUpdates = async () => {
@@ -46,6 +46,7 @@ function makeUpdater() {
   };
   u.quitAndInstall = (a, b) => { up.quit.push([a, b]); };
   u.setFeedURL = (cfg) => { up.feeds.push(cfg); };
+  u.getOrCreateDownloadHelper = async () => ({ cacheDir: up.cacheDir });
   return u;
 }
 
@@ -176,7 +177,12 @@ const section = (t) => console.log(`\n# ${t}`);
   const early = await handlers['update:install']({});
   await flush();
   ok(early.success === false && up.quit.length === 0, 'indirilmemiş güncelleme kurulmaz (kurulum yalnız hazır paket için)');
+  // fark indirme: kurulmamış sürümden kalan blockmap önbelleği her indirmeden önce silinir (installer.exe ile uyuşmaz, 153 MB tam indirmeye yol açıyordu)
+  up.cacheDir = newTmp();
+  fs.writeFileSync(path.join(up.cacheDir, 'current.blockmap'), 'eski');
+  fs.writeFileSync(path.join(up.cacheDir, 'installer.exe'), 'kurulu');
   const dl = await handlers['update:download']({});
+  ok(!fs.existsSync(path.join(up.cacheDir, 'current.blockmap')) && fs.existsSync(path.join(up.cacheDir, 'installer.exe')), 'indirmeden önce eski blockmap silinir, kurulu installer.exe\'ye dokunulmaz');
   ok(dl.status === 'downloading' && up.download === 1, 'kullanıcı isteğiyle indirme başlar (durum downloading)');
   up.last.emit('download-progress', { percent: 42.7, transferred: 100, total: 200, bytesPerSecond: 5 });
   s = lastState();
