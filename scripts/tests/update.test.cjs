@@ -68,7 +68,7 @@ function load(feed, helper) {
   sent.length = 0;
   global.__novaAutoDownload = undefined;
   const mod = require(MOD);
-  mod.register({ getWindow: () => win, timing: { graceMs: 30, watchdogMs: 300 }, helper });
+  mod.register({ getWindow: () => win, timing: { graceMs: 30, watchdogMs: 300, pinHoldMs: 100 }, helper });
   return mod;
 }
 const lastState = () => sent.filter((e) => e.ch === 'update:state').pop().payload;
@@ -439,6 +439,17 @@ const section = (t) => console.log(`\n# ${t}`);
   up.last.emit('update-not-available', { version: '1.10.1' });
   await handlers['update:check']({}, {});
   ok(up.feeds.length === feedsAfter, 'sabitleme yokken denetim kaynağa dokunmaz');
+  up.last.emit('update-not-available', { version: '1.10.1' });
+  // bekleyen sürüm seçimi: arka plan denetimi onay beklerken seçimi ezmez; süre dolunca ya da seçim bitince denetim yine çalışır
+  await handlers['update:switch']({}, { version: '1.9.0' });
+  up.last.emit('update-available', { version: '1.9.0' });
+  const chkPinned = up.check;
+  const kept = await handlers['update:check']({}, { autoDownload: true });
+  ok(up.check === chkPinned && kept.status === 'available' && kept.latest === '1.9.0', 'seçilen sürüm onay beklerken arka plan denetimi seçimi ezmez (gerçek denemede bulundu)');
+  await new Promise((r) => setTimeout(r, 120));
+  await handlers['update:check']({}, {});
+  ok(up.check === chkPinned + 1, 'bekletme süresi dolunca denetim yine çalışır (seçim sonsuza dek kilitlemez)');
+  up.last.emit('update-not-available', { version: '1.10.1' });
 
   for (const d of tmpDirs) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* sorun değil */ } }
   // Bütün denetimler bittikten sonra modül kancasını bırak.
