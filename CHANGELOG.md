@@ -6,6 +6,22 @@
 
 ### en
 
+## 1.43.1 - 28.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Düzeltmeler
+- **Uzak klasör ağacı daha hızlı açılır:** tarama bütçesi (1500 öğe) bittikten sonra kalan alt klasörler artık gereksiz yere okunmuyor; gerçek makine denemesinde büyük bir klasör 8,9 sn'den 0,6 sn'ye indi, ağaç aynı kaldı.
+- **SSH ajanı kapalıyken doğru hata:** ajan çalışmıyorsa artık genel "bağlanılamadı, bilgileri kontrol et" yerine "SSH ajanı bulunamadı. Ajanı başlat ya da başka bir yöntem seç." gösterilir (gerçek makine denemesinde bulundu).
+- **SFTP kapalıyken açık mesaj:** sunucuya giriş yapılıp SFTP açılamazsa artık "bilgileri kontrol et" yerine "Sunucuya girildi ama SFTP kapalı; `Subsystem sftp` satırını kontrol et" gösterilir (8 dil); yeniden bağlanma bu durumda boşuna denemez.
+- **Beta güncelleme kanalı çalışıyor:** Ayarlar'da Beta seçili olsa bile uygulama kararlı kanalı denetliyordu; kanal ayarı yanlış yerden okunuyordu. Artık beta ön sürümleri de önerilir (gerçek makine denemesinde bulundu).
+
+### English
+#### Fixes
+- **Remote folder tree opens faster:** once the scan budget (1,500 entries) is used up, the remaining subfolders are no longer read for nothing; in a real-machine trial a large folder dropped from 8.9 s to 0.6 s with the same tree.
+- **Correct error when the SSH agent is stopped:** if the agent is not running, you now see "No SSH agent found. Start the agent or choose another method." instead of the generic "could not connect, check your details" (found in a real-machine trial).
+- **Clear message when SFTP is off:** if sign-in works but SFTP cannot start, you now see "Signed in, but SFTP is disabled on the server; check the `Subsystem sftp` line" instead of "check your details" (8 languages); auto-reconnect no longer retries in this case.
+- **Beta update channel works:** even with Beta selected in Settings the app checked the stable channel because the channel setting was read from the wrong place. Beta pre-releases are now offered too (found in a real-machine trial).
+
 ## 1.43.0 - 27.12.2026
 <!-- level: minor -->
 ### Türkçe

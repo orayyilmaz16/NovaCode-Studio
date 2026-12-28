@@ -87,7 +87,7 @@ SFTP klasör yükle/indir (kota, bağ/gizli dosya atlama), sürükle-bırak (yer
 - **Komşu aksiyonlar:** [[i18n]] (kod ×2) · [[data-viewers]] (kod ×1) · [[ui-design]] (kod ×1)
 - **Açık işler:** [[20261227-165259-ssh-deneme-bitti-522d|27.12.2026 · ssh-deneme-bitti]]: anahtar dosyası yöntemi gerçek makinede denenmedi. · [[20261227-164422-ssh-sftp-mesaj-efc5|27.12.2026 · ssh-sftp-mesaj]]: parola yöntemi ve bağlantı kopması sonuçları kullanıcıdan teyit bekliyor. · [[20261227-162839-ssh-ajan-hata-9a7c|27.12.2026 · ssh-ajan-hata]]: bağlantı kopması ve parola yöntemi gerçek makinede elle sınanmadı. · [[20261227-161702-ssh-gercek-deneme-5015|27.12.2026 · ssh-gercek-deneme]]: SFTP açılamayınca ayrı hata mesajı (8 dil); parola yöntemi, ajan kapalı hatası, bağlantı …
 - **İlgili kararlar (tahmini):** [[karar-2026-12#24.12.2026 — Uzak çalışma SFTP klasör aktarımı, kesileni sürdürme, ağ dönüşü, uzak görsel, sahte sunucu CI testi (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Uzak çalışma: SFTP klasör aktarımı, kesile…]] · [[karar-2026-12#23.12.2026 — Uzak/görüntüleyiciler SFTP aktarma + otomatik yeniden bağlanma, CSV/JSON/görsel görüntüleyici, SQLite gezinme, defter .py, katılımcı listesi (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Uzak/görüntüleyiciler: SFTP aktarma + otom…]] · [[karar-2026-12#08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kurucu isteği)|08.12.2026 — Agent Window'da SSH ve sohbet merkezi (kur…]] · [[karar-2026-11#23.11.2026 (uzak çalışma alanı)|23.11.2026 (uzak çalışma alanı)]]
-- **Son sürümler (tahmini):** [[v1.33.1]] · [[v1.31.1]]
+- **Son sürümler (tahmini):** [[v1.43.1]] · [[v1.33.1]] · [[v1.31.1]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 

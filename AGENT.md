@@ -4,13 +4,11 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.43.0** (minor, 27.12.2026) · notlar `release-notes/v1.43.0.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Yeni özellikler: Bağımlılık güvenlik taraması
-- Yeni özellikler: Yerel MCP sunucusu
-- Yeni özellikler: Eklenti ajan araçları
-- Yeni özellikler: Kontrol noktaları
-- Yeni özellikler: Yeniden düzenleme tarifleri
-- … ve 28 madde daha (`release-notes/v1.43.0.md`)
+**Son sürüm v1.43.1** (patch, 28.12.2026) · notlar `release-notes/v1.43.1.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Düzeltmeler: Uzak klasör ağacı daha hızlı açılır
+- Düzeltmeler: SSH ajanı kapalıyken doğru hata
+- Düzeltmeler: SFTP kapalıyken açık mesaj
+- Düzeltmeler: Beta güncelleme kanalı çalışıyor
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
