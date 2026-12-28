@@ -7,7 +7,7 @@
 			"x": -24,
 			"y": -64,
 			"width": 488,
-			"height": 624,
+			"height": 648,
 			"color": "1"
 		},
 		{
@@ -23,11 +23,11 @@
 		{
 			"id": "t-yetim",
 			"type": "text",
-			"text": "## Hiçbir aksiyonda anılmayan test\n\n`update-channel`",
+			"text": "## Hiçbir aksiyonda anılmayan test\n\nYok: her test en az bir aksiyonun kuralını korur (`brain:check` denetler).",
 			"x": 0,
 			"y": 200,
 			"width": 440,
-			"height": 112,
+			"height": 136,
 			"color": "1"
 		},
 		{
@@ -35,7 +35,7 @@
 			"type": "text",
 			"text": "## Nasıl okunur\n\nKutu = aksiyon; altındaki adlar onu koruyan testlerdir (`scripts/tests/<ad>.test.cjs`). Yeni kural yazınca testini aksiyonun `enforcedBy` listesine ekle. [[testing]] · [[qa-automation]]",
 			"x": 0,
-			"y": 352,
+			"y": 376,
 			"width": 440,
 			"height": 184,
 			"color": "1"
@@ -523,7 +523,7 @@
 		{
 			"id": "t-versioning",
 			"type": "text",
-			"text": "## versioning (4 test)\n\n[[versioning]]\n\n`release-draft` · `release` · `changelog-fragments` · `release-beta`",
+			"text": "## versioning (5 test)\n\n[[versioning]]\n\n`release-draft` · `release` · `changelog-fragments` · `release-beta` · `update-channel`",
 			"x": 1560,
 			"y": 2780,
 			"width": 440,

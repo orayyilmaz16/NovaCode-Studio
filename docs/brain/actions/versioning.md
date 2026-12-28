@@ -4,7 +4,7 @@ purpose: SemVer sürümleme otomasyonu: patch/minor/major kararı, sürüm notla
 reads: [CLAUDE, AGENT, CHANGELOG, release, ci-cd]
 writes: [CHANGELOG, VERSIONS, DECISIONS, AGENT]
 watches: [scripts/release.mjs, scripts/release-draft.mjs]
-enforcedBy: [scripts/tests/release-draft.test.cjs, scripts/tests/release.test.cjs, scripts/tests/changelog-fragments.test.cjs, scripts/tests/release-beta.test.cjs]
+enforcedBy: [scripts/tests/release-draft.test.cjs, scripts/tests/release.test.cjs, scripts/tests/changelog-fragments.test.cjs, scripts/tests/release-beta.test.cjs, scripts/tests/update-channel.test.cjs]
 triggers: ["sürüm", "versiyon", "major", "minor", "patch", "bugfix", "etiket", "tag", "release", "changelog"]
 type: aksiyon
 ---
@@ -93,6 +93,9 @@ Ayarlar → Güncelleme kanalı → Beta seçenlere `vX.Y.Z-beta.N` ön sürüml
 - **Geri alma:** yanlış beta etiketi atıldıysa etiketi silme; Release'i GitHub'da taslağa/silmeye çek ve yeni `beta.N+1` çıkar (kararlı etiketlere `--force` yasağı geçerli). Hazırlanmış ama etiketlenmemiş beta için `package.json`/lock'u önceki commit'ten al, `release-notes/vX.Y.Z-beta.N.md`'yi sil.
 - **KVKK:** yeni veri yok. Güncelleme denetiminde yine yalnız IP ve sürüm github.com'a gider (bkz. [[updates]]); beta kanalı seçimi kullanıcı ayarıdır, sunucuya yazılmaz.
 
+## Beta kanalı gerçek istemcide: ayar okunmuyordu (28.12.2026)
+Kurulu 1.43.0'da Ayarlar → Güncelleme kanalı = Beta seçiliyken `v1.43.1-beta.1` bulunmadı. Neden: `updateService.checkForUpdates` kanalı `loadSettings().updateChannel` diye okuyordu, ama `loadSettings()` `{ values }` döndürür; değer hep `undefined`, yani `beta:false` gidiyor, uygulama kararlıyı denetliyordu (v1.36'dan beri; ana süreç ve `update.test.cjs` `beta` bayrağını doğru işlediği için testler yakalamadı). Düzeltme: `isBetaChannel()` (`loadSettings().values.updateChannel`), `reportIssue.ts` aynı; test `update-channel.test.cjs`. **Ders:** beta/kararlı yolunu uçtan uca (ayar → IPC bayrağı) sına; yalnız ana süreci sınamak yetmez. Beta güncellemeyi denemek için istemcinin düzeltmeli bir sürümde olması gerekir (1.43.0 ve `1.43.1-beta.1` hatalı).
+
 ## Beta: ilk yayın dersleri (23.12.2026)
 v1.36.0-beta.1 etiketi CI kalitesinde kırıldı (vault beta notunu yetim saydı; `listNotes` artık atlıyor), Release çıkmadı; `beta.2` ile çıktı (ön sürüm, latest değil). Üç ders: (1) iş akışında satır içi `run: echo "a: b"` geçersiz YAML (test tüm iş akışlarını denetler); (2) `--publish never` yalnız `latest*.yml` üretir, ön sürüm adımı bunları `beta*.yml` olarak kopyalar; (3) `release-beta.yml` sorunu düzelince asıl yol budur, o zamana kadar etiket + `ci-cd.yml` dispatch ile elle çıkarıldı. Etiket atılan dal (`beta/*`) `-f` ile yeniden yazıldığında eski etiket eski işlemi gösterir; beta numarası her denemede artar, etiket silinmez.
 
@@ -103,7 +106,7 @@ v1.36.0-beta.1 etiketi CI kalitesinde kırıldı (vault beta notunu yetim saydı
 - **Yazar:** [[CHANGELOG]] · [[VERSIONS]] · [[DECISIONS]] · [[AGENT]]
 - **İlgili notlar:** [[SKILL|nova-release becerisi]]
 - **Ayrıntı notları:** [[versioning-bulut-etiket]]
-- **Denetleyen testler:** `release-draft.test.cjs`, `release.test.cjs`, `changelog-fragments.test.cjs`, `release-beta.test.cjs`
+- **Denetleyen testler:** `release-draft.test.cjs`, `release.test.cjs`, `changelog-fragments.test.cjs`, `release-beta.test.cjs`, `update-channel.test.cjs`
 - **İzlediği kod:** `scripts/release.mjs`, `scripts/release-draft.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[release]] (kod ×1, test ×2)
 - **Açık işler:** [[20261228-053129-beta-kanali-ayar-hatasi-ca7e|28.12.2026 · beta-kanali-ayar-hatasi]]: 1.43.0 ve v1.43.1-beta.1 bu hatayı taşıyor; beta güncellemenin gerçek istemcide denenmesi… · [[20261228-052029-beta-1-43-1-yayinda-70d9|28.12.2026 · beta-1-43-1-yayinda]]: Beta kanalından güncellemenin gerçek istemcide (Ayarlar → Güncelle) denenmesi; kararlı ka…
