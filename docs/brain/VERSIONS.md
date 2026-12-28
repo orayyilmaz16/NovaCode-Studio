@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.1 | 28.12.2026 | patch | 3 improved: Update channel | [v1.44.1](../../release-notes/v1.44.1.md) |
 | v1.44.0 | 28.12.2026 | minor | 4 fix, 3 improved: Version picker | [v1.44.0](../../release-notes/v1.44.0.md) |
 | v1.43.2 | 28.12.2026 | patch | 1 new: Version picker | [v1.43.2](../../release-notes/v1.43.2.md) |
 | v1.43.1 | 28.12.2026 | patch | 4 fix: Remote folder tree opens faster | [v1.43.1](../../release-notes/v1.43.1.md) |
