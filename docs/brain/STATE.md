@@ -112,7 +112,7 @@
 | `electron/app/crashlog.cjs` | 111 |
 | `electron/app/perf.cjs` | 136 |
 | `electron/app/update-helper.cjs` | 143 |
-| `electron/app/update.cjs` | 342 |
+| `electron/app/update.cjs` | 343 |
 | `electron/dev/debug.cjs` | 310 |
 | `electron/dev/http-client.cjs` | 93 |
 | `electron/dev/lsp-edit.cjs` | 54 |
@@ -334,7 +334,7 @@
 | `src/components/PresenceBadge.tsx` | 24 |
 | `src/components/Preview.tsx` | 392 |
 | `src/components/ProblemsPanel.tsx` | 104 |
-| `src/components/ProductHost.tsx` | 104 |
+| `src/components/ProductHost.tsx` | 117 |
 | `src/components/PromptLibrary.tsx` | 166 |
 | `src/components/PromptParamForm.tsx` | 71 |
 | `src/components/PtyView.tsx` | 333 |
@@ -653,7 +653,7 @@
 | `src/services/viewerClipboard.ts` | 10 |
 | `src/services/viewerKind.ts` | 26 |
 | `src/services/viewerTools.ts` | 242 |
-| `src/services/whatsNew.ts` | 122 |
+| `src/services/whatsNew.ts` | 127 |
 | `src/services/workspaceSettings.ts` | 33 |
 
 ### i18n
@@ -1110,7 +1110,7 @@
 | `scripts/tests/try-actions.test.cjs` | 32 |
 | `scripts/tests/update-channel.test.cjs` | 36 |
 | `scripts/tests/update-helper.test.cjs` | 178 |
-| `scripts/tests/update.test.cjs` | 465 |
+| `scripts/tests/update.test.cjs` | 466 |
 | `scripts/tests/usage-stats.test.cjs` | 51 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
 | `scripts/tests/vault.test.cjs` | 498 |
@@ -1119,7 +1119,7 @@
 | `scripts/tests/viewers.test.cjs` | 175 |
 | `scripts/tests/virtual-tree.test.cjs` | 19 |
 | `scripts/tests/watch-coverage.test.cjs` | 30 |
-| `scripts/tests/whats-new.test.cjs` | 78 |
+| `scripts/tests/whats-new.test.cjs` | 80 |
 | `scripts/tests/wiki.test.cjs` | 65 |
 | `scripts/tests/workflow-tools.test.cjs` | 77 |
 | `scripts/tests/workspace-roots.test.cjs` | 99 |

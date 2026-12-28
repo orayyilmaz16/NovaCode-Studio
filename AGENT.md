@@ -155,6 +155,8 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 28.12.2026: Yenilikler penceresi güncelleme sonrası kendiliğinden açılıyor (gerçek Electron'da doğrulandı). Açık: beta.4 ile gerçek beta güncellemesinde (UpdateScreen arka plan indirmesi + pencere) kullanıcıda doğrulanacak. <!-- alan: updates -->
+- 28.12.2026: Arka planda inen güncellemede kurulum ekranı foreground eksikliğiyle açılmıyordu, düzeltildi. Açık: beta.3'te Yenilikler rozeti/penceresi kullanıcıda görülmedi; rozetin çıkıp çıkmadığı ve pencerenin kendiliğinden açılması isteği kurucudan netleşecek. <!-- alan: updates -->
 - 28.12.2026: Beta.2 gerçek makine bulguları düzeltildi: GitHub çoklu aralık 501 (fark indirme çöküyordu), eski blockmap önbelleği, betada Yenilikler. Açık: düzeltme yeni bir betayla (beta.3) kullanıcıda doğrulanacak; indirme hızı gerçek ağda ölçülmedi. <!-- alan: updates -->
 - 28.12.2026: Güncelleme ekranı ve sürüm seçici yalıtılmış gerçek Electron'da denendi (hata bulundu ve düzeltildi). Açık: paketli uygulamayla gerçek NSIS kurulumu ve kurulum aralığı penceresinin gerçek kurulumda davranışı kullanıcının beta güncellemesiyle denenecek; Linux/macOS elle denenmedi. <!-- alan: updates -->
 - 28.12.2026: Kurulum aralığı penceresi (ayrı yardımcı süreç) eklendi; Windows gerçek makinede denendi, Linux sahte zenity ile. Açık: paketli uygulamayla gerçek NSIS kurulumunda ve gerçek Linux/macOS'ta denenmedi (yeni beta ile denenmeli, onay ister). <!-- alan: updates -->
@@ -163,6 +165,4 @@ Kurallar:
 - 28.12.2026: Beta güncelleme yolu gerçek istemcide doğrulandı (1.43.1 → 1.43.2-beta.1). Açık: kararlı kanalın betayı görmediği denenmedi; beta/ssh-duzeltmeleri ve beta/guncelleme-denemesi dalları silinebilir (onay ister). <!-- alan: versioning -->
 - 28.12.2026: Beta kanalı ayarı denetime ulaşmıyordu (loadSettings().updateChannel undefined); düzeltildi. Açık: 1.43.0 ve v1.43.1-beta.1 bu hatayı taşıyor; beta güncellemenin gerçek istemcide denenmesi için düzeltmeli kararlı 1.43.1'e geçip ardından yeni bir beta (beta.2) çıkarmak gerekir (onay ister). <!-- alan: versioning -->
 - 28.12.2026: v1.43.1-beta.1 ön sürümü çıktı (28.12.2026; beta/ssh-duzeltmeleri dalı, main'e birleştirilmez; Release ön sürüm, latest hâlâ v1.43.0). Açık: Beta kanalından güncellemenin gerçek istemcide (Ayarlar → Güncelle) denenmesi; kararlı kanalın betayı görmediğinin doğrulanması; deneme bitince beta dalı silinir. <!-- alan: versioning -->
-- 27.12.2026: GitHub Device Flow girişi gerçek hesapla denendi, sorun bildirilmedi. Açık: beta/kararlı güncelleme kanalı gerçek istemcide denenmedi (beta ön sürümü onay ister). <!-- alan: git-github -->
-- 27.12.2026: Gerçek makine denemesi tamamlandı (ajan, parola, kopma/yeniden bağlanma sorunsuz; kullanıcı bildirimi). Açık: anahtar dosyası yöntemi gerçek makinede denenmedi. <!-- alan: remote-ssh -->
 <!-- durum:end -->
