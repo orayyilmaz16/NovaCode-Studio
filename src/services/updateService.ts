@@ -3,6 +3,7 @@ import { track } from './analytics';
 import { useSyncExternalStore } from 'react';
 import type { UpdateState } from '../types';
 import { loadSettings } from './settings';
+import { getUiLang } from '../i18n/uiText';
 
 const initial: UpdateState = { status: 'idle', current: typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : '', latest: '', notes: '', percent: 0, transferred: 0, total: 0, speed: 0, error: '', checkedAt: 0, supported: false, channel: 'dev', releaseUrl: '', downgrade: false, foreground: false };
 let state: UpdateState = initial;
@@ -30,8 +31,8 @@ export const checkForUpdates = (autoDownload = false) => window.electronAPI?.upd
 // Sürüm seçici: kararlı sürümler her zaman, ön sürümler yalnız beta kanalında; seçilen sürüme (eski ya da yeni) geçiş denetimi başlatır.
 export const listVersions = () => window.electronAPI?.update.versions({ beta: isBetaChannel() });
 export const switchToVersion = (version: string) => window.electronAPI?.update.switchTo({ version });
-export const downloadUpdate = () => window.electronAPI?.update.download();
-export const installUpdate = () => { track('update_install'); return window.electronAPI?.update.install(); };
+export const downloadUpdate = () => window.electronAPI?.update.download({ lang: getUiLang() });
+export const installUpdate = () => { track('update_install'); return window.electronAPI?.update.install({ lang: getUiLang() }); };
 
 // Sürüm karşılaştırma (ana süreçteki cmpVer ile aynı kural): X.Y.Z sayısal, aynı X.Y.Z'de beta < kararlı. -1 | 0 | 1.
 const VER = /^(\d+)\.(\d+)\.(\d+)(?:-beta\.(\d+))?$/;

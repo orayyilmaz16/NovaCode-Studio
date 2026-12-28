@@ -1,0 +1,1 @@
+- 28.12.2026: Kurulum aralığı penceresi (ayrı yardımcı süreç) eklendi; Windows gerçek makinede denendi, Linux sahte zenity ile. Açık: paketli uygulamayla gerçek NSIS kurulumunda ve gerçek Linux/macOS'ta denenmedi (yeni beta ile denenmeli, onay ister). <!-- alan: updates -->

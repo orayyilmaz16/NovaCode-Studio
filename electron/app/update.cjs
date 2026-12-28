@@ -11,9 +11,14 @@
 //   (…/releases/download/vX.Y.Z/latest.yml | beta.yml) generic kaynak yapıp `allowDowngrade` açar; sonrası normal akış (indir → kur).
 //   Sürüm numarası katı biçimle (X.Y.Z veya X.Y.Z-beta.N) doğrulanır, adres yalnız sabit OWNER/REPO'dan kurulur (rastgele adres yok).
 //   Normal denetim (`update:check`) kaynağı tekrar GitHub sağlayıcısına alır ve geri sürümü kapatır.
+// - Kurulum aralığı penceresi: editör kapanırken ayrı bir süreç küçük bir "Güncelleniyor" penceresi açar (Windows: PowerShell/WPF, Linux: zenity varsa,
+//   macOS: yok), yeni editör görününce kapanır. Ayrıntı ve güvenlik: ./update-helper.cjs. Kapatmak için NOVA_NO_UPDATE_HELPER=1.
 // - Sürüm notları GitHub API'den MARKDOWN olarak alınır (HTML basılmaz); arayüz güvenli biçimde çizer.
+const fs = require('fs');
+const path = require('path');
 const { app, ipcMain, net, shell } = require('electron');
 const { safeHttpsUrl } = require('../security/external-url.cjs');
+const updateHelper = require('./update-helper.cjs');
 
 const OWNER = 'orayyilmaz16';
 const REPO = 'NovaCode-Studio';
@@ -80,20 +85,55 @@ const errCode = (e) => {
   return 'failed';
 };
 
+// Son kurulum süresi (yerel, kişisel veri yok): yardımcı pencerenin tahmini yüzdesini ölçülen süreye oturtur.
+const DEFAULT_INSTALL_MS = 20000;
+const userFile = (name) => path.join(app.getPath('userData'), name);
+function readExpectedMs() {
+  try { const n = Number(JSON.parse(fs.readFileSync(userFile('update-timing.json'), 'utf8')).installMs); return n >= 3000 && n <= 300000 ? n : DEFAULT_INSTALL_MS; } catch { return DEFAULT_INSTALL_MS; }
+}
+function markInstall(to) { try { fs.writeFileSync(userFile('update-install.json'), JSON.stringify({ startedAt: Date.now(), from: app.getVersion(), to })); } catch { /* sorun değil */ } }
+// Yeni sürüm ilk açılışında: kurulum işaretini oku, süreyi kaydet, işareti sil.
+function settleInstall() {
+  try {
+    const f = userFile('update-install.json');
+    const m = JSON.parse(fs.readFileSync(f, 'utf8'));
+    fs.unlinkSync(f);
+    const ms = Date.now() - Number(m.startedAt);
+    if (m && m.to === app.getVersion() && ms >= 2000 && ms <= 600000) fs.writeFileSync(userFile('update-timing.json'), JSON.stringify({ installMs: ms }));
+  } catch { /* işaret yok ya da okunamadı */ }
+}
+
+let logoCache = null;
+function logoPng() {
+  if (logoCache !== null) return logoCache || null;
+  try {
+    const { nativeImage } = require('electron');
+    const img = nativeImage.createFromPath(path.join(__dirname, '..', '..', app.isPackaged ? 'dist' : 'public', 'icon.png'));
+    logoCache = img.isEmpty() ? false : img.resize({ width: 112, quality: 'best' }).toPNG();
+  } catch { logoCache = false; }
+  return logoCache || null;
+}
+
 const INSTALL_GRACE_MS = 1500; // %100 görünsün ve oturum taslakları (800 ms'lik erteleme) diske yazılsın
 const INSTALL_WATCHDOG_MS = 45000; // kurulum başlamadıysa 'ready'ye dön: kullanıcı yeniden deneyebilsin
 
-function register({ getWindow, timing }) {
+function register({ getWindow, timing, helper }) {
   const graceMs = (timing && timing.graceMs) ?? INSTALL_GRACE_MS;
   const watchdogMs = (timing && timing.watchdogMs) ?? INSTALL_WATCHDOG_MS;
   let installAfterDownload = false; // yalnız kullanıcı "indir"e bastıysa
   let installStarted = false;
+  let uiLang = 'en'; // yardımcı pencere metinleri için (arayüz dili, indir/kur çağrısıyla gelir)
+  let helperProc = null;
+  // Paketli uygulamada gerçek yardımcı; testte sahte (helper) verilir. Geliştirmede (paketsiz) açılmaz.
+  const helperImpl = helper || (app.isPackaged && process.env.NOVA_NO_UPDATE_HELPER !== '1' ? updateHelper : null);
+  const setLang = (o) => { if (o && updateHelper.LANGS.includes(o.lang)) uiLang = o.lang; };
   const send = (channel, payload) => {
     const w = getWindow();
     if (w && !w.isDestroyed()) w.webContents.send(channel, payload);
   };
   state.supported = supported();
   state.channel = channel();
+  if (state.supported) settleInstall();
   if (!state.supported) state.status = 'unsupported';
 
   const bind = () => {
@@ -181,7 +221,8 @@ function register({ getWindow, timing }) {
     return state;
   });
 
-  ipcMain.handle('update:download', async () => {
+  ipcMain.handle('update:download', async (_e, opts) => {
+    if (opts && typeof opts === 'object') setLang(opts);
     if (!supported() || state.status !== 'available') return state;
     installAfterDownload = true; // indirme bitince kendiliğinden kur ve yeniden aç
     // foreground: kullanıcı kendisi başlattı → arayüz tam pencere güncelleme ekranı gösterir (arka plan indirmesinde göstermez)
@@ -189,22 +230,40 @@ function register({ getWindow, timing }) {
     return state;
   });
 
+  // Kurulum aralığı penceresi (ayrı süreç). Hata/engel olursa kurulum etkilenmez (yalnız pencere açılmaz).
+  function startHelper() {
+    if (!helperImpl) return null;
+    try {
+      const w = getWindow();
+      let center;
+      if (w && !w.isDestroyed()) { const b = w.getBounds(); center = { x: b.x + b.width / 2, y: b.y + b.height / 2 }; }
+      const plan = helperImpl.buildPlan({
+        platform: process.platform, pid: process.pid, exeName: path.basename(process.execPath, path.extname(process.execPath)), lang: uiLang,
+        from: app.getVersion(), to: state.latest, sizeBytes: state.total, expectedMs: readExpectedMs(), center, logoPng: logoPng(), systemRoot: process.env.SystemRoot
+      });
+      return helperImpl.usable(plan) ? helperImpl.launch(plan) : null;
+    } catch { return null; }
+  }
+  function killHelper() { try { if (helperProc && typeof helperProc.kill === 'function') helperProc.kill(); } catch { /* zaten bitti */ } helperProc = null; }
+
   // Sessiz yerinde kurulum: sihirbaz yok, uygulama kapanır, güncelleyici kurar ve yeni sürümü açar.
   function startInstall(delayMs) {
     // Güvenlik: kurulum yalnız indirilmiş ve doğrulanmış paket için, tek kez çağrılır
     if (state.status !== 'ready' || installStarted) return false;
     installStarted = true;
     setState({ status: 'installing' }, send);
+    helperProc = startHelper();
     const run = () => {
-      try { bind().quitAndInstall(true, true); } catch (e) { console.warn('Kurulum başlatılamadı:', e && e.message); installStarted = false; installAfterDownload = false; setState({ status: 'error', error: 'failed', foreground: false }, send); return; }
+      markInstall(state.latest);
+      try { bind().quitAndInstall(true, true); } catch (e) { console.warn('Kurulum başlatılamadı:', e && e.message); killHelper(); installStarted = false; installAfterDownload = false; setState({ status: 'error', error: 'failed', foreground: false }, send); return; }
       // Uygulama kapanmadıysa (kurulum başlamadı): hazır duruma dön, kullanıcı yeniden deneyebilsin
-      setTimeout(() => { if (state.status === 'installing') { installStarted = false; installAfterDownload = false; setState({ status: 'ready', foreground: false }, send); } }, watchdogMs).unref();
+      setTimeout(() => { if (state.status === 'installing') { killHelper(); installStarted = false; installAfterDownload = false; setState({ status: 'ready', foreground: false }, send); } }, watchdogMs).unref();
     };
     if (delayMs > 0) setTimeout(run, delayMs); else setImmediate(run);
     return true;
   }
 
-  ipcMain.handle('update:install', () => (startInstall(0) ? { success: true } : { success: false }));
+  ipcMain.handle('update:install', (_e, opts) => { if (opts && typeof opts === 'object') setLang(opts); return startInstall(0) ? { success: true } : { success: false }; });
 
   // Hakkında: Electron'un son kararlı sürümü ve onunla gelen Chromium/Node.js (electronjs.org/headers/index.json, resmî sürüm dizini).
   // Hakkında açılınca çağrılır (IP gider, kişisel veri gitmez); 6 saat önbellek. Geliştirme modunda da çalışır (yalnız sürüm bilgisi okunur).

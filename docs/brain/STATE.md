@@ -111,7 +111,8 @@
 | `electron/app/analytics.cjs` | 152 |
 | `electron/app/crashlog.cjs` | 111 |
 | `electron/app/perf.cjs` | 136 |
-| `electron/app/update.cjs` | 263 |
+| `electron/app/update-helper.cjs` | 143 |
+| `electron/app/update.cjs` | 322 |
 | `electron/dev/debug.cjs` | 310 |
 | `electron/dev/http-client.cjs` | 93 |
 | `electron/dev/lsp-edit.cjs` | 54 |
@@ -616,7 +617,7 @@
 | `src/services/treeFilter.ts` | 50 |
 | `src/services/trustService.ts` | 94 |
 | `src/services/tryActions.ts` | 14 |
-| `src/services/updateService.ts` | 46 |
+| `src/services/updateService.ts` | 47 |
 | `src/services/usageStats.ts` | 37 |
 | `src/services/useAppEffects.ts` | 96 |
 | `src/services/useBackgroundUpdates.ts` | 28 |
@@ -1108,7 +1109,8 @@
 | `scripts/tests/trust.test.cjs` | 95 |
 | `scripts/tests/try-actions.test.cjs` | 32 |
 | `scripts/tests/update-channel.test.cjs` | 36 |
-| `scripts/tests/update.test.cjs` | 365 |
+| `scripts/tests/update-helper.test.cjs` | 178 |
+| `scripts/tests/update.test.cjs` | 448 |
 | `scripts/tests/usage-stats.test.cjs` | 51 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
 | `scripts/tests/vault.test.cjs` | 498 |

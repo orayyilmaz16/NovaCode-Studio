@@ -36,6 +36,7 @@ Kapsam dışında: üçüncü taraf bağımlılıklarındaki bilinen ve henüz d
 
 ### Otomatik korumalar
 - Dependabot uyarıları ve güvenlik güncellemeleri açık (`.github/dependabot.yml`).
+- Güncelleme kurulurken editör kapanırken ayrı bir yardımcı süreç küçük bir ilerleme penceresi açar (`electron/app/update-helper.cjs`): Windows'ta mutlak yollu `powershell.exe`, sabit betik stdin'den (diske betik yazılmaz, ExecutionPolicy gevşetilmez), girdiler katı doğrulanır ve base64/tamsayı olarak geçer, kabuk yok, zaman aşımlı; Linux'ta `zenity` (argümanla), macOS'ta yok. Ağ ve kişisel veri yok; `NOVA_NO_UPDATE_HELPER=1` ile kapatılır.
 - Secret scanning ve push protection açık; gizli anahtar içeren commit reddedilir.
 - CI'da `npm audit --audit-level=high` ile yüksek şiddetli açıklar build'i durdurur; CodeQL ve gitleaks her PR'da çalışır.
 - Her IPC kanalı yalnız ana pencerenin ya da Ajanlar penceresinin (aynı uygulama paketi) ana çerçevesinden ve uygulamanın kendi adresinden kabul edilir; paketli uygulamada çerez şifreleme açık, `NODE_OPTIONS` yok sayılır. Sertleştirme ayarları CI'da statik denetlenir; OSV-Scanner ve Semgrep düzenli çalışır.
@@ -109,6 +110,7 @@ Out of scope: known, unfixed issues in third-party dependencies (please report u
 
 ### Automated protections
 - Dependabot alerts and security updates are enabled (`.github/dependabot.yml`).
+- While an update installs, a separate helper process shows a small progress window as the editor closes (`electron/app/update-helper.cjs`): on Windows an absolute-path `powershell.exe` runs a fixed script from stdin (no script written to disk, execution policy not loosened), inputs are strictly validated and passed as base64/integers, no shell, with timeouts; on Linux `zenity` (arguments only), none on macOS. No network or personal data; disable with `NOVA_NO_UPDATE_HELPER=1`.
 - Secret scanning and push protection are enabled; commits containing secrets are blocked.
 - CI fails the build on high-severity advisories (`npm audit --audit-level=high`); CodeQL and gitleaks run on every PR.
 - Every IPC channel is accepted only from the main frame of the main window or the Agents window (same app bundle) and the app's own address; cookie encryption is on in the packaged app and `NODE_OPTIONS` is ignored. Hardening settings are statically checked in CI; OSV-Scanner and Semgrep run regularly.

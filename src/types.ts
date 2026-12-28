@@ -580,8 +580,8 @@ export interface ElectronBridge {
   update: {
     state: () => Promise<UpdateState>;
     check: (opts?: { autoDownload?: boolean; beta?: boolean }) => Promise<UpdateState>;
-    download: () => Promise<UpdateState>;
-    install: () => Promise<{ success: boolean }>;
+    download: (opts?: { lang?: string }) => Promise<UpdateState>;
+    install: (opts?: { lang?: string }) => Promise<{ success: boolean }>;
     releases: () => Promise<{ success: boolean; error?: string; releases: ReleaseInfo[] }>;
     versions: (opts?: { beta?: boolean }) => Promise<{ success: boolean; supported: boolean; error?: string; current: string; versions: SelectableVersion[] }>;
     switchTo: (opts: { version: string }) => Promise<UpdateState>;
