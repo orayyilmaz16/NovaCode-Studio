@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 28.12.2026: Güncelleme ekranı ve sürüm seçici yalıtılmış gerçek Electron'da denendi (hata bulundu ve düzeltildi). Açık: paketli uygulamayla gerçek NSIS kurulumu ve kurulum aralığı penceresinin gerçek kurulumda davranışı kullanıcının beta güncellemesiyle denenecek; Linux/macOS elle denenmedi. <!-- alan: updates -->
 - 28.12.2026: Kurulum aralığı penceresi (ayrı yardımcı süreç) eklendi; Windows gerçek makinede denendi, Linux sahte zenity ile. Açık: paketli uygulamayla gerçek NSIS kurulumunda ve gerçek Linux/macOS'ta denenmedi (yeni beta ile denenmeli, onay ister). <!-- alan: updates -->
 - 28.12.2026: Tam pencere güncelleme ekranı eklendi (indirme/hazırlık). Açık: editör kapanıp yeniden açılana kadarki kurulum aralığı hâlâ pencere göstermiyor (ayrı yardımcı pencere kararı bekliyor); ekran görsel olarak gerçek güncellemede denenmedi. <!-- alan: updates -->
 - 28.12.2026: Sürüm seçici (Güncelleme penceresi → Sürümler): belirli/eski sürüme geçiş, sürümün kendi Release klasöründen generic kaynakla. Açık: NSIS sessiz kurulumun eski sürüm üstüne yazması gerçek makinede denenmedi; denemek için yeni beta çıkar (onay ister). <!-- alan: updates -->
@@ -164,5 +165,4 @@ Kurallar:
 - 27.12.2026: GitHub Device Flow girişi gerçek hesapla denendi, sorun bildirilmedi. Açık: beta/kararlı güncelleme kanalı gerçek istemcide denenmedi (beta ön sürümü onay ister). <!-- alan: git-github -->
 - 27.12.2026: Gerçek makine denemesi tamamlandı (ajan, parola, kopma/yeniden bağlanma sorunsuz; kullanıcı bildirimi). Açık: anahtar dosyası yöntemi gerçek makinede denenmedi. <!-- alan: remote-ssh -->
 - 27.12.2026: SFTP kapalıyken ayrı 8 dilli hata (sftp-unavailable). Açık: parola yöntemi ve bağlantı kopması sonuçları kullanıcıdan teyit bekliyor. <!-- alan: remote-ssh -->
-- 27.12.2026: Ajan kapalıyken genel hata yerine no-agent mesajı. Açık: bağlantı kopması ve parola yöntemi gerçek makinede elle sınanmadı. <!-- alan: remote-ssh -->
 <!-- durum:end -->
