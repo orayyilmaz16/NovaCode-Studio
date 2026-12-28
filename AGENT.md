@@ -158,6 +158,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 28.12.2026: Sürüm seçici (Güncelleme penceresi → Sürümler): belirli/eski sürüme geçiş, sürümün kendi Release klasöründen generic kaynakla. Açık: NSIS sessiz kurulumun eski sürüm üstüne yazması gerçek makinede denenmedi; denemek için yeni beta çıkar (onay ister). <!-- alan: updates -->
 - 28.12.2026: Beta güncelleme yolu gerçek istemcide doğrulandı (1.43.1 → 1.43.2-beta.1). Açık: kararlı kanalın betayı görmediği denenmedi; beta/ssh-duzeltmeleri ve beta/guncelleme-denemesi dalları silinebilir (onay ister). <!-- alan: versioning -->
 - 28.12.2026: Beta kanalı ayarı denetime ulaşmıyordu (loadSettings().updateChannel undefined); düzeltildi. Açık: 1.43.0 ve v1.43.1-beta.1 bu hatayı taşıyor; beta güncellemenin gerçek istemcide denenmesi için düzeltmeli kararlı 1.43.1'e geçip ardından yeni bir beta (beta.2) çıkarmak gerekir (onay ister). <!-- alan: versioning -->
 - 28.12.2026: v1.43.1-beta.1 ön sürümü çıktı (28.12.2026; beta/ssh-duzeltmeleri dalı, main'e birleştirilmez; Release ön sürüm, latest hâlâ v1.43.0). Açık: Beta kanalından güncellemenin gerçek istemcide (Ayarlar → Güncelle) denenmesi; kararlı kanalın betayı görmediğinin doğrulanması; deneme bitince beta dalı silinir. <!-- alan: versioning -->
@@ -167,5 +168,4 @@ Kurallar:
 - 27.12.2026: Ajan kapalıyken genel hata yerine no-agent mesajı. Açık: bağlantı kopması ve parola yöntemi gerçek makinede elle sınanmadı. <!-- alan: remote-ssh -->
 - 27.12.2026: Windows OpenSSH + ssh-agent gerçek denemesi: giriş, SFTP, terminal çalıştı; ağaç bütçe sonrası gereksiz readdir düzeltildi. Açık: SFTP açılamayınca ayrı hata mesajı (8 dil); parola yöntemi, ajan kapalı hatası, bağlantı kopması elle sınanmadı. <!-- alan: remote-ssh -->
 - 27.12.2026: Gerçek Electron + gerçek yerel 7B ile ajan e2e (E2E_ONLY=agentreal): komut onayı, kontrol noktası geri alma, ret, debug_inspect geçti (iki koşuda kararlı). Açık: ajan penceresinin (ayrı BrowserWindow) arayüzü elle/DOM ile gezilmedi; model komutu bozarsa komut denetimleri atlanır. <!-- alan: qa-automation -->
-- 27.12.2026: Ajan döngü bekçisi (aynı çağrı+aynı sonuç 3. kez çalışmaz; engel hata sayılır, mevcut tekrar izleyicisi ajanı durdurur); wiki/SECURITY/Obsidian akış notu güncellendi. Önceki raporda 'tekrar koruması var' demiştim: yalnız başarısız çağrı tekrarı korunuyordu, başarılı-ama-aynı sonuç korunmuyordu; düzeltildi. Açık: ajan penceresi arayüzünün 7B ile elle gezilmesi. <!-- alan: ai-assistant -->
 <!-- durum:end -->

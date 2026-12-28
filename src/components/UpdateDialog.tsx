@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { AlertTriangle, ArrowUpCircle, CheckCircle2, Download, ExternalLink, Info, Loader2, RefreshCw, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import { Markdown } from './Markdown';
-import { checkForUpdates, downloadUpdate, formatBytes, installUpdate, useUpdate } from '../services/updateService';
-import type { ReleaseInfo } from '../types';
+import { checkForUpdates, cmpVersion, downloadUpdate, formatBytes, installUpdate, listVersions, switchToVersion, useUpdate } from '../services/updateService';
+import type { ReleaseInfo, SelectableVersion } from '../types';
 
-type Tab = 'update' | 'notes';
+type Tab = 'update' | 'notes' | 'versions';
 
 // VS Code tarzı güncelleme penceresi: sürüm, notlar, indirme yüzdesi, "yeniden başlat ve güncelle".
 export const UpdateDialog: React.FC<{ initialTab: Tab; autoDownload: boolean; onClose: () => void }> = ({ initialTab, autoDownload, onClose }) => {
@@ -13,6 +13,8 @@ export const UpdateDialog: React.FC<{ initialTab: Tab; autoDownload: boolean; on
   const [tab, setTab] = useState<Tab>(initialTab);
   const [releases, setReleases] = useState<ReleaseInfo[] | null>(null);
   const [relErr, setRelErr] = useState(false);
+  const [versions, setVersions] = useState<SelectableVersion[] | null>(null);
+  const [verErr, setVerErr] = useState(false);
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
@@ -24,6 +26,15 @@ export const UpdateDialog: React.FC<{ initialTab: Tab; autoDownload: boolean; on
     if (tab !== 'notes' || releases) return;
     void window.electronAPI?.update.releases().then((r) => { if (r.success) setReleases(r.releases); else setRelErr(true); }).catch(() => setRelErr(true));
   }, [tab, releases]);
+
+  useEffect(() => {
+    if (tab !== 'versions' || versions) return;
+    void listVersions()?.then((r) => { if (r.success) setVersions(r.versions); else setVerErr(true); }).catch(() => setVerErr(true));
+  }, [tab, versions]);
+
+  // Sürümü seç: denetim başlar, sonuç "Güncelleme" sekmesinde gösterilir (eskiyse geri dönüş uyarısıyla).
+  const pick = (version: string) => { setTab('update'); void switchToVersion(version); };
+  const busy = ['checking', 'downloading', 'ready', 'installing'].includes(u.status);
 
   const errText = u.error === 'network' ? t('updErrNetwork') : u.error === 'no-release' ? t('updErrNoRelease') : u.error === 'checksum' ? t('updErrChecksum') : t('updErrFailed');
   const btn = 'h-8 px-3 rounded-md text-[12.5px] flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors disabled:opacity-50';
@@ -38,6 +49,7 @@ export const UpdateDialog: React.FC<{ initialTab: Tab; autoDownload: boolean; on
           <div className="flex items-center gap-1 min-w-0 h-full">
             <button className={tabBtn(tab === 'update')} onClick={() => setTab('update')}>{t('updTabUpdate')}</button>
             <button className={tabBtn(tab === 'notes')} onClick={() => setTab('notes')}>{t('updTabNotes')}</button>
+            {u.supported && <button className={tabBtn(tab === 'versions')} onClick={() => setTab('versions')}>{t('updTabVersions')}</button>}
           </div>
           <button className="size-8 rounded-md flex items-center justify-center text-zinc-400 hover:text-zinc-100 hover:bg-nv-hover" onClick={onClose} aria-label={t('aiRemove')}><X size={16} /></button>
         </div>
@@ -56,7 +68,7 @@ export const UpdateDialog: React.FC<{ initialTab: Tab; autoDownload: boolean; on
                 <div className="min-w-0 flex-1">
                   <div className="text-[14px] font-medium text-zinc-100 wrap-break-word">
                     {u.status === 'checking' ? t('updChecking')
-                      : u.status === 'available' ? t('updAvailable').replace('{v}', u.latest)
+                      : u.status === 'available' ? t(u.downgrade ? 'updDowngradeAvail' : 'updAvailable').replace('{v}', u.latest)
                       : u.status === 'downloading' ? t('updDownloading').replace('{p}', String(u.percent))
                       : u.status === 'ready' ? t('updReady')
                       : u.status === 'installing' ? t('updInstalling')
@@ -90,15 +102,39 @@ export const UpdateDialog: React.FC<{ initialTab: Tab; autoDownload: boolean; on
               )}
 
               <div className="flex flex-wrap gap-2 pt-1">
-                {u.status === 'available' && u.channel === 'stable' && <button className={primary} onClick={() => void downloadUpdate()}><Download size={14} />{t('updDownload')}</button>}
+                {u.status === 'available' && u.channel === 'stable' && <button className={primary} onClick={() => void downloadUpdate()}><Download size={14} />{t(u.downgrade ? 'updDowngradeDownload' : 'updDownload')}</button>}
                 {u.status === 'ready' && <button className={primary} onClick={() => void installUpdate()}><RefreshCw size={14} />{t('updRestart')}</button>}
                 {(u.status === 'idle' || u.status === 'none' || u.status === 'error') && u.supported && (
                   <button className={primary} onClick={() => void checkForUpdates(autoDownload)}><RefreshCw size={14} />{u.status === 'error' ? t('updRetry') : t('updCheckNow')}</button>
                 )}
                 {u.status !== 'installing' && <button className={ghost} onClick={onClose}>{u.status === 'available' || u.status === 'ready' ? t('updLater') : t('updClose')}</button>}
               </div>
+              {u.downgrade && (u.status === 'available' || u.status === 'downloading' || u.status === 'ready') && <p className="text-[11.5px] text-amber-300/90 leading-snug">{t('updDowngradeNote')}</p>}
               {u.channel === 'dev' && <p className="text-[11.5px] text-sky-300/90 leading-snug">{t('updDevNote')}</p>}
               <p className="text-[10.5px] text-zinc-500 leading-snug">{t('updPrivacy')}</p>
+            </div>
+          )}
+
+          {tab === 'versions' && (
+            <div className="space-y-2">
+              <p className="text-[11.5px] text-zinc-400 leading-snug">{t('updVersionsHint')}</p>
+              {!versions && !verErr && <div className="flex items-center gap-2 text-zinc-500 text-[12.5px]"><Loader2 size={14} className="animate-spin" />{t('updChecking')}</div>}
+              {verErr && <p className="text-amber-300 text-[12.5px]">{t('updVersionsFailed')}</p>}
+              {versions?.length === 0 && <p className="text-zinc-500 text-[12.5px]">{t('updNoVersions')}</p>}
+              {versions?.map((v) => {
+                const older = !v.current && cmpVersion(v.version, u.current) < 0;
+                return (
+                  <div key={v.version} className="flex items-center justify-between gap-2 min-w-0 rounded-md border border-zinc-800 bg-zinc-900/40 ps-3 pe-2 py-1.5">
+                    <div className="min-w-0 flex items-center gap-2">
+                      <span className="text-[13px] font-medium text-zinc-100 truncate">v{v.version}</span>
+                      {v.prerelease && <span className="text-[10.5px] px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300">{t('updBetaTag')}</span>}
+                      {v.current && <span className="text-[10.5px] px-1.5 py-0.5 rounded-full bg-nv-active text-indigo-200">{t('updInstalledTag')}</span>}
+                      {v.date && <span className="text-[11px] text-zinc-500 shrink-0">{new Date(v.date).toLocaleDateString()}</span>}
+                    </div>
+                    {!v.current && <button className={ghost} disabled={busy} onClick={() => pick(v.version)}>{t(older ? 'updRollbackTo' : 'updSwitchTo')}</button>}
+                  </div>
+                );
+              })}
             </div>
           )}
 
