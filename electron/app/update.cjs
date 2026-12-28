@@ -28,6 +28,7 @@ const FEED = !app.isPackaged ? process.env.NOVA_UPDATE_FEED || '' : '';
 
 let updater = null;
 // Kanal: 'stable' = setup (.exe) ile kurulu uygulama → denetle/indir/kur; 'dev' = kaynaktan çalışan geliştirme sürümü → hiç denetleme yapmaz.
+let betaOnly = false; // son denetim beta kanalında mı
 const channel = () => (app.isPackaged || FEED ? 'stable' : 'dev');
 let state = { status: 'idle', current: app.getVersion(), latest: '', notes: '', percent: 0, transferred: 0, total: 0, speed: 0, error: '', checkedAt: 0, supported: false, channel: 'dev', releaseUrl: '', downgrade: false, foreground: false };
 
@@ -145,6 +146,11 @@ function register({ getWindow, timing, helper }) {
     u.__novaBound = true;
     u.on('checking-for-update', () => setState({ status: 'checking', error: '', foreground: false }, send));
     u.on('update-available', async (info) => {
+      // Beta kanalı yalnız beta sürümlerini önerir; kararlıya geçmek için kanal elle değiştirilir (ya da Sürümler sekmesinden seçilir)
+      if (betaOnly && !u.__novaPinned && !/-beta\.\d+$/.test(String(info && info.version))) {
+        setState({ status: 'none', latest: app.getVersion(), notes: '', checkedAt: Date.now(), downgrade: false, foreground: false }, send);
+        return;
+      }
       if (state.status === 'ready' || state.status === 'downloading') return;
       setState({ status: 'available', latest: info.version, notes: '', percent: 0, checkedAt: Date.now(), downgrade: cmpVer(info.version, app.getVersion()) < 0 }, send);
       const notes = await notesFor(info.version);
@@ -175,7 +181,8 @@ function register({ getWindow, timing, helper }) {
     if (updater && updater.__novaPinned && state.status === 'available' && Date.now() - (updater.__novaPinnedAt || 0) < pinHoldMs) return state;
     restoreFeed(bind());
     // Kanal: beta = ön sürümler (GitHub "pre-release") de aday olur; varsayılan kararlı. Normal denetim geri sürüme geçmez; geri/belirli sürüm yalnız sürüm seçiciyle (update:switch).
-    bind().allowPrerelease = !!(opts && opts.beta === true);
+    betaOnly = !!(opts && opts.beta === true);
+    bind().allowPrerelease = betaOnly;
     try { await bind().checkForUpdates(); } catch (e) { setState({ status: 'error', error: errCode(e) }, send); }
     return state;
   });

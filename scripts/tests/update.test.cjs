@@ -447,6 +447,19 @@ const section = (t) => console.log(`\n# ${t}`);
   await handlers['update:check']({}, {});
   ok(up.feeds.length === feedsAfter, 'sabitleme yokken denetim kaynağa dokunmaz');
   up.last.emit('update-not-available', { version: '1.10.1' });
+  // beta kanalı yalnız beta önerir (kararlıya kanal değiştirerek ya da Sürümler sekmesinden geçilir)
+  await handlers['update:check']({}, { beta: true });
+  up.last.emit('update-available', { version: '1.99.0' });
+  ok(lastState().status === 'none', 'beta kanalı: daha yeni kararlı sürüm önerilmez');
+  await handlers['update:check']({}, { beta: true });
+  up.last.emit('update-available', { version: '2.0.0-beta.1' });
+  ok(lastState().status === 'available' && lastState().latest === '2.0.0-beta.1', 'beta kanalı: yeni beta önerilir');
+  up.last.emit('update-not-available', { version: '2.0.0-beta.1' });
+  await handlers['update:check']({}, { beta: false });
+  up.last.emit('update-available', { version: '1.99.0' });
+  ok(lastState().status === 'available' && lastState().latest === '1.99.0', 'kararlı kanal: kararlı sürüm önerilir');
+  up.last.emit('update-not-available', { version: '1.99.0' });
+  up.last.emit('update-not-available', { version: '1.10.1' });
   // bekleyen sürüm seçimi: arka plan denetimi onay beklerken seçimi ezmez; süre dolunca ya da seçim bitince denetim yine çalışır
   await handlers['update:switch']({}, { version: '1.9.0' });
   up.last.emit('update-available', { version: '1.9.0' });
