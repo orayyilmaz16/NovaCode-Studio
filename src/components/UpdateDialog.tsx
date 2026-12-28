@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AlertTriangle, ArrowUpCircle, CheckCircle2, Download, ExternalLink, Info, Loader2, RefreshCw, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import { Markdown } from './Markdown';
-import { checkForUpdates, cmpVersion, downloadUpdate, formatBytes, installUpdate, listVersions, switchToVersion, useUpdate } from '../services/updateService';
+import { checkForUpdates, cmpVersion, downloadUpdate, formatBytes, installUpdate, isBetaChannel, listVersions, switchToVersion, useUpdate } from '../services/updateService';
 import type { ReleaseInfo, SelectableVersion } from '../types';
 
 type Tab = 'update' | 'notes' | 'versions';
@@ -74,7 +74,7 @@ export const UpdateDialog: React.FC<{ initialTab: Tab; autoDownload: boolean; on
                       : u.status === 'installing' ? t('updInstalling')
                       : u.status === 'error' ? errText
                       : u.status === 'unsupported' ? t('updUnsupported')
-                      : t('updUpToDate').replace('{v}', u.current)}
+                      : t(isBetaChannel() ? 'updUpToDateBeta' : 'updUpToDate').replace('{v}', u.current)}
                   </div>
                   <div className="text-[11.5px] text-zinc-500 mt-0.5">
                     {t('updCurrent').replace('{v}', u.current)}{u.checkedAt ? ` · ${t('updLastChecked').replace('{t}', new Date(u.checkedAt).toLocaleTimeString())}` : ''}

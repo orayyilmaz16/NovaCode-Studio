@@ -935,6 +935,9 @@ export const UI_TEXT = {
   setDesc_treeAutoReveal: {
     tr: "Bir sekmeye geçince ya da dosya açınca Gezgin ilgili klasörleri açar ve dosyaya kaydırır.", en: "When you switch tabs or open a file, Explorer expands its folders and scrolls to it.", de: "Beim Wechseln des Tabs oder Öffnen einer Datei klappt der Explorer die Ordner auf und scrollt dorthin.", ru: "При переключении вкладки или открытии файла проводник раскрывает папки и прокручивает к файлу.", ar: "عند تبديل التبويب أو فتح ملف يفتح المستكشف المجلدات ويمرّر إليه.", es: "Al cambiar de pestaña o abrir un archivo, el Explorador abre sus carpetas y se desplaza hasta él.", fr: "En changeant d’onglet ou en ouvrant un fichier, l’Explorateur déplie ses dossiers et y défile.", az: "Vərəq dəyişəndə və ya fayl açılanda Gəzgin qovluqları açıb fayla sürüşdürür.",
   },
+  updUpToDateBeta: {
+    tr: "Beta kanalındasın: yeni beta sürümü yok (v{v})", en: "You are on the Beta channel: no newer beta version (v{v})", de: "Du bist im Beta-Kanal: keine neuere Beta-Version (v{v})", ru: "Вы в бета-канале: новой бета-версии нет (v{v})", ar: "أنت في قناة بيتا: لا يوجد إصدار بيتا أحدث (v{v})", es: "Estás en el canal Beta: no hay una beta más reciente (v{v})", fr: "Tu es sur le canal Bêta : aucune bêta plus récente (v{v})", az: "Beta kanalındasan: daha yeni beta versiyası yoxdur (v{v})",
+  },
   updUpToDate: {
     tr: "Son sürümdesiniz (v{v})", en: "You are on the latest version (v{v})", de: "Du hast die neueste Version (v{v})", ru: "У вас последняя версия (v{v})", ar: "أنت على أحدث إصدار (v{v})", es: "Tienes la última versión (v{v})", fr: "Vous avez la dernière version (v{v})", az: "Ən son versiyadasınız (v{v})",
   },

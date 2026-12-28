@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261228-175952-beta-yeni-surum-yok-eb2f|improve · Güncelleme penceresi]] → [[updates]] · [[i18n]] · [[versioning]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
