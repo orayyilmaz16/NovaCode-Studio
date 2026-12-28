@@ -112,7 +112,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - `Q-CONSOLE` `src/mockFiles.ts` (16.12.2026): örnek dosya içeriği (metin), uygulama kodu değil
 
 ## Kasa sağlığı (Obsidian notları)
-- **Kasa sağlık skoru: 90/100** (ceza: yaklaşan boyut −10)
+- **Kasa sağlık skoru: 88/100** (ceza: yaklaşan boyut −10, hiçbir aksiyonda anılmayan test −2)
 - Kabul listesi inceleyeni: kurucu 16
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
 - Yaklaşan (≥ 16 KB): [[actions/agent-board|agent-board]] 17 KB, [[actions/ai-assistant|ai-assistant]] 19 KB, [[actions/audit|audit]] 16 KB, [[actions/data-viewers|data-viewers]] 19 KB, [[actions/editor-tools|editor-tools]] 19 KB, [[actions/extensions|extensions]] 19 KB, [[actions/performance|performance]] 16 KB, [[actions/qa-automation|qa-automation]] 18 KB, [[actions/search-palette|search-palette]] 16 KB, [[actions/ui-design|ui-design]] 18 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 19 KB
@@ -121,7 +121,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 0 not): yok
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): analytics, doc-sync, lsp, merge-conflicts, sync-deploy, testing
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/335
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 1/336
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 

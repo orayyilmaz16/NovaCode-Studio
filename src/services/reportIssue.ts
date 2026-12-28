@@ -35,7 +35,7 @@ export function collectIssueInfo(): IssueInfo {
   const desktop = typeof window !== 'undefined' && !!window.electronAPI;
   const nav = typeof navigator !== 'undefined' ? navigator : ({ platform: '', userAgent: '' } as Navigator);
   let setting: unknown;
-  try { setting = (loadSettings() as unknown as Record<string, unknown>).updateChannel; } catch { /* ayar yok */ }
+  try { setting = loadSettings().values.updateChannel; } catch { /* ayar yok */ }
   return { version, os: detectOs(nav.platform || '', nav.userAgent || ''), channel: detectChannel(version, desktop, setting), desktop };
 }
 

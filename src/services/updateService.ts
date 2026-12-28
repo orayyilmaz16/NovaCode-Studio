@@ -24,7 +24,9 @@ export function useUpdate(): UpdateState {
 }
 
 // Kanal ayarı (kararlı/beta) denetim anında okunur; beta = GitHub ön sürümleri de aday olur.
-export const checkForUpdates = (autoDownload = false) => window.electronAPI?.update.check({ autoDownload, beta: (loadSettings() as unknown as Record<string, unknown>).updateChannel === 'beta' });
+// Not: loadSettings() `{ values }` döndürür; kanal `.values.updateChannel` altındadır (eskiden nesnenin üstünden okunduğu için beta hiç seçilmiyordu).
+export const isBetaChannel = (): boolean => loadSettings().values.updateChannel === 'beta';
+export const checkForUpdates = (autoDownload = false) => window.electronAPI?.update.check({ autoDownload, beta: isBetaChannel() });
 export const downloadUpdate = () => window.electronAPI?.update.download();
 export const installUpdate = () => { track('update_install'); return window.electronAPI?.update.install(); };
 

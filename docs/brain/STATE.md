@@ -615,7 +615,7 @@
 | `src/services/treeFilter.ts` | 50 |
 | `src/services/trustService.ts` | 94 |
 | `src/services/tryActions.ts` | 14 |
-| `src/services/updateService.ts` | 31 |
+| `src/services/updateService.ts` | 33 |
 | `src/services/usageStats.ts` | 37 |
 | `src/services/useAppEffects.ts` | 96 |
 | `src/services/useBackgroundUpdates.ts` | 28 |
@@ -1106,6 +1106,7 @@
 | `scripts/tests/trust-dialog.test.cjs` | 135 |
 | `scripts/tests/trust.test.cjs` | 95 |
 | `scripts/tests/try-actions.test.cjs` | 32 |
+| `scripts/tests/update-channel.test.cjs` | 29 |
 | `scripts/tests/update.test.cjs` | 291 |
 | `scripts/tests/usage-stats.test.cjs` | 51 |
 | `scripts/tests/vault-hook.test.cjs` | 86 |
