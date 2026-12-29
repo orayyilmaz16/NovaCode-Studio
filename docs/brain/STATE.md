@@ -753,6 +753,7 @@
 | `scripts/live-check.cjs` | 159 |
 | `scripts/make-icons.cjs` | 29 |
 | `scripts/memory-soak.mjs` | 121 |
+| `scripts/merge-weights.mjs` | 37 |
 | `scripts/not-dogrula.mjs` | 30 |
 | `scripts/nova-ext.mjs` | 90 |
 | `scripts/obsidian-check.mjs` | 100 |
@@ -986,6 +987,7 @@
 | `scripts/tests/md-export.test.cjs` | 32 |
 | `scripts/tests/md-outline.test.cjs` | 93 |
 | `scripts/tests/memory-soak.test.cjs` | 18 |
+| `scripts/tests/merge-weights.test.cjs` | 29 |
 | `scripts/tests/model-compare.test.cjs` | 38 |
 | `scripts/tests/model-route.test.cjs` | 38 |
 | `scripts/tests/named-layouts.test.cjs` | 47 |
@@ -1382,6 +1384,7 @@
 | `.github/workflows/security.yml` | Güvenlik Taraması | `codeql` (CodeQL), `secrets` (Gizli anahtar taraması (gitleaks)), `dependency-review` (Bağımlılık incelemesi), `audit-scan` (Sürekli denetim raporu), `audit-weekly` (Haftalık npm audit), `osv-scanner` (Açık taraması (OSV, package-lock)), `osv-scanner-pr` (Açık taraması (OSV, PR farkı)), `semgrep` (Statik kod taraması (Semgrep)) |
 | `.github/workflows/sprint-cadence.yml` | Sprint otomasyonu (haftalık) | `cadence` (Sprint takvimi ve devir) |
 | `.github/workflows/template-fresh.yml` | Şablon güncelliği | `fresh` (Şablon aralıklarını doğrula) |
+| `.github/workflows/test-weights.yml` | Test ağırlıklarını yenile (haftalık) | `yenile` (Ağırlıkları ölç ve gerekirse PR aç) |
 | `.github/workflows/wiki-sync.yml` | Wiki yayınla | `publish` (Wiki deposuna aynala) |
 | `.github/workflows/windows-tests.yml` | Windows ve macOS testleri (gece) | `testler` (Testler (${{ matrix.label }})), `bildir` (Issue aç / güncelle / kapat) |
 
