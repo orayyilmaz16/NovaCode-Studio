@@ -54,6 +54,6 @@ purpose: Windows kod imzalama: bugünkü durum, ücretsiz açık kaynak imza pro
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[ci-cd]]
-- **Kardeş notlar:** [[ci-cd-gecmis]] · [[surum-geri-alma]]
+- **Kardeş notlar:** [[ci-cd-gecmis]] · [[ci-cd-yol-haritasi]] · [[ci-hizlandirma-29-12]] · [[surum-geri-alma]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
