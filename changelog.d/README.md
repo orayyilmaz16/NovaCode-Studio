@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261229-133819-ci-hizlanma-e253|improve · Daha hızlı sürüm hattı]] → [[versioning]] · [[docs/brain/actions/audit|audit]] · [[ci-cd]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
