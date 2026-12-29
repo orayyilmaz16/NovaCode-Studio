@@ -16,11 +16,19 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npx vite build
-      - name: dizin (yalniz paketleme)
-        run: /usr/bin/time -p npx electron-builder --mac --arm64 --dir --publish never 2>&1 | tail -n 4
-      - name: zip arm64
-        run: /usr/bin/time -p npx electron-builder --mac zip --arm64 --publish never 2>&1 | tail -n 4
-      - name: dmg arm64
-        run: /usr/bin/time -p npx electron-builder --mac dmg --arm64 --publish never 2>&1 | tail -n 4
-      - name: zip+dmg x64
-        run: /usr/bin/time -p npx electron-builder --mac --x64 --publish never 2>&1 | tail -n 4
+      - name: zip varsayilan
+        run: |
+          /usr/bin/time -p npx electron-builder --mac zip --arm64 --publish never 2>&1 | tail -n 3
+          ls -l release/*.zip | awk '{print $5, $9}'; rm -f release/*.zip
+      - name: zip store
+        run: |
+          /usr/bin/time -p npx electron-builder --mac zip --arm64 --publish never -c.compression=store 2>&1 | tail -n 3
+          ls -l release/*.zip | awk '{print $5, $9}'; rm -f release/*.zip
+      - name: zip normal
+        run: |
+          /usr/bin/time -p npx electron-builder --mac zip --arm64 --publish never -c.compression=normal 2>&1 | tail -n 3
+          ls -l release/*.zip | awk '{print $5, $9}'; rm -f release/*.zip
+      - name: zip maximum
+        run: |
+          /usr/bin/time -p npx electron-builder --mac zip --arm64 --publish never -c.compression=maximum 2>&1 | tail -n 3
+          ls -l release/*.zip | awk '{print $5, $9}'
