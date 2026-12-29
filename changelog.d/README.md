@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261229-071708-karsilama-gereksiz-cizim-7e08|improve · Daha akıcı arayüz]] → [[explorer]] · [[smart-welcome]] · [[ui-design]]
 - [[20261228-175952-beta-yeni-surum-yok-eb2f|improve · Güncelleme penceresi]] → [[updates]] · [[i18n]] · [[versioning]]
 
 Bağlam: [[MAP]]

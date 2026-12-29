@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 29.12.2026: Karşılama ekranı satır içi onForgetRecent yüzünden her çizimde yeniden çiziliyordu (sidebar 1805 → 965). Açık: perf:render CI'da continue-on-error, aşım sessiz geçiyor; ileride bilgilendirme olarak PR yorumu ya da zorunlu yapılabilir. <!-- alan: performance -->
 - 29.12.2026: updates.md 27 KB'tan 19 KB'a indi; gerçek makine bulguları ve ölçümler details/updates-bulgular.md'ye taşındı. Kurulum 32,5 → 10–12 sn (kullanıcı ölçümü), taban ≈ 5,7 sn. <!-- alan: updates -->
 - 29.12.2026: update-timing.json quitMs/installerMs ayrıntısı eklendi; bir sonraki güncellemede kullanıcı makinesinde hangi adımın uzun sürdüğü görülecek (kullanıcı ölçümü: 23,9 → 20,7 sn Defender dışlamasıyla). Açık: kullanıcı makinesinde installerMs ölçülecek. <!-- alan: updates -->
 - 29.12.2026: Güncelleme sonrası açılış yavaşsa Defender dışlaması rehberi wiki Kurulum/Installation sayfalarına eklendi (uygulama ayarı kendisi değiştirmez; yalnız kurulum klasörü, kullanıcı kararı). <!-- alan: updates -->
@@ -165,5 +166,4 @@ Kurallar:
 - 28.12.2026: Beta yayını otomatikleşti (npm run beta:release). Kurucu kalıcı izni: beta ve kararlı sürümler onay sorulmadan çıkar. <!-- alan: versioning -->
 - 28.12.2026: Sürümler listesi kanala göre ayrıldı (beta: yalnız beta, kararlı: yalnız kararlı). Açık: gerçek makinede denenmedi. <!-- alan: updates -->
 - 28.12.2026: Kurulum boyutu küçültüldü (arayüz paketleri devDependencies, 7 locale). Açık: yeni installMs gerçek makinede ölçülecek (önceki 24,6 sn); ilk güncellemede fark indirme normalden büyük olabilir (dosya düzeni değişti). SBOM yalnız ana süreç paketlerini listeler. <!-- alan: updates -->
-- 28.12.2026: Beta kanalı yalnız beta öneriyor (kararlı sürüm önerilmez). Açık: ayarlardaki kanal açıklama metni (8 dil) bu davranışı henüz anlatmıyor; gerçek betada denenmedi. <!-- alan: updates -->
 <!-- durum:end -->
