@@ -28,7 +28,7 @@ Tüm 3. parti action'lar tam commit SHA'ya sabit (yanında sürüm yorumu). Rele
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[ci-cd]]
-- **Kardeş notlar:** [[kod-imzalama-arastirma]]
+- **Kardeş notlar:** [[kod-imzalama-arastirma]] · [[surum-geri-alma]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 
