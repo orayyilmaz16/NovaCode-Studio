@@ -3,8 +3,8 @@ action: ci-cd
 purpose: GitHub Actions, audit, bundle bütçesi ve yayın hattı
 reads: [CLAUDE, AGENT, STATE, release]
 writes: [AGENT, DECISIONS, CHANGELOG]
-watches: [.github/workflows/]
-enforcedBy: [scripts/tests/repo-meta.test.cjs, scripts/tests/deps.test.cjs]
+watches: [.github/workflows/, scripts/ci-timing.mjs]
+enforcedBy: [scripts/tests/repo-meta.test.cjs, scripts/tests/deps.test.cjs, scripts/tests/ci-timing.test.cjs]
 triggers: ["ci", "actions", "workflow", "audit", "pipeline", "deploy"]
 type: aksiyon
 ---
@@ -100,11 +100,16 @@ Her PR açıklaması [[.github/pull_request_template|PR şablonunu]] izler (değ
 - **Yazar:** [[AGENT]] · [[DECISIONS]] · [[CHANGELOG]]
 - **İlgili notlar:** [[pull_request_template|PR şablonu]]
 - **Ayrıntı notları:** [[ci-cd-gecmis]] · [[kod-imzalama-arastirma]]
-- **Denetleyen testler:** `repo-meta.test.cjs`, `deps.test.cjs`
-- **İzlediği kod:** `.github/workflows/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`
+- **İzlediği kod:** `.github/workflows/`, `scripts/ci-timing.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[qa-agile]] (test ×1) · [[obsidian]] (kod ×1) · [[wiki]] (kod ×1)
-- **Açık işler:** [[20261229-093958-kod-imzalama-arastirma-c2d5|29.12.2026 · kod-imzalama-arastirma]]: kurucu kararı: SignPath Foundation başvurusu (MFA'lı hesap) ya da ücretli sertifika; onay…
+- **Açık işler:** [[20261229-124458-ci-hizlandirma-1-e6b5|29.12.2026 · ci-hizlandirma-1]]: her adımdan sonra süreyi başlangıçla karşılaştır. · [[20261229-093958-kod-imzalama-arastirma-c2d5|29.12.2026 · kod-imzalama-arastirma]]: kurucu kararı: SignPath Foundation başvurusu (MFA'lı hesap) ya da ücretli sertifika; onay…
 - **İlgili kararlar (tahmini):** [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52), IDE M…]] · [[karar-2026-12#24.12.2026 — Erişilebilirlik denetimi (a11y audit), özellik e2e'si, odak tuzağı sağlamlaştırma|24.12.2026 — Erişilebilirlik denetimi (a11y:audit), öze…]] · [[karar-2026-12#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]]
 - **Son sürümler (tahmini):** [[v1.26.1]] · [[v1.24.0]] · [[v1.17.2]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## CI hızlandırma planı (29.12.2026)
+Plan 22 madde; sıra 1 → 3 → 10 → 2 → 8 → 13 → 12 → 15, her adım tek PR, kazanç ölçülemezse geri alınır, kapılar (çizim, bellek, güvenlik) gevşetilmez.
+- **Başlangıç ölçümü:** PR ≈ 3,5 dk (kalite 211 sn: testler 110, çizim sayımı 37, bellek 34). Sürüm ≈ 10 dk (paket macOS 169 / Windows 128 / Linux 67 sn, Release 85, imza doğrulama 53).
+- **Adım 1 (yapıldı):** `sure-ozeti` işi + `scripts/ci-timing.mjs` iş/adım sürelerini iş özetine yazar (bilgi, `continue-on-error`). Yerelde: `node scripts/ci-timing.mjs <run-id> --repo sahip/ad`.

@@ -733,6 +733,7 @@
 | `scripts/check-hygiene.mjs` | 75 |
 | `scripts/check-links.mjs` | 123 |
 | `scripts/check-version.mjs` | 88 |
+| `scripts/ci-timing.mjs` | 40 |
 | `scripts/dep-changelog.mjs` | 52 |
 | `scripts/dep-review.mjs` | 56 |
 | `scripts/dep-update.mjs` | 336 |
@@ -851,6 +852,7 @@
 | `scripts/tests/check-links.test.cjs` | 100 |
 | `scripts/tests/checkpoints-persist.test.cjs` | 40 |
 | `scripts/tests/checkpoints.test.cjs` | 62 |
+| `scripts/tests/ci-timing.test.cjs` | 26 |
 | `scripts/tests/cmd-effects.test.cjs` | 49 |
 | `scripts/tests/code-ask.test.cjs` | 48 |
 | `scripts/tests/code-review.test.cjs` | 69 |
@@ -1359,7 +1361,7 @@
 | `.github/workflows/auto-fix.yml` | Otomatik düzeltme (mekanik kapı, ücretsiz) | `fix` (Düzelt, dal aç, PR aç, CI'ı tetikle) |
 | `.github/workflows/auto-release.yml` | Otomatik sürüm hazırlığı | `prepare` (Sürümü hazırla ve PR aç) |
 | `.github/workflows/backfill-desktop.yml` | Eski sürümlere macOS ve Linux paketi ekle | `plan`, `build` (${{ matrix.tag }} (${{ matrix.os }})) |
-| `.github/workflows/ci-cd.yml` | CI/CD - Kalite, Güvenlik, Sürüm, Masaüstü Release | `quality` (Kalite, Güvenlik ve Performans), `version` (Otomatik Sürümleme), `desktop-smoke` (Masaüstü paketleme denetimi (${{ matrix.label }})), `build-desktop` (Paket (${{ matrix.label }})), `release-desktop` (GitHub Release (Windows, macOS, Linux)), `verify-release` (Yayın imzası doğrulama) |
+| `.github/workflows/ci-cd.yml` | CI/CD - Kalite, Güvenlik, Sürüm, Masaüstü Release | `quality` (Kalite, Güvenlik ve Performans), `version` (Otomatik Sürümleme), `desktop-smoke` (Masaüstü paketleme denetimi (${{ matrix.label }})), `build-desktop` (Paket (${{ matrix.label }})), `release-desktop` (GitHub Release (Windows, macOS, Linux)), `verify-release` (Yayın imzası doğrulama), `sure-ozeti` (CI süre özeti) |
 | `.github/workflows/ci-failure-issue.yml` | CI hata bildirimi (otomatik issue) | `report` (Issue aç / güncelle / kapat) |
 | `.github/workflows/dep-advisory.yml` | Bağımlılık açığı otopilotu | `advisory` (Açık yama, PR aç) |
 | `.github/workflows/dep-autopilot.yml` | Bağımlılık otopilotu | `autopilot` (Rapor, güncelle, PR aç) |
