@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261229-172244-ci-yol-a1-c4-c424|29.12.2026 · ci-yol-a1-c4]] → [[ci-cd]]
 - [[20261229-170915-ci-guvenlik-e1-e3-be30|29.12.2026 · ci-guvenlik-e1-e3]] → [[ci-cd]]
 - [[20261229-165925-ci-yol-haritasi-803f|29.12.2026 · ci-yol-haritasi]] → [[ci-cd]]
 - [[20261229-162307-ci-liste-18-actionlint-934b|29.12.2026 · ci-liste-18-actionlint]] → [[ci-cd]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261229-093958-kod-imzalama-arastirma-c2d5|29.12.2026 · kod-imzalama-arastirma]] → [[ci-cd]]
 - [[20261229-093200-cizim-kapisi-a952|29.12.2026 · cizim-kapisi]] → [[performance]]
 - [[20261229-092220-yazma-senaryosu-fd41|29.12.2026 · yazma-senaryosu]] → [[performance]]
-- [[20261229-085918-auto-release-tetikleyici-3a05|29.12.2026 · auto-release-tetikleyici]] → [[versioning]]
 - [[20261229-071720-render-gerileme-886b|29.12.2026 · render-gerileme]] → [[performance]]
 - [[20261229-060939-kurulum-suresi-ayrinti-0bff|29.12.2026 · kurulum-suresi-ayrinti]] → [[updates]]
 - [[20261228-192926-kurulum-suresi-olcum-fd48|28.12.2026 · kurulum-suresi-olcum]] → [[updates]]

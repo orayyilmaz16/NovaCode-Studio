@@ -1,7 +1,7 @@
 name: Test ağırlıklarını yenile (haftalık)
 
 # CI test parçaları scripts/test-weights.json ile dengelenir. Testler değiştikçe ağırlıklar eskir; bu iş her hafta tüm testleri 3 kez koşar,
-# test başına en düşük süreyi alır (gürültü şişirmesin) ve YALNIZ mevcut dağılım gerçek yükte %15'ten fazla dengesizse PR açar
+# test başına en düşük süreyi alır (gürültü şişirmesin) ve YALNIZ mevcut dağılım gerçek yükte %10'dan fazla dengesizse PR açar
 # (scripts/merge-weights.mjs). PR zorunlu kontroller yeşil olunca auto-merge olur. Kural: docs/brain/actions/ci-cd.md
 on:
   schedule:
@@ -41,7 +41,7 @@ jobs:
       - name: Birleştir ve dengesizliği ölç
         id: plan
         run: |
-          out=$(node scripts/merge-weights.mjs "$RUNNER_TEMP"/w*.json --out "$RUNNER_TEMP/yeni.json" --current scripts/test-weights.json)
+          out=$(node scripts/merge-weights.mjs "$RUNNER_TEMP"/w*.json --out "$RUNNER_TEMP/yeni.json" --current scripts/test-weights.json --threshold 0.10)
           echo "$out"
           echo "update=$(node -p "JSON.parse(process.argv[1]).update" "$out")" >> "$GITHUB_OUTPUT"
           echo "imbalance=$(node -p "JSON.parse(process.argv[1]).imbalance" "$out")" >> "$GITHUB_OUTPUT"
@@ -65,7 +65,7 @@ jobs:
           git commit -m "chore(auto): test ağırlıkları yenilendi (dengesizlik ${IMB})"
           git push origin "$branch"
           gh pr create --base main --head "$branch" --title "chore(auto): test ağırlıkları yenilendi" \
-            --body "CI test parçaları ${IMB} oranında dengesizdi (eşik 0,15). Ağırlıklar 3 koşunun en düşüğüyle yenilendi (scripts/merge-weights.mjs). CI yeşil olunca birleşir."
+            --body "CI test parçaları ${IMB} oranında dengesizdi (eşik 0,10). Ağırlıklar 3 koşunun en düşüğüyle yenilendi (scripts/merge-weights.mjs). CI yeşil olunca birleşir."
           if [ "$HAS_RELEASE_TOKEN" != "true" ]; then
             GH_TOKEN="$GITHUB_TOKEN_FALLBACK" gh workflow run ci-cd.yml --ref "$branch"
             GH_TOKEN="$GITHUB_TOKEN_FALLBACK" gh workflow run security.yml --ref "$branch"

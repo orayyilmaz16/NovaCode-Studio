@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 29.12.2026: Yol haritasi A1(butce testi) A2 A7 A8 C4 yapildi. Not: syncserver-github testi CI'da bir kez iki denemede de dustu, yeniden kosuda gecti (kararsiz; main'de otomatik issue acacak). Siradaki A4/A5 (composite action, reusable bildir), C1-C3, C5, D1, D2, B1-B4, B7, E5, E6, E10, E11, F1-F5. <!-- alan: ci-cd -->
 - 29.12.2026: Yol haritasi E1 (Scorecard), E2 (zizmor kapisi, 8 yuksek bulgu duzeltildi), E3 (npm audit signatures) yapildi. Acik: ilk Scorecard puanini oku ve dusuk puanli kontrolleri yol haritasina ekle; kalan 11 artipacked orta bulgu. <!-- alan: ci-cd -->
 - 29.12.2026: CI/CD yol haritasi yazildi (details/ci-cd-yol-haritasi): 40 madde, A hiz, B dagitim, C performans, D olceklenebilirlik, E guvenlik, F is akisi. Acik: oneri sirasi 1 (E3 npm audit signatures, E2 zizmor, E1 Scorecard). <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 15 yapilamaz (kisisel hesapta merge queue yok), 18 actionlint iş akışı denetimi eklendi. Acik: depo kurulusa tasinirsa merge queue yeniden dene. <!-- alan: ci-cd -->
@@ -164,5 +165,4 @@ Kurallar:
 - 29.12.2026: CI is listesi 7: haftalik CI sure trendi issue yorumu (ci-trend.yml). Acik: Testler 3/3 hala en yavas (CI'da 67 sn vs 45), haftalik agirlik isi CI olcumuyle duzeltecek. Siradaki 12, 13, 14, 15. <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 16 (surum notu uyarisi), 17 (runner dakikasi ozeti), 9 (Linux paketi kritik yolda degil). Siradaki 7 (trend), 12 (haftalik beta), 13 (geri alma kilavuzu), 14 (PR onizleme), 15 (merge queue). <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 3: yayin sonrasi kurulum duman testi (kurulum-duman). Acik: sonraki surum kosusunda isin yesil dogrulanmasi (NSIS /D= yolu). Siradaki 9, 7, 12, 13, 14, 15, 16, 17. <!-- alan: ci-cd -->
-- 29.12.2026: Gece macOS testinde debug.test.cjs realpath farki (test duzeltildi). Acik: gece koşusu yeşil mi (02:41 UTC) izle. <!-- alan: ci-cd -->
 <!-- durum:end -->
