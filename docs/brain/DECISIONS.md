@@ -6,11 +6,11 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 **Konular (tahmini, aksiyon tetikleyicilerine göre):**
 
 - [[docs/brain/actions/ai-assistant|ai-assistant]] (9): [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]] · [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]] · [[DECISIONS#26.12.2026 — Eklenti ajan araçlarına şema katmanı (G61)|26.12.2026 — Eklenti ajan araçlarına şema katma…]] …(+6)
-- [[versioning]] (4): [[DECISIONS#28.12.2026 — Beta ve kararlı sürümler onay sorulmadan otomatik çıkar|28.12.2026 — Beta ve kararlı sürümler onay soru…]] · [[DECISIONS#28.12.2026 — Sürümler listesi yalnız kendi kanalının sürümlerini gösterir|28.12.2026 — Sürümler listesi yalnız kendi kana…]] · [[DECISIONS#28.12.2026 — Beta kanalı kararlı sürüm önermez|28.12.2026 — Beta kanalı kararlı sürüm önermez]] …(+1)
+- [[versioning]] (5): [[DECISIONS#29.12.2026 — auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi|29.12.2026 — auto-release changelog.d'yi de izl…]] · [[DECISIONS#28.12.2026 — Beta ve kararlı sürümler onay sorulmadan otomatik çıkar|28.12.2026 — Beta ve kararlı sürümler onay soru…]] · [[DECISIONS#28.12.2026 — Sürümler listesi yalnız kendi kanalının sürümlerini gösterir|28.12.2026 — Sürümler listesi yalnız kendi kana…]] …(+2)
 - [[devcontainer]] (3): [[DECISIONS#26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol eşlemesi (G75), katı ağ yok (G14)|26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol …]] · [[DECISIONS#26.12.2026 — Açık işler kapsayıcı zaman aşımı kimlikle öldürülür (G75), yarım worktree'ler otomatik süpürülür (G26)|26.12.2026 — Açık işler: kapsayıcı zaman aşımı …]] · [[DECISIONS#26.12.2026 — Ajan komutları geliştirme kapsayıcısında (G75) docker exec, onaylı başlatma, ayrıcalıksız (yeni bağımlılık yok)|26.12.2026 — Ajan komutları geliştirme kapsayıc…]]
 - [[updates]] (3): [[DECISIONS#28.12.2026 — Güncelleme sonrası yeniden açılış arayüz paketleri devDependencies, yalnız 7 locale|28.12.2026 — Güncelleme sonrası yeniden açılış:…]] · [[DECISIONS#28.12.2026 — Yenilikler penceresi güncellemeden sonra kendiliğinden açılır|28.12.2026 — Yenilikler penceresi güncellemeden…]] · [[DECISIONS#28.12.2026 — Sürüm seçici eski/belirli sürüme geçiş sürümün kendi Release klasöründen|28.12.2026 — Sürüm seçici: eski/belirli sürüme …]]
+- [[docs/brain/actions/audit|audit]] (2): [[DECISIONS#29.12.2026 — auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi|29.12.2026 — auto-release changelog.d'yi de izl…]] · [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52…]]
 - [[debugging]] (2): [[DECISIONS#27.12.2026 — Python hata ayıklama genişlemesi, komut etkilerinin geri alınması, yorum sayısı sınırı|27.12.2026 — Python hata ayıklama genişlemesi, …]] · [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]]
-- [[docs/brain/actions/audit|audit]] (1): [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52…]]
 - [[brain-maintenance]] (1): [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]]
 - [[ci-cd]] (1): [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52…]]
 - [[collab-invite]] (1): [[DECISIONS#26.12.2026 — Eşzamanlama sunucusunda oda başına belge boyutu sınırı|26.12.2026 — Eşzamanlama sunucusunda oda başına…]]
@@ -45,6 +45,11 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Karar:** son 30 açılışın/kapanışın ms değerleri yerelde `perf-history.json`a yazılır (rıza gerektirmez: kişisel veri yok, ağa çıkmaz); `npm run perf:report` özetler. Vite `server.warmup` ve `optimizeDeps.include` ölçümde yarar sağlamadığı için eklenmedi. Tailwind taraması `src` + `index.html` ile sınırlandı.
 - **Gerekçe:** ölçmeden hızlandırma tahmindir; dev açılışında asıl yavaşlık Tailwind'in depo geneli taramasıydı (−%12).
 - **Geri dönüş:** `perf-history.json`u silmek yeter; `style.css` ilk satırı eski `@import "tailwindcss";` haline alınabilir.
+
+## 29.12.2026 — auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi
+- **Karar:** `auto-release.yml` push tetikleyicisine `changelog.d/**` eklendi (not parçası ekleyen PR kararlı sürümü hemen hazırlar). Aramada ön eleme ve `UV_THREADPOOL_SIZE` gerçek veride ölçüldü, kazanç yok, eklenmedi.
+- **Neden:** v1.44.3 yalnız not içeren PR'dan sonra kendiliğinden çıkmadı; ölçümler gürültü içinde.
+- **Geri dönüş:** tetikleyici satırını eski haline getirmek yeter.
 
 ## 28.12.2026 — Beta ve kararlı sürümler onay sorulmadan otomatik çıkar
 - **Karar (kurucu kalıcı izni):** Beta ve kararlı sürümler ayrı hatlarda, her seferinde onay istenmeden çıkarılır. Beta için `npm run beta:release` (taze dal, tek komut, CI bitene kadar bekler); kararlı için mevcut `auto-release` hattı.
@@ -183,13 +188,8 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Neden:** "projede X nerede?" için anahtar kelime aramasından daha iyi bağlam; kod içeriğini diskte ikinci bir kopya olarak çoğaltmamak ve cihazdan çıkarmamak.
 - **Sonuç:** vektörler yine kısmi bilgi sızdırabilir → `.git/info/exclude` ve belge uyarısı; otomatik tazeleme yok (elle güncelle). Uzak/bulut gömme eklenmesi yeni karar + KVKK değerlendirmesi ister.
 
-## 26.12.2026 — Yeniden düzenleme tarifleri (G35): tarif yalnız alan doldurur, uygulama mevcut önizleme akışında (yeni bağımlılık yok, veri cihazdan çıkmaz)
-- **Karar:** `.nova/recipes/*.json` ve yerleşik tarifler arama panelini doldurur; yeni bir uygulama yolu açılmaz (satır satır önizleme + seçim + atomik yazım zaten var). Model gerektiren dönüşümler `prompt` tarifi olarak ajana gider.
-- **Neden:** geniş etkili toplu değişiklikte önizleme zorunluluğunu tek yerde tutmak; depodan gelen dosyaya yazma yetkisi vermemek.
-- **Sonuç:** tarifler satır bazlıdır (çok satırlı/sözdizimi tabanlı dönüşüm G64 ile gelir); ajan tarifi kalitesi modele bağlı.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (191) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (192) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->
