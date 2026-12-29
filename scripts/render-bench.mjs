@@ -183,13 +183,17 @@ async function measure() {
     const hasEditor = async () => evalJs("!!document.querySelector('.monaco-editor textarea, .monaco-editor .inputarea')");
     for (let i = 0; i < 40 && !(await hasEditor()); i++) await sleep(250);
     if (await hasEditor()) {
-      await evalJs("(document.querySelector('.monaco-editor textarea') || document.querySelector('.monaco-editor .inputarea')).focus(), true");
+      // Monaco kendi odak durumunu izler: textarea.focus() yetmez, editör API'si kullanılır (yoksa textarea'ya düşer)
+      await evalJs("(() => { const ed = window.monaco?.editor?.getEditors?.()[0]; if (ed) { ed.focus(); return true; } (document.querySelector('.monaco-editor textarea') || document.querySelector('.monaco-editor .inputarea')).focus(); return true; })()");
       await settle(800, 8000);
       const a = await snap();
-      for (let i = 0; i < 40; i++) { await S("Input.dispatchKeyEvent", { type: "keyDown", key: "a", code: "KeyA", text: "a", unmodifiedText: "a", windowsVirtualKeyCode: 65 }); await S("Input.dispatchKeyEvent", { type: "keyUp", key: "a", code: "KeyA", windowsVirtualKeyCode: 65 }); await sleep(25); }
+      const keyMs = [];
+      for (let i = 0; i < 40; i++) { const t0 = Date.now(); await S("Input.dispatchKeyEvent", { type: "keyDown", key: "a", code: "KeyA", text: "a", unmodifiedText: "a", windowsVirtualKeyCode: 65 }); await S("Input.dispatchKeyEvent", { type: "keyUp", key: "a", code: "KeyA", windowsVirtualKeyCode: 65 }); keyMs.push(Date.now() - t0); await sleep(25); }
       await settle(800, 8000);
       typing = diff(a, await snap());
       typing.per_key_renders = Math.round((typing.renders / 40) * 10) / 10;
+      // Tuş başına süre (CDP gidiş-dönüş: olay işleyicileri bitene kadar): yalnız bilgi, bütçeye girmez (makineye göre oynar)
+      keyMs.sort((x, y) => x - y); typing.key_ms_p50 = keyMs[Math.floor(keyMs.length * 0.5)]; typing.key_ms_p95 = keyMs[Math.floor(keyMs.length * 0.95)];
       // Doğrulama: metin gerçekten editöre girdi mi (girmediyse 0 çizim yanıltıcı olurdu)
       if (process.env.RB_DEBUG) console.log("debug:", await evalJs("JSON.stringify({ active: document.activeElement && (document.activeElement.tagName + '.' + document.activeElement.className), editors: document.querySelectorAll('.monaco-editor').length, ta: (document.querySelector('.monaco-editor textarea')||{}).value, lines: (document.querySelector('.monaco-editor .view-lines')||{}).textContent, landing: !!document.querySelector('[data-landing], .landing') })"));
       const typed = await evalJs("(document.querySelector('.monaco-editor .view-lines')?.textContent || '').replace(/\\u00a0/g, ' ').split('a').length - 1");
@@ -215,7 +219,7 @@ async function main() {
   else {
     console.log(`Tarayıcı: ${result.browser} · açılışta JS ${result.startup.js_kb} KB, CSS ${result.startup.css_kb} KB (ham, sıkıştırmasız)`);
     for (const [name, s] of Object.entries(result.scenarios)) console.log(s.skipped ? `  ${name.padEnd(8)} atlandı (${s.skipped})` : `  ${name.padEnd(8)} commit ${String(s.commits).padStart(4)} · çizim ${String(s.renders).padStart(5)}  ${s.top.slice(0, 4).map(([n, c]) => `${n}×${c}`).join(" ")}`);
-    if (result.scenarios.typing && result.scenarios.typing.per_key_renders != null) console.log(`  tuş başına çizim: ${result.scenarios.typing.per_key_renders}`);
+    if (result.scenarios.typing && result.scenarios.typing.per_key_renders != null) console.log(`  tuş başına çizim: ${result.scenarios.typing.per_key_renders} · tuş süresi p50 ${result.scenarios.typing.key_ms_p50} ms, p95 ${result.scenarios.typing.key_ms_p95} ms`);
   }
   if (process.env.GITHUB_STEP_SUMMARY && flag("--summary")) {
     const b = existsSync(BASE_FILE) ? JSON.parse(readFileSync(BASE_FILE, "utf8")) : {};

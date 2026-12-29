@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261229-092220-yazma-senaryosu-fd41|29.12.2026 · yazma-senaryosu]] → [[performance]]
 - [[20261229-085918-auto-release-tetikleyici-3a05|29.12.2026 · auto-release-tetikleyici]] → [[versioning]]
 - [[20261229-080915-performans-taban-olcum-3ad9|29.12.2026 · performans-taban-olcum]] → [[performance]]
 - [[20261229-071720-render-gerileme-886b|29.12.2026 · render-gerileme]] → [[performance]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261226-134946-is-yuku-7-dilim-62-130c|26.12.2026 · is-yuku-7-dilim-62]] → [[extensions]]
 - [[20261226-133311-is-yuku-7-dilim-60-517c|26.12.2026 · is-yuku-7-dilim-60]] → [[mcp]]
 - [[20261226-131641-is-yuku-7-dilim-59-d247|26.12.2026 · is-yuku-7-dilim-59]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
-- [[20261226-130446-bakim-bagimlilik-dal-8b14|26.12.2026 · bakim-bagimlilik-dal]] → [[qa-automation]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
