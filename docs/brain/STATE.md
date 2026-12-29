@@ -776,6 +776,7 @@
 | `scripts/repo-meta.mjs` | 55 |
 | `scripts/run-tests.mjs` | 300 |
 | `scripts/runtime-watch.mjs` | 55 |
+| `scripts/size-report.mjs` | 39 |
 | `scripts/smoke-ui.cjs` | 132 |
 | `scripts/sprint-cadence.mjs` | 101 |
 | `scripts/ssh-live.cjs` | 97 |
@@ -1061,9 +1062,11 @@
 | `scripts/tests/settings-modified.test.cjs` | 41 |
 | `scripts/tests/settings-search.test.cjs` | 53 |
 | `scripts/tests/settings-selectors.test.cjs` | 173 |
+| `scripts/tests/shard-budget.test.cjs` | 24 |
 | `scripts/tests/shell-integration.test.cjs` | 163 |
 | `scripts/tests/shortcut-handler.test.cjs` | 67 |
 | `scripts/tests/sidebar-responsive.test.cjs` | 107 |
+| `scripts/tests/size-report.test.cjs` | 20 |
 | `scripts/tests/smart-welcome.test.cjs` | 90 |
 | `scripts/tests/snippet-from-selection.test.cjs` | 44 |
 | `scripts/tests/snippets-io.test.cjs` | 28 |

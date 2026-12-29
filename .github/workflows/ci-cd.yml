@@ -112,6 +112,9 @@ jobs:
       - name: Performans bütçesi
         run: node scripts/check-bundle.mjs
 
+      - name: Boyut raporu (dist, bilgi)
+        run: node scripts/size-report.mjs dist --key dist_mb --label "Web paketi (dist)"
+
       # PR önizleme: derlenmiş web uygulaması (dist) indirilip yerelde açılabilir (npx serve dist). Yalnız PR'da, 7 gün saklanır; sır içermez (public derleme).
       - name: Web önizleme paketi (PR)
         if: github.event_name == 'pull_request'
@@ -348,12 +351,17 @@ jobs:
           cache: npm
       - if: steps.chg.outputs.run == 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: ebcache
         with:
           path: |
             ${{ matrix.cache1 }}
             ${{ matrix.cache2 }}
           key: eb-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
           restore-keys: eb-${{ runner.os }}-
+      - if: steps.chg.outputs.run == 'true'
+        name: Önbellek isabeti (bilgi)
+        shell: bash
+        run: echo "- electron-builder önbelleği (${{ matrix.label }}) - ${{ steps.ebcache.outputs.cache-hit == 'true' && 'isabet' || 'ıska' }}" >> "$GITHUB_STEP_SUMMARY"
       - if: steps.chg.outputs.run == 'true'
         run: npm ci --ignore-scripts
       - if: steps.chg.outputs.run == 'true'
@@ -413,12 +421,16 @@ jobs:
           cache: npm
       # Electron ve electron-builder indirmeleri (Electron zip, NSIS/AppImage araçları) her koşuda yeniden indirilmez
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: ebcache
         with:
           path: |
             ${{ matrix.cache1 }}
             ${{ matrix.cache2 }}
           key: eb-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
           restore-keys: eb-${{ runner.os }}-
+      - name: Önbellek isabeti (bilgi)
+        shell: bash
+        run: echo "- electron-builder önbelleği (${{ matrix.label }}) - ${{ steps.ebcache.outputs.cache-hit == 'true' && 'isabet' || 'ıska' }}" >> "$GITHUB_STEP_SUMMARY"
       # Yaşam döngüsü betikleri kapalı: bağımlılık postinstall kodu çalışmaz (S-20)
       - run: npm ci --ignore-scripts
       - name: Masaüstü uygulaması derle

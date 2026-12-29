@@ -85,3 +85,9 @@ purpose: CI/CD, hızlı dağıtım, performans, ölçeklenebilirlik ve güvenlik
 
 ## İlerleme (kayıt)
 - **E1, E2, E3 (29.12.2026, yapıldı):** `npm audit signatures` hızlı kapıda (438 paket imzalı, 125 provenans); `zizmor` 1.33.1 yüksek bulguda kapı (başlangıç 188 bulgu, 8 yüksek → 0 yüksek; 4 şablon enjeksiyonu `env`'e, `dependabot-automerge` PR yazarına bağlandı, yayın işinde önbellek kapalı, 26 checkout `persist-credentials: false`, `security.yml` `security-events: write` işe indirildi); `scorecard.yml` haftalık. Kalan orta bulgular: 11 `artipacked` (kasıtlı push yapan işler, kimlik bilgisi gerekli) ve 5 bilgi; iş özetinde görünür. Kabuller `.github/zizmor.yml`'de gerekçeli.
+- **A1, A2, A7, A8, C4 (29.12.2026, yapıldı):**
+  - **A1 (dinamik parça yerine bütçe testi):** dinamik "plan" işi her PR'a ≈ 15 sn ekleyeceği için yapılmadı; yerine `scripts/tests/shard-budget.test.cjs`: `ci-cd.yml`'deki parça listesi ve `--shard K/N` böleni tutarlı mı, en ağır parça ≤ 130 sn ağırlık (bugün 95), parçalar arası fark ≤ %25. Test büyürse kırılır ve parça sayısını artırmayı söyler.
+  - **A2:** haftalık ağırlık işinin dengesizlik eşiği %15 → %10.
+  - **A7 (ölçüldü, değişiklik yok):** kota sorunu yok, artifact süreleri (PR 7, paket 14 gün) kalır.
+  - **A8:** electron-builder önbelleği isabet/ıska iş özetine yazılır (`build-desktop` ve `desktop-smoke`).
+  - **C4:** `scripts/size-report.mjs` `dist` boyutunu (28,5 MB) `scripts/size-baseline.json` tabanıyla karşılaştırır, %5'ten fazla büyürse uyarır (bilgi). Kurulum boyutu tabanı ilk gerçek ölçümle eklenir.
