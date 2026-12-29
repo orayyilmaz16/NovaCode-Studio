@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.5 | 29.12.2026 | patch | 1 improved: Faster release pipeline | [v1.44.5](../../release-notes/v1.44.5.md) |
 | v1.44.4 | 29.12.2026 | patch | 1 improved: Smaller install | [v1.44.4](../../release-notes/v1.44.4.md) |
 | v1.44.3 | 29.12.2026 | patch | 2 improved: Update window | [v1.44.3](../../release-notes/v1.44.3.md) |
 | v1.44.2 | 28.12.2026 | patch | 1 improved: Versions list | [v1.44.2](../../release-notes/v1.44.2.md) |

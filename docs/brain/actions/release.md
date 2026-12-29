@@ -49,6 +49,6 @@ Secret tanımsızken `CSC_LINK` boş string olarak gelir ve electron-builder (ma
 - **İzlediği kod:** `scripts/release.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[versioning]] (kod ×1, test ×2)
 - **İlgili kararlar (tahmini):** [[DECISIONS#28.12.2026 — Sürüm seçici eski/belirli sürüme geçiş sürümün kendi Release klasöründen|28.12.2026 — Sürüm seçici: eski/belirli sürüme geçiş sü…]] · [[karar-2026-12#04.12.2026 — Release hattı hızlandırma (kurucu isteği)|04.12.2026 — Release hattı hızlandırma (kurucu isteği)]] · [[karar-2026-11#29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)|29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)]] · [[karar-2026-11#27.11.2026 — Bütçe, paket bölme, auto-release idempotansı, senkron metriği izleyiciye bağlandı|27.11.2026 — Bütçe, paket bölme, auto-release idempotan…]]
-- **Son sürümler (tahmini):** [[v1.33.2]] · [[v1.33.0]] · [[v1.9.1]]
+- **Son sürümler (tahmini):** [[v1.44.5]] · [[v1.33.2]] · [[v1.33.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
