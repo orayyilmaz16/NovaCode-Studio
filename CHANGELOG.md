@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.8 - 29.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Düzeltmeler
+- **Test kararlılığı:** Senkron sunucusu GitHub girişi testi bazen CI'da kırılıyordu (günlük borusu gecikmesi); sayımdan önce bekleme eklendi.
+
+### English
+#### Fixes
+- **Test stability:** The sync server GitHub login test sometimes failed in CI (log pipe delay); a settle wait was added before counting.
+
 ## 1.44.7 - 29.12.2026
 <!-- level: patch -->
 ### Türkçe
