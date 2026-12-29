@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 29.12.2026: CI is listesi 2: gece Windows+macOS testleri (windows-tests.yml). Acik: ilk gece koşusunu (workflow_dispatch ile hemen) izle, cikan platform farklarini duzelt. Siradaki 5, 11, 3, 8, 9, 7, 12, 13, 14, 15, 16, 17. <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 6: PR sure butcesi uyarisi (240 sn). Siradaki 2 (Windows testleri), 5, 11, 3, 8, 9, 7, 12, 13, 14, 15, 16, 17. <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 4: kararsiz test ozeti + main'de issue. Siradaki 6 (sure butcesi uyarisi), 2 (Windows testleri), 5, 11, 3, 8, 9, 7, 12, 13, 14, 15, 16, 17. <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 1: Release zorunlu dosya kapisi (eksik dosya issue acar). Siradaki: 4 (kararsiz test ozeti), 6 (sure butcesi), 2 (Windows testleri), 5, 11, 3, 8... <!-- alan: ci-cd -->
@@ -164,5 +165,4 @@ Kurallar:
 - 29.12.2026: macOS paketi x64/arm64 ayrı işlere bölündü, latest-mac.yml release-desktop'ta birleştirilir (merge-update-yml.mjs). Açık: ilk betada latest-mac.yml'in 4 dosyayı listelediğini doğrula; sorunda eski tek macOS girdisine dön. <!-- alan: ci-cd -->
 - 29.12.2026: Test parçaları ağırlıkla dengelendi (211/212/212), cizim/bellek işleri belge PR'ında atlanır, iş akışı tetikleyicileri incelendi (değişiklik yok). Açık: macOS mimari bölme (latest-mac.yml birleştirme) ve Release adımı süresi. <!-- alan: ci-cd -->
 - 29.12.2026: CI hizlandirma: PR 200-223 sn -> 109 sn. Acik: test parcalari dengesiz (35/56/76 sn), ilk gercek surum kosusunda sure olc, macOS arch bolme latest-mac.yml birlestirmesi olmadan yapilmaz. <!-- alan: ci-cd -->
-- 29.12.2026: Kalite işi 4 paralel işe bölündü (hizli, testler x3, cizim, bellek); quality kapı olarak kaldı. Açık: ilk gerçek PR süresini ölç; sürüm koşusunda (10) vite build'i tek sefer yap. <!-- alan: ci-cd -->
 <!-- durum:end -->

@@ -1,0 +1,70 @@
+name: Windows ve macOS testleri (gece)
+
+# Birim testler PR'da yalnız Linux'ta koşar (hız). Yol ayracı, dosya kilidi ve kabuk farkları Windows/macOS'ta
+# farklı davranabilir; bu iş her gece tüm testleri bu iki işletim sisteminde koşar ve kırılırsa tek bir issue açar/günceller
+# (yeşile dönünce kapatır). PR'ı ve sürümü engellemez. Kural: docs/brain/actions/ci-cd.md
+on:
+  schedule:
+    - cron: "41 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gece-testleri
+  cancel-in-progress: false
+
+env:
+  NPM_CONFIG_FUND: "false"
+  NPM_CONFIG_AUDIT: "false"
+
+jobs:
+  testler:
+    name: Testler (${{ matrix.label }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { label: Windows, os: windows-latest }
+          - { label: macOS, os: macos-latest }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Testler
+        shell: bash
+        run: npm test
+
+  bildir:
+    name: Issue aç / güncelle / kapat
+    needs: testler
+    if: always() && needs.testler.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      SONUC: ${{ needs.testler.result }}
+    steps:
+      - name: Issue durumu
+        run: |
+          title="Gece testleri başarısız: Windows/macOS"
+          n=$(gh issue list --state open --search "\"$title\" in:title" --json number -q '.[0].number')
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ "$SONUC" = "success" ]; then
+            [ -z "$n" ] || gh issue close "$n" --comment "Gece testleri yeşil: $url"
+          else
+            body="Gece testlerinde (Windows ve/veya macOS) kırık var: $url. Hangi işletim sisteminde ve hangi testte kırıldığı iş günlüğünde; Linux'ta geçip burada kırılan test genelde yol ayracı, dosya kilidi ya da kabuk farkıdır."
+            if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+          fi
