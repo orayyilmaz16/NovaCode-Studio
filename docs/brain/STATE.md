@@ -733,7 +733,7 @@
 | `scripts/check-hygiene.mjs` | 75 |
 | `scripts/check-links.mjs` | 123 |
 | `scripts/check-version.mjs` | 88 |
-| `scripts/ci-timing.mjs` | 40 |
+| `scripts/ci-timing.mjs` | 58 |
 | `scripts/dep-changelog.mjs` | 52 |
 | `scripts/dep-review.mjs` | 56 |
 | `scripts/dep-update.mjs` | 336 |
@@ -852,7 +852,7 @@
 | `scripts/tests/check-links.test.cjs` | 100 |
 | `scripts/tests/checkpoints-persist.test.cjs` | 40 |
 | `scripts/tests/checkpoints.test.cjs` | 62 |
-| `scripts/tests/ci-timing.test.cjs` | 26 |
+| `scripts/tests/ci-timing.test.cjs` | 38 |
 | `scripts/tests/cmd-effects.test.cjs` | 49 |
 | `scripts/tests/code-ask.test.cjs` | 48 |
 | `scripts/tests/code-review.test.cjs` | 69 |

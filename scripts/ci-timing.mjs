@@ -18,6 +18,17 @@ export function summarize(jobs, min = 15) {
     .filter((j) => j.sec > 0)
     .sort((a, b) => b.sec - a.sec);
 }
+/** Koşunun duvar saati: ilk işin başlangıcından son işin bitişine (sn). Saf, testli. */
+export function wallSeconds(jobs) {
+  const ok = (jobs || []).filter((j) => j.started_at && j.completed_at && !String(j.started_at).startsWith("0001"));
+  if (!ok.length) return 0;
+  return secs(new Date(Math.min(...ok.map((j) => Date.parse(j.started_at)))).toISOString(), new Date(Math.max(...ok.map((j) => Date.parse(j.completed_at)))).toISOString());
+}
+/** Süre bütçesi: `wall` sn bütçeyi aşarsa uyarı metni, yoksa boş. Yalnız bilgi; hiçbir işi durdurmaz. Saf, testli. */
+export function budgetNote(wall, budget) {
+  if (!budget || wall <= budget) return "";
+  return `PR süre bütçesi aşıldı: ${fmt(wall)} (bütçe ${fmt(budget)}). Yavaşlayan işi tablodan bul; bilinçli değilse düzelt, bilinçliyse bütçeyi (ci-cd.yml) güncelle.`;
+}
 const fmt = (s) => (s >= 60 ? `${Math.floor(s / 60)} dk ${String(s % 60).padStart(2, "0")} sn` : `${s} sn`);
 export function toMarkdown(rows, min = 15) {
   const out = ["### CI süre özeti", "", `Adımlar yalnız ${min} sn ve üstü gösterilir.`, ""];
@@ -35,6 +46,13 @@ function main(argv) {
   const repo = opt("--repo", process.env.GITHUB_REPOSITORY);
   const min = Number(opt("--min", 15)) || 15;
   const raw = execFileSync("gh", ["api", `repos/${repo}/actions/runs/${run}/jobs?per_page=100`, "--jq", ".jobs"], { encoding: "utf8" });
-  process.stdout.write(toMarkdown(summarize(JSON.parse(raw), min), min));
+  const jobs = JSON.parse(raw);
+  let md = toMarkdown(summarize(jobs, min), min);
+  const budget = Number(opt("--budget", 0)) || 0;
+  const wall = wallSeconds(jobs);
+  md += `\nToplam süre (ilk işin başından son işin sonuna): ${fmt(wall)}\n`;
+  const note = budgetNote(wall, budget);
+  if (note) { md += `\n> ⚠ ${note}\n`; console.error(`::warning title=CI süre bütçesi::${note}`); }
+  process.stdout.write(md);
 }
 if (import.meta.url === `file://${process.argv[1].replace(/\\/g, "/")}` || process.argv[1]?.endsWith("ci-timing.mjs")) main(process.argv.slice(2));

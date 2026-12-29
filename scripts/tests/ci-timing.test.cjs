@@ -2,7 +2,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 (async () => {
-  const { summarize, toMarkdown, secs } = await import("../ci-timing.mjs");
+  const { summarize, toMarkdown, secs, wallSeconds, budgetNote } = await import("../ci-timing.mjs");
   test("secs: iki zaman damgası arası saniye, eksikse 0", () => {
     assert.equal(secs("2026-12-29T10:00:00Z", "2026-12-29T10:01:30Z"), 90);
     assert.equal(secs(null, "2026-12-29T10:01:30Z"), 0);
@@ -22,5 +22,17 @@ const test = require("node:test");
     const md = toMarkdown([{ name: "x", sec: 211, conclusion: "success", steps: [{ name: "y", sec: 45 }] }], 15);
     assert.match(md, /\*\*x\*\* — 3 dk 31 sn/);
     assert.match(md, /y — 45 sn/);
+  });
+  test("wallSeconds + budgetNote: duvar saati ve bütçe uyarısı", () => {
+    const jobs = [
+      { started_at: "2026-12-29T10:00:00Z", completed_at: "2026-12-29T10:01:00Z" },
+      { started_at: "2026-12-29T10:00:30Z", completed_at: "2026-12-29T10:03:10Z" },
+      { started_at: "0001-01-01T00:00:00Z", completed_at: "0001-01-01T00:00:00Z" },
+    ];
+    assert.equal(wallSeconds(jobs), 190);
+    assert.equal(wallSeconds([]), 0);
+    assert.equal(budgetNote(150, 180), "");
+    assert.equal(budgetNote(150, 0), "");
+    assert.match(budgetNote(190, 180), /bütçesi aşıldı: 3 dk 10 sn \(bütçe 3 dk 00 sn\)/);
   });
 })();
