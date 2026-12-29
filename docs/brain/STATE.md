@@ -753,7 +753,6 @@
 | `scripts/live-check.cjs` | 159 |
 | `scripts/make-icons.cjs` | 29 |
 | `scripts/memory-soak.mjs` | 121 |
-| `scripts/merge-update-yml.mjs` | 62 |
 | `scripts/not-dogrula.mjs` | 30 |
 | `scripts/nova-ext.mjs` | 90 |
 | `scripts/obsidian-check.mjs` | 100 |
@@ -987,7 +986,6 @@
 | `scripts/tests/md-export.test.cjs` | 32 |
 | `scripts/tests/md-outline.test.cjs` | 93 |
 | `scripts/tests/memory-soak.test.cjs` | 18 |
-| `scripts/tests/merge-update-yml.test.cjs` | 62 |
 | `scripts/tests/model-compare.test.cjs` | 38 |
 | `scripts/tests/model-route.test.cjs` | 38 |
 | `scripts/tests/named-layouts.test.cjs` | 47 |

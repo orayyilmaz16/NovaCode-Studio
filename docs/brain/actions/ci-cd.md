@@ -3,8 +3,8 @@ action: ci-cd
 purpose: GitHub Actions, audit, bundle bütçesi ve yayın hattı
 reads: [CLAUDE, AGENT, STATE, release]
 writes: [AGENT, DECISIONS, CHANGELOG]
-watches: [.github/workflows/, scripts/ci-timing.mjs, scripts/test-weights.json, scripts/merge-update-yml.mjs]
-enforcedBy: [scripts/tests/repo-meta.test.cjs, scripts/tests/deps.test.cjs, scripts/tests/ci-timing.test.cjs, scripts/tests/merge-update-yml.test.cjs]
+watches: [.github/workflows/, scripts/ci-timing.mjs, scripts/test-weights.json]
+enforcedBy: [scripts/tests/repo-meta.test.cjs, scripts/tests/deps.test.cjs, scripts/tests/ci-timing.test.cjs]
 triggers: ["ci", "actions", "workflow", "audit", "pipeline", "deploy"]
 type: aksiyon
 ---
@@ -100,11 +100,11 @@ Her PR açıklaması [[.github/pull_request_template|PR şablonunu]] izler (değ
 - **Yazar:** [[AGENT]] · [[DECISIONS]] · [[CHANGELOG]]
 - **İlgili notlar:** [[pull_request_template|PR şablonu]]
 - **Ayrıntı notları:** [[ci-cd-gecmis]] · [[kod-imzalama-arastirma]]
-- **Denetleyen testler:** `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-update-yml.test.cjs`
-- **İzlediği kod:** `.github/workflows/`, `scripts/ci-timing.mjs`, `scripts/test-weights.json`, `scripts/merge-update-yml.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`
+- **İzlediği kod:** `.github/workflows/`, `scripts/ci-timing.mjs`, `scripts/test-weights.json` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[qa-agile]] (test ×1) · [[obsidian]] (kod ×1) · [[wiki]] (kod ×1)
 - **Açık işler:** [[20261229-133219-ci-hizlandirma-mac-bol-cee4|29.12.2026 · ci-hizlandirma-mac-bol]]: ilk betada latest-mac.yml'in 4 dosyayı listelediğini doğrula; sorunda eski tek macOS gird… · [[20261229-132604-ci-hizlandirma-dengeleme-5a9a|29.12.2026 · ci-hizlandirma-dengeleme]]: macOS mimari bölme (latest-mac.yml birleştirme) ve Release adımı süresi. · [[20261229-130325-ci-hizlandirma-3b-94ec|29.12.2026 · ci-hizlandirma-3b]]: ilk gerçek PR süresini ölç; sürüm koşusunda (10) vite build'i tek sefer yap. · [[20261229-124458-ci-hizlandirma-1-e6b5|29.12.2026 · ci-hizlandirma-1]]: her adımdan sonra süreyi başlangıçla karşılaştır. · [[20261229-093958-kod-imzalama-arastirma-c2d5|29.12.2026 · kod-imzalama-arastirma]]: kurucu kararı: SignPath Foundation başvurusu (MFA'lı hesap) ya da ücretli sertifika; onay…
-- **Son devir notları:** [[20261229-130834-ci-hizlandirma-sonuc-bca3|29.12.2026 · ci-hizlandirma-sonuc]]
+- **Son devir notları:** [[20261229-135243-ci-hizlandirma-mac-geri-b90b|29.12.2026 · ci-hizlandirma-mac-geri]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52), IDE M…]] · [[karar-2026-12#24.12.2026 — Erişilebilirlik denetimi (a11y audit), özellik e2e'si, odak tuzağı sağlamlaştırma|24.12.2026 — Erişilebilirlik denetimi (a11y:audit), öze…]] · [[karar-2026-12#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]]
 - **Son sürümler (tahmini):** [[v1.44.5]] · [[v1.26.1]] · [[v1.24.0]]
 - **Harita:** [[MAP]]
@@ -122,4 +122,4 @@ Plan 22 madde; sıra 1 → 3 → 10 → 2 → 8 → 13 → 12 → 15, her adım 
 - **Test parçaları dengelendi (29.12.2026):** `shardTests` artık `scripts/test-weights.json` (test başına sn; birkaç koşunun en düşüğü) ile en ağır önce en hafif parçaya dağıtır (LPT): ağırlık toplamı 211/212/212. Bilinmeyen (yeni) test medyan ağırlıkta sayılır, bu yüzden dosyayı elle güncellemek şart değil. Yenilemek için sessiz bir makinede `npm test -- --write-weights` (gürültülü koşu ağırlığı bozar; birkaç koşunun en düşüğünü al).
 - **Madde 8 (yapıldı, dar kapsam):** `cizim` ve `bellek` işleri PR'da yalnız `src/`, `public/`, derleme/bağımlılık dosyaları, ilgili betikler ya da `ci-cd.yml` değiştiyse ölçer; yalnız belge/changelog/durum değişikliğinde build ve ölçüm adımları atlanır. İş yine "başarılı" biter, kapı bozulmaz. main push'unda her zaman tam koşar.
 - **Madde 15 (inceleme, değişiklik yok):** push/PR'da koşan iş akışları ci-cd, security (CodeQL, ci-cd ile paralel ve darboğaz değil), pr-summary, dep-review, project-sync, docker/wiki-sync/repo-meta zaten `paths` ile dar. Geri kalanı zamanlanmış. Daraltılacak bir şey yok.
-- **Madde 12 (yapıldı): macOS mimariye göre iki işte.** `build-desktop` matrisinde `macOS x64` (`--mac --x64`) ve `macOS arm64` (`--mac --arm64`) ayrı koşar (tahmin: 169 sn → ≈ 90 sn); hiçbir hedef (dmg, zip, iki mimari) çıkarılmadı. Her iş kendi `latest-mac.yml`'ini `mac-update-<arch>.ymlpart` adıyla yükler (yayın dosyası sayılmaz); `release-desktop` indirdikten sonra `scripts/merge-update-yml.mjs` ile tek `latest-mac.yml` üretir. Birleşim v1.44.4'ün gerçek `latest-mac.yml`'iyle bayt bayt aynı doğrulandı (test: `merge-update-yml.test.cjs`); sürümler farklıysa ya da parça yoksa Release durur, yarım yml yayımlanmaz. Gerçek doğrulama ilk beta ile yapılır (`latest-mac.yml` 4 dosyayı listelemeli); sorun çıkarsa matris tek `macOS` girdisine geri döner (PR geri alınır).
+- **Madde 12 (denendi, geri alındı; 29.12.2026, v1.44.5):** macOS x64/arm64 ayrı işlere bölündü, `latest-mac.yml` parçaları birleştirildi (birleşim gerçek v1.44.4 dosyasıyla bayt bayt aynı, v1.44.5 Release'inde 4 dosya doğru çıktı). Ama kazanç yok: electron-builder adımı her mimaride ≈ 120 sn sürdü (ikisi birlikte de ≈ 121 sn); iş süresi 169 sn → 173/174 sn. Süre mimariye değil sabit işe (asar, dmg/zip paketleme) bağlı; bölmek macOS dakikasını ikiye katladı. Bu yüzden eski tek `macOS` girdisine dönüldü, birleştirme betiği silindi. Tekrar denemeden önce adım içi dökümü (dmg mi zip mi yavaş) ölç. Sürüm koşusu toplamı 398 sn (önce ≈ 10 dk): kazanç kalite paralelleştirmesinden.
