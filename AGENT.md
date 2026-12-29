@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 29.12.2026: v1.44.6 Release'inde mac x64 dmg eksikti (--mac dmg tek mimari); --x64 --arm64 eklendi. Acik: v1.44.7 Release'inde 2 dmg + latest-mac.yml dogrula. <!-- alan: ci-cd -->
 - 29.12.2026: macOS zip imza yokken uretilmez (CSC_LINK varsa geri gelir). Acik: ilk surum kosusunda macOS Paket suresini (onceki 173 sn) olc; imza karari gelince zip'in geri geldigini dogrula. <!-- alan: ci-cd -->
 - 29.12.2026: macOS mimari bolme kazanc vermedi (120 sn/arch, toplam 169 -> 173 sn); geri alindi. v1.44.5 CI yesil, toplam 398 sn. Acik: macOS electron-builder adiminda dmg/zip suresi olculmeli (yalniz zip ya da dmg hizlandirma, urun karari). <!-- alan: ci-cd -->
 - 29.12.2026: macOS paketi x64/arm64 ayrı işlere bölündü, latest-mac.yml release-desktop'ta birleştirilir (merge-update-yml.mjs). Açık: ilk betada latest-mac.yml'in 4 dosyayı listelediğini doğrula; sorunda eski tek macOS girdisine dön. <!-- alan: ci-cd -->
@@ -164,5 +165,4 @@ Kurallar:
 - 29.12.2026: run-tests --shard K/N eklendi (CI test matrisi için). Sıradaki 3b: iş akışında 3 parçalı test işi, quality işi kapıya dönüşür; ad değişmemeli. <!-- alan: ci-cd -->
 - 29.12.2026: CI hızlandırma planı adım 1: iş özetine süre tablosu (sure-ozeti). Sıradaki: test parçalama (3), vite build tek sefer (10). Açık: her adımdan sonra süreyi başlangıçla karşılaştır. <!-- alan: ci-cd -->
 - 29.12.2026: public/vs/language silindi (kullanılmıyordu): dist 42→34 MB; Chrome ve paketli Electron'da dil hizmeti çıktısı birebir aynı. Açık: Monaco yükseltmesinde language/ geri gelirse aynı sunucu-isteği denemesiyle doğrula. <!-- alan: performance -->
-- 29.12.2026: perf:memory eklendi (40 döngü: yığın +362 KB, düğüm +28, dinleyici +1: sızıntı yok), CI kapısı. Ana süreç paketleme ve arama worker'ı ölçümle elendi. Açık: bellek senaryosuna dosya açma/terminal/AI paneli döngüsü eklenebilir. <!-- alan: performance -->
 <!-- durum:end -->
