@@ -54,6 +54,8 @@
 | `perf:report` | `node scripts/perf-report.cjs` |
 | `perf:startup` | `node scripts/perf-bench.cjs startup --check` |
 | `perf:render` | `node scripts/render-bench.mjs --check` |
+| `ci:lint` | `node scripts/ci-lint.mjs` |
+| `ci:report` | `node scripts/ci-report.mjs` |
 | `perf:memory` | `node scripts/memory-soak.mjs --check` |
 | `ipc:girdi` | `node scripts/ipc-input-report.mjs` |
 | `boot:check` | `node scripts/boot-check.cjs` |
@@ -734,6 +736,8 @@
 | `scripts/check-hygiene.mjs` | 75 |
 | `scripts/check-links.mjs` | 123 |
 | `scripts/check-version.mjs` | 88 |
+| `scripts/ci-lint.mjs` | 26 |
+| `scripts/ci-report.mjs` | 39 |
 | `scripts/ci-timing.mjs` | 75 |
 | `scripts/ci-trend.mjs` | 46 |
 | `scripts/dep-changelog.mjs` | 52 |
@@ -857,6 +861,7 @@
 | `scripts/tests/check-links.test.cjs` | 100 |
 | `scripts/tests/checkpoints-persist.test.cjs` | 40 |
 | `scripts/tests/checkpoints.test.cjs` | 62 |
+| `scripts/tests/ci-report.test.cjs` | 17 |
 | `scripts/tests/ci-timing.test.cjs` | 49 |
 | `scripts/tests/ci-trend.test.cjs` | 19 |
 | `scripts/tests/cmd-effects.test.cjs` | 49 |
@@ -1383,6 +1388,7 @@
 | `.github/workflows/kasa-bekci.yml` | Kasa bekçisi | `bekci` (Haftalık kasa raporu) |
 | `.github/workflows/link-check.yml` | Dış bağlantı denetimi | `links` (Dış adresleri doğrula) |
 | `.github/workflows/pr-conflict.yml` | PR çakışma bildirimi | `scan` (Çakışan PR'ları işaretle) |
+| `.github/workflows/pr-etiket.yml` | PR etiketleme | `etiketle` (Yola göre etiket) |
 | `.github/workflows/pr-summary.yml` | PR özeti | `summary` (PR özeti (bilgi)) |
 | `.github/workflows/project-sync.yml` | Proje senkronu (issue ve PR → Projects) | `sync` (Kartı ve durumu güncelle) |
 | `.github/workflows/qa-sweep.yml` | Kalite taraması (otomatik) | `sweep` (Tara ve bildir) |

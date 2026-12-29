@@ -1,0 +1,22 @@
+# PR otomatik etiketleme (actions/labeler): değişen yola göre etiket; sürüm, triyaj ve inceleme için. Kural: docs/brain/actions/ci-cd.md (yol haritası F2)
+ui:
+  - changed-files:
+      - any-glob-to-any-file: ["src/**", "index.html", "public/**", "!public/vs/**"]
+electron:
+  - changed-files:
+      - any-glob-to-any-file: ["electron/**", "electron-main.cjs", "electron-preload.cjs"]
+ci:
+  - changed-files:
+      - any-glob-to-any-file: [".github/**", "scripts/ci-*.mjs", "scripts/run-tests.mjs", "scripts/merge-weights.mjs", "scripts/test-weights.json"]
+tests:
+  - changed-files:
+      - any-glob-to-any-file: ["scripts/tests/**"]
+docs:
+  - changed-files:
+      - any-glob-to-any-file: ["docs/**", "*.md", "changelog.d/**", "durum.d/**", "release-notes/**"]
+sunucu:
+  - changed-files:
+      - any-glob-to-any-file: ["server/**"]
+bağımlılık:
+  - changed-files:
+      - any-glob-to-any-file: ["package.json", "package-lock.json"]
