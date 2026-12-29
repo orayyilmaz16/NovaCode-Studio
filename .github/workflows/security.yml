@@ -3,7 +3,6 @@ name: Güvenlik Taraması
 on:
   pull_request:
     branches: ["main"]
-  merge_group: # birleştirme kuyruğu açılırsa zorunlu kontrol kuyruk dalında da raporlanır (PR'a özgü işler atlanır)
   push:
     branches: ["main"]
   schedule:
