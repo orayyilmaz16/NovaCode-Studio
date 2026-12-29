@@ -1,0 +1,40 @@
+#!/usr/bin/env node
+// CI süre özeti: koşunun iş ve adım sürelerini GitHub API'sinden okuyup iş özetine tablo yazar (bilgi; hiçbir şeyi engellemez).
+//   node scripts/ci-timing.mjs <run-id> [--repo sahip/ad] [--min 15]
+// GH_TOKEN ortam değişkeni gerekir (Actions'ta secrets.GITHUB_TOKEN, izin: actions: read). Kişisel veri yok: yalnız iş/adım adı ve süre.
+import { execFileSync } from "node:child_process";
+
+export const secs = (a, b) => (a && b ? Math.max(0, Math.round((Date.parse(b) - Date.parse(a)) / 1000)) : 0);
+/** jobs: API'nin `jobs` dizisi. Süreye göre azalan iş listesi + her işin `min` sn üstü adımları. Saf, testli. */
+export function summarize(jobs, min = 15) {
+  return (jobs || [])
+    .filter((j) => j.started_at && j.completed_at)
+    .map((j) => ({
+      name: j.name,
+      sec: secs(j.started_at, j.completed_at),
+      conclusion: j.conclusion || "-",
+      steps: (j.steps || []).map((s) => ({ name: s.name, sec: secs(s.started_at, s.completed_at) })).filter((s) => s.sec >= min).sort((a, b) => b.sec - a.sec),
+    }))
+    .filter((j) => j.sec > 0)
+    .sort((a, b) => b.sec - a.sec);
+}
+const fmt = (s) => (s >= 60 ? `${Math.floor(s / 60)} dk ${String(s % 60).padStart(2, "0")} sn` : `${s} sn`);
+export function toMarkdown(rows, min = 15) {
+  const out = ["### CI süre özeti", "", `Adımlar yalnız ${min} sn ve üstü gösterilir.`, ""];
+  for (const j of rows) {
+    out.push(`- **${j.name}** — ${fmt(j.sec)} (${j.conclusion})`);
+    for (const s of j.steps) out.push(`  - ${s.name} — ${fmt(s.sec)}`);
+  }
+  return out.join("\n") + "\n";
+}
+
+function main(argv) {
+  const run = argv.find((a) => /^\d+$/.test(a));
+  const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
+  if (!run) { console.error("kullanım: ci-timing.mjs <run-id> [--repo sahip/ad] [--min 15]"); process.exit(2); }
+  const repo = opt("--repo", process.env.GITHUB_REPOSITORY);
+  const min = Number(opt("--min", 15)) || 15;
+  const raw = execFileSync("gh", ["api", `repos/${repo}/actions/runs/${run}/jobs?per_page=100`, "--jq", ".jobs"], { encoding: "utf8" });
+  process.stdout.write(toMarkdown(summarize(JSON.parse(raw), min), min));
+}
+if (import.meta.url === `file://${process.argv[1].replace(/\\/g, "/")}` || process.argv[1]?.endsWith("ci-timing.mjs")) main(process.argv.slice(2));
