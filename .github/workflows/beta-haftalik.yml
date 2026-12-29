@@ -1,0 +1,45 @@
+name: Haftalık beta (ön sürüm)
+
+# Her çarşamba, yayınlanmamış (kararlı sürüme girmemiş) changelog maddesi varsa bir beta ön sürümü çıkarır: `scripts/beta-release.mjs` taze
+# `beta/otomatik-*` dalını origin/main'den açar, `release-beta.yml` ile etiketler, ci-cd.yml paketler; Release "pre-release" işaretli çıkar,
+# "latest" olmaz, kararlı kanalı etkilemez. Beta dalı main'e BİRLEŞMEZ. Bekleyen madde yoksa iş sessizce atlanır.
+# Kural: docs/brain/actions/versioning.md "Beta kanalı". Kullanıcı kalıcı izin verdi (28.12.2026): beta onay sorulmadan çıkar.
+on:
+  schedule:
+    - cron: "20 7 * * 3"
+  workflow_dispatch:
+
+concurrency:
+  group: beta-haftalik
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  beta:
+    name: Beta çıkar (bekleyen madde varsa)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - name: Beta yayını
+        run: |
+          git config user.name "novacode-bot"
+          git config user.email "novacode-bot@users.noreply.github.com"
+          set +e
+          node scripts/beta-release.mjs
+          rc=$?
+          set -e
+          # 2 = bekleyen madde yok (beklenen durum, hata değil)
+          if [ "$rc" = "2" ]; then echo "Bekleyen madde yok; bu hafta beta çıkmadı." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          exit "$rc"
