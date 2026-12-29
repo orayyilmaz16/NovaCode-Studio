@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 29.12.2026: Kalite işi 4 paralel işe bölündü (hizli, testler x3, cizim, bellek); quality kapı olarak kaldı. Açık: ilk gerçek PR süresini ölç; sürüm koşusunda (10) vite build'i tek sefer yap. <!-- alan: ci-cd -->
 - 29.12.2026: run-tests --shard K/N eklendi (CI test matrisi için). Sıradaki 3b: iş akışında 3 parçalı test işi, quality işi kapıya dönüşür; ad değişmemeli. <!-- alan: ci-cd -->
 - 29.12.2026: CI hızlandırma planı adım 1: iş özetine süre tablosu (sure-ozeti). Sıradaki: test parçalama (3), vite build tek sefer (10). Açık: her adımdan sonra süreyi başlangıçla karşılaştır. <!-- alan: ci-cd -->
 - 29.12.2026: public/vs/language silindi (kullanılmıyordu): dist 42→34 MB; Chrome ve paketli Electron'da dil hizmeti çıktısı birebir aynı. Açık: Monaco yükseltmesinde language/ geri gelirse aynı sunucu-isteği denemesiyle doğrula. <!-- alan: performance -->
@@ -164,5 +165,4 @@ Kurallar:
 - 29.12.2026: render-bench yazma senaryosu düzeldi (Monaco odak API'si); tuş başına 9 çizim, p50 5 ms. Tabana alındı. <!-- alan: performance -->
 - 29.12.2026: auto-release.yml changelog.d/** değişince de tetiklenir (yalnız not içeren PR sürümü ertesi sabaha bırakıyordu). Performans denemeleri gerçek veride kazanç vermedi, eklenmedi. <!-- alan: versioning -->
 - 29.12.2026: Paketli açılış 510 ms hazır, kapanış <1 ms; dosya işleme tabanda. ön eleme ve UV_THREADPOOL_SIZE denendi, kazanç yok (performance.md). <!-- alan: performance -->
-- 29.12.2026: Karşılama ekranı satır içi onForgetRecent yüzünden her çizimde yeniden çiziliyordu (sidebar 1805 → 965). Açık: perf:render CI'da continue-on-error, aşım sessiz geçiyor; ileride bilgilendirme olarak PR yorumu ya da zorunlu yapılabilir. <!-- alan: performance -->
 <!-- durum:end -->
