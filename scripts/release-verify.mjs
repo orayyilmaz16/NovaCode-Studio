@@ -13,6 +13,18 @@ export const TAG_RE = /^v\d+\.\d+\.\d+$/;
 const SIGNED_RE = /\.(exe|dmg|zip|AppImage|deb)$|^sbom\.cdx\.json$/;
 /** Release varlıklarından imzalı olması beklenenler (ad listesi → süzülmüş, sıralı). */
 export const selectSigned = (names) => names.filter((n) => SIGNED_RE.test(n)).sort();
+/**
+ * Kararlı bir Release'te bulunması ZORUNLU dosyalar (sürüm "1.44.7" biçiminde). macOS .zip yalnız imzalı sürümlerde olduğu için listede yok.
+ * v1.44.6'da Intel .dmg eksik çıktı ve kimse fark etmedi (29.12.2026): bu liste o hatayı yakalar. Yeni hedef eklenince buraya da eklenir.
+ */
+export const expectedAssets = (v) => [
+  `NovaCode-Studio-Setup-${v}.exe`, `NovaCode-Studio-Setup-${v}.exe.blockmap`,
+  `NovaCode-Studio-${v}-mac-x64.dmg`, `NovaCode-Studio-${v}-mac-arm64.dmg`,
+  `NovaCode-Studio-${v}-linux-x86_64.AppImage`, `NovaCode-Studio-${v}-linux-amd64.deb`,
+  "latest.yml", "latest-mac.yml", "latest-linux.yml", "sbom.cdx.json",
+];
+/** Eksik zorunlu dosyalar (ad listesi → eksik adlar). */
+export const missingAssets = (v, names) => expectedAssets(v).filter((n) => !names.includes(n));
 /** Doğrulama sonuçlarını özetler: { ok, failed:[ad], total } */
 export const summarize = (results) => ({ ok: results.every((r) => r.ok), failed: results.filter((r) => !r.ok).map((r) => r.name), total: results.length });
 
@@ -25,7 +37,7 @@ export function verify(tag, repo) {
   const names = selectSigned(assets);
   if (!names.length) throw new Error(`${tag}: imzalı dosya bulunamadı (release varlıkları: ${assets.length})`);
   const dir = mkdtempSync(join(tmpdir(), "nova-verify-"));
-  const results = [];
+  const results = missingAssets(tag.slice(1), assets).map((n) => ({ name: `(eksik) ${n}`, ok: false, error: "Release'te yok" }));
   try {
     for (const name of names) {
       try {

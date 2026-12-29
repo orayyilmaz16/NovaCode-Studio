@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 29.12.2026: CI is listesi 1: Release zorunlu dosya kapisi (eksik dosya issue acar). Siradaki: 4 (kararsiz test ozeti), 6 (sure butcesi), 2 (Windows testleri), 5, 11, 3, 8... <!-- alan: ci-cd -->
 - 29.12.2026: v1.44.6 Release'inde mac x64 dmg eksikti (--mac dmg tek mimari); --x64 --arm64 eklendi. Acik: v1.44.7 Release'inde 2 dmg + latest-mac.yml dogrula. <!-- alan: ci-cd -->
 - 29.12.2026: macOS zip imza yokken uretilmez (CSC_LINK varsa geri gelir). Acik: ilk surum kosusunda macOS Paket suresini (onceki 173 sn) olc; imza karari gelince zip'in geri geldigini dogrula. <!-- alan: ci-cd -->
 - 29.12.2026: macOS mimari bolme kazanc vermedi (120 sn/arch, toplam 169 -> 173 sn); geri alindi. v1.44.5 CI yesil, toplam 398 sn. Acik: macOS electron-builder adiminda dmg/zip suresi olculmeli (yalniz zip ya da dmg hizlandirma, urun karari). <!-- alan: ci-cd -->
@@ -164,5 +165,4 @@ Kurallar:
 - 29.12.2026: Kalite işi 4 paralel işe bölündü (hizli, testler x3, cizim, bellek); quality kapı olarak kaldı. Açık: ilk gerçek PR süresini ölç; sürüm koşusunda (10) vite build'i tek sefer yap. <!-- alan: ci-cd -->
 - 29.12.2026: run-tests --shard K/N eklendi (CI test matrisi için). Sıradaki 3b: iş akışında 3 parçalı test işi, quality işi kapıya dönüşür; ad değişmemeli. <!-- alan: ci-cd -->
 - 29.12.2026: CI hızlandırma planı adım 1: iş özetine süre tablosu (sure-ozeti). Sıradaki: test parçalama (3), vite build tek sefer (10). Açık: her adımdan sonra süreyi başlangıçla karşılaştır. <!-- alan: ci-cd -->
-- 29.12.2026: public/vs/language silindi (kullanılmıyordu): dist 42→34 MB; Chrome ve paketli Electron'da dil hizmeti çıktısı birebir aynı. Açık: Monaco yükseltmesinde language/ geri gelirse aynı sunucu-isteği denemesiyle doğrula. <!-- alan: performance -->
 <!-- durum:end -->

@@ -13,6 +13,10 @@ const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) fails
   const s2 = M.summarize([{ name: 'a', ok: true }, { name: 'b', ok: false }]);
   ok(s1.ok && s1.total === 2 && s1.failed.length === 0, 'özet: hepsi doğrulandı');
   ok(!s2.ok && s2.failed.join() === 'b', 'özet: başarısız dosya adı listelenir');
+  const real = ['latest-linux.yml', 'latest-mac.yml', 'latest.yml', 'NovaCode-Studio-1.44.7-linux-amd64.deb', 'NovaCode-Studio-1.44.7-linux-x86_64.AppImage', 'NovaCode-Studio-1.44.7-mac-arm64.dmg', 'NovaCode-Studio-1.44.7-mac-x64.dmg', 'NovaCode-Studio-Setup-1.44.7.exe', 'NovaCode-Studio-Setup-1.44.7.exe.blockmap', 'sbom.cdx.json'];
+  ok(M.missingAssets('1.44.7', real).length === 0, 'zorunlu dosyalar: v1.44.7 gerçek listesi eksiksiz');
+  const v6 = real.filter((n) => !n.includes('mac-x64'));
+  ok(M.missingAssets('1.44.7', v6).join() === 'NovaCode-Studio-1.44.7-mac-x64.dmg', "zorunlu dosyalar: v1.44.6'daki gibi Intel .dmg eksikse yakalanır");
   console.log(fails ? `${fails} hata` : 'Tüm testler geçti');
   process.exit(fails ? 1 : 0);
 })();
