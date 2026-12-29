@@ -82,8 +82,9 @@ jobs:
       - name: Dosya işleme performansı (gezinme, arama, 10 MB okuma; tavan scripts/perf-baseline.json)
         run: npm run perf:check
 
-      - name: Renderer çizim sayımı (bilgi; tavan scripts/render-baseline.json, aşım yayını durdurmaz)
-        continue-on-error: true
+      # Çizim sayıları deterministiktir (Windows ve Linux CI birebir aynı çıktı verir; tavan ölçümün 1,5 katı), bu yüzden kapıdır:
+      # 29.12.2026'da bilgi adımıyken 2,2 kat gerileme 6 gün fark edilmedi. Bilinçli büyümede: node scripts/render-bench.mjs --write-baseline
+      - name: Renderer çizim sayımı (kapı; tavan scripts/render-baseline.json)
         run: node scripts/render-bench.mjs --check --summary
 
   # 2) Etiket (PR'da hazırlanan sürüm için; yalnız main push)
