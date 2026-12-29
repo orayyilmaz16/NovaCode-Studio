@@ -3,8 +3,8 @@ action: sync-deploy
 purpose: Senkron sunucusunu (Yjs) TLS/wss ile kendi sunucuna kurma paketi: Docker + Caddy, alan adsız sslip.io, token, sağlık izleme
 reads: [BRAIN, security-kvkk, monitoring]
 writes: [DECISIONS, AGENT]
-watches: [server/sync-server.mjs]
-enforcedBy: [scripts/tests/sync.test.cjs, scripts/tests/syncserver.test.cjs, scripts/tests/syncserver-github.test.cjs]
+watches: [server/sync-server.mjs, scripts/sync-load.mjs]
+enforcedBy: [scripts/tests/sync.test.cjs, scripts/tests/syncserver.test.cjs, scripts/tests/syncserver-github.test.cjs, scripts/tests/sync-load.test.cjs]
 triggers: ["senkron sunucusu", "sync server", "wss", "tls", "alan adı", "domain", "ortak düzenleme", "işbirliği sunucusu"]
 type: aksiyon
 ---
@@ -56,11 +56,14 @@ Sağlık izleme: [[monitoring]]. Güvenlik denetimi: [[actions/audit|audit]].
 - **Okur:** [[BRAIN]] · [[security-kvkk]] · [[monitoring]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
 - **İlgili notlar:** [[server/deploy/README|server/deploy/README]]
-- **Denetleyen testler:** `sync.test.cjs`, `syncserver.test.cjs`, `syncserver-github.test.cjs`
-- **İzlediği kod:** `server/sync-server.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `sync.test.cjs`, `syncserver.test.cjs`, `syncserver-github.test.cjs`, `sync-load.test.cjs`
+- **İzlediği kod:** `server/sync-server.mjs`, `scripts/sync-load.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **İlgili kararlar (tahmini):** [[karar-2026-12#10.12.2026 (Ortak düzenleme oturum akışı, ad doğrulama; token ödünleşimi daraldı)|10.12.2026 (Ortak düzenleme: oturum akışı, ad doğrulama…]] · [[karar-2026-12#10.12.2026 (Ortak düzenleme GitHub girişi ister)|10.12.2026 (Ortak düzenleme GitHub girişi ister)]] · [[karar-2026-11#27.11.2026 — Senkron sunucusu dağıtım paketi (Docker + Caddy, sslip.io)|27.11.2026 — Senkron sunucusu dağıtım paketi (Docker + …]] · [[karar-2026-11#27.11.2026 — Senkron sunucusu metrik ve hata izleme (`/metrics`, `status.sh`)|27.11.2026 — Senkron sunucusu metrik ve hata izleme (`/…]]
 - **Son sürümler (tahmini):** [[v1.9.2]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 
 **Bkz:** [[collab-invite]] (oda + sunucu daveti, belirteçsiz).
+
+## Yük testi (D1, 29.12.2026)
+`npm run perf:sync` (`scripts/sync-load.mjs`): yerel, rastgele portta sunucu + 150 istemci/30 oda; bağlantı süresi, oda içi yayılım gecikmesi (A yazar → B alır), sunucu RSS ve hata sayacı. Bugünkü ölçüm: bağlantı p95 ≈ 255 ms, yayılım p95 ≈ 19 ms, RSS ≈ 74 MB. Tavanlar (CI yavaş olabilir): bağlantı p95 1500 ms, yayılım p95 750 ms, RSS 400 MB; aşılırsa `bellek` CI işi kırılır. Üretim sunucusuna bağlanmaz; sahte oda verisi, kişisel veri yok.

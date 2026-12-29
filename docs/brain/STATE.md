@@ -56,6 +56,7 @@
 | `perf:render` | `node scripts/render-bench.mjs --check` |
 | `ci:lint` | `node scripts/ci-lint.mjs` |
 | `ci:report` | `node scripts/ci-report.mjs` |
+| `perf:sync` | `node scripts/sync-load.mjs --check` |
 | `perf:memory` | `node scripts/memory-soak.mjs --check` |
 | `ipc:girdi` | `node scripts/ipc-input-report.mjs` |
 | `boot:check` | `node scripts/boot-check.cjs` |
@@ -785,6 +786,7 @@
 | `scripts/sprint-cadence.mjs` | 101 |
 | `scripts/ssh-live.cjs` | 97 |
 | `scripts/ssh-testserver.cjs` | 43 |
+| `scripts/sync-load.mjs` | 101 |
 | `scripts/sync-main.mjs` | 212 |
 | `scripts/template-fresh.mjs` | 94 |
 | `scripts/top-docs.mjs` | 159 |
@@ -1091,6 +1093,7 @@
 | `scripts/tests/struct-search.test.cjs` | 75 |
 | `scripts/tests/symbol-refs.test.cjs` | 42 |
 | `scripts/tests/symbol-search.test.cjs` | 53 |
+| `scripts/tests/sync-load.test.cjs` | 13 |
 | `scripts/tests/sync-main.test.cjs` | 135 |
 | `scripts/tests/sync.test.cjs` | 58 |
 | `scripts/tests/syncserver-docsize.test.cjs` | 42 |
