@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 29.12.2026: Kod imzalama araştırma notu yazıldı (details/kod-imzalama-arastirma.md). Açık: kurucu kararı: SignPath Foundation başvurusu (MFA'lı hesap) ya da ücretli sertifika; onaydan sonra ci-cd.yml imza adımı ve blockmap sırası. <!-- alan: ci-cd -->
 - 29.12.2026: perf:render CI'da zorunlu kapı oldu (deterministik sayılar). Bilinçli büyümede --write-baseline. <!-- alan: performance -->
 - 29.12.2026: render-bench yazma senaryosu düzeldi (Monaco odak API'si); tuş başına 9 çizim, p50 5 ms. Tabana alındı. <!-- alan: performance -->
 - 29.12.2026: auto-release.yml changelog.d/** değişince de tetiklenir (yalnız not içeren PR sürümü ertesi sabaha bırakıyordu). Performans denemeleri gerçek veride kazanç vermedi, eklenmedi. <!-- alan: versioning -->
@@ -165,5 +166,4 @@ Kurallar:
 - 29.12.2026: update-timing.json quitMs/installerMs ayrıntısı eklendi; bir sonraki güncellemede kullanıcı makinesinde hangi adımın uzun sürdüğü görülecek (kullanıcı ölçümü: 23,9 → 20,7 sn Defender dışlamasıyla). Açık: kullanıcı makinesinde installerMs ölçülecek. <!-- alan: updates -->
 - 29.12.2026: Güncelleme sonrası açılış yavaşsa Defender dışlaması rehberi wiki Kurulum/Installation sayfalarına eklendi (uygulama ayarı kendisi değiştirmez; yalnız kurulum klasörü, kullanıcı kararı). <!-- alan: updates -->
 - 28.12.2026: Gerçek NSIS ölçümü (ayrı appId, yalıtılmış): temiz kurulum 8,5 sn, güncelleme 10,4 sn; payload 368 MB, yalnız LZMA çıkarma 5,7 sn (taban). İlk açılış 1,1–1,6 sn. 5 sn hedefi tam yeniden kurulumla olmaz; asar-only güncelleme gömülü asar bütünlük doğrulaması (fuse) yüzünden güvenlik gevşetmeden yapılamaz. electron-builder fark-indirme modunda compression=store boyutu değiştirmedi. Açık: kullanıcı makinesinde yeni installMs (önceki 32,5 sn) ölçülecek. <!-- alan: updates -->
-- 28.12.2026: Beta kanalında yeni beta yoksa pencere bunu açıkça söylüyor. beta-release.mjs 'bekleyen madde yok' durumunu doğru bildiriyor. <!-- alan: updates -->
 <!-- durum:end -->

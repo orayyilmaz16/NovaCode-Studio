@@ -1,0 +1,1 @@
+- 29.12.2026: Kod imzalama araştırma notu yazıldı (details/kod-imzalama-arastirma.md). Açık: kurucu kararı: SignPath Foundation başvurusu (MFA'lı hesap) ya da ücretli sertifika; onaydan sonra ci-cd.yml imza adımı ve blockmap sırası. <!-- alan: ci-cd -->
