@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 29.12.2026: update-timing.json quitMs/installerMs ayrıntısı eklendi; bir sonraki güncellemede kullanıcı makinesinde hangi adımın uzun sürdüğü görülecek (kullanıcı ölçümü: 23,9 → 20,7 sn Defender dışlamasıyla). Açık: kullanıcı makinesinde installerMs ölçülecek. <!-- alan: updates -->
 - 29.12.2026: Güncelleme sonrası açılış yavaşsa Defender dışlaması rehberi wiki Kurulum/Installation sayfalarına eklendi (uygulama ayarı kendisi değiştirmez; yalnız kurulum klasörü, kullanıcı kararı). <!-- alan: updates -->
 - 28.12.2026: Gerçek NSIS ölçümü (ayrı appId, yalıtılmış): temiz kurulum 8,5 sn, güncelleme 10,4 sn; payload 368 MB, yalnız LZMA çıkarma 5,7 sn (taban). İlk açılış 1,1–1,6 sn. 5 sn hedefi tam yeniden kurulumla olmaz; asar-only güncelleme gömülü asar bütünlük doğrulaması (fuse) yüzünden güvenlik gevşetmeden yapılamaz. electron-builder fark-indirme modunda compression=store boyutu değiştirmedi. Açık: kullanıcı makinesinde yeni installMs (önceki 32,5 sn) ölçülecek. <!-- alan: updates -->
 - 28.12.2026: Beta kanalında yeni beta yoksa pencere bunu açıkça söylüyor. beta-release.mjs 'bekleyen madde yok' durumunu doğru bildiriyor. <!-- alan: updates -->
@@ -165,5 +166,4 @@ Kurallar:
 - 28.12.2026: Kurulum boyutu küçültüldü (arayüz paketleri devDependencies, 7 locale). Açık: yeni installMs gerçek makinede ölçülecek (önceki 24,6 sn); ilk güncellemede fark indirme normalden büyük olabilir (dosya düzeni değişti). SBOM yalnız ana süreç paketlerini listeler. <!-- alan: updates -->
 - 28.12.2026: Beta kanalı yalnız beta öneriyor (kararlı sürüm önerilmez). Açık: ayarlardaki kanal açıklama metni (8 dil) bu davranışı henüz anlatmıyor; gerçek betada denenmedi. <!-- alan: updates -->
 - 28.12.2026: Yenilikler penceresi güncelleme sonrası kendiliğinden açılıyor (gerçek Electron'da doğrulandı). Açık: beta.4 ile gerçek beta güncellemesinde (UpdateScreen arka plan indirmesi + pencere) kullanıcıda doğrulanacak. <!-- alan: updates -->
-- 28.12.2026: Arka planda inen güncellemede kurulum ekranı foreground eksikliğiyle açılmıyordu, düzeltildi. Açık: beta.3'te Yenilikler rozeti/penceresi kullanıcıda görülmedi; rozetin çıkıp çıkmadığı ve pencerenin kendiliğinden açılması isteği kurucudan netleşecek. <!-- alan: updates -->
 <!-- durum:end -->
