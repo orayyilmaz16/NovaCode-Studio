@@ -1,0 +1,1 @@
+- 29.12.2026: updates.md 27 KB'tan 19 KB'a indi; gerçek makine bulguları ve ölçümler details/updates-bulgular.md'ye taşındı. Kurulum 32,5 → 10–12 sn (kullanıcı ölçümü), taban ≈ 5,7 sn. <!-- alan: updates -->
