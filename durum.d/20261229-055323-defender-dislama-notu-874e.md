@@ -1,0 +1,1 @@
+- 29.12.2026: Güncelleme sonrası açılış yavaşsa Defender dışlaması rehberi wiki Kurulum/Installation sayfalarına eklendi (uygulama ayarı kendisi değiştirmez; yalnız kurulum klasörü, kullanıcı kararı). <!-- alan: updates -->

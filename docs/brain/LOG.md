@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 29.12.2026 08:54 · main
+<!-- sig:fCxBR0VOVC5tZCxkb2NzL2JyYWluL2FjdGlvbnMv -->
+- Alan: —
+- Kod (0): —
+- Belge (8): `AGENT.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/updates.md`, `docs/wiki/Installation.md`, `docs/wiki/Kurulum.md`, `durum.d/20261226-091022-is-yuku-7-dilim-52-a274.md`, `durum.d/README.md`, `durum.d/20261229-055323-defender-dislama-notu-874e.md`
+- Durum: ✓ yalnız belge değişti
+
 ## 28.12.2026 22:30 · main
 <!-- sig:fCxBR0VOVC5tZCxkb2NzL2JyYWluL01BUC5tZCxk -->
 - Alan: —
@@ -275,10 +282,3 @@
 - Kod (0): —
 - Belge (6): `AGENT.md`, `docs/brain/MAP.md`, `docs/brain/actions/performance.md`, `durum.d/20261210-000008-eski-08-aaaa.md`, `durum.d/README.md`, `durum.d/20261215-133601-performans-denemesi-3ade.md`
 - Durum: ✓ yalnız belge değişti
-
-## 15.12.2026 16:33 · auto/20261215-132115
-<!-- sig:c2NyaXB0cy9wZXJmLWJlbmNoLmNqcyxzY3JpcHRz -->
-- Alan: [[actions/ui-design|ui-design]], [[actions/testing|testing]]
-- Kod (7): `scripts/perf-bench.cjs`, `scripts/tests/agent-window.test.cjs`, `scripts/tests/layout-menu.test.cjs`, `scripts/tests/mcp-sidebar.test.cjs`, `src/App.tsx`, `src/services/appMenus.ts`, `src/services/useSessionPersistence.ts`
-- Belge (15): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/i18n.md`, `docs/brain/actions/performance.md` … (+7)
-- Durum: ✓ belgelendi

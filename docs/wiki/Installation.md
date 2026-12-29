@@ -16,6 +16,20 @@ None of the packages are signed.
 ## Updates
 Updates come from GitHub Releases. Update check on launch is on, auto-download is off, and installing needs your approval: "Download and update" installs silently in the background without the installer wizard and reopens the editor on the new version (unsaved changes come back as drafts). On the first launch after an update, a quiet "What's new" badge appears in the status bar (no window is forced open; Help → What's new opens it too); turn it off in Settings → About. You can also pick the Stable or Beta update channel there. The **Versions** tab in the update window lets you switch to any version, including rolling back to an older one (pre-releases are listed on the Beta channel); your files and settings are not deleted, but an older version may not recognise newer settings.
 
+## If opening after an update is slow
+
+Updates install silently: the app closes, the old version is removed, the new files (about 370 MB) are unpacked, and the app restarts. On a fast computer this takes 10–12 s. If it takes noticeably longer (over 20 s), Windows Defender is usually scanning every installed file. Excluding the install folder from scanning shortens it.
+
+1. **Windows Security** → Virus & threat protection → Virus & threat protection settings → **Add or remove exclusions**.
+2. **Add an exclusion** → **Folder** → pick `%LOCALAPPDATA%\Programs\NovaCode Studio` (or the folder you chose at install time).
+3. Compare the time on your next update. The measured time is the `installMs` value (milliseconds) in `%APPDATA%\NovaCode Studio\update-timing.json`.
+
+Good to know:
+- An exclusion removes that folder from real-time scanning. Add only NovaCode Studio's own install folder, never your user folder, your projects or `Downloads`.
+- The app does not change this setting by itself and never will; it needs administrator rights and your decision.
+- On a managed work computer, exclusions are usually set by IT; ask them.
+- You don't have to add it. Updates still work, they may just take longer.
+
 ## Run from source
 ```bash
 npm install
