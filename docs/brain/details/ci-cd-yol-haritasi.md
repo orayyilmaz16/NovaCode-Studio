@@ -82,3 +82,6 @@ purpose: CI/CD, hızlı dağıtım, performans, ölçeklenebilirlik ve güvenlik
 - **Kardeş notlar:** [[ci-cd-gecmis]] · [[ci-hizlandirma-29-12]] · [[kod-imzalama-arastirma]] · [[surum-geri-alma]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## İlerleme (kayıt)
+- **E1, E2, E3 (29.12.2026, yapıldı):** `npm audit signatures` hızlı kapıda (438 paket imzalı, 125 provenans); `zizmor` 1.33.1 yüksek bulguda kapı (başlangıç 188 bulgu, 8 yüksek → 0 yüksek; 4 şablon enjeksiyonu `env`'e, `dependabot-automerge` PR yazarına bağlandı, yayın işinde önbellek kapalı, 26 checkout `persist-credentials: false`, `security.yml` `security-events: write` işe indirildi); `scorecard.yml` haftalık. Kalan orta bulgular: 11 `artipacked` (kasıtlı push yapan işler, kimlik bilgisi gerekli) ve 5 bilgi; iş özetinde görünür. Kabuller `.github/zizmor.yml`'de gerekçeli.

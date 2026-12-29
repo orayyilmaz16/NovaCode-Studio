@@ -1,0 +1,46 @@
+name: OpenSSF Scorecard (haftalık)
+
+# Depo güvenlik duruşunu (SHA sabitleme, izinler, CODEOWNERS, bağımlılık güncelleme, SAST, imzalı sürüm vb.) OpenSSF Scorecard ile puanlar;
+# sonuçlar Code scanning'e (Güvenlik sekmesi) yüklenir. Bilgi amaçlı: hiçbir PR'ı ya da sürümü engellemez. Kural: docs/brain/actions/ci-cd.md (yol haritası E1)
+# KVKK: yalnız depo metaverisi taranır; kişisel veri yok. Sonuçlar herkese açık Scorecard API'sine yayımlanır (açık kaynak depo, zaten herkese açık bilgi).
+on:
+  schedule:
+    - cron: "33 4 * * 2"
+  push:
+    branches: ["main"]
+    paths: [".github/workflows/scorecard.yml"]
+  workflow_dispatch:
+
+permissions: read-all
+
+concurrency:
+  group: scorecard
+  cancel-in-progress: true
+
+jobs:
+  analiz:
+    name: Scorecard analizi
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write # SARIF'i Code scanning'e yükler
+      id-token: write # sonuçları Scorecard API'sine imzalı yayımlamak için kısa ömürlü OIDC belirteci
+      actions: read
+      issues: read
+      pull-requests: read
+      checks: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Scorecard çalıştır
+        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: scorecard.sarif
+          results_format: sarif
+          publish_results: true
+      - name: SARIF'i Code scanning'e yükle
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          sarif_file: scorecard.sarif

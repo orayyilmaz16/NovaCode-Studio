@@ -19,7 +19,8 @@ jobs:
     name: Patch/minor ise auto-merge
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    if: github.actor == 'dependabot[bot]'
+    # PR yazarı (github.actor değil: actor sahte olabilir); dependabot/fetch-metadata ayrıca commit'lerin Dependabot'a ait olduğunu doğrular
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
     steps:
       - name: Dependabot üst verisi
         id: meta
