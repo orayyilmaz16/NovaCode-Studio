@@ -350,8 +350,8 @@ jobs:
           [ -n "$CSC_LINK" ] || unset CSC_LINK CSC_KEY_PASSWORD
           FLAG="${{ matrix.flag }}"
           # macOS zip'i yalnız otomatik güncelleme içindir (Squirrel.Mac imzasız çalışmaz) ve ≈ 60 sn sürer (29.12.2026 ölçüm: sıkıştırma
-          # varsayılanda en uygun; store 310 MB, maximum 356 sn). İmza yokken yalnız dmg üretilir; CSC_LINK tanımlanınca zip kendiliğinden geri gelir.
-          if [ "$RUNNER_OS" = "macOS" ] && [ -z "$CSC_LINK" ]; then FLAG="--mac dmg"; fi
+          # varsayılanda en uygun; store 310 MB, maximum 356 sn). İmza yokken yalnız dmg üretilir (mimariler açık yazılır: `--mac dmg` tek başına yalnız runner mimarisini derler, v1.44.6'da x64 dmg eksik çıktı); CSC_LINK tanımlanınca zip kendiliğinden geri gelir.
+          if [ "$RUNNER_OS" = "macOS" ] && [ -z "$CSC_LINK" ]; then FLAG="--mac dmg --x64 --arm64"; fi
           npx vite build && npx electron-builder $FLAG --publish never
         env:
           # Kod imzalama (S-04): CSC_LINK (base64 .pfx/.p12 veya https bağlantısı) ve CSC_KEY_PASSWORD tanımlıysa imzalanır;
