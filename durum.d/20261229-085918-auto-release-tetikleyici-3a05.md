@@ -1,0 +1,1 @@
+- 29.12.2026: auto-release.yml changelog.d/** değişince de tetiklenir (yalnız not içeren PR sürümü ertesi sabaha bırakıyordu). Performans denemeleri gerçek veride kazanç vermedi, eklenmedi. <!-- alan: versioning -->

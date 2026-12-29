@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 29.12.2026: auto-release.yml changelog.d/** değişince de tetiklenir (yalnız not içeren PR sürümü ertesi sabaha bırakıyordu). Performans denemeleri gerçek veride kazanç vermedi, eklenmedi. <!-- alan: versioning -->
 - 29.12.2026: Paketli açılış 510 ms hazır, kapanış <1 ms; dosya işleme tabanda. ön eleme ve UV_THREADPOOL_SIZE denendi, kazanç yok (performance.md). <!-- alan: performance -->
 - 29.12.2026: Karşılama ekranı satır içi onForgetRecent yüzünden her çizimde yeniden çiziliyordu (sidebar 1805 → 965). Açık: perf:render CI'da continue-on-error, aşım sessiz geçiyor; ileride bilgilendirme olarak PR yorumu ya da zorunlu yapılabilir. <!-- alan: performance -->
 - 29.12.2026: updates.md 27 KB'tan 19 KB'a indi; gerçek makine bulguları ve ölçümler details/updates-bulgular.md'ye taşındı. Kurulum 32,5 → 10–12 sn (kullanıcı ölçümü), taban ≈ 5,7 sn. <!-- alan: updates -->
@@ -165,5 +166,4 @@ Kurallar:
 - 28.12.2026: Beta kanalında yeni beta yoksa pencere bunu açıkça söylüyor. beta-release.mjs 'bekleyen madde yok' durumunu doğru bildiriyor. <!-- alan: updates -->
 - 28.12.2026: beta-release.mjs ilk gerçek çalıştırmada düzeltildi (git grep çıkış kodu hatası, hatada beta dalında bırakma). Açık: betik tam akışıyla henüz bir kez uçtan uca bitmedi. <!-- alan: versioning -->
 - 28.12.2026: Beta yayını otomatikleşti (npm run beta:release). Kurucu kalıcı izni: beta ve kararlı sürümler onay sorulmadan çıkar. <!-- alan: versioning -->
-- 28.12.2026: Sürümler listesi kanala göre ayrıldı (beta: yalnız beta, kararlı: yalnız kararlı). Açık: gerçek makinede denenmedi. <!-- alan: updates -->
 <!-- durum:end -->

@@ -1,6 +1,6 @@
 name: Otomatik sürüm hazırlığı
 
-# main'e her bağımlılık/CHANGELOG değişikliği girdiğinde ve günde bir kez: etiketsiz kalan değişiklik varsa sürümü hazırlar
+# main'e her bağımlılık/CHANGELOG/changelog.d (sürüm notu parçası) değişikliği girdiğinde ve günde bir kez: etiketsiz kalan değişiklik varsa sürümü hazırlar
 # (package.json + lock, CHANGELOG, release-notes, VERSIONS, CLAUDE/AGENT blokları) ve PR açar; CI yeşil olunca birleşir,
 # ci-cd.yml etiketi atıp Windows kurulumunu ve GitHub Release'i üretir. Düzey kuralı: docs/brain/actions/versioning.md
 #
@@ -9,7 +9,7 @@ name: Otomatik sürüm hazırlığı
 on:
   push:
     branches: ["main"]
-    paths: ["package.json", "package-lock.json", "CHANGELOG.md"]
+    paths: ["package.json", "package-lock.json", "CHANGELOG.md", "changelog.d/**"]
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
