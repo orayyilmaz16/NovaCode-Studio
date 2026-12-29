@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 29.12.2026: CI is listesi 15 yapilamaz (kisisel hesapta merge queue yok), 18 actionlint iş akışı denetimi eklendi. Acik: depo kurulusa tasinirsa merge queue yeniden dene. <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 14 (PR web onizleme artifact), 15 (merge_group tetikleyici hazir; kuyruk ayari kurucuda). Acik: merge queue acilacaksa Settings > Rules > main. <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 13: surum geri alma kilavuzu (details/surum-geri-alma). Siradaki 14 (PR onizleme), 15 (merge queue). <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 12: haftalik otomatik beta (beta-haftalik.yml, carsamba). Acik: ilk gercek kosuyu izle (CI'da git kimligi, dal itme, dispatch). Siradaki 13 (geri alma kilavuzu), 14 (PR onizleme), 15 (merge queue). <!-- alan: ci-cd -->
@@ -164,5 +165,4 @@ Kurallar:
 - 29.12.2026: Gece macOS testinde debug.test.cjs realpath farki (test duzeltildi). Acik: gece koşusu yeşil mi (02:41 UTC) izle. <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 5 (Windows paket olculdu, degisiklik yok), 11 (zaten vardi), 8 (haftalik test agirligi PR'i). Acik: ilk pazar kosusunu izle (test-weights.yml), gece Windows+macOS testi sonucu. Siradaki 3, 9, 7, 12, 13, 14, 15, 16, 17. <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 2: gece Windows+macOS testleri (windows-tests.yml). Acik: ilk gece koşusunu (workflow_dispatch ile hemen) izle, cikan platform farklarini duzelt. Siradaki 5, 11, 3, 8, 9, 7, 12, 13, 14, 15, 16, 17. <!-- alan: ci-cd -->
-- 29.12.2026: CI is listesi 6: PR sure butcesi uyarisi (240 sn). Siradaki 2 (Windows testleri), 5, 11, 3, 8, 9, 7, 12, 13, 14, 15, 16, 17. <!-- alan: ci-cd -->
 <!-- durum:end -->
