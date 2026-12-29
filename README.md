@@ -210,7 +210,7 @@ Arayüze eklenen her metin 8 dilde olmalıdır. Kod haritası, mimari ve kuralla
 - [`audit`](docs/brain/actions/audit.md): Sürekli denetim: güvenlik açıkları, performans kayıpları, hatalar, arayüz ve özellik eksikleri
 - [`autopilot`](docs/brain/actions/autopilot.md): Sprint, proje ve kalite otomasyonu: zamanlanmış tarama, issue açma ve kapatma, proje durumu, sprint devri, mekanik düzeltme PR'ı; hepsi CI ile birlikte izlenir
 - [`brain-maintenance`](docs/brain/actions/brain-maintenance.md): Proje beynini (docs/brain) güncel ve tutarlı tutmak
-- [`ci-cd`](docs/brain/actions/ci-cd.md): GitHub Actions, audit, bundle bütçesi ve yayın hattı
+- [`ci-cd`](docs/brain/actions/ci-cd.md): GitHub Actions, audit, bundle bütçesi ve yayın hattı (sıradaki işler: details/ci-cd-yol-haritasi)
 - [`collab-invite`](docs/brain/actions/collab-invite.md): Ortak çalışma daveti: oda kimliği + sunucu adresi tek satırda paylaşılır, belirteç davete girmez
 - [`data-viewers`](docs/brain/actions/data-viewers.md): CSV/TSV ızgara, JSON ağaç ve görsel görüntüleyici (salt okunur); metin dosyasında araç çubuğundan geçiş, ikili görselde doğrudan açılış
 - [`debugging`](docs/brain/actions/debugging.md): Hata ayıklayıcı (Node/JavaScript): kesme noktası, adım adım, değişkenler, çağrı yığını
