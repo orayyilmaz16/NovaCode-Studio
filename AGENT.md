@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 29.12.2026: #881 syncserver-github kararsizligi kok neden: stderr boru gecikmesi; settle eklendi. Siradaki: A4/A5, C1-C3, C5, D1, D2, B1-B4, B7, E5, E6. <!-- alan: ci-cd -->
 - 29.12.2026: Yol haritasi F1 (ci:lint), F2 (PR etiket), F4 (ci:report) yapildi; E10/E11/F5 zaten saglaniyor, F3 yapilmadi. Acik: #881 syncserver-github kararsiz test kok nedeni; siradaki A4/A5, C1-C3, C5, D1, D2, B1-B4, B7, E5, E6. <!-- alan: ci-cd -->
 - 29.12.2026: Yol haritasi A1(butce testi) A2 A7 A8 C4 yapildi. Not: syncserver-github testi CI'da bir kez iki denemede de dustu, yeniden kosuda gecti (kararsiz; main'de otomatik issue acacak). Siradaki A4/A5 (composite action, reusable bildir), C1-C3, C5, D1, D2, B1-B4, B7, E5, E6, E10, E11, F1-F5. <!-- alan: ci-cd -->
 - 29.12.2026: Yol haritasi E1 (Scorecard), E2 (zizmor kapisi, 8 yuksek bulgu duzeltildi), E3 (npm audit signatures) yapildi. Acik: ilk Scorecard puanini oku ve dusuk puanli kontrolleri yol haritasina ekle; kalan 11 artipacked orta bulgu. <!-- alan: ci-cd -->
@@ -164,5 +165,4 @@ Kurallar:
 - 29.12.2026: CI is listesi 13: surum geri alma kilavuzu (details/surum-geri-alma). Siradaki 14 (PR onizleme), 15 (merge queue). <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 12: haftalik otomatik beta (beta-haftalik.yml, carsamba). Acik: ilk gercek kosuyu izle (CI'da git kimligi, dal itme, dispatch). Siradaki 13 (geri alma kilavuzu), 14 (PR onizleme), 15 (merge queue). <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 7: haftalik CI sure trendi issue yorumu (ci-trend.yml). Acik: Testler 3/3 hala en yavas (CI'da 67 sn vs 45), haftalik agirlik isi CI olcumuyle duzeltecek. Siradaki 12, 13, 14, 15. <!-- alan: ci-cd -->
-- 29.12.2026: CI is listesi 16 (surum notu uyarisi), 17 (runner dakikasi ozeti), 9 (Linux paketi kritik yolda degil). Siradaki 7 (trend), 12 (haftalik beta), 13 (geri alma kilavuzu), 14 (PR onizleme), 15 (merge queue). <!-- alan: ci-cd -->
 <!-- durum:end -->

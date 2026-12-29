@@ -1094,7 +1094,7 @@
 | `scripts/tests/sync-main.test.cjs` | 135 |
 | `scripts/tests/sync.test.cjs` | 58 |
 | `scripts/tests/syncserver-docsize.test.cjs` | 42 |
-| `scripts/tests/syncserver-github.test.cjs` | 157 |
+| `scripts/tests/syncserver-github.test.cjs` | 165 |
 | `scripts/tests/syncserver.test.cjs` | 90 |
 | `scripts/tests/task-history.test.cjs` | 50 |
 | `scripts/tests/task-templates.test.cjs` | 36 |
