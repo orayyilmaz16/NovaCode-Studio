@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.7 - 29.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Düzeltmeler
+- **macOS Intel paketi:** v1.44.6'da eksik çıkan Intel (x64) .dmg dosyası geri geldi; macOS için iki mimari de yeniden üretiliyor.
+
+### English
+#### Fixes
+- **macOS Intel package:** the Intel (x64) .dmg that was missing from v1.44.6 is back; both macOS architectures are built again.
+
 ## 1.44.6 - 29.12.2026
 <!-- level: patch -->
 ### Türkçe
