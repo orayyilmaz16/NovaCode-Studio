@@ -104,6 +104,7 @@ Her PR açıklaması [[.github/pull_request_template|PR şablonunu]] izler (değ
 - **İzlediği kod:** `.github/workflows/`, `scripts/ci-timing.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[qa-agile]] (test ×1) · [[obsidian]] (kod ×1) · [[wiki]] (kod ×1)
 - **Açık işler:** [[20261229-124458-ci-hizlandirma-1-e6b5|29.12.2026 · ci-hizlandirma-1]]: her adımdan sonra süreyi başlangıçla karşılaştır. · [[20261229-093958-kod-imzalama-arastirma-c2d5|29.12.2026 · kod-imzalama-arastirma]]: kurucu kararı: SignPath Foundation başvurusu (MFA'lı hesap) ya da ücretli sertifika; onay…
+- **Son devir notları:** [[20261229-125529-ci-hizlandirma-3a-c092|29.12.2026 · ci-hizlandirma-3a]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52), IDE M…]] · [[karar-2026-12#24.12.2026 — Erişilebilirlik denetimi (a11y audit), özellik e2e'si, odak tuzağı sağlamlaştırma|24.12.2026 — Erişilebilirlik denetimi (a11y:audit), öze…]] · [[karar-2026-12#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]]
 - **Son sürümler (tahmini):** [[v1.26.1]] · [[v1.24.0]] · [[v1.17.2]]
 - **Harita:** [[MAP]]
@@ -113,3 +114,4 @@ Her PR açıklaması [[.github/pull_request_template|PR şablonunu]] izler (değ
 Plan 22 madde; sıra 1 → 3 → 10 → 2 → 8 → 13 → 12 → 15, her adım tek PR, kazanç ölçülemezse geri alınır, kapılar (çizim, bellek, güvenlik) gevşetilmez.
 - **Başlangıç ölçümü:** PR ≈ 3,5 dk (kalite 211 sn: testler 110, çizim sayımı 37, bellek 34). Sürüm ≈ 10 dk (paket macOS 169 / Windows 128 / Linux 67 sn, Release 85, imza doğrulama 53).
 - **Adım 1 (yapıldı):** `sure-ozeti` işi + `scripts/ci-timing.mjs` iş/adım sürelerini iş özetine yazar (bilgi, `continue-on-error`). Yerelde: `node scripts/ci-timing.mjs <run-id> --repo sahip/ad`.
+- **Adım 3a (yapıldı):** `npm test -- --shard K/N` (`scripts/run-tests.mjs`; `parseShard`, `shardTests`): sıralı test listesi dönüşümlü bölünür. Gerçek süreyle (339 test, 1204 sn işlemci) 3 parça 413/386/405 sn, ideale (greedy 401) %3 yakın. Parça koşusu kararsız-test geçmişine yazmaz. Sıradaki: iş akışında test matrisi (3b) + `quality` kapı işine dönüşür (kontrol adı "Kalite, Güvenlik ve Performans" korunur, korumalı dal kuralı bozulmaz).

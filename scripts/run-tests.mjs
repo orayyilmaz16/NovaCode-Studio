@@ -7,6 +7,7 @@
 //   npm test -- --verbose            geçen testlerin çıktısını da bas
 //   npm test -- --retries 0          yeniden denemeyi kapat (varsayılan 1: yük altında bir kez daha dener, geçse de "kararsız" diye raporlar)
 //   npm test -- --list               yalnız listele
+//   npm test -- --shard 2/3          sıralı listenin 2. üçte biri (CI'da testleri paralel işlere bölmek için; her test tam bir parçada)
 //   npm test -- --changed [--base R] değişen dosyalara başvuran testler (hızlı ön kontrol; tam koşu CI'da). Eşlenemeyen değişiklikte hepsi koşar
 // Saf yardımcılar dışa açıktır (scripts/tests/run-tests.test.cjs).
 import { execFileSync, spawn } from "node:child_process";
@@ -20,7 +21,7 @@ const TEST_DIR = join(ROOT, "scripts", "tests");
 export const TEST_RE = /\.test\.(c|m)?js$/;
 
 export function parseArgs(argv, cpus = 4) {
-  const o = { filters: [], jobs: Math.max(1, Math.min(8, cpus - 1)), verbose: false, list: false, timeoutMs: 180_000, tail: 60, retries: 1, changed: false, base: "origin/main" };
+  const o = { filters: [], jobs: Math.max(1, Math.min(8, cpus - 1)), verbose: false, list: false, timeoutMs: 180_000, tail: 60, retries: 1, changed: false, base: "origin/main", shard: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const num = () => {
@@ -33,6 +34,7 @@ export function parseArgs(argv, cpus = 4) {
     else if (a === "--verbose" || a === "-v") o.verbose = true;
     else if (a === "--list") o.list = true;
     else if (a === "--changed") o.changed = true;
+    else if (a === "--shard") o.shard = parseShard(argv[++i]);
     else if (a === "--base") { const v = argv[++i]; if (!v || v.startsWith("-")) throw new Error("--base bir git ref ister"); o.base = v; o.changed = true; }
     else if (a === "--timeout") o.timeoutMs = num() * 1000;
     else if (a === "--retries") { const n = Number(argv[++i]); if (!Number.isInteger(n) || n < 0) throw new Error("--retries 0 veya pozitif tam sayı ister"); o.retries = n; }
@@ -40,6 +42,19 @@ export function parseArgs(argv, cpus = 4) {
     else o.filters.push(a.toLowerCase());
   }
   return o;
+}
+
+/** "2/3" → { k: 2, n: 3 } (1 ≤ k ≤ n). Geçersizse hata verir. */
+export function parseShard(v) {
+  const m = /^(\d+)\/(\d+)$/.exec(String(v ?? ""));
+  const k = m ? Number(m[1]) : 0, n = m ? Number(m[2]) : 0;
+  if (!m || n < 1 || k < 1 || k > n) throw new Error("--shard K/N ister (ör. 2/3; 1 ≤ K ≤ N)");
+  return { k, n };
+}
+/** Sıralı listeden K. parça: dönüşümlü dağıtım (i % N). Parçalar ayrık ve birleşimi listenin tamamıdır; yavaş testler yan yana düşmez. */
+export function shardTests(tests, shard) {
+  if (!shard) return tests;
+  return tests.filter((_, i) => i % shard.n === shard.k - 1);
 }
 
 export function selectTests(files, filters = []) {
@@ -192,6 +207,10 @@ async function main() {
       }
     }
   }
+  if (opts.shard) {
+    tests = shardTests(tests, opts.shard);
+    console.log(`--shard ${opts.shard.k}/${opts.shard.n}: ${tests.length} test.`);
+  }
   if (!tests.length) {
     console.error(`run-tests: eşleşen test yok${opts.filters.length ? ` (${opts.filters.join(", ")})` : ""}`);
     process.exit(1);
@@ -223,7 +242,7 @@ async function main() {
   saveTimes(times);
   const failed = results.filter((r) => !r.ok);
   const flaky = results.filter((r) => r.flaky !== undefined && r.ok);
-  if (!opts.changed && !opts.filters.length) saveRun({ at: new Date().toISOString().slice(0, 10), ran: results.length, flaky: flaky.map((r) => r.file.replace(TEST_RE, "")), failed: failed.map((r) => r.file.replace(TEST_RE, "")) });
+  if (!opts.changed && !opts.shard && !opts.filters.length) saveRun({ at: new Date().toISOString().slice(0, 10), ran: results.length, flaky: flaky.map((r) => r.file.replace(TEST_RE, "")), failed: failed.map((r) => r.file.replace(TEST_RE, "")) });
   for (const r of failed) {
     console.log(`\n── ${r.file} (çıkış ${r.code}) ──`);
     const fl = failLines(r.out);
