@@ -12,7 +12,7 @@
 //   npm test -- --changed [--base R] değişen dosyalara başvuran testler (hızlı ön kontrol; tam koşu CI'da). Eşlenemeyen değişiklikte hepsi koşar
 // Saf yardımcılar dışa açıktır (scripts/tests/run-tests.test.cjs).
 import { execFileSync, spawn } from "node:child_process";
-import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, appendFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -140,6 +140,13 @@ function loadActions() {
 export function orderBySlowest(tests, durations = {}) {
   const known = (t) => Number.isFinite(durations[t]);
   return [...tests].sort((a, b) => (known(a) === known(b) ? (known(a) ? durations[b] - durations[a] : 0) || a.localeCompare(b) : known(a) ? 1 : -1));
+}
+
+/** CI iş özeti için kararsız test tablosu (saf, testli). `flaky`: [{ name, note }]; boşsa boş metin. */
+export function flakySummaryMd(flaky, shard = null) {
+  if (!flaky.length) return "";
+  const head = `### Kararsız testler${shard ? ` (parça ${shard.k}/${shard.n})` : ""}`;
+  return [head, "", "İlk denemede düştü, yeniden denemede geçti; gizlenmesin diye raporlanır.", "", ...flaky.map((f) => `- \`${f.name}\` — ${f.note}`), ""].join("\n");
 }
 
 /** Kararsız test geçmişi (yerel, node_modules/.cache): son `keep` koşu; kasa bekçisi tekrar eden kararsızları listeler. Saf: testli. */
@@ -272,6 +279,14 @@ async function main() {
     if (fl.length) console.log(`başarısız satırlar:\n  ${fl.join("\n  ")}\n`);
     console.log(tailLines(r.out, opts.tail));
     if (r.firstOut) { const f1 = failLines(r.firstOut); if (f1.length) console.log(`ilk denemedeki başarısız satırlar:\n  ${f1.join("\n  ")}`); }
+  }
+  // CI: iş özetine tablo, NOVA_FLAKY_OUT dosyasına ad listesi (iş akışı main'de tekrarlayan kararsızlık için issue açar/günceller)
+  if (flaky.length) {
+    const list = flaky.map((r) => ({ name: r.file.replace(TEST_RE, ""), note: String(r.flaky) }));
+    try {
+      if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, flakySummaryMd(list, opts.shard));
+      if (process.env.NOVA_FLAKY_OUT) writeFileSync(process.env.NOVA_FLAKY_OUT, list.map((f) => f.name).join("\n") + "\n");
+    } catch { /* özet yazılamadı: test sonucunu etkilemez */ }
   }
   if (flaky.length) console.log(`\n≈ kararsız (ilk denemede düştü, ikincide geçti): ${flaky.map((r) => `${r.file.replace(TEST_RE, "")} [${r.flaky}]`).join("; ")}`);
   const slow = [...results].sort((a, b) => b.ms - a.ms).slice(0, 3).map((r) => `${r.file.replace(TEST_RE, "")} ${fmt(r.ms)}`);
