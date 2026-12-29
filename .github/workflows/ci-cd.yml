@@ -555,4 +555,7 @@ jobs:
           node-version: 24
       - name: Süre tablosu
         continue-on-error: true
-        run: node scripts/ci-timing.mjs "$GITHUB_RUN_ID" >> "$GITHUB_STEP_SUMMARY"
+        # Bütçe yalnız PR'da uyarır (bilgi): 29.12.2026'da PR süresi ≈ 2 dk; 240 sn aşılırsa bir iş belirgin yavaşlamıştır. Sürüm koşusu paketleme içerir, bütçesizdir.
+        run: |
+          BUDGET=0; [ "${{ github.event_name }}" = "pull_request" ] && BUDGET=240
+          node scripts/ci-timing.mjs "$GITHUB_RUN_ID" --budget "$BUDGET" >> "$GITHUB_STEP_SUMMARY"
