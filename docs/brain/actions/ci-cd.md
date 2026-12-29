@@ -99,10 +99,11 @@ Her PR açıklaması [[.github/pull_request_template|PR şablonunu]] izler (değ
 - **Okur:** [[CLAUDE]] · [[AGENT]] · [[STATE]] · [[release]]
 - **Yazar:** [[AGENT]] · [[DECISIONS]] · [[CHANGELOG]]
 - **İlgili notlar:** [[pull_request_template|PR şablonu]]
-- **Ayrıntı notları:** [[ci-cd-gecmis]]
+- **Ayrıntı notları:** [[ci-cd-gecmis]] · [[kod-imzalama-arastirma]]
 - **Denetleyen testler:** `repo-meta.test.cjs`, `deps.test.cjs`
 - **İzlediği kod:** `.github/workflows/` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[qa-agile]] (test ×1) · [[obsidian]] (kod ×1) · [[wiki]] (kod ×1)
+- **Açık işler:** [[20261229-093958-kod-imzalama-arastirma-c2d5|29.12.2026 · kod-imzalama-arastirma]]: kurucu kararı: SignPath Foundation başvurusu (MFA'lı hesap) ya da ücretli sertifika; onay…
 - **İlgili kararlar (tahmini):** [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52), IDE M…]] · [[karar-2026-12#24.12.2026 — Erişilebilirlik denetimi (a11y audit), özellik e2e'si, odak tuzağı sağlamlaştırma|24.12.2026 — Erişilebilirlik denetimi (a11y:audit), öze…]] · [[karar-2026-12#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]]
 - **Son sürümler (tahmini):** [[v1.26.1]] · [[v1.24.0]] · [[v1.17.2]]
 - **Harita:** [[MAP]]
