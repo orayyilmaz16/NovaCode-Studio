@@ -87,6 +87,10 @@ jobs:
       - name: Renderer çizim sayımı (kapı; tavan scripts/render-baseline.json)
         run: node scripts/render-bench.mjs --check --summary
 
+      # Uzun oturum bellek denetimi: 40 tekrardan sonra yığın/DOM/dinleyici büyümesi tavanı aşarsa sızıntı şüphesi (scripts/memory-soak.mjs)
+      - name: Bellek sızıntısı denetimi (kapı)
+        run: node scripts/memory-soak.mjs --check --no-build --dist dist
+
   # 2) Etiket (PR'da hazırlanan sürüm için; yalnız main push)
   version:
     name: Otomatik Sürümleme

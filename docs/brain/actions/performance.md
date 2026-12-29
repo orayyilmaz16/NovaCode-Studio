@@ -3,8 +3,8 @@ action: performance
 purpose: Performans ölçümü ve sertleştirme: açılış/kapanış süresi, dosya işleme bütçesi, IPC gönderen koruması, Electron fuses, ek zaafiyet taraması
 reads: [BRAIN, monitoring, audit, security-kvkk, explorer, testing, settings]
 writes: [DECISIONS, AGENT]
-watches: [scripts/perf-report.cjs, src/style.css, scripts/vite-i18n-split.mjs, src/services/appHelpers.ts, src/services/usePanelState.ts, electron/app/perf.cjs, scripts/render-bench.mjs, scripts/check-bundle.mjs, src/services/usePanelSizes.ts, src/services/useShellListeners.ts, src/services/usePanelActions.ts, src/services/useSaveFile.ts, src/services/shortcutHandler.ts]
-enforcedBy: [scripts/tests/i18n-split.test.cjs, scripts/tests/app-helpers.test.cjs, scripts/tests/perf.test.cjs, scripts/tests/render-bench.test.cjs, scripts/tests/panel-sizes.test.cjs, scripts/tests/app-size.test.cjs, scripts/tests/shortcut-handler.test.cjs, scripts/tests/virtual-tree.test.cjs]
+watches: [scripts/memory-soak.mjs, scripts/perf-report.cjs, src/style.css, scripts/vite-i18n-split.mjs, src/services/appHelpers.ts, src/services/usePanelState.ts, electron/app/perf.cjs, scripts/render-bench.mjs, scripts/check-bundle.mjs, src/services/usePanelSizes.ts, src/services/useShellListeners.ts, src/services/usePanelActions.ts, src/services/useSaveFile.ts, src/services/shortcutHandler.ts]
+enforcedBy: [scripts/tests/memory-soak.test.cjs, scripts/tests/i18n-split.test.cjs, scripts/tests/app-helpers.test.cjs, scripts/tests/perf.test.cjs, scripts/tests/render-bench.test.cjs, scripts/tests/panel-sizes.test.cjs, scripts/tests/app-size.test.cjs, scripts/tests/shortcut-handler.test.cjs, scripts/tests/virtual-tree.test.cjs]
 triggers: ["performans", "açılış süresi", "kapanış", "yavaş", "hız", "bench", "fuses", "ipc guard", "osv", "semgrep"]
 type: aksiyon
 ---
@@ -77,12 +77,12 @@ Sözlüklerde yalnız tr kalır, diğer 7 dil dil başına tembel parça olur (a
 
 - **Okur:** [[BRAIN]] · [[monitoring]] · [[docs/brain/actions/audit|audit]] · [[security-kvkk]] · [[explorer]] · [[testing]] · [[settings]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
-- **Ayrıntı notları:** [[performance-gecmis]] · [[performance-guvenlik-acik]] · [[performance-ilk-render]] · [[performance-olcumler]]
-- **Denetleyen testler:** `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs`
-- **İzlediği kod:** `scripts/perf-report.cjs`, `src/style.css`, `scripts/vite-i18n-split.mjs`, `src/services/appHelpers.ts`, `src/services/usePanelState.ts`, `electron/app/perf.cjs`, `scripts/render-bench.mjs`, `scripts/check-bundle.mjs`, `src/services/usePanelSizes.ts`, `src/services/useShellListeners.ts`, `src/services/usePanelActions.ts`, `src/services/useSaveFile.ts`, `src/services/shortcutHandler.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Ayrıntı notları:** [[performance-29-12]] · [[performance-gecmis]] · [[performance-guvenlik-acik]] · [[performance-ilk-render]] · [[performance-olcumler]]
+- **Denetleyen testler:** `memory-soak.test.cjs`, `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs`
+- **İzlediği kod:** `scripts/memory-soak.mjs`, `scripts/perf-report.cjs`, `src/style.css`, `scripts/vite-i18n-split.mjs`, `src/services/appHelpers.ts`, `src/services/usePanelState.ts`, `electron/app/perf.cjs`, `scripts/render-bench.mjs`, `scripts/check-bundle.mjs`, `src/services/usePanelSizes.ts`, `src/services/useShellListeners.ts`, `src/services/usePanelActions.ts`, `src/services/useSaveFile.ts`, `src/services/shortcutHandler.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[i18n]] (kod ×1, test ×1) · [[motion]] (kod ×1) · [[docs/brain/actions/shortcuts|shortcuts]] (kod ×1) · [[ui-design]] (kod ×1)
-- **Açık işler:** [[20261229-071720-render-gerileme-886b|29.12.2026 · render-gerileme]]: perf:render CI'da continue-on-error, aşım sessiz geçiyor; ileride bilgilendirme olarak PR…
-- **Son devir notları:** [[20261229-093200-cizim-kapisi-a952|29.12.2026 · cizim-kapisi]] · [[20261229-092220-yazma-senaryosu-fd41|29.12.2026 · yazma-senaryosu]] · [[20261229-080915-performans-taban-olcum-3ad9|29.12.2026 · performans-taban-olcum]]
+- **Açık işler:** [[20261229-095327-bellek-sizinti-denetimi-de48|29.12.2026 · bellek-sizinti-denetimi]]: bellek senaryosuna dosya açma/terminal/AI paneli döngüsü eklenebilir. · [[20261229-071720-render-gerileme-886b|29.12.2026 · render-gerileme]]: perf:render CI'da continue-on-error, aşım sessiz geçiyor; ileride bilgilendirme olarak PR…
+- **Son devir notları:** [[20261229-093200-cizim-kapisi-a952|29.12.2026 · cizim-kapisi]] · [[20261229-092220-yazma-senaryosu-fd41|29.12.2026 · yazma-senaryosu]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#29.12.2026 — auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi|29.12.2026 — auto-release changelog.d'yi de izler; perf…]] · [[karar-2026-12#24.12.2026 — Eklenti API ikinci tur bellek eşiği ayarı, "yavaş" yok-say, şablon (nova-ext init), workspace.search (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Eklenti API ikinci tur: bellek eşiği ayarı…]] · [[karar-2026-12#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar]] · [[karar-2026-12#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]] · [[karar-2026-12#16.12.2026 — Otonom sistem sıkılaştırma açık yamalama, PR güvenlik kapıları, taze dal, açık iş doğrulama, CI açılış ölçümü, hızlı test, bildirim zinciri|16.12.2026 — Otonom sistem sıkılaştırma: açık yamalama,…]]
 - **Son sürümler (tahmini):** [[v1.37.1]] · [[v1.30.2]] · [[v1.27.2]]
 - **Harita:** [[MAP]]
@@ -98,22 +98,5 @@ Sözlüklerde yalnız tr kalır, diğer 7 dil dil başına tembel parça olur (a
 ## 18.12–19.12.2026 ölçümleri
 Komut paleti `memo` denemesi (ölçümle geri alındı), Monaco dil paketi ayıklama (yapılmaz) ve yüklü makinede ölçüm tekrarı: ayrıntı ve sayılar [[performance-olcumler]] içinde. Ders: ölçmeden `memo` ekleme; render ölçümü çizim SAYAR, makine yükünden bağımsızdır.
 
-## Çizim sayısı gerilemesi bulundu ve giderildi (29.12.2026)
-- `perf:render` aşımı CI'da `continue-on-error` olduğu için 6 gün fark edilmedi: kenar çubuğu çizimi 815 → 1805 (≈2,2 kat). Aynı makinede 18.12.2026 commit'i 815 verdi (taban doğru), `git bisect` ilk bozuk commit'i #636 (23.12.2026) buldu.
-- Neden: `LandingPage` zaten `React.memo` idi ama `AppEditorColumn` ona her çizimde yeni satır içi `onForgetRecent` veriyordu; #636 ile karşılama ekranına Başlarken listesi/ipuçları eklenince ağırlaştı. Çözüm: `App.tsx` içinde `useEvent` ile kararlı `eLpForget`.
-- Sonuç: sidebar 1805 → 965, resize 1810 → 970, drag 1086 → 582. Palet tabanı yeniden yazıldı (komut sayısı arttı; 9 → 13 commit, 1678 çizim). Kural: `memo`'lu bileşene satır içi fonksiyon/nesne verme, kararlı geri çağrı (`useEvent`) kullan.
-- Denenip bırakılan: palet satırlarını `memo` yapmak (bench'te yazarak filtreleme var, satırlar gerçekten değişiyor; kazanç ölçülmedi).
-
-## Taban ölçümü ve işe yaramayan denemeler (29.12.2026)
-- **Paketli uygulama (kurulu 1.44.3-beta.3, yalıtılmış profil, 3 koşu):** pencere hazır 510–533 ms, sayfa yükü 290–330 ms, ertelenmiş modüller 106–147 ms, kapanış kancaları 0,3–0,6 ms, süreç toplamı 1,1–1,5 sn. Kullanıcı makinesinde görülen 1,1–1,6 sn `ready_ms` Windows'un yeni dosya taramasını içerir; uygulama tarafında kazanç kalmadı.
-- **Dosya işleme tabanı:** gezinme ~23 ms (1.500 dosya), arama ~130 ms, 10 MB okuma ~22 ms.
-- **Denenip bırakıldı (ölçülebilir kazanç yok):** (1) düz metin aramada dosya başına `includes` ön elemesi: eski 125–148 ms, yeni 114–141 ms, gürültü içinde (darboğaz `stat`+`readFile`, regex değil); (2) `UV_THREADPOOL_SIZE` 4 → 8/16: gezinme ve arama değişmedi. Ölçümde `perf` koşuları arasında %2 kata varan oynama var (Defender/disk önbelleği): karşılaştırma için her iki durumu art arda, en az 3'er koşuyla ölç.
-- **Gerçek veriyle yeniden ölçüm (aynı gün, bu deponun kendisi, art arda 7'şer koşu):** düz metin ön elemesi eski ~270 ms / yeni ~270 ms (hiç eşleşmeyen sorguda da, `useEffect` gibi sık geçen sorguda da aynı); `UV_THREADPOOL_SIZE` 4 → 16 medyan 279 → 268 ms (fark yok). Karar: üçü de koda eklenmedi; darboğaz `stat`+`readFile` (disk/Defender), uygulama kodu değil.
-
-## Yazma senaryosu çalışır hale geldi (29.12.2026)
-- `perf:render` yazma senaryosu "atlandı (0/40)" ile hiç ölçülmüyordu: bench textarea'ya `.focus()` diyordu ama Monaco kendi odak durumunu izler (`hasTextFocus` false), tuşlar modele ulaşmıyordu. Düzeltme: `window.monaco.editor.getEditors()[0].focus()`.
-- Ölçüm: 40 tuşta 42 commit, 358 çizim (**tuş başına 9 çizim**), tuş süresi (CDP gidiş-dönüş) p50 5 ms, p95 14 ms. `typing_commits/renders` tabana alındı (tavan 73 / 547); tuş süresi yalnız bilgi (makineye göre oynar).
-
-## Çizim bütçesi artık CI kapısı (29.12.2026)
-- `ci-cd.yml` "Renderer çizim sayımı" adımı `continue-on-error` değil, zorunlu. Gerekçe: çizim sayıları işletim sisteminden bağımsız ve deterministik (Windows ve Linux CI birebir aynı: sidebar 965, resize 970, drag 582, typing 358); tavan zaten ölçümün 1,5 katı. Önceden bilgi adımıydı ve 2,2 kat gerileme 6 gün fark edilmedi.
-- Bilinçli büyümede (yeni özellik komut/bileşen ekler): `node scripts/render-bench.mjs --write-baseline` ile tabanı yaz ve PR açıklamasına nedenini yaz. Tavan aşılırsa önce gereksiz çizimi ara (kararsız geri çağrı, `memo`'lu bileşene satır içi nesne/fonksiyon).
+## Ölçümler ve bulgular (29.12.2026)
+Çizim gerilemesi (bisect), yazma senaryosu, çizim bütçesi kapısı, paketli taban ölçümü, işe yaramayan denemeler, ana süreç paketleme/arama iş parçacığı/bellek denetimi: [[details/performance-29-12|performance-29-12]]. Komutlar: `npm run perf`, `perf:render`, `perf:memory`, `perf:startup`.

@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 29.12.2026: perf:memory eklendi (40 döngü: yığın +362 KB, düğüm +28, dinleyici +1: sızıntı yok), CI kapısı. Ana süreç paketleme ve arama worker'ı ölçümle elendi. Açık: bellek senaryosuna dosya açma/terminal/AI paneli döngüsü eklenebilir. <!-- alan: performance -->
 - 29.12.2026: Kod imzalama araştırma notu yazıldı (details/kod-imzalama-arastirma.md). Açık: kurucu kararı: SignPath Foundation başvurusu (MFA'lı hesap) ya da ücretli sertifika; onaydan sonra ci-cd.yml imza adımı ve blockmap sırası. <!-- alan: ci-cd -->
 - 29.12.2026: perf:render CI'da zorunlu kapı oldu (deterministik sayılar). Bilinçli büyümede --write-baseline. <!-- alan: performance -->
 - 29.12.2026: render-bench yazma senaryosu düzeldi (Monaco odak API'si); tuş başına 9 çizim, p50 5 ms. Tabana alındı. <!-- alan: performance -->
@@ -165,5 +166,4 @@ Kurallar:
 - 29.12.2026: updates.md 27 KB'tan 19 KB'a indi; gerçek makine bulguları ve ölçümler details/updates-bulgular.md'ye taşındı. Kurulum 32,5 → 10–12 sn (kullanıcı ölçümü), taban ≈ 5,7 sn. <!-- alan: updates -->
 - 29.12.2026: update-timing.json quitMs/installerMs ayrıntısı eklendi; bir sonraki güncellemede kullanıcı makinesinde hangi adımın uzun sürdüğü görülecek (kullanıcı ölçümü: 23,9 → 20,7 sn Defender dışlamasıyla). Açık: kullanıcı makinesinde installerMs ölçülecek. <!-- alan: updates -->
 - 29.12.2026: Güncelleme sonrası açılış yavaşsa Defender dışlaması rehberi wiki Kurulum/Installation sayfalarına eklendi (uygulama ayarı kendisi değiştirmez; yalnız kurulum klasörü, kullanıcı kararı). <!-- alan: updates -->
-- 28.12.2026: Gerçek NSIS ölçümü (ayrı appId, yalıtılmış): temiz kurulum 8,5 sn, güncelleme 10,4 sn; payload 368 MB, yalnız LZMA çıkarma 5,7 sn (taban). İlk açılış 1,1–1,6 sn. 5 sn hedefi tam yeniden kurulumla olmaz; asar-only güncelleme gömülü asar bütünlük doğrulaması (fuse) yüzünden güvenlik gevşetmeden yapılamaz. electron-builder fark-indirme modunda compression=store boyutu değiştirmedi. Açık: kullanıcı makinesinde yeni installMs (önceki 32,5 sn) ölçülecek. <!-- alan: updates -->
 <!-- durum:end -->

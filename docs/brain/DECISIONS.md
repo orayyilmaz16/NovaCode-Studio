@@ -5,12 +5,13 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 <!-- vault:topics:start -->
 **Konular (tahmini, aksiyon tetikleyicilerine göre):**
 
-- [[docs/brain/actions/ai-assistant|ai-assistant]] (8): [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]] · [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]] · [[DECISIONS#26.12.2026 — Eklenti ajan araçlarına şema katmanı (G61)|26.12.2026 — Eklenti ajan araçlarına şema katma…]] …(+5)
+- [[docs/brain/actions/ai-assistant|ai-assistant]] (7): [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]] · [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]] · [[DECISIONS#26.12.2026 — Eklenti ajan araçlarına şema katmanı (G61)|26.12.2026 — Eklenti ajan araçlarına şema katma…]] …(+4)
 - [[versioning]] (5): [[DECISIONS#29.12.2026 — auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi|29.12.2026 — auto-release changelog.d'yi de izl…]] · [[DECISIONS#28.12.2026 — Beta ve kararlı sürümler onay sorulmadan otomatik çıkar|28.12.2026 — Beta ve kararlı sürümler onay soru…]] · [[DECISIONS#28.12.2026 — Sürümler listesi yalnız kendi kanalının sürümlerini gösterir|28.12.2026 — Sürümler listesi yalnız kendi kana…]] …(+2)
+- [[docs/brain/actions/audit|audit]] (3): [[DECISIONS#29.12.2026 — Bellek denetimi kapısı eklendi; ana süreç paketleme ve arama iş parçacığı ölçümle elendi|29.12.2026 — Bellek denetimi kapısı eklendi; an…]] · [[DECISIONS#29.12.2026 — auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi|29.12.2026 — auto-release changelog.d'yi de izl…]] · [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52…]]
 - [[devcontainer]] (3): [[DECISIONS#26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol eşlemesi (G75), katı ağ yok (G14)|26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol …]] · [[DECISIONS#26.12.2026 — Açık işler kapsayıcı zaman aşımı kimlikle öldürülür (G75), yarım worktree'ler otomatik süpürülür (G26)|26.12.2026 — Açık işler: kapsayıcı zaman aşımı …]] · [[DECISIONS#26.12.2026 — Ajan komutları geliştirme kapsayıcısında (G75) docker exec, onaylı başlatma, ayrıcalıksız (yeni bağımlılık yok)|26.12.2026 — Ajan komutları geliştirme kapsayıc…]]
 - [[updates]] (3): [[DECISIONS#28.12.2026 — Güncelleme sonrası yeniden açılış arayüz paketleri devDependencies, yalnız 7 locale|28.12.2026 — Güncelleme sonrası yeniden açılış:…]] · [[DECISIONS#28.12.2026 — Yenilikler penceresi güncellemeden sonra kendiliğinden açılır|28.12.2026 — Yenilikler penceresi güncellemeden…]] · [[DECISIONS#28.12.2026 — Sürüm seçici eski/belirli sürüme geçiş sürümün kendi Release klasöründen|28.12.2026 — Sürüm seçici: eski/belirli sürüme …]]
-- [[docs/brain/actions/audit|audit]] (2): [[DECISIONS#29.12.2026 — auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi|29.12.2026 — auto-release changelog.d'yi de izl…]] · [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52…]]
 - [[debugging]] (2): [[DECISIONS#27.12.2026 — Python hata ayıklama genişlemesi, komut etkilerinin geri alınması, yorum sayısı sınırı|27.12.2026 — Python hata ayıklama genişlemesi, …]] · [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]]
+- [[search-palette]] (2): [[DECISIONS#29.12.2026 — Bellek denetimi kapısı eklendi; ana süreç paketleme ve arama iş parçacığı ölçümle elendi|29.12.2026 — Bellek denetimi kapısı eklendi; an…]] · [[DECISIONS#26.12.2026 — Yapısal arama/değiştirme (G64) prettier ayrıştırıcıları, örnekle desen, yeni bağımlılık yok|26.12.2026 — Yapısal arama/değiştirme (G64): pr…]]
 - [[brain-maintenance]] (1): [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]]
 - [[ci-cd]] (1): [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52…]]
 - [[collab-invite]] (1): [[DECISIONS#26.12.2026 — Eşzamanlama sunucusunda oda başına belge boyutu sınırı|26.12.2026 — Eşzamanlama sunucusunda oda başına…]]
@@ -18,7 +19,6 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[git-github]] (1): [[DECISIONS#26.12.2026 — Paralel ajan oturumları ayrı git worktree'de (G26; yeni bağımlılık yok, veri cihazdan çıkmaz)|26.12.2026 — Paralel ajan oturumları ayrı git w…]]
 - [[lsp]] (1): [[DECISIONS#26.12.2026 — Çoklu klasör çalışma alanı (G69) kök kümesi + yol doğrulaması genişlemesi, ağaç/LSP/ajan kapsam dışı (kurucu talimatıyla not gösterilmeden uygulandı)|26.12.2026 — Çoklu klasör çalışma alanı (G69): …]]
 - [[mcp]] (1): [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52…]]
-- [[motion]] (1): [[DECISIONS#27.12.2026 — App.tsx bölmesi sunumsal bloklar bileşene, bağımsız efektler kancaya|27.12.2026 — App.tsx bölmesi: sunumsal bloklar …]]
 <!-- vault:topics:end -->
 
 ### 25.12.2026 — Terminalde "# istek" komut önerisi varsayılan kapalı
@@ -45,6 +45,11 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Karar:** son 30 açılışın/kapanışın ms değerleri yerelde `perf-history.json`a yazılır (rıza gerektirmez: kişisel veri yok, ağa çıkmaz); `npm run perf:report` özetler. Vite `server.warmup` ve `optimizeDeps.include` ölçümde yarar sağlamadığı için eklenmedi. Tailwind taraması `src` + `index.html` ile sınırlandı.
 - **Gerekçe:** ölçmeden hızlandırma tahmindir; dev açılışında asıl yavaşlık Tailwind'in depo geneli taramasıydı (−%12).
 - **Geri dönüş:** `perf-history.json`u silmek yeter; `style.css` ilk satırı eski `@import "tailwindcss";` haline alınabilir.
+
+## 29.12.2026 — Bellek denetimi kapısı eklendi; ana süreç paketleme ve arama iş parçacığı ölçümle elendi
+- **Karar:** `scripts/memory-soak.mjs` (`perf:memory`) CI kapısı. Ana süreci paketlemek ve aramayı worker'a taşımak yapılmadı.
+- **Neden:** Bellek: ölçülen büyüme çok küçük, tavan 5 kat. Paketleme: require'lar <4 ms, kazanç <%5. Arama: olay döngüsü gecikmesi en çok 21,6 ms.
+- **Geri dönüş:** CI adımını silmek yeter; betik bağımsızdır.
 
 ## 29.12.2026 — Çizim bütçesi (perf:render) CI kapısı oldu
 - **Karar:** `ci-cd.yml` çizim sayımı adımından `continue-on-error` kaldırıldı; tavan aşımı PR'ı durdurur.
@@ -183,13 +188,8 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Neden:** aynı klasörde tek yazan kilidi (G4) paralelliği sınırlıyordu; ayrı ağaçla çakışma baştan engellenir, ana çalışma ağacı ajan bitene kadar güvende kalır. Geri dönüş: birleştirme öncesi SHA kayıtlı, geri alma düğmesi.
 - **Sonuç:** varsayılan kapalı; commit edilmemiş değişiklikler ajana görünmez; yarım kalan ağaçlar elle atılır; kayıt dosyası yalnız yol/dal/SHA/etiket tutar.
 
-## 26.12.2026 — Arka plan ajan görevleri (G4): klasör yazma kilidi + bitiş bildirimi (yeni bağımlılık yok, veri cihazdan çıkmaz)
-- **Karar:** aynı klasörde tek yazan ajan kuralı çalıştırma panosunda tutulur (`claimWriter`, bitince kendiliğinden düşer); ikinci ajan 90 sn bekler, sonra yazma reddedilir. Bitiş bildirimi OS bildirimiyle, yalnız etiket + sayılar.
-- **Neden:** paralel ajanların aynı klasörde birbirini ezmemesi; uzun görevde kullanıcıyı pencerede tutmamak. Ayrı kuyruk/zamanlayıcı yerine mevcut ana süreç çalıştırmaları yeterli (görev zaten pencereden bağımsız).
-- **Sonuç:** panoda ayrı "kuyrukta" durumu yok; kalıcı kuyruk/yeniden başlatmada devam yok. Bildirim metninde istem/çıktı bulunmaz (gizlilik).
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (193) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (194) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->
