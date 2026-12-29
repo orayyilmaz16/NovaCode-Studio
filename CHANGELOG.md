@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.5 - 29.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Daha hızlı sürüm hattı:** kalite denetimi paralel işlere bölündü (PR denetimi ≈ 3,5 dk → ≈ 1,5 dk) ve macOS paketi iki mimari için ayrı derleniyor; yeni sürümler daha kısa sürede çıkıyor.
+
+### English
+#### Improvements
+- **Faster release pipeline:** quality checks now run as parallel jobs (PR checks ≈ 3.5 min → ≈ 1.5 min) and the macOS package builds each architecture separately; new versions ship sooner.
+
 ## 1.44.4 - 29.12.2026
 <!-- level: patch -->
 ### Türkçe
