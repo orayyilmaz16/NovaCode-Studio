@@ -5,7 +5,7 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 <!-- vault:topics:start -->
 **Konular (tahmini, aksiyon tetikleyicilerine göre):**
 
-- [[docs/brain/actions/ai-assistant|ai-assistant]] (9): [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]] · [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]] · [[DECISIONS#26.12.2026 — Eklenti ajan araçlarına şema katmanı (G61)|26.12.2026 — Eklenti ajan araçlarına şema katma…]] …(+6)
+- [[docs/brain/actions/ai-assistant|ai-assistant]] (8): [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]] · [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]] · [[DECISIONS#26.12.2026 — Eklenti ajan araçlarına şema katmanı (G61)|26.12.2026 — Eklenti ajan araçlarına şema katma…]] …(+5)
 - [[versioning]] (5): [[DECISIONS#29.12.2026 — auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi|29.12.2026 — auto-release changelog.d'yi de izl…]] · [[DECISIONS#28.12.2026 — Beta ve kararlı sürümler onay sorulmadan otomatik çıkar|28.12.2026 — Beta ve kararlı sürümler onay soru…]] · [[DECISIONS#28.12.2026 — Sürümler listesi yalnız kendi kanalının sürümlerini gösterir|28.12.2026 — Sürümler listesi yalnız kendi kana…]] …(+2)
 - [[devcontainer]] (3): [[DECISIONS#26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol eşlemesi (G75), katı ağ yok (G14)|26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol …]] · [[DECISIONS#26.12.2026 — Açık işler kapsayıcı zaman aşımı kimlikle öldürülür (G75), yarım worktree'ler otomatik süpürülür (G26)|26.12.2026 — Açık işler: kapsayıcı zaman aşımı …]] · [[DECISIONS#26.12.2026 — Ajan komutları geliştirme kapsayıcısında (G75) docker exec, onaylı başlatma, ayrıcalıksız (yeni bağımlılık yok)|26.12.2026 — Ajan komutları geliştirme kapsayıc…]]
 - [[updates]] (3): [[DECISIONS#28.12.2026 — Güncelleme sonrası yeniden açılış arayüz paketleri devDependencies, yalnız 7 locale|28.12.2026 — Güncelleme sonrası yeniden açılış:…]] · [[DECISIONS#28.12.2026 — Yenilikler penceresi güncellemeden sonra kendiliğinden açılır|28.12.2026 — Yenilikler penceresi güncellemeden…]] · [[DECISIONS#28.12.2026 — Sürüm seçici eski/belirli sürüme geçiş sürümün kendi Release klasöründen|28.12.2026 — Sürüm seçici: eski/belirli sürüme …]]
@@ -45,6 +45,11 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Karar:** son 30 açılışın/kapanışın ms değerleri yerelde `perf-history.json`a yazılır (rıza gerektirmez: kişisel veri yok, ağa çıkmaz); `npm run perf:report` özetler. Vite `server.warmup` ve `optimizeDeps.include` ölçümde yarar sağlamadığı için eklenmedi. Tailwind taraması `src` + `index.html` ile sınırlandı.
 - **Gerekçe:** ölçmeden hızlandırma tahmindir; dev açılışında asıl yavaşlık Tailwind'in depo geneli taramasıydı (−%12).
 - **Geri dönüş:** `perf-history.json`u silmek yeter; `style.css` ilk satırı eski `@import "tailwindcss";` haline alınabilir.
+
+## 29.12.2026 — Çizim bütçesi (perf:render) CI kapısı oldu
+- **Karar:** `ci-cd.yml` çizim sayımı adımından `continue-on-error` kaldırıldı; tavan aşımı PR'ı durdurur.
+- **Neden:** Bilgi adımı olduğu için 2,2 kat gerileme 6 gün fark edilmedi; sayılar Windows/Linux'ta birebir aynı olduğundan yanlış alarm riski yok.
+- **Geri dönüş:** adıma `continue-on-error: true` geri eklemek yeter.
 
 ## 29.12.2026 — auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi
 - **Karar:** `auto-release.yml` push tetikleyicisine `changelog.d/**` eklendi (not parçası ekleyen PR kararlı sürümü hemen hazırlar). Aramada ön eleme ve `UV_THREADPOOL_SIZE` gerçek veride ölçüldü, kazanç yok, eklenmedi.
@@ -183,13 +188,8 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Neden:** paralel ajanların aynı klasörde birbirini ezmemesi; uzun görevde kullanıcıyı pencerede tutmamak. Ayrı kuyruk/zamanlayıcı yerine mevcut ana süreç çalıştırmaları yeterli (görev zaten pencereden bağımsız).
 - **Sonuç:** panoda ayrı "kuyrukta" durumu yok; kalıcı kuyruk/yeniden başlatmada devam yok. Bildirim metninde istem/çıktı bulunmaz (gizlilik).
 
-## 26.12.2026 — Yerel anlamsal kod dizini (G18): yalnız loopback Ollama gömme, önbellekte yalnız vektör, `@code` anması (yeni bağımlılık yok, veri cihazdan çıkmaz)
-- **Karar:** dizin `.nova-cache/semindex.json` içinde int8 vektör + satır aralığı + dosya imzası olarak tutulur; kod metni yazılmaz, sorguda dosyadan okunup maskelenir. Kurma açık onaylı ve yalnız loopback Ollama ile.
-- **Neden:** "projede X nerede?" için anahtar kelime aramasından daha iyi bağlam; kod içeriğini diskte ikinci bir kopya olarak çoğaltmamak ve cihazdan çıkarmamak.
-- **Sonuç:** vektörler yine kısmi bilgi sızdırabilir → `.git/info/exclude` ve belge uyarısı; otomatik tazeleme yok (elle güncelle). Uzak/bulut gömme eklenmesi yeni karar + KVKK değerlendirmesi ister.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (192) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (193) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->
