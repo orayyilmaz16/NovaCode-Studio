@@ -92,7 +92,14 @@ const userFile = (name) => path.join(app.getPath('userData'), name);
 function readExpectedMs() {
   try { const n = Number(JSON.parse(fs.readFileSync(userFile('update-timing.json'), 'utf8')).installMs); return n >= 3000 && n <= 300000 ? n : DEFAULT_INSTALL_MS; } catch { return DEFAULT_INSTALL_MS; }
 }
-function markInstall(to) { try { fs.writeFileSync(userFile('update-install.json'), JSON.stringify({ startedAt: Date.now(), from: app.getVersion(), to })); } catch { /* sorun değil */ } }
+function markInstall(to) {
+  try {
+    const startedAt = Date.now(), file = userFile('update-install.json'), mark = { startedAt, from: app.getVersion(), to };
+    fs.writeFileSync(file, JSON.stringify(mark));
+    // Uygulama kapanırken anı işle: kapanış süresi ile kurulum süresi ayrılır
+    app.once('will-quit', () => { try { fs.writeFileSync(file, JSON.stringify({ ...mark, quitAt: Date.now() })); } catch { /* sorun değil */ } });
+  } catch { /* sorun değil */ }
+}
 // Yeni sürüm ilk açılışında: kurulum işaretini oku, süreyi kaydet, işareti sil.
 function settleInstall() {
   try {
@@ -100,7 +107,13 @@ function settleInstall() {
     const m = JSON.parse(fs.readFileSync(f, 'utf8'));
     fs.unlinkSync(f);
     const ms = Date.now() - Number(m.startedAt);
-    if (m && m.to === app.getVersion() && ms >= 2000 && ms <= 600000) fs.writeFileSync(userFile('update-timing.json'), JSON.stringify({ installMs: ms }));
+    if (m && m.to === app.getVersion() && ms >= 2000 && ms <= 600000) {
+      const t = { installMs: ms };
+      // Ayrıntı (yalnız yerel tanılama): kapanış ile kurulum+açılış ayrı kaydedilir; sürenin nereye gittiği görünür.
+      const q = Number(m.quitAt);
+      if (q >= Number(m.startedAt) && q <= Date.now()) { t.quitMs = q - Number(m.startedAt); t.installerMs = ms - t.quitMs; }
+      fs.writeFileSync(userFile('update-timing.json'), JSON.stringify(t));
+    }
   } catch { /* işaret yok ya da okunamadı */ }
 }
 
