@@ -66,7 +66,7 @@ const nextPause = async () => { const i = events.findIndex((e) => e.type === 'pa
 
   let p = await waitFor((e) => e.type === 'paused');
   events.splice(events.indexOf(p), 1);
-  ok(p && p.frames[0].name === 'add' && p.frames[0].line === 2 && p.frames[0].file === script, 'ilk kesme noktasında durdu (add, satır 2): ' + JSON.stringify(p && p.frames[0]));
+  ok(p && p.frames[0].name === 'add' && p.frames[0].line === 2 && fs.realpathSync(p.frames[0].file) === fs.realpathSync(script), 'ilk kesme noktasında durdu (add, satır 2): ' + JSON.stringify(p && p.frames[0]));
   ok(p.frames.length >= 2 && p.frames[1].line === 7, 'çağrı yığını: add ← ana betik satır 7');
 
   const sc = await call('dbg:scopes', { frameId: p.frames[0].id });
