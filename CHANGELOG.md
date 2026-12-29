@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.6 - 29.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **macOS paketi:** imzasız sürümlerde yalnız .dmg üretilir (.zip yalnız otomatik güncelleme içindi ve imza olmadan çalışmıyordu); sürüm hattı yaklaşık 1 dk kısaldı.
+
+### English
+#### Improvements
+- **macOS package:** unsigned releases now ship only the .dmg (the .zip existed only for auto-update, which does not work without code signing); the release pipeline is about 1 min shorter.
+
 ## 1.44.5 - 29.12.2026
 <!-- level: patch -->
 ### Türkçe
