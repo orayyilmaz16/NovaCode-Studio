@@ -99,3 +99,5 @@ purpose: CI/CD, hızlı dağıtım, performans, ölçeklenebilirlik ve güvenlik
 - **E6 (zaten sağlanıyor):** çok işli tek iş akışı `ci-cd.yml` üst düzey `contents: read` + işe özel yazma; diğer 28 iş akışı tek işli, üst düzey izin = iş izni. Ek iş yok.
 - **C2 (29.12.2026, yapıldı):** `cizim` işine `smoke:ui` (xvfb, tek açılış; arayüz dosyası değişmeyen PR'da atlanır) ve hata halinde `smoke-ui-out` artifact'ı eklendi. Tam matris (8 dil × 3 boyut) gece `qa-sweep`'te kalır.
 - **B2 (kısmen mevcut):** `desktop-smoke` Windows/macOS/Linux'ta paketlenmiş uygulamayı `boot-check` ile açıyor; sürüm sonrası kurulum dumanı yalnız Windows. Linux/macOS kurulum dumanı değeri düşük (AppImage/dmg kurulumu yok), yapılmadı.
+- **D1 (29.12.2026, yapıldı):** `scripts/sync-load.mjs` (`npm run perf:sync`) `bellek` CI işinde kapı: 150 istemci/30 oda, bağlantı p95 ≈ 255 ms, yayılım p95 ≈ 19 ms, RSS ≈ 74 MB; tavanlar 1500 ms / 750 ms / 400 MB. Ayrıntı: `actions/sync-deploy.md`.
+- **C1 (bekliyor, veri gerekli):** kapı yapmak için ≥ 20 sürümlük açılış süresi verisi lazım; `ci-trend` yalnız iş süresini toplar, `startup_ci` sürüm başına kaydedilmiyor. Önce kayıt eklenmeli (sonraki dilim).

@@ -271,6 +271,10 @@ jobs:
         name: Bellek sızıntısı denetimi
         run: node scripts/memory-soak.mjs --check --no-build --dist dist
 
+      # Senkron sunucusu yük testi (D1): yerel sunucu, 150 istemci/30 oda; bağlantı/yayılım gecikmesi ve bellek tavanı (scripts/sync-load.mjs)
+      - name: Senkron sunucusu yük testi
+        run: node scripts/sync-load.mjs --check
+
   # Kapı: korumalı dalın zorunlu kontrolü bu adı bekler. Paralel işlerden biri bile başarısızsa ya da atlandıysa kırmızı olur.
   quality:
     name: Kalite, Güvenlik ve Performans
