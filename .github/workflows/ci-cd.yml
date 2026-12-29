@@ -219,6 +219,21 @@ jobs:
         name: Renderer çizim sayımı (tavan scripts/render-baseline.json)
         run: node scripts/render-bench.mjs --check --summary
 
+      # Arayüz duman testi (C2): derlenmiş arayüz gizli Electron'da açılır; çökme, konsol hatası, ErrorBoundary, boş arayüz, yatay taşma (scripts/smoke-ui.cjs).
+      # Gece qa-sweep tam matrisi (8 dil x 3 boyut) koşar; PR'da tek açılış (~10 sn). Linux'ta sanal ekran gerekir.
+      - if: steps.chg.outputs.run == 'true'
+        name: Arayüz duman testi (smoke:ui)
+        run: xvfb-run -a npx electron --no-sandbox scripts/smoke-ui.cjs
+
+      - if: always() && steps.chg.outputs.run == 'true'
+        name: Duman sonucunu sakla (hata halinde)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: smoke-ui-out
+          path: smoke-ui-out/
+          retention-days: 7
+          if-no-files-found: ignore
+
   # Uzun oturum bellek denetimi: 40 tekrardan sonra yığın/DOM/dinleyici büyümesi tavanı aşarsa sızıntı şüphesi (scripts/memory-soak.mjs)
   bellek:
     name: Bellek sızıntısı denetimi (kapı)

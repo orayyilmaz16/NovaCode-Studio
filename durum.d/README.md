@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261229-190842-ci-yol-c2-e6-a65a|29.12.2026 · ci-yol-c2-e6]] → [[ci-cd]]
 - [[20261229-174543-audit-signatures-yeniden-dene-73fd|29.12.2026 · audit-signatures-yeniden-dene]] → [[ci-cd]]
 - [[20261229-173618-sync-test-kok-neden-b540|29.12.2026 · sync-test-kok-neden]] → [[ci-cd]]
 - [[20261229-172949-ci-yol-f1-f2-f4-3240|29.12.2026 · ci-yol-f1-f2-f4]] → [[ci-cd]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261227-070751-is-yuku-7-dilim-86-093d|27.12.2026 · is-yuku-7-dilim-86]] → [[debugging]]
 - [[20261227-064623-is-yuku-7-dilim-85b-57d6|27.12.2026 · is-yuku-7-dilim-85b]] → [[qa-automation]]
 - [[20261227-053134-is-yuku-7-dilim-85-536c|27.12.2026 · is-yuku-7-dilim-85]] → [[docs/brain/actions/audit|audit]]
-- [[20261226-195638-is-yuku-7-dilim-84-0686|26.12.2026 · is-yuku-7-dilim-84]] → [[docs/brain/actions/audit|audit]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
