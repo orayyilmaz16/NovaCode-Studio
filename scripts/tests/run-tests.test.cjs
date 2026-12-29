@@ -96,6 +96,7 @@ const ok = (c, m) => { assert.ok(c, m); console.log('ok   ' + m); };
   ok(wp.flat().sort().join() === [...L].sort().join() && new Set(wp.flat()).size === 10, 'shard (ağırlıklı): ayrık ve tam');
   ok(wp.every((p) => [p.includes('t0'), p.includes('t1'), p.includes('t2')].filter(Boolean).length === 1), 'shard (ağırlıklı): üç ağır test üç ayrı parçada');
   ok(JSON.stringify(wp) === JSON.stringify([1, 2, 3].map((k) => r.shardTests(L, { k, n: 3 }, W))), 'shard (ağırlıklı): deterministik');
+  ok(r.flakySummaryMd([]) === '' && r.flakySummaryMd([{ name: 'ports', note: '1' }], { k: 2, n: 3 }).includes('`ports`') && r.flakySummaryMd([{ name: 'a', note: 'x' }], { k: 2, n: 3 }).includes('parça 2/3'), 'flakySummaryMd: boşsa boş, doluysa test adı ve parça');
   const g = r.gitChanged('olmayan-bir-ref-xyz');
   ok(g === null, 'gitChanged: ref yoksa null (çağıran hepsini koşar)');
 })().catch((e) => { console.error(e); process.exit(1); });
