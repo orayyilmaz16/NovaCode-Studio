@@ -766,7 +766,7 @@
 | `scripts/project-sync.mjs` | 75 |
 | `scripts/qa-sweep.mjs` | 104 |
 | `scripts/release-draft.mjs` | 62 |
-| `scripts/release-verify.mjs` | 52 |
+| `scripts/release-verify.mjs` | 64 |
 | `scripts/release.mjs` | 391 |
 | `scripts/render-bench.mjs` | 242 |
 | `scripts/repo-meta-lib.mjs` | 28 |
@@ -1030,7 +1030,7 @@
 | `scripts/tests/recipes.test.cjs` | 62 |
 | `scripts/tests/release-beta.test.cjs` | 157 |
 | `scripts/tests/release-draft.test.cjs` | 36 |
-| `scripts/tests/release-verify.test.cjs` | 18 |
+| `scripts/tests/release-verify.test.cjs` | 22 |
 | `scripts/tests/release.test.cjs` | 161 |
 | `scripts/tests/render-bench.test.cjs` | 34 |
 | `scripts/tests/replace.test.cjs` | 71 |
