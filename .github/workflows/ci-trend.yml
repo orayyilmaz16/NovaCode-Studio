@@ -1,0 +1,40 @@
+name: CI süre trendi (haftalık)
+
+# Her pazartesi son 7 günün başarılı ci-cd koşularının süresini (PR ve main push ayrı, ortanca ve p90) ve en yavaş işleri hesaplar,
+# tek bir "CI süre trendi" issue'suna yorum olarak ekler. Yavaşlama haftalar içinde görünür olur. Bilgi amaçlı; hiçbir şeyi engellemez.
+# Hesap: scripts/ci-trend.mjs. Kişisel veri yok (yalnız iş adı, olay türü, süre). Kural: docs/brain/actions/ci-cd.md
+on:
+  schedule:
+    - cron: "3 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+concurrency:
+  group: ci-trend
+  cancel-in-progress: false
+
+jobs:
+  trend:
+    name: Trend yorumu
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - name: Trendi hesapla ve issue'ya yaz
+        run: |
+          node scripts/ci-trend.mjs --repo "$GITHUB_REPOSITORY" --days 7 > "$RUNNER_TEMP/trend.md"
+          cat "$RUNNER_TEMP/trend.md" >> "$GITHUB_STEP_SUMMARY"
+          title="CI süre trendi"
+          n=$(gh issue list --state open --search "\"$title\" in:title" --json number -q '.[0].number')
+          [ -n "$n" ] || n=$(gh issue create --title "$title" --body "Haftalık CI süre özeti burada birikir (ci-trend.yml, scripts/ci-trend.mjs). Her pazartesi yeni yorum eklenir; hızlanma ya da yavaşlama buradan izlenir." | grep -oE '[0-9]+$')
+          gh issue comment "$n" --body-file "$RUNNER_TEMP/trend.md"

@@ -7,7 +7,7 @@
 			"x": -24,
 			"y": -64,
 			"width": 488,
-			"height": 624,
+			"height": 648,
 			"color": "1"
 		},
 		{
@@ -23,11 +23,11 @@
 		{
 			"id": "t-yetim",
 			"type": "text",
-			"text": "## Hiçbir aksiyonda anılmayan test\n\n`ci-trend`",
+			"text": "## Hiçbir aksiyonda anılmayan test\n\nYok: her test en az bir aksiyonun kuralını korur (`brain:check` denetler).",
 			"x": 0,
 			"y": 200,
 			"width": 440,
-			"height": 112,
+			"height": 136,
 			"color": "1"
 		},
 		{
@@ -35,7 +35,7 @@
 			"type": "text",
 			"text": "## Nasıl okunur\n\nKutu = aksiyon; altındaki adlar onu koruyan testlerdir (`scripts/tests/<ad>.test.cjs`). Yeni kural yazınca testini aksiyonun `enforcedBy` listesine ekle. [[testing]] · [[qa-automation]]",
 			"x": 0,
-			"y": 352,
+			"y": 376,
 			"width": 440,
 			"height": 184,
 			"color": "1"
@@ -113,7 +113,7 @@
 		{
 			"id": "t-ci-cd",
 			"type": "text",
-			"text": "## ci-cd (5 test)\n\n[[ci-cd]]\n\n`repo-meta` · `deps` · `ci-timing` · `merge-weights` · `changelog-gate`",
+			"text": "## ci-cd (6 test)\n\n[[ci-cd]]\n\n`repo-meta` · `deps` · `ci-timing` · `merge-weights` · `changelog-gate` · `ci-trend`",
 			"x": 520,
 			"y": 1248,
 			"width": 440,

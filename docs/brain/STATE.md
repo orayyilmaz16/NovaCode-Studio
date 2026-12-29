@@ -1369,6 +1369,7 @@
 | `.github/workflows/backfill-desktop.yml` | Eski sürümlere macOS ve Linux paketi ekle | `plan`, `build` (${{ matrix.tag }} (${{ matrix.os }})) |
 | `.github/workflows/ci-cd.yml` | CI/CD - Kalite, Güvenlik, Sürüm, Masaüstü Release | `hizli` (Hızlı kapı (tip, hijyen, güvenlik, bütçe)), `testler` (Testler (${{ matrix.shard }}/3)), `cizim` (Renderer çizim sayımı (kapı)), `bellek` (Bellek sızıntısı denetimi (kapı)), `quality` (Kalite, Güvenlik ve Performans), `version` (Otomatik Sürümleme), `desktop-smoke` (Masaüstü paketleme denetimi (${{ matrix.label }})), `build-desktop` (Paket (${{ matrix.label }})), `release-desktop` (GitHub Release (Windows, macOS, Linux)), `verify-release` (Yayın imzası doğrulama), `kurulum-duman` (Yayın sonrası kurulum duman testi (Windows)), `sure-ozeti` (CI süre özeti) |
 | `.github/workflows/ci-failure-issue.yml` | CI hata bildirimi (otomatik issue) | `report` (Issue aç / güncelle / kapat) |
+| `.github/workflows/ci-trend.yml` | CI süre trendi (haftalık) | `trend` (Trend yorumu) |
 | `.github/workflows/dep-advisory.yml` | Bağımlılık açığı otopilotu | `advisory` (Açık yama, PR aç) |
 | `.github/workflows/dep-autopilot.yml` | Bağımlılık otopilotu | `autopilot` (Rapor, güncelle, PR aç) |
 | `.github/workflows/dep-review.yml` | Bağımlılık PR incelemesi | `review` (Sürüm farkı raporu) |

@@ -3,8 +3,8 @@ action: ci-cd
 purpose: GitHub Actions, audit, bundle bütçesi ve yayın hattı
 reads: [CLAUDE, AGENT, STATE, release]
 writes: [AGENT, DECISIONS, CHANGELOG]
-watches: [.github/workflows/, scripts/ci-timing.mjs, scripts/test-weights.json, scripts/merge-weights.mjs, scripts/changelog-gate.mjs]
-enforcedBy: [scripts/tests/repo-meta.test.cjs, scripts/tests/deps.test.cjs, scripts/tests/ci-timing.test.cjs, scripts/tests/merge-weights.test.cjs, scripts/tests/changelog-gate.test.cjs]
+watches: [.github/workflows/, scripts/ci-timing.mjs, scripts/test-weights.json, scripts/merge-weights.mjs, scripts/changelog-gate.mjs, scripts/ci-trend.mjs]
+enforcedBy: [scripts/tests/repo-meta.test.cjs, scripts/tests/deps.test.cjs, scripts/tests/ci-timing.test.cjs, scripts/tests/merge-weights.test.cjs, scripts/tests/changelog-gate.test.cjs, scripts/tests/ci-trend.test.cjs]
 triggers: ["ci", "actions", "workflow", "audit", "pipeline", "deploy"]
 type: aksiyon
 ---
@@ -100,11 +100,11 @@ Her PR açıklaması [[.github/pull_request_template|PR şablonunu]] izler (değ
 - **Yazar:** [[AGENT]] · [[DECISIONS]] · [[CHANGELOG]]
 - **İlgili notlar:** [[pull_request_template|PR şablonu]]
 - **Ayrıntı notları:** [[ci-cd-gecmis]] · [[kod-imzalama-arastirma]]
-- **Denetleyen testler:** `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`
-- **İzlediği kod:** `.github/workflows/`, `scripts/ci-timing.mjs`, `scripts/test-weights.json`, `scripts/merge-weights.mjs`, `scripts/changelog-gate.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`
+- **İzlediği kod:** `.github/workflows/`, `scripts/ci-timing.mjs`, `scripts/test-weights.json`, `scripts/merge-weights.mjs`, `scripts/changelog-gate.mjs`, `scripts/ci-trend.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[qa-agile]] (test ×1) · [[obsidian]] (kod ×1) · [[wiki]] (kod ×1)
 - **Açık işler:** [[20261229-133219-ci-hizlandirma-mac-bol-cee4|29.12.2026 · ci-hizlandirma-mac-bol]]: ilk betada latest-mac.yml'in 4 dosyayı listelediğini doğrula; sorunda eski tek macOS gird… · [[20261229-132604-ci-hizlandirma-dengeleme-5a9a|29.12.2026 · ci-hizlandirma-dengeleme]]: macOS mimari bölme (latest-mac.yml birleştirme) ve Release adımı süresi. · [[20261229-130325-ci-hizlandirma-3b-94ec|29.12.2026 · ci-hizlandirma-3b]]: ilk gerçek PR süresini ölç; sürüm koşusunda (10) vite build'i tek sefer yap. · [[20261229-124458-ci-hizlandirma-1-e6b5|29.12.2026 · ci-hizlandirma-1]]: her adımdan sonra süreyi başlangıçla karşılaştır. · [[20261229-093958-kod-imzalama-arastirma-c2d5|29.12.2026 · kod-imzalama-arastirma]]: kurucu kararı: SignPath Foundation başvurusu (MFA'lı hesap) ya da ücretli sertifika; onay…
-- **Son devir notları:** [[20261229-154849-ci-liste-16-17-9-2cae|29.12.2026 · ci-liste-16-17-9]] · [[20261229-154153-ci-liste-3-9815|29.12.2026 · ci-liste-3]] · [[20261229-153542-ci-liste-2-mac-duzelt-d46e|29.12.2026 · ci-liste-2-mac-duzelt]]
+- **Son devir notları:** [[20261229-155459-ci-liste-7-5f8c|29.12.2026 · ci-liste-7]] · [[20261229-154849-ci-liste-16-17-9-2cae|29.12.2026 · ci-liste-16-17-9]] · [[20261229-154153-ci-liste-3-9815|29.12.2026 · ci-liste-3]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52), IDE M…]] · [[karar-2026-12#24.12.2026 — Erişilebilirlik denetimi (a11y audit), özellik e2e'si, odak tuzağı sağlamlaştırma|24.12.2026 — Erişilebilirlik denetimi (a11y:audit), öze…]] · [[karar-2026-12#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]]
 - **Son sürümler (tahmini):** [[v1.44.5]] · [[v1.26.1]] · [[v1.24.0]]
 - **Harita:** [[MAP]]
@@ -140,3 +140,4 @@ Kapsam: kod imzalama (10) kurucu başvurusunu bekler, onun dışında hepsi sır
 - **16 (yapıldı): Sürüm notu denetimi.** `scripts/changelog-gate.mjs` PR'da `src/`, `electron/`, `electron-main/preload.cjs` ya da `public/` (Monaco kopyası `public/vs` hariç) değişmiş ama `changelog.d/` parçası ya da `CHANGELOG.md` değişikliği yoksa `::warning` ve iş özeti notu üretir (`hizli` işi). Bilgi amaçlı, kapı değil: görünür değişiklik mi olduğuna insan karar verir.
 - **17 (yapıldı): Runner dakikası özeti.** `ci-timing.mjs` iş özetine işletim sistemine göre (Linux/Windows/macOS) yukarı yuvarlanmış dakikaları ve çarpanlı eşdeğeri (Linux ×1, Windows ×2, macOS ×10) yazar. Açık kaynak depoda ücretsiz; depo özel olursa fatura tahmini bu satırdır.
 - **9 (ölçüldü, değişiklik yok): Linux paketi.** Linux işi 81 sn (npm ci 5, derle 54) ve kritik yolda değil (en uzun paket işi Windows 138 / macOS 125 sn). Hızlandırmanın toplam sürüme etkisi sıfır; deb/AppImage ayırmaya gerek yok.
+- **7 (yapıldı): CI süre trendi.** `.github/workflows/ci-trend.yml` (pazartesi 06:03 UTC + elle) `scripts/ci-trend.mjs` ile son 7 günün başarılı ci-cd koşularının ortanca/p90 süresini (PR, main push, elle tetikleme ayrı) ve en yavaş işlerin ortancasını çıkarır; "CI süre trendi" issue'suna (yoksa açar) yorum ekler. İlk elle ölçüm (3 gün): PR ortanca 2 dk 43 sn, push 3 dk 07 sn; en yavaş iş `Testler (3/3)` 67 sn, 1/3 53 sn, 2/3 45 sn: CI'daki gerçek süreler yerel ağırlıklarla uyuşmuyor, haftalık ağırlık yenileme (madde 8) bunu CI ölçümüyle düzeltir.
