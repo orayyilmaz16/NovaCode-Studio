@@ -1,0 +1,26 @@
+name: zz-mac-timing (geçici deney, birleştirilmez)
+on:
+  pull_request:
+    paths: [".github/workflows/zz-mac-timing.yml"]
+permissions:
+  contents: read
+jobs:
+  olc:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx vite build
+      - name: dizin (yalniz paketleme)
+        run: /usr/bin/time -p npx electron-builder --mac --arm64 --dir --publish never 2>&1 | tail -n 4
+      - name: zip arm64
+        run: /usr/bin/time -p npx electron-builder --mac zip --arm64 --publish never 2>&1 | tail -n 4
+      - name: dmg arm64
+        run: /usr/bin/time -p npx electron-builder --mac dmg --arm64 --publish never 2>&1 | tail -n 4
+      - name: zip+dmg x64
+        run: /usr/bin/time -p npx electron-builder --mac --x64 --publish never 2>&1 | tail -n 4
