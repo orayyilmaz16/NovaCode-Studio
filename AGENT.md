@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 29.12.2026: macOS paketi x64/arm64 ayrı işlere bölündü, latest-mac.yml release-desktop'ta birleştirilir (merge-update-yml.mjs). Açık: ilk betada latest-mac.yml'in 4 dosyayı listelediğini doğrula; sorunda eski tek macOS girdisine dön. <!-- alan: ci-cd -->
 - 29.12.2026: Test parçaları ağırlıkla dengelendi (211/212/212), cizim/bellek işleri belge PR'ında atlanır, iş akışı tetikleyicileri incelendi (değişiklik yok). Açık: macOS mimari bölme (latest-mac.yml birleştirme) ve Release adımı süresi. <!-- alan: ci-cd -->
 - 29.12.2026: CI hizlandirma: PR 200-223 sn -> 109 sn. Acik: test parcalari dengesiz (35/56/76 sn), ilk gercek surum kosusunda sure olc, macOS arch bolme latest-mac.yml birlestirmesi olmadan yapilmaz. <!-- alan: ci-cd -->
 - 29.12.2026: Kalite işi 4 paralel işe bölündü (hizli, testler x3, cizim, bellek); quality kapı olarak kaldı. Açık: ilk gerçek PR süresini ölç; sürüm koşusunda (10) vite build'i tek sefer yap. <!-- alan: ci-cd -->
@@ -164,5 +165,4 @@ Kurallar:
 - 29.12.2026: perf:memory eklendi (40 döngü: yığın +362 KB, düğüm +28, dinleyici +1: sızıntı yok), CI kapısı. Ana süreç paketleme ve arama worker'ı ölçümle elendi. Açık: bellek senaryosuna dosya açma/terminal/AI paneli döngüsü eklenebilir. <!-- alan: performance -->
 - 29.12.2026: Kod imzalama araştırma notu yazıldı (details/kod-imzalama-arastirma.md). Açık: kurucu kararı: SignPath Foundation başvurusu (MFA'lı hesap) ya da ücretli sertifika; onaydan sonra ci-cd.yml imza adımı ve blockmap sırası. <!-- alan: ci-cd -->
 - 29.12.2026: perf:render CI'da zorunlu kapı oldu (deterministik sayılar). Bilinçli büyümede --write-baseline. <!-- alan: performance -->
-- 29.12.2026: render-bench yazma senaryosu düzeldi (Monaco odak API'si); tuş başına 9 çizim, p50 5 ms. Tabana alındı. <!-- alan: performance -->
 <!-- durum:end -->

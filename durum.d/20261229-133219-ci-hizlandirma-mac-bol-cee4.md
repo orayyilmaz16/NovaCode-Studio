@@ -1,0 +1,1 @@
+- 29.12.2026: macOS paketi x64/arm64 ayrı işlere bölündü, latest-mac.yml release-desktop'ta birleştirilir (merge-update-yml.mjs). Açık: ilk betada latest-mac.yml'in 4 dosyayı listelediğini doğrula; sorunda eski tek macOS girdisine dön. <!-- alan: ci-cd -->
