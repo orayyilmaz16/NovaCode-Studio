@@ -31,8 +31,10 @@ permissions:
 
 jobs:
   # 1) Tip kontrolü, ignore/sır hijyeni, güvenlik, build, performans bütçesi
-  quality:
-    name: Kalite, Güvenlik ve Performans
+  # Kalite denetimi dört paralel işe bölündü (29.12.2026, süre ≈ 3,5 dk → ≈ 1,5 dk); `quality` yalnız hepsini bekleyen kapıdır
+  # ve adı (korumalı dalın zorunlu kontrolü) değişmez. Yeni denetim = uygun işe adım ekle; kapıya dokunma.
+  hizli:
+    name: Hızlı kapı (tip, hijyen, güvenlik, bütçe)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -54,9 +56,6 @@ jobs:
 
       - name: Senkron sunucusu sözdizimi
         run: node --check server/sync-server.mjs
-
-      - name: Git modülü testleri
-        run: npm test
 
       - name: Proje beyni tutarlılığı (md bağlantıları, IPC, i18n)
         run: npm run brain:check
@@ -82,14 +81,85 @@ jobs:
       - name: Dosya işleme performansı (gezinme, arama, 10 MB okuma; tavan scripts/perf-baseline.json)
         run: npm run perf:check
 
-      # Çizim sayıları deterministiktir (Windows ve Linux CI birebir aynı çıktı verir; tavan ölçümün 1,5 katı), bu yüzden kapıdır:
-      # 29.12.2026'da bilgi adımıyken 2,2 kat gerileme 6 gün fark edilmedi. Bilinçli büyümede: node scripts/render-bench.mjs --write-baseline
-      - name: Renderer çizim sayımı (kapı; tavan scripts/render-baseline.json)
+  # Testler 3 parçaya bölünür (`npm test -- --shard K/3`: dönüşümlü, ayrık, birleşimi tüm liste); her parça kendi runner'ında koşar.
+  testler:
+    name: Testler (${{ matrix.shard }}/3)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Testler (parça ${{ matrix.shard }}/3)
+        run: npm test -- --shard ${{ matrix.shard }}/3
+
+  # Çizim sayıları deterministiktir (Windows ve Linux CI birebir aynı çıktı verir; tavan ölçümün 1,5 katı), bu yüzden kapıdır:
+  # 29.12.2026'da bilgi adımıyken 2,2 kat gerileme 6 gün fark edilmedi. Bilinçli büyümede: node scripts/render-bench.mjs --write-baseline
+  cizim:
+    name: Renderer çizim sayımı (kapı)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Web build
+        run: npm run build
+
+      - name: Renderer çizim sayımı (tavan scripts/render-baseline.json)
         run: node scripts/render-bench.mjs --check --summary
 
-      # Uzun oturum bellek denetimi: 40 tekrardan sonra yığın/DOM/dinleyici büyümesi tavanı aşarsa sızıntı şüphesi (scripts/memory-soak.mjs)
-      - name: Bellek sızıntısı denetimi (kapı)
+  # Uzun oturum bellek denetimi: 40 tekrardan sonra yığın/DOM/dinleyici büyümesi tavanı aşarsa sızıntı şüphesi (scripts/memory-soak.mjs)
+  bellek:
+    name: Bellek sızıntısı denetimi (kapı)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Web build
+        run: npm run build
+
+      - name: Bellek sızıntısı denetimi
         run: node scripts/memory-soak.mjs --check --no-build --dist dist
+
+  # Kapı: korumalı dalın zorunlu kontrolü bu adı bekler. Paralel işlerden biri bile başarısızsa ya da atlandıysa kırmızı olur.
+  quality:
+    name: Kalite, Güvenlik ve Performans
+    needs: [hizli, testler, cizim, bellek]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Tüm kalite işleri başarılı mı?
+        env:
+          SONUC: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "iş sonuçları: $SONUC"
+          for r in $SONUC; do [ "$r" = "success" ] || { echo "::error::Bir kalite işi başarısız ya da atlandı ($r)"; exit 1; }; done
 
   # 2) Etiket (PR'da hazırlanan sürüm için; yalnız main push)
   version:
