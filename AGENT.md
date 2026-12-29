@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 29.12.2026: render-bench yazma senaryosu düzeldi (Monaco odak API'si); tuş başına 9 çizim, p50 5 ms. Tabana alındı. <!-- alan: performance -->
 - 29.12.2026: auto-release.yml changelog.d/** değişince de tetiklenir (yalnız not içeren PR sürümü ertesi sabaha bırakıyordu). Performans denemeleri gerçek veride kazanç vermedi, eklenmedi. <!-- alan: versioning -->
 - 29.12.2026: Paketli açılış 510 ms hazır, kapanış <1 ms; dosya işleme tabanda. ön eleme ve UV_THREADPOOL_SIZE denendi, kazanç yok (performance.md). <!-- alan: performance -->
 - 29.12.2026: Karşılama ekranı satır içi onForgetRecent yüzünden her çizimde yeniden çiziliyordu (sidebar 1805 → 965). Açık: perf:render CI'da continue-on-error, aşım sessiz geçiyor; ileride bilgilendirme olarak PR yorumu ya da zorunlu yapılabilir. <!-- alan: performance -->
@@ -165,5 +166,4 @@ Kurallar:
 - 28.12.2026: Gerçek NSIS ölçümü (ayrı appId, yalıtılmış): temiz kurulum 8,5 sn, güncelleme 10,4 sn; payload 368 MB, yalnız LZMA çıkarma 5,7 sn (taban). İlk açılış 1,1–1,6 sn. 5 sn hedefi tam yeniden kurulumla olmaz; asar-only güncelleme gömülü asar bütünlük doğrulaması (fuse) yüzünden güvenlik gevşetmeden yapılamaz. electron-builder fark-indirme modunda compression=store boyutu değiştirmedi. Açık: kullanıcı makinesinde yeni installMs (önceki 32,5 sn) ölçülecek. <!-- alan: updates -->
 - 28.12.2026: Beta kanalında yeni beta yoksa pencere bunu açıkça söylüyor. beta-release.mjs 'bekleyen madde yok' durumunu doğru bildiriyor. <!-- alan: updates -->
 - 28.12.2026: beta-release.mjs ilk gerçek çalıştırmada düzeltildi (git grep çıkış kodu hatası, hatada beta dalında bırakma). Açık: betik tam akışıyla henüz bir kez uçtan uca bitmedi. <!-- alan: versioning -->
-- 28.12.2026: Beta yayını otomatikleşti (npm run beta:release). Kurucu kalıcı izni: beta ve kararlı sürümler onay sorulmadan çıkar. <!-- alan: versioning -->
 <!-- durum:end -->

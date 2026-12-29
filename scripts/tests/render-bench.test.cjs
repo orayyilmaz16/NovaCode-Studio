@@ -13,6 +13,8 @@ const path = require('node:path');
   ok(flat.load_renders === 30 && flat.load_commits === 2, 'senaryo metrikleri düzleşir');
   ok(!('typing_renders' in flat), 'atlanan senaryo metrik üretmez');
   ok(flat.startup_js_kb === 500 && flat.idle_renders === 0, 'başlangıç JS ve sıfır değerler korunur');
+  const ft = m.flatten({ scenarios: { typing: { commits: 42, renders: 358, per_key_renders: 9, key_ms_p50: 5, key_ms_p95: 14 } } });
+  ok(ft.typing_commits === 42 && ft.typing_renders === 358 && !('key_ms_p50' in ft), 'yazma senaryosu bütçeye girer; tuş süresi (makineye göre oynar) yalnız bilgi');
   const bad = m.overBudget({ a: 11, b: 5, c: 9 }, { a: 10, b: 5, z: 1 });
   ok(bad.length === 1 && bad[0].key === 'a' && bad[0].value === 11, 'yalnız tavanı aşan raporlanır; eşit değer geçer, ölçülmeyen tavan atlanır');
   const top = m.topOf({ x: 1, y: 5, z: 5, w: 2 }, 3);
