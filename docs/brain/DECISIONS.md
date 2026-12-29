@@ -5,7 +5,7 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 <!-- vault:topics:start -->
 **Konular (tahmini, aksiyon tetikleyicilerine göre):**
 
-- [[docs/brain/actions/ai-assistant|ai-assistant]] (7): [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]] · [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]] · [[DECISIONS#26.12.2026 — Eklenti ajan araçlarına şema katmanı (G61)|26.12.2026 — Eklenti ajan araçlarına şema katma…]] …(+4)
+- [[docs/brain/actions/ai-assistant|ai-assistant]] (6): [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]] · [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]] · [[DECISIONS#26.12.2026 — Eklenti ajan araçlarına şema katmanı (G61)|26.12.2026 — Eklenti ajan araçlarına şema katma…]] …(+3)
 - [[versioning]] (5): [[DECISIONS#29.12.2026 — auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi|29.12.2026 — auto-release changelog.d'yi de izl…]] · [[DECISIONS#28.12.2026 — Beta ve kararlı sürümler onay sorulmadan otomatik çıkar|28.12.2026 — Beta ve kararlı sürümler onay soru…]] · [[DECISIONS#28.12.2026 — Sürümler listesi yalnız kendi kanalının sürümlerini gösterir|28.12.2026 — Sürümler listesi yalnız kendi kana…]] …(+2)
 - [[docs/brain/actions/audit|audit]] (3): [[DECISIONS#29.12.2026 — Bellek denetimi kapısı eklendi; ana süreç paketleme ve arama iş parçacığı ölçümle elendi|29.12.2026 — Bellek denetimi kapısı eklendi; an…]] · [[DECISIONS#29.12.2026 — auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi|29.12.2026 — auto-release changelog.d'yi de izl…]] · [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52…]]
 - [[devcontainer]] (3): [[DECISIONS#26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol eşlemesi (G75), katı ağ yok (G14)|26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol …]] · [[DECISIONS#26.12.2026 — Açık işler kapsayıcı zaman aşımı kimlikle öldürülür (G75), yarım worktree'ler otomatik süpürülür (G26)|26.12.2026 — Açık işler: kapsayıcı zaman aşımı …]] · [[DECISIONS#26.12.2026 — Ajan komutları geliştirme kapsayıcısında (G75) docker exec, onaylı başlatma, ayrıcalıksız (yeni bağımlılık yok)|26.12.2026 — Ajan komutları geliştirme kapsayıc…]]
@@ -16,7 +16,7 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[ci-cd]] (1): [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52…]]
 - [[collab-invite]] (1): [[DECISIONS#26.12.2026 — Eşzamanlama sunucusunda oda başına belge boyutu sınırı|26.12.2026 — Eşzamanlama sunucusunda oda başına…]]
 - [[extensions]] (1): [[DECISIONS#26.12.2026 — Eklenti ajan araçlarına şema katmanı (G61)|26.12.2026 — Eklenti ajan araçlarına şema katma…]]
-- [[git-github]] (1): [[DECISIONS#26.12.2026 — Paralel ajan oturumları ayrı git worktree'de (G26; yeni bağımlılık yok, veri cihazdan çıkmaz)|26.12.2026 — Paralel ajan oturumları ayrı git w…]]
+- [[i18n]] (1): [[DECISIONS#29.12.2026 — `public/vs/language/` (kullanılmayan AMD dil hizmetleri) kaldırıldı|29.12.2026 — `public/vs/language/` (kullanılmay…]]
 - [[lsp]] (1): [[DECISIONS#26.12.2026 — Çoklu klasör çalışma alanı (G69) kök kümesi + yol doğrulaması genişlemesi, ağaç/LSP/ajan kapsam dışı (kurucu talimatıyla not gösterilmeden uygulandı)|26.12.2026 — Çoklu klasör çalışma alanı (G69): …]]
 - [[mcp]] (1): [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52…]]
 <!-- vault:topics:end -->
@@ -45,6 +45,11 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Karar:** son 30 açılışın/kapanışın ms değerleri yerelde `perf-history.json`a yazılır (rıza gerektirmez: kişisel veri yok, ağa çıkmaz); `npm run perf:report` özetler. Vite `server.warmup` ve `optimizeDeps.include` ölçümde yarar sağlamadığı için eklenmedi. Tailwind taraması `src` + `index.html` ile sınırlandı.
 - **Gerekçe:** ölçmeden hızlandırma tahmindir; dev açılışında asıl yavaşlık Tailwind'in depo geneli taramasıydı (−%12).
 - **Geri dönüş:** `perf-history.json`u silmek yeter; `style.css` ilk satırı eski `@import "tailwindcss";` haline alınabilir.
+
+## 29.12.2026 — `public/vs/language/` (kullanılmayan AMD dil hizmetleri) kaldırıldı
+- **Karar:** Monaco çevrimdışı kopyasından `language/{typescript,css,html,json}` silindi (≈8 MB).
+- **Neden:** Çalışma anında hiç istenmiyor; silinince TS/CSS/JSON dil hizmeti çıktıları ve konsol birebir aynı (Chrome + paketlenmiş Electron).
+- **Geri dönüş:** `git revert` ya da `git checkout <önceki> -- public/vs/language`.
 
 ## 29.12.2026 — Bellek denetimi kapısı eklendi; ana süreç paketleme ve arama iş parçacığı ölçümle elendi
 - **Karar:** `scripts/memory-soak.mjs` (`perf:memory`) CI kapısı. Ana süreci paketlemek ve aramayı worker'a taşımak yapılmadı.
@@ -183,13 +188,8 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Neden:** büyük işleri paralel/yalıtık yürütmek; yerel model belleği için sınır kullanıcıda; kontrolsüz zincirleme ajan ve sessiz birleştirme riskini (derinlik 1 + onay + elle birleştirme) kapatmak.
 - **Sonuç:** alt ajan ana bağlamı görmez, yalnız talimat alır; iptal ana ajandan yayılır; panoda `↳` etiketiyle izlenir.
 
-## 26.12.2026 — Paralel ajan oturumları ayrı git worktree'de (G26; yeni bağımlılık yok, veri cihazdan çıkmaz)
-- **Karar:** isteğe bağlı ayar açıkken ajan görevi userData altında ayrı worktree + `nova-agent/<id>` dalında çalışır; sonuç fark önizlemesiyle birleştirilir/geri alınır/atılır. Birleştir, geri al (`reset --hard` ön-birleştirme SHA'sına, yalnız HEAD değişmediyse) ve at için açık onay (`confirmed === true`) şart; ana ağaç temiz olmalı; itme/ağ yok.
-- **Neden:** aynı klasörde tek yazan kilidi (G4) paralelliği sınırlıyordu; ayrı ağaçla çakışma baştan engellenir, ana çalışma ağacı ajan bitene kadar güvende kalır. Geri dönüş: birleştirme öncesi SHA kayıtlı, geri alma düğmesi.
-- **Sonuç:** varsayılan kapalı; commit edilmemiş değişiklikler ajana görünmez; yarım kalan ağaçlar elle atılır; kayıt dosyası yalnız yol/dal/SHA/etiket tutar.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (194) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (195) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

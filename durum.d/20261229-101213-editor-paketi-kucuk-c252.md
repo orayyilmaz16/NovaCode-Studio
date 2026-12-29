@@ -1,0 +1,1 @@
+- 29.12.2026: public/vs/language silindi (kullanılmıyordu): dist 42→34 MB; Chrome ve paketli Electron'da dil hizmeti çıktısı birebir aynı. Açık: Monaco yükseltmesinde language/ geri gelirse aynı sunucu-isteği denemesiyle doğrula. <!-- alan: performance -->
