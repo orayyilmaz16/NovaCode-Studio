@@ -1,0 +1,1 @@
+- 29.12.2026: Paketli açılış 510 ms hazır, kapanış <1 ms; dosya işleme tabanda. ön eleme ve UV_THREADPOOL_SIZE denendi, kazanç yok (performance.md). <!-- alan: performance -->
