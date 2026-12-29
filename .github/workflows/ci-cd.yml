@@ -119,10 +119,23 @@ jobs:
           cache: npm
       - run: npm ci
 
-      - name: Web build
+      # Yalnız PR'da: arayüz/derleme dosyası değişmediyse (belge, changelog, yalnız CI betikleri) çizim/bellek ölçümü atlanır. main push'unda her zaman koşar.
+      - name: Arayüzü etkileyen dosya değişti mi?
+        id: chg
+        shell: bash
+        run: |
+          RUN=true
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            if ! git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -Eq '^(src/|public/|index\.html|vite\.config|tsconfig|package(-lock)?\.json|scripts/(render-bench|memory-soak|render-baseline|check-bundle)|\.github/workflows/ci-cd\.yml)'; then RUN=false; echo "Arayüzü etkileyen değişiklik yok; ölçüm atlandı."; fi
+          fi
+          echo "run=$RUN" >> "$GITHUB_OUTPUT"
+
+      - if: steps.chg.outputs.run == 'true'
+        name: Web build
         run: npm run build
 
-      - name: Renderer çizim sayımı (tavan scripts/render-baseline.json)
+      - if: steps.chg.outputs.run == 'true'
+        name: Renderer çizim sayımı (tavan scripts/render-baseline.json)
         run: node scripts/render-bench.mjs --check --summary
 
   # Uzun oturum bellek denetimi: 40 tekrardan sonra yığın/DOM/dinleyici büyümesi tavanı aşarsa sızıntı şüphesi (scripts/memory-soak.mjs)
@@ -140,10 +153,23 @@ jobs:
           cache: npm
       - run: npm ci
 
-      - name: Web build
+      # Yalnız PR'da: arayüz/derleme dosyası değişmediyse (belge, changelog, yalnız CI betikleri) çizim/bellek ölçümü atlanır. main push'unda her zaman koşar.
+      - name: Arayüzü etkileyen dosya değişti mi?
+        id: chg
+        shell: bash
+        run: |
+          RUN=true
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            if ! git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -Eq '^(src/|public/|index\.html|vite\.config|tsconfig|package(-lock)?\.json|scripts/(render-bench|memory-soak|render-baseline|check-bundle)|\.github/workflows/ci-cd\.yml)'; then RUN=false; echo "Arayüzü etkileyen değişiklik yok; ölçüm atlandı."; fi
+          fi
+          echo "run=$RUN" >> "$GITHUB_OUTPUT"
+
+      - if: steps.chg.outputs.run == 'true'
+        name: Web build
         run: npm run build
 
-      - name: Bellek sızıntısı denetimi
+      - if: steps.chg.outputs.run == 'true'
+        name: Bellek sızıntısı denetimi
         run: node scripts/memory-soak.mjs --check --no-build --dist dist
 
   # Kapı: korumalı dalın zorunlu kontrolü bu adı bekler. Paralel işlerden biri bile başarısızsa ya da atlandıysa kırmızı olur.

@@ -7,7 +7,8 @@
 //   npm test -- --verbose            geçen testlerin çıktısını da bas
 //   npm test -- --retries 0          yeniden denemeyi kapat (varsayılan 1: yük altında bir kez daha dener, geçse de "kararsız" diye raporlar)
 //   npm test -- --list               yalnız listele
-//   npm test -- --shard 2/3          sıralı listenin 2. üçte biri (CI'da testleri paralel işlere bölmek için; her test tam bir parçada)
+//   npm test -- --shard 2/3          testleri süreye göre dengeli 3 parçaya böler, 2. parçayı koşar (CI matrisi; her test tam bir parçada)
+//   npm test -- --write-weights      tam koşudan sonra scripts/test-weights.json'u (test süreleri, sn) yeniler; parça dengesi için
 //   npm test -- --changed [--base R] değişen dosyalara başvuran testler (hızlı ön kontrol; tam koşu CI'da). Eşlenemeyen değişiklikte hepsi koşar
 // Saf yardımcılar dışa açıktır (scripts/tests/run-tests.test.cjs).
 import { execFileSync, spawn } from "node:child_process";
@@ -21,7 +22,7 @@ const TEST_DIR = join(ROOT, "scripts", "tests");
 export const TEST_RE = /\.test\.(c|m)?js$/;
 
 export function parseArgs(argv, cpus = 4) {
-  const o = { filters: [], jobs: Math.max(1, Math.min(8, cpus - 1)), verbose: false, list: false, timeoutMs: 180_000, tail: 60, retries: 1, changed: false, base: "origin/main", shard: null };
+  const o = { filters: [], jobs: Math.max(1, Math.min(8, cpus - 1)), verbose: false, list: false, timeoutMs: 180_000, tail: 60, retries: 1, changed: false, base: "origin/main", shard: null, writeWeights: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const num = () => {
@@ -35,6 +36,7 @@ export function parseArgs(argv, cpus = 4) {
     else if (a === "--list") o.list = true;
     else if (a === "--changed") o.changed = true;
     else if (a === "--shard") o.shard = parseShard(argv[++i]);
+    else if (a === "--write-weights") o.writeWeights = true;
     else if (a === "--base") { const v = argv[++i]; if (!v || v.startsWith("-")) throw new Error("--base bir git ref ister"); o.base = v; o.changed = true; }
     else if (a === "--timeout") o.timeoutMs = num() * 1000;
     else if (a === "--retries") { const n = Number(argv[++i]); if (!Number.isInteger(n) || n < 0) throw new Error("--retries 0 veya pozitif tam sayı ister"); o.retries = n; }
@@ -51,11 +53,26 @@ export function parseShard(v) {
   if (!m || n < 1 || k < 1 || k > n) throw new Error("--shard K/N ister (ör. 2/3; 1 ≤ K ≤ N)");
   return { k, n };
 }
-/** Sıralı listeden K. parça: dönüşümlü dağıtım (i % N). Parçalar ayrık ve birleşimi listenin tamamıdır; yavaş testler yan yana düşmez. */
-export function shardTests(tests, shard) {
+/**
+ * Sıralı listeden K. parça: ağırlığa göre dengeli dağıtım (en ağır önce, her test o an en hafif parçaya; "LPT").
+ * Ağırlık `scripts/test-weights.json` (saniye; `--write-weights` yeniler); bilinmeyen test medyan ağırlıkta sayılır, ağırlık yoksa hepsi eşit
+ * (dönüşümlü dağıtıma denk). Parçalar ayrık ve birleşimi listenin tamamıdır; sonuç yalnız listeye ve ağırlığa bağlıdır (deterministik).
+ */
+export function shardTests(tests, shard, weights = {}) {
   if (!shard) return tests;
-  return tests.filter((_, i) => i % shard.n === shard.k - 1);
+  const known = tests.map((t) => weights[t]).filter(Number.isFinite).sort((x, y) => x - y);
+  const med = known.length ? known[Math.floor(known.length / 2)] : 1;
+  const w = (t) => (Number.isFinite(weights[t]) ? weights[t] : med);
+  const load = Array(shard.n).fill(0), owner = new Map();
+  for (const t of [...tests].sort((x, y) => w(y) - w(x) || x.localeCompare(y))) {
+    const i = load.indexOf(Math.min(...load));
+    load[i] += w(t);
+    owner.set(t, i);
+  }
+  return tests.filter((t) => owner.get(t) === shard.k - 1);
 }
+const WEIGHTS_FILE = join(ROOT, "scripts", "test-weights.json");
+const loadWeights = () => { try { return JSON.parse(readFileSync(WEIGHTS_FILE, "utf8")); } catch { return {}; } };
 
 export function selectTests(files, filters = []) {
   const all = files.filter((f) => TEST_RE.test(f)).sort();
@@ -208,7 +225,7 @@ async function main() {
     }
   }
   if (opts.shard) {
-    tests = shardTests(tests, opts.shard);
+    tests = shardTests(tests, opts.shard, loadWeights());
     console.log(`--shard ${opts.shard.k}/${opts.shard.n}: ${tests.length} test.`);
   }
   if (!tests.length) {
@@ -240,6 +257,12 @@ async function main() {
   // Yalnız geçen koşuların süresi yazılır (çöken test kısa sürer, sırayı bozmasın); filtreli koşu yalnız kendi testlerini günceller
   for (const r of results) if (r.ok) times[r.file] = Math.round(r.ms);
   saveTimes(times);
+  if (opts.writeWeights && !opts.changed && !opts.shard && !opts.filters.length && results.every((r) => r.ok)) {
+    const w = {};
+    for (const r of [...results].sort((x, y) => x.file.localeCompare(y.file))) w[r.file] = Math.round(r.ms / 100) / 10;
+    writeFileSync(WEIGHTS_FILE, JSON.stringify(w, null, 1) + "\n");
+    console.log(`test-weights.json yenilendi (${results.length} test).`);
+  }
   const failed = results.filter((r) => !r.ok);
   const flaky = results.filter((r) => r.flaky !== undefined && r.ok);
   if (!opts.changed && !opts.shard && !opts.filters.length) saveRun({ at: new Date().toISOString().slice(0, 10), ran: results.length, flaky: flaky.map((r) => r.file.replace(TEST_RE, "")), failed: failed.map((r) => r.file.replace(TEST_RE, "")) });
