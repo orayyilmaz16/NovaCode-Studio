@@ -3,7 +3,7 @@ action: ci-cd
 purpose: GitHub Actions, audit, bundle bütçesi ve yayın hattı
 reads: [CLAUDE, AGENT, STATE, release]
 writes: [AGENT, DECISIONS, CHANGELOG]
-watches: [.github/workflows/, scripts/ci-timing.mjs]
+watches: [.github/workflows/, scripts/ci-timing.mjs, scripts/test-weights.json]
 enforcedBy: [scripts/tests/repo-meta.test.cjs, scripts/tests/deps.test.cjs, scripts/tests/ci-timing.test.cjs]
 triggers: ["ci", "actions", "workflow", "audit", "pipeline", "deploy"]
 type: aksiyon
@@ -101,10 +101,10 @@ Her PR açıklaması [[.github/pull_request_template|PR şablonunu]] izler (değ
 - **İlgili notlar:** [[pull_request_template|PR şablonu]]
 - **Ayrıntı notları:** [[ci-cd-gecmis]] · [[kod-imzalama-arastirma]]
 - **Denetleyen testler:** `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`
-- **İzlediği kod:** `.github/workflows/`, `scripts/ci-timing.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İzlediği kod:** `.github/workflows/`, `scripts/ci-timing.mjs`, `scripts/test-weights.json` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[qa-agile]] (test ×1) · [[obsidian]] (kod ×1) · [[wiki]] (kod ×1)
-- **Açık işler:** [[20261229-130325-ci-hizlandirma-3b-94ec|29.12.2026 · ci-hizlandirma-3b]]: ilk gerçek PR süresini ölç; sürüm koşusunda (10) vite build'i tek sefer yap. · [[20261229-124458-ci-hizlandirma-1-e6b5|29.12.2026 · ci-hizlandirma-1]]: her adımdan sonra süreyi başlangıçla karşılaştır. · [[20261229-093958-kod-imzalama-arastirma-c2d5|29.12.2026 · kod-imzalama-arastirma]]: kurucu kararı: SignPath Foundation başvurusu (MFA'lı hesap) ya da ücretli sertifika; onay…
-- **Son devir notları:** [[20261229-130834-ci-hizlandirma-sonuc-bca3|29.12.2026 · ci-hizlandirma-sonuc]] · [[20261229-125529-ci-hizlandirma-3a-c092|29.12.2026 · ci-hizlandirma-3a]]
+- **Açık işler:** [[20261229-132604-ci-hizlandirma-dengeleme-5a9a|29.12.2026 · ci-hizlandirma-dengeleme]]: macOS mimari bölme (latest-mac.yml birleştirme) ve Release adımı süresi. · [[20261229-130325-ci-hizlandirma-3b-94ec|29.12.2026 · ci-hizlandirma-3b]]: ilk gerçek PR süresini ölç; sürüm koşusunda (10) vite build'i tek sefer yap. · [[20261229-124458-ci-hizlandirma-1-e6b5|29.12.2026 · ci-hizlandirma-1]]: her adımdan sonra süreyi başlangıçla karşılaştır. · [[20261229-093958-kod-imzalama-arastirma-c2d5|29.12.2026 · kod-imzalama-arastirma]]: kurucu kararı: SignPath Foundation başvurusu (MFA'lı hesap) ya da ücretli sertifika; onay…
+- **Son devir notları:** [[20261229-130834-ci-hizlandirma-sonuc-bca3|29.12.2026 · ci-hizlandirma-sonuc]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52), IDE M…]] · [[karar-2026-12#24.12.2026 — Erişilebilirlik denetimi (a11y audit), özellik e2e'si, odak tuzağı sağlamlaştırma|24.12.2026 — Erişilebilirlik denetimi (a11y:audit), öze…]] · [[karar-2026-12#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]]
 - **Son sürümler (tahmini):** [[v1.26.1]] · [[v1.24.0]] · [[v1.17.2]]
 - **Harita:** [[MAP]]
@@ -119,3 +119,6 @@ Plan 22 madde; sıra 1 → 3 → 10 → 2 → 8 → 13 → 12 → 15, her adım 
 - **Sonuç (PR #859, gerçek koşu):** PR toplam 109 sn (önce 200–223 sn; bu PR ci-cd.yml'e dokunduğu için paketleme denetimi de koştu). İşler: hızlı kapı 33, çizim 51, bellek 58, testler 35/56/76 sn. Sürüm hattı zinciri `quality → version → paket → Release → doğrulama` olduğu için kalite süresi kısalınca sürüm süresi de ≈ 2,5 dk kısalır (tahmin ≈ 9,5 → ≈ 6,5 dk; gerçek sürüm koşusunda doğrulanacak).
 - **Yapılmayanlar (ölçüm/risk):** madde 10 (`vite build` tek sefer): build 4 sn, kazanç yok. Madde 12 (macOS'u mimariye göre ikiye bölmek): `latest-mac.yml` iki mimariyi tek dosyada listeler, ayrı derlenirse biri ötekini ezer ve Intel/Apple Silicon güncellemesi bozulur; yapılacaksa önce yml birleştirme adımı yazılmalı. macOS'tan x64 ya da dmg'yi çıkarmak ürün kararıdır (kurucu). Madde 8 (yalnız belge PR'ında atlama): PR artık ≈ 1,5 dk, kazanç küçük, kapı anlamını riske atmaya değmez.
 - **Açık:** test parçaları dengesiz (35/56/76 sn; ağır testler 3. parçada): ağırlık dosyası ya da süreye göre dağıtım ile ≈ 20 sn kazanılır. Madde 13/15 (Release adımı 56 sn, tetikleyici daraltma) ölçüm bekliyor.
+- **Test parçaları dengelendi (29.12.2026):** `shardTests` artık `scripts/test-weights.json` (test başına sn; birkaç koşunun en düşüğü) ile en ağır önce en hafif parçaya dağıtır (LPT): ağırlık toplamı 211/212/212. Bilinmeyen (yeni) test medyan ağırlıkta sayılır, bu yüzden dosyayı elle güncellemek şart değil. Yenilemek için sessiz bir makinede `npm test -- --write-weights` (gürültülü koşu ağırlığı bozar; birkaç koşunun en düşüğünü al).
+- **Madde 8 (yapıldı, dar kapsam):** `cizim` ve `bellek` işleri PR'da yalnız `src/`, `public/`, derleme/bağımlılık dosyaları, ilgili betikler ya da `ci-cd.yml` değiştiyse ölçer; yalnız belge/changelog/durum değişikliğinde build ve ölçüm adımları atlanır. İş yine "başarılı" biter, kapı bozulmaz. main push'unda her zaman tam koşar.
+- **Madde 15 (inceleme, değişiklik yok):** push/PR'da koşan iş akışları ci-cd, security (CodeQL, ci-cd ile paralel ve darboğaz değil), pr-summary, dep-review, project-sync, docker/wiki-sync/repo-meta zaten `paths` ile dar. Geri kalanı zamanlanmış. Daraltılacak bir şey yok.

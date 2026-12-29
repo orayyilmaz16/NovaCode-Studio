@@ -771,7 +771,7 @@
 | `scripts/render-bench.mjs` | 242 |
 | `scripts/repo-meta-lib.mjs` | 28 |
 | `scripts/repo-meta.mjs` | 55 |
-| `scripts/run-tests.mjs` | 262 |
+| `scripts/run-tests.mjs` | 285 |
 | `scripts/runtime-watch.mjs` | 55 |
 | `scripts/smoke-ui.cjs` | 132 |
 | `scripts/sprint-cadence.mjs` | 101 |
@@ -1036,7 +1036,7 @@
 | `scripts/tests/replace.test.cjs` | 71 |
 | `scripts/tests/repo-meta.test.cjs` | 56 |
 | `scripts/tests/run-history.test.cjs` | 79 |
-| `scripts/tests/run-tests.test.cjs` | 95 |
+| `scripts/tests/run-tests.test.cjs` | 101 |
 | `scripts/tests/run-writer-lock.test.cjs` | 32 |
 | `scripts/tests/sbom.test.cjs` | 24 |
 | `scripts/tests/scroll-sync.test.cjs` | 70 |
