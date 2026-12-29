@@ -54,6 +54,7 @@
     "perf:report": "node scripts/perf-report.cjs",
     "perf:startup": "node scripts/perf-bench.cjs startup --check",
     "perf:render": "node scripts/render-bench.mjs --check",
+    "perf:memory": "node scripts/memory-soak.mjs --check",
     "ipc:girdi": "node scripts/ipc-input-report.mjs",
     "boot:check": "node scripts/boot-check.cjs",
     "smoke:ui": "electron scripts/smoke-ui.cjs",

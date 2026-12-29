@@ -1,0 +1,1 @@
+- 29.12.2026: perf:memory eklendi (40 döngü: yığın +362 KB, düğüm +28, dinleyici +1: sızıntı yok), CI kapısı. Ana süreç paketleme ve arama worker'ı ölçümle elendi. Açık: bellek senaryosuna dosya açma/terminal/AI paneli döngüsü eklenebilir. <!-- alan: performance -->

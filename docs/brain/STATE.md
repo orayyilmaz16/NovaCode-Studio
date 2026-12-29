@@ -54,6 +54,7 @@
 | `perf:report` | `node scripts/perf-report.cjs` |
 | `perf:startup` | `node scripts/perf-bench.cjs startup --check` |
 | `perf:render` | `node scripts/render-bench.mjs --check` |
+| `perf:memory` | `node scripts/memory-soak.mjs --check` |
 | `ipc:girdi` | `node scripts/ipc-input-report.mjs` |
 | `boot:check` | `node scripts/boot-check.cjs` |
 | `smoke:ui` | `electron scripts/smoke-ui.cjs` |
@@ -750,6 +751,7 @@
 | `scripts/kasa-bekci.mjs` | 113 |
 | `scripts/live-check.cjs` | 159 |
 | `scripts/make-icons.cjs` | 29 |
+| `scripts/memory-soak.mjs` | 121 |
 | `scripts/not-dogrula.mjs` | 30 |
 | `scripts/nova-ext.mjs` | 90 |
 | `scripts/obsidian-check.mjs` | 100 |
@@ -981,6 +983,7 @@
 | `scripts/tests/md-blocks.test.cjs` | 132 |
 | `scripts/tests/md-export.test.cjs` | 32 |
 | `scripts/tests/md-outline.test.cjs` | 93 |
+| `scripts/tests/memory-soak.test.cjs` | 18 |
 | `scripts/tests/model-compare.test.cjs` | 38 |
 | `scripts/tests/model-route.test.cjs` | 38 |
 | `scripts/tests/named-layouts.test.cjs` | 47 |
@@ -1495,6 +1498,7 @@
 | [[obsidian-bekci]] | `docs/brain/details/obsidian-bekci.md` | Haftalık kasa bekçisi: bayat belge, boyut bütçesi + bölme taslağı, karar yaşlanması, belge gizli bilgi taraması, dış istek envanteri |
 | [[obsidian-gecmis]] | `docs/brain/details/obsidian-gecmis.md` | Obsidian kasası tarihli bölümleri: kod tuvali, kapsam kapısı, tuval ve Bases doğrulaması, gerçek Obsidian doğrulaması, tema tuvalleri, src kapsamı |
 | [[obsidian-gorunum-ve-dogrulama]] | `docs/brain/details/obsidian-gorunum-ve-dogrulama.md` | Kasa görünümü ve doğrulama ayrıntıları: tuvaller, Bases, pano, rapor merkezi, sağlık skoru, canlı Obsidian denetimi |
+| [[performance-29-12]] | `docs/brain/details/performance-29-12.md` | Performans: 29.12.2026 ölçümleri ve bulguları (çizim gerilemesi, yazma senaryosu, çizim ve bellek kapıları, elenen denemeler) |
 | [[performance-gecmis]] | `docs/brain/details/performance-gecmis.md` | Performans geçmiş bölümleri (eski tarihli kararlar ve ölçümler) |
 | [[performance-guvenlik-acik]] | `docs/brain/details/performance-guvenlik-acik.md` | Performans güvenlik sertleştirme ve açık/sonraki işler |
 | [[performance-ilk-render]] | `docs/brain/details/performance-ilk-render.md` | Açılış paketi (ilk render) ölçümü: hangi modüller ilk yüklemeye giriyor, tembelleştirilenler ve ölçülen kazanç (24.12.2026) |
