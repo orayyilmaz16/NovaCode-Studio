@@ -44,9 +44,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          persist-credentials: false
           path: _current
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          persist-credentials: false
           ref: ${{ matrix.tag }}
           path: app
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
@@ -72,8 +74,10 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ matrix.tag }}
+          REPO: ${{ github.repository }}
         run: |
           shopt -s nullglob
           files=(release/*.dmg release/*.AppImage release/*.deb release/*mac*.zip)
           [ ${#files[@]} -gt 0 ] || { echo "paket üretilmedi"; exit 1; }
-          gh release upload "${{ matrix.tag }}" "${files[@]}" --clobber -R "${{ github.repository }}"
+          gh release upload "$TAG" "${files[@]}" --clobber -R "$REPO"

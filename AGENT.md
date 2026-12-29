@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 29.12.2026: Yol haritasi E1 (Scorecard), E2 (zizmor kapisi, 8 yuksek bulgu duzeltildi), E3 (npm audit signatures) yapildi. Acik: ilk Scorecard puanini oku ve dusuk puanli kontrolleri yol haritasina ekle; kalan 11 artipacked orta bulgu. <!-- alan: ci-cd -->
 - 29.12.2026: CI/CD yol haritasi yazildi (details/ci-cd-yol-haritasi): 40 madde, A hiz, B dagitim, C performans, D olceklenebilirlik, E guvenlik, F is akisi. Acik: oneri sirasi 1 (E3 npm audit signatures, E2 zizmor, E1 Scorecard). <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 15 yapilamaz (kisisel hesapta merge queue yok), 18 actionlint iş akışı denetimi eklendi. Acik: depo kurulusa tasinirsa merge queue yeniden dene. <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 14 (PR web onizleme artifact), 15 (merge_group tetikleyici hazir; kuyruk ayari kurucuda). Acik: merge queue acilacaksa Settings > Rules > main. <!-- alan: ci-cd -->
@@ -164,5 +165,4 @@ Kurallar:
 - 29.12.2026: CI is listesi 16 (surum notu uyarisi), 17 (runner dakikasi ozeti), 9 (Linux paketi kritik yolda degil). Siradaki 7 (trend), 12 (haftalik beta), 13 (geri alma kilavuzu), 14 (PR onizleme), 15 (merge queue). <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 3: yayin sonrasi kurulum duman testi (kurulum-duman). Acik: sonraki surum kosusunda isin yesil dogrulanmasi (NSIS /D= yolu). Siradaki 9, 7, 12, 13, 14, 15, 16, 17. <!-- alan: ci-cd -->
 - 29.12.2026: Gece macOS testinde debug.test.cjs realpath farki (test duzeltildi). Acik: gece koşusu yeşil mi (02:41 UTC) izle. <!-- alan: ci-cd -->
-- 29.12.2026: CI is listesi 5 (Windows paket olculdu, degisiklik yok), 11 (zaten vardi), 8 (haftalik test agirligi PR'i). Acik: ilk pazar kosusunu izle (test-weights.yml), gece Windows+macOS testi sonucu. Siradaki 3, 9, 7, 12, 13, 14, 15, 16, 17. <!-- alan: ci-cd -->
 <!-- durum:end -->

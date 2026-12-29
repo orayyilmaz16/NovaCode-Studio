@@ -1,0 +1,13 @@
+# zizmor (GitHub Actions güvenlik taraması) yapılandırması. Yalnız GÖZDEN GEÇİRİLİP bilinçli kabul edilen bulgular burada susturulur;
+# her biri gerekçesiyle. Yeni bulgu = düzelt, sustur değil. Kural: docs/brain/actions/ci-cd.md (CI/CD yol haritası E2)
+rules:
+  dangerous-triggers:
+    ignore:
+      # workflow_run: yalnız iş akışı olay verisini okur ve issue yazar; PR kodunu ÇIKIŞ YAPMAZ (checkout yok), güvenilmeyen girdi çalıştırılmaz.
+      - ci-failure-issue.yml
+      # workflow_run: yalnız bizim "Otomatik sürüm hazırlığı" iş akışının bitişini dinler (main/zamanlanmış), main'den çıkış yapar, etiketi atar.
+      - release-finalize.yml
+  overprovisioned-secrets:
+    ignore:
+      # Dağıtım hedefi öneki (matrix) ile secret adı üretilir; yalnız o dağıtım işinde ve hedef başına ayrı secret kümesi: tüm secrets bağlamı alınmıyor.
+      - docker.yml
