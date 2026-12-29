@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261229-154153-ci-liste-3-9815|29.12.2026 · ci-liste-3]] → [[ci-cd]]
 - [[20261229-153542-ci-liste-2-mac-duzelt-d46e|29.12.2026 · ci-liste-2-mac-duzelt]] → [[ci-cd]]
 - [[20261229-153016-ci-liste-5-8-11-af1d|29.12.2026 · ci-liste-5-8-11]] → [[ci-cd]]
 - [[20261229-152040-ci-liste-2-d905|29.12.2026 · ci-liste-2]] → [[ci-cd]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261228-192926-kurulum-suresi-olcum-fd48|28.12.2026 · kurulum-suresi-olcum]] → [[updates]]
 - [[20261228-175953-beta-yeni-surum-yok-3d3f|28.12.2026 · beta-yeni-surum-yok]] → [[updates]]
 - [[20261228-174205-beta-betik-duzeltme-a80e|28.12.2026 · beta-betik-duzeltme]] → [[versioning]]
-- [[20261228-173358-beta-otomasyon-e859|28.12.2026 · beta-otomasyon]] → [[versioning]]
 - [[20261228-172407-surumler-kanala-gore-fc51|28.12.2026 · surumler-kanala-gore]] → [[updates]]
 - [[20261228-161526-kurulum-boyutu-51a8|28.12.2026 · kurulum-boyutu]] → [[updates]]
 - [[20261228-152128-beta-yalniz-beta-c15f|28.12.2026 · beta-yalniz-beta]] → [[updates]]
