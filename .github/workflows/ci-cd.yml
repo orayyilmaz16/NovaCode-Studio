@@ -317,7 +317,9 @@ jobs:
       matrix:
         include:
           - { label: Windows, os: windows-latest, flag: --win, artifact: windows, cache1: '~\AppData\Local\electron\Cache', cache2: '~\AppData\Local\electron-builder\Cache' }
-          - { label: macOS, os: macos-latest, flag: --mac, artifact: macos, cache1: '~/Library/Caches/electron', cache2: '~/Library/Caches/electron-builder' }
+          # macOS iki mimari ayrı işte derlenir (süre ≈ yarıya iner); latest-mac.yml parçaları release-desktop işinde birleştirilir (scripts/merge-update-yml.mjs)
+          - { label: macOS x64, os: macos-latest, flag: --mac --x64, artifact: macos-x64, macarch: x64, cache1: '~/Library/Caches/electron', cache2: '~/Library/Caches/electron-builder' }
+          - { label: macOS arm64, os: macos-latest, flag: --mac --arm64, artifact: macos-arm64, macarch: arm64, cache1: '~/Library/Caches/electron', cache2: '~/Library/Caches/electron-builder' }
           - { label: Linux, os: ubuntu-latest, flag: --linux, artifact: linux, cache1: '~/.cache/electron', cache2: '~/.cache/electron-builder' }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
@@ -383,6 +385,11 @@ jobs:
           elif [ -n "$num" ]; then
             gh issue close "$num" --comment "Açılış süresi tavan içinde (${RELEASE_REF}): ${run_url}"
           fi
+      # Her macOS işi yalnız kendi mimarisini listeler; yayın dosyası olarak değil parça olarak yüklenir (adı latest*/beta* ile eşleşmez)
+      - name: macOS güncelleme dosyası parçası
+        if: matrix.macarch
+        shell: bash
+        run: mv release/latest-mac.yml "release/mac-update-${{ matrix.macarch }}.ymlpart"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: NovaCode-Studio-${{ matrix.artifact }}
@@ -395,6 +402,7 @@ jobs:
             release/*.blockmap
             release/latest*.yml
             release/beta*.yml
+            release/*.ymlpart
           if-no-files-found: error
           retention-days: 14
           # exe/dmg/zip/AppImage/deb zaten sıkışık: tekrar sıkıştırmak yalnız süre harcar
@@ -422,6 +430,11 @@ jobs:
           pattern: NovaCode-Studio-*
           path: release
           merge-multiple: true
+      # İki macOS parçası tek latest-mac.yml olur (electron-updater iki mimariyi tek dosyada bekler); parça eksikse sürüm durur, yarım yml yayımlanmaz
+      - name: macOS güncelleme dosyasını birleştir
+        run: |
+          node scripts/merge-update-yml.mjs release/mac-update-x64.ymlpart release/mac-update-arm64.ymlpart --out release/latest-mac.yml
+          rm -f release/*.ymlpart
       # SBOM (CycloneDX, yalnız üretim bağımlılıkları; package-lock.json'dan, ağ yok). Sürümü ASLA engellemez: adım düşerse Release SBOM'suz çıkar.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         continue-on-error: true
