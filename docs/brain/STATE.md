@@ -728,12 +728,14 @@
 | `scripts/boot-check.cjs` | 95 |
 | `scripts/brain.mjs` | 368 |
 | `scripts/changelog-add.mjs` | 24 |
+| `scripts/changelog-gate.mjs` | 35 |
 | `scripts/changelog-lib.mjs` | 75 |
 | `scripts/check-bundle.mjs` | 39 |
 | `scripts/check-hygiene.mjs` | 75 |
 | `scripts/check-links.mjs` | 123 |
 | `scripts/check-version.mjs` | 88 |
-| `scripts/ci-timing.mjs` | 58 |
+| `scripts/ci-timing.mjs` | 75 |
+| `scripts/ci-trend.mjs` | 46 |
 | `scripts/dep-changelog.mjs` | 52 |
 | `scripts/dep-review.mjs` | 56 |
 | `scripts/dep-update.mjs` | 336 |
@@ -842,6 +844,7 @@
 | `scripts/tests/canvas.test.cjs` | 104 |
 | `scripts/tests/cast-player.test.cjs` | 42 |
 | `scripts/tests/changelog-fragments.test.cjs` | 83 |
+| `scripts/tests/changelog-gate.test.cjs` | 15 |
 | `scripts/tests/chat-bookmarks.test.cjs` | 35 |
 | `scripts/tests/chat-branch.test.cjs` | 39 |
 | `scripts/tests/chat-dal.test.cjs` | 34 |
@@ -853,7 +856,8 @@
 | `scripts/tests/check-links.test.cjs` | 100 |
 | `scripts/tests/checkpoints-persist.test.cjs` | 40 |
 | `scripts/tests/checkpoints.test.cjs` | 62 |
-| `scripts/tests/ci-timing.test.cjs` | 38 |
+| `scripts/tests/ci-timing.test.cjs` | 49 |
+| `scripts/tests/ci-trend.test.cjs` | 19 |
 | `scripts/tests/cmd-effects.test.cjs` | 49 |
 | `scripts/tests/code-ask.test.cjs` | 48 |
 | `scripts/tests/code-review.test.cjs` | 69 |

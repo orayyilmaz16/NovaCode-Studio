@@ -51,6 +51,11 @@ jobs:
       - name: Ignore ve sır hijyeni
         run: node scripts/check-hygiene.mjs
 
+      # Bilgi (uyarı): kullanıcıya görünen kod değişti ama sürüm notu parçası yok. Hiçbir şeyi engellemez (scripts/changelog-gate.mjs).
+      - name: Sürüm notu denetimi (PR, bilgi)
+        if: github.event_name == 'pull_request'
+        run: node scripts/changelog-gate.mjs --base "origin/${{ github.base_ref }}"
+
       - name: Tip kontrolü
         run: npx tsc --noEmit
 

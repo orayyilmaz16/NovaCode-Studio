@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261229-154849-ci-liste-16-17-9-2cae|29.12.2026 · ci-liste-16-17-9]] → [[ci-cd]]
 - [[20261229-154153-ci-liste-3-9815|29.12.2026 · ci-liste-3]] → [[ci-cd]]
 - [[20261229-153542-ci-liste-2-mac-duzelt-d46e|29.12.2026 · ci-liste-2-mac-duzelt]] → [[ci-cd]]
 - [[20261229-153016-ci-liste-5-8-11-af1d|29.12.2026 · ci-liste-5-8-11]] → [[ci-cd]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261226-192636-is-yuku-7-dilim-82-10f1|26.12.2026 · is-yuku-7-dilim-82]] → [[collab-invite]]
 - [[20261226-190824-is-yuku-7-dilim-81-e5b5|26.12.2026 · is-yuku-7-dilim-81]] → [[debugging]]
 - [[20261226-185455-is-yuku-7-dilim-80-4cc1|26.12.2026 · is-yuku-7-dilim-80]] → [[search-palette]]
-- [[20261226-184419-is-yuku-7-dilim-79-e258|26.12.2026 · is-yuku-7-dilim-79]] → [[devcontainer]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

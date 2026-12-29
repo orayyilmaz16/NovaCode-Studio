@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 29.12.2026: CI is listesi 16 (surum notu uyarisi), 17 (runner dakikasi ozeti), 9 (Linux paketi kritik yolda degil). Siradaki 7 (trend), 12 (haftalik beta), 13 (geri alma kilavuzu), 14 (PR onizleme), 15 (merge queue). <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 3: yayin sonrasi kurulum duman testi (kurulum-duman). Acik: sonraki surum kosusunda isin yesil dogrulanmasi (NSIS /D= yolu). Siradaki 9, 7, 12, 13, 14, 15, 16, 17. <!-- alan: ci-cd -->
 - 29.12.2026: Gece macOS testinde debug.test.cjs realpath farki (test duzeltildi). Acik: gece koşusu yeşil mi (02:41 UTC) izle. <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 5 (Windows paket olculdu, degisiklik yok), 11 (zaten vardi), 8 (haftalik test agirligi PR'i). Acik: ilk pazar kosusunu izle (test-weights.yml), gece Windows+macOS testi sonucu. Siradaki 3, 9, 7, 12, 13, 14, 15, 16, 17. <!-- alan: ci-cd -->
@@ -164,5 +165,4 @@ Kurallar:
 - 29.12.2026: CI is listesi 1: Release zorunlu dosya kapisi (eksik dosya issue acar). Siradaki: 4 (kararsiz test ozeti), 6 (sure butcesi), 2 (Windows testleri), 5, 11, 3, 8... <!-- alan: ci-cd -->
 - 29.12.2026: v1.44.6 Release'inde mac x64 dmg eksikti (--mac dmg tek mimari); --x64 --arm64 eklendi. Acik: v1.44.7 Release'inde 2 dmg + latest-mac.yml dogrula. <!-- alan: ci-cd -->
 - 29.12.2026: macOS zip imza yokken uretilmez (CSC_LINK varsa geri gelir). Acik: ilk surum kosusunda macOS Paket suresini (onceki 173 sn) olc; imza karari gelince zip'in geri geldigini dogrula. <!-- alan: ci-cd -->
-- 29.12.2026: macOS mimari bolme kazanc vermedi (120 sn/arch, toplam 169 -> 173 sn); geri alindi. v1.44.5 CI yesil, toplam 398 sn. Acik: macOS electron-builder adiminda dmg/zip suresi olculmeli (yalniz zip ya da dmg hizlandirma, urun karari). <!-- alan: ci-cd -->
 <!-- durum:end -->

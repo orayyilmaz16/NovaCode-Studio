@@ -29,6 +29,22 @@ export function budgetNote(wall, budget) {
   if (!budget || wall <= budget) return "";
   return `PR süre bütçesi aşıldı: ${fmt(wall)} (bütçe ${fmt(budget)}). Yavaşlayan işi tablodan bul; bilinçli değilse düzelt, bilinçliyse bütçeyi (ci-cd.yml) güncelle.`;
 }
+/**
+ * Runner dakikası (işletim sistemine göre): GitHub her işi YUKARI yuvarlanmış dakika sayar. Dakikalar açık kaynak (herkese açık) depoda ücretsizdir;
+ * depo özel olursa çarpanlar geçerli olur (Linux ×1, Windows ×2, macOS ×10): `weighted` o durumdaki fatura dakikasıdır. Saf, testli.
+ */
+export function minutesByOs(jobs) {
+  const acc = { Linux: 0, Windows: 0, macOS: 0 };
+  for (const j of jobs || []) {
+    const sec = secs(j.started_at, j.completed_at);
+    if (!sec) continue;
+    const l = (j.labels || []).join(" ").toLowerCase();
+    const os = l.includes("windows") ? "Windows" : l.includes("macos") ? "macOS" : "Linux";
+    acc[os] += Math.ceil(sec / 60);
+  }
+  return { ...acc, weighted: acc.Linux + acc.Windows * 2 + acc.macOS * 10 };
+}
+export const minutesMd = (m) => `\nRunner dakikası (işi yukarı yuvarlar): Linux ${m.Linux}, Windows ${m.Windows}, macOS ${m.macOS}. Özel depoda çarpanlı fatura ≈ ${m.weighted} dk (açık kaynakta ücretsiz).\n`;
 const fmt = (s) => (s >= 60 ? `${Math.floor(s / 60)} dk ${String(s % 60).padStart(2, "0")} sn` : `${s} sn`);
 export function toMarkdown(rows, min = 15) {
   const out = ["### CI süre özeti", "", `Adımlar yalnız ${min} sn ve üstü gösterilir.`, ""];
@@ -50,6 +66,7 @@ function main(argv) {
   let md = toMarkdown(summarize(jobs, min), min);
   const budget = Number(opt("--budget", 0)) || 0;
   const wall = wallSeconds(jobs);
+  md += minutesMd(minutesByOs(jobs));
   md += `\nToplam süre (ilk işin başından son işin sonuna): ${fmt(wall)}\n`;
   const note = budgetNote(wall, budget);
   if (note) { md += `\n> ⚠ ${note}\n`; console.error(`::warning title=CI süre bütçesi::${note}`); }
