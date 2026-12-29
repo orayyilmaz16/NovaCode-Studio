@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 29.12.2026: Gece macOS testinde debug.test.cjs realpath farki (test duzeltildi). Acik: gece koşusu yeşil mi (02:41 UTC) izle. <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 5 (Windows paket olculdu, degisiklik yok), 11 (zaten vardi), 8 (haftalik test agirligi PR'i). Acik: ilk pazar kosusunu izle (test-weights.yml), gece Windows+macOS testi sonucu. Siradaki 3, 9, 7, 12, 13, 14, 15, 16, 17. <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 2: gece Windows+macOS testleri (windows-tests.yml). Acik: ilk gece koşusunu (workflow_dispatch ile hemen) izle, cikan platform farklarini duzelt. Siradaki 5, 11, 3, 8, 9, 7, 12, 13, 14, 15, 16, 17. <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 6: PR sure butcesi uyarisi (240 sn). Siradaki 2 (Windows testleri), 5, 11, 3, 8, 9, 7, 12, 13, 14, 15, 16, 17. <!-- alan: ci-cd -->
@@ -164,5 +165,4 @@ Kurallar:
 - 29.12.2026: macOS zip imza yokken uretilmez (CSC_LINK varsa geri gelir). Acik: ilk surum kosusunda macOS Paket suresini (onceki 173 sn) olc; imza karari gelince zip'in geri geldigini dogrula. <!-- alan: ci-cd -->
 - 29.12.2026: macOS mimari bolme kazanc vermedi (120 sn/arch, toplam 169 -> 173 sn); geri alindi. v1.44.5 CI yesil, toplam 398 sn. Acik: macOS electron-builder adiminda dmg/zip suresi olculmeli (yalniz zip ya da dmg hizlandirma, urun karari). <!-- alan: ci-cd -->
 - 29.12.2026: macOS paketi x64/arm64 ayrı işlere bölündü, latest-mac.yml release-desktop'ta birleştirilir (merge-update-yml.mjs). Açık: ilk betada latest-mac.yml'in 4 dosyayı listelediğini doğrula; sorunda eski tek macOS girdisine dön. <!-- alan: ci-cd -->
-- 29.12.2026: Test parçaları ağırlıkla dengelendi (211/212/212), cizim/bellek işleri belge PR'ında atlanır, iş akışı tetikleyicileri incelendi (değişiklik yok). Açık: macOS mimari bölme (latest-mac.yml birleştirme) ve Release adımı süresi. <!-- alan: ci-cd -->
 <!-- durum:end -->
