@@ -6,6 +6,18 @@
 
 ### en
 
+## 1.44.3 - 29.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Güncelleme penceresi:** Beta kanalındayken yeni beta sürümü yoksa pencere artık "Beta kanalındasın: yeni beta sürümü yok" yazıyor (8 dil).
+- **Daha akıcı arayüz:** karşılama ekranı her işlemde gereksiz yere yeniden çiziliyordu, artık çizilmiyor; kenar çubuğu açma, panel boyutlandırma ve sürüklemede arayüz yaklaşık yarı yarıya az çizim yapıyor.
+
+### English
+#### Improvements
+- **Update window:** on the Beta channel with no newer beta, the window now says "You are on the Beta channel: no newer beta version" (8 languages).
+- **Smoother UI:** the welcome screen is no longer redrawn on every action; opening the sidebar, resizing and dragging panels now do about half the rendering work.
+
 ## 1.44.2 - 28.12.2026
 <!-- level: patch -->
 ### Türkçe
