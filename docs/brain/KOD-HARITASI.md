@@ -6,17 +6,18 @@ type: harita
 
 > `scripts/vault.mjs` üretir (aksiyon ön yazısındaki `watches` ve `enforcedBy`'dan); **elle düzenleme**. Bir kod dosyasını ya da klasörü değiştirince hangi aksiyon notunu (ve hangi testi) gözden geçireceğini söyler. Bağlam: [[MAP]].
 
-622 izlenen yol, 46 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
+625 izlenen yol, 46 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
 
 | Kod yolu | Aksiyon | Denetleyen test |
 |---|---|---|
 | `.claude/settings.json` | [[doc-sync]] | `docsync.test.cjs`, `open-items.test.cjs`, `error-loop.test.cjs` |
 | `.githooks/pre-push` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
+| `.github/labeler.yml` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs`, `ci-report.test.cjs` |
 | `.github/pull_request_template.md` | [[qa-agile]] | `autopilot.test.cjs`, `repo-meta.test.cjs` |
-| `.github/workflows/` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs` |
+| `.github/workflows/` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs`, `ci-report.test.cjs` |
 | `.github/workflows/link-check.yml` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
 | `.github/workflows/wiki-sync.yml` | [[wiki]] | `wiki.test.cjs`, `obsidian.test.cjs` |
-| `.github/zizmor.yml` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs` |
+| `.github/zizmor.yml` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs`, `ci-report.test.cjs` |
 | `.obsidian/` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
 | `docs/brain/AKIS.canvas` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
 | `docs/brain/GUVEN.canvas` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
@@ -100,11 +101,13 @@ type: harita
 | `scripts/autopilot-lib.mjs` | [[qa-agile]] | `autopilot.test.cjs`, `repo-meta.test.cjs` |
 | `scripts/beta-release.mjs` | [[versioning]] | `release-draft.test.cjs`, `release.test.cjs`, `changelog-fragments.test.cjs`, `release-beta.test.cjs`, `update-channel.test.cjs` |
 | `scripts/brain.mjs` | [[brain-maintenance]] | `topdocs.test.cjs`, `electron-layout.test.cjs` |
-| `scripts/changelog-gate.mjs` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs` |
+| `scripts/changelog-gate.mjs` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs`, `ci-report.test.cjs` |
 | `scripts/check-bundle.mjs` | [[performance]] | `memory-soak.test.cjs`, `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs` |
 | `scripts/check-links.mjs` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
-| `scripts/ci-timing.mjs` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs` |
-| `scripts/ci-trend.mjs` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs` |
+| `scripts/ci-lint.mjs` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs`, `ci-report.test.cjs` |
+| `scripts/ci-report.mjs` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs`, `ci-report.test.cjs` |
+| `scripts/ci-timing.mjs` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs`, `ci-report.test.cjs` |
+| `scripts/ci-trend.mjs` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs`, `ci-report.test.cjs` |
 | `scripts/doc-secrets.mjs` | [[security-kvkk]] | `workspace-roots.test.cjs`, `ext-sandbox.test.cjs`, `ext-sandbox-host.test.cjs`, `data-flow-summary.test.cjs`, `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs`, `ipc-input-report.test.cjs` |
 | `scripts/doc-sync.mjs` | [[doc-sync]] | `docsync.test.cjs`, `open-items.test.cjs`, `error-loop.test.cjs` |
 | `scripts/draft-notes.mjs` | [[doc-sync]] | `docsync.test.cjs`, `open-items.test.cjs`, `error-loop.test.cjs` |
@@ -114,7 +117,7 @@ type: harita
 | `scripts/fake-ssh-server.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
 | `scripts/lib/a11y-rules.cjs` | [[qa-automation]] | `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs` |
 | `scripts/memory-soak.mjs` | [[performance]] | `memory-soak.test.cjs`, `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs` |
-| `scripts/merge-weights.mjs` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs` |
+| `scripts/merge-weights.mjs` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs`, `ci-report.test.cjs` |
 | `scripts/not-dogrula.mjs` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
 | `scripts/nova-ext.mjs` | [[extensions]] | `ext-agent-tools.test.cjs`, `ext-health-summary.test.cjs`, `ext-search-modes.test.cjs`, `extensions.test.cjs`, `ext-sandbox.test.cjs`, `ext-sandbox-host.test.cjs`, `ext-signature.test.cjs`, `ext-api-tuning.test.cjs` |
 | `scripts/obsidian-live.mjs` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
@@ -126,12 +129,12 @@ type: harita
 | `scripts/release.mjs` | [[release]] · [[versioning]] | `release.test.cjs`, `release-beta.test.cjs`, `release-draft.test.cjs`, `changelog-fragments.test.cjs`, `update-channel.test.cjs` |
 | `scripts/render-bench.mjs` | [[performance]] | `memory-soak.test.cjs`, `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs` |
 | `scripts/run-tests.mjs` | [[testing]] | `coverage-gaps.test.cjs`, `test-fix.test.cjs`, `run-tests.test.cjs`, `testrun.test.cjs`, `testparse.test.cjs`, `boot-check.test.cjs` |
-| `scripts/size-baseline.json` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs` |
-| `scripts/size-report.mjs` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs` |
+| `scripts/size-baseline.json` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs`, `ci-report.test.cjs` |
+| `scripts/size-report.mjs` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs`, `ci-report.test.cjs` |
 | `scripts/ssh-live.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
 | `scripts/ssh-testserver.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
 | `scripts/sync-main.mjs` | [[merge-conflicts]] | `sync-main.test.cjs` |
-| `scripts/test-weights.json` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs` |
+| `scripts/test-weights.json` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs`, `ci-report.test.cjs` |
 | `scripts/triage.mjs` | [[qa-automation]] | `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs` |
 | `scripts/vault-hook.mjs` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
 | `scripts/vault-lib.mjs` | [[brain-maintenance]] · [[obsidian]] | `topdocs.test.cjs`, `electron-layout.test.cjs`, `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
@@ -700,6 +703,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `check-links.test.cjs` | [[obsidian]] |
 | `checkpoints-persist.test.cjs` | [[agent-board]] |
 | `checkpoints.test.cjs` | [[agent-board]] |
+| `ci-report.test.cjs` | [[ci-cd]] |
 | `ci-timing.test.cjs` | [[ci-cd]] |
 | `ci-trend.test.cjs` | [[ci-cd]] |
 | `cmd-effects.test.cjs` | [[agent-board]] |

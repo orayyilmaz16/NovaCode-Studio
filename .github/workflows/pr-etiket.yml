@@ -1,0 +1,24 @@
+name: PR etiketleme
+
+# Değişen dosya yoluna göre PR'a etiket ekler (.github/labeler.yml). Yalnız bilgi/triyaj; hiçbir kontrolü etkilemez.
+# pull_request (pull_request_target DEĞİL): PR kodu çalıştırılmaz, token salt okunur dallarda kısıtlıdır; depo tek sahiplidir, fork etiketi gerekmiyor.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  etiketle:
+    name: Yola göre etiket
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write # PR'a etiket yazar
+    steps:
+      - uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13 # v7.0.0
+        with:
+          sync-labels: true
