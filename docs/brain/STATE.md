@@ -189,7 +189,7 @@
 ### Arayüz kabuğu
 | Dosya | Satır |
 |---|---|
-| `src/App.tsx` | 1196 |
+| `src/App.tsx` | 1198 |
 | `src/main.tsx` | 46 |
 | `src/types.ts` | 1146 |
 
@@ -215,7 +215,7 @@
 | `src/components/AiCommitButton.tsx` | 54 |
 | `src/components/AiExplain.tsx` | 75 |
 | `src/components/AppDialogs.tsx` | 114 |
-| `src/components/AppEditorColumn.tsx` | 204 |
+| `src/components/AppEditorColumn.tsx` | 203 |
 | `src/components/AppFloatingPanels.tsx` | 152 |
 | `src/components/AppHeader.tsx` | 175 |
 | `src/components/AppOverlays.tsx` | 247 |

@@ -4,7 +4,6 @@ import type { GithubAuthStatus } from '../types';
 import type { RefObject } from 'react';
 import type { SetStateAction } from 'react';
 import { LazyPanel } from './ErrorBoundary';
-import { forgetRecentFolder } from '../services/recentFolders';
 import { EditorArea } from './EditorArea';
 import { ResizeHandle, clamp } from './ResizeHandle';
 import { t } from '../i18n/uiText';
@@ -26,7 +25,7 @@ export interface AppEditorColumnProps {
   eLpTerminal: () => void;
   eLpRecent: (p: string) => void;
   recentFolders: { path: string; name: string; }[];
-  loadRecent: (force?: boolean) => void;
+  eLpForget: (p: string | null) => void;
   currentRootPath: string | null;
   eLpHabit: (a: "search" | "git" | "extensions" | "debug" | "mcp" | "openFolder" | "newFile" | "quickOpen" | "palette" | "ai" | "terminal" | "settings" | "remote" | "run" | "save") => void;
   auth: GithubAuthStatus;
@@ -79,7 +78,7 @@ export interface AppEditorColumnProps {
 }
 
 /** App.tsx'ten ayrıldı (davranış aynı): sunumsal blok; durum App'te kalır. */
-export function AppEditorColumn({ showLanding, eLpNewFile, eLpOpenFiles, eOpenFolderDialog, eLpRemote, eLpGit, eLpAI, eLpTerminal, eLpRecent, recentFolders, loadRecent, currentRootPath, eLpHabit, auth, welcomeOnStartup, eLpStartup, groupsRef, stackCol, centeredLayout, split, splitRatio, openFiles, eFocusGroup, eDropTab, eSplitRight, eOpenPath, groupFiles, activeFileId, eSelectA, eCloseA, eNewFile, eOpenFolder, eOpenFiles, projectName, eChangeContent, eDirty, eInitial, eReload, eKeep, eSave, eRun, previewable, showRightPanel, eTogglePreview, collabCfg, resizeGroups, eCloseSplit, eSelectB, eCloseB, showBottomTerminal, setTerminalMaximized, setTerminalHeight, terminalMaximized, terminalHeight, logs, eClearLogs, gitStatus, terminalShowBranch, eToggleTermMax, eCloseTerm }: AppEditorColumnProps) {
+export function AppEditorColumn({ showLanding, eLpNewFile, eLpOpenFiles, eOpenFolderDialog, eLpRemote, eLpGit, eLpAI, eLpTerminal, eLpRecent, recentFolders, eLpForget, currentRootPath, eLpHabit, auth, welcomeOnStartup, eLpStartup, groupsRef, stackCol, centeredLayout, split, splitRatio, openFiles, eFocusGroup, eDropTab, eSplitRight, eOpenPath, groupFiles, activeFileId, eSelectA, eCloseA, eNewFile, eOpenFolder, eOpenFiles, projectName, eChangeContent, eDirty, eInitial, eReload, eKeep, eSave, eRun, previewable, showRightPanel, eTogglePreview, collabCfg, resizeGroups, eCloseSplit, eSelectB, eCloseB, showBottomTerminal, setTerminalMaximized, setTerminalHeight, terminalMaximized, terminalHeight, logs, eClearLogs, gitStatus, terminalShowBranch, eToggleTermMax, eCloseTerm }: AppEditorColumnProps) {
   return (
     <>
         <div className="flex flex-col flex-1 h-full min-w-0 rounded-[var(--frame-r)] float-card border border-nv-border bg-nv-editor overflow-hidden">
@@ -92,7 +91,7 @@ export function AppEditorColumn({ showLanding, eLpNewFile, eLpOpenFiles, eOpenFo
             onOpenRemote={eLpRemote}
             onOpenGit={eLpGit}
             onOpenAI={eLpAI}
-            onOpenTerminal={eLpTerminal} onOpenRecent={eLpRecent} recentFolders={recentFolders} onForgetRecent={(p) => void forgetRecentFolder(p).then(() => loadRecent(true))}
+            onOpenTerminal={eLpTerminal} onOpenRecent={eLpRecent} recentFolders={recentFolders} onForgetRecent={eLpForget}
             hasFolder={!!currentRootPath}
             onSmartAction={eLpHabit}
             githubLogin={auth.connected ? auth.profile?.login : null}

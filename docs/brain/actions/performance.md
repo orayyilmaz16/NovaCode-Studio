@@ -81,6 +81,7 @@ Sözlüklerde yalnız tr kalır, diğer 7 dil dil başına tembel parça olur (a
 - **Denetleyen testler:** `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs`
 - **İzlediği kod:** `scripts/perf-report.cjs`, `src/style.css`, `scripts/vite-i18n-split.mjs`, `src/services/appHelpers.ts`, `src/services/usePanelState.ts`, `electron/app/perf.cjs`, `scripts/render-bench.mjs`, `scripts/check-bundle.mjs`, `src/services/usePanelSizes.ts`, `src/services/useShellListeners.ts`, `src/services/usePanelActions.ts`, `src/services/useSaveFile.ts`, `src/services/shortcutHandler.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[i18n]] (kod ×1, test ×1) · [[motion]] (kod ×1) · [[docs/brain/actions/shortcuts|shortcuts]] (kod ×1) · [[ui-design]] (kod ×1)
+- **Açık işler:** [[20261229-071720-render-gerileme-886b|29.12.2026 · render-gerileme]]: perf:render CI'da continue-on-error, aşım sessiz geçiyor; ileride bilgilendirme olarak PR…
 - **İlgili kararlar (tahmini):** [[karar-2026-12#24.12.2026 — Eklenti API ikinci tur bellek eşiği ayarı, "yavaş" yok-say, şablon (nova-ext init), workspace.search (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Eklenti API ikinci tur: bellek eşiği ayarı…]] · [[karar-2026-12#20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar|20.12.2026 — Kod tuvali, kapsam kapısı, rehber notlar]] · [[karar-2026-12#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]] · [[karar-2026-12#16.12.2026 — Otonom sistem sıkılaştırma açık yamalama, PR güvenlik kapıları, taze dal, açık iş doğrulama, CI açılış ölçümü, hızlı test, bildirim zinciri|16.12.2026 — Otonom sistem sıkılaştırma: açık yamalama,…]] · [[karar-2026-12#16.12.2026 — semver açığı (CI kırığı) overrides ile; OSV/Semgrep blokajı açıldı; oturum geri yükleme testi|16.12.2026 — semver açığı (CI kırığı) overrides ile; OS…]]
 - **Son sürümler (tahmini):** [[v1.37.1]] · [[v1.30.2]] · [[v1.27.2]]
 - **Harita:** [[MAP]]
@@ -95,3 +96,9 @@ Sözlüklerde yalnız tr kalır, diğer 7 dil dil başına tembel parça olur (a
 
 ## 18.12–19.12.2026 ölçümleri
 Komut paleti `memo` denemesi (ölçümle geri alındı), Monaco dil paketi ayıklama (yapılmaz) ve yüklü makinede ölçüm tekrarı: ayrıntı ve sayılar [[performance-olcumler]] içinde. Ders: ölçmeden `memo` ekleme; render ölçümü çizim SAYAR, makine yükünden bağımsızdır.
+
+## Çizim sayısı gerilemesi bulundu ve giderildi (29.12.2026)
+- `perf:render` aşımı CI'da `continue-on-error` olduğu için 6 gün fark edilmedi: kenar çubuğu çizimi 815 → 1805 (≈2,2 kat). Aynı makinede 18.12.2026 commit'i 815 verdi (taban doğru), `git bisect` ilk bozuk commit'i #636 (23.12.2026) buldu.
+- Neden: `LandingPage` zaten `React.memo` idi ama `AppEditorColumn` ona her çizimde yeni satır içi `onForgetRecent` veriyordu; #636 ile karşılama ekranına Başlarken listesi/ipuçları eklenince ağırlaştı. Çözüm: `App.tsx` içinde `useEvent` ile kararlı `eLpForget`.
+- Sonuç: sidebar 1805 → 965, resize 1810 → 970, drag 1086 → 582. Palet tabanı yeniden yazıldı (komut sayısı arttı; 9 → 13 commit, 1678 çizim). Kural: `memo`'lu bileşene satır içi fonksiyon/nesne verme, kararlı geri çağrı (`useEvent`) kullan.
+- Denenip bırakılan: palet satırlarını `memo` yapmak (bench'te yazarak filtreleme var, satırlar gerçekten değişiyor; kazanç ölçülmedi).
