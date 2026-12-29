@@ -2,7 +2,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 (async () => {
-  const { summarize, toMarkdown, secs, wallSeconds, budgetNote } = await import("../ci-timing.mjs");
+  const { summarize, toMarkdown, secs, wallSeconds, budgetNote, minutesByOs, minutesMd } = await import("../ci-timing.mjs");
   test("secs: iki zaman damgası arası saniye, eksikse 0", () => {
     assert.equal(secs("2026-12-29T10:00:00Z", "2026-12-29T10:01:30Z"), 90);
     assert.equal(secs(null, "2026-12-29T10:01:30Z"), 0);
@@ -34,5 +34,16 @@ const test = require("node:test");
     assert.equal(budgetNote(150, 180), "");
     assert.equal(budgetNote(150, 0), "");
     assert.match(budgetNote(190, 180), /bütçesi aşıldı: 3 dk 10 sn \(bütçe 3 dk 00 sn\)/);
+  });
+  test("minutesByOs: işi yukarı yuvarlar, işletim sistemine göre toplar, çarpanlı özet", () => {
+    const j = (labels, a, b) => ({ labels, started_at: a, completed_at: b });
+    const m = minutesByOs([
+      j(["ubuntu-latest"], "2026-12-29T10:00:00Z", "2026-12-29T10:01:01Z"),
+      j(["windows-latest"], "2026-12-29T10:00:00Z", "2026-12-29T10:02:00Z"),
+      j(["macos-latest"], "2026-12-29T10:00:00Z", "2026-12-29T10:00:10Z"),
+      j(["ubuntu-latest"], null, null),
+    ]);
+    assert.deepEqual(m, { Linux: 2, Windows: 2, macOS: 1, weighted: 2 + 4 + 10 });
+    assert.match(minutesMd(m), /Linux 2, Windows 2, macOS 1.*≈ 16 dk/);
   });
 })();
