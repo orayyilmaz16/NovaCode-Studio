@@ -1527,6 +1527,7 @@
 | [[settings-bicimlendirme]] | `docs/brain/details/settings-bicimlendirme.md` | Prettier biçimlendirme, gelişmiş ayar araması, kategori içi bölmeler ve seçici erişim ayrıntıları |
 | [[settings-tema]] | `docs/brain/details/settings-tema.md` | Renk temaları (palet ekleme), yazı tipleri, tema/görünüm ayarı ayrıntıları |
 | [[sonraki-duzenleme]] | `docs/brain/details/sonraki-duzenleme.md` | Sonraki düzenleme tahmini (G32): satır içi net değişiklikten örüntü, aday bulma, Tab/Esc akışı, kalite eşikleri, gizlilik |
+| [[surum-geri-alma]] | `docs/brain/details/surum-geri-alma.md` | Kötü çıkan sürümde geri alma kılavuzu: neyi güvenle yapabilirsin, neyi onay istiyor, ileriye düzeltme (29.12.2026) |
 | [[terminal-bolme-cikti-konum]] | `docs/brain/details/terminal-bolme-cikti-konum.md` | Terminalde yan yana bölme, satır araması, çıktıyı dosyaya kaydetme, komut çıktısı ve hücre bazlı konumlar (terminal notundan taşındı) |
 | [[terminal-kabuk-entegrasyonu]] | `docs/brain/details/terminal-kabuk-entegrasyonu.md` | Kabuk entegrasyonu (OSC 133), hatayı yapay zekâya sor, renkli HTML kopyası, bölme düzeni saklama, Alt+Ok, Enter sezgisi düzeltmeleri (24.12.2026) |
 | [[terminal-sekmeler-ve-gecmis]] | `docs/brain/details/terminal-sekmeler-ve-gecmis.md` | Alt panel sekmeleri, Test sekmesi, başlatma hatası, bağlantı noktaları, sekme çubuğu düzeni, Agent Window menüsü |

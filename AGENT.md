@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 29.12.2026: CI is listesi 13: surum geri alma kilavuzu (details/surum-geri-alma). Siradaki 14 (PR onizleme), 15 (merge queue). <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 12: haftalik otomatik beta (beta-haftalik.yml, carsamba). Acik: ilk gercek kosuyu izle (CI'da git kimligi, dal itme, dispatch). Siradaki 13 (geri alma kilavuzu), 14 (PR onizleme), 15 (merge queue). <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 7: haftalik CI sure trendi issue yorumu (ci-trend.yml). Acik: Testler 3/3 hala en yavas (CI'da 67 sn vs 45), haftalik agirlik isi CI olcumuyle duzeltecek. Siradaki 12, 13, 14, 15. <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 16 (surum notu uyarisi), 17 (runner dakikasi ozeti), 9 (Linux paketi kritik yolda degil). Siradaki 7 (trend), 12 (haftalik beta), 13 (geri alma kilavuzu), 14 (PR onizleme), 15 (merge queue). <!-- alan: ci-cd -->
@@ -164,5 +165,4 @@ Kurallar:
 - 29.12.2026: CI is listesi 2: gece Windows+macOS testleri (windows-tests.yml). Acik: ilk gece koşusunu (workflow_dispatch ile hemen) izle, cikan platform farklarini duzelt. Siradaki 5, 11, 3, 8, 9, 7, 12, 13, 14, 15, 16, 17. <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 6: PR sure butcesi uyarisi (240 sn). Siradaki 2 (Windows testleri), 5, 11, 3, 8, 9, 7, 12, 13, 14, 15, 16, 17. <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 4: kararsiz test ozeti + main'de issue. Siradaki 6 (sure butcesi uyarisi), 2 (Windows testleri), 5, 11, 3, 8, 9, 7, 12, 13, 14, 15, 16, 17. <!-- alan: ci-cd -->
-- 29.12.2026: CI is listesi 1: Release zorunlu dosya kapisi (eksik dosya issue acar). Siradaki: 4 (kararsiz test ozeti), 6 (sure butcesi), 2 (Windows testleri), 5, 11, 3, 8... <!-- alan: ci-cd -->
 <!-- durum:end -->
