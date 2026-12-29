@@ -5,7 +5,7 @@ Download from [Releases / Latest](https://github.com/orayyilmaz16/NovaCode-Studi
 | OS | File |
 |---|---|
 | Windows 10/11 (x64) | `NovaCode-Studio-Setup-<version>.exe` |
-| macOS (Intel and Apple Silicon) | `NovaCode-Studio-<version>-mac-x64.dmg` / `-mac-arm64.dmg` (and `.zip`) |
+| macOS (Intel and Apple Silicon) | `NovaCode-Studio-<version>-mac-x64.dmg` / `-mac-arm64.dmg` (`.zip` only in code-signed releases) |
 | Linux (x64) | `NovaCode-Studio-<version>-linux-x64.AppImage` or `.deb` |
 
 ## Signing warnings

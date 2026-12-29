@@ -17,7 +17,7 @@ Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/ora
 | İşletim sistemi | Dosya |
 |---|---|
 | Windows 10/11 (x64) | `NovaCode-Studio-Setup-<sürüm>.exe` |
-| macOS (Intel ve Apple Silicon) | `NovaCode-Studio-<sürüm>-mac-x64.dmg` / `-mac-arm64.dmg` (ve `.zip`) |
+| macOS (Intel ve Apple Silicon) | `NovaCode-Studio-<sürüm>-mac-x64.dmg` / `-mac-arm64.dmg` (`.zip` yalnız imzalı sürümlerde) |
 | Linux (x64) | `NovaCode-Studio-<sürüm>-linux-x64.AppImage` veya `.deb` |
 
 > **İmza durumu:** Windows, macOS ve Linux paketlerinin hiçbiri imzalı değildir. Windows'ta SmartScreen uyarısı çıkabilir, macOS ilk açılışta "yine de aç" onayı ister. İmzasız macOS'ta otomatik güncelleme çalışmaz; yeni sürümü elle indir. Güncelleme dosyaları SHA-512 ile doğrulanır.

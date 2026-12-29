@@ -348,7 +348,11 @@ jobs:
         run: |
           # Secret tanımsızsa env boş string gelir; electron-builder boş CSC_LINK'i dosya yolu sanıp hata verir (macOS), bu yüzden kaldır
           [ -n "$CSC_LINK" ] || unset CSC_LINK CSC_KEY_PASSWORD
-          npx vite build && npx electron-builder ${{ matrix.flag }} --publish never
+          FLAG="${{ matrix.flag }}"
+          # macOS zip'i yalnız otomatik güncelleme içindir (Squirrel.Mac imzasız çalışmaz) ve ≈ 60 sn sürer (29.12.2026 ölçüm: sıkıştırma
+          # varsayılanda en uygun; store 310 MB, maximum 356 sn). İmza yokken yalnız dmg üretilir; CSC_LINK tanımlanınca zip kendiliğinden geri gelir.
+          if [ "$RUNNER_OS" = "macOS" ] && [ -z "$CSC_LINK" ]; then FLAG="--mac dmg"; fi
+          npx vite build && npx electron-builder $FLAG --publish never
         env:
           # Kod imzalama (S-04): CSC_LINK (base64 .pfx/.p12 veya https bağlantısı) ve CSC_KEY_PASSWORD tanımlıysa imzalanır;
           # macOS noterliği için ayrıca APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID gerekir. Tanımsızsa paketler imzasız
