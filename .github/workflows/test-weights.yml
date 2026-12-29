@@ -1,0 +1,73 @@
+name: Test ağırlıklarını yenile (haftalık)
+
+# CI test parçaları scripts/test-weights.json ile dengelenir. Testler değiştikçe ağırlıklar eskir; bu iş her hafta tüm testleri 3 kez koşar,
+# test başına en düşük süreyi alır (gürültü şişirmesin) ve YALNIZ mevcut dağılım gerçek yükte %15'ten fazla dengesizse PR açar
+# (scripts/merge-weights.mjs). PR zorunlu kontroller yeşil olunca auto-merge olur. Kural: docs/brain/actions/ci-cd.md
+on:
+  schedule:
+    - cron: "7 3 * * 0"
+  workflow_dispatch:
+
+concurrency:
+  group: test-weights
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  yenile:
+    name: Ağırlıkları ölç ve gerekirse PR aç
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.RELEASE_TOKEN || github.token }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Testleri 3 kez koş (süre ölçümü)
+        run: |
+          for i in 1 2 3; do
+            NOVA_WEIGHTS_OUT="$RUNNER_TEMP/w$i.json" npm test -- --write-weights || echo "::warning::Koşu $i başarısız; ağırlığa katılmadı"
+          done
+          ls "$RUNNER_TEMP"/w*.json
+      - name: Birleştir ve dengesizliği ölç
+        id: plan
+        run: |
+          out=$(node scripts/merge-weights.mjs "$RUNNER_TEMP"/w*.json --out "$RUNNER_TEMP/yeni.json" --current scripts/test-weights.json)
+          echo "$out"
+          echo "update=$(node -p "JSON.parse(process.argv[1]).update" "$out")" >> "$GITHUB_OUTPUT"
+          echo "imbalance=$(node -p "JSON.parse(process.argv[1]).imbalance" "$out")" >> "$GITHUB_OUTPUT"
+      - name: Dal, PR, CI ve auto-merge
+        if: steps.plan.outputs.update == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          HAS_RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN != '' }}
+          GITHUB_TOKEN_FALLBACK: ${{ secrets.GITHUB_TOKEN }}
+          IMB: ${{ steps.plan.outputs.imbalance }}
+        run: |
+          cp "$RUNNER_TEMP/yeni.json" scripts/test-weights.json
+          git diff --quiet scripts/test-weights.json && { echo "Ağırlıklar aynı; PR açılmadı."; exit 0; }
+          branch="auto/test-weights-$(date -u +%Y%m%d)"
+          git config user.name "novacode-bot"
+          git config user.email "novacode-bot@users.noreply.github.com"
+          existing="$(gh pr list --head "$branch" --state open --json number -q '.[0].number')"
+          [ -z "$existing" ] || { echo "Açık PR #${existing} var; yenisi açılmadı."; exit 0; }
+          git checkout -b "$branch"
+          git add scripts/test-weights.json
+          git commit -m "chore(auto): test ağırlıkları yenilendi (dengesizlik ${IMB})"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "chore(auto): test ağırlıkları yenilendi" \
+            --body "CI test parçaları ${IMB} oranında dengesizdi (eşik 0,15). Ağırlıklar 3 koşunun en düşüğüyle yenilendi (scripts/merge-weights.mjs). CI yeşil olunca birleşir."
+          if [ "$HAS_RELEASE_TOKEN" != "true" ]; then
+            GH_TOKEN="$GITHUB_TOKEN_FALLBACK" gh workflow run ci-cd.yml --ref "$branch"
+            GH_TOKEN="$GITHUB_TOKEN_FALLBACK" gh workflow run security.yml --ref "$branch"
+          fi
+          gh pr merge --auto --squash "$branch"

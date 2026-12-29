@@ -267,7 +267,7 @@ async function main() {
   if (opts.writeWeights && !opts.changed && !opts.shard && !opts.filters.length && results.every((r) => r.ok)) {
     const w = {};
     for (const r of [...results].sort((x, y) => x.file.localeCompare(y.file))) w[r.file] = Math.round(r.ms / 100) / 10;
-    writeFileSync(WEIGHTS_FILE, JSON.stringify(w, null, 1) + "\n");
+    writeFileSync(process.env.NOVA_WEIGHTS_OUT || WEIGHTS_FILE, JSON.stringify(w, null, 1) + "\n");
     console.log(`test-weights.json yenilendi (${results.length} test).`);
   }
   const failed = results.filter((r) => !r.ok);
