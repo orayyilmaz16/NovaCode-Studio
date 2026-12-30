@@ -859,6 +859,7 @@
 | `scripts/tests/block-rerun.test.cjs` | 50 |
 | `scripts/tests/bookmarks.test.cjs` | 49 |
 | `scripts/tests/boot-check.test.cjs` | 43 |
+| `scripts/tests/brain-budget.test.cjs` | 17 |
 | `scripts/tests/breadcrumb-menu.test.cjs` | 37 |
 | `scripts/tests/bulk-rename.test.cjs` | 42 |
 | `scripts/tests/canvas.test.cjs` | 104 |
@@ -1569,10 +1570,18 @@
 | [[obsidian-gorunum-ve-dogrulama]] | `docs/brain/details/obsidian-gorunum-ve-dogrulama.md` | Kasa görünümü ve doğrulama ayrıntıları: tuvaller, Bases, pano, rapor merkezi, sağlık skoru, canlı Obsidian denetimi |
 | [[performance-29-12]] | `docs/brain/details/performance-29-12.md` | Performans: 29.12.2026 ölçümleri ve bulguları (çizim gerilemesi, yazma senaryosu, çizim ve bellek kapıları, elenen denemeler) |
 | [[performance-30-12]] | `docs/brain/details/performance-30-12.md` | Performans turu 30.12.2026: paketli açılış taban ölçümü, renderer açılış profili, Monaco komut sızıntısı, kapanış, arama gecikmesi, çok sekme, IPC yükü, kurulum boyutu |
+| [[performance-acilis-gecmisi-require-kaynak-izleme-ve-]] | `docs/brain/details/performance-acilis-gecmisi-require-kaynak-izleme-ve-.md` | Açılış geçmişi, require/kaynak izleme ve dev açılışı (24.12.2026) (ana nottan taşındı, 30.12.2026) |
 | [[performance-gecmis]] | `docs/brain/details/performance-gecmis.md` | Performans geçmiş bölümleri (eski tarihli kararlar ve ölçümler) |
 | [[performance-guvenlik-acik]] | `docs/brain/details/performance-guvenlik-acik.md` | Performans güvenlik sertleştirme ve açık/sonraki işler |
 | [[performance-ilk-render]] | `docs/brain/details/performance-ilk-render.md` | Açılış paketi (ilk render) ölçümü: hangi modüller ilk yüklemeye giriyor, tembelleştirilenler ve ölçülen kazanç (24.12.2026) |
+| [[performance-masaustu-terminal-bellek-denemesi-ve-pty]] | `docs/brain/details/performance-masaustu-terminal-bellek-denemesi-ve-pty.md` | Masaüstü terminal bellek denemesi ve PTY sızıntısı (30.12.2026) (ana nottan taşındı, 30.12.2026) |
 | [[performance-olcumler]] | `docs/brain/details/performance-olcumler.md` | Performans aksiyonunun tarihli ölçüm kayıtları: komut paleti memo denemesi, Monaco ayıklama kararı, ölçüm tekrarı |
+| [[performance-performans-turu-30-12-2026]] | `docs/brain/details/performance-performans-turu-30-12-2026.md` | Performans turu (30.12.2026) (ana nottan taşındı, 30.12.2026) |
+| [[qa-automation-e2e-e2e-only-support-sorun-bildir-ve-yen]] | `docs/brain/details/qa-automation-e2e-e2e-only-support-sorun-bildir-ve-yen.md` | e2e `E2E_ONLY=support`: Sorun bildir ve Yenilikler rozeti (24.12.2026) (ana nottan taşındı, 30.12.2026) |
+| [[qa-automation-e2e-e2e-only-viewers-24-12-2026]] | `docs/brain/details/qa-automation-e2e-e2e-only-viewers-24-12-2026.md` | e2e `E2E_ONLY=viewers` (24.12.2026) (ana nottan taşındı, 30.12.2026) |
+| [[qa-automation-e2e-live-notu-27-12-2026]] | `docs/brain/details/qa-automation-e2e-live-notu-27-12-2026.md` | e2e-live notu (27.12.2026) (ana nottan taşındı, 30.12.2026) |
+| [[qa-automation-erisilebilirlik-denetimi-axe-core-30-12-]] | `docs/brain/details/qa-automation-erisilebilirlik-denetimi-axe-core-30-12-.md` | Erişilebilirlik denetimi (axe-core, 30.12.2026) (ana nottan taşındı, 30.12.2026) |
+| [[qa-automation-erisilebilirlik-denetimi-npm-run-a11y-au]] | `docs/brain/details/qa-automation-erisilebilirlik-denetimi-npm-run-a11y-au.md` | Erişilebilirlik denetimi `npm run a11y:audit` ve e2e `features` (24.12.2026) (ana nottan taşındı, 30.12.2026) |
 | [[qa-e2e-senaryolari]] | `docs/brain/details/qa-e2e-senaryolari.md` | e2e:live gerçek Electron senaryolarının tur tur ayrıntıları |
 | [[remote-ssh-ozellikler]] | `docs/brain/details/remote-ssh-ozellikler.md` | Uzak çalışma alanı özellik ayrıntıları: uzak klasörde arama (21.12.2026), uzakta kopyala ve özellikler (23.12.2026), klasör aktarımı/sürdürme/ağ dönüşü/uzak görsel/CI akış testi (24.12.2026) |
 | [[remote-ssh-turlar]] | `docs/brain/details/remote-ssh-turlar.md` | Uzak pencere, ajan penceresi, port tüneli, profil ve SFTP tur ayrıntıları |

@@ -36,7 +36,7 @@ purpose: Performans turu 30.12.2026: paketli açılış taban ölçümü, render
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[performance]]
-- **Kardeş notlar:** [[performance-29-12]] · [[performance-gecmis]] · [[performance-guvenlik-acik]] · [[performance-ilk-render]] · [[performance-olcumler]]
+- **Kardeş notlar:** [[performance-29-12]] · [[performance-acilis-gecmisi-require-kaynak-izleme-ve-]] · [[performance-gecmis]] · [[performance-guvenlik-acik]] · [[performance-ilk-render]] · [[performance-masaustu-terminal-bellek-denemesi-ve-pty]] · [[performance-olcumler]] · [[performance-performans-turu-30-12-2026]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 

@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **362** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **24**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **363** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **24**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -23,7 +23,7 @@
 		{
 			"id": "t-yetim",
 			"type": "text",
-			"text": "## Hiçbir aksiyonda anılmayan test\n\n`editor-dispose` · `fuzz-security` · `preview-assets` · `preview-url` · `workflow-hygiene`",
+			"text": "## Hiçbir aksiyonda anılmayan test\n\nYok: her test en az bir aksiyonun kuralını korur (`brain:check` denetler).",
 			"x": 0,
 			"y": 200,
 			"width": 440,
@@ -113,7 +113,7 @@
 		{
 			"id": "t-ci-cd",
 			"type": "text",
-			"text": "## ci-cd (14 test)\n\n[[ci-cd]]\n\n`repo-meta` · `deps` · `ci-timing` · `merge-weights` · `changelog-gate` · `ci-trend` · +8",
+			"text": "## ci-cd (15 test)\n\n[[ci-cd]]\n\n`workflow-hygiene` · `repo-meta` · `deps` · `ci-timing` · `merge-weights` · `changelog-gate` · +9",
 			"x": 520,
 			"y": 1248,
 			"width": 440,
@@ -303,7 +303,7 @@
 		{
 			"id": "t-obsidian",
 			"type": "text",
-			"text": "## obsidian (11 test)\n\n[[obsidian]]\n\n`obsidian` · `vault` · `draft-notes` · `vault-hook` · `check-links` · `kasa-bekci` · +5",
+			"text": "## obsidian (12 test)\n\n[[obsidian]]\n\n`brain-budget` · `obsidian` · `vault` · `draft-notes` · `vault-hook` · `check-links` · +6",
 			"x": 1040,
 			"y": 1528,
 			"width": 440,
@@ -313,7 +313,7 @@
 		{
 			"id": "t-performance",
 			"type": "text",
-			"text": "## performance (10 test)\n\n[[performance]]\n\n`memory-soak` · `i18n-split` · `app-helpers` · `perf` · `render-bench` · `panel-sizes` · +4",
+			"text": "## performance (11 test)\n\n[[performance]]\n\n`editor-dispose` · `memory-soak` · `i18n-split` · `app-helpers` · `perf` · `render-bench` · +5",
 			"x": 1040,
 			"y": 1740,
 			"width": 440,
@@ -323,7 +323,7 @@
 		{
 			"id": "t-preview",
 			"type": "text",
-			"text": "## preview (5 test)\n\n[[preview]]\n\n`diagram-export` · `md-export` · `preview-csp` · `md-outline` · `md-blocks`",
+			"text": "## preview (7 test)\n\n[[preview]]\n\n`preview-assets` · `preview-url` · `diagram-export` · `md-export` · `preview-csp` · `md-outline` · +1",
 			"x": 1040,
 			"y": 1952,
 			"width": 440,
@@ -393,7 +393,7 @@
 		{
 			"id": "t-security-kvkk",
 			"type": "text",
-			"text": "## security-kvkk (18 test)\n\n[[security-kvkk]]\n\n`workspace-roots` · `ext-sandbox` · `ext-sandbox-host` · `data-flow-summary` · `external-url` · `electron-hardening` · +12",
+			"text": "## security-kvkk (19 test)\n\n[[security-kvkk]]\n\n`fuzz-security` · `workspace-roots` · `ext-sandbox` · `ext-sandbox-host` · `data-flow-summary` · `external-url` · +13",
 			"x": 1560,
 			"y": 0,
 			"width": 440,
