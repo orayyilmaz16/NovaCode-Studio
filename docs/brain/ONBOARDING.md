@@ -6,6 +6,13 @@ type: rehber
 
 > İlk gün için kısa yol. Büyük resim [[MIMARI]], terimler [[SOZLUK]], okuma sırası [[BRAIN]], harita [[MAP]]. Kurallar kısa: proje kuralları `CLAUDE.md` içinde, tam akış `AGENT.md` içinde.
 
+## İlk gün: 5 not, bu sırayla
+1. [[BRAIN]]: okuma sırası ve aksiyon listesi.
+2. [[MAP]]: kasanın girişi, açık işler.
+3. [[MIMARI]]: ana süreç, renderer, IPC ve güvenlik sınırları.
+4. İşin alanına ait aksiyon notu (`docs/brain/actions/`): kural, izlenen kod (`watches`), koruyan test (`enforcedBy`).
+5. [[DECISIONS]]: neden böyle? Bir dosya için `npm run karar -- --yol <dosya>`, bir konu için `npm run karar -- "metin"`.
+
 ## 1. Kur ve çalıştır
 1. Depoyu klonla, `npm install`.
 2. Web: `npm run dev`. Masaüstü: `npm run electron:dev`.

@@ -58,7 +58,6 @@ Sağlık izleme: [[monitoring]]. Güvenlik denetimi: [[actions/audit|audit]].
 - **İlgili notlar:** [[server/deploy/README|server/deploy/README]]
 - **Denetleyen testler:** `sync.test.cjs`, `syncserver.test.cjs`, `syncserver-github.test.cjs`, `sync-load.test.cjs`, `docker-deps-sync.test.cjs`
 - **İzlediği kod:** `server/sync-server.mjs`, `scripts/sync-load.mjs`, `server/deploy/package.json`, `server/deploy/Dockerfile` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Son devir notları:** [[20261230-061948-scorecard-pinned-6f86|30.12.2026 · scorecard-pinned]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#10.12.2026 (Ortak düzenleme oturum akışı, ad doğrulama; token ödünleşimi daraldı)|10.12.2026 (Ortak düzenleme: oturum akışı, ad doğrulama…]] · [[karar-2026-12#10.12.2026 (Ortak düzenleme GitHub girişi ister)|10.12.2026 (Ortak düzenleme GitHub girişi ister)]] · [[karar-2026-11#27.11.2026 — Senkron sunucusu dağıtım paketi (Docker + Caddy, sslip.io)|27.11.2026 — Senkron sunucusu dağıtım paketi (Docker + …]] · [[karar-2026-11#27.11.2026 — Senkron sunucusu metrik ve hata izleme (`/metrics`, `status.sh`)|27.11.2026 — Senkron sunucusu metrik ve hata izleme (`/…]]
 - **Son sürümler (tahmini):** [[v1.9.2]]
 - **Harita:** [[MAP]]
