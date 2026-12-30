@@ -63,7 +63,7 @@ const pw = main.slice(main.indexOf("ipcMain.handle('workspace:pick-wsl'"), main.
 ok(/!agent && !fromMain\(e\)/.test(pw), 'pick-wsl: yalnız ana ve ajan penceresi');
 ok(/isValidDistro\(distro\)/.test(pw) && /wslDistros\(\)\)\.includes\(distro\)/.test(pw), 'pick-wsl: ad doğrulanır ve kurulu listeyle eşleşir');
 ok(/announceWorkspace\(res\)/.test(pw), 'ajan penceresinden seçim ana pencereye bildirilir');
-ok(/wslDistros\s*}/.test(read('electron/terminal/pty.cjs')) && /parseDistroList/.test(read('electron/terminal/pty.cjs')), 'pty.cjs: wslDistros dışa aktarılır, ayrıştırma ortak modülden');
+ok(/module\.exports\s*=\s*{[^}]*\bwslDistros\b[^}]*}/.test(read('electron/terminal/pty.cjs')) && /parseDistroList/.test(read('electron/terminal/pty.cjs')), 'pty.cjs: wslDistros dışa aktarılır, ayrıştırma ortak modülden');
 const pre = read('electron-preload.cjs');
 ok(/distros: \(\) => ipcRenderer\.invoke\('workspace:wsl-distros'\)/.test(pre) && /pickFolder: \(distro\) => ipcRenderer\.invoke\('workspace:pick-wsl', distro\)/.test(pre), 'preload: wsl köprüsü');
 ok(/wsl\?: \{/.test(read('src/types.ts')), 'types: wsl tanımlı');
