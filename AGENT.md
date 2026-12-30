@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 30.12.2026: İş akışı 3. dilim: release-finalize saatlik yedek, güvenlik değişmezleri testi (enjeksiyon, izin, pull_request_target, artifact süresi), gizli anahtar kapsam notu. Açık: B2 bot-PR composite, B3 ci-cd bölme, D1 engelleme yayma, E1/E3, F. <!-- alan: ci-cd -->
 - 30.12.2026: İş akışı 2. dilim: kur-node composite eylemi (32 kullanım). Açık: B2 bot-PR composite, A1 release-finalize olaya çevirme, A2, B3, D1–D5. <!-- alan: ci-cd -->
 - 30.12.2026: İş akışı iyileştirme 1. dilim: tüm işlere timeout, kuyruk bekçisi, hata bildirimi daraltma. Açık: composite kur-node (B1), release-finalize olaya çevirme (A1), B2/B3, D1–D5. <!-- alan: ci-cd -->
 - 30.12.2026: Performans turu: Monaco komut kaydi sizintisi (sekme basina ayrik DOM) giderildi, acik temada koyu flas giderildi, interactive_ms eklendi, nls/lang 2,6 MB cikarildi; olcum araclari (boot-profile, search-lag, --scenario editor|tabs, --quit-terminals, NOVA_PERF_IPC). Acik: macOS/Linux'ta editor senaryosu dogrulanmadi; paketli taban (499->788 ms en iyi) kaynagi ayrilamadi, bir sonraki beta etiketinde startup_ci ile bak. <!-- alan: performance -->
@@ -165,5 +166,4 @@ Kurallar:
 - 30.12.2026: axe taramasi 4 duruma genisledi (karsilama/editor/palet/ayarlar); nested-interactive (sekme ve gezgin basligi) gerekceli istisna, gercek cozum sekme cubugu yeniden yapilandirmasi (acik). Sekme Delete ile kapanir. <!-- alan: qa-automation -->
 - 30.12.2026: Test suresi bolunmedi (vault 27 sn, git-conflicts 16.5 sn tek basina; cekisme 40 sn), find_dead_code guvenilmez (3019 yanlis pozitif), SBOM/attestation zaten hatta. E7: imzali commit unknown_key ile PR'i blokluyor (require_extra_approval_for_unattributed_changes); yerel imza kapatildi, anahtar GitHub'a eklenince setup-signing --apply. Acik (kurucu): gh auth refresh -s admin:ssh_signing_key + gh ssh-key add. <!-- alan: ci-cd -->
 - 30.12.2026: Cokme gunlugunden 'Sorun olarak bildir': onay penceresi ozeti gosterir, onaylarsa GitHub taslagi actual alani dolu acilir; adres 2048 siniri icin fitCrash ile kirpilir. KVKK: GitHub'a (ABD) yalnizca kullanici onayiyla, herkese acik. Elle denenmedi: gercek Electron'da dugme+pencere akisi. <!-- alan: updates -->
-- 30.12.2026: axe-core (devDep) ile smoke-ui --a11y/--a11y-strict eklendi, CI cizim kapisi. Karsilama ekraninda 3 ihlal: 2 duzeltildi (ResizeHandle aria-value*, bos FileTree role), label-content-name-mismatch bilinen istisna. Acik: editor/terminal/ayarlar durumlarinda a11y taramasi. <!-- alan: qa-automation -->
 <!-- durum:end -->

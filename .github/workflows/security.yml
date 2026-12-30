@@ -73,6 +73,7 @@ jobs:
         with:
           name: audit-raporu
           path: docs/brain/AUDIT.md
+          retention-days: 14
 
   audit-weekly:
     name: Haftalık npm audit
