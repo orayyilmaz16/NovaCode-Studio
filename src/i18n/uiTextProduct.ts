@@ -49,6 +49,15 @@ export const PRODUCT_TEXT = {
   riClose: {
     tr: "Kapat", en: "Close", de: "Schließen", ru: "Закрыть", ar: "إغلاق", es: "Cerrar", fr: "Fermer", az: "Bağla",
   },
+  riCrashWhat: {
+    tr: "Çökme günlüğünden en yeni kayıt (taslağın “Gerçek” alanına yazılır)", en: "Newest entry from the crash log (written into the draft's “Actual” field)", de: "Neuester Eintrag aus dem Absturzprotokoll (im Feld „Tatsächlich“ des Entwurfs)", ru: "Новейшая запись журнала сбоев (попадает в поле «Фактически» черновика)", ar: "أحدث سجل من سجل الأعطال (يُكتب في حقل «الفعلي» في المسودة)", es: "Entrada más reciente del registro de fallos (se escribe en el campo «Real» del borrador)", fr: "Entrée la plus récente du journal de plantage (écrite dans le champ « Réel » du brouillon)", az: "Çökmə jurnalının ən son qeydi (qaralamanın “Faktiki” sahəsinə yazılır)",
+  },
+  riCrashNote: {
+    tr: "Özet cihazında arındırıldı: yollar dosya adına indirgenir, e-posta ve kullanıcı adı silinir. Göndermeden önce taslakta düzenleyebilirsin; içeriği gözden geçirmeden gönderme.", en: "The summary was cleaned on your device: paths are reduced to file names, emails and your user name are removed. You can edit the draft before sending; review it first.", de: "Die Zusammenfassung wurde auf deinem Gerät bereinigt: Pfade werden auf Dateinamen gekürzt, E-Mails und Benutzername entfernt. Du kannst den Entwurf vor dem Senden bearbeiten; prüfe ihn zuerst.", ru: "Сводка очищена на твоём устройстве: пути сводятся к именам файлов, адреса почты и имя пользователя удаляются. Перед отправкой черновик можно править; сначала проверь его.", ar: "جرى تنظيف الملخص على جهازك: تُختصر المسارات إلى أسماء الملفات وتُحذف عناوين البريد واسم المستخدم. يمكنك تعديل المسودة قبل الإرسال؛ راجعها أولاً.", es: "El resumen se limpió en tu dispositivo: las rutas se reducen a nombres de archivo y se eliminan correos y nombre de usuario. Puedes editar el borrador antes de enviarlo; revísalo primero.", fr: "Le résumé a été nettoyé sur ton appareil : les chemins sont réduits aux noms de fichier, e-mails et nom d’utilisateur supprimés. Tu peux modifier le brouillon avant l’envoi ; relis-le d’abord.", az: "Xülasə cihazında təmizləndi: yollar fayl adına endirilir, e-poçt və istifadəçi adı silinir. Göndərməzdən əvvəl qaralamanı redaktə edə bilərsən; əvvəlcə yoxla.",
+  },
+  aboutCrashReport: {
+    tr: "Sorun olarak bildir", en: "Report as an issue", de: "Als Problem melden", ru: "Сообщить как проблему", ar: "الإبلاغ كمشكلة", es: "Informar como incidencia", fr: "Signaler comme problème", az: "Problem kimi bildir",
+  },
   pdBadgeTip: {
     tr: "Yenilikler: v{v} sürümünde neler değişti", en: "What's new: see what changed in v{v}", de: "Neuigkeiten: Das hat sich in v{v} geändert", ru: "Что нового: изменения в v{v}", ar: "الجديد: ما تغيّر في الإصدار v{v}", es: "Novedades: qué cambió en v{v}", fr: "Nouveautés : ce qui a changé dans v{v}", az: "Yeniliklər: v{v} versiyasında nələr dəyişdi",
   },

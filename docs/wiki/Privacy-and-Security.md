@@ -31,6 +31,9 @@ Full notice: `PRIVACY.md` in the repository.
 - Collaborative editing requires GitHub sign-in: without it, it does not connect. The GitHub access token never reaches the interface; the app sends it once, and only to the server you entered when that server is in GitHub mode. The server only has GitHub verify it, never stores it, and issues a 12-hour session. You must trust the server operator.
 - In collaborative editing, other participants see only your GitHub username on your cursor (no avatar or email; it stays in memory for the session). Turn it off in Settings to appear as "Guest".
 
+## Reporting a crash as an issue
+Settings → About → crash log has a **Report as an issue** button. It never sends anything by itself: it shows you the exact summary (newest crash entry, already cleaned on your device: paths reduced to file names, emails and user name removed) and, only if you confirm, opens a GitHub issue draft in your browser. The draft is yours to edit; GitHub issues are **public** and the data goes to GitHub (United States), so review it first and never include secrets.
+
 ## Withdraw consent
 Settings → Trust and consent. The **Data flow summary** at the top of the page shows, based on your current settings, where data can go (anonymous counter, shared editing, update check, local history, AI) at a glance; it is read-only and changes no setting.
 

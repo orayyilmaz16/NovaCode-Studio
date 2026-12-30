@@ -31,6 +31,9 @@ Ayrıntılı bildirim: depodaki `PRIVACY.md`.
 - Ortak düzenleme GitHub girişi ister: giriş yoksa bağlanmaz. GitHub erişim token'ı arayüze hiç gelmez; uygulama onu yalnız senin girdiğin ve GitHub modundaki sunucuya bir kez gönderir, sunucu token'ı yalnız GitHub'a doğrulatır, saklamaz ve 12 saatlik oturum verir. Sunucu işletmecisine güven gerekir.
 - Ortak düzenlemede diğer katılımcılar imlecinde yalnız GitHub kullanıcı adını görür (avatar ve e-posta paylaşılmaz; oturum boyunca bellekte kalır). Ayarlardan kapatırsan "Misafir" görünürsün.
 
+## Çökmeyi sorun olarak bildirme
+Ayarlar → Hakkında → çökme günlüğünde **Sorun olarak bildir** düğmesi var. Kendiliğinden hiçbir şey göndermez: sana tam özeti (en yeni çökme kaydı; cihazında arındırılmış: yollar dosya adına indirgenir, e-posta ve kullanıcı adı silinir) gösterir ve yalnız onaylarsan tarayıcıda bir GitHub sorun taslağı açar. Taslağı düzenlemek sende; GitHub sorunları **herkese açıktır** ve veri GitHub'a (ABD) gider, bu yüzden önce gözden geçir, gizli bilgi ekleme.
+
 ## Rızaları geri alma
 Ayarlar → Güven ve rıza. Sayfanın üstündeki **Veri akışı özeti**, açık ayarlarına göre verinin nereye gidebileceğini (anonim sayaç, ortak düzenleme, güncelleme denetimi, yerel geçmiş, yapay zekâ) tek bakışta gösterir; yalnız okur, ayarları değiştirmez.
 
