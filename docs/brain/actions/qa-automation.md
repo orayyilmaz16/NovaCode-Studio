@@ -90,7 +90,7 @@ CSV (gerçek fareyle hücre seçme/kopyalama, süzme, dosyaya aktarma: görünen
 - **Denetleyen testler:** `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs`
 - **İzlediği kod:** `scripts/e2e-live.cjs`, `scripts/a11y-audit.cjs`, `scripts/lib/a11y-rules.cjs`, `scripts/triage.mjs`, `electron/app/crashlog.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[autopilot]] (test ×1) · [[monitoring]] (test ×1)
-- **Açık işler:** [[20261227-082701-is-yuku-7-dilim-89-f82b|27.12.2026 · is-yuku-7-dilim-89]]: ajan penceresinin (ayrı BrowserWindow) arayüzü elle/DOM ile gezilmedi; model komutu bozar… · [[20261227-064623-is-yuku-7-dilim-85b-57d6|27.12.2026 · is-yuku-7-dilim-85b]]: render-bench yerelde main'de de tavanı aşıyor (ortam farkı, CI'da denetlenir).
+- **Açık işler:** [[20261227-082701-is-yuku-7-dilim-89-f82b|27.12.2026 · is-yuku-7-dilim-89]]: ajan penceresinin (ayrı BrowserWindow) arayüzü elle/DOM ile gezilmedi; model komutu bozar…
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Otomatik arayüz duman testi (smoke ui)|06.12.2026 — Otomatik arayüz duman testi (smoke:ui)]]
 - **Son sürümler (tahmini):** [[v1.19.2]]
 - **Harita:** [[MAP]]
