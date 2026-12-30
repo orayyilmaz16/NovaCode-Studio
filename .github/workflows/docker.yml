@@ -64,6 +64,17 @@ jobs:
           cache-from: type=gha,scope=${{ matrix.name }}
           cache-to: type=gha,mode=max,scope=${{ matrix.name }}
 
+      # İmaj açık taraması (D2): Trivy, sürüme ve sha256'ya sabit ikili (üçüncü taraf action yok). DÜZELTİLMİŞ (fixed) CRITICAL açık yayını durdurur;
+      # HIGH ve düzeltilmemiş açıklar iş özetine bilgi olarak yazılır. Açık veritabanı GitHub'dan iner; imaj içeriği dışarı gönderilmez.
+      - name: İmaj açık taraması (Trivy)
+        run: |
+          V=0.77.0
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/trivy.tgz" "https://github.com/aquasecurity/trivy/releases/download/v${V}/trivy_${V}_Linux-64bit.tar.gz"
+          echo "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6  $RUNNER_TEMP/trivy.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/trivy.tgz" -C "$RUNNER_TEMP" trivy
+          { echo "### Trivy: ${{ matrix.name }} (HIGH+, düzeltilmiş)"; echo '```'; "$RUNNER_TEMP/trivy" image --quiet --ignore-unfixed --severity HIGH,CRITICAL --exit-code 0 novacode-${{ matrix.name }}:ci | tail -n 40; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          "$RUNNER_TEMP/trivy" image --quiet --ignore-unfixed --severity CRITICAL --exit-code 1 novacode-${{ matrix.name }}:ci
+
       - name: Duman testi (konteyner ayağa kalkar, sağlık kontrolü geçer)
         run: |
           # Üretimle aynı sertleştirme: salt-okunur kök, tüm yetkiler kapalı. Token yalnız bu koşuya özel rastgele değer.
