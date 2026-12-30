@@ -9,13 +9,13 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[versioning]] (5): [[DECISIONS#29.12.2026 — auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi|29.12.2026 — auto-release changelog.d'yi de izl…]] · [[DECISIONS#28.12.2026 — Beta ve kararlı sürümler onay sorulmadan otomatik çıkar|28.12.2026 — Beta ve kararlı sürümler onay soru…]] · [[DECISIONS#28.12.2026 — Sürümler listesi yalnız kendi kanalının sürümlerini gösterir|28.12.2026 — Sürümler listesi yalnız kendi kana…]] …(+2)
 - [[performance]] (4): [[DECISIONS#30.12.2026 — Kasa ve beyin iyileştirme akışı (kurucu onayı)|30.12.2026 — Kasa ve beyin iyileştirme akışı (k…]] · [[DECISIONS#30.12.2026 — main korumasına imzalı commit zorunluluğu (`required_signatures`) ve ertelenen CI/CD işlerinin kapanışı|30.12.2026 — main korumasına imzalı commit zoru…]] · [[DECISIONS#30.12.2026 — Performans turu ölçülmüş işler yapıldı, kazancı küçük olanlar yapılmadı|30.12.2026 — Performans turu: ölçülmüş işler ya…]] …(+1)
 - [[updates]] (3): [[DECISIONS#28.12.2026 — Güncelleme sonrası yeniden açılış arayüz paketleri devDependencies, yalnız 7 locale|28.12.2026 — Güncelleme sonrası yeniden açılış:…]] · [[DECISIONS#28.12.2026 — Yenilikler penceresi güncellemeden sonra kendiliğinden açılır|28.12.2026 — Yenilikler penceresi güncellemeden…]] · [[DECISIONS#28.12.2026 — Sürüm seçici eski/belirli sürüme geçiş sürümün kendi Release klasöründen|28.12.2026 — Sürüm seçici: eski/belirli sürüme …]]
-- [[docs/brain/actions/ai-assistant|ai-assistant]] (2): [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]] · [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]]
-- [[brain-maintenance]] (2): [[DECISIONS#30.12.2026 — Kasa ve beyin iyileştirme akışı (kurucu onayı)|30.12.2026 — Kasa ve beyin iyileştirme akışı (k…]] · [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]]
 - [[debugging]] (2): [[DECISIONS#27.12.2026 — Python hata ayıklama genişlemesi, komut etkilerinin geri alınması, yorum sayısı sınırı|27.12.2026 — Python hata ayıklama genişlemesi, …]] · [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]]
 - [[monitoring]] (2): [[DECISIONS#30.12.2026 — İş akışı iyileştirme B2/B3 yapılmadı, D1 yalnız izleme|30.12.2026 — İş akışı iyileştirme: B2/B3 yapılm…]] · [[DECISIONS#30.12.2026 — harden-runner (izleme kipi) ve Trivy imaj taraması eklendi|30.12.2026 — harden-runner (izleme kipi) ve Tri…]]
 - [[obsidian]] (2): [[DECISIONS#30.12.2026 — Kasa iyileştirme C4/C5/B2/C2 yeniden yazılmadı|30.12.2026 — Kasa iyileştirme: C4/C5/B2/C2 yeni…]] · [[DECISIONS#30.12.2026 — Kasa ve beyin iyileştirme akışı (kurucu onayı)|30.12.2026 — Kasa ve beyin iyileştirme akışı (k…]]
 - [[security-kvkk]] (2): [[DECISIONS#30.12.2026 — Güvenlik fuzz'ı, bot PR'ı CI'ı ve harden-runner engelleme denemesi (kurucu onayı)|30.12.2026 — Güvenlik fuzz'ı, bot PR'ı CI'ı ve …]] · [[DECISIONS#29.12.2026 — CI/CD güvenlik sertleştirmesi zizmor, Scorecard, npm audit signatures (yeni araçlar)|29.12.2026 — CI/CD güvenlik sertleştirmesi: ziz…]]
+- [[docs/brain/actions/ai-assistant|ai-assistant]] (1): [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]]
 - [[autopilot]] (1): [[DECISIONS#30.12.2026 — Güvenlik fuzz'ı, bot PR'ı CI'ı ve harden-runner engelleme denemesi (kurucu onayı)|30.12.2026 — Güvenlik fuzz'ı, bot PR'ı CI'ı ve …]]
+- [[brain-maintenance]] (1): [[DECISIONS#30.12.2026 — Kasa ve beyin iyileştirme akışı (kurucu onayı)|30.12.2026 — Kasa ve beyin iyileştirme akışı (k…]]
 - [[ci-cd]] (1): [[DECISIONS#29.12.2026 — CI/CD güvenlik sertleştirmesi zizmor, Scorecard, npm audit signatures (yeni araçlar)|29.12.2026 — CI/CD güvenlik sertleştirmesi: ziz…]]
 - [[collab-invite]] (1): [[DECISIONS#26.12.2026 — Eşzamanlama sunucusunda oda başına belge boyutu sınırı|26.12.2026 — Eşzamanlama sunucusunda oda başına…]]
 - [[devcontainer]] (1): [[DECISIONS#26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol eşlemesi (G75), katı ağ yok (G14)|26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol …]]
@@ -45,6 +45,9 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Karar:** son 30 açılışın/kapanışın ms değerleri yerelde `perf-history.json`a yazılır (rıza gerektirmez: kişisel veri yok, ağa çıkmaz); `npm run perf:report` özetler. Vite `server.warmup` ve `optimizeDeps.include` ölçümde yarar sağlamadığı için eklenmedi. Tailwind taraması `src` + `index.html` ile sınırlandı.
 - **Gerekçe:** ölçmeden hızlandırma tahmindir; dev açılışında asıl yavaşlık Tailwind'in depo geneli taramasıydı (−%12).
 - **Geri dönüş:** `perf-history.json`u silmek yeter; `style.css` ilk satırı eski `@import "tailwindcss";` haline alınabilir.
+
+## 30.12.2026 — Proje beyni not gezgini (F4) ve Base "bu hafta" görünümü (D2), kurucu onayı
+Kurucu ikisini de güvenli biçimde yapmamı istedi. F4 kapsamı bilinçli dar: salt okunur, yalnız `docs/brain`, yerel (readDirectory/readFile IPC), HTML basmayan Markdown çizimi, yazma/silme/komut/ağ yok. KVKK: not içeriği cihazdan çıkmaz; analitik olayı eklenmedi; 3. parti yok; saklama yok (bellekte, pencere kapanınca gider). Yeni arayüz metinleri 8 dilde (`uiTextBrain.ts`). Kapsam dışı: düzenleme, grafik görünümü, çalışma klasörü dışı okuma. Geri dönüş: palet komutu ve `devDlg: 'brain'` dalı kaldırılır, başka etkisi yok. D2 gerçek Obsidian'da doğrulandı.
 
 ## 30.12.2026 — Kasa iyileştirme: C4/C5/B2/C2 yeniden yazılmadı
 Listedeki C4 (doğrulama tarihi), C5 (açık iş önceliği), B2 (ters dizin) ve C2 (konu dizini) incelendi: bekçinin karar yaşlanması + bayat açık iş bölümleri, oturum başı açık iş hook'u, KOD-HARITASI ve `vault:topics` bloğu aynı işi zaten görüyor; ikinci mekanizma gürültü ve bakım yükü olurdu. Yeni olan: `karar --ekle`, bekçi "haftanın özeti", belge doğruluk testi.
@@ -167,12 +170,8 @@ Kurucu "hepsi kontrollü, risksiz" dedi. Bot-PR hatlarının (7 iş akışı) or
 - **Karar:** kilit beklerken `queued`; kapsayıcıda yollar iki yönlü eşlenir; "katı ağ yok" ayrı, varsayılan kapalı bir seçenektir ve ağsız kapsayıcı yoksa komutu çalıştırmaz.
 - **Neden:** tam ağ yalıtımı ana makinede dürüstçe sağlanamaz (G14 kısmi kalmıştı); sağlanabilen tek yer `--network none` kapsayıcıdır. Mevcut "ağ yok" kipinin davranışını sessizce sertleştirmek kullanıcıyı şaşırtırdı, o yüzden ayrı seçenek.
 
-## 26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)
-- **Karar:** alt ajan yalnız ana hedefin kısa özetini ve modelin yazdığı ortak bağlamı görür; tüm sohbet geçmişi aktarılmaz.
-- **Neden:** bağlamsız alt ajan yanlış varsayım yapıyordu; tüm geçmiş ise hem token maliyeti hem gereksiz veri yayılımıdır (aynı yerel model, ama en az veri ilkesi).
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (205) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (206) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

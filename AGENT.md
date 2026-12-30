@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 30.12.2026: Kasa 6. dilim: Base bu hafta görünümü (Obsidian'da doğrulandı) ve Proje beyni not gezgini (salt okunur, yerel, gerçek Electron'da denendi). Açık: yok. <!-- alan: obsidian -->
 - 30.12.2026: Kasa 5. dilim: onboarding ilk gün yolu, mobil okuma notu. Açık: D2 Base bu hafta görünümü (Obsidian'da canlı doğrulama), F4 uygulama içi beyin gezgini (ayrı karar). <!-- alan: obsidian -->
 - 30.12.2026: Kasa 4. dilim: karar --ekle, bekçi haftanın özeti. Açık: B1 grafik renk katmanları, D2 Base bu hafta görünümü (Obsidian'da canlı deneme), F4 uygulama içi beyin gezgini (ayrı karar). <!-- alan: obsidian -->
 - 30.12.2026: Kasa 3. dilim: belge doğruluk denetimi testi (yol, npm, tuval, zayıf bağ). Açık: B1/B2/D1/D2, F1/C4/C5; F4 ayrı karar. <!-- alan: obsidian -->
@@ -165,5 +166,4 @@ Kurallar:
 - 30.12.2026: İş akışı 4. dilim: haftalık CI raporuna tüm iş akışlarının sağlık tablosu (E1). Açık: B2 bot-PR composite, B3 ci-cd.yml bölme, D1 engelleme yayma, F1 geçici hata yeniden deneme. <!-- alan: ci-cd -->
 - 30.12.2026: İş akışı 3. dilim: release-finalize saatlik yedek, güvenlik değişmezleri testi (enjeksiyon, izin, pull_request_target, artifact süresi), gizli anahtar kapsam notu. Açık: B2 bot-PR composite, B3 ci-cd bölme, D1 engelleme yayma, E1/E3, F. <!-- alan: ci-cd -->
 - 30.12.2026: İş akışı 2. dilim: kur-node composite eylemi (32 kullanım). Açık: B2 bot-PR composite, A1 release-finalize olaya çevirme, A2, B3, D1–D5. <!-- alan: ci-cd -->
-- 30.12.2026: İş akışı iyileştirme 1. dilim: tüm işlere timeout, kuyruk bekçisi, hata bildirimi daraltma. Açık: composite kur-node (B1), release-finalize olaya çevirme (A1), B2/B3, D1–D5. <!-- alan: ci-cd -->
 <!-- durum:end -->

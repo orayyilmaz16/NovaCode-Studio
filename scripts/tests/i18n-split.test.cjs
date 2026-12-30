@@ -45,7 +45,8 @@ const files = fs.readdirSync(dir).filter((f) => /^uiText\w*\.ts$/.test(f)).map((
       for (const l of LANGS) assert.ok(typeof orig[f][k][l] === 'string' && orig[f][k][l].length > 0, `${f}.${k}.${l} özgün değer dolu`);
     }
     const t = split.transformDict(src, path.join(dir, f + '.ts'));
-    ok(t.code && t.code.length < src.length * 0.4, `${f}: dönüştürülmüş kaynak küçüldü (${t.code.length} / ${src.length})`);
+    ok(t.code && t.code.length < src.length * (src.length < 8000 ? 0.5 : 0.4), // küçük sözlükte sabit sarmalayıcı yükü oranı yükseltir
+       `${f}: dönüştürülmüş kaynak küçüldü (${t.code.length} / ${src.length})`);
     ok(/await (registerDictPacks|__nvRegisterPacks)\(\{ en: /.test(t.code), `${f}: dil yükleyicileri kayıtlı`);
   }
   console.log(`ok   ${all.size} anahtar, ${files.length} dosya: çakışma yok`);
