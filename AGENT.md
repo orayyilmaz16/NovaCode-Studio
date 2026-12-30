@@ -4,8 +4,8 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.44.11** (patch, 30.12.2026) · notlar `release-notes/v1.44.11.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Yeni özellikler: Çökmeyi sorun olarak bildir
+**Son sürüm v1.44.12** (patch, 30.12.2026) · notlar `release-notes/v1.44.12.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Düzeltmeler: Terminal belleği
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)

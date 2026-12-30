@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.12 - 30.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Düzeltmeler
+- **Terminal belleği:** Windows'ta kapattığın her terminal oturumu yaklaşık 11 MB bellek bırakıyordu; çok terminal açıp kapatınca uygulama giderek şişiyordu. Oturum kapanınca ilgili kaynak artık serbest bırakılıyor.
+
+### English
+#### Fixes
+- **Terminal memory:** On Windows every terminal session you closed left about 11 MB behind, so opening and closing many terminals made the app grow. The session's resources are now released when it ends.
+
 ## 1.44.11 - 30.12.2026
 <!-- level: patch -->
 ### Türkçe
