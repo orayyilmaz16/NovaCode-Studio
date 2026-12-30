@@ -935,6 +935,7 @@
 | `scripts/tests/formatter.test.cjs` | 158 |
 | `scripts/tests/from-comment.test.cjs` | 29 |
 | `scripts/tests/fs-handlers.test.cjs` | 316 |
+| `scripts/tests/fuzz-parsers.test.cjs` | 64 |
 | `scripts/tests/git-branchops.test.cjs` | 170 |
 | `scripts/tests/git-commitall.test.cjs` | 117 |
 | `scripts/tests/git-compare.test.cjs` | 135 |
