@@ -1499,6 +1499,7 @@
 | [[anlamsal-kod-dizini]] | `docs/brain/details/anlamsal-kod-dizini.md` | Yerel anlamsal kod dizini (G18): Ollama gömme, .nova-cache, @code anması, artımlı güncelleme, KVKK ve sınırlar |
 | [[arama-tarifleri]] | `docs/brain/details/arama-tarifleri.md` | Toplu yeniden düzenleme tarifleri (G35): .nova/recipes, yerleşik tarifler, arama paneli önizleme akışı, ajana devir, güvenlik |
 | [[ci-cd-gecmis]] | `docs/brain/details/ci-cd-gecmis.md` | CI/CD aksiyonunun tarihli geçmişi: denetim düzeltmeleri, PR #66 incelemesi, masaüstü derleme güvenilirliği |
+| [[ci-cd-kurucu-adimlari]] | `docs/brain/details/ci-cd-kurucu-adimlari.md` | CI/CD yol haritasında yalnız kurucunun hesabıyla yapılabilen işler: tam adımlar, neden, etkisi (30.12.2026) |
 | [[ci-cd-yol-haritasi]] | `docs/brain/details/ci-cd-yol-haritasi.md` | CI/CD, hızlı dağıtım, performans, ölçeklenebilirlik ve güvenlik için sıradaki iş listesi (öncelik, boyut, doğrulama ve risk ile; 29.12.2026) |
 | [[ci-hizlandirma-29-12]] | `docs/brain/details/ci-hizlandirma-29-12.md` | 29.12.2026 CI hızlandırma planı ve 18 maddelik CI/CD iş listesinin uygulama kayıtları (ölçümler, denenip geri alınanlar, açık işler) |
 | [[coklu-klasor]] | `docs/brain/details/coklu-klasor.md` | Çoklu klasör çalışma alanı (G69): ek kök kuralları, yol doğrulamasının kök kümesine genişlemesi, güven, .nova-workspace.json, sınırlar |

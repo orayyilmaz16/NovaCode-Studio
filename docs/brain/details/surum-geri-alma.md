@@ -38,7 +38,7 @@ purpose: Kötü çıkan sürümde geri alma kılavuzu: neyi güvenle yapabilirsi
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[ci-cd]]
-- **Kardeş notlar:** [[ci-cd-gecmis]] · [[ci-cd-yol-haritasi]] · [[ci-hizlandirma-29-12]] · [[kod-imzalama-arastirma]]
+- **Kardeş notlar:** [[ci-cd-gecmis]] · [[ci-cd-kurucu-adimlari]] · [[ci-cd-yol-haritasi]] · [[ci-hizlandirma-29-12]] · [[kod-imzalama-arastirma]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 
