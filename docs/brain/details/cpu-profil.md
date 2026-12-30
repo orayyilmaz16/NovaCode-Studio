@@ -17,5 +17,6 @@ KVKK/güvenlik: veri cihazdan çıkmaz, ağ/model çağrısı yok, çıktı düz
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[data-viewers]]
+- **Kardeş notlar:** [[data-viewers-besinci-tur-24-12-2026-akisli-json-gorse]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -49,6 +49,6 @@ Kapsam: kod imzalama (10) kurucu başvurusunu bekler, onun dışında hepsi sır
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[ci-cd]]
-- **Kardeş notlar:** [[ci-cd-gecmis]] · [[ci-cd-kurucu-adimlari]] · [[ci-cd-yol-haritasi]] · [[kod-imzalama-arastirma]] · [[surum-geri-alma]]
+- **Kardeş notlar:** [[ci-cd-gecmis]] · [[ci-cd-guvenlik-kapilari-pr-da-hata-bildirimi-a]] · [[ci-cd-kurucu-adimlari]] · [[ci-cd-otonom-akis-ozeti-25-11-2026]] · [[ci-cd-pr-ozeti-16-12-2026-anahtarsiz]] · [[ci-cd-yol-haritasi-kayit]] · [[ci-cd-yol-haritasi]] · [[kod-imzalama-arastirma]] · [[surum-geri-alma]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

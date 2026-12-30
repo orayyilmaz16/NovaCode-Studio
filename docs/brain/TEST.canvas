@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **352** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **24**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **353** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **24**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -303,7 +303,7 @@
 		{
 			"id": "t-obsidian",
 			"type": "text",
-			"text": "## obsidian (10 test)\n\n[[obsidian]]\n\n`obsidian` · `vault` · `draft-notes` · `vault-hook` · `check-links` · `kasa-bekci` · +4",
+			"text": "## obsidian (11 test)\n\n[[obsidian]]\n\n`obsidian` · `vault` · `draft-notes` · `vault-hook` · `check-links` · `kasa-bekci` · +5",
 			"x": 1040,
 			"y": 1528,
 			"width": 440,

@@ -32,5 +32,6 @@ purpose: Bulutta sürüm hazırlığı, etiket tamamlama, token ve PR şablonu a
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[versioning]]
+- **Kardeş notlar:** [[versioning-beta-kanali-23-12-2026]] · [[versioning-beta-kanali-gercek-istemcide-ayar-okunmu]] · [[versioning-otomatik-yayin-onay-sorulmaz-28-12-2026]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

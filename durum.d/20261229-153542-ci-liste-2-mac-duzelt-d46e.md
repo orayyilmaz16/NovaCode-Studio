@@ -1,1 +1,0 @@
-- 29.12.2026: Gece macOS testinde debug.test.cjs realpath farki (test duzeltildi). Acik: gece koşusu yeşil mi (02:41 UTC) izle. <!-- alan: ci-cd -->
