@@ -4,7 +4,7 @@
 
 ## Sürümler
 - Uygulama: **1.44.15**
-- Electron ^45.8.2 · React ^19.3.1 · Vite ^8.4.5 · TypeScript ~7.1.2 · Tailwind ^4.3.5
+- Electron ^45.8.3 · React ^19.3.1 · Vite ^8.4.5 · TypeScript ~7.1.2 · Tailwind ^4.3.5
 - Monaco: `@monaco-editor/react` ^4.7.0, `monaco-editor` ^0.58.0
 - GitHub OAuth Client ID tanımlı: evet
 
@@ -155,10 +155,10 @@
 | `electron/remote/ssh-transfer.cjs` | 231 |
 | `electron/remote/ssh-tunnel.cjs` | 65 |
 | `electron/remote/ssh.cjs` | 709 |
-| `electron/security/external-url.cjs` | 23 |
+| `electron/security/external-url.cjs` | 26 |
 | `electron/security/ipc-guard.cjs` | 61 |
 | `electron/security/netguard.cjs` | 122 |
-| `electron/security/paths.cjs` | 143 |
+| `electron/security/paths.cjs` | 161 |
 | `electron/security/roots.cjs` | 76 |
 | `electron/security/secret-files.cjs` | 5 |
 | `electron/security/secrets.cjs` | 66 |
@@ -760,7 +760,7 @@
 | `scripts/gen-file-icons.mjs` | 28 |
 | `scripts/health-monitor.mjs` | 679 |
 | `scripts/heap-detached.cjs` | 68 |
-| `scripts/ipc-input-report.mjs` | 73 |
+| `scripts/ipc-input-report.mjs` | 81 |
 | `scripts/kasa-bekci.mjs` | 113 |
 | `scripts/kasa-split.mjs` | 49 |
 | `scripts/live-check.cjs` | 159 |
@@ -945,6 +945,7 @@
 | `scripts/tests/from-comment.test.cjs` | 29 |
 | `scripts/tests/fs-handlers.test.cjs` | 316 |
 | `scripts/tests/fuzz-parsers.test.cjs` | 64 |
+| `scripts/tests/fuzz-security.test.cjs` | 80 |
 | `scripts/tests/git-branchops.test.cjs` | 170 |
 | `scripts/tests/git-commitall.test.cjs` | 117 |
 | `scripts/tests/git-compare.test.cjs` | 135 |

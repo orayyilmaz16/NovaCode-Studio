@@ -26,6 +26,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # RELEASE_TOKEN (fine-grained PAT) varsa dal ve PR onunla açılır: zorunlu kontroller kendiliğinden başlar (GITHUB_TOKEN ile açılan PR'da başlamaz; 30.12.2026 #939)
+          token: ${{ secrets.RELEASE_TOKEN || github.token }}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
@@ -37,7 +40,8 @@ jobs:
       - name: Yükselt, PR aç, CI ve güvenlik taraması
         if: steps.latest.outputs.outdated == 'true'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          HAS_RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN != '' }}
           VER: ${{ steps.latest.outputs.electron }}
           CHROME: ${{ steps.latest.outputs.chrome }}
           NODEV: ${{ steps.latest.outputs.node }}
@@ -55,7 +59,9 @@ jobs:
           git push origin "$branch"
           gh pr create --base main --head "$branch" --title "chore(deps): bump electron to ${VER}" \
             --body "Otomatik: Electron ${VER} (Chromium ${CHROME}, Node.js ${NODEV}). CI ve güvenlik taraması yeşil olunca birleşir."
-          # GITHUB_TOKEN ile açılan PR'da iş akışları kendiliğinden başlamaz; zorunlu kontroller elle tetiklenir
-          gh workflow run ci-cd.yml --ref "$branch"
-          gh workflow run security.yml --ref "$branch"
+          # RELEASE_TOKEN yoksa GITHUB_TOKEN ile açılan PR'da iş akışları kendiliğinden başlamaz; zorunlu kontroller elle tetiklenir (varsa PR olayı zaten başlatır, çift koşu olmasın)
+          if [ "$HAS_RELEASE_TOKEN" != "true" ]; then
+            gh workflow run ci-cd.yml --ref "$branch"
+            gh workflow run security.yml --ref "$branch"
+          fi
           gh pr merge --auto --squash "$branch"

@@ -17,7 +17,10 @@ function safeHttpsUrl(raw, hosts) {
   try { u = new URL(raw); } catch { return null; }
   if (u.protocol !== 'https:' || u.username || u.password) return null;
   if (Array.isArray(hosts) && !hosts.includes(u.hostname.toLowerCase())) return null;
-  return u.toString();
+  const out = u.toString();
+  // Kararlılık: normalleşmiş adres yeniden ayrıştırılınca aynı olmalı (IDN/punycode gibi ayrıştırıcı uç durumlarında kendi çıktısını reddeden adres işletim sistemine verilmez; fuzz bulgusu 30.12.2026)
+  try { if (new URL(out).toString() !== out) return null; } catch { return null; }
+  return out;
 }
 
 module.exports = { safeHttpsUrl };

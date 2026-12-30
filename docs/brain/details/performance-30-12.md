@@ -9,7 +9,7 @@ purpose: Performans turu 30.12.2026: paketli açılış taban ölçümü, render
 
 ## Paketli açılış (v1.44.14 + bu tur, `release/win-unpacked`, 10 koşu, makine boşta değil)
 - Pencere hazır (`main-start` → `ready-to-show`) p50 **823 ms**, p95 896 ms; sayfa yüklendi p50 456 ms; **etkileşime hazır** (renderer `nova-interactive`, gezinme başlangıcından) p50 **614 ms**, p95 669 ms; süreç toplamı p50 1,7 sn. İlk (soğuk) koşu: 850 / 628 ms; kurulum sonrası gerçek soğuk (antivirüs taraması, boş V8 önbelleği) bu düzenekte ayrılamaz.
-- Taban (`perf-baseline.json`, 16.12.2026) en iyi 499 ms'ydi; şimdi en iyi 788 ms. Fark sürümden mi makine yükünden mi ayrılamadı (eski sürümle yan yana koşu yok); tavan (1498 ms) altında. **Tavan gevşetilmedi.** Bir sonraki beta etiketinde `startup_ci` verisiyle yeniden bakılır.
+- Taban (`perf-baseline.json`, 16.12.2026) en iyi 499 ms'ydi; şimdi en iyi 788 ms. **A/B ile çözüldü (30.12.2026, ikinci tur):** 15.12.2026 kaynağı (e9aa9796, bugünkü bağımlılıklarla paketlendi) ile güncel sürüm aynı makinede art arda, 2 tur × 6 koşu ölçüldü. Pencere hazır en iyi: eski 723 / 845 ms, güncel 802 / 814 ms; sıcak p50: eski 770 / 957, güncel 839 / 861 ms. Fark tur-arası gürültüsünün (±100 ms) içinde: **sürümden kaynaklı gerileme yok**, 499 ms'lik taban o günkü boş makinenin ölçümüydü. Tavan (1498 ms) gevşetilmedi.
 - Zaman çizelgesi (ms): main-start 49 → app-ready 185 → window-created 265 → ertelenmiş modüller 377 → did-finish-load 538 → ready-to-show 904. Renderer (gezinme başına): ana paket çalışmaya başlar ≈ 230, dil paketi hazır +1,5 ms (**dil yüklemesi açılışı bloklamıyor**), etkileşime hazır ≈ 585. Yani ilk çizimden önceki en büyük pay, betik yüklendikten sonraki React ilk render'ı (≈ 350 ms).
 
 ## Renderer açılış profili (`npx electron scripts/boot-profile.cjs`)
@@ -39,3 +39,10 @@ purpose: Performans turu 30.12.2026: paketli açılış taban ölçümü, render
 - **Kardeş notlar:** [[performance-29-12]] · [[performance-gecmis]] · [[performance-guvenlik-acik]] · [[performance-ilk-render]] · [[performance-olcumler]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Güvenlik fuzz'ı ve CI iyileştirmeleri (30.12.2026, ikinci tur)
+- **`scripts/tests/fuzz-security.test.cjs`** (tohumlu, 6000 adres + 4000 yol): `safeHttpsUrl` ve `createGuards`. İki gerçek bulgu: (1) `safeHttpsUrl` bazı IDN/punycode girdilerinde kendi ayrıştırıcısının yeniden ayrıştıramadığı adres döndürüyordu → çıktı yeniden ayrıştırılıp kararlı değilse `null`. (2) POSIX'te `ws/bağ/..`: `path.resolve` sözcüksel daraltır (ws), çekirdek fiziksel çözer (bağın hedefinin üstü); symlink dışarıyı gösterirse doğrulanan yol ile açılan yol ayrışırdı → `physicalNearest` ile iki çözüm karşılaştırılır, ayrışırsa ret (yalnız `..` içeren yollarda, Windows'ta gerekmez). POSIX davranışı CI'da (ubuntu/macOS) sınanır, Windows'ta sözcüksel çözüm zaten işletim sisteminin çözümüyle aynıdır.
+- **`runtime-watch.yml`:** PR artık `RELEASE_TOKEN` ile açılır (varsa); PR olayı zorunlu kontrolleri kendisi başlatır, `gh workflow run` yalnız anahtar yoksa yedek. #939'da bot PR'ının kontrolleri başlamadığı için elle tetiklemek gerekmişti.
+- **`.gitleaksignore`:** tüm geçmişi tarayan `workflow_dispatch` güvenlik koşusu üç sahte test değerinde (`hunter22x`, `gizli-anahtar-123`, `abcdefgh12345678`) düşüyordu; parmak izleri eklendi (gerçek sır yok).
+- **CI `cizim` işine** "Editör sekmesi bellek denetimi" (`--scenario editor --check`, xvfb) eklendi; Linux'ta ilk koşu olduğundan `continue-on-error` (bilgi). İki ardışık yeşilden sonra kapıya çevrilir.
+- **`ipc-input-report.mjs --perf <perf-ipc.json>`:** adaylara çalışma zamanı kullanımını ekler. Altı "yol doğrulayıcısı görünmüyor" adayı yeniden incelendi (`git:worktreeAdd/Remove` `wt.validNewDir/removable`, `extsb:search` `NAME_RE`): doğrulama yardımcı işlevde, yanlış pozitif.

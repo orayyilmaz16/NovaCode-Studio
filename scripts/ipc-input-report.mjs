@@ -3,7 +3,8 @@
 // Her `ipcMain.handle('kanal', (_event, ...args) => ...)` için: parametre var mı, gövdede doğrulama işareti var mı,
 // dosya yolu gibi adlanan parametre yol doğrulayıcısına (isValidPath, guards, relInside, resolveIn…) giriyor mu.
 // Sezgiseldir (statik metin): "doğrulama işareti yok" = incelenecek aday, kesin açık değil. Karar insana kalır.
-//   node scripts/ipc-input-report.mjs [--json] [--all]   |   npm run ipc:girdi
+//   node scripts/ipc-input-report.mjs [--json] [--all] [--perf <perf-ipc.json>]   |   npm run ipc:girdi
+// --perf: NOVA_PERF_IPC=1 çıktısı (kanal adı + sayı/ms/KB; içerik yok) ile birleştirir: adaylar çalışma zamanında kullanılıp kullanılmadığıyla işaretlenir, görülmeyen kanal sayısı yazılır.
 // KVKK: yalnız kaynak kodu okunur; veri gitmez.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
@@ -65,7 +66,14 @@ function main() {
   if (process.argv.includes("--json")) { console.log(JSON.stringify({ toplam: rows.length, argumanli: withArgs.length, doğrulamasız: noCheck, yolDoğrulamasız: pathNo }, null, 2)); return; }
   console.log(`İnceleme: ${noCheckAll.length - noCheck.length} işleyici elle incelenmiş (scripts/ipc-reviewed.json)${stale.length ? `, bayat kayıt: ${stale.join(", ")}` : ""}`);
   console.log(`IPC işleyici: ${rows.length}; argüman alan: ${withArgs.length}; gövdede hiç doğrulama işareti olmayan: ${noCheck.length}; yol adlı argüman alıp yol doğrulayıcısı görünmeyen: ${pathNo.length}`);
-  const show = (title, list) => { if (!list.length) return; console.log(`\n${title}`); for (const r of list) console.log(`  ${r.channel.padEnd(34)} ${r.file}:${r.line}  (${r.args.join(", ")})`); };
+  // --perf: çalışma zamanı kullanımı (yalnız kanal adı + sayılar). perf-ipc.json yalnız en çok kullanılan 15'i içerir; tam liste için NOVA_PERF_IPC_FILE ile birden çok koşu birleştirilebilir.
+  const pi = process.argv.indexOf("--perf");
+  let seen = null;
+  if (pi >= 0 && process.argv[pi + 1]) {
+    try { const j = JSON.parse(readFileSync(process.argv[pi + 1], "utf8")); seen = new Map(); for (const k of ["byCalls", "byTime", "byBytes"]) for (const r of j[k] || []) seen.set(r.channel, r); console.log(`Çalışma zamanı: ${j.channels} kanal çağrıldı (özet ${seen.size} kanalı listeliyor); ${rows.length} kanaldan %${Math.round((j.channels / rows.length) * 100)}'ı bu koşuda denendi`); } catch { console.log("Çalışma zamanı verisi okunamadı (--perf)"); }
+  }
+  const tag = (r) => (seen ? (seen.has(r.channel) ? `  [çalışma zamanı: ${seen.get(r.channel).calls} çağrı, ${seen.get(r.channel).totalMs} ms]` : "  [bu koşuda görülmedi]") : "");
+  const show = (title, list) => { if (!list.length) return; console.log(`\n${title}`); for (const r of list) console.log(`  ${r.channel.padEnd(34)} ${r.file}:${r.line}  (${r.args.join(", ")})${tag(r)}`); };
   show("Yol adlı argüman, yol doğrulayıcısı görünmüyor (önce bunlara bak):", pathNo);
   if (process.argv.includes("--all")) show("Hiç doğrulama işareti yok:", noCheck.filter((r) => !pathNo.includes(r)));
   console.log("\nNot: sezgisel rapor; işaret yoksa kesin açık demek değildir (doğrulama yardımcı işlevde olabilir). Kod değiştirilmedi.");

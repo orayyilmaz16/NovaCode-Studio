@@ -10,3 +10,8 @@ b59f667f7f6f81125e8e5d17f85e4afa601fb375:scripts/tests/ai-security.test.cjs:gene
 afd5cf4023519391294b08b03951d191aea1e79f:scripts/tests/ai-commit.test.cjs:generic-api-key:55
 # draft-notes testi: gizli dosya içeriğinin taslağa sızmadığını denemek için yazılan SAHTE değer (gerçek sır yok); sonraki commit'te çalışma anında birleştirmeye çevrildi, geçmişte kalan satır bu parmak izidir.
 ba882de60da701ba6c44f6aa5c1e5ff3dbc06ebd:scripts/tests/draft-notes.test.cjs:generic-api-key:66
+
+# Gizli değer maskeleme/tarama testlerinin sahte örnek girdileri (hunter22x, gizli-anahtar-123, abcdefgh12345678; gerçek sır yok). Tüm geçmişi tarayan workflow_dispatch koşusunu da geçirir (30.12.2026)
+5ee61e7f74c885f0b5d198f746a8cc53f1fe67f4:scripts/tests/terminal-blocks.test.cjs:generic-api-key:209
+68cd08a74af1d8ad269beb8ef6a1afb4f99ddc27:scripts/tests/error-loop.test.cjs:generic-api-key:33
+bd06aa896ea6cb6643405bf7567591ccc2d26c8f:scripts/tests/editor-nav4.test.cjs:generic-api-key:150
