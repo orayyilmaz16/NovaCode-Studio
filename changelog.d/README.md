@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261230-074745-acilis-hizi-kovasi-1024|improve · Açılış hızı sayacı]] → [[analytics]] · [[performance]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

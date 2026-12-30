@@ -9,7 +9,13 @@ type LangEvent = `lang_${typeof LANG_EVENTS[number] | 'other'}`;
 export type AnalyticsEvent =
   | 'app_start' | 'panel_files' | 'panel_search' | 'panel_git' | 'panel_extensions' | 'panel_debug'
   | 'panel_terminal' | 'panel_ai' | 'panel_settings' | 'file_save' | 'code_run'
-  | LangEvent | 'github_login' | 'github_logout' | 'update_check' | 'update_install' | 'app_error';
+  | LangEvent | 'github_login' | 'github_logout' | 'update_check' | 'update_install' | 'app_error'
+  | 'startup_fast' | 'startup_mid' | 'startup_slow';
+
+/** Açılış süresi (ms, sayfa gezinmesinden bu ana) → 3 kovadan biri. Süre kendisi gönderilmez, yalnız kova sayılır (C6, rızaya bağlı). */
+export function startupBucket(ms: number): 'startup_fast' | 'startup_mid' | 'startup_slow' {
+  return ms < 2000 ? 'startup_fast' : ms < 5000 ? 'startup_mid' : 'startup_slow';
+}
 
 /** Monaco dil kimliğinden izinli dil olayı (düz metin ve bilinmeyenler `lang_other`). */
 export function langEvent(languageId: string): LangEvent {
@@ -51,7 +57,7 @@ export function useAnalytics(enabled: boolean, lang: string) {
       try {
         const st = await a.setConsent(enabled);
         if (dead) return;
-        if (st.enabled && !started.current) { started.current = true; a.track('app_start'); }
+        if (st.enabled && !started.current) { started.current = true; a.track('app_start'); a.track(startupBucket(performance.now())); }
         if (enabled && !st.asked) void a.markAsked(); // ayardan açan kişiye ayrıca sorulmaz
         if (!enabled && st.configured && !st.asked) timer = setTimeout(() => { if (!dead) setAsk(true); }, 4000);
       } catch {

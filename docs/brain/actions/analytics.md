@@ -21,6 +21,7 @@ Amaç: hangi bölümlerin kullanıldığını **kimseyi tanımadan** görmek (ü
 | **Oturum** | `github_login`, `github_logout` | Yalnız giriş/çıkış **geçişi** (hesap adı yok; açılışta kayıtlı oturumun yüklenmesi sayılmaz) |
 | **Güncelleme** | `update_check` (kullanıcı menüden denetleyince), `update_install` | Otomatik 6 saatlik denetim sayılmaz |
 | **Sağlık** | `app_error` | Yakalanmamış hata/söz reddi **sayısı** (mesaj/yığın yok; oturum başına en çok 20) |
+| **Açılış hızı** | `startup_fast` (< 2 sn), `startup_mid` (2–5 sn), `startup_slow` (> 5 sn) | Açılışta (rıza varsa) **tek** kova sayılır; ölçülen süre, cihaz ya da kimlik gönderilmez (C6, 30.12.2026) |
 
 Yeni olay = üç yerde (istemci `electron/app/analytics.cjs`, sunucu `analytics-server.mjs`, `src/services/analytics.ts` tipi) + bu tablo + test (`analytics.test.cjs` üçünün eşitliğini denetler). İzinli olmayan ad sessizce atılır. Dosya adı, yol, içerik, arama sözcüğü, komut metni, hesap adı, hata mesajı **asla** olay olamaz.
 
@@ -78,6 +79,7 @@ Veri sorumlusu: NovaCode Studio. **İşlenen veri:** uygulama sürümü, işleti
 - **Kullanıcı belgesi:** [[Gizlilik-ve-Guvenlik]] · [[Privacy-and-Security]]
 - **Denetleyen testler:** `analytics.test.cjs`
 - **İzlediği kod:** `src/services/analytics.ts`, `server/analytics-deploy/`, `electron/app/analytics.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Son devir notları:** [[20261230-074745-c6-acilis-kovasi-4c3e|30.12.2026 · c6-acilis-kovasi]]
 - **İlgili kararlar (tahmini):** [[karar-2026-11#27.11.2026 (anonim analitik)|27.11.2026 (anonim analitik)]] · [[karar-2026-11#27.11.2026 — Senkron sunucusu metrik ve hata izleme (`/metrics`, `status.sh`)|27.11.2026 — Senkron sunucusu metrik ve hata izleme (`/…]]
 - **Son sürümler (tahmini):** [[v1.9.4]]
 - **Harita:** [[MAP]]

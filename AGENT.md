@@ -157,6 +157,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 30.12.2026: C6: acilis hizi 3 kova olayi (startup_fast/mid/slow) riza varsa sayilir; KVKK karari DECISIONS'ta (kurucu onayi 30.12.2026). Acik: ENDPOINT hala bos; sunucu alan adi/konumu belirlenince doldur ve aydinlatmaya yurt disi bilgisini ekle. <!-- alan: analytics -->
 - 30.12.2026: B1: rollout.yml (elle, yuzde 10/25/50/100) + rollout-yml.mjs eklendi; varsayilan %100 degismedi. Acik: bir sonraki beta etiketinde rollout'u dene (25 -> 100), electron-updater'in beklenen davranisini dogrula; sonra kararli icin kullan. <!-- alan: ci-cd -->
 - 30.12.2026: B4: release-desktop environment (beta/production), korumasiz. Acik: sonraki gercek surumde ortamin olustugunu ve release+attestation'in sorunsuz gectigini dogrula. Siradaki B1 (kademeli yayin, once beta). <!-- alan: ci-cd -->
 - 30.12.2026: B3: basarisiz verify-release/kurulum-duman issue'suna geri alma onerisi (rollback-hint.sh, yalniz metin). Siradaki B4 (environment), B1 (kademeli yayin, beta once). <!-- alan: ci-cd -->
@@ -166,5 +167,4 @@ Kurallar:
 - 30.12.2026: E5 (harden-runner audit, hizli isi) ve D2 (Trivy, docker.yml) eklendi; DECISIONS kaydi var. Acik: ilk kosuda Trivy gurultusunu ve harden-runner panelini kontrol et; birkac hafta sonra E5 engelleme kipi karari. A4/A5/B1/B3/B4 imza gelince. <!-- alan: ci-cd -->
 - 30.12.2026: B7 (surum notu TR/EN tutarlilik testi) yapildi. A4/A5, B1, B3, B4, D2 gerekceyle ertelendi (yol haritasinda). Acik: C3 bellek senaryosu, C5 cizim PR yorumu, C1 kapi (>=20 surum veri), kayit duzelince npm audit signatures uyarisi. <!-- alan: ci-cd -->
 - 30.12.2026: npm audit signatures: kayit sunucusu electron-publish@26.18.0 icin kalici 'OK' (gecersiz JSON) dondurdu; FETCH_ERROR artik 3 denemeden sonra uyari, gercek imza sorunu kapiyi kirmaya devam eder. Acik: kayit duzelince uyarinin kalktigini kontrol et. <!-- alan: ci-cd -->
-- 30.12.2026: npm audit minimatch<=11.0.24 ve tar<=8.2.0 (GHSA) CI kapisini kirdi; overrides ile minimatch 11.0.31, tar 8.2.3. Yalniz derleme araci (dev). <!-- alan: ci-cd -->
 <!-- durum:end -->

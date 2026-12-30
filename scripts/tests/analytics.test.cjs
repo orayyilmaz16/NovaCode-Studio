@@ -138,6 +138,10 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-an-'));
   const at = (title) => lines.findIndex((l) => l.startsWith(title));
   ok(at('Diller') >= 0 && /python +4/.test(lines[at('Diller') + 1]) && at('Oturum') >= 0 && /github_login/.test(lines[at('Oturum') + 1]), 'rapor çıktısı dilleri ve oturum olaylarını ayrı gruplar');
 
+  // C6: açılış hızı yalnız 3 kova olarak sayılır (ham süre gönderilmez); kova eşikleri kaynakta sabit
+  const tsSrcC6 = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'services', 'analytics.ts'), 'utf8');
+  ok(/ms < 2000 \? 'startup_fast' : ms < 5000 \? 'startup_mid' : 'startup_slow'/.test(tsSrcC6) && /a\.track\(startupBucket\(performance\.now\(\)\)\)/.test(tsSrcC6), 'açılış hızı 3 kovaya sayılır, süre gönderilmez');
+
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log(fails ? `\n${fails} başarısız` : '\ntüm testler geçti');
 })().catch((e) => { console.error(e); process.exitCode = 1; });

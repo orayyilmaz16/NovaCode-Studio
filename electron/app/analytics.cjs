@@ -23,6 +23,8 @@ const EVENTS = Object.freeze([
   'lang_java', 'lang_csharp', 'lang_cpp', 'lang_php', 'lang_ruby', 'lang_shell', 'lang_sql', 'lang_yaml', 'lang_other',
   // Oturum/güncelleme/sağlık: yalnız SAYI (hesap adı, sürüm metni, hata mesajı yok)
   'github_login', 'github_logout', 'update_check', 'update_install', 'app_error',
+  // Açılış hızı kovası (RUM, C6): yalnız 3 kovadan biri SAYILIR; ölçülen süre, cihaz ya da kimlik gönderilmez
+  'startup_fast', 'startup_mid', 'startup_slow',
 ]);
 const OSES = Object.freeze(['win', 'mac', 'linux']);
 const LANGS = Object.freeze(['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az']);
