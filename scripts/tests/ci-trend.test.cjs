@@ -16,4 +16,14 @@ const ok = (c, m) => { assert.ok(c, m); console.log("ok   " + m); };
   const md = t.trendMd(r, 7);
   ok(md.includes("son 7 gün") && md.includes("**pull_request:** 2 koşu, ortanca 2 dk 30 sn") && md.includes("Testler — 1 dk 10 sn"), "Markdown biçimi");
   ok(t.trendMd({ byEvent: {}, jobs: [] }, 7).includes("başarılı koşu yok"), "boş aralık");
+  // iş akışı sağlığı: hata/iptal/atlanan sayımı, takılı koşu (>24 sa) süreye girmez, gürültü adayı
+  const wr = (name, c, a, b) => ({ name, conclusion: c, run_started_at: a, updated_at: b });
+  const H = t.buildHealth([
+    wr("CI", "success", "2026-12-29T10:00:00Z", "2026-12-29T10:10:00Z"), wr("CI", "failure", "2026-12-29T11:00:00Z", "2026-12-29T11:05:00Z"),
+    wr("Bot", "cancelled", "2026-12-29T10:00:00Z", "2026-12-30T16:00:00Z"),
+    ...Array.from({ length: 10 }, () => wr("Atlanan", "skipped", "2026-12-29T10:00:00Z", "2026-12-29T10:00:05Z"))]);
+  const ci = H.find((x) => x.name === "CI"), bot = H.find((x) => x.name === "Bot");
+  ok(ci.n === 2 && ci.fail === 1 && ci.min === 15 && bot.cancel === 1 && bot.stuck === 1 && bot.min === 0, "sağlık: hata/iptal sayılır, takılı koşu süreye girmez");
+  const hm = t.healthMd(H, 7);
+  ok(hm.includes("| CI | 2 | 1 |") && hm.includes("Toplam 13 koşu") && hm.includes("gürültü adayı): Atlanan") && t.healthMd([], 7).includes("Koşu yok"), "sağlık: tablo + gürültü adayı + boş");
 })().catch((e) => { console.error(e); process.exit(1); });
