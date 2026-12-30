@@ -24,6 +24,30 @@ export function buildTrend(runs, jobsByRun = {}) {
   const jobs = Object.entries(per).map(([name, v]) => ({ name, median: median(v), n: v.length })).sort((a, b) => b.median - a.median).slice(0, 8);
   return { byEvent, jobs };
 }
+/** Tüm iş akışları: koşu sayısı, hata/iptal/atlanan, toplam süre (dk). 24 saatten uzun koşu takılı sayılır ve toplama girmez. Saf, testli. */
+export function buildHealth(runs) {
+  const per = {};
+  for (const r of runs) {
+    const w = sec(r.run_started_at || r.created_at, r.updated_at);
+    const x = (per[r.name] ||= { n: 0, fail: 0, cancel: 0, skip: 0, stuck: 0, sec: 0 });
+    x.n++;
+    if (r.conclusion === "failure") x.fail++;
+    else if (r.conclusion === "cancelled") x.cancel++;
+    else if (r.conclusion === "skipped") x.skip++;
+    if (w > 86400) x.stuck++; else x.sec += w;
+  }
+  return Object.entries(per).map(([name, v]) => ({ name, ...v, min: Math.round(v.sec / 60) })).sort((a, b) => b.min - a.min);
+}
+export function healthMd(h, days) {
+  const L = ["", `### İş akışı sağlığı (son ${days} gün, tüm iş akışları)`, ""];
+  if (!h.length) return L.concat("Koşu yok.\n").join("\n");
+  const tot = h.reduce((a, x) => a + x.n, 0), mins = h.reduce((a, x) => a + x.min, 0), fail = h.reduce((a, x) => a + x.fail, 0);
+  L.push(`Toplam ${tot} koşu, ${mins} dk, ${fail} hata (%${tot ? Math.round((fail / tot) * 100) : 0}).`, "", "| iş akışı | koşu | hata | iptal | atlanan | takılı | dk |", "|---|---|---|---|---|---|---|");
+  for (const x of h.slice(0, 12)) L.push(`| ${x.name} | ${x.n} | ${x.fail} | ${x.cancel} | ${x.skip} | ${x.stuck} | ${x.min} |`);
+  const noisy = h.filter((x) => x.n >= 10 && x.skip / x.n >= 0.8).map((x) => x.name);
+  if (noisy.length) L.push("", `Çoğu koşusu atlanan (gürültü adayı): ${noisy.join(", ")}`);
+  return L.join("\n") + "\n";
+}
 export function trendMd(t, days) {
   const L = [`### CI süre trendi (son ${days} gün, başarılı koşular)`, ""];
   const ev = Object.entries(t.byEvent);
@@ -41,6 +65,8 @@ function main(argv) {
   const runs = gh(`repos/${repo}/actions/workflows/ci-cd.yml/runs?status=success&per_page=100&created=>=${since}`).workflow_runs || [];
   const jobsByRun = {};
   for (const r of runs.filter((x) => x.event === "pull_request").slice(0, nj)) jobsByRun[r.id] = gh(`repos/${repo}/actions/runs/${r.id}/jobs?per_page=100`).jobs;
-  process.stdout.write(trendMd(buildTrend(runs, jobsByRun), days));
+  let health = "";
+  try { health = healthMd(buildHealth(gh(`repos/${repo}/actions/runs?per_page=100&created=>=${since}`).workflow_runs || []), days); } catch { /* sağlık bölümü bilgi amaçlı */ }
+  process.stdout.write(trendMd(buildTrend(runs, jobsByRun), days) + health);
 }
 if (process.argv[1] && /ci-trend\.mjs$/.test(process.argv[1].replace(/\\/g, "/"))) main(process.argv.slice(2));
