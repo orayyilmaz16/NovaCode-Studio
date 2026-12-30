@@ -113,7 +113,7 @@
 | `electron/ai/semindex.cjs` | 161 |
 | `electron/ai/whisper.cjs` | 90 |
 | `electron/app/agent-window.cjs` | 235 |
-| `electron/app/analytics.cjs` | 152 |
+| `electron/app/analytics.cjs` | 154 |
 | `electron/app/crashlog.cjs` | 111 |
 | `electron/app/perf.cjs` | 136 |
 | `electron/app/update-helper.cjs` | 143 |
@@ -411,7 +411,7 @@
 | `src/services/aiCompletion.ts` | 204 |
 | `src/services/aiContext.ts` | 37 |
 | `src/services/aiLive.ts` | 26 |
-| `src/services/analytics.ts` | 72 |
+| `src/services/analytics.ts` | 78 |
 | `src/services/announcer.ts` | 55 |
 | `src/services/appHelpers.ts` | 39 |
 | `src/services/appMenus.ts` | 257 |
@@ -835,7 +835,7 @@
 | `scripts/tests/ai-search.test.cjs` | 125 |
 | `scripts/tests/ai-security.test.cjs` | 84 |
 | `scripts/tests/ai-tools.test.cjs` | 84 |
-| `scripts/tests/analytics.test.cjs` | 143 |
+| `scripts/tests/analytics.test.cjs` | 147 |
 | `scripts/tests/app-helpers.test.cjs` | 37 |
 | `scripts/tests/app-size.test.cjs` | 21 |
 | `scripts/tests/audit.test.cjs` | 71 |
@@ -1160,7 +1160,7 @@
 ### Sunucu
 | Dosya | Satır |
 |---|---|
-| `server/analytics-server.mjs` | 135 |
+| `server/analytics-server.mjs` | 136 |
 | `server/sync-server.mjs` | 451 |
 
 ## IPC kanalları
