@@ -40,4 +40,14 @@ ok(prt.length === 0, 'hiçbir iş akışı pull_request_target ile tetiklenmez '
 // Artifact'lar sonsuza kadar kalmaz (depolama + sızıntı yüzeyi): her yüklemede retention-days
 const noRet = steps.filter(({ s }) => String(s.uses || '').startsWith('actions/upload-artifact') && !(s.with && Number(s.with['retention-days']) > 0)).map((b) => b.f + ':' + b.j);
 ok(noRet.length === 0, 'her artifact yüklemesinde retention-days var ' + noRet.join(', '));
+// Bot PR hatları: PR açan her iş akışı ci-cd + security koşusunu da elle tetikler (GITHUB_TOKEN PR'ı zorunlu kontrolleri kendiliğinden başlatmaz; Semgrep atlanırsa PR sonsuza dek bekler)
+const botPr = docs.map((x) => x[0]).filter((f) => /gh pr create/.test(rd(f)));
+const botBad = botPr.filter((f) => !(/gh workflow run ci-cd\.yml/.test(rd(f)) && /gh workflow run security\.yml/.test(rd(f))));
+ok(botPr.length >= 6 && botBad.length === 0, 'bot PR açan iş akışları ci-cd + security koşusunu tetikler (' + botPr.length + ' iş akışı) ' + botBad.join(', '));
+// Dal koruması zorunlu kontrol adları iş adlarıyla birebir (yeniden adlandırma main'i kilitler)
+const jobNames = new Set(docs.flatMap(([, d]) => Object.values(d.jobs || {}).map((v) => v.name)));
+ok(jobNames.has('Kalite, Güvenlik ve Performans') && jobNames.has('Statik kod taraması (Semgrep)'), 'zorunlu kontrol adları (Kalite, Güvenlik ve Performans / Statik kod taraması (Semgrep)) iş adı olarak duruyor');
+// harden-runner: sabitlenmiş sürüm; engelleme yalnız hızlı kapıda, diğerlerinde yalnız izleme
+const hr = steps.filter(({ s }) => String(s.uses || '').startsWith('step-security/harden-runner'));
+ok(hr.length >= 5 && hr.every(({ s }) => /@[0-9a-f]{40}$/.test(s.uses)) && hr.filter(({ f }) => f === 'security.yml').every(({ s }) => s.with['egress-policy'] === 'audit'), 'harden-runner: SHA sabitli, security.yml işlerinde yalnız izleme (audit) kipi');
 process.exit(fails ? 1 : 0);

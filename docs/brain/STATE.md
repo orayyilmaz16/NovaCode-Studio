@@ -1172,7 +1172,7 @@
 | `scripts/tests/watch-coverage.test.cjs` | 30 |
 | `scripts/tests/whats-new.test.cjs` | 80 |
 | `scripts/tests/wiki.test.cjs` | 65 |
-| `scripts/tests/workflow-hygiene.test.cjs` | 43 |
+| `scripts/tests/workflow-hygiene.test.cjs` | 53 |
 | `scripts/tests/workflow-tools.test.cjs` | 77 |
 | `scripts/tests/workspace-roots.test.cjs` | 99 |
 | `scripts/tests/workspace-settings.test.cjs` | 122 |
