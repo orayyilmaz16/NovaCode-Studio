@@ -6,12 +6,13 @@ type: harita
 
 > `scripts/vault.mjs` üretir (aksiyon ön yazısındaki `watches` ve `enforcedBy`'dan); **elle düzenleme**. Bir kod dosyasını ya da klasörü değiştirince hangi aksiyon notunu (ve hangi testi) gözden geçireceğini söyler. Bağlam: [[MAP]].
 
-643 izlenen yol, 46 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
+644 izlenen yol, 46 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
 
 | Kod yolu | Aksiyon | Denetleyen test |
 |---|---|---|
 | `.claude/settings.json` | [[doc-sync]] | `docsync.test.cjs`, `open-items.test.cjs`, `error-loop.test.cjs`, `setup-signing.test.cjs` |
 | `.githooks/pre-push` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs`, `kasa-split.test.cjs` |
+| `.github/actions/kur-node/action.yml` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs`, `ci-report.test.cjs`, `render-diff.test.cjs`, `rollback-hint.test.cjs`, `release-environment.test.cjs`, `rollout-yml.test.cjs` |
 | `.github/labeler.yml` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs`, `ci-report.test.cjs`, `render-diff.test.cjs`, `rollback-hint.test.cjs`, `release-environment.test.cjs`, `rollout-yml.test.cjs` |
 | `.github/pull_request_template.md` | [[qa-agile]] | `autopilot.test.cjs`, `repo-meta.test.cjs` |
 | `.github/workflows/` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs`, `ci-report.test.cjs`, `render-diff.test.cjs`, `rollback-hint.test.cjs`, `release-environment.test.cjs`, `rollout-yml.test.cjs` |

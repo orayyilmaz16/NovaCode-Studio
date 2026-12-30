@@ -29,9 +29,7 @@ jobs:
         with:
           # RELEASE_TOKEN (fine-grained PAT) varsa dal ve PR onunla açılır: zorunlu kontroller kendiliğinden başlar (GITHUB_TOKEN ile açılan PR'da başlamaz; 30.12.2026 #939)
           token: ${{ secrets.RELEASE_TOKEN || github.token }}
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: 24
+      - uses: ./.github/actions/kur-node
 
       - name: Son kararlı Electron sürümü
         id: latest

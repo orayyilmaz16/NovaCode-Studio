@@ -72,7 +72,7 @@ const root = path.join(__dirname, '..', '..');
   const wf = fs.readFileSync(path.join(root, '.github/workflows/kasa-bekci.yml'), 'utf8');
   ok(/cron:\s*"\d+ \d+ \* \* 1"/.test(wf) && /workflow_dispatch/.test(wf), 'iş akışı: haftalık ve elle tetiklenir');
   ok(/permissions:\s*\n\s*contents:\s*read\s*\n\s*issues:\s*write/.test(wf) && !/secrets\./.test(wf) && /persist-credentials:\s*false/.test(wf) && /fetch-depth:\s*0/.test(wf), 'iş akışı: yalnız okuma + issues, gizli anahtar yok, tam geçmiş (bayat hesabı)');
-  ok(['checkout', 'setup-node', 'github-script'].every((a) => new RegExp(`uses: actions/${a}@[0-9a-f]{40}`).test(wf)), 'iş akışı: eylemler tam SHA ile sabitli');
+  ok(['checkout', 'github-script'].every((a) => new RegExp(`uses: actions/${a}@[0-9a-f]{40}`).test(wf)) && /uses: \.\/\.github\/actions\/kur-node/.test(wf), 'iş akışı: eylemler tam SHA ile sabitli');
   ok(/kasa-bekci\.mjs --out/.test(wf) && /count === 0/.test(wf) && /state: 'closed'/.test(wf), 'iş akışı: sayı 0 ise issue kapanır');
   console.log(fails ? `\n${fails} test BAŞARISIZ` : '\nTüm kasa bekçisi testleri geçti');
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -68,11 +68,10 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+      - uses: ./.github/actions/kur-node
         with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
+          cache: 'true'
+          install: ci
 
       # Yalnız denetler: sır bulunursa durur, .gitignore sapmaları uyarıdır (düzeltme sürüm işinde yapılır).
       - name: Ignore ve sır hijyeni
@@ -180,11 +179,10 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+      - uses: ./.github/actions/kur-node
         with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
+          cache: 'true'
+          install: ci
 
       - name: Testler (parça ${{ matrix.shard }}/3)
         env:
@@ -223,11 +221,10 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+      - uses: ./.github/actions/kur-node
         with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
+          cache: 'true'
+          install: ci
 
       # Yalnız PR'da: arayüz/derleme dosyası değişmediyse (belge, changelog, yalnız CI betikleri) çizim/bellek ölçümü atlanır. main push'unda her zaman koşar.
       - name: Arayüzü etkileyen dosya değişti mi?
@@ -296,11 +293,10 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+      - uses: ./.github/actions/kur-node
         with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
+          cache: 'true'
+          install: ci
 
       # Yalnız PR'da: arayüz/derleme dosyası değişmediyse (belge, changelog, yalnız CI betikleri) çizim/bellek ölçümü atlanır. main push'unda her zaman koşar.
       - name: Arayüzü etkileyen dosya değişti mi?
@@ -362,9 +358,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: 24
+      - uses: ./.github/actions/kur-node
 
       # Sürüm (package.json, CHANGELOG, release-notes, VERSIONS.md) PR'ın içinde hazırlanır (scripts/release.mjs prepare):
       # main korumalı olduğundan CI commit atamaz. CI yalnız etiket kararını verir ve açıklamalı etiketi atar.
@@ -493,10 +487,9 @@ jobs:
           persist-credentials: false
           # Elle yeniden denemede workflow'un çalıştırıldığı dal/commit derlenir (etiket eski kodda kalmış olabilir); etiket yalnız ad/not için
           ref: ${{ github.event_name == 'workflow_dispatch' && github.sha || needs.version.outputs.sha }}
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+      - uses: ./.github/actions/kur-node
         with:
-          node-version: 24
-          cache: npm
+          cache: 'true'
       # Electron ve electron-builder indirmeleri (Electron zip, NSIS/AppImage araçları) her koşuda yeniden indirilmez
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: ebcache
@@ -684,9 +677,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: 24
+      - uses: ./.github/actions/kur-node
       - name: İmzaları doğrula
         id: verify
         continue-on-error: true
@@ -719,9 +710,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: 24
+      - uses: ./.github/actions/kur-node
       - name: Kurulumu indir, sessiz kur, aç
         id: duman
         continue-on-error: true
@@ -761,9 +750,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: 24
+      - uses: ./.github/actions/kur-node
       - name: Süre tablosu
         continue-on-error: true
         # Bütçe yalnız PR'da uyarır (bilgi): 29.12.2026'da PR süresi ≈ 2 dk; 240 sn aşılırsa bir iş belirgin yavaşlamıştır. Sürüm koşusu paketleme içerir, bütçesizdir.

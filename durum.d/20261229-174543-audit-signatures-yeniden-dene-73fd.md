@@ -1,1 +1,0 @@
-- 29.12.2026: npm audit signatures adimina 3 deneme eklendi (npm kayit sunucusu bir kez gecersiz JSON dondurup hizli kapiyi kirdi). <!-- alan: ci-cd -->

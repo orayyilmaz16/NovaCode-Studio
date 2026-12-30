@@ -1,0 +1,22 @@
+name: Node kur
+description: "Node.js sürümü tek yerde (24), isteğe bağlı npm önbelleği ve bağımlılık kurulumu. Önce actions/checkout çalışmış olmalı."
+inputs:
+  cache:
+    description: "npm önbelleğini aç ('true' / 'false')"
+    default: 'false'
+  install:
+    description: "'none' (kurma), 'ci' (npm ci) ya da 'ci-ignore-scripts' (npm ci --ignore-scripts)"
+    default: 'none'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+      with:
+        node-version: 24
+        cache: ${{ inputs.cache == 'true' && 'npm' || '' }}
+    - if: inputs.install == 'ci'
+      shell: bash
+      run: npm ci
+    - if: inputs.install == 'ci-ignore-scripts'
+      shell: bash
+      run: npm ci --ignore-scripts

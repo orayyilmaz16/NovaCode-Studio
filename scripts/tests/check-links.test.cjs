@@ -91,7 +91,7 @@ const root = path.join(__dirname, '..', '..');
   const wf = fs.readFileSync(path.join(root, '.github/workflows/link-check.yml'), 'utf8');
   ok(/cron:\s*"\d+ \d+ \* \* 1"/.test(wf) && /workflow_dispatch/.test(wf), 'iş akışı: haftalık (Pazartesi) ve elle tetiklenir');
   ok(/permissions:\s*\n\s*contents:\s*read/.test(wf) && !/secrets\.|write/.test(wf) && /persist-credentials:\s*false/.test(wf), 'iş akışı: yalnız okuma izni, gizli anahtar yok, kimlik bilgisi kalıcı değil');
-  ok(/uses: actions\/checkout@[0-9a-f]{40}/.test(wf) && /uses: actions\/setup-node@[0-9a-f]{40}/.test(wf), 'iş akışı: eylemler tam SHA ile sabitli (tedarik zinciri)');
+  ok(/uses: actions\/checkout@[0-9a-f]{40}/.test(wf) && /uses: \.\/\.github\/actions\/kur-node/.test(wf), 'iş akışı: eylemler tam SHA ile sabitli (tedarik zinciri)');
   ok(/check-links\.mjs --summary "\$GITHUB_STEP_SUMMARY"/.test(wf), 'iş akışı: sonuç iş özetine yazılır');
   ok(/"Dış bağlantı denetimi"/.test(fs.readFileSync(path.join(root, '.github/workflows/ci-failure-issue.yml'), 'utf8')), 'kırık bağlantı koşusu otomatik issue akışına bağlı');
   ok(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).scripts['links:check'] === 'node scripts/check-links.mjs', 'npm run links:check tanımlı');
