@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 30.12.2026: C1: acilis suresi olcumu her surumde artifact olarak 90 gun saklaniyor. Acik: >=20 surum birikince kararlilik hesaplayip startup_ci tavanini kapiya cevir. Siradaki: A4/A5, C3, C5, D2, B1, B3, B4, B7, E5 (kurucu karari). <!-- alan: ci-cd -->
 - 29.12.2026: Yol haritasi D1 (senkron sunucusu yuk testi, bellek CI isinde kapi) yapildi. C1 veri toplama gerektiriyor. Siradaki: C1 kayit, A4/A5, C3, C5, D2, B1, B3, B4, B7, E5 (kurucu karari). <!-- alan: ci-cd -->
 - 29.12.2026: Yol haritasi C2 (PR'da smoke:ui) eklendi, E6 zaten saglaniyor, B2 kismen mevcut. Siradaki: A4/A5, C1, C3, C5, D1, D2, B1, B3, B4, B7, E5 (harden-runner: ucuncu taraf telemetri, KVKK etkisi, kurucu karari gerek). <!-- alan: ci-cd -->
 - 29.12.2026: npm audit signatures adimina 3 deneme eklendi (npm kayit sunucusu bir kez gecersiz JSON dondurup hizli kapiyi kirdi). <!-- alan: ci-cd -->
@@ -164,5 +165,4 @@ Kurallar:
 - 29.12.2026: Yol haritasi E1 (Scorecard), E2 (zizmor kapisi, 8 yuksek bulgu duzeltildi), E3 (npm audit signatures) yapildi. Acik: ilk Scorecard puanini oku ve dusuk puanli kontrolleri yol haritasina ekle; kalan 11 artipacked orta bulgu. <!-- alan: ci-cd -->
 - 29.12.2026: CI/CD yol haritasi yazildi (details/ci-cd-yol-haritasi): 40 madde, A hiz, B dagitim, C performans, D olceklenebilirlik, E guvenlik, F is akisi. Acik: oneri sirasi 1 (E3 npm audit signatures, E2 zizmor, E1 Scorecard). <!-- alan: ci-cd -->
 - 29.12.2026: CI is listesi 15 yapilamaz (kisisel hesapta merge queue yok), 18 actionlint iş akışı denetimi eklendi. Acik: depo kurulusa tasinirsa merge queue yeniden dene. <!-- alan: ci-cd -->
-- 29.12.2026: CI is listesi 14 (PR web onizleme artifact), 15 (merge_group tetikleyici hazir; kuyruk ayari kurucuda). Acik: merge queue acilacaksa Settings > Rules > main. <!-- alan: ci-cd -->
 <!-- durum:end -->
