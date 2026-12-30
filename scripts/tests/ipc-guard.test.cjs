@@ -49,5 +49,20 @@ class FakeIpc extends EventEmitter {
   ipc.emit('e:f', ev({ sender: {} }));
   ok(got === 1, 'once de korunur');
 
+  // Yük raporu (NOVA_PERF_IPC): onCall kanal adı + süre + yanıt boyutu alır; içerik toplayıcıya gitmez, reddedilen çağrı sayılmaz
+  {
+    const ipc2 = new FakeIpc(); const stats = guard.createStats();
+    guard.install(ipc2, opts, null, stats.record);
+    ipc2.handle('big:read', async () => ({ data: 'x'.repeat(2048) }));
+    ipc2.handle('fast:sync', () => 1);
+    await ipc2.handlers.get('big:read')(ev()); await ipc2.handlers.get('big:read')(ev()); ipc2.handlers.get('fast:sync')(ev());
+    let thrown = false; try { await ipc2.handlers.get('big:read')(ev({ sender: {} })); } catch { thrown = true; }
+    const top = stats.top(5);
+    ok(top.byCalls[0].channel === 'big:read' && top.byCalls[0].calls === 2 && thrown, 'yük raporu: çağrılar sayılır, reddedilen sayılmaz');
+    ok(top.byBytes[0].channel === 'big:read' && top.byBytes[0].totalKB >= 4 && !JSON.stringify(top).includes('xxxx'), 'yük raporu: boyut ölçülür, içerik rapora girmez');
+    const off = new FakeIpc(); guard.install(off, opts, null); off.handle('a:b', () => 5);
+    ok(off.handlers.get('a:b')(ev()) === 5, 'rapor kapalıyken sarmalayıcı sonucu aynen döndürür');
+  }
+
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm ipc-guard testleri geçti');
 })();

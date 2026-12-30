@@ -64,7 +64,8 @@ function benchStartup() {
   const runs = [];
   // Ayrı userData: açık bir NovaCode örneği tek örnek kilidini tutarken ölçüm örneği hemen çıkıyordu (ölçüm yazılmıyordu); kullanıcı verisine de dokunulmaz.
   const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-perf-ud-'));
-  for (let i = 0; i < 3; i++) { // ilk çalışma soğuk (disk önbelleği, V8 önbelleği boş); en iyi ve ilk ayrı raporlanır
+  const N = Math.max(1, Math.min(30, Number(opt('--runs')) || 3)); // --runs <n>: koşu sayısı (varsayılan 3)
+  for (let i = 0; i < N; i++) { // ilk çalışma soğuk (disk önbelleği, V8 önbelleği boş); en iyi ve ilk ayrı raporlanır
     const file = path.join(os.tmpdir(), `nova-perf-${process.pid}-${i}.json`);
     const t = process.hrtime.bigint();
     spawnSync(exe, [`--user-data-dir=${userData}`], { env: { ...process.env, NOVA_PERF: '1', NOVA_PERF_EXIT: '1', NOVA_HEADLESS: '1', NOVA_PERF_FILE: file }, timeout: 60000, stdio: 'ignore' });
@@ -77,14 +78,19 @@ function benchStartup() {
       to_ready_ms: between(rep, 'main-start', 'ready-to-show'),
       to_loaded_ms: between(rep, 'main-start', 'did-finish-load'),
       deferred_ms: between(rep, 'app-ready', 'deferred-modules-done'),
+      interactive_ms: (rep.spans.find((s) => s.name === 'interactive') || {}).ms ?? null,
       quit_hooks_ms: rep.spans.filter((s) => s.name.startsWith('quit:')).reduce((a, s) => a + s.ms, 0),
       process_total_ms: total,
     });
   }
   try { fs.rmSync(userData, { recursive: true, force: true }); } catch { /* geçici klasör */ }
   if (!runs.length) return null;
-  const best = (k) => Math.min(...runs.map((r) => r[k]).filter((v) => v != null));
-  return { cold: runs[0], best: { to_ready_ms: best('to_ready_ms'), to_loaded_ms: best('to_loaded_ms'), deferred_ms: best('deferred_ms'), quit_hooks_ms: best('quit_hooks_ms'), process_total_ms: best('process_total_ms') } };
+  const vals = (k) => runs.map((r) => r[k]).filter((v) => v != null);
+  const best = (k) => (vals(k).length ? Math.min(...vals(k)) : null);
+  const warm = runs.slice(1), pick = (k, p) => { const v = warm.map((r) => r[k]).filter((x) => x != null).sort((a, b) => a - b); return v.length ? v[Math.min(v.length - 1, Math.ceil(p * v.length) - 1)] : null; };
+  return { cold: runs[0], best: { to_ready_ms: best('to_ready_ms'), to_loaded_ms: best('to_loaded_ms'), deferred_ms: best('deferred_ms'), quit_hooks_ms: best('quit_hooks_ms'), process_total_ms: best('process_total_ms'), ...(vals('interactive_ms').length ? { interactive_ms: best('interactive_ms') } : {}) },
+    // Sıcak koşular (ilk soğuk hariç): p50/p95. Yalnız --runs >= 4 anlamlı.
+    ...(warm.length >= 3 ? { warm: Object.fromEntries(['to_ready_ms', 'to_loaded_ms', 'interactive_ms', 'process_total_ms'].map((k) => [k, { p50: pick(k, 0.5), p95: pick(k, 0.95) }])) } : {}) };
 }
 
 (async () => {

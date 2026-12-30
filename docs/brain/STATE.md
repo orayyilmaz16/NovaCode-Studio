@@ -83,7 +83,7 @@
 ### Ana süreç ve preload
 | Dosya | Satır |
 |---|---|
-| `electron-main.cjs` | 557 |
+| `electron-main.cjs` | 583 |
 | `electron-preload.cjs` | 584 |
 | `electron/ai/agent-container.cjs` | 79 |
 | `electron/ai/agent-flow.cjs` | 109 |
@@ -116,7 +116,7 @@
 | `electron/app/agent-window.cjs` | 235 |
 | `electron/app/analytics.cjs` | 154 |
 | `electron/app/crashlog.cjs` | 111 |
-| `electron/app/perf.cjs` | 136 |
+| `electron/app/perf.cjs` | 137 |
 | `electron/app/update-helper.cjs` | 143 |
 | `electron/app/update.cjs` | 363 |
 | `electron/dev/debug.cjs` | 310 |
@@ -156,7 +156,7 @@
 | `electron/remote/ssh-tunnel.cjs` | 65 |
 | `electron/remote/ssh.cjs` | 709 |
 | `electron/security/external-url.cjs` | 23 |
-| `electron/security/ipc-guard.cjs` | 44 |
+| `electron/security/ipc-guard.cjs` | 61 |
 | `electron/security/netguard.cjs` | 122 |
 | `electron/security/paths.cjs` | 143 |
 | `electron/security/roots.cjs` | 76 |
@@ -195,7 +195,7 @@
 | Dosya | Satır |
 |---|---|
 | `src/App.tsx` | 1198 |
-| `src/main.tsx` | 46 |
+| `src/main.tsx` | 50 |
 | `src/types.ts` | 1146 |
 
 ### Bileşenler
@@ -267,7 +267,7 @@
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DepAuditPanel.tsx` | 49 |
 | `src/components/DiffHunks.tsx` | 453 |
-| `src/components/EditorArea.tsx` | 1060 |
+| `src/components/EditorArea.tsx` | 1062 |
 | `src/components/EditorNavHost.tsx` | 69 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/EvalPanel.tsx` | 52 |
@@ -419,6 +419,7 @@
 | `src/services/blame.ts` | 9 |
 | `src/services/bookmarkEditor.ts` | 42 |
 | `src/services/bookmarks.ts` | 81 |
+| `src/services/bootMark.tsx` | 14 |
 | `src/services/brandIcons.ts` | 27 |
 | `src/services/breadcrumbPath.ts` | 37 |
 | `src/services/bulkRename.ts` | 46 |
@@ -474,6 +475,7 @@
 | `src/services/diffLinePick.ts` | 88 |
 | `src/services/dirtyState.ts` | 31 |
 | `src/services/editorBridge.ts` | 370 |
+| `src/services/editorDispose.ts` | 24 |
 | `src/services/editorTheme.ts` | 130 |
 | `src/services/editorToolCommands.ts` | 25 |
 | `src/services/envMask.ts` | 54 |
@@ -730,6 +732,7 @@
 | `scripts/backfill-overlay.mjs` | 19 |
 | `scripts/beta-release.mjs` | 88 |
 | `scripts/boot-check.cjs` | 95 |
+| `scripts/boot-profile.cjs` | 90 |
 | `scripts/brain.mjs` | 368 |
 | `scripts/changelog-add.mjs` | 24 |
 | `scripts/changelog-gate.mjs` | 35 |
@@ -762,7 +765,7 @@
 | `scripts/kasa-split.mjs` | 49 |
 | `scripts/live-check.cjs` | 159 |
 | `scripts/make-icons.cjs` | 29 |
-| `scripts/memory-soak-desktop.cjs` | 127 |
+| `scripts/memory-soak-desktop.cjs` | 161 |
 | `scripts/memory-soak.mjs` | 124 |
 | `scripts/merge-weights.mjs` | 37 |
 | `scripts/not-dogrula.mjs` | 30 |
@@ -771,7 +774,7 @@
 | `scripts/obsidian-lib.mjs` | 10 |
 | `scripts/obsidian-live.mjs` | 145 |
 | `scripts/open-items.mjs` | 123 |
-| `scripts/perf-bench.cjs` | 123 |
+| `scripts/perf-bench.cjs` | 129 |
 | `scripts/perf-report.cjs` | 37 |
 | `scripts/pr-summary.mjs` | 88 |
 | `scripts/pre-push.mjs` | 34 |
@@ -786,6 +789,7 @@
 | `scripts/rollout-yml.mjs` | 34 |
 | `scripts/run-tests.mjs` | 300 |
 | `scripts/runtime-watch.mjs` | 55 |
+| `scripts/search-lag.cjs` | 43 |
 | `scripts/setup-signing.mjs` | 51 |
 | `scripts/size-report.mjs` | 39 |
 | `scripts/smoke-ui.cjs` | 164 |
@@ -912,6 +916,7 @@
 | `scripts/tests/docsync.test.cjs` | 112 |
 | `scripts/tests/draft-notes.test.cjs` | 86 |
 | `scripts/tests/e2e-live.test.cjs` | 28 |
+| `scripts/tests/editor-dispose.test.cjs` | 17 |
 | `scripts/tests/editor-explorer.test.cjs` | 180 |
 | `scripts/tests/editor-menus.test.cjs` | 90 |
 | `scripts/tests/editor-nav4.test.cjs` | 235 |
@@ -975,7 +980,7 @@
 | `scripts/tests/injection-scan.test.cjs` | 84 |
 | `scripts/tests/inline-edit.test.cjs` | 49 |
 | `scripts/tests/ipc-contract.test.cjs` | 114 |
-| `scripts/tests/ipc-guard.test.cjs` | 53 |
+| `scripts/tests/ipc-guard.test.cjs` | 68 |
 | `scripts/tests/ipc-input-report.test.cjs` | 39 |
 | `scripts/tests/json-index.test.cjs` | 271 |
 | `scripts/tests/json-stream-goto.test.cjs` | 28 |
@@ -1028,7 +1033,7 @@
 | `scripts/tests/parquet-view.test.cjs` | 43 |
 | `scripts/tests/partial-edit.test.cjs` | 150 |
 | `scripts/tests/paths.test.cjs` | 88 |
-| `scripts/tests/perf.test.cjs` | 90 |
+| `scripts/tests/perf.test.cjs` | 93 |
 | `scripts/tests/pinned-tabs.test.cjs` | 47 |
 | `scripts/tests/plan-board.test.cjs` | 41 |
 | `scripts/tests/port-preview.test.cjs` | 36 |
@@ -1556,6 +1561,7 @@
 | [[obsidian-gecmis]] | `docs/brain/details/obsidian-gecmis.md` | Obsidian kasası tarihli bölümleri: kod tuvali, kapsam kapısı, tuval ve Bases doğrulaması, gerçek Obsidian doğrulaması, tema tuvalleri, src kapsamı |
 | [[obsidian-gorunum-ve-dogrulama]] | `docs/brain/details/obsidian-gorunum-ve-dogrulama.md` | Kasa görünümü ve doğrulama ayrıntıları: tuvaller, Bases, pano, rapor merkezi, sağlık skoru, canlı Obsidian denetimi |
 | [[performance-29-12]] | `docs/brain/details/performance-29-12.md` | Performans: 29.12.2026 ölçümleri ve bulguları (çizim gerilemesi, yazma senaryosu, çizim ve bellek kapıları, elenen denemeler) |
+| [[performance-30-12]] | `docs/brain/details/performance-30-12.md` | Performans turu 30.12.2026: paketli açılış taban ölçümü, renderer açılış profili, Monaco komut sızıntısı, kapanış, arama gecikmesi, çok sekme, IPC yükü, kurulum boyutu |
 | [[performance-gecmis]] | `docs/brain/details/performance-gecmis.md` | Performans geçmiş bölümleri (eski tarihli kararlar ve ölçümler) |
 | [[performance-guvenlik-acik]] | `docs/brain/details/performance-guvenlik-acik.md` | Performans güvenlik sertleştirme ve açık/sonraki işler |
 | [[performance-ilk-render]] | `docs/brain/details/performance-ilk-render.md` | Açılış paketi (ilk render) ölçümü: hangi modüller ilk yüklemeye giriyor, tembelleştirilenler ve ölçülen kazanç (24.12.2026) |

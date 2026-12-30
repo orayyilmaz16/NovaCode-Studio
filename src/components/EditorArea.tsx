@@ -1,3 +1,4 @@
+import { releaseOnDispose } from '../services/editorDispose';
 import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import Editor, { DiffEditor } from '@monaco-editor/react';
 import { bindProblemDecorations, setProblemsMonaco, useFileProblems } from '../services/problems';
@@ -910,6 +911,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
             language={activeFile.language || 'plaintext'}
             defaultValue={getInitialContent ? getInitialContent(activeFile) : activeFile.content || ''}
             onMount={(ed, mon) => {
+              releaseOnDispose(ed as unknown as Parameters<typeof releaseOnDispose>[0]); // addCommand/addAction kayıtları editörle birlikte bırakılır (sekme kapanınca sızıntı yok)
               attachBookmarks(ed, mon); // yer imleri: Ctrl+Alt+K / L / J
               attachNextEdit(ed, mon); // sonraki düzenleme tahmini (G32; Ayarlar'dan açılır, model yok)
               attachEnvMask(ed); // .env değerleri maskeli (G73); aç/kapa: palet 'Gizli değerleri göster/gizle'
