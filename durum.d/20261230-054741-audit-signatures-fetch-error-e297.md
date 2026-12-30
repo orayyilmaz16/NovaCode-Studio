@@ -1,1 +1,0 @@
-- 30.12.2026: npm audit signatures: kayit sunucusu electron-publish@26.18.0 icin kalici 'OK' (gecersiz JSON) dondurdu; FETCH_ERROR artik 3 denemeden sonra uyari, gercek imza sorunu kapiyi kirmaya devam eder. Acik: kayit duzelince uyarinin kalktigini kontrol et. <!-- alan: ci-cd -->

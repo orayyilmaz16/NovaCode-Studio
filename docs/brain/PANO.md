@@ -7,6 +7,7 @@ type: harita
 > `scripts/vault.mjs` üretir; **elle düzenleme**. Aşağıdaki tablolar Obsidian Bases ile **canlı** gömülüdür (not açıkken güncel kalır). Giriş: [[MAP]] · [[BRAIN]].
 
 **47** aksiyon · **9** tablo · **8** tuval.
+**Bulgular** ([[BACKLOG]]): 99 kayıt · giderildi 95 · kısmen 1 · kabul 2 · yapılmadı 1.
 
 ## Ajan için okuma sırası
 1. [[BRAIN]]: okuma sırası ve aksiyon listesi

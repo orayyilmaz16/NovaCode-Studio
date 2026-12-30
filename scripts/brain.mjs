@@ -87,10 +87,14 @@ function parseFrontmatter(text) {
 const pkg = JSON.parse(read("package.json"));
 const dep = (n) => pkg.dependencies?.[n] ?? pkg.devDependencies?.[n] ?? "—";
 
+// Dosya haritası ÖZET: klasör başına dosya sayısı, toplam satır ve en büyük 3 dosya (STATE.md 111 KB'ye şişmişti; her dosyanın satırı her kod değişikliğinde
+// STATE'i de değiştiriyordu). Dosya başına ayrıntı: docs/brain/KOD-HARITASI.md (aksiyon + denetleyen test eşlemesi) ve `git ls-files`.
 function fileTable(title, files) {
   if (!files.length) return "";
-  const rows = files.map((f) => `| \`${f}\` | ${countLines(read(f))} |`).join("\n");
-  return `### ${title}\n| Dosya | Satır |\n|---|---|\n${rows}\n`;
+  const sized = files.map((f) => ({ f, n: countLines(read(f)) })).sort((x, y) => y.n - x.n);
+  const total = sized.reduce((a, x) => a + x.n, 0);
+  const top = sized.slice(0, 3).map((x) => `\`${x.f.split("/").pop()}\` ${x.n}`).join(", ");
+  return `| ${title} | ${files.length} | ${total} | ${top} |`;
 }
 
 // Ana süreç dosyaları: kökte giriş (main, preload), electron/<konu>/ altında modüller
@@ -254,7 +258,11 @@ function buildState() {
     "|---|---|",
     scriptsTable,
     "",
-    "## Dosya haritası",
+    "## Dosya haritası (özet)",
+    "Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen test).",
+    "",
+    "| Grup | Dosya | Satır | En büyük 3 |",
+    "|---|---|---|---|",
     fileTable("Ana süreç ve preload", [...mainFiles, "electron-preload.cjs"].filter((f, i, a) => exists(f) && a.indexOf(f) === i)),
     fileTable("Arayüz kabuğu", ["src/App.tsx", "src/main.tsx", "src/types.ts"].filter(exists)),
     fileTable("Bileşenler", listFiles("src/components", /\.tsx$/)),
@@ -263,6 +271,7 @@ function buildState() {
     fileTable("Betikler", listFiles("scripts", /\.(mjs|cjs)$/)),
     fileTable("Testler", listFiles("scripts/tests", /\.(mjs|cjs)$/)),
     fileTable("Sunucu", listFiles("server", /\.mjs$/)),
+    "",
     "## IPC kanalları",
     ipcSection(),
     "## i18n",

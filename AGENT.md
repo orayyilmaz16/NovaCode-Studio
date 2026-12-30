@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 30.12.2026: Kasa 2. dilim: STATE özetlendi (68 KB), karar aracı, BACKLOG sözlüğü+PANO. Açık: B3/B4/E1/E2 denetimleri, B1/B2/D1/D2, F1/C4/C5; F4 ayrı karar. <!-- alan: obsidian -->
 - 30.12.2026: Kasa iyileştirme 1. dilim: performance/qa-automation bölündü, sahipsiz testler bağlandı, brain-budget testi. Açık: C1 STATE bölme, C3 BACKLOG, C2 karar indeksi, B3/B4/E1/E2 denetimleri, B1/B2/D1/D2, F1/F3/C4/C5. <!-- alan: obsidian -->
 - 30.12.2026: İş akışı 5. dilim: bot-PR ve zorunlu kontrol adı değişmezleri teste bağlandı, security.yml'e harden-runner izleme. Açık: panel verisiyle D1 engelleme (kurucu paneli), F1–F4. <!-- alan: ci-cd -->
 - 30.12.2026: İş akışı 4. dilim: haftalık CI raporuna tüm iş akışlarının sağlık tablosu (E1). Açık: B2 bot-PR composite, B3 ci-cd.yml bölme, D1 engelleme yayma, F1 geçici hata yeniden deneme. <!-- alan: ci-cd -->
@@ -165,5 +166,4 @@ Kurallar:
 - 30.12.2026: Performans turu: Monaco komut kaydi sizintisi (sekme basina ayrik DOM) giderildi, acik temada koyu flas giderildi, interactive_ms eklendi, nls/lang 2,6 MB cikarildi; olcum araclari (boot-profile, search-lag, --scenario editor|tabs, --quit-terminals, NOVA_PERF_IPC). Acik: macOS/Linux'ta editor senaryosu dogrulanmadi; paketli taban (499->788 ms en iyi) kaynagi ayrilamadi, bir sonraki beta etiketinde startup_ci ile bak. <!-- alan: performance -->
 - 30.12.2026: memory-soak-desktop statik sunucusu istek yolundan dosya yolu kurmak yerine on-indeks tablosundan sunuyor (SEC-SRV-PATH yuksek 1 -> 0). Etiket v1.36.0-beta.1 (yayinsiz, yetim) silindi; yedek nesne d97465e4 (geri: git tag -a v1.36.0-beta.1 d97465e4). <!-- alan: performance -->
 - 30.12.2026: macOS gece testi (ext-sandbox-host) kirigi: FSEvents bos 'extensions' olayi, darwin'de atlandi (yerelde denenemedi, kanit gece kosusu). CodeQL js/bad-code-sanitization (memory-soak-desktop) duzeltildi. <!-- alan: extensions -->
-- 30.12.2026: Renderer detached-DOM buyumesinin kok nedeni: gorunmez pencerede cerceve cizilmedigi icin CSS gecisleri bitmiyor, DocumentTimeline silinen terminal sekmesini tutuyordu (test artefakti). Pencere gorunur + setBackgroundThrottling(false) ile 4/4 temiz; uygulama kodu degismedi. Arac: heap-detached.cjs + memory-soak-desktop --snapshot. <!-- alan: performance -->
 <!-- durum:end -->

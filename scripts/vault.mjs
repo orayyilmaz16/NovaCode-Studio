@@ -26,6 +26,19 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const MAP_FILE = "docs/brain/MAP.md";
 export const CODE_MAP_FILE = "docs/brain/KOD-HARITASI.md";
 export const RELEASE_MAP_FILE = "docs/brain/SURUM-HARITASI.md";
+/** BACKLOG.md tablo satırlarının (KİMLİK | … | Durum) durum sözlüğü: giderildi, kabul, kısmen, yapılmadı, açık. Saf, testli. */
+export function backlogStats(text) {
+  const by = {};
+  let total = 0;
+  for (const line of String(text).split(/\r?\n/)) {
+    if (!/^\|\s*[A-Z]{1,4}-\d+\s*\|/.test(line)) continue;
+    const cells = line.split("|").map((c) => c.trim());
+    const st = (cells[cells.length - 2] || "").toLowerCase();
+    const key = /^(giderildi|kabul|kısmen|yapılmadı|açık)/.exec(st)?.[1] ?? "belirsiz";
+    by[key] = (by[key] || 0) + 1; total++;
+  }
+  return { total, by };
+}
 export const PANO_FILE = "docs/brain/PANO.md";
 export const CANVAS_FILE = "docs/brain/MAP.canvas";
 export const CODE_CANVAS_FILE = "docs/brain/KOD.canvas";
@@ -700,7 +713,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     try { bases = readdirSync(join(root, BASES_DIR)).filter((f) => f.endsWith(".base")); } catch { /* klasör henüz yok */ }
     for (const f of Object.keys(SEED_FILES)) if (f.startsWith(`${BASES_DIR}/`) && f.endsWith(".base")) bases.push(f.slice(BASES_DIR.length + 1));
     const canvases = [CANVAS_FILE, CODE_CANVAS_FILE, ...Object.keys(THEME_CANVASES)].filter((f) => f === CANVAS_FILE || f === CODE_CANVAS_FILE || exists(f) || writes.has(f));
-    const text = buildPano({ wl, has: (f) => all.includes(f), actions, bases: [...new Set(bases)], canvases, themes: THEME_CANVASES });
+    const text = buildPano({ wl, has: (f) => all.includes(f), actions, bases: [...new Set(bases)], canvases, themes: THEME_CANVASES, backlog: backlogStats(exists("docs/brain/BACKLOG.md") ? read("docs/brain/BACKLOG.md") : "") });
     const old = exists(PANO_FILE) ? read(PANO_FILE) : "";
     if (toLf(old) !== text) writes.set(PANO_FILE, back(text, old ? NL(old) : "\n"));
   }
@@ -916,7 +929,7 @@ export function testCoverage(root, actions) {
 const BASE_TITLES = { "Kasa.base": "Kasa: tüm görünümler tek dosyada (sekmelerle gez)", "Aksiyonlar.base": "Aksiyonlar", "Test-kapsami.base": "Test kapsamı: aksiyon → denetleyen test", "Bayat-notlar.base": "Bayat notlar", "Bakim.base": "Bakım: büyükten küçüğe", "Ayrintilar.base": "Ayrıntı notları", "Kararlar.base": "Karar arşivi", "Devir-notlari.base": "Devir notları", "Surum-parcalari.base": "Sürüm notu parçaları" };
 
 /** Kasa panosu (docs/brain/PANO.md): Bases tabloları gömülü, tuval bağlantıları ve ajan okuma sırası. Üretilir; elle yazılmaz. */
-export function buildPano({ wl, has, actions, bases, canvases, themes }) {
+export function buildPano({ wl, has, actions, bases, canvases, themes, backlog }) {
   const L = (f, label) => (has(f) ? wl(f, label) : label);
   const order = (b) => (b === "Kasa.base" ? "0" : "1") + b;
   const sorted = [...bases].sort((a, b) => order(a).localeCompare(order(b)));
@@ -925,7 +938,8 @@ export function buildPano({ wl, has, actions, bases, canvases, themes }) {
   return [
     "---", "tags: [harita]", "type: harita", "---", "# Kasa panosu", "",
     `> \`scripts/vault.mjs\` üretir; **elle düzenleme**. Aşağıdaki tablolar Obsidian Bases ile **canlı** gömülüdür (not açıkken güncel kalır). Giriş: ${L(MAP_FILE, "MAP")} · ${L("docs/brain/BRAIN.md", "BRAIN")}.`, "",
-    `**${actions.length}** aksiyon · **${sorted.length}** tablo · **${canvases.length}** tuval.`, "",
+    `**${actions.length}** aksiyon · **${sorted.length}** tablo · **${canvases.length}** tuval.`,
+    ...(!backlog || !backlog.total ? [] : [`**Bulgular** ([[BACKLOG]]): ${backlog.total} kayıt · ${Object.entries(backlog.by).map(([k, v]) => `${k} ${v}`).join(" · ")}.`]), "",
     "## Ajan için okuma sırası",
     `1. ${L("docs/brain/BRAIN.md", "BRAIN")}: okuma sırası ve aksiyon listesi`,
     `2. ${L(MAP_FILE, "MAP")}: kasanın girişi (türe göre katmanlar, açık işler)`,
