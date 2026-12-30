@@ -4,10 +4,9 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.44.16** (patch, 30.12.2026) · notlar `release-notes/v1.44.16.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Düzeltmeler: Güvenlik: bağ/.. yol çözümü sertleştirildi
-- Düzeltmeler: Güvenlik: dış bağlantı doğrulaması sıkılaştı
-- Güvenlik: Electron 45.8.2 → 45.8.3
+**Son sürüm v1.44.17** (patch, 30.12.2026) · notlar `release-notes/v1.44.17.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- İyileştirmeler: Önizleme daha hızlı yenileniyor
+- İyileştirmeler: Önizleme ve pencere izinleri sıkılaştı
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)

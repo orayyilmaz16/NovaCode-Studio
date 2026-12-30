@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.17 | 30.12.2026 | patch | 2 improved: Faster preview refresh | [v1.44.17](../../release-notes/v1.44.17.md) |
 | v1.44.16 | 30.12.2026 | patch | 2 fix, 1 security: Security: hardened link/.. path resolution | [v1.44.16](../../release-notes/v1.44.16.md) |
 | v1.44.15 | 30.12.2026 | patch | 2 fix, 1 improved: Fixed memory leak when closing tabs | [v1.44.15](../../release-notes/v1.44.15.md) |
 | v1.44.14 | 30.12.2026 | patch | 1 fix: macOS extension watching | [v1.44.14](../../release-notes/v1.44.14.md) |
