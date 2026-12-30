@@ -30,6 +30,9 @@ const awp = (agent.match(/webPreferences:\s*\{[^}]*\}/) || [''])[0];
 ok(/contextIsolation:\s*true/.test(awp) && /nodeIntegration:\s*false/.test(awp) && /sandbox:\s*true/.test(awp) && /webSecurity:\s*true/.test(awp), 'ajan penceresi webPreferences: contextIsolation/sandbox/webSecurity açık, nodeIntegration kapalı');
 ok(/setWindowOpenHandler\([\s\S]{0,200}action:\s*'deny'/.test(agent) && /on\('will-navigate'[\s\S]{0,200}preventDefault\(\)/.test(agent) && /will-attach-webview[\s\S]{0,80}preventDefault/.test(agent), 'ajan penceresi: pencere açma, yabancı gezinme ve webview engelli');
 
+// İzin politikası: istek + yoklama + cihaz işleyicileri üçü birden (yoklama/cihaz açıkta kalırsa izin penceresi atlanabilir); cihaz seçimi hiç verilmez
+ok(/setPermissionRequestHandler\(/.test(main) && /setPermissionCheckHandler\([\s\S]{0,400}wc !== mainWindow\.webContents\) return false/.test(main) && /setDevicePermissionHandler\(\(\) => false\)/.test(main), 'ana pencere: izin isteği + yoklama + cihaz işleyicileri (yalnız tam ekran/mikrofon, cihaz yok)');
+
 // IPC gönderen koruması, ilk kanal kaydından ÖNCE kurulmalı (sonradan eklenen kanal da korunur).
 // İşleyicilerini create() içinde kaydeden ayrılmış modüller de korumadan sonra oluşturulmalı.
 const guardAt = main.indexOf("ipc-guard.cjs').install(");

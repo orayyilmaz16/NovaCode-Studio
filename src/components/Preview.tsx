@@ -1,3 +1,5 @@
+import { safeExternalUrl, safeLocalUrl as safeLocalUrlOf } from '../services/previewUrl';
+import { createAssetCache, mapLimit } from '../services/previewAssets';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, ArrowLeft, Download, Globe, Loader2, Play, RefreshCw, Terminal as TermIcon, Trash2, X } from 'lucide-react';
 import { t, getUiLang } from '../i18n/uiText';
@@ -71,21 +73,12 @@ document.addEventListener('click',function(e){if(!e.isTrusted)return;var a=e.tar
 })();<\/script>`;
 }
 
-// Dış bağlantı: yalnız https (yerel adreste http), kimlik bilgisi yok, makul uzunluk
-function safeExternalUrl(raw: string): string | null {
-  try {
-    if (raw.length > 2048) return null;
-    const u = new URL(raw);
-    if (u.username || u.password || !u.hostname) return null;
-    const loopback = ['localhost', '127.0.0.1', '[::1]'].includes(u.hostname);
-    if (u.protocol === 'https:' || (u.protocol === 'http:' && loopback)) return u.toString();
-    return null;
-  } catch { return null; }
-}
-
 export const Preview: React.FC<PreviewProps> = ({ file, rootPath, live, localUrl, openRequest, onClose, onOpenFile }) => {
   const kind = previewKind(file?.name);
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  // Diskten okunan varlıklar (CSS/JS metni, görsel/yazı tipi veri adresi) yeniden kurulumlar arasında paylaşılır; dosya izleyici değişim bildirince tamamen boşalır.
+  const textCache = useRef(createAssetCache<string>()).current;
+  const urlCache = useRef(createAssetCache<string>()).current;
   const mdRef = useRef<HTMLDivElement>(null);
   const [mdSync, setMdSync] = useState(readMdSync); // editörle eşzamanlı kaydırma (cihaz tercihi)
   useMdScrollSync(mdRef, kind === 'md' && mdSync);
@@ -123,31 +116,29 @@ export const Preview: React.FC<PreviewProps> = ({ file, rootPath, live, localUrl
 
   // Dosyalar diskte değişince (ör. dışarıda düzenlenen CSS) önizlemeyi yenile
   useEffect(() => {
-    const off = window.electronAPI?.onFileChanged?.(() => setTick((n) => n + 1));
+    const off = window.electronAPI?.onFileChanged?.(() => { textCache.clear(); urlCache.clear(); setTick((n) => n + 1); });
     return () => off?.();
-  }, []);
+  }, [textCache, urlCache]);
 
   const readText = useCallback(async (p: string): Promise<string | null> => {
     const l = liveRef.current.get(p.split('\\').join('/').toLowerCase());
-    if (l !== undefined) return l;
-    try { const r = await window.electronAPI!.readFile(p); return typeof r === 'string' ? r : null; } catch { return null; }
-  }, []);
-  const readUrl = useCallback(async (p: string): Promise<string | null> => {
+    if (l !== undefined) return l; // kaydedilmemiş editör içeriği her zaman önce ve önbelleksiz
+    return textCache.get(p, async () => { try { const r = await window.electronAPI!.readFile(p); return typeof r === 'string' ? r : null; } catch { return null; } });
+  }, [textCache]);
+  const readUrl = useCallback((p: string): Promise<string | null> => urlCache.get(p, async () => {
     const r = await window.electronAPI?.readDataUrl(p);
     return r?.success && r.dataUrl ? r.dataUrl : null;
-  }, []);
+  }), [urlCache]);
 
   // CSS içindeki url(...) başvurularını (görsel/yazı tipi) gömer
   const inlineCssUrls = useCallback(async (css: string, cssDir: string, budget: { n: number }): Promise<string> => {
     const re = /url\(\s*(['"]?)([^'")]+)\1\s*\)/g;
     const found = [...css.matchAll(re)].filter((m) => !isExternal(m[2]));
     const repl = new Map<string, string>();
-    for (const m of found) {
-      if (budget.n <= 0 || repl.has(m[2])) continue;
-      budget.n--;
-      const data = await readUrl(joinPath(cssDir, stripQuery(m[2])));
-      if (data) repl.set(m[2], data);
-    }
+    const want: string[] = [];
+    for (const m of found) { if (budget.n <= 0 || want.includes(m[2])) continue; budget.n--; want.push(m[2]); }
+    const got = await mapLimit(want, 6, (u) => readUrl(joinPath(cssDir, stripQuery(u))));
+    want.forEach((u, i) => { const d = got[i]; if (d) repl.set(u, d); });
     return css.replace(re, (all, q, u) => (repl.has(u) ? `url(${q}${repl.get(u)}${q})` : all));
   }, [readUrl]);
 
@@ -163,37 +154,46 @@ export const Preview: React.FC<PreviewProps> = ({ file, rootPath, live, localUrl
       return joinPath(baseDir, clean);
     };
     if (baseDir) {
-      for (const el of Array.from(doc.querySelectorAll('link[rel~="stylesheet"][href]'))) {
-        const p = resolve(el.getAttribute('href') || '');
-        if (!p || budget.n <= 0) continue;
-        budget.n--;
-        const css = await readText(p);
-        if (css === null) continue;
+      // Bütçe (60 varlık) belge sırasıyla ayrılır, okumalar sınırlı paralellikle yapılır (önce sırayla bekleniyordu); yerleştirme belge sırasını bozmaz
+      const take = (sel: string, attr: string) => {
+        const out: { el: Element; p: string }[] = [];
+        for (const el of Array.from(doc.querySelectorAll(sel))) {
+          const p = resolve(el.getAttribute(attr) || '');
+          if (!p || budget.n <= 0) continue;
+          budget.n--; out.push({ el, p });
+        }
+        return out;
+      };
+      const sheets = take('link[rel~="stylesheet"][href]', 'href');
+      const scripts = take('script[src]', 'src');
+      const imgs = Array.from(doc.querySelectorAll('img[src], source[src], link[rel~="icon"][href]')).flatMap((el) => {
+        const attr = el.hasAttribute('src') ? 'src' : 'href';
+        const p = resolve(el.getAttribute(attr) || '');
+        if (!p || budget.n <= 0) return [];
+        budget.n--; return [{ el, p, attr }];
+      });
+      const [cssTexts, jsTexts, imgData] = await Promise.all([
+        mapLimit(sheets, 6, (x) => readText(x.p)),
+        mapLimit(scripts, 6, (x) => readText(x.p)),
+        mapLimit(imgs, 6, (x) => readUrl(x.p)),
+      ]);
+      for (let i = 0; i < sheets.length; i++) {
+        const css = cssTexts[i]; if (css === null) continue;
+        const { el, p } = sheets[i];
         const style = doc.createElement('style');
         style.setAttribute('data-src', el.getAttribute('href') || '');
         style.textContent = await inlineCssUrls(css, dirOf(p), budget);
         el.replaceWith(style);
       }
-      for (const el of Array.from(doc.querySelectorAll('script[src]'))) {
-        const p = resolve(el.getAttribute('src') || '');
-        if (!p || budget.n <= 0) continue;
-        budget.n--;
-        const js = await readText(p);
-        if (js === null) continue;
+      scripts.forEach(({ el }, i) => {
+        const js = jsTexts[i]; if (js === null) return;
         const sc = doc.createElement('script');
         const type = el.getAttribute('type');
         if (type) sc.setAttribute('type', type);
         sc.textContent = js.replace(/<\/script/gi, '<\\/script');
         el.replaceWith(sc);
-      }
-      for (const el of Array.from(doc.querySelectorAll('img[src], source[src], link[rel~="icon"][href]'))) {
-        const attr = el.hasAttribute('src') ? 'src' : 'href';
-        const p = resolve(el.getAttribute(attr) || '');
-        if (!p || budget.n <= 0) continue;
-        budget.n--;
-        const data = await readUrl(p);
-        if (data) el.setAttribute(attr, data);
-      }
+      });
+      imgs.forEach(({ el, attr }, i) => { const data = imgData[i]; if (data) el.setAttribute(attr, data); });
     }
     const head = doc.head || doc.documentElement.insertBefore(doc.createElement('head'), doc.body);
     head.insertAdjacentHTML('afterbegin', buildBridge());
@@ -282,17 +282,8 @@ export const Preview: React.FC<PreviewProps> = ({ file, rootPath, live, localUrl
     return () => window.removeEventListener('message', onMsg);
   }, [filePath, rootPath, onOpenFile, urlMode]);
 
-  // Yerel sunucu adresi: yalnız döngü adresi (loopback), kimlik bilgisi yok, uygulamanın kendi kökeni değil
-  const safeLocalUrl = useCallback((raw: string): string | null => {
-    try {
-      const u = new URL(raw.trim());
-      if (u.protocol !== 'http:' || u.username || u.password) return null;
-      // [::1] CSP frame-src'ta geçerli kaynak değil (S-01): yalnız localhost / 127.0.0.1
-      if (!['localhost', '127.0.0.1'].includes(u.hostname)) return null;
-      if (u.origin === window.location.origin) return null;
-      return u.toString();
-    } catch { return null; }
-  }, []);
+  // Yerel sunucu adresi: yalnız döngü adresi (loopback), kimlik bilgisi yok, uygulamanın kendi kökeni değil (src/services/previewUrl.ts)
+  const safeLocalUrl = useCallback((raw: string): string | null => safeLocalUrlOf(raw, window.location.origin), []);
 
   const openUrl = (raw: string) => {
     const ok = safeLocalUrl(raw);
