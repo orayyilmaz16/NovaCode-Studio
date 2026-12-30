@@ -12,13 +12,13 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[updates]] (3): [[DECISIONS#28.12.2026 — Güncelleme sonrası yeniden açılış arayüz paketleri devDependencies, yalnız 7 locale|28.12.2026 — Güncelleme sonrası yeniden açılış:…]] · [[DECISIONS#28.12.2026 — Yenilikler penceresi güncellemeden sonra kendiliğinden açılır|28.12.2026 — Yenilikler penceresi güncellemeden…]] · [[DECISIONS#28.12.2026 — Sürüm seçici eski/belirli sürüme geçiş sürümün kendi Release klasöründen|28.12.2026 — Sürüm seçici: eski/belirli sürüme …]]
 - [[ci-cd]] (2): [[DECISIONS#29.12.2026 — CI/CD güvenlik sertleştirmesi zizmor, Scorecard, npm audit signatures (yeni araçlar)|29.12.2026 — CI/CD güvenlik sertleştirmesi: ziz…]] · [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52…]]
 - [[debugging]] (2): [[DECISIONS#27.12.2026 — Python hata ayıklama genişlemesi, komut etkilerinin geri alınması, yorum sayısı sınırı|27.12.2026 — Python hata ayıklama genişlemesi, …]] · [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]]
-- [[devcontainer]] (2): [[DECISIONS#26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol eşlemesi (G75), katı ağ yok (G14)|26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol …]] · [[DECISIONS#26.12.2026 — Açık işler kapsayıcı zaman aşımı kimlikle öldürülür (G75), yarım worktree'ler otomatik süpürülür (G26)|26.12.2026 — Açık işler: kapsayıcı zaman aşımı …]]
+- [[monitoring]] (2): [[DECISIONS#30.12.2026 — İş akışı iyileştirme B2/B3 yapılmadı, D1 yalnız izleme|30.12.2026 — İş akışı iyileştirme: B2/B3 yapılm…]] · [[DECISIONS#30.12.2026 — harden-runner (izleme kipi) ve Trivy imaj taraması eklendi|30.12.2026 — harden-runner (izleme kipi) ve Tri…]]
 - [[security-kvkk]] (2): [[DECISIONS#30.12.2026 — Güvenlik fuzz'ı, bot PR'ı CI'ı ve harden-runner engelleme denemesi (kurucu onayı)|30.12.2026 — Güvenlik fuzz'ı, bot PR'ı CI'ı ve …]] · [[DECISIONS#29.12.2026 — CI/CD güvenlik sertleştirmesi zizmor, Scorecard, npm audit signatures (yeni araçlar)|29.12.2026 — CI/CD güvenlik sertleştirmesi: ziz…]]
 - [[autopilot]] (1): [[DECISIONS#30.12.2026 — Güvenlik fuzz'ı, bot PR'ı CI'ı ve harden-runner engelleme denemesi (kurucu onayı)|30.12.2026 — Güvenlik fuzz'ı, bot PR'ı CI'ı ve …]]
 - [[brain-maintenance]] (1): [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]]
 - [[collab-invite]] (1): [[DECISIONS#26.12.2026 — Eşzamanlama sunucusunda oda başına belge boyutu sınırı|26.12.2026 — Eşzamanlama sunucusunda oda başına…]]
+- [[devcontainer]] (1): [[DECISIONS#26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol eşlemesi (G75), katı ağ yok (G14)|26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol …]]
 - [[extensions]] (1): [[DECISIONS#26.12.2026 — Eklenti ajan araçlarına şema katmanı (G61)|26.12.2026 — Eklenti ajan araçlarına şema katma…]]
-- [[git-github]] (1): [[DECISIONS#30.12.2026 — main korumasına imzalı commit zorunluluğu (`required_signatures`) ve ertelenen CI/CD işlerinin kapanışı|30.12.2026 — main korumasına imzalı commit zoru…]]
 <!-- vault:topics:end -->
 
 ### 25.12.2026 — Terminalde "# istek" komut önerisi varsayılan kapalı
@@ -45,6 +45,9 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Karar:** son 30 açılışın/kapanışın ms değerleri yerelde `perf-history.json`a yazılır (rıza gerektirmez: kişisel veri yok, ağa çıkmaz); `npm run perf:report` özetler. Vite `server.warmup` ve `optimizeDeps.include` ölçümde yarar sağlamadığı için eklenmedi. Tailwind taraması `src` + `index.html` ile sınırlandı.
 - **Gerekçe:** ölçmeden hızlandırma tahmindir; dev açılışında asıl yavaşlık Tailwind'in depo geneli taramasıydı (−%12).
 - **Geri dönüş:** `perf-history.json`u silmek yeter; `style.css` ilk satırı eski `@import "tailwindcss";` haline alınabilir.
+
+## 30.12.2026 — İş akışı iyileştirme: B2/B3 yapılmadı, D1 yalnız izleme
+Kurucu "hepsi kontrollü, risksiz" dedi. Bot-PR hatlarının (7 iş akışı) ortak composite'e taşınması ve `ci-cd.yml`'in bölünmesi uçtan uca denenemediği ve zorunlu kontrol adlarını kırabildiği için yapılmadı; değişmezler teste bağlandı (`workflow-hygiene.test.cjs`). harden-runner `security.yml`'e yalnız izleme kipinde eklendi (KVKK: yalnız ağ metaverisi, ABD, kişisel veri yok); engelleme panel verisiyle iş iş açılır.
 
 ## 30.12.2026 — `required_signatures` geri alındı (önceki kayıt düzeltmesi)
 **Karar:** `main-koruma` ruleset'inden `required_signatures` çıkarıldı (yedekten geri yüklendi, ruleset önceki hâlinde). **Neden:** kural PR'daki dal commit'lerinin imzasını da ister; otomatik commit'ler imzasız, #918/#919 tüm kontroller yeşilken `BLOCKED` kaldı (squash'ın GitHub imzası yetmedi). "Main'deki 100 commit imzalı" ölçümü yanlış güvence verdi: ölçülmesi gereken PR dal commit'leriydi. **Sonuç:** önceki kayıttaki E7 ifadesi geçersiz; kural ancak commit imzalama yerelde kurulup `auto-commit` imzalı commit atınca (deneme PR'ıyla doğrulanarak) yeniden eklenir. Etki süresi ≈ 10 dk, hiçbir şey birleşmemiş/bozulmamış.
@@ -170,12 +173,8 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Karar:** pip-audit yalnız requirements.txt + kurulu araçla, kabuksuz çalışır. MCP kaynakları salt okunur ve read_file ile aynı güvenlik hattından geçer; stdio, ayrı bir sunucu değil mevcut loopback sunucusuna köprüdür (tek güvenlik yüzeyi).
 - **Neden:** ikinci bir sunucu/yetki katmanı yerine mevcut belirteçli kapıyı yeniden kullanmak saldırı yüzeyini büyütmez; kaynak listesi gizli dosyaları sızdırmıyordu ama test `.env`'in listelendiğini yakaladı, `resolveInRoot` ile süzüldü.
 
-## 26.12.2026 — Açık işler: kapsayıcı zaman aşımı kimlikle öldürülür (G75), yarım worktree'ler otomatik süpürülür (G26)
-- **Karar:** kapsayıcı komutlarına `NOVA_EXEC_ID` verilir, zaman aşımında yalnız o kimlikli süreçler öldürülür; worktree süpürme yalnız kaybolmuş/7 günden eski running-error kayıtları atar, ready/merged'a dokunmaz.
-- **Neden:** `docker exec` istemcisini öldürmek içerideki süreci öldürmez (gerçek Docker'da doğrulandı); ready işler kullanıcı kararıdır, otomatik silmek veri kaybı olurdu.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (202) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (203) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

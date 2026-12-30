@@ -119,7 +119,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - **Kasa sağlık skoru: 70/100** (ceza: bölünmesi gereken not −10, yaklaşan boyut −10, hiçbir aksiyonda anılmayan test −10)
 - Kabul listesi inceleyeni: kurucu 16
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): [[actions/performance|performance]] 22 KB, [[actions/qa-automation|qa-automation]] 20 KB → konu bölümlerini `docs/brain/details/` ayrıntı notuna taşı
-- Yaklaşan (≥ 16 KB): [[actions/agent-board|agent-board]] 16 KB, [[actions/ai-assistant|ai-assistant]] 17 KB, [[actions/ci-cd|ci-cd]] 16 KB, [[actions/editor-tools|editor-tools]] 16 KB, [[actions/extensions|extensions]] 16 KB, [[actions/ui-design|ui-design]] 16 KB, [[actions/updates|updates]] 18 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 19 KB
+- Yaklaşan (≥ 16 KB): [[actions/agent-board|agent-board]] 16 KB, [[actions/ai-assistant|ai-assistant]] 17 KB, [[actions/ci-cd|ci-cd]] 17 KB, [[actions/editor-tools|editor-tools]] 16 KB, [[actions/extensions|extensions]] 16 KB, [[actions/ui-design|ui-design]] 16 KB, [[actions/updates|updates]] 18 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 19 KB
 - Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok

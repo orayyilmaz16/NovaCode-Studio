@@ -1,0 +1,1 @@
+- 30.12.2026: İş akışı 5. dilim: bot-PR ve zorunlu kontrol adı değişmezleri teste bağlandı, security.yml'e harden-runner izleme. Açık: panel verisiyle D1 engelleme (kurucu paneli), F1–F4. <!-- alan: ci-cd -->

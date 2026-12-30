@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 30.12.2026: İş akışı 5. dilim: bot-PR ve zorunlu kontrol adı değişmezleri teste bağlandı, security.yml'e harden-runner izleme. Açık: panel verisiyle D1 engelleme (kurucu paneli), F1–F4. <!-- alan: ci-cd -->
 - 30.12.2026: İş akışı 4. dilim: haftalık CI raporuna tüm iş akışlarının sağlık tablosu (E1). Açık: B2 bot-PR composite, B3 ci-cd.yml bölme, D1 engelleme yayma, F1 geçici hata yeniden deneme. <!-- alan: ci-cd -->
 - 30.12.2026: İş akışı 3. dilim: release-finalize saatlik yedek, güvenlik değişmezleri testi (enjeksiyon, izin, pull_request_target, artifact süresi), gizli anahtar kapsam notu. Açık: B2 bot-PR composite, B3 ci-cd bölme, D1 engelleme yayma, E1/E3, F. <!-- alan: ci-cd -->
 - 30.12.2026: İş akışı 2. dilim: kur-node composite eylemi (32 kullanım). Açık: B2 bot-PR composite, A1 release-finalize olaya çevirme, A2, B3, D1–D5. <!-- alan: ci-cd -->
@@ -165,5 +166,4 @@ Kurallar:
 - 30.12.2026: macOS gece testi (ext-sandbox-host) kirigi: FSEvents bos 'extensions' olayi, darwin'de atlandi (yerelde denenemedi, kanit gece kosusu). CodeQL js/bad-code-sanitization (memory-soak-desktop) duzeltildi. <!-- alan: extensions -->
 - 30.12.2026: Renderer detached-DOM buyumesinin kok nedeni: gorunmez pencerede cerceve cizilmedigi icin CSS gecisleri bitmiyor, DocumentTimeline silinen terminal sekmesini tutuyordu (test artefakti). Pencere gorunur + setBackgroundThrottling(false) ile 4/4 temiz; uygulama kodu degismedi. Arac: heap-detached.cjs + memory-soak-desktop --snapshot. <!-- alan: performance -->
 - 30.12.2026: axe taramasi 4 duruma genisledi (karsilama/editor/palet/ayarlar); nested-interactive (sekme ve gezgin basligi) gerekceli istisna, gercek cozum sekme cubugu yeniden yapilandirmasi (acik). Sekme Delete ile kapanir. <!-- alan: qa-automation -->
-- 30.12.2026: Test suresi bolunmedi (vault 27 sn, git-conflicts 16.5 sn tek basina; cekisme 40 sn), find_dead_code guvenilmez (3019 yanlis pozitif), SBOM/attestation zaten hatta. E7: imzali commit unknown_key ile PR'i blokluyor (require_extra_approval_for_unattributed_changes); yerel imza kapatildi, anahtar GitHub'a eklenince setup-signing --apply. Acik (kurucu): gh auth refresh -s admin:ssh_signing_key + gh ssh-key add. <!-- alan: ci-cd -->
 <!-- durum:end -->
