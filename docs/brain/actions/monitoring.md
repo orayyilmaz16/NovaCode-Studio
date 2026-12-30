@@ -73,6 +73,6 @@ Yetki: `GITHUB_TOKEN` yalnız code scanning'i okur (`security-events: read`). De
 - **Denetleyen testler:** `crashlog.test.cjs`
 - **Komşu aksiyonlar:** [[qa-automation]] (test ×1)
 - **İlgili kararlar (tahmini):** [[DECISIONS#30.12.2026 — harden-runner (izleme kipi) ve Trivy imaj taraması eklendi|30.12.2026 — harden-runner (izleme kipi) ve Trivy imaj …]] · [[karar-2026-12#23.12.2026 — Eklenti dosya izleme, sağlık ölçümü ve işlem yalıtımı; gerçek OpenSSH e2e (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Eklenti dosya izleme, sağlık ölçümü ve işl…]] · [[karar-2026-12#02.12.2026 — İzleme GitHub alert'lerini de okur|02.12.2026 — İzleme GitHub alert'lerini de okur]] · [[karar-2026-11#27.11.2026 (izleme kapsamı ayrıntılı değil, kimliksiz)|27.11.2026 (izleme kapsamı: ayrıntılı değil, kimliksiz)]] · [[karar-2026-11#27.11.2026 — Sürekli sağlık, güvenlik ve performans izleme|27.11.2026 — Sürekli sağlık, güvenlik ve performans izl…]]
-- **Son sürümler (tahmini):** [[v1.34.0]] · [[v1.18.0]] · [[v1.9.2]]
+- **Son sürümler (tahmini):** [[v1.44.14]] · [[v1.34.0]] · [[v1.18.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
