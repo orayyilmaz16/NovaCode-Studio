@@ -36,6 +36,7 @@ const r = previewResponse(live, `nova-preview://${id}/`);
 ok(r.status === 200 && r.body === '<h1>hi</h1>' && /text\/html/.test(r.headers['content-type']), 'GET 200 html');
 ok(r.headers['content-security-policy'] === PREVIEW_CSP, 'yanıt kendi CSP başlığını taşır');
 ok(r.headers['cache-control'] === 'no-store' && r.headers['x-content-type-options'] === 'nosniff', 'no-store + nosniff');
+ok(/camera=\(\)/.test(r.headers['permissions-policy']) && /microphone=\(\)/.test(r.headers['permissions-policy']) && /geolocation=\(\)/.test(r.headers['permissions-policy']) && /usb=\(\)/.test(r.headers['permissions-policy']), 'önizleme yanıtı donanım izinlerini kapatır (permissions-policy)');
 ok(previewResponse(live, `nova-preview://${id}/index.html`).status === 200, '/index.html');
 ok(previewResponse(live, `nova-preview://${id}/secret`).status === 404, 'başka yol 404');
 ok(previewResponse(live, `nova-preview://${'0'.repeat(32)}/`).status === 404, 'bilinmeyen kimlik 404');

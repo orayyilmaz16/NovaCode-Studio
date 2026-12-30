@@ -12,6 +12,10 @@ const ID_RE = /^[0-9a-f]{32}$/;
 
 // Önizlenen sayfa CDN, eval, fetch, WebSocket kullanabilir (kullanıcının kendi kodu); uygulamanın kaynaklarına erişemez
 // (kendi kökeni opak/ayrı; üst belge file:// veya dev sunucusu). Eklenti/node yok. Form ve üst gezinme sandbox bayraklarıyla sınırlı.
+// Önizlenen sayfa cihaz/donanım özelliklerini (kamera, mikrofon, konum, USB/seri/HID/Bluetooth, ödeme, pano okuma) isteyemez: kullanıcının kendi kodu olsa da
+// yapıştırılmış/klonlanmış bir sayfa izin penceresi açıp kullanıcıyı yanıltamasın. Boş liste = hiçbir köken için izin yok.
+const PREVIEW_PERMISSIONS_POLICY = ['camera', 'microphone', 'geolocation', 'usb', 'serial', 'hid', 'bluetooth', 'payment', 'clipboard-read', 'display-capture', 'midi', 'xr-spatial-tracking'].map((f) => `${f}=()`).join(', ');
+
 const PREVIEW_CSP = [
   "default-src 'self' data: blob: https: http://localhost:* http://127.0.0.1:* 'unsafe-inline' 'unsafe-eval'",
   "connect-src 'self' data: blob: https: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:* wss:",
@@ -63,7 +67,8 @@ function previewResponse(store, rawUrl, method = 'GET') {
       'content-security-policy': PREVIEW_CSP,
       'cache-control': 'no-store',
       'x-content-type-options': 'nosniff',
-      'referrer-policy': 'no-referrer'
+      'referrer-policy': 'no-referrer',
+      'permissions-policy': PREVIEW_PERMISSIONS_POLICY
     },
     body: method === 'HEAD' ? '' : html
   };
@@ -75,4 +80,4 @@ const PREVIEW_SCHEME_REGISTRATION = {
   privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true }
 };
 
-module.exports = { PREVIEW_SCHEME, PREVIEW_CSP, PREVIEW_SCHEME_REGISTRATION, MAX_HTML_BYTES, createPreviewStore, previewResponse };
+module.exports = { PREVIEW_SCHEME, PREVIEW_CSP, PREVIEW_PERMISSIONS_POLICY, PREVIEW_SCHEME_REGISTRATION, MAX_HTML_BYTES, createPreviewStore, previewResponse };

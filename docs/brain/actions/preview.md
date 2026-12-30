@@ -3,7 +3,7 @@ action: preview
 purpose: HTML/SVG/Markdown önizleme, yerel sunucu önizleme, Çalıştır (F5) ve çalıştırma ayarları
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, settings, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, settings]
-watches: [src/services/diagramExport.ts, src/services/mdExport.ts, src/components/Preview.tsx, electron/workspace/preview.cjs, src/components/Markdown.tsx, src/services/previewKind.ts, src/components/MdPreviewTools.tsx, src/services/mdOutline.ts, src/services/editorBridge.ts, src/services/mdBlocks.ts, src/components/MdCodeBlock.tsx, src/components/MdTable.tsx]
+watches: [src/services/previewAssets.ts, src/services/previewUrl.ts, src/services/diagramExport.ts, src/services/mdExport.ts, src/components/Preview.tsx, electron/workspace/preview.cjs, src/components/Markdown.tsx, src/services/previewKind.ts, src/components/MdPreviewTools.tsx, src/services/mdOutline.ts, src/services/editorBridge.ts, src/services/mdBlocks.ts, src/components/MdCodeBlock.tsx, src/components/MdTable.tsx]
 enforcedBy: [scripts/tests/diagram-export.test.cjs, scripts/tests/md-export.test.cjs, scripts/tests/preview-csp.test.cjs, scripts/tests/md-outline.test.cjs, scripts/tests/md-blocks.test.cjs]
 triggers: ["önizleme", "preview", "localhost", "F5", "çalıştır", "iframe", "sandbox"]
 type: aksiyon
@@ -15,6 +15,12 @@ type: aksiyon
 - HTML: `DOMParser` ile yerel CSS/JS/görsel/yazı tipi diskten gömülür (editördeki kaydedilmemiş içerik önceliklidir); 350 ms debounce ile yeniden kurulur, dosya izleyici diskteki değişimde yeniler.
 - **Güvenlik:** iframe `sandbox` içinde `allow-same-origin` YOK; köprü betiği yalnız konsol/hata/bağlantı tıklamasını iletir. Disk okuma `fs:readDataUrl` (yalnız çalışma klasörü/onaylı dosya, uzantı izin listesi, ≤4 MB).
 - Yerel sunucu: Terminal çıktısındaki `localhost` adresi `nova:localhost` olayıyla yakalanır; yalnız loopback adresleri önizlenir ("Önizle" çipi).
+
+## Varlık önbelleği, paralel okuma ve sertleştirme (30.12.2026)
+- **Önbellek:** `src/services/previewAssets.ts` (`createAssetCache`, `mapLimit`). HTML önizleme her yeniden kurulumda (350 ms debounce) CSS/JS/görsel/yazı tipini yeniden okuyup base64'lüyordu (20 görsel × 500 KB ≈ 40 ms disk + 13 MB IPC kopyası, sırayla beklenerek). Artık yol başına tek okuma (uçuştaki istek paylaşılır), okumalar ≤ 6 paralel, `fs:watch-change` gelince önbellek TAMAMEN boşalır; editördeki kaydedilmemiş içerik önbelleğe hiç girmez; bulunamayan/hatalı okuma saklanmaz. Test: `preview-assets.test.cjs`.
+- **Adres doğrulayıcılar:** `src/services/previewUrl.ts` (`safeExternalUrl`, `safeLocalUrl`): `Preview.tsx`'teki iki kopya birleşti; kontrol karakteri/boşluk/ters bölü yok, kimlik bilgisi yok, çıktı kararlı, ≤ 2048. Tohumlu fuzz: `preview-url.test.cjs`.
+- **Yanıt başlığı:** `nova-preview:` yanıtı `permissions-policy` ile kamera, mikrofon, konum, USB/seri/HID/Bluetooth, ödeme, pano okuma, ekran yakalama, MIDI, XR'ı kapatır (önizlenen sayfa izin penceresi açıp kullanıcıyı yanıltamaz).
+- **Ana pencere izinleri:** istek işleyicisine ek olarak yoklama (`setPermissionCheckHandler`) ve cihaz (`setDevicePermissionHandler` → hep ret) işleyicileri; yalnız ana sayfa için tam ekran + mikrofon (dikte).
 
 ## Çalıştır
 - Menü: Açık dosyayı çalıştır (F5), Önizleme, Çalıştırma ve önizleme ayarları. npm/cargo/dotnet komutu YOKTUR (bilinçli sadeleştirme).
@@ -60,7 +66,7 @@ Sohbet ve Markdown önizlemesindeki Mermaid diyagramının üstüne gelince (ya 
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[settings]]
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
 - **Denetleyen testler:** `diagram-export.test.cjs`, `md-export.test.cjs`, `preview-csp.test.cjs`, `md-outline.test.cjs`, `md-blocks.test.cjs`
-- **İzlediği kod:** `src/services/diagramExport.ts`, `src/services/mdExport.ts`, `src/components/Preview.tsx`, `electron/workspace/preview.cjs`, `src/components/Markdown.tsx`, `src/services/previewKind.ts`, `src/components/MdPreviewTools.tsx`, `src/services/mdOutline.ts`, `src/services/editorBridge.ts`, `src/services/mdBlocks.ts`, `src/components/MdCodeBlock.tsx`, `src/components/MdTable.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **İzlediği kod:** `src/services/previewAssets.ts`, `src/services/previewUrl.ts`, `src/services/diagramExport.ts`, `src/services/mdExport.ts`, `src/components/Preview.tsx`, `electron/workspace/preview.cjs`, `src/components/Markdown.tsx`, `src/services/previewKind.ts`, `src/components/MdPreviewTools.tsx`, `src/services/mdOutline.ts`, `src/services/editorBridge.ts`, `src/services/mdBlocks.ts`, `src/components/MdCodeBlock.tsx`, `src/components/MdTable.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[editor-tools]] (kod ×1) · [[text-buffer]] (kod ×1)
 - **İlgili kararlar (tahmini):** [[karar-2026-12#26.12.2026 — Yeniden düzenleme tarifleri (G35) tarif yalnız alan doldurur, uygulama mevcut önizleme akışında (yeni bağımlılık yok, veri cihazdan çıkmaz)|26.12.2026 — Yeniden düzenleme tarifleri (G35): tarif y…]] · [[karar-2026-12#24.12.2026 — AI/ayar/önizleme üçüncü tur satır satır kabul, Ollama yöneticisi, çalışma alanı ayarı, tema yuvaları, uygulama içi onay (yeni bağımlılık yok)|24.12.2026 — AI/ayar/önizleme üçüncü tur: satır satır k…]] · [[karar-2026-12#23.12.2026 — Yapay zekâ/ayarlar/önizleme ikinci tur sohbette arama, parametreli şablon, iletiden şablon, şablonu klasöre yaz, tema dışa/içe aktarma, ayar farkı, Markdown tablo/görev/kopyala, önizleme→editör kaydırma (veri cihazdan çıkmaz)|23.12.2026 — Yapay zekâ/ayarlar/önizleme ikinci tur: so…]] · [[karar-2026-12#23.12.2026 — Yapay zekâ/ayarlar/önizleme kayıtlı istem şablonları, Ayarlar "Değiştirilenler", Markdown içindekiler + eşzamanlı kaydırma (veri cihazdan çıkmaz)|23.12.2026 — Yapay zekâ/ayarlar/önizleme: kayıtlı istem…]] · [[karar-2026-12#23.12.2026 — Yerel eklenti çalışma ortamı uygulandı `nova-ext ` protokolü + sandbox iframe + Worker, ayar varsayılan KAPALI|23.12.2026 — Yerel eklenti çalışma ortamı uygulandı: `n…]]
 - **Son sürümler (tahmini):** [[v1.40.0]] · [[v1.39.0]] · [[v1.38.0]]

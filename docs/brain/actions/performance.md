@@ -84,6 +84,7 @@ Ayrıntı ve sayılar: [[details/performance-30-12|performance-30-12]]. Kısa ku
 - **Pencere zemini:** son tema kipi `userData/theme-mode.txt`de (yalnız `dark`/`light`); açık temada koyu flaş yok.
 - **Ölçüm araçları (CI kapısı değil):** `--quit-terminals N` (kapanış süresi), `--scenario tabs --tabs N` (çok sekme), `--log-requests` (hangi paket dosyaları hiç istenmiyor), `scripts/search-lag.cjs` (arama sırasında ana süreç gecikmesi, eşik 100 ms), `NOVA_PERF_IPC=1` (kanal başına çağrı/süre/yanıt boyutu, `perf-ipc.json`).
 - **Güvenlik fuzz'ı:** `scripts/tests/fuzz-security.test.cjs` (dış adres + yol koruması); yeni yol/adres doğrulayıcı değişmezi eklenirse buraya da eklenir. `ipc-input-report.mjs --perf perf-ipc.json` adayları çalışma zamanı kullanımıyla işaretler.
+- **Önizleme:** varlık önbelleği + paralel okuma ([[actions/preview|preview]] §30.12.2026).
 - **Yapılmadı (ölçüldü):** FileTree/WhatsNew tembelleştirme (ayrıştırma kazancı birkaç ms), aramayı worker'a taşıma (en çok 44,6 ms gecikme < 100 ms eşiği).
 - **KVKK:** `interactive_ms` yalnız ms (geçmiş dosyası kuralları aynı: yerel, en yeni 30 kayıt, ağa gitmez); `theme-mode.txt` tek sözcük, kişisel veri yok; `perf-ipc.json` yalnız kanal adı + sayı/ms/KB (içerik ve argüman yazılmaz), yalnız `NOVA_PERF_IPC=1` ile, yerel.
 

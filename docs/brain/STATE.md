@@ -83,7 +83,7 @@
 ### Ana süreç ve preload
 | Dosya | Satır |
 |---|---|
-| `electron-main.cjs` | 583 |
+| `electron-main.cjs` | 590 |
 | `electron-preload.cjs` | 584 |
 | `electron/ai/agent-container.cjs` | 79 |
 | `electron/ai/agent-flow.cjs` | 109 |
@@ -174,7 +174,7 @@
 | `electron/workspace/fs-ipc.cjs` | 747 |
 | `electron/workspace/history.cjs` | 190 |
 | `electron/workspace/json-index.cjs` | 277 |
-| `electron/workspace/preview.cjs` | 78 |
+| `electron/workspace/preview.cjs` | 83 |
 | `electron/workspace/recipes.cjs` | 71 |
 | `electron/workspace/roots-ipc.cjs` | 77 |
 | `electron/workspace/search-glob.cjs` | 87 |
@@ -338,7 +338,7 @@
 | `src/components/PortsPanel.tsx` | 153 |
 | `src/components/PrDraft.tsx` | 61 |
 | `src/components/PresenceBadge.tsx` | 24 |
-| `src/components/Preview.tsx` | 392 |
+| `src/components/Preview.tsx` | 383 |
 | `src/components/ProblemsPanel.tsx` | 104 |
 | `src/components/ProductHost.tsx` | 123 |
 | `src/components/PromptLibrary.tsx` | 166 |
@@ -558,7 +558,9 @@
 | `src/services/pinnedTabs.ts` | 57 |
 | `src/services/ports.ts` | 28 |
 | `src/services/prettierCore.ts` | 84 |
+| `src/services/previewAssets.ts` | 37 |
 | `src/services/previewKind.ts` | 11 |
+| `src/services/previewUrl.ts` | 29 |
 | `src/services/problemAsk.ts` | 26 |
 | `src/services/problems.ts` | 165 |
 | `src/services/promptHistory.ts` | 49 |
@@ -921,7 +923,7 @@
 | `scripts/tests/editor-menus.test.cjs` | 90 |
 | `scripts/tests/editor-nav4.test.cjs` | 235 |
 | `scripts/tests/egress.test.cjs` | 45 |
-| `scripts/tests/electron-hardening.test.cjs` | 67 |
+| `scripts/tests/electron-hardening.test.cjs` | 70 |
 | `scripts/tests/electron-layout.test.cjs` | 68 |
 | `scripts/tests/electron-misc.test.cjs` | 138 |
 | `scripts/tests/env-mask.test.cjs` | 47 |
@@ -1043,7 +1045,9 @@
 | `scripts/tests/pre-push.test.cjs` | 25 |
 | `scripts/tests/preload.test.cjs` | 131 |
 | `scripts/tests/press-guard.test.cjs` | 25 |
-| `scripts/tests/preview-csp.test.cjs` | 66 |
+| `scripts/tests/preview-assets.test.cjs` | 41 |
+| `scripts/tests/preview-csp.test.cjs` | 67 |
+| `scripts/tests/preview-url.test.cjs` | 32 |
 | `scripts/tests/problem-ask.test.cjs` | 37 |
 | `scripts/tests/product-support.test.cjs` | 101 |
 | `scripts/tests/project-instructions.test.cjs` | 38 |

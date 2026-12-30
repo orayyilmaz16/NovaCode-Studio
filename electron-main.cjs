@@ -159,6 +159,13 @@ function createWindow() {
     const types = (details && details.mediaTypes) || [];
     cb(permission === 'media' && types.length > 0 && types.every((m) => m === 'audio') && wc === mainWindow.webContents);
   });
+  // Yoklama (navigator.permissions.query, Notification.permission vb.) ve cihaz erişimi (USB/HID/seri/Bluetooth) aynı politikaya bağlı: yalnız ana sayfa, yalnız tam ekran + mikrofon; cihaz seçimi hiç yok.
+  mainWindow.webContents.session.setPermissionCheckHandler((wc, permission, _origin, details) => {
+    if (!wc || wc !== mainWindow.webContents) return false;
+    if (permission === 'fullscreen') return true;
+    return permission === 'media' && !!details && details.mediaType === 'audio';
+  });
+  mainWindow.webContents.session.setDevicePermissionHandler(() => false);
 
   if (isDev) {
     mainWindow.loadURL(DEV_ORIGIN);
