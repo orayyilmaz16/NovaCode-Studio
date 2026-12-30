@@ -3,8 +3,8 @@ action: obsidian
 purpose: Projeyi Obsidian kasası olarak açmak: kurulum adımları, hazır ayarlar, bağlantı kuralları, denetim ve güvenlik sınırları
 reads: [BRAIN, PROJECT, brain-maintenance, security-kvkk]
 writes: [DECISIONS, STATE]
-watches: [docs/brain/IPC.canvas, scripts/vault.mjs, scripts/vault-lib.mjs, scripts/vault-hook.mjs, scripts/check-links.mjs, .github/workflows/link-check.yml, .obsidian/, scripts/obsidian-live.mjs, docs/brain/AKIS.canvas, docs/brain/SURUM.canvas, docs/brain/GUVEN.canvas, docs/brain/KOD.canvas, docs/brain/MIMARI.md, docs/brain/SOZLUK.md, docs/brain/ONBOARDING.md, scripts/watch-owner-check.mjs, scripts/not-dogrula.mjs, scripts/pre-push.mjs, .githooks/pre-push]
-enforcedBy: [scripts/tests/obsidian.test.cjs, scripts/tests/vault.test.cjs, scripts/tests/draft-notes.test.cjs, scripts/tests/vault-hook.test.cjs, scripts/tests/check-links.test.cjs, scripts/tests/kasa-bekci.test.cjs, scripts/tests/watch-coverage.test.cjs, scripts/tests/canvas.test.cjs, scripts/tests/not-dogrula.test.cjs, scripts/tests/pre-push.test.cjs]
+watches: [docs/brain/IPC.canvas, scripts/vault.mjs, scripts/vault-lib.mjs, scripts/vault-hook.mjs, scripts/check-links.mjs, .github/workflows/link-check.yml, .obsidian/, scripts/obsidian-live.mjs, docs/brain/AKIS.canvas, docs/brain/SURUM.canvas, docs/brain/GUVEN.canvas, docs/brain/KOD.canvas, docs/brain/MIMARI.md, docs/brain/SOZLUK.md, docs/brain/ONBOARDING.md, scripts/watch-owner-check.mjs, scripts/not-dogrula.mjs, scripts/pre-push.mjs, .githooks/pre-push, scripts/kasa-split.mjs]
+enforcedBy: [scripts/tests/obsidian.test.cjs, scripts/tests/vault.test.cjs, scripts/tests/draft-notes.test.cjs, scripts/tests/vault-hook.test.cjs, scripts/tests/check-links.test.cjs, scripts/tests/kasa-bekci.test.cjs, scripts/tests/watch-coverage.test.cjs, scripts/tests/canvas.test.cjs, scripts/tests/not-dogrula.test.cjs, scripts/tests/pre-push.test.cjs, scripts/tests/kasa-split.test.cjs]
 triggers: ["obsidian", "kasa", "vault", "grafik görünümü", "geri bağlantı", "wikilink"]
 type: aksiyon
 ---
@@ -64,10 +64,14 @@ Aksiyon notu 14 KB'ı geçmeden tarihli bölümlerini `docs/brain/details/` alt�
 - **Okur:** [[BRAIN]] · [[PROJECT]] · [[brain-maintenance]] · [[security-kvkk]]
 - **Yazar:** [[DECISIONS]] · [[STATE]]
 - **Ayrıntı notları:** [[obsidian-baglanti-sistemi]] · [[obsidian-bekci]] · [[obsidian-gecmis]] · [[obsidian-gorunum-ve-dogrulama]]
-- **Denetleyen testler:** `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs`
-- **İzlediği kod:** `docs/brain/IPC.canvas`, `scripts/vault.mjs`, `scripts/vault-lib.mjs`, `scripts/vault-hook.mjs`, `scripts/check-links.mjs`, `.github/workflows/link-check.yml`, `.obsidian/`, `scripts/obsidian-live.mjs`, `docs/brain/AKIS.canvas`, `docs/brain/SURUM.canvas`, `docs/brain/GUVEN.canvas`, `docs/brain/KOD.canvas`, `docs/brain/MIMARI.md`, `docs/brain/SOZLUK.md`, `docs/brain/ONBOARDING.md`, `scripts/watch-owner-check.mjs`, `scripts/not-dogrula.mjs`, `scripts/pre-push.mjs`, `.githooks/pre-push` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs`, `kasa-split.test.cjs`
+- **İzlediği kod:** `docs/brain/IPC.canvas`, `scripts/vault.mjs`, `scripts/vault-lib.mjs`, `scripts/vault-hook.mjs`, `scripts/check-links.mjs`, `.github/workflows/link-check.yml`, `.obsidian/`, `scripts/obsidian-live.mjs`, `docs/brain/AKIS.canvas`, `docs/brain/SURUM.canvas`, `docs/brain/GUVEN.canvas`, `docs/brain/KOD.canvas`, `docs/brain/MIMARI.md`, `docs/brain/SOZLUK.md`, `docs/brain/ONBOARDING.md`, `scripts/watch-owner-check.mjs`, `scripts/not-dogrula.mjs`, `scripts/pre-push.mjs`, `.githooks/pre-push`, `scripts/kasa-split.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[docs/brain/actions/audit|audit]] (test ×1) · [[brain-maintenance]] (kod ×2) · [[wiki]] (test ×1) · [[ci-cd]] (kod ×1)
+- **Son devir notları:** [[20261230-082710-kasa-bolme-cc1a|30.12.2026 · kasa-bolme]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kasa.base|22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kas…]] · [[karar-2026-12#22.12.2026 — Grafik görünümü bir kerelik okunabilirlik tohumu|22.12.2026 — Grafik görünümü: bir kerelik okunabilirlik…]] · [[karar-2026-12#21.12.2026 — Formüllü Obsidian Base eklenmedi|21.12.2026 — Formüllü Obsidian Base eklenmedi]] · [[karar-2026-12#21.12.2026 — Kasa bağıntısı komşu aksiyonlar ve son devir notları|21.12.2026 — Kasa bağıntısı: komşu aksiyonlar ve son de…]] · [[karar-2026-12#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tem…]]
 - **Son sürümler (tahmini):** [[v1.42.0]] · [[v1.26.0]] · [[v1.19.10]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Bölme uygulayıcısı (30.12.2026)
+`node scripts/kasa-split.mjs <aksiyon> [--min-kb 18] [--apply]`: kasa bekçisinin bölme taslağını uygular (büyük `##` bölümlerini `docs/brain/details/` altına `parent` ön yazısıyla taşır, ana notta başlık + işaretçi bırakır). Sonra `npm run brain` ve `npm run brain:check`. 30.12.2026'da 8 aksiyon notuna uygulandı (≥ 18 KB → 10–16 KB); yol haritası ilerleme kaydı ayrı nota taşındı.

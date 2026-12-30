@@ -49,6 +49,6 @@ Dependabot (günlük) ve `runtime-watch.yml` (Electron) üzerine biner; çakış
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[updates]]
-- **Kardeş notlar:** [[updates-bulgular]]
+- **Kardeş notlar:** [[updates-bulgular]] · [[updates-kurulum-araligi-penceresi-28-12-2026]] · [[updates-sorun-bildir-ve-sessiz-yenilikler-rozeti]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

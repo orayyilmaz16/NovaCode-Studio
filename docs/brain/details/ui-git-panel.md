@@ -49,6 +49,6 @@ Prettier simgesi (`StatusFormatter`) beş durumu simge biçimiyle de taşır: ka
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[ui-design]]
-- **Kardeş notlar:** [[ui-agent-window]] · [[ui-bars]] · [[ui-design-gecmis]] · [[ui-onay-roving-kontrast]] · [[ui-responsive]]
+- **Kardeş notlar:** [[ui-agent-window]] · [[ui-bars]] · [[ui-design-cerceve-ust-cubuk-etkinlik-seridi-yan-pa]] · [[ui-design-gecmis]] · [[ui-design-katman-sirasi-z-index-ve-ayarlar-pencere]] · [[ui-onay-roving-kontrast]] · [[ui-responsive]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -100,6 +100,6 @@ Ayarı kapat: tüm çerçeveler kalkar, protokol işleyicisi kaldırılır, `ext
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[extensions]]
-- **Kardeş notlar:** [[eklenti-ajan-araclari]] · [[eklenti-imza-magaza-tasarimi]] · [[eklenti-imza-uygulama]]
+- **Kardeş notlar:** [[eklenti-ajan-araclari]] · [[eklenti-imza-magaza-tasarimi]] · [[eklenti-imza-uygulama]] · [[extensions-dosya-izleme-saglik-olcumu-ve-islem-yali]] · [[extensions-eklenti-sablon-turleri-24-12-2026]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

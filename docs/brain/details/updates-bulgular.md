@@ -37,7 +37,7 @@ Yalıtılmış düzenek (kendi Vite portu, geçici profil, yerel sahte besleme, 
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[updates]]
-- **Kardeş notlar:** [[updates-gecmis]]
+- **Kardeş notlar:** [[updates-gecmis]] · [[updates-kurulum-araligi-penceresi-28-12-2026]] · [[updates-sorun-bildir-ve-sessiz-yenilikler-rozeti]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 

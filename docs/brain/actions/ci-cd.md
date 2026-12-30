@@ -57,18 +57,7 @@ Tarihli denetim, PR #66 inceleme ve masaüstü derleme güvenilirliği düzeltme
 - **Bilinçli yapılmayanlar:** macOS x64/arm64'ü ayrı işlere bölmek `latest-mac.yml` çakışması yüzünden otomatik güncellemeyi bozar (tek dosyada iki mimari gerekir); imzalama/noter akışı değişmedi.
 
 ## Otonom akış özeti (25.11.2026)
-| Olay | Ne olur | Kapı |
-|---|---|---|
-| Dependabot günlük PR | Electron yığını (major dahil), GitHub Actions (major dahil), diğer npm patch/minor → auto-merge | Zorunlu kontrol `Kalite, Güvenlik ve Performans` + PR'da Windows paketleme |
-| Diğer npm major | PR açık kalır | İnsan inceler |
-| main'e bağımlılık/CHANGELOG girer | `auto-release.yml` madde yazar (gerekirse), sürümü hazırlar, PR açar, CI'ı tetikler, auto-merge | CI yeşil |
-| Sürüm PR'ı birleşir | `ci-cd.yml` etiket atar → Windows kurulum + GitHub Release | Kalite işi yeşil |
-| Herhangi bir PR birleşir | Dal otomatik silinir (`delete_branch_on_merge`) | — |
-| Otomasyon/CI düşer | `ci-failure-issue.yml` issue açar, yeşilde kapatır (`CI başarısız: dal` / `Otomasyon başarısız: iş akışı`) | — |
-İnsan müdahalesi yalnız: diğer npm major'ları, kırılan CI, KVKK/ürün kararları.
-
-
-**Çok platformlu paketleme (26.11.2026, kurucu isteği):** `package.json` `build.mac` (dmg+zip, x64+arm64, `NovaCode-Studio-{sürüm}-mac-{arch}`), `build.linux` (AppImage+deb, x64). İmza: `CSC_LINK`/`CSC_KEY_PASSWORD` (+ macOS noterliği için `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD`, `APPLE_TEAM_ID`) tanımsızsa imzasız üretilir; imzasız macOS'ta otomatik güncelleme ve Gatekeeper sorun çıkarır. `desktop-smoke` iş adı matrisle `Masaüstü paketleme denetimi (OS)` oldu; dal korumasında bu adı zorunlu kontrol olarak tanımlıysan güncelle. Güncelleyici: `latest.yml` (Win), `latest-mac.yml`, `latest-linux.yml`; Linux'ta yalnız AppImage kendini günceller, .deb elle.
+Ayrıntı: [[details/ci-cd-otonom-akis-ozeti-25-11-2026|Otonom akış özeti (25.11.2026)]] (taşındı 30.12.2026).
 
 ## Bağımlılık otopilotu (27.11.2026)
 `dep-autopilot.yml` (haftalık rapor + güvenli güncelleme PR'ı + temizlik, major elle) ve `dep-review.yml` (PR fark yorumu + etiket). Ayrıntı ve kurallar: [[updates]] → "Bağımlılık otopilotu".
@@ -77,15 +66,10 @@ Tarihli denetim, PR #66 inceleme ve masaüstü derleme güvenilirliği düzeltme
 `repo-meta.yml` depo açıklamasını, konu etiketlerini ve etiket açıklamalarını koddan eşitler (`REPO_META_TOKEN`). Ayrıntı ve kurallar: [[details/ci-cd-gecmis|ci-cd-gecmis]].
 
 ## Güvenlik kapıları PR'da, hata bildirimi, açılış ölçümü (16.12.2026)
-- **`security.yml`:** Semgrep artık PR'da da koşar (belirteç yazma izni istemez); OSV için PR farkı işi (`osv-scanner-pr`, yalnız PR'ın eklediği açıklar; Dependabot PR'ında atlanır, onu `dependency-review` kapsar). `main` push/zamanlanmış OSV ve Semgrep bloklayıcıdır. **Semgrep zorunlu kontrol (16.12.2026, kurucu onayıyla):** `main-koruma` ruleset'inde `Kalite, Güvenlik ve Performans` yanında `Statik kod taraması (Semgrep)` de zorunlu. İş belirteç yazma izni istemez ve `workflow_dispatch`'te de aynı adla rapor verir; `GITHUB_TOKEN` ile PR açan her iş akışı (`dep-autopilot`, `dep-advisory`, `runtime-watch`, `auto-fix`, `auto-release`, `docker`) `security.yml`'i dal için elle tetikler (yoksa kontrol gelmez, auto-merge bekler). **Yeni PR açan iş akışı eklenirse `gh workflow run security.yml --ref "$branch"` da eklenmeli.** Ağ hatasında yönetici bypass'ı var. Geri alma: ruleset'ten bağlamı çıkar.
-- **`ci-failure-issue.yml`:** "Güvenlik Taraması" da izlenir (dal başına `Güvenlik taraması başarısız: <dal>`); bloklayıcı OSV/Semgrep `main`'de kırılırsa kimse habersiz kalmaz. Kırılan adım bağımlılık/`npm audit` ise `dep-advisory.yml` otomatik tetiklenir (son 60 dk içinde koşmuşsa tetiklenmez).
-- **Açılış süresi:** `desktop-smoke` (Windows, bilgi) ve `build-desktop` (Windows, release) paketli uygulamayı `perf-bench.cjs startup --key startup_ci --summary --check` ile ölçer; iş özetine tablo yazar. Release işinde tavan (`perf-baseline.json` → `startup_ci`) aşılırsa yayın **durmaz**, tek bir `performance` issue'su açılır/güncellenir, temiz ölçümde kapanır. Ayrıntı: [[performance]].
+Ayrıntı: [[details/ci-cd-guvenlik-kapilari-pr-da-hata-bildirimi-a|Güvenlik kapıları PR'da, hata bildirimi, açılış ölçümü (16.12.2026)]] (taşındı 30.12.2026).
 
 ## PR özeti (16.12.2026, anahtarsız)
-`pr-summary.yml` + `scripts/pr-summary.mjs`: PR farkını **kurallarla** inceler, projeye özgü riskleri tek PR yorumunda (`<!-- nova-pr-summary -->`, her push'ta güncellenir, madde kalmazsa silinir) özetler. **Bilgi amaçlıdır, engellemez** (`continue-on-error`). LLM, API anahtarı, ücret ve dış servis yok; yalnız `gh pr diff` çıktısı yerelde okunur (**KVKK: hiçbir veri dışarı çıkmaz**). Betik PR'ın değil **taban dalın** kopyasından çalışır; fork, taslak ve Dependabot PR'ı atlanır.
-- **Kurallar:** SHA'ya sabitlenmemiş `uses:` (uyarı), workflow başına toplu yazma izni ve `write-all`, `continue-on-error`, `run:` içinde PR başlığı/gövdesi enjeksiyonu (uyarı), sert kapı belirteçlerinin (`fail-on-vuln`, `--error`, `exit 1`, `--audit-level`) eklenenden fazla silinmesi (uyarı), yeni bağımlılık satırı, yeni `ipcMain.handle` kanalı (yalnız ana süreç kodu), ≥ 3 kod dosyası değişip test değişmemesi, 40+ dosyalık PR.
-- Tarayıcıların (CodeQL, Semgrep, OSV) görmediği sınıflara bakar; onların yerine geçmez. Gerçek 4 PR üzerinde denendi, gürültü azaltıldı (#467: 10 madde → 6). Test: `pr-summary.test.cjs`.
-- **Neden LLM değil (16.12.2026):** önce Anthropic API'li bir sürüm yazılmıştı (`ANTHROPIC_API_KEY` gerektiriyordu); ücret, kodun ABD'ye gitmesi (KVKK) ve mevcut 5 taramanın zaten gerçek hataları yakalaması nedeniyle kurucu kararıyla kaldırıldı. Gerekirse git geçmişinde (#474).
+Ayrıntı: [[details/ci-cd-pr-ozeti-16-12-2026-anahtarsiz|PR özeti (16.12.2026, anahtarsız)]] (taşındı 30.12.2026).
 
 ## Yayın imzası doğrulama işi (22.12.2026)
 `ci-cd.yml` `verify-release`: Release çıktıktan sonra imzaları sınar, sürümü engellemez, başarısızlıkta tek issue açar. Ayrıntı: [[docs/brain/actions/audit|audit]].
@@ -99,7 +83,7 @@ Her PR açıklaması [[.github/pull_request_template|PR şablonunu]] izler (değ
 - **Okur:** [[CLAUDE]] · [[AGENT]] · [[STATE]] · [[release]]
 - **Yazar:** [[AGENT]] · [[DECISIONS]] · [[CHANGELOG]]
 - **İlgili notlar:** [[pull_request_template|PR şablonu]]
-- **Ayrıntı notları:** [[ci-cd-gecmis]] · [[ci-cd-kurucu-adimlari]] · [[ci-cd-yol-haritasi]] · [[ci-hizlandirma-29-12]] · [[kod-imzalama-arastirma]] · [[surum-geri-alma]]
+- **Ayrıntı notları:** [[ci-cd-gecmis]] · [[ci-cd-guvenlik-kapilari-pr-da-hata-bildirimi-a]] · [[ci-cd-kurucu-adimlari]] · [[ci-cd-otonom-akis-ozeti-25-11-2026]] · [[ci-cd-pr-ozeti-16-12-2026-anahtarsiz]] · [[ci-cd-yol-haritasi-kayit]] · [[ci-cd-yol-haritasi]] · [[ci-hizlandirma-29-12]] · [[kod-imzalama-arastirma]] · [[surum-geri-alma]]
 - **Denetleyen testler:** `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs`, `ci-report.test.cjs`, `render-diff.test.cjs`, `rollback-hint.test.cjs`, `release-environment.test.cjs`, `rollout-yml.test.cjs`, `release-environment.test.cjs`
 - **İzlediği kod:** `.github/workflows/`, `scripts/ci-timing.mjs`, `scripts/test-weights.json`, `scripts/merge-weights.mjs`, `scripts/changelog-gate.mjs`, `scripts/ci-trend.mjs`, `.github/zizmor.yml`, `scripts/size-report.mjs`, `scripts/size-baseline.json`, `scripts/ci-lint.mjs`, `scripts/ci-report.mjs`, `.github/labeler.yml`, `scripts/rollback-hint.sh`, `scripts/rollout-yml.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[qa-agile]] (test ×1) · [[obsidian]] (kod ×1) · [[wiki]] (kod ×1)
