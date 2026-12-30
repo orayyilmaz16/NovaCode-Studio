@@ -55,7 +55,9 @@ const agentWindow = () => (agentMod ? agentMod.window() : null);
 const aiWindow = () => { const a = agentWindow(); return a && !a.isDestroyed() && a.isVisible() ? a : mainWindow; };
 
 // Her IPC kanalı yalnız ana pencerenin ana çerçevesinden ve uygulamanın kendi adresinden kabul edilir (kayıtlardan ÖNCE kurulur).
-require('./electron/security/ipc-guard.cjs').install(ipcMain, { getWindow: () => mainWindow, getWindows: () => [mainWindow, agentWindow()], isAllowedUrl: (u) => isAppUrl(u) }, (ch) => console.warn('[ipc] reddedildi:', ch));
+// NOVA_PERF_IPC=1: kanal başına çağrı/süre/yanıt boyutu özeti çıkışta `userData/perf-ipc.json`a yazılır (yalnız kanal adı ve sayılar; içerik yok, ağa gitmez).
+const ipcStats = process.env.NOVA_PERF_IPC === '1' ? require('./electron/security/ipc-guard.cjs').createStats() : null;
+require('./electron/security/ipc-guard.cjs').install(ipcMain, { getWindow: () => mainWindow, getWindows: () => [mainWindow, agentWindow()], isAllowedUrl: (u) => isAppUrl(u) }, (ch) => console.warn('[ipc] reddedildi:', ch), ipcStats ? ipcStats.record : undefined);
 let workspaceRoot = ''; // açık çalışma klasörü (arama ve yapay zekâ araçları yalnız bunun içinde çalışır)
 
 // Yol doğrulama (gerçek yol/symlink çözümlü): electron/security/paths.cjs, testi scripts/tests/paths.test.cjs
@@ -118,6 +120,13 @@ function settleClose(allow) {
   if (mainWindow && !mainWindow.isDestroyed()) mainWindow.close();
 }
 
+// Son tema kipi (yalnız 'dark'/'light', yerel, kişisel veri yok): pencere ilk karede doğru zeminle açılır, açık temada koyu flaş olmaz.
+const THEME_FILE = path.join(app.getPath('userData'), 'theme-mode.txt');
+function lastThemeBg() {
+  try { return fs.readFileSync(THEME_FILE, 'utf8').trim() === 'light' ? '#ffffff' : '#181818'; } catch { return '#181818'; }
+}
+function saveThemeMode(mode) { try { fs.writeFileSync(THEME_FILE, mode); } catch { /* flaş önleme en iyi çaba */ } }
+
 function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1360,
@@ -125,7 +134,7 @@ function createWindow() {
     // Windows'ta 1920 px ekranın yarısı 960 px: minWidth bunun altında olmalı, yoksa pencere yan yana bölününce komşuya taşar.
     minWidth: 640,
     minHeight: 480,
-    backgroundColor: '#181818',
+    backgroundColor: lastThemeBg(),
     title: 'NovaCode Studio',
     // Uygulama simgesi: geliştirmede public/, paketli uygulamada dist/ içinden
     icon: path.join(__dirname, isDev ? 'public' : 'dist', 'icon.png'),
@@ -200,9 +209,23 @@ function createWindow() {
         .then((info) => { perf.mark('resources:' + info.n); info.slow.forEach(([n, ms]) => perf.addSpan('res:' + n, ms)); perf.flush(); })
         .catch(() => undefined);
     }
+    // NOVA_PERF=1: renderer'ın `nova-interactive` işareti (kabuk girdi alabilir) gelince `interactive` aralığı olarak rapora girer (en çok 4 sn beklenir).
+    const pollInteractive = () => new Promise((done) => {
+      if (!perfOn) return done();
+      let tries = 0;
+      const tick = () => {
+        if (!mainWindow || mainWindow.isDestroyed()) return done();
+        mainWindow.webContents.executeJavaScript("JSON.stringify(['nova-boot-js','nova-i18n-ready','nova-interactive'].map((n) => (performance.getEntriesByName(n)[0]||{}).startTime||0))", true).then((j) => JSON.parse(j)).catch(() => [0, 0, 0]).then(([js, i18n, t]) => {
+          if (t > 0) { perf.addSpan('boot-js', js); perf.addSpan('i18n-ready', i18n); perf.addSpan('interactive', t); perf.flush(); return done(); }
+          if (++tries > 40) return done();
+          setTimeout(tick, 100);
+        });
+      };
+      tick();
+    });
     // Ölçüm turu (scripts/perf-bench.cjs): yük bitip ağır modüller yüklenince kendiliğinden kapanır; normal kullanımda etkisiz.
     if (perfOn && process.env.NOVA_PERF_EXIT === '1') {
-      loadedForExit = true; exitWhenReady();
+      pollInteractive().then(() => { loadedForExit = true; exitWhenReady(); });
       setTimeout(() => app.quit(), 15000).unref(); // ilk kare hiç gelmezse takılma: boot-check eksik aşamayı raporlar
     }
   });
@@ -375,6 +398,7 @@ secrets.register();
 // Yalnız önceden tanımlı iki tema kabul edilir. (setTitleBarOverlay özel çubukta olmadığı için çağrılmaz.)
 ipcMain.handle('ui:setTheme', async (_event, mode) => {
   if (mode !== 'dark' && mode !== 'light') return { success: false };
+  saveThemeMode(mode);
   try {
     if (mainWindow && !mainWindow.isDestroyed()) mainWindow.setBackgroundColor(mode === 'dark' ? '#1f1f1f' : '#ffffff');
   } catch (e) {
@@ -486,6 +510,7 @@ const SLOW_HOOK_MS = 200;
 app.on('will-quit', () => {
   if (shutdownDone) return;
   shutdownDone = true;
+  if (ipcStats) { try { fs.writeFileSync(process.env.NOVA_PERF_IPC_FILE || path.join(app.getPath('userData'), 'perf-ipc.json'), JSON.stringify(ipcStats.top(15), null, 2)); } catch { /* ölçüm en iyi çaba */ } }
   perf.mark('will-quit');
   setTimeout(() => app.exit(0), SHUTDOWN_BUDGET_MS).unref();
   // Hepsi eşzamanlı ve sınırlı: kabuk/PTY/dil sunucusu/hata ayıklayıcı süreç ağaçları `taskkill /T /F` ile kapanır, shutdown RPC beklenmez.
@@ -520,12 +545,13 @@ function recordStartup() {
   const firstEver = !fs.existsSync(PERF_HISTORY_FILE);
   // İlk boyama süresi renderer'ın kendi Performance API'sinden (yeni IPC yok); sayfa yüklenince bir kez, boşta okunur.
   const paint = mainWindow && !mainWindow.isDestroyed()
-    ? mainWindow.webContents.executeJavaScript("(performance.getEntriesByName('first-contentful-paint')[0]||{}).startTime||0", true).catch(() => 0)
-    : Promise.resolve(0);
-  setTimeout(() => { paint.then((fcp) => {
+    ? mainWindow.webContents.executeJavaScript("JSON.stringify({fcp:(performance.getEntriesByName('first-contentful-paint')[0]||{}).startTime||0,ia:(performance.getEntriesByName('nova-interactive')[0]||{}).startTime||0})", true).then((j) => JSON.parse(j)).catch(() => ({ fcp: 0, ia: 0 }))
+    : Promise.resolve({ fcp: 0, ia: 0 });
+  setTimeout(() => { paint.then(({ fcp, ia }) => {
     try {
       const rep = perf.report();
       if (fcp > 0) rep.marks.push({ name: 'first-contentful-paint', t: fcp });
+      if (ia > 0) rep.marks.push({ name: 'nova-interactive', t: ia });
       const day = new Date().toISOString().slice(0, 10);
       perfLib.saveHistory(PERF_HISTORY_FILE, perfLib.pushHistory(perfLib.loadHistory(PERF_HISTORY_FILE), perfLib.toRecord(rep, { cold: firstEver, day })));
     } catch { /* ölçüm hiçbir zaman açılışı bozmaz */ }

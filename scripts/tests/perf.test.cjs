@@ -64,6 +64,9 @@ ok(perf.create({ enabled: true, file: path.join(dir, 'x', '\0bad') }).flush() ==
   const rep = { version: '9.9.9', marks: [{ name: 'ready-to-show', t: 800.04 }, { name: 'did-finish-load', t: 510 }, { name: 'deferred-core-loaded', t: 300 }, { name: 'deferred-modules-done', t: 320 }, { name: 'first-contentful-paint', t: 450.5 }] };
   const rec = perf.toRecord(rep, { cold: false, day: '2026-12-24T10:11:12Z' });
   ok(rec.ready_ms === 800 && rec.loaded_ms === 510 && rec.deferred_ms === 20 && rec.fcp_ms === 450.5 && rec.day === '2026-12-24' && rec.v === '9.9.9', 'rapor tek satır kayda çevrilir, tarih yalnız gün');
+  ok(perf.toRecord({ marks: [{ name: 'nova-interactive', t: 912.3 }] }).interactive_ms === 912.3 && perf.METRICS.includes('interactive_ms'), 'etkileşime hazır işareti kayda ms olarak girer');
+  { const src = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'electron-main.cjs'), 'utf8');
+    ok(/backgroundColor:\s*lastThemeBg\(\)/.test(src) && /saveThemeMode\(mode\)/.test(src) && /=== 'light' \? '#ffffff'/.test(src), 'pencere zemini son tema kipinden açılır (açık temada koyu flaş yok)'); }
   ok(!('quit_ms' in rec) && Object.keys(perf.toRecord({ marks: [] })).every((k) => ['day', 'v', 'cold'].includes(k)), 'eksik aşamalar kayda yazılmaz');
   let list = [];
   for (let i = 0; i < perf.HISTORY_MAX + 5; i++) list = perf.pushHistory(list, { day: 'd', v: '1', cold: false, ready_ms: 100 + i });

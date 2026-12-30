@@ -36,7 +36,7 @@ purpose: Performans: 29.12.2026 ölçümleri ve bulguları (çizim gerilemesi, y
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[performance]]
-- **Kardeş notlar:** [[performance-gecmis]] · [[performance-guvenlik-acik]] · [[performance-ilk-render]] · [[performance-olcumler]]
+- **Kardeş notlar:** [[performance-30-12]] · [[performance-gecmis]] · [[performance-guvenlik-acik]] · [[performance-ilk-render]] · [[performance-olcumler]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 

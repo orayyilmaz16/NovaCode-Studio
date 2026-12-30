@@ -7,13 +7,13 @@ Son tarama: 30.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 | Alan | Bulgu |
 |---|---|
 | Güvenlik | kritik 0 · yüksek 0 · orta 0 · düşük 1 |
-| Performans | kritik 0 · yüksek 0 · orta 0 · düşük 152 |
-| Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 34 |
+| Performans | kritik 0 · yüksek 0 · orta 0 · düşük 155 |
+| Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 36 |
 
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: yok
+- Yeni/artan: `PERF-SYNC-FS` electron-main.cjs, `Q-ANY` src/services/editorDispose.ts
 - Giderilen: yok
 
 ## Güvenlik
@@ -29,6 +29,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-DYN-RE | `src/services/symbolSearch.ts:11` | Döngüde dinamik RegExp üretimi olabilir |
 | düşük | PERF-LS-WRITE | `src/components/AgentWorktreePanel.tsx:26,27` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et (2×) |
 | düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:155` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et |
+| düşük | PERF-SYNC-FS | `electron-main.cjs:126,128,513` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (3×) |
 | düşük | PERF-SYNC-FS | `electron/ai/agent-container.cjs:52` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/ai/agent-worktree.cjs:18,19` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-prompts.cjs:26` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
@@ -45,7 +46,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-SYNC-FS | `electron/ai/whisper.cjs:30,33,36…(+2)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (5×) |
 | düşük | PERF-SYNC-FS | `electron/app/analytics.cjs:54,71` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/app/crashlog.cjs:87,90` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
-| düşük | PERF-SYNC-FS | `electron/app/perf.cjs:59,122,130` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (3×) |
+| düşük | PERF-SYNC-FS | `electron/app/perf.cjs:59,123,131` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (3×) |
 | düşük | PERF-SYNC-FS | `electron/app/update.cjs:93,98,100…(+2)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (5×) |
 | düşük | PERF-SYNC-FS | `electron/dev/debug.cjs:137` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/dev/lsp.cjs:50` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
@@ -80,10 +81,11 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Kalite ve arayüz
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| düşük | Q-ANY | `src/components/EditorArea.tsx:113,218,415…(+8)` | `any` kullanımı (strict tip güvenliği) (11×) |
+| düşük | Q-ANY | `src/components/EditorArea.tsx:114,219,416…(+8)` | `any` kullanımı (strict tip güvenliği) (11×) |
 | düşük | Q-ANY | `src/i18n/uiTextAi.ts:887` | `any` kullanımı (strict tip güvenliği) |
 | düşük | Q-ANY | `src/services/bookmarkEditor.ts:6` | `any` kullanımı (strict tip güvenliği) |
 | düşük | Q-ANY | `src/services/collabTalk.ts:69,120` | `any` kullanımı (strict tip güvenliği) (2×) |
+| düşük | Q-ANY | `src/services/editorDispose.ts:6,7` | `any` kullanımı (strict tip güvenliği) (2×) |
 | düşük | Q-ANY | `src/services/envMask.ts:37` | `any` kullanımı (strict tip güvenliği) |
 | düşük | Q-ANY | `src/services/httpClient.ts:52` | `any` kullanımı (strict tip güvenliği) |
 | düşük | Q-ANY | `src/services/nextEditMonaco.ts:14,49,55` | `any` kullanımı (strict tip güvenliği) (3×) |
@@ -114,19 +116,19 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - `Q-CONSOLE` `src/mockFiles.ts` (16.12.2026): örnek dosya içeriği (metin), uygulama kodu değil
 
 ## Kasa sağlığı (Obsidian notları)
-- **Kasa sağlık skoru: 85/100** (ceza: bölünmesi gereken not −5, yaklaşan boyut −10)
+- **Kasa sağlık skoru: 78/100** (ceza: bölünmesi gereken not −10, yaklaşan boyut −10, hiçbir aksiyonda anılmayan test −2)
 - Kabul listesi inceleyeni: kurucu 16
-- Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): [[actions/qa-automation|qa-automation]] 20 KB → konu bölümlerini `docs/brain/details/` ayrıntı notuna taşı
-- Yaklaşan (≥ 16 KB): [[actions/agent-board|agent-board]] 16 KB, [[actions/ai-assistant|ai-assistant]] 17 KB, [[actions/editor-tools|editor-tools]] 16 KB, [[actions/extensions|extensions]] 16 KB, [[actions/performance|performance]] 19 KB, [[actions/ui-design|ui-design]] 16 KB, [[actions/updates|updates]] 18 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 19 KB
+- Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): [[actions/performance|performance]] 21 KB, [[actions/qa-automation|qa-automation]] 20 KB → konu bölümlerini `docs/brain/details/` ayrıntı notuna taşı
+- Yaklaşan (≥ 16 KB): [[actions/agent-board|agent-board]] 16 KB, [[actions/ai-assistant|ai-assistant]] 17 KB, [[actions/editor-tools|editor-tools]] 16 KB, [[actions/extensions|extensions]] 16 KB, [[actions/ui-design|ui-design]] 16 KB, [[actions/updates|updates]] 18 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 19 KB
 - Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 0 not): yok
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): analytics, doc-sync, lsp, merge-conflicts, sync-deploy, testing
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/357
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 1/358
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 1199, `src/components/SettingsPage.tsx` 1197, `src/i18n/uiTextAi.ts` 1182, `src/components/FileTree.tsx` 1154, `src/i18n/uiTextTheme.ts` 1151, `src/types.ts` 1147
-- Üretim paketi (dist varsa): toplam JS 11494 KB; en büyük: xterm-BXnN4agy.js 322 KB, babel-CzenBvJ4.js 312 KB, babel-BChUdTLU.js 311 KB, index-D4_REc7i.js 311 KB
+- Üretim paketi (dist varsa): toplam JS 11497 KB; en büyük: xterm-BXnN4agy.js 322 KB, babel-CzenBvJ4.js 312 KB, index-BETvdvp-.js 312 KB, babel-BChUdTLU.js 311 KB

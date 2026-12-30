@@ -18,7 +18,7 @@ function defaultFile() {
 }
 
 function render(sum) {
-  const L = { ready_ms: 'pencere hazır', loaded_ms: 'sayfa yüklendi', deferred_ms: 'ertelenmiş modüller', fcp_ms: 'ilk boyama', quit_ms: 'kapanış kancaları' };
+  const L = { ready_ms: 'pencere hazır', loaded_ms: 'sayfa yüklendi', deferred_ms: 'ertelenmiş modüller', fcp_ms: 'ilk boyama', interactive_ms: 'etkileşime hazır', quit_ms: 'kapanış kancaları' };
   const lines = [`Açılış geçmişi: ${sum.count} kayıt (${sum.cold} soğuk, özete girmez)`];
   for (const m of perf.METRICS) {
     const x = sum.metrics[m];

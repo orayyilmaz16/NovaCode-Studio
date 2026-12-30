@@ -75,7 +75,7 @@ function between(rep, from, to) {
 // ---- Açılış geçmişi: son açılışların yalnız sayıları (ms), yerelde kalır, hiçbir yere gönderilmez ----
 // KVKK: kişisel veri yok (yol, ad, içerik yazılmaz); tarih yalnız gün düzeyindedir. Saklama: en yeni HISTORY_MAX kayıt, eskisi kendiliğinden düşer.
 const HISTORY_MAX = 30;
-const METRICS = ['ready_ms', 'loaded_ms', 'deferred_ms', 'fcp_ms', 'quit_ms'];
+const METRICS = ['ready_ms', 'loaded_ms', 'deferred_ms', 'fcp_ms', 'interactive_ms', 'quit_ms'];
 
 /** Ham raporu (marks) tek satırlık geçmiş kaydına çevirir; sayı olmayan/eksik değerler atlanır. */
 function toRecord(rep, { cold = false, day = '' } = {}) {
@@ -87,6 +87,7 @@ function toRecord(rep, { cold = false, day = '' } = {}) {
   const d0 = at('deferred-core-loaded'), d1 = at('deferred-modules-done');
   const deferred = d0 !== undefined && d1 !== undefined ? n(d1 - d0) : undefined; if (deferred !== undefined) rec.deferred_ms = deferred;
   const fcp = n(at('first-contentful-paint')); if (fcp !== undefined) rec.fcp_ms = fcp;
+  const ia = n(at('nova-interactive')); if (ia !== undefined) rec.interactive_ms = ia;
   return rec;
 }
 

@@ -27,6 +27,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron-main.cjs",
+   "n": 3,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron/ai/agent-container.cjs",
    "n": 1,
    "sev": "düşük"
@@ -278,6 +283,11 @@
   },
   {
    "k": "Q-ANY|src/services/collabTalk.ts",
+   "n": 2,
+   "sev": "düşük"
+  },
+  {
+   "k": "Q-ANY|src/services/editorDispose.ts",
    "n": 2,
    "sev": "düşük"
   },
