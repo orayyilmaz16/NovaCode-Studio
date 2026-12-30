@@ -340,7 +340,7 @@
 | `src/components/PresenceBadge.tsx` | 24 |
 | `src/components/Preview.tsx` | 392 |
 | `src/components/ProblemsPanel.tsx` | 104 |
-| `src/components/ProductHost.tsx` | 117 |
+| `src/components/ProductHost.tsx` | 123 |
 | `src/components/PromptLibrary.tsx` | 166 |
 | `src/components/PromptParamForm.tsx` | 71 |
 | `src/components/PtyView.tsx` | 333 |
@@ -355,7 +355,7 @@
 | `src/components/SaveAsTemplate.tsx` | 76 |
 | `src/components/SearchPanel.tsx` | 749 |
 | `src/components/SemIndexPanel.tsx` | 42 |
-| `src/components/SettingsPage.tsx` | 1185 |
+| `src/components/SettingsPage.tsx` | 1196 |
 | `src/components/SftpTransfers.tsx` | 128 |
 | `src/components/ShortcutSheet.tsx` | 62 |
 | `src/components/SidebarSection.tsx` | 68 |
@@ -568,7 +568,7 @@
 | `src/services/recentCommands.ts` | 34 |
 | `src/services/recentFiles.ts` | 34 |
 | `src/services/recentFolders.ts` | 34 |
-| `src/services/reportIssue.ts` | 65 |
+| `src/services/reportIssue.ts` | 94 |
 | `src/services/scrollSync.ts` | 65 |
 | `src/services/searchPresets.ts` | 61 |
 | `src/services/searchSmart.ts` | 300 |
@@ -701,7 +701,7 @@
 | `src/i18n/uiTextMcpDx.ts` | 58 |
 | `src/i18n/uiTextNotebook.ts` | 92 |
 | `src/i18n/uiTextPrivacy.ts` | 65 |
-| `src/i18n/uiTextProduct.ts` | 62 |
+| `src/i18n/uiTextProduct.ts` | 71 |
 | `src/i18n/uiTextRemote.ts` | 183 |
 | `src/i18n/uiTextRemoteIo.ts` | 167 |
 | `src/i18n/uiTextRemoteXfer.ts` | 71 |
@@ -1037,7 +1037,7 @@
 | `scripts/tests/press-guard.test.cjs` | 25 |
 | `scripts/tests/preview-csp.test.cjs` | 66 |
 | `scripts/tests/problem-ask.test.cjs` | 37 |
-| `scripts/tests/product-support.test.cjs` | 83 |
+| `scripts/tests/product-support.test.cjs` | 101 |
 | `scripts/tests/project-instructions.test.cjs` | 38 |
 | `scripts/tests/project-memory.test.cjs` | 47 |
 | `scripts/tests/prompt-history.test.cjs` | 40 |
