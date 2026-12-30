@@ -1,0 +1,1 @@
+- 30.12.2026: npm audit minimatch<=11.0.24 ve tar<=8.2.0 (GHSA) CI kapisini kirdi; overrides ile minimatch 11.0.31, tar 8.2.3. Yalniz derleme araci (dev). <!-- alan: ci-cd -->
