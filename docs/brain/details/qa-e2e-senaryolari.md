@@ -42,5 +42,6 @@ Senaryo klasör kopyalama, aynı klasöre yapıştırınca ad çakışması (`f1
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[qa-automation]]
+- **Kardeş notlar:** [[qa-automation-e2e-e2e-only-support-sorun-bildir-ve-yen]] · [[qa-automation-e2e-e2e-only-viewers-24-12-2026]] · [[qa-automation-e2e-live-notu-27-12-2026]] · [[qa-automation-erisilebilirlik-denetimi-axe-core-30-12-]] · [[qa-automation-erisilebilirlik-denetimi-npm-run-a11y-au]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

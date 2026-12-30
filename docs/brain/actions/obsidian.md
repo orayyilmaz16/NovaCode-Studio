@@ -4,7 +4,7 @@ purpose: Projeyi Obsidian kasası olarak açmak: kurulum adımları, hazır ayar
 reads: [BRAIN, PROJECT, brain-maintenance, security-kvkk]
 writes: [DECISIONS, STATE]
 watches: [docs/brain/IPC.canvas, scripts/vault.mjs, scripts/vault-lib.mjs, scripts/vault-hook.mjs, scripts/check-links.mjs, .github/workflows/link-check.yml, .obsidian/, scripts/obsidian-live.mjs, docs/brain/AKIS.canvas, docs/brain/SURUM.canvas, docs/brain/GUVEN.canvas, docs/brain/KOD.canvas, docs/brain/MIMARI.md, docs/brain/SOZLUK.md, docs/brain/ONBOARDING.md, scripts/watch-owner-check.mjs, scripts/not-dogrula.mjs, scripts/pre-push.mjs, .githooks/pre-push, scripts/kasa-split.mjs]
-enforcedBy: [scripts/tests/obsidian.test.cjs, scripts/tests/vault.test.cjs, scripts/tests/draft-notes.test.cjs, scripts/tests/vault-hook.test.cjs, scripts/tests/check-links.test.cjs, scripts/tests/kasa-bekci.test.cjs, scripts/tests/watch-coverage.test.cjs, scripts/tests/canvas.test.cjs, scripts/tests/not-dogrula.test.cjs, scripts/tests/pre-push.test.cjs, scripts/tests/kasa-split.test.cjs]
+enforcedBy: [scripts/tests/brain-budget.test.cjs, scripts/tests/obsidian.test.cjs, scripts/tests/vault.test.cjs, scripts/tests/draft-notes.test.cjs, scripts/tests/vault-hook.test.cjs, scripts/tests/check-links.test.cjs, scripts/tests/kasa-bekci.test.cjs, scripts/tests/watch-coverage.test.cjs, scripts/tests/canvas.test.cjs, scripts/tests/not-dogrula.test.cjs, scripts/tests/pre-push.test.cjs, scripts/tests/kasa-split.test.cjs]
 triggers: ["obsidian", "kasa", "vault", "grafik görünümü", "geri bağlantı", "wikilink"]
 type: aksiyon
 ---
@@ -39,6 +39,11 @@ Git'e girmeyenler (`.gitignore`): `workspace*.json` (pencere düzeni), `cache`, 
 ## Bağlantı sistemi (12.12.2026, kurucu isteği)
 Amaç: kasadaki **her** not tek, bağlı bir grafikte olsun ve yeni not kendiliğinden bağlansın; üretici `scripts/vault.mjs` (`npm run brain`, denetim `brain:check`). Üretilen bloklar `<!-- vault:* -->` içindedir, elle yazılmaz. **Ayrıntı (bloklar, eşleşme kuralları, açık iş/karar/sürüm bağlantıları, dış bağlantı denetimi, kod ve sürüm haritaları, test→aksiyon tablosu):** [[obsidian-baglanti-sistemi]]. Haftalık otonom bakım: [[obsidian-bekci]].
 
+## Kasa ve beyin iyileştirme akışı (30.12.2026, 1. dilim)
+- `performance` (21,8 → 13,9 KB) ve `qa-automation` (19,7 → 10,9 KB) `kasa-split.mjs` ile `details/` altına bölündü; 5 sahipsiz test ilgili aksiyonun `enforcedBy` listesine bağlandı. Kural testi: `brain-budget.test.cjs` (sahipsiz test yok, 20 KB üstü not yok).
+- `.obsidian/graph.json`'daki `scale` farkı Obsidian'ın kendi otomatik kaydıdır (kayan nokta); `auto-commit` zaten yalnız görünüm farkını commit etmez (`graphViewOnly`), ek düzeltme gerekmedi.
+- Sıradaki: C1 STATE bölme, C3 BACKLOG, C2 karar indeksi, B3/B4/E1/E2 denetimleri, B1/B2/D1/D2, F1/F3/C4/C5.
+
 ## Denetim
 `npm run obsidian:check` (`scripts/obsidian-check.mjs`): çözülemeyen/belirsiz bağlantı, kapanmayan ön yazı, `.obsidian/app.json` kasa dışı listesi, `.gitignore` kişisel dosya satırları, git'te izlenen kişisel dosya. `brain:check` bağlantıları yol/takma ad biçimleriyle de doğrular. Test: `scripts/tests/obsidian.test.cjs` (geçici git deposunda bozuk durumları da dener).
 
@@ -64,9 +69,10 @@ Aksiyon notu 14 KB'ı geçmeden tarihli bölümlerini `docs/brain/details/` alt�
 - **Okur:** [[BRAIN]] · [[PROJECT]] · [[brain-maintenance]] · [[security-kvkk]]
 - **Yazar:** [[DECISIONS]] · [[STATE]]
 - **Ayrıntı notları:** [[obsidian-baglanti-sistemi]] · [[obsidian-bekci]] · [[obsidian-gecmis]] · [[obsidian-gorunum-ve-dogrulama]]
-- **Denetleyen testler:** `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs`, `kasa-split.test.cjs`
+- **Denetleyen testler:** `brain-budget.test.cjs`, `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs`, `kasa-split.test.cjs`
 - **İzlediği kod:** `docs/brain/IPC.canvas`, `scripts/vault.mjs`, `scripts/vault-lib.mjs`, `scripts/vault-hook.mjs`, `scripts/check-links.mjs`, `.github/workflows/link-check.yml`, `.obsidian/`, `scripts/obsidian-live.mjs`, `docs/brain/AKIS.canvas`, `docs/brain/SURUM.canvas`, `docs/brain/GUVEN.canvas`, `docs/brain/KOD.canvas`, `docs/brain/MIMARI.md`, `docs/brain/SOZLUK.md`, `docs/brain/ONBOARDING.md`, `scripts/watch-owner-check.mjs`, `scripts/not-dogrula.mjs`, `scripts/pre-push.mjs`, `.githooks/pre-push`, `scripts/kasa-split.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[docs/brain/actions/audit|audit]] (test ×1) · [[brain-maintenance]] (kod ×2) · [[wiki]] (test ×1) · [[ci-cd]] (kod ×1)
+- **Açık işler:** [[20261230-185642-kasa-dilim-1-8038|30.12.2026 · kasa-dilim-1]]: C1 STATE bölme, C3 BACKLOG, C2 karar indeksi, B3/B4/E1/E2 denetimleri, B1/B2/D1/D2, F1/F3…
 - **Son devir notları:** [[20261230-082710-kasa-bolme-cc1a|30.12.2026 · kasa-bolme]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kasa.base|22.12.2026 — Kasa panosu (PANO.md) ve çok görünümlü Kas…]] · [[karar-2026-12#22.12.2026 — Grafik görünümü bir kerelik okunabilirlik tohumu|22.12.2026 — Grafik görünümü: bir kerelik okunabilirlik…]] · [[karar-2026-12#21.12.2026 — Formüllü Obsidian Base eklenmedi|21.12.2026 — Formüllü Obsidian Base eklenmedi]] · [[karar-2026-12#21.12.2026 — Kasa bağıntısı komşu aksiyonlar ve son devir notları|21.12.2026 — Kasa bağıntısı: komşu aksiyonlar ve son de…]] · [[karar-2026-12#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tem…]]
 - **Son sürümler (tahmini):** [[v1.42.0]] · [[v1.26.0]] · [[v1.19.10]]

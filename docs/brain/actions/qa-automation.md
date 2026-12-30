@@ -69,19 +69,14 @@ e2e:live senaryo turları (gezgin, kopyalama, yer imi, sekme sabitleme, yeniden 
 - Terminal bölme düğmesi artık menü açar ("Terminali böl" → "Yan yana böl" / "Bölmeyi kaldır"). `e2e-live.cjs` terminal senaryosu bu iki adıma uyarlandı; eski tek tık senaryosu 4 denetimi düşürüyordu (ürün hatası değil, senaryo eskimişti).
 
 ## Erişilebilirlik denetimi `npm run a11y:audit` ve e2e `features` (24.12.2026)
-- **`scripts/a11y-audit.cjs`** (yeni bağımlılık yok): derlenmiş `dist/`'i yalnız 127.0.0.1'de sunar (`A11Y_PORT`, varsayılan 5461), gerçek Electron'u ayrı profil + geçici klasörle açar, dili `nova.settings.v1` ile değiştirip yeniden yükler ve **8 dil × ana ekranlar** (karşılama, editör, ayarlar, komut paleti, sekme grupları, kısayol sayfası, yeni proje, AI paneli) gezer. Kurallar: adsız düğme/alan/pencere, `alt`, pozitif `tabindex`, yinelenen id, `html lang/dir`, **pencerelerde** `aria-modal` + ad + Tab/Shift+Tab odak tuzağı + Esc ile kapanma, Tab gezintisinde görünmeyen/takılan/geri sıçrayan odak, **metin kontrastı** (computed style'dan; CSS değişkenleri çözülür, oklch/color-mix canvas ile sRGB'ye çevrilir; AA 4.5:1, büyük metin 3:1), **RTL (ar)** yön, yatay taşma, ekran dışı öğe, ters yerleşim. Çıktı `<çıktı>/a11y-audit.json`; hata varsa çıkış 1, kontrast ve odak sıçraması **uyarıdır** (`--strict` hata sayar, `--warn-only` 0). `--langs tr,ar`, `--out dizin`.
-- **Saf mantık** `scripts/lib/a11y-rules.cjs` (renk ayrıştırma, WCAG kontrast, odak sırası, RTL, özet/çıkış kodu) `scripts/tests/a11y-audit.test.cjs` ile sınanır (Electron gerekmez). Ekran metninden dosya yolu/kullanıcı klasörü rapora yazılmadan `<yol>` yapılır.
-- **İlk koşuda bulunan ve düzeltilenler:** komut paletinde odak tuzağı/Esc yoktu (Tab menü çubuğuna kaçıyor, odak girişten çıkınca Esc kapatmıyordu; `aria-modal` da eksikti), yeni proje penceresinde odak tuzağı yoktu, AI yazı alanı yalnız yer tutucuyla adlıydı, sekme grupları penceresinde grup silince odak gövdeye düşüp Esc çalışmıyordu. `useFocusTrap` artık odak gövdeye düşerse de Esc/Tab'ı en üstteki pencereye bağlar. Koyu temada `zinc-500` #858585 → #8c8c8c (4.47 → 4.9:1), `.motion-hint` dinlenme opaklığı 0.7 → 1, `.cmd-kbd` metni zinc-400, FileTree Ctrl+O ipucu `bg-black/20`.
-- **Kontrast (24.12.2026 kapatıldı):** seçili satır ikincil yol metni, Ayarlar sayaçları ve palet yolu AA'ya çekildi (jeton ayrıntısı: [[details/ui-onay-roving-kontrast|ui-onay-roving-kontrast]]). Denetim artık **açık temayı** da gezer (`--themes dark,light`, varsayılan ikisi; rapor anahtarı `tr` / `tr/light`) ve yeni ekranlar ekledi: Git, Eklentiler, MCP, terminal, SSH/uzak bağlantı (komut paletinden, komut adı sözlük dosyasından o dilde okunur) ve Bağlantılar penceresi. Yeni kurallar: `radio-coklu-tab-duragi` (hata), `dialog-ayni-adli-dugme` (uyarı). Monaco Tab'ı girinti için yakalar: denetim Ctrl+M ile yakalamayı kapatıp Tab gezintisini ölçer. Açık temada bulunup düzeltilenler: Bağlan/Tümü/sayaç `indigo-50..300` 1.2:1, "Kaydedilmedi" `amber-300` 1.4:1, rozet `rose-300` 1.3:1 (`style.css` açık tema eşlemesi). Bilinen uyarı: alt panel kapat → durum çubuğu geçişi `odak-geri-sicrama` (bölge değişimi sezgisi, hata değil).
-- **e2e `E2E_ONLY=features`:** gezgin `ext:ts` süzgeci (+Esc odak dönüşü), sekme grupları (kaydet/odak tuzağı/geri yükle/sil, depoda içerik yok), sohbet Ctrl+F (yerel tohumlu sohbet, ağ yok; Enter/Shift+Enter/Esc), CSV ızgarası + JSON ağacı (geçici dosya, süzgeç/arama), terminal bölme ayırıcısı (ok tuşları ±2/±10, fare sürükleme, çift tık eşitleme), Ctrl+F1 ve sekme grupları Esc odak dönüşü. Bulduğu hata: sürükleme `setPointerCapture`'a bağlıydı; yakalama düşünce hareket xterm'e gidip takılıyordu, ayırıcı artık pencere düzeyinde `pointermove/up` dinler.
+Ayrıntı: [[details/qa-automation-erisilebilirlik-denetimi-npm-run-a11y-au|Erişilebilirlik denetimi `npm run a11y:audit` ve e2e `features` (24.12.2026)]] (taşındı 30.12.2026).
 
 ## e2e `E2E_ONLY=support`: Sorun bildir ve Yenilikler rozeti (24.12.2026)
-Gerçek Electron'da denendi: ana süreçte `NODE_OPTIONS=--require` ile bir saplama `shell.openExternal`'ı değiştirir (adres dosyaya yazılır, tarayıcı AÇILMAZ, dış ağa gidilmez; saplama yüklenmediyse "tarayıcıda aç" düğmesine hiç basılmaz). Doğrulananlar: sessiz rozet (ilk kurulumda yok, güncellemede görünür, pencereyi zorla açmaz, yeniden başlatmada kalır, açılınca/gizlenince silinir, ayar kapalıyken çıkmaz), Yenilikler penceresi gömülü notları gösterir; Sorun bildir penceresi yalnız sürüm + işletim sistemi ailesini gösterir, Vazgeç/Esc'de çağrı YOK, onayda tam bir çağrı ve adres yalnız `template`/`version`/`platform` taşır (dosya yolu, kullanıcı adı yok). Ayrıca gezginde Delete → ortak onay penceresi (Esc dosyayı silmez). Hata bulunmadı; test düzeni dersi: sayfa yenilenince "güveniyor musun" ve "Önceki oturum" pencereleri tıklamaları yutar (`closeTrust`), `app.call` yenilemeden sonra eski `globalThis`'i kullanır (`callFresh`).
+Ayrıntı: [[details/qa-automation-e2e-e2e-only-support-sorun-bildir-ve-yen|e2e `E2E_ONLY=support`: Sorun bildir ve Yenilikler rozeti (24.12.2026)]] (taşındı 30.12.2026).
 
 ## e2e `E2E_ONLY=viewers` (24.12.2026)
-CSV (gerçek fareyle hücre seçme/kopyalama, süzme, dosyaya aktarma: görünen/tüm satır, formül önlemi, BOM), ≥ 5 MB JSON (parça görünümü → akışlı görüntüleyici, tembel sayfa "Daha fazla yükle (500 / 40000)", `C`/`V` ana süreç panosu, dosya değişince değer kopyalama reddi), görsel (renk seçici HEX panoda, yan yana karşılaştırma, 800% eşli kaydırma, üst üste kaydırıcı), SQLite (sütun süzme, `%` düz arama, panoya/dosyaya CSV, dosya boyutu değişmez). **Kayıt diyaloğu** yerel (OS) olduğundan tıklanamaz: `launch(recent, seed, pre)` üçüncü bağımsız değişkeniyle `--inspect=<rastgele port>` verilir ve `mainCall` Node denetçisinden (yalnız bu süreç, 127.0.0.1) `dialog.showSaveDialog`'u sınama süresince yerinde değiştirir; uygulama koduna sınama kancası **eklenmez**. Panoyu `Browser.grantPermissions` + `navigator.clipboard.readText` okur. Ağaç seçicilerinde gezgin de `role=tree` olduğundan JSON ağacı `aria-label` (dosya adı) ile ayrılır.
+Ayrıntı: [[details/qa-automation-e2e-e2e-only-viewers-24-12-2026|e2e `E2E_ONLY=viewers` (24.12.2026)]] (taşındı 30.12.2026).
 
-<!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[BRAIN]] · [[qa-agile]] · [[autopilot]] · [[monitoring]] · [[testing]] · [[security-kvkk]]
@@ -95,20 +90,30 @@ CSV (gerçek fareyle hücre seçme/kopyalama, süzme, dosyaya aktarma: görünen
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Otomatik arayüz duman testi (smoke ui)|06.12.2026 — Otomatik arayüz duman testi (smoke:ui)]]
 - **Son sürümler (tahmini):** [[v1.19.2]]
 - **Harita:** [[MAP]]
-<!-- vault:links:end -->
+
 
 ## Canlı denetim ve erişilebilirlik taraması (17.12.2026)
 - `npm run live:check` (`scripts/live-check.cjs`): gerçek Electron + CDP ile notebook, SQLite, .http ve Mermaid akışlarını sürer; ayrıntı [[testing]] ve [[notebook]].
 - `npm run a11y:scan` (`scripts/a11y-scan.cjs`, `-- --warn-only` ile çıkış kodu 0): karşılama, editör, defter, SQLite, .http, komut paleti ve ayarlar ekranlarında adsız düğme, etiketsiz form alanı, alt'sız görsel, adsız iletişim kutusu, pozitif tabindex, yinelenen id ve html lang kurallarını sayar (yeni bağımlılık yok, axe değil). Son tarama: 0 bulgu (yeni defter/SQLite alanlarındaki 2 etiket eksiği aynı turda düzeltildi). Kapsam dışı: renk karşıtlığı ve ekran okuyucuyla elle deneme.
 
 ## e2e-live notu (27.12.2026)
-`e2e-live.cjs`: `realClick` fare hareketinden sonra 150 ms bekler (hover ile açılan eylem düğmeleri) ve `click` öğeyi tıklamadan önce `scrollIntoView` ile görünür alana getirir. **Kök neden (27.12.2026):** "Dal karşılaştır" bölümündeki 10 denetim, Git paneli listesi kaydırılmış olduğu için düğme kırpılmışken tıklandığından (nokta GitHub hesap kartına düşüyordu) başarısızdı; ürün hatası değil, test eksiğiydi (#798 öncesinde de vardı). Tam e2e 317/317, `E2E_ONLY=git` 59/59.
-
-**Gerçek modelle ajan e2e (27.12.2026):** `E2E_ONLY=agentreal node scripts/e2e-live.cjs` gerçek Electron'da ana süreçteki ajan döngüsünü (`ai:run`, gerçek onay IPC'si) yerel `qwen2.5-coder:7b` ile sınar (Ollama ve model yoksa atlanır; `E2E_MODEL` ile değişir; varsayılan paketin parçası DEĞİL, çünkü model çıktısı deterministik değil ve yavaş). Sözleşme denetlenir, model kalitesi değil: komut onay ister, dosya etkisi kontrol noktasında listelenir ve geri alma depoyu komut öncesi temiz duruma döndürür, reddedilen komut dosyayı değiştirmez, `debug_inspect` onay ister ve depoyu değiştirmez. Ajan kipi çalışma klasörü ister: harness klasörü `openRecentFolder` ile açar (açılmazsa model araçsız düz sohbet eder). Komut istemde birebir verilir; model iki denemede de yapamazsa komut denetimleri atlanır (bilgi satırı). Ajan **penceresinin** (ayrı BrowserWindow) DOM'u bu bölümde gezilmez.
+Ayrıntı: [[details/qa-automation-e2e-live-notu-27-12-2026|e2e-live notu (27.12.2026)]] (taşındı 30.12.2026).
 
 ## Erişilebilirlik denetimi (axe-core, 30.12.2026)
-`npm run smoke:a11y` (`smoke-ui.cjs --a11y`): derlenmiş arayüzün karşılama ekranında axe-core ile WCAG 2.x A/AA (`wcag2a/2aa/21a/21aa`) kuralları koşar; sonuç `smoke-ui-out/result.json` içinde `a11y` (kural, etki, öğe sayısı, örnek seçici/HTML). `--a11y-strict` (CI `cizim` işi): kritik/ciddi **yeni** ihlal hatadır. Yeni bağımlılık `axe-core@4.14.1` (yalnız `devDependencies`, MPL-2.0, pakete girmez; neden: kontrast/ARIA kurallarını elle yazmak çok eksik kalırdı); ağ yok, veri toplanmaz.
-- İlk koşu 3 ihlal buldu, 2'si düzeltildi: `ResizeHandle` (odaklanabilir `separator` → `aria-valuenow/min/max`, kapsayıcıdaki pay %) ve `FileTree` (öğesiz iken `role="tree"` geçersizdi, boşken kaldırıldı).
-- **Bilinen istisna:** `label-content-name-mismatch` (komut paleti düğmesi, durum çubuğu Sorunlar düğmesi): görünür metin bitişik düğümlerle birleşiyor, axe adı eşleştiremiyor; adlar zaten anlamlı. Iki denemede (etikete metin eklemek) çözülmedi, geri alındı; `KNOWN` listesinde gerekçeli.
-- **Kapsam (30.12.2026 genişletildi):** karşılama → yeni dosya (editör) → komut paleti → ayarlar (klavye kısayoluyla). Terminal paneli web derlemesinde açılmadığı için kapsam dışı (masaüstü gerekir).
-- **İkinci bilinen istisna:** `nested-interactive` (editör sekmesi içinde sabitle/kapat düğmeleri; gezgin bölüm başlığında eylem düğmeleri). `tabIndex=-1` denendi, axe yine bildirdi ve klavye erişimini azalttığı için geri alındı. Gerçek çözüm: düğmeleri sekme/başlığın kardeşi yapmak (sekme çubuğu yeniden yapılandırması, görsel doğrulama ister), açık iş. Kazanım: sekme `Delete` ile kapanır (WAI-ARIA sekme deseni).
+Ayrıntı: [[details/qa-automation-erisilebilirlik-denetimi-axe-core-30-12-|Erişilebilirlik denetimi (axe-core, 30.12.2026)]] (taşındı 30.12.2026).
+
+<!-- vault:links:start -->
+## Bağlantılar (otomatik)
+
+- **Okur:** [[BRAIN]] · [[qa-agile]] · [[autopilot]] · [[monitoring]] · [[testing]] · [[security-kvkk]]
+- **Yazar:** [[qa-agile]] · [[SMOKE]] · [[DECISIONS]] · [[AGENT]] · [[CHANGELOG]]
+- **Ayrıntı notları:** [[qa-automation-e2e-e2e-only-support-sorun-bildir-ve-yen]] · [[qa-automation-e2e-e2e-only-viewers-24-12-2026]] · [[qa-automation-e2e-live-notu-27-12-2026]] · [[qa-automation-erisilebilirlik-denetimi-axe-core-30-12-]] · [[qa-automation-erisilebilirlik-denetimi-npm-run-a11y-au]] · [[qa-e2e-senaryolari]]
+- **Denetleyen testler:** `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs`, `a11y-smoke.test.cjs`
+- **İzlediği kod:** `scripts/e2e-live.cjs`, `scripts/a11y-audit.cjs`, `scripts/lib/a11y-rules.cjs`, `scripts/triage.mjs`, `electron/app/crashlog.cjs`, `scripts/smoke-ui.cjs`, `src/components/ResizeHandle.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Komşu aksiyonlar:** [[autopilot]] (test ×1) · [[monitoring]] (test ×1) · [[ui-design]] (kod ×1)
+- **Açık işler:** [[20261227-082701-is-yuku-7-dilim-89-f82b|27.12.2026 · is-yuku-7-dilim-89]]: ajan penceresinin (ayrı BrowserWindow) arayüzü elle/DOM ile gezilmedi; model komutu bozar…
+- **Son devir notları:** [[20261230-100221-a11y-durumlar-c81f|30.12.2026 · a11y-durumlar]] · [[20261230-092611-a11y-denetim-bb58|30.12.2026 · a11y-denetim]]
+- **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Otomatik arayüz duman testi (smoke ui)|06.12.2026 — Otomatik arayüz duman testi (smoke:ui)]]
+- **Son sürümler (tahmini):** [[v1.19.2]]
+- **Harita:** [[MAP]]
+<!-- vault:links:end -->
