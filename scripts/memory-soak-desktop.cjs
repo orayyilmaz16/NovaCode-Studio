@@ -56,6 +56,8 @@ function serve(root) {
     if (!win) throw new Error('pencere açılmadı');
     if (win.webContents.isLoading()) await new Promise((r) => win.webContents.once('did-finish-load', r));
     await sleep(5000);
+    // Pencere görünür ve arka plan kısıtlaması kapalı olmalı: çerçeve çizilmezse CSS geçişleri/animasyonları bitmez ve kaldırılan öğeleri zaman çizelgesi tutar (sahte sızıntı)
+    win.webContents.setBackgroundThrottling(false); win.showInactive(); await sleep(500);
     const dbg = win.webContents.debugger; dbg.attach('1.3');
     const S = (m, p) => dbg.sendCommand(m, p || {});
     await S('Runtime.enable'); await S('HeapProfiler.enable'); await S('Memory.getDOMCounters');
@@ -79,12 +81,21 @@ function serve(root) {
     const count = () => evalJs("document.querySelectorAll('[data-terminal] .xterm').length");
     const opened = await count();
     const series = []; let warm = null, hWarm = null;
+    let snapOut = null;
+    dbg.on('message', (_e, m, p) => { if (m === 'HeapProfiler.addHeapSnapshotChunk' && snapOut) snapOut.write(p.chunk); });
+    const snap = async (tag) => {
+      const dir = argv[argv.indexOf('--snapshot') + 1]; if (!argv.includes('--snapshot') || !dir) return;
+      fs.mkdirSync(dir, { recursive: true }); snapOut = fs.createWriteStream(path.join(dir, `heap-${tag}.heapsnapshot`));
+      await S('HeapProfiler.collectGarbage'); await S('HeapProfiler.takeHeapSnapshot', { reportProgress: false });
+      await new Promise((r) => snapOut.end(r)); snapOut = null;
+    };
     const histo = () => evalJs("(() => { const h = {}; for (const e of document.body.querySelectorAll('*')) { const k = e.tagName.toLowerCase() + '.' + String(e.getAttribute('class') || '').split(/\\s+/).slice(0, 3).join('.'); h[k] = (h[k] || 0) + 1; } return h; })()");
     for (let c = 1; c <= CYCLES; c++) {
       await evalJs("window.dispatchEvent(new CustomEvent('nova:term', { detail: { action: 'new' } })), 1"); await sleep(900); // yeni PTY oturumu + xterm
       await clickJs(KILL); await sleep(600);                                                                           // oturumu sonlandır (xterm sökülür, PTY kapanır)
-      if (c === WARM || c === CYCLES || c % 5 === 0) { const m = await measure(); series.push({ cycle: c, ...m }); if (c === WARM) { warm = m; hWarm = await histo(); } }
+      if (c === WARM || c === CYCLES || c % 5 === 0) { const m = await measure(); series.push({ cycle: c, ...m }); if (c === WARM) { warm = m; hWarm = await histo(); await snap('warm'); } }
     }
+    await snap('end');
     const finalXterm = await count();
     const hEnd = await histo();
     if (argv.includes('--histo')) { const top = Object.keys(hEnd).map((k) => [k, hEnd[k] - ((hWarm || {})[k] || 0)]).filter(([, d]) => d > 0).sort((a, b) => b[1] - a[1]).slice(0, 8); console.log('DOM artışı en çok olan öğeler (ısınma → son): ' + JSON.stringify(top)); }

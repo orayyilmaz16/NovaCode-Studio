@@ -756,12 +756,13 @@
 | `scripts/fake-ssh-server.cjs` | 158 |
 | `scripts/gen-file-icons.mjs` | 28 |
 | `scripts/health-monitor.mjs` | 679 |
+| `scripts/heap-detached.cjs` | 68 |
 | `scripts/ipc-input-report.mjs` | 73 |
 | `scripts/kasa-bekci.mjs` | 113 |
 | `scripts/kasa-split.mjs` | 49 |
 | `scripts/live-check.cjs` | 159 |
 | `scripts/make-icons.cjs` | 29 |
-| `scripts/memory-soak-desktop.cjs` | 102 |
+| `scripts/memory-soak-desktop.cjs` | 113 |
 | `scripts/memory-soak.mjs` | 124 |
 | `scripts/merge-weights.mjs` | 37 |
 | `scripts/not-dogrula.mjs` | 30 |
