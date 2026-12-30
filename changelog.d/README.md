@@ -23,8 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261230-165025-dis-adres-kararlilik-f7ea|fix · Güvenlik: dış bağlantı doğrulaması sıkılaştı]] → [[security-kvkk]] · [[testing]] · [[docs/brain/actions/audit|audit]]
-- [[20261230-165022-yol-korumasi-symlink-dotdot-95bd|fix · Güvenlik: bağ/.. yol çözümü sertleştirildi]] → [[security-kvkk]] · [[source-control]] · [[testing]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
