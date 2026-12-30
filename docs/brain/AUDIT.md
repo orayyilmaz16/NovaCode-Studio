@@ -81,7 +81,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Kalite ve arayüz
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| düşük | Q-ANY | `src/components/EditorArea.tsx:113,215,412…(+8)` | `any` kullanımı (strict tip güvenliği) (11×) |
+| düşük | Q-ANY | `src/components/EditorArea.tsx:113,218,415…(+8)` | `any` kullanımı (strict tip güvenliği) (11×) |
 | düşük | Q-ANY | `src/i18n/uiTextAi.ts:887` | `any` kullanımı (strict tip güvenliği) |
 | düşük | Q-ANY | `src/services/bookmarkEditor.ts:6` | `any` kullanımı (strict tip güvenliği) |
 | düşük | Q-ANY | `src/services/collabTalk.ts:69,120` | `any` kullanımı (strict tip güvenliği) (2×) |
@@ -115,10 +115,10 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - `Q-CONSOLE` `src/mockFiles.ts` (16.12.2026): örnek dosya içeriği (metin), uygulama kodu değil
 
 ## Kasa sağlığı (Obsidian notları)
-- **Kasa sağlık skoru: 90/100** (ceza: yaklaşan boyut −10)
+- **Kasa sağlık skoru: 85/100** (ceza: bölünmesi gereken not −5, yaklaşan boyut −10)
 - Kabul listesi inceleyeni: kurucu 16
-- Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
-- Yaklaşan (≥ 16 KB): [[actions/agent-board|agent-board]] 16 KB, [[actions/ai-assistant|ai-assistant]] 17 KB, [[actions/editor-tools|editor-tools]] 16 KB, [[actions/performance|performance]] 19 KB, [[actions/qa-automation|qa-automation]] 19 KB, [[actions/ui-design|ui-design]] 16 KB, [[actions/updates|updates]] 18 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 19 KB
+- Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): [[actions/qa-automation|qa-automation]] 20 KB → konu bölümlerini `docs/brain/details/` ayrıntı notuna taşı
+- Yaklaşan (≥ 16 KB): [[actions/agent-board|agent-board]] 16 KB, [[actions/ai-assistant|ai-assistant]] 17 KB, [[actions/editor-tools|editor-tools]] 16 KB, [[actions/performance|performance]] 19 KB, [[actions/ui-design|ui-design]] 16 KB, [[actions/updates|updates]] 18 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 19 KB
 - Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
@@ -130,4 +130,4 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 
 ## Ölçümler
 - En büyük kaynak dosyalar: `src/App.tsx` 1199, `src/components/SettingsPage.tsx` 1197, `src/i18n/uiTextAi.ts` 1182, `src/components/FileTree.tsx` 1154, `src/i18n/uiTextTheme.ts` 1151, `src/types.ts` 1147
-- Üretim paketi (dist varsa): toplam JS 11487 KB; en büyük: xterm-BXnN4agy.js 322 KB, babel-CzenBvJ4.js 312 KB, index-snVVOhsf.js 312 KB, babel-BChUdTLU.js 311 KB
+- Üretim paketi (dist varsa): toplam JS 11494 KB; en büyük: xterm-BXnN4agy.js 322 KB, babel-CzenBvJ4.js 312 KB, babel-BChUdTLU.js 311 KB, index-D4_REc7i.js 311 KB

@@ -157,6 +157,9 @@ const EditorTab = React.memo(function EditorTab({ file, isActive, onSelect, onCl
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           onSelect(file.id);
+        } else if (e.key === 'Delete' && !pin) { // WAI-ARIA sekme deseni: Delete sekmeyi kapatır
+          e.preventDefault();
+          onClose(file.id);
         } else if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) { // klavyeyle bağlam menüsü
           e.preventDefault();
           const r = e.currentTarget.getBoundingClientRect();

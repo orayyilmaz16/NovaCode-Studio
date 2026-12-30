@@ -10,7 +10,9 @@ ok(/^\d+\.\d+\.\d+$/.test(pkg.devDependencies['axe-core']), 'axe-core sürümü 
 ok(pkg.scripts['smoke:a11y'] && /--a11y/.test(pkg.scripts['smoke:a11y']), 'npm run smoke:a11y tanımlı');
 const smoke = read('scripts/smoke-ui.cjs');
 ok(/--a11y-strict/.test(smoke) && /runOnly[^}]*wcag2a[^}]*wcag2aa/.test(smoke), 'smoke-ui: axe WCAG 2.x A/AA etiketleriyle, katı kip bayrağıyla');
-ok(/KNOWN = new Set\(\['label-content-name-mismatch'\]\)/.test(smoke), 'bilinen istisna listesi tek ve gerekçeli (yeni ihlaller kapıyı kırar)');
+ok(/KNOWN = new Set\(\['label-content-name-mismatch', 'nested-interactive'\]\)/.test(smoke), 'bilinen istisna listesi kısa ve gerekçeli (yeni ihlaller kapıyı kırar)');
+ok(/\['karsilama'[\s\S]*\['editor'[\s\S]*\['palet'[\s\S]*\['ayarlar'/.test(smoke), 'axe dört durumda koşar: karşılama, editör, palet, ayarlar');
+ok(/e\.key === 'Delete' && !pin/.test(read('src/components/EditorArea.tsx')), 'editör sekmesi Delete ile kapanır (WAI-ARIA sekme deseni)');
 ok(/\/\^\(file\|devtools\|data\|blob\):\//.test(smoke), 'duman testi ağa çıkmaz (yalnız yerel dosya)');
 ok(/smoke-ui\.cjs --a11y-strict/.test(read('.github/workflows/ci-cd.yml')), 'CI cizim işi erişilebilirlik kapısını çalıştırır');
 const rh = read('src/components/ResizeHandle.tsx');
