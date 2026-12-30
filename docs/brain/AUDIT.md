@@ -7,13 +7,13 @@ Son tarama: 30.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 | Alan | Bulgu |
 |---|---|
 | Güvenlik | kritik 0 · yüksek 0 · orta 0 · düşük 1 |
-| Performans | kritik 0 · yüksek 0 · orta 0 · düşük 155 |
+| Performans | kritik 0 · yüksek 0 · orta 1 · düşük 155 |
 | Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 36 |
 
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: yok
+- Yeni/artan: `PERF-BIGFILE` src/App.tsx
 - Giderilen: yok
 
 ## Güvenlik
@@ -24,6 +24,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Performans
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
+| orta | PERF-BIGFILE | `src/App.tsx:1` | 1200 satır: bölünmeli / memo ile ayrıştırılmalı |
 | düşük | PERF-DYN-RE | `src/components/Markdown.tsx:31` | Döngüde dinamik RegExp üretimi olabilir |
 | düşük | PERF-DYN-RE | `src/services/conflictAi.ts:26` | Döngüde dinamik RegExp üretimi olabilir |
 | düşük | PERF-DYN-RE | `src/services/symbolSearch.ts:11` | Döngüde dinamik RegExp üretimi olabilir |
@@ -94,7 +95,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | Q-EMPTY-CATCH | `electron/app/update-helper.cjs:55,69` | Boş catch: hata yutuluyor (2×) |
 | düşük | Q-EMPTY-CATCH | `src/components/StructuralSearch.tsx:10` | Boş catch: hata yutuluyor |
 | düşük | Q-TODO | `electron/workspace/ext-sandbox.cjs:316,335,336` | Açık TODO/FIXME (3×) |
-| düşük | Q-TODO | `src/i18n/uiText.ts:354` | Açık TODO/FIXME |
+| düşük | Q-TODO | `src/i18n/uiText.ts:355` | Açık TODO/FIXME |
 | düşük | Q-TODO | `src/i18n/uiTextExtApi.ts:78` | Açık TODO/FIXME |
 | düşük | Q-TODO | `src/services/todoSearch.ts:2,8,9…(+1)` | Açık TODO/FIXME (4×) |
 
@@ -119,16 +120,16 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - **Kasa sağlık skoru: 90/100** (ceza: yaklaşan boyut −10)
 - Kabul listesi inceleyeni: kurucu 16
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
-- Yaklaşan (≥ 16 KB): [[actions/agent-board|agent-board]] 16 KB, [[actions/ai-assistant|ai-assistant]] 17 KB, [[actions/ci-cd|ci-cd]] 17 KB, [[actions/editor-tools|editor-tools]] 16 KB, [[actions/extensions|extensions]] 16 KB, [[actions/obsidian|obsidian]] 16 KB, [[actions/performance|performance]] 19 KB, [[actions/ui-design|ui-design]] 16 KB, [[actions/updates|updates]] 18 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 19 KB
+- Yaklaşan (≥ 16 KB): [[actions/agent-board|agent-board]] 16 KB, [[actions/ai-assistant|ai-assistant]] 17 KB, [[actions/ci-cd|ci-cd]] 17 KB, [[actions/editor-tools|editor-tools]] 16 KB, [[actions/extensions|extensions]] 16 KB, [[actions/obsidian|obsidian]] 17 KB, [[actions/performance|performance]] 19 KB, [[actions/ui-design|ui-design]] 16 KB, [[actions/updates|updates]] 18 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 19 KB
 - Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 0 not): yok
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): analytics, doc-sync, lsp, merge-conflicts, sync-deploy, testing
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/366
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/368
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 1199, `src/components/SettingsPage.tsx` 1197, `src/i18n/uiTextAi.ts` 1182, `src/components/FileTree.tsx` 1154, `src/i18n/uiTextTheme.ts` 1151, `src/types.ts` 1147
+- En büyük kaynak dosyalar: `src/App.tsx` 1200, `src/components/SettingsPage.tsx` 1197, `src/i18n/uiTextAi.ts` 1182, `src/components/FileTree.tsx` 1154, `src/i18n/uiTextTheme.ts` 1151, `src/types.ts` 1147
 - Üretim paketi (dist varsa): toplam JS 11499 KB; en büyük: xterm-BXnN4agy.js 322 KB, index-TchKG1k4.js 313 KB, babel-CzenBvJ4.js 312 KB, babel-BChUdTLU.js 311 KB

@@ -168,3 +168,6 @@ In the command palette type `>` then "Layout": Focus (everything closed), Review
 
 ## Masked .env values
 In `.env` files the value after `=` is covered by a grey bar. Run "Show/hide .env secret values" from the command palette to reveal them for this session. This is only visual: selecting and copying still gives the value. `.env` files are never sent to the AI.
+
+## Project brain (note browser)
+If the project folder has `docs/brain`, type "Project brain" in the command palette: you browse the notes inside the app **read-only** (search, jump through double-bracket links, "Open in editor"). Notes are read on this computer only and are never sent anywhere; there is no writing, deleting or running commands.

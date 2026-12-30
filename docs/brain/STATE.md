@@ -86,12 +86,12 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | Grup | Dosya | Satır | En büyük 3 |
 |---|---|---|---|
 | Ana süreç ve preload | 107 | 20958 | `git.cjs` 1023, `ai.cjs` 974, `fs-ipc.cjs` 747 |
-| Arayüz kabuğu | 3 | 2394 | `App.tsx` 1198, `types.ts` 1146, `main.tsx` 50 |
-| Bileşenler | 190 | 29984 | `SettingsPage.tsx` 1196, `FileTree.tsx` 1153, `GitPanel.tsx` 1118 |
-| Servisler | 270 | 21107 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 370 |
-| i18n | 50 | 12821 | `uiTextAi.ts` 1181, `uiTextTheme.ts` 1150, `uiText.ts` 1074 |
-| Betikler | 87 | 14097 | `e2e-live.cjs` 2615, `vault.mjs` 1382, `health-monitor.mjs` 679 |
-| Testler | 368 | 31190 | `github.test.cjs` 502, `vault.test.cjs` 498, `update.test.cjs` 486 |
+| Arayüz kabuğu | 3 | 2395 | `App.tsx` 1199, `types.ts` 1146, `main.tsx` 50 |
+| Bileşenler | 191 | 30095 | `SettingsPage.tsx` 1196, `FileTree.tsx` 1153, `GitPanel.tsx` 1118 |
+| Servisler | 271 | 21176 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 370 |
+| i18n | 51 | 12870 | `uiTextAi.ts` 1181, `uiTextTheme.ts` 1150, `uiText.ts` 1075 |
+| Betikler | 87 | 14098 | `e2e-live.cjs` 2615, `vault.mjs` 1383, `health-monitor.mjs` 679 |
+| Testler | 370 | 31246 | `github.test.cjs` 502, `vault.test.cjs` 498, `update.test.cjs` 486 |
 | Sunucu | 2 | 587 | `sync-server.mjs` 451, `analytics-server.mjs` 136 |
 
 ## IPC kanalları

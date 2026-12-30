@@ -135,7 +135,7 @@ export function App() {
   }), []);
   const [gitStatus, setGitStatus] = useState<GitStatus>({ isRepo: false, changes: [] });
   const [picker, setPicker] = useState<PickerMode | null>(null);
-  const [devDlg, setDevDlg] = useState<null | 'timeline' | 'snippets'>(null); // zaman çizelgesi (F-07) / snippet düzenleyici (F-06)
+  const [devDlg, setDevDlg] = useState<null | 'timeline' | 'snippets' | 'brain'>(null); // zaman çizelgesi (F-07) / snippet düzenleyici (F-06)
   const openSnDlg = useCallback(() => setDevDlg('snippets'), []);
   const snDraft = useSnippetDraft(openSnDlg); // editör bağlam menüsü: seçimi snippet taslağına çevir
   const [taskPicker, setTaskPicker] = useState(false);
@@ -1041,6 +1041,7 @@ export function App() {
     openSettings: () => { recordHabit('settings'); setShowLanding(false); setShowSettings(true); },
     openTimeline: () => setDevDlg('timeline'),
     openSnippets: () => setDevDlg('snippets'),
+    openBrain: () => setDevDlg('brain'),
     findTodos: () => { if (!rootRef.current) return; setSearchSeed(nextTodoSeed); pickSidebarForce('search'); },
   };
   const liveActions = useRef(actions);

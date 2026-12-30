@@ -169,3 +169,6 @@ Komut paletinde `>` yazıp "Düzen" ara: Odak (her şey kapalı), İnceleme (Git
 
 ## Maskeli .env değerleri
 `.env` dosyalarında `=` sonrasındaki değer gri çubukla kapanır. Bu oturum için görmek istersen komut paletinden ".env gizli değerlerini göster/gizle" çalıştır. Bu yalnız görsel korumadır: seçip kopyalamak değeri yine verir. `.env` dosyaları yapay zekâya hiç gönderilmez.
+
+## Proje beyni (not gezgini)
+Proje klasöründe `docs/brain` varsa komut paletinde "Proje beyni" yaz: notları uygulama içinde **salt okunur** gezersin (arama, çift köşeli bağlantıyla geçiş, "Editörde aç"). Notlar yalnız bu bilgisayarda okunur, hiçbir yere gönderilmez; yazma, silme ya da komut çalıştırma yoktur.

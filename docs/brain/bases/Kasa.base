@@ -132,3 +132,16 @@ views:
     sort:
       - property: file.size
         direction: DESC
+  - type: table
+    name: Bu hafta değişenler (son 7 gün)
+    filters:
+      and:
+        - file.mtime > now() - "7d"
+    order:
+      - file.name
+      - type
+      - file.folder
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC

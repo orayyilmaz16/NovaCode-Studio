@@ -2,6 +2,11 @@
  "date": "30.12.2026",
  "items": [
   {
+   "k": "PERF-BIGFILE|src/App.tsx",
+   "n": 1,
+   "sev": "orta"
+  },
+  {
    "k": "PERF-DYN-RE|src/components/Markdown.tsx",
    "n": 1,
    "sev": "düşük"

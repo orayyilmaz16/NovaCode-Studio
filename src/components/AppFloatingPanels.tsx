@@ -15,6 +15,7 @@ const AIAssistant = lazy(() => import('./AIAssistant').then((m) => ({ default: m
 const CommitHistoryMenu = lazy(() => import('./CommitHistoryMenu').then((m) => ({ default: m.CommitHistoryMenu })));
 const CompletionMenu = lazy(() => import('./CompletionMenu').then((m) => ({ default: m.CompletionMenu })));
 const TaskPicker = lazy(() => import('./TaskPicker').then((m) => ({ default: m.TaskPicker })));
+const BrainExplorer = lazy(() => import('./BrainExplorer').then((m) => ({ default: m.BrainExplorer })));
 const TimelinePanel = lazy(() => import('./TimelinePanel').then((m) => ({ default: m.TimelinePanel })));
 const SnippetsEditor = lazy(() => import('./SnippetsEditor').then((m) => ({ default: m.SnippetsEditor })));
 const BranchPicker = lazy(() => import('./BranchPicker').then((m) => ({ default: m.BranchPicker })));
@@ -45,13 +46,13 @@ export interface AppFloatingPanelsProps {
   taskPicker: boolean;
   setTaskPicker: Dispatch<SetStateAction<boolean>>;
   setShowBottomTerminal: Dispatch<SetStateAction<boolean>>;
-  devDlg: "timeline" | "snippets" | null;
+  devDlg: "timeline" | "snippets" | "brain" | null;
   activeFile: FileItem | undefined;
   localHistoryOn: boolean;
   getContent: (f: { id: string; content?: string | undefined; }) => string;
   openDiffTab: (item: FileItem) => void;
   restoreFromHistory: (p: string, content: string) => Promise<boolean>;
-  setDevDlg: Dispatch<SetStateAction<"timeline" | "snippets" | null>>;
+  setDevDlg: Dispatch<SetStateAction<"timeline" | "snippets" | "brain" | null>>;
   snDraft: { draft: Draft; clear: () => void; };
   picker: PickerMode | null;
   setPicker: Dispatch<SetStateAction<PickerMode | null>>;
@@ -133,6 +134,11 @@ export function AppFloatingPanels({ agentOpen, showLanding, setAgentOpen, setSho
             onRestore={restoreFromHistory}
             onClose={() => setDevDlg(null)}
           />
+        </LazyPanel>
+      )}
+      {devDlg === 'brain' && (
+        <LazyPanel>
+          <BrainExplorer rootPath={currentRootPath ?? null} onOpenFile={(p) => void openFileAt(p)} onClose={() => setDevDlg(null)} />
         </LazyPanel>
       )}
       {devDlg === 'snippets' && (

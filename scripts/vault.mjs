@@ -248,6 +248,7 @@ ${[
   VIEW("Sürüm notu parçaları", 'file.inFolder("changelog.d")', ["file.name", "file.ctime"], "file.ctime", "DESC"),
   VIEW("Bayat notlar (en eski üstte)", 'file.inFolder("docs/brain/actions") || file.inFolder("docs/brain/details")', ["file.name", "type", "file.mtime", "file.size"], "file.mtime"),
   VIEW("Bakım (büyükten küçüğe)", 'file.inFolder("docs/brain")', ["file.name", "type", "file.size", "file.mtime"], "file.size", "DESC"),
+  VIEW("Bu hafta değişenler (son 7 gün)", 'file.mtime > now() - "7d"', ["file.name", "type", "file.folder", "file.mtime"], "file.mtime", "DESC"),
 ].join("")}`;
 /** Obsidian Özellikler (Properties) türleri: ön yazı alanları panelde doğru türle (liste/metin/etiket) görünür. Kasadaki her ön yazı anahtarı burada tanımlı olmalı (vault.test.cjs denetler). */
 export const PROPERTY_TYPES = { action: "text", purpose: "text", type: "text", parent: "text", month: "text", reads: "multitext", writes: "multitext", watches: "multitext", enforcedBy: "multitext", triggers: "multitext", tags: "tags" };
