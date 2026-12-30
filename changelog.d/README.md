@@ -23,9 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261230-154351-kurulum-nls-kucult-1512|improve · Kurulum paketi küçüldü]] → [[i18n]]
-- [[20261230-154350-acik-tema-flas-fced|fix · Açık temada açılış flaşı giderildi]] → [[settings]] · [[ui-design]]
-- [[20261230-154349-editor-sekme-bellek-f90d|fix · Sekme kapatınca bellek sızıntısı giderildi]] → [[release]] · [[updates]] · [[versioning]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
