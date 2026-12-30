@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.11 - 30.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Çökmeyi sorun olarak bildir:** Ayarlar → Hakkında → çökme günlüğünde yeni bir düğme, en yeni çökme kaydının özetini sana gösterip onaylarsan hazır bir GitHub sorun taslağı açıyor. Hiçbir şey kendiliğinden gönderilmez; yollar, e-posta ve kullanıcı adı cihazında silinir. GitHub sorunları herkese açıktır.
+
+### English
+#### New features
+- **Report a crash as an issue:** A new button in Settings → About → crash log shows you a summary of the newest crash and, if you confirm, opens a ready-made GitHub issue draft. Nothing is sent automatically; paths, emails and your user name are removed on your device. GitHub issues are public.
+
 ## 1.44.10 - 30.12.2026
 <!-- level: patch -->
 ### Türkçe

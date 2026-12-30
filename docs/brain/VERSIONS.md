@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.11 | 30.12.2026 | patch | 1 new: Report a crash as an issue | [v1.44.11](../../release-notes/v1.44.11.md) |
 | v1.44.10 | 30.12.2026 | patch | 1 improved: Accessibility | [v1.44.10](../../release-notes/v1.44.10.md) |
 | v1.44.9 | 30.12.2026 | patch | 1 improved: Startup speed counter | [v1.44.9](../../release-notes/v1.44.9.md) |
 | v1.44.8 | 30.12.2026 | patch | 1 fix, 2 security: Test stability | [v1.44.8](../../release-notes/v1.44.8.md) |
