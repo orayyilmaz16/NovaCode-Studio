@@ -79,15 +79,28 @@ async function runMatrix(win, wc) {
 async function runA11y(wc) {
   const axeSrc = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
   await wc.executeJavaScript(axeSrc).catch(() => undefined);
-  const res = await wc.executeJavaScript(`axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }, resultTypes: ['violations'] })
-    .then((r) => r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.length, sample: v.nodes.slice(0, 2).map((n) => n.target.join(' ')), html: v.nodes.slice(0, 2).map((n) => String(n.html).slice(0, 220)), why: v.nodes.slice(0, 1).map((n) => String(n.any.concat(n.all, n.none).map((c) => c.message + ' ' + JSON.stringify(c.data)).join(' ')).slice(0, 420)) })))`).catch((e) => ({ error: String(e && e.message || e) }));
-  if (!Array.isArray(res)) { add('error', 'a11y-calismadi', 'axe-core çalışmadı: ' + (res && res.error)); return; }
-  result.a11y = res;
+  const key = async (keyCode, modifiers) => { wc.sendInputEvent({ type: 'keyDown', keyCode, modifiers }); wc.sendInputEvent({ type: 'keyUp', keyCode, modifiers }); await sleep(900); };
+  // Durumlar: karşılama → yeni dosya (editör) → komut paleti → ayarlar. Her biri aynı sayfada klavye kısayoluyla açılır; Esc ile kapanır.
+  const STATES = [
+    ['karsilama', async () => {}],
+    ['editor', async () => { await key('n', ['control']); }],
+    ['palet', async () => { await key('p', ['control']); }],
+    ['ayarlar', async () => { await key('Escape', []); await key(',', ['control']); }],
+  ];
+  result.a11y = [];
   // Bilinen, gerekçeli istisna: görünür metin (ör. kısayol ipucu, sayaç) bitişik düğümlerle birleşip axe'in ad karşılaştırmasını tutturmuyor; adlar zaten anlamlı (başlık + aria-label). Yeni ihlaller kapıyı kırar.
-  const KNOWN = new Set(['label-content-name-mismatch']);
-  for (const v of res) {
-    const serious = (v.impact === 'critical' || v.impact === 'serious') && !KNOWN.has(v.id);
-    add(serious && A11Y_STRICT ? 'error' : 'warn', 'a11y-' + v.id, `${v.impact}: ${v.help} (${v.nodes} öğe, ör. ${v.sample.join(' | ').slice(0, 160)})`);
+  // nested-interactive: editör sekmesi (sekme içinde sabitle/kapat düğmeleri) ve gezgin bölüm başlığı (başlıkta eylem düğmeleri). Çözümü bu çubukların yeniden yapılandırılması (düğmeler kardeş öğe); tabIndex=-1 axe'i tatmin etmiyor, klavye erişimini azaltıyor.
+  const KNOWN = new Set(['label-content-name-mismatch', 'nested-interactive']);
+  for (const [name, enter] of STATES) {
+    await enter().catch(() => undefined);
+    const res = await wc.executeJavaScript(`axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }, resultTypes: ['violations'] })
+      .then((r) => r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.length, sample: v.nodes.slice(0, 2).map((n) => n.target.join(' ')), html: v.nodes.slice(0, 2).map((n) => String(n.html).slice(0, 220)), why: v.nodes.slice(0, 1).map((n) => String(n.any.concat(n.all, n.none).map((c) => c.message + ' ' + JSON.stringify(c.data)).join(' ')).slice(0, 420)) })))`).catch((e) => ({ error: String(e && e.message || e) }));
+    if (!Array.isArray(res)) { add('error', 'a11y-calismadi', `${name}: axe-core çalışmadı: ` + (res && res.error)); continue; }
+    for (const v of res) {
+      result.a11y.push({ state: name, ...v });
+      const serious = (v.impact === 'critical' || v.impact === 'serious') && !KNOWN.has(v.id);
+      add(serious && A11Y_STRICT ? 'error' : 'warn', `a11y-${name}-${v.id}`, `${v.impact}: ${v.help} (${v.nodes} öğe, ör. ${v.sample.join(' | ').slice(0, 160)})`);
+    }
   }
 }
 

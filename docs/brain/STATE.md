@@ -267,7 +267,7 @@
 | `src/components/DebugPanel.tsx` | 297 |
 | `src/components/DepAuditPanel.tsx` | 49 |
 | `src/components/DiffHunks.tsx` | 453 |
-| `src/components/EditorArea.tsx` | 1057 |
+| `src/components/EditorArea.tsx` | 1060 |
 | `src/components/EditorNavHost.tsx` | 69 |
 | `src/components/ErrorBoundary.tsx` | 71 |
 | `src/components/EvalPanel.tsx` | 52 |
@@ -787,7 +787,7 @@
 | `scripts/runtime-watch.mjs` | 55 |
 | `scripts/setup-signing.mjs` | 51 |
 | `scripts/size-report.mjs` | 39 |
-| `scripts/smoke-ui.cjs` | 151 |
+| `scripts/smoke-ui.cjs` | 164 |
 | `scripts/sprint-cadence.mjs` | 101 |
 | `scripts/ssh-live.cjs` | 97 |
 | `scripts/ssh-testserver.cjs` | 43 |
@@ -808,7 +808,7 @@
 |---|---|
 | `scripts/tests/_app-src.cjs` | 9 |
 | `scripts/tests/a11y-audit.test.cjs` | 88 |
-| `scripts/tests/a11y-smoke.test.cjs` | 18 |
+| `scripts/tests/a11y-smoke.test.cjs` | 20 |
 | `scripts/tests/accept-review.test.cjs` | 30 |
 | `scripts/tests/agent-board.test.cjs` | 81 |
 | `scripts/tests/agent-container-kill.test.cjs` | 32 |

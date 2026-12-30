@@ -91,7 +91,7 @@ CSV (gerçek fareyle hücre seçme/kopyalama, süzme, dosyaya aktarma: görünen
 - **İzlediği kod:** `scripts/e2e-live.cjs`, `scripts/a11y-audit.cjs`, `scripts/lib/a11y-rules.cjs`, `scripts/triage.mjs`, `electron/app/crashlog.cjs`, `scripts/smoke-ui.cjs`, `src/components/ResizeHandle.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[autopilot]] (test ×1) · [[monitoring]] (test ×1) · [[ui-design]] (kod ×1)
 - **Açık işler:** [[20261227-082701-is-yuku-7-dilim-89-f82b|27.12.2026 · is-yuku-7-dilim-89]]: ajan penceresinin (ayrı BrowserWindow) arayüzü elle/DOM ile gezilmedi; model komutu bozar…
-- **Son devir notları:** [[20261230-092611-a11y-denetim-bb58|30.12.2026 · a11y-denetim]]
+- **Son devir notları:** [[20261230-100221-a11y-durumlar-c81f|30.12.2026 · a11y-durumlar]] · [[20261230-092611-a11y-denetim-bb58|30.12.2026 · a11y-denetim]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Otomatik arayüz duman testi (smoke ui)|06.12.2026 — Otomatik arayüz duman testi (smoke:ui)]]
 - **Son sürümler (tahmini):** [[v1.19.2]]
 - **Harita:** [[MAP]]
@@ -110,4 +110,5 @@ CSV (gerçek fareyle hücre seçme/kopyalama, süzme, dosyaya aktarma: görünen
 `npm run smoke:a11y` (`smoke-ui.cjs --a11y`): derlenmiş arayüzün karşılama ekranında axe-core ile WCAG 2.x A/AA (`wcag2a/2aa/21a/21aa`) kuralları koşar; sonuç `smoke-ui-out/result.json` içinde `a11y` (kural, etki, öğe sayısı, örnek seçici/HTML). `--a11y-strict` (CI `cizim` işi): kritik/ciddi **yeni** ihlal hatadır. Yeni bağımlılık `axe-core@4.14.1` (yalnız `devDependencies`, MPL-2.0, pakete girmez; neden: kontrast/ARIA kurallarını elle yazmak çok eksik kalırdı); ağ yok, veri toplanmaz.
 - İlk koşu 3 ihlal buldu, 2'si düzeltildi: `ResizeHandle` (odaklanabilir `separator` → `aria-valuenow/min/max`, kapsayıcıdaki pay %) ve `FileTree` (öğesiz iken `role="tree"` geçersizdi, boşken kaldırıldı).
 - **Bilinen istisna:** `label-content-name-mismatch` (komut paleti düğmesi, durum çubuğu Sorunlar düğmesi): görünür metin bitişik düğümlerle birleşiyor, axe adı eşleştiremiyor; adlar zaten anlamlı. Iki denemede (etikete metin eklemek) çözülmedi, geri alındı; `KNOWN` listesinde gerekçeli.
-- Kapsam yalnız karşılama ekranı; editör/terminal/ayarlar durumları sonraki iş (açık).
+- **Kapsam (30.12.2026 genişletildi):** karşılama → yeni dosya (editör) → komut paleti → ayarlar (klavye kısayoluyla). Terminal paneli web derlemesinde açılmadığı için kapsam dışı (masaüstü gerekir).
+- **İkinci bilinen istisna:** `nested-interactive` (editör sekmesi içinde sabitle/kapat düğmeleri; gezgin bölüm başlığında eylem düğmeleri). `tabIndex=-1` denendi, axe yine bildirdi ve klavye erişimini azalttığı için geri alındı. Gerçek çözüm: düğmeleri sekme/başlığın kardeşi yapmak (sekme çubuğu yeniden yapılandırması, görsel doğrulama ister), açık iş. Kazanım: sekme `Delete` ile kapanır (WAI-ARIA sekme deseni).

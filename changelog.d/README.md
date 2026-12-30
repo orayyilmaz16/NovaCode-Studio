@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261230-100220-sekme-delete-kapat-a47a|improve · Sekmeyi klavyeyle kapat]] → [[search-palette]] · [[settings]] · [[docs/brain/actions/audit|audit]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
