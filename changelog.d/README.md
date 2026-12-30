@@ -23,9 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261230-061947-docker-sabitleme-09bd|security · Sunucu imajı sabitlendi]] → [[analytics]] · [[devcontainer]] · [[preview]]
-- [[20261230-053645-minimatch-tar-guncelleme-caea|security · Bağımlılık güvenliği]] → [[security-kvkk]] · [[updates]] · [[testing]]
-- [[20261229-173617-sync-test-kararsiz-1ef5|fix · Test kararlılığı]] → [[sync-deploy]] · [[git-github]] · [[motion]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

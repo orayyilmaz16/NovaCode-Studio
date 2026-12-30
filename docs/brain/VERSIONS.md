@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.8 | 30.12.2026 | patch | 1 fix, 2 security: Test stability | [v1.44.8](../../release-notes/v1.44.8.md) |
 | v1.44.7 | 29.12.2026 | patch | 1 fix: macOS Intel package | [v1.44.7](../../release-notes/v1.44.7.md) |
 | v1.44.6 | 29.12.2026 | patch | 1 improved: macOS package | [v1.44.6](../../release-notes/v1.44.6.md) |
 | v1.44.5 | 29.12.2026 | patch | 1 improved: Faster release pipeline | [v1.44.5](../../release-notes/v1.44.5.md) |
