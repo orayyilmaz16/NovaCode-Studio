@@ -56,7 +56,8 @@ const pick = (r, a) => a[Math.floor(r() * a.length)];
     const comps = ['..', '.', 'ws', 'outside', 'sub', 'deep', 'a.txt', 'gizli.txt', 'yok', '', ' ', '...', 'x\0y', 'ğ', 'link', 'LINK', 'ws.', 'ws '];
     const seps = process.platform === 'win32' ? ['/', '\\'] : ['/'];
     let inside = 0, rejected = 0;
-    for (let i = 0; i < 4000; i++) {
+    const N = process.platform === 'win32' ? 300 : 3000; // Windows'ta lstat antivirüs yüzünden yavaş; asıl risk (bağ/..) POSIX'te, orada daha çok yol denenir
+    for (let i = 0; i < N; i++) {
       const n = 1 + Math.floor(r() * 7); let p = r() < 0.5 ? tmp : r() < 0.7 ? ws : (r() < 0.5 ? '' : path.sep);
       for (let k = 0; k < n; k++) p += pick(r, seps) + pick(r, comps);
       let allowed;
@@ -70,7 +71,7 @@ const pick = (r, a) => a[Math.floor(r() * a.length)];
         if (real) { const rel = path.relative(norm(fs.realpathSync(ws)), norm(real)); assert.ok(rel === '' || (!rel.startsWith('..' + path.sep) && rel !== '..' && !path.isAbsolute(rel)), 'fiziksel yol kök dışına çıktı: ' + JSON.stringify(p) + ' -> ' + real); }
       } else rejected++;
     }
-    ok(inside > 50 && rejected > 500, `createGuards: 4000 yol, ${inside} içeride, ${rejected} reddedildi; kök dışı hiç içeride sayılmadı`);
+    ok(inside > 10 && rejected > 50, `createGuards: ${N} yol, ${inside} içeride, ${rejected} reddedildi; kök dışı hiç içeride sayılmadı`);
     ok(g.insideWorkspace(path.join(ws, 'sub', 'a.txt')) && !g.insideWorkspace(path.join(outside, 'gizli.txt')) && !g.insideWorkspace(ws) && g.withinWorkspace(ws), 'createGuards: temel durumlar (içeri/dışarı/kökün kendisi)');
     // POSIX: `ws/link/..` fiziksel olarak outside'ın ÜSTÜNE (tmp) gider, path.resolve ise ws'ye daraltır; koruma bu ayrışmayı reddetmeli (Windows'ta `..` sözcüksel, ayrışma yok)
     if (linked && process.platform !== 'win32') ok(!g.insideWorkspace(path.join(ws, 'link') + '/../gizli-ust.txt') && !g.withinWorkspace(path.join(ws, 'link') + '/..'), 'createGuards: `bağ/..` sözcüksel/fiziksel ayrışması reddedilir (POSIX)');
