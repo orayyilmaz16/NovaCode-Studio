@@ -1052,6 +1052,7 @@
 | `scripts/tests/render-diff.test.cjs` | 14 |
 | `scripts/tests/replace.test.cjs` | 71 |
 | `scripts/tests/repo-meta.test.cjs` | 56 |
+| `scripts/tests/rollback-hint.test.cjs` | 17 |
 | `scripts/tests/run-history.test.cjs` | 79 |
 | `scripts/tests/run-tests.test.cjs` | 102 |
 | `scripts/tests/run-writer-lock.test.cjs` | 32 |
