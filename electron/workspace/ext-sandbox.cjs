@@ -508,6 +508,8 @@ function create(deps) {
       if (st.isSymbolicLink() || !st.isDirectory() || lower(fs.realpathSync(dir)) !== lower(dir)) return { ok: false, reason: 'no-dir' };
       watcher = fs.watch(dir, { recursive: true, persistent: false }, (_ev, fname) => {
         const top = typeof fname === 'string' ? fname.split(/[\\/]/)[0] : '';
+        // macOS FSEvents: izlenen klasörün kendisi için çıplak `extensions` adıyla olay da gelir (eklenti adı değil); gürültüdür, atlanır
+        if (process.platform === 'darwin' && fname === path.basename(dir)) return;
         pendingNames.add(NAME_RE.test(top) ? top : '*');
         if (!watchTimer) watchTimer = setTimeout(flushWatch, WATCH_DEBOUNCE_MS);
       });

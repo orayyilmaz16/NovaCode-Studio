@@ -168,7 +168,7 @@
 | `electron/terminal/shell-integration.cjs` | 154 |
 | `electron/terminal/term.cjs` | 176 |
 | `electron/workspace/chunk-read.cjs` | 78 |
-| `electron/workspace/ext-sandbox.cjs` | 673 |
+| `electron/workspace/ext-sandbox.cjs` | 675 |
 | `electron/workspace/ext-signature.cjs` | 276 |
 | `electron/workspace/ext.cjs` | 341 |
 | `electron/workspace/fs-ipc.cjs` | 747 |
@@ -762,7 +762,7 @@
 | `scripts/kasa-split.mjs` | 49 |
 | `scripts/live-check.cjs` | 159 |
 | `scripts/make-icons.cjs` | 29 |
-| `scripts/memory-soak-desktop.cjs` | 113 |
+| `scripts/memory-soak-desktop.cjs` | 114 |
 | `scripts/memory-soak.mjs` | 124 |
 | `scripts/merge-weights.mjs` | 37 |
 | `scripts/not-dogrula.mjs` | 30 |

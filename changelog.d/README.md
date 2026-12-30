@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261230-102727-macos-eklenti-izleyici-1809|fix · macOS eklenti izleme]] → [[extensions]] · [[monitoring]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
