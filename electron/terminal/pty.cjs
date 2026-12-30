@@ -130,6 +130,21 @@ function integrationDir() {
 
 const clampInt = (n, lo, hi, def) => (Number.isInteger(n) ? Math.min(hi, Math.max(lo, n)) : def);
 
+/**
+ * Windows (ConPTY): kabuk dışarıdan (taskkill ya da kullanıcı `exit` yazınca) ölünce kitaplık yalnız çıkış soketini kapatır; her oturumun conout
+ * worker thread'i ve yerel tutamacı serbest kalmaz (oturum başına ≈ 11 MB, 20 oturumda +218 MB ölçüldü, 30.12.2026). p.kill() ölmüş sürece
+ * "AttachConsole failed" ile süreci düşürebildiğinden (yukarıdaki not) yalnız worker'ı bırakırız. Özel alana dokunur: yoksa/hata verirse sessizce geçer.
+ * Çıkış olayı soket kapanınca (veri boşaldıktan sonra) geldiği için çıktı kaybolmaz.
+ */
+function releaseConout(p) {
+  if (process.platform !== 'win32') return false;
+  try {
+    const w = p && p._agent && p._agent._conoutSocketWorker;
+    if (w && typeof w.dispose === 'function') { w.dispose(); return true; }
+  } catch { /* kitaplık iç yapısı değişmiş olabilir: sızıntı eski haline döner, uygulama bozulmaz */ }
+  return false;
+}
+
 function kill(s, sync = false) {
   // Çıkmış sürece kill çağrısı ConPTY'de "AttachConsole failed" hatasıyla süreci düşürür: yalnız canlıysa
   if (s.exited) return;
@@ -212,6 +227,7 @@ function register({ getWindow, isValidPath, ssh }) {
       s.exited = true;
       if (s.timer) { clearTimeout(s.timer); flush(); }
       sessions.delete(r.id);
+      releaseConout(p);
       send('pty:exit', { id: r.id, code: exitCode }, wc);
     });
     return { success: true, integrated };
@@ -270,4 +286,4 @@ function stopAll() {
   sessions.clear();
 }
 
-module.exports = { register, stopAll, safeSaveName, wslDistros };
+module.exports = { register, stopAll, safeSaveName, wslDistros, releaseConout };

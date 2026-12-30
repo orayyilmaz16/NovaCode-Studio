@@ -164,7 +164,7 @@
 | `electron/security/secrets.cjs` | 66 |
 | `electron/security/trust.cjs` | 178 |
 | `electron/terminal/ports.cjs` | 129 |
-| `electron/terminal/pty.cjs` | 273 |
+| `electron/terminal/pty.cjs` | 289 |
 | `electron/terminal/shell-integration.cjs` | 154 |
 | `electron/terminal/term.cjs` | 176 |
 | `electron/workspace/chunk-read.cjs` | 78 |
@@ -761,6 +761,7 @@
 | `scripts/kasa-split.mjs` | 49 |
 | `scripts/live-check.cjs` | 159 |
 | `scripts/make-icons.cjs` | 29 |
+| `scripts/memory-soak-desktop.cjs` | 102 |
 | `scripts/memory-soak.mjs` | 124 |
 | `scripts/merge-weights.mjs` | 37 |
 | `scripts/not-dogrula.mjs` | 30 |
@@ -1042,6 +1043,7 @@
 | `scripts/tests/project-memory.test.cjs` | 47 |
 | `scripts/tests/prompt-history.test.cjs` | 40 |
 | `scripts/tests/prompt-library.test.cjs` | 106 |
+| `scripts/tests/pty-release.test.cjs` | 21 |
 | `scripts/tests/pty.test.cjs` | 131 |
 | `scripts/tests/py-inspect.test.cjs` | 76 |
 | `scripts/tests/quick-open-query.test.cjs` | 51 |

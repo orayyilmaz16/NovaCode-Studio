@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261230-091312-pty-bellek-sizintisi-7a1a|fix · Terminal belleği]] → [[terminal]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[release]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
