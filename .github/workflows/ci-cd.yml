@@ -485,7 +485,17 @@ jobs:
         if: matrix.label == 'Windows'
         shell: bash
         continue-on-error: true
-        run: node scripts/perf-bench.cjs startup --key startup_ci --summary --check
+        env:
+          RELEASE_REF: ${{ needs.version.outputs.version || github.sha }}
+        run: node scripts/perf-bench.cjs startup --key startup_ci --summary --check --out startup-olcum.json
+      - name: Açılış süresi verisini sakla (90 gün)
+        if: matrix.label == 'Windows' && always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: acilis-olcumu-${{ needs.version.outputs.version || github.sha }}
+          path: startup-olcum.json
+          retention-days: 90
+          if-no-files-found: ignore
       - name: Açılış süresi gerileme issue'su
         if: matrix.label == 'Windows' && (steps.perf.outcome == 'failure' || steps.perf.outcome == 'success')
         shell: bash

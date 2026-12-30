@@ -157,6 +157,7 @@ Kurallar:
 <!-- durum:start -->
 - 30.12.2026: npm audit signatures: kayit sunucusu electron-publish@26.18.0 icin kalici 'OK' (gecersiz JSON) dondurdu; FETCH_ERROR artik 3 denemeden sonra uyari, gercek imza sorunu kapiyi kirmaya devam eder. Acik: kayit duzelince uyarinin kalktigini kontrol et. <!-- alan: ci-cd -->
 - 30.12.2026: npm audit minimatch<=11.0.24 ve tar<=8.2.0 (GHSA) CI kapisini kirdi; overrides ile minimatch 11.0.31, tar 8.2.3. Yalniz derleme araci (dev). <!-- alan: ci-cd -->
+- 30.12.2026: C1: acilis suresi olcumu her surumde artifact olarak 90 gun saklaniyor. Acik: >=20 surum birikince kararlilik hesaplayip startup_ci tavanini kapiya cevir. Siradaki: A4/A5, C3, C5, D2, B1, B3, B4, B7, E5 (kurucu karari). <!-- alan: ci-cd -->
 - 29.12.2026: Yol haritasi D1 (senkron sunucusu yuk testi, bellek CI isinde kapi) yapildi. C1 veri toplama gerektiriyor. Siradaki: C1 kayit, A4/A5, C3, C5, D2, B1, B3, B4, B7, E5 (kurucu karari). <!-- alan: ci-cd -->
 - 29.12.2026: Yol haritasi C2 (PR'da smoke:ui) eklendi, E6 zaten saglaniyor, B2 kismen mevcut. Siradaki: A4/A5, C1, C3, C5, D1, D2, B1, B3, B4, B7, E5 (harden-runner: ucuncu taraf telemetri, KVKK etkisi, kurucu karari gerek). <!-- alan: ci-cd -->
 - 29.12.2026: npm audit signatures adimina 3 deneme eklendi (npm kayit sunucusu bir kez gecersiz JSON dondurup hizli kapiyi kirdi). <!-- alan: ci-cd -->
@@ -164,5 +165,4 @@ Kurallar:
 - 29.12.2026: Yol haritasi F1 (ci:lint), F2 (PR etiket), F4 (ci:report) yapildi; E10/E11/F5 zaten saglaniyor, F3 yapilmadi. Acik: #881 syncserver-github kararsiz test kok nedeni; siradaki A4/A5, C1-C3, C5, D1, D2, B1-B4, B7, E5, E6. <!-- alan: ci-cd -->
 - 29.12.2026: Yol haritasi A1(butce testi) A2 A7 A8 C4 yapildi. Not: syncserver-github testi CI'da bir kez iki denemede de dustu, yeniden kosuda gecti (kararsiz; main'de otomatik issue acacak). Siradaki A4/A5 (composite action, reusable bildir), C1-C3, C5, D1, D2, B1-B4, B7, E5, E6, E10, E11, F1-F5. <!-- alan: ci-cd -->
 - 29.12.2026: Yol haritasi E1 (Scorecard), E2 (zizmor kapisi, 8 yuksek bulgu duzeltildi), E3 (npm audit signatures) yapildi. Acik: ilk Scorecard puanini oku ve dusuk puanli kontrolleri yol haritasina ekle; kalan 11 artipacked orta bulgu. <!-- alan: ci-cd -->
-- 29.12.2026: CI/CD yol haritasi yazildi (details/ci-cd-yol-haritasi): 40 madde, A hiz, B dagitim, C performans, D olceklenebilirlik, E guvenlik, F is akisi. Acik: oneri sirasi 1 (E3 npm audit signatures, E2 zizmor, E1 Scorecard). <!-- alan: ci-cd -->
 <!-- durum:end -->

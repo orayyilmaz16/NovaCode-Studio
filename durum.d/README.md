@@ -13,6 +13,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 
 - [[20261230-054741-audit-signatures-fetch-error-e297|30.12.2026 · audit-signatures-fetch-error]] → [[ci-cd]]
 - [[20261230-053646-minimatch-tar-audit-581e|30.12.2026 · minimatch-tar-audit]] → [[ci-cd]]
+- [[20261230-053034-ci-yol-c1-veri-b431|30.12.2026 · ci-yol-c1-veri]] → [[ci-cd]]
 - [[20261229-193034-ci-yol-d1-33a5|29.12.2026 · ci-yol-d1]] → [[ci-cd]]
 - [[20261229-190842-ci-yol-c2-e6-a65a|29.12.2026 · ci-yol-c2-e6]] → [[ci-cd]]
 - [[20261229-174543-audit-signatures-yeniden-dene-73fd|29.12.2026 · audit-signatures-yeniden-dene]] → [[ci-cd]]

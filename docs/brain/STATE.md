@@ -767,7 +767,7 @@
 | `scripts/obsidian-lib.mjs` | 10 |
 | `scripts/obsidian-live.mjs` | 145 |
 | `scripts/open-items.mjs` | 123 |
-| `scripts/perf-bench.cjs` | 118 |
+| `scripts/perf-bench.cjs` | 123 |
 | `scripts/perf-report.cjs` | 37 |
 | `scripts/pr-summary.mjs` | 88 |
 | `scripts/pre-push.mjs` | 34 |

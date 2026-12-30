@@ -93,6 +93,11 @@ function benchStartup() {
   console.log(JSON.stringify(result, null, 2));
   let base = {};
   try { base = JSON.parse(fs.readFileSync(BASE_FILE, 'utf8')); } catch { /* taban yok */ }
+  // --out <dosya>: ölçümü JSON olarak yazar (CI sürüm başına saklar; C1: kararlılık verisi). Yalnız süre ve sürüm/ref, kişisel veri yok.
+  const oi = process.argv.indexOf('--out');
+  if (oi >= 0 && process.argv[oi + 1] && mode === 'startup') {
+    fs.writeFileSync(process.argv[oi + 1], JSON.stringify({ ref: process.env.RELEASE_REF || process.env.GITHUB_SHA || '', at: new Date().toISOString(), platform: process.platform, best: result.best, cold: result.cold }, null, 2) + '\n');
+  }
   if (flag('--summary') && process.env.GITHUB_STEP_SUMMARY && mode === 'startup') {
     const flatS = result.best, c = (base[key] && base[key].ceiling_ms) || {};
     const rows = Object.keys(flatS).map((k) => `| ${k} | ${flatS[k]} | ${result.cold[k]} | ${c[k] != null ? c[k] : '—'} |`);
