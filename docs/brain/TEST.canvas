@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **361** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **24**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **362** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **24**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -23,7 +23,7 @@
 		{
 			"id": "t-yetim",
 			"type": "text",
-			"text": "## Hiçbir aksiyonda anılmayan test\n\n`editor-dispose` · `fuzz-security` · `preview-assets` · `preview-url`",
+			"text": "## Hiçbir aksiyonda anılmayan test\n\n`editor-dispose` · `fuzz-security` · `preview-assets` · `preview-url` · `workflow-hygiene`",
 			"x": 0,
 			"y": 200,
 			"width": 440,

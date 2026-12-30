@@ -1,0 +1,52 @@
+name: Takılı koşu bekçisi
+
+# Çok uzun süre kuyrukta/onayda bekleyen ya da askıda kalan koşuları iptal eder ve özete yazar (30.12.2026: bot PR'ının koşuları 5,5 saat onay bekledi).
+# Yalnız iptal eder: kod, dal, sürüm ya da issue'ya dokunmaz. Eşikler dakikadır; en uzun meşru koşu (masaüstü paketleme + release) ≈ 60 dk.
+on:
+  schedule:
+    - cron: '19 * * * *'
+  workflow_dispatch:
+    inputs:
+      kuru:
+        description: "Kuru koşu: yalnız listele, iptal etme"
+        type: boolean
+        default: false
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: kuyruk-bekci
+  cancel-in-progress: false
+
+jobs:
+  bekci:
+    name: Takılı koşuları bul ve iptal et
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const kuru = context.payload.inputs && context.payload.inputs.kuru === 'true';
+            const LIMIT = { queued: 120, waiting: 120, pending: 120, in_progress: 150 }; // dakika
+            const now = Date.now();
+            const rows = [];
+            for (const status of Object.keys(LIMIT)) {
+              const runs = await github.paginate(github.rest.actions.listWorkflowRunsForRepo, { owner, repo, status, per_page: 100 });
+              for (const r of runs) {
+                if (r.id === context.runId) continue;
+                const since = new Date(r.run_started_at || r.created_at).getTime();
+                const min = Math.round((now - since) / 60000);
+                if (min < LIMIT[status]) continue;
+                rows.push({ id: r.id, name: r.name, status, min, branch: r.head_branch });
+                if (!kuru) { try { await github.rest.actions.cancelWorkflowRun({ owner, repo, run_id: r.id }); } catch (e) { core.warning(`#${r.id} iptal edilemedi: ${e.message}`); } }
+              }
+            }
+            const md = rows.length
+              ? ['| koşu | iş akışı | durum | dk | dal |', '|---|---|---|---|---|', ...rows.map((r) => `| ${r.id} | ${r.name} | ${r.status} | ${r.min} | ${r.branch} |`)].join('\n')
+              : 'Takılı koşu yok.';
+            await core.summary.addHeading(kuru ? 'Takılı koşular (kuru koşu)' : 'Takılı koşular (iptal edildi)').addRaw(md, true).write();
+            if (rows.length) core.warning(`${rows.length} takılı koşu ${kuru ? 'bulundu' : 'iptal edildi'}: ${rows.map((r) => r.id).join(', ')}`);

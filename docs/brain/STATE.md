@@ -1172,6 +1172,7 @@
 | `scripts/tests/watch-coverage.test.cjs` | 30 |
 | `scripts/tests/whats-new.test.cjs` | 80 |
 | `scripts/tests/wiki.test.cjs` | 65 |
+| `scripts/tests/workflow-hygiene.test.cjs` | 18 |
 | `scripts/tests/workflow-tools.test.cjs` | 77 |
 | `scripts/tests/workspace-roots.test.cjs` | 99 |
 | `scripts/tests/workspace-settings.test.cjs` | 122 |
@@ -1416,6 +1417,7 @@
 | `.github/workflows/docker.yml` | Docker - Derle, Test, Yayınla, Dağıt | `image` (İmaj (${{ matrix.name }})), `deploy` (Dağıt (${{ matrix.name }})), `docs` (Docker belgesi) |
 | `.github/workflows/health-monitor.yml` | Sağlık ve güvenlik izleme | `monitor` (Ölç, logla, bildir) |
 | `.github/workflows/kasa-bekci.yml` | Kasa bekçisi | `bekci` (Haftalık kasa raporu) |
+| `.github/workflows/kuyruk-bekci.yml` | Takılı koşu bekçisi | `bekci` (Takılı koşuları bul ve iptal et) |
 | `.github/workflows/link-check.yml` | Dış bağlantı denetimi | `links` (Dış adresleri doğrula) |
 | `.github/workflows/pr-conflict.yml` | PR çakışma bildirimi | `scan` (Çakışan PR'ları işaretle) |
 | `.github/workflows/pr-etiket.yml` | PR etiketleme | `etiketle` (Yola göre etiket) |
