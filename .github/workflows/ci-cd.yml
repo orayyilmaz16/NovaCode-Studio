@@ -11,6 +11,11 @@ on:
         description: "Var olan etiket için Windows kurulumunu ve GitHub Release'i yeniden üret (ör. v1.5.1). Boşsa yalnız kalite denetimi çalışır."
         required: false
         default: ""
+      egress_block:
+        description: "Deneme: hızlı kapıda harden-runner ENGELLEME kipi (yalnız izin listesindeki adreslere çıkış). Varsayılan false; PR ve main her zaman izleme (audit) kipinde. Engellenen adres olursa iş düşer ve günlükte görünür."
+        type: boolean
+        required: false
+        default: false
 
 # Aynı dalda eski koşular iptal edilir (sürüm etiketi işi hariç: o iş kendi grubunda sıralanır)
 concurrency:
@@ -42,7 +47,24 @@ jobs:
       # KVKK: yalnız iş/ağ metaverisi (depo adı, hedef alan adları) StepSecurity'ye (ABD) gider; kişisel veri yok, depo açık kaynak. Kurucu onayı 30.12.2026.
       - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
-          egress-policy: audit
+          egress-policy: ${{ inputs.egress_block && 'block' || 'audit' }}
+          # Yalnız egress_block=true denemesinde geçerli. Liste, hızlı kapının gerçekten kullandığı hizmetlerdir; eksik çıkarsa günlükteki "blocked" satırından eklenir.
+          allowed-endpoints: >
+            github.com:443
+            api.github.com:443
+            codeload.github.com:443
+            objects.githubusercontent.com:443
+            release-assets.githubusercontent.com:443
+            raw.githubusercontent.com:443
+            uploads.github.com:443
+            pipelines.actions.githubusercontent.com:443
+            results-receiver.actions.githubusercontent.com:443
+            productionresultssa0.blob.core.windows.net:443
+            registry.npmjs.org:443
+            nodejs.org:443
+            agent.api.stepsecurity.io:443
+            int.api.stepsecurity.io:443
+            app.stepsecurity.io:443
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
@@ -248,6 +270,13 @@ jobs:
       - if: steps.chg.outputs.run == 'true'
         name: Arayüz duman testi (smoke:ui)
         run: xvfb-run -a npx electron --no-sandbox scripts/smoke-ui.cjs --a11y-strict
+
+      # Editör sekmesi aç/kapa bellek denetimi (30.12.2026): Monaco komut kayıtları editörle bırakılmazsa her sekme ayrık DOM sızdırır (src/services/editorDispose.ts).
+      # Linux'ta ilk kez koşuyor: şimdilik bilgi amaçlı (continue-on-error); iki ardışık yeşil koşudan sonra kapıya çevrilir (bkz. docs/brain/details/performance-30-12.md).
+      - if: steps.chg.outputs.run == 'true'
+        name: Editör sekmesi bellek denetimi (bilgi)
+        continue-on-error: true
+        run: xvfb-run -a npx electron --no-sandbox scripts/memory-soak-desktop.cjs --scenario editor --cycles 40 --check
 
       - if: always() && steps.chg.outputs.run == 'true'
         name: Duman sonucunu sakla (hata halinde)

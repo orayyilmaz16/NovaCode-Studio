@@ -49,6 +49,22 @@ function realpathNearest(p, followLast = true, fsImpl = fs) {
 }
 
 // Hedef kökün içinde mi? (rel '..' ile BAŞLAYAN adlar, ör. "..foo", geçerlidir; yalnız '..' bileşeni kaçıştır.)
+// POSIX'te çekirdek `bağ/..` ifadesini FİZİKSEL çözer (bağın hedefinin üst klasörü); path.resolve ise SÖZCÜKSEL daraltır (bağın üstü). Çalışma klasöründe dışarıyı gösteren
+// bir symlink varsa doğrulanan yol ile dosya sisteminin gerçekte açacağı yol ayrışır (fuzz bulgusu, 30.12.2026). Bu yardımcı çekirdeğin yaptığını taklit eder; Windows'ta `..`
+// işletim sistemince sözcüksel çözüldüğü için gerekmez.
+const hasDotDot = (p) => p.split(/[\\/]+/).includes('..');
+function physicalNearest(p, fsImpl = fs) {
+  const abs = path.isAbsolute(p) ? p : process.cwd() + path.sep + p;
+  const root = path.parse(abs).root;
+  let cur = root;
+  for (const seg of abs.slice(root.length).split(/[\\/]+/)) {
+    if (!seg || seg === '.') continue;
+    if (seg === '..') { const real = realpathNearest(cur, true, fsImpl); if (!real) return null; cur = path.dirname(real); }
+    else cur = path.join(cur, seg);
+  }
+  return realpathNearest(cur, true, fsImpl);
+}
+
 function relInside(rootReal, targetReal, allowRoot) {
   const rel = path.relative(rootReal, targetReal);
   if (rel === '') return !!allowRoot;
@@ -73,6 +89,8 @@ function createGuards(getRoot, fsImpl = fs, getExtra = null) {
     if (!root) return false; // ana kök yoksa ek kökler de geçersiz
     const target = realpathNearest(p, followLast, fsImpl);
     if (!target) return false;
+    // `..` içeren yol POSIX'te sözcüksel ve fiziksel çözümde ayrışıyorsa (aradaki symlink) reddedilir: doğrulanan hedef ile açılacak hedef aynı olmalı
+    if (process.platform !== 'win32' && hasDotDot(p) && physicalNearest(p, fsImpl) !== realpathNearest(p, true, fsImpl)) return false;
     if (relInside(root, target, allowRoot)) return true;
     return extraReal().some((r) => relInside(r, target, allowRoot));
   };
@@ -140,4 +158,4 @@ function killTreeSync(pids) {
   for (const pid of list) { try { process.kill(pid, 'SIGKILL'); } catch { /* bitmiş */ } }
 }
 
-module.exports = { isValidPath, realpathNearest, relInside, createGuards, safeEnv, killTree, killTreeSync, MAX_PATH_LEN };
+module.exports = { isValidPath, realpathNearest, physicalNearest, hasDotDot, relInside, createGuards, safeEnv, killTree, killTreeSync, MAX_PATH_LEN };
