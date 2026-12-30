@@ -157,6 +157,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 30.12.2026: B1: rollout.yml (elle, yuzde 10/25/50/100) + rollout-yml.mjs eklendi; varsayilan %100 degismedi. Acik: bir sonraki beta etiketinde rollout'u dene (25 -> 100), electron-updater'in beklenen davranisini dogrula; sonra kararli icin kullan. <!-- alan: ci-cd -->
 - 30.12.2026: B4: release-desktop environment (beta/production), korumasiz. Acik: sonraki gercek surumde ortamin olustugunu ve release+attestation'in sorunsuz gectigini dogrula. Siradaki B1 (kademeli yayin, once beta). <!-- alan: ci-cd -->
 - 30.12.2026: B3: basarisiz verify-release/kurulum-duman issue'suna geri alma onerisi (rollback-hint.sh, yalniz metin). Siradaki B4 (environment), B1 (kademeli yayin, beta once). <!-- alan: ci-cd -->
 - 30.12.2026: C3: bellek dongusune terminal+AI paneli eklendi (40 dongude +562 KB, DOM/dinleyici +0). Acik: web derlemesinde terminal paneli acilmiyor; masaustu (Electron) terminal sizintisi icin ayri deneme. <!-- alan: performance -->
@@ -166,5 +167,4 @@ Kurallar:
 - 30.12.2026: B7 (surum notu TR/EN tutarlilik testi) yapildi. A4/A5, B1, B3, B4, D2 gerekceyle ertelendi (yol haritasinda). Acik: C3 bellek senaryosu, C5 cizim PR yorumu, C1 kapi (>=20 surum veri), kayit duzelince npm audit signatures uyarisi. <!-- alan: ci-cd -->
 - 30.12.2026: npm audit signatures: kayit sunucusu electron-publish@26.18.0 icin kalici 'OK' (gecersiz JSON) dondurdu; FETCH_ERROR artik 3 denemeden sonra uyari, gercek imza sorunu kapiyi kirmaya devam eder. Acik: kayit duzelince uyarinin kalktigini kontrol et. <!-- alan: ci-cd -->
 - 30.12.2026: npm audit minimatch<=11.0.24 ve tar<=8.2.0 (GHSA) CI kapisini kirdi; overrides ile minimatch 11.0.31, tar 8.2.3. Yalniz derleme araci (dev). <!-- alan: ci-cd -->
-- 30.12.2026: C1: acilis suresi olcumu her surumde artifact olarak 90 gun saklaniyor. Acik: >=20 surum birikince kararlilik hesaplayip startup_ci tavanini kapiya cevir. Siradaki: A4/A5, C3, C5, D2, B1, B3, B4, B7, E5 (kurucu karari). <!-- alan: ci-cd -->
 <!-- durum:end -->

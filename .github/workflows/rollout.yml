@@ -1,0 +1,57 @@
+name: Kademeli yayın (elle)
+
+# Bir Release'in güncelleme bildirimine (latest*.yml / beta*.yml) `stagingPercentage` yazar: electron-updater o sürümü yalnız o yüzdedeki kullanıcılara sunar.
+# ELLE tetiklenir; kimse çalıştırmadıkça her sürüm bugünkü gibi %100 çıkar. Yalnız .yml bildirim dosyaları değişir (imzalı paketlere dokunulmaz).
+# Önerilen akış: önce beta etiketiyle dene (yüzde 25, sonra 100); sorun yoksa kararlıda kullan. Geri çekmek için yüzdeyi düşür ya da Release'i prerelease yap.
+# Kural: docs/brain/details/surum-geri-alma.md, docs/brain/details/ci-cd-yol-haritasi.md B1
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Sürüm etiketi (ör. v1.45.0 ya da v1.45.0-beta.2)"
+        required: true
+        type: string
+      percent:
+        description: "Kullanıcıların yüzde kaçına sunulsun (100 = herkese, anahtarı kaldırır)"
+        required: true
+        type: choice
+        default: "25"
+        options: ["10", "25", "50", "100"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rollout-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  yuzde:
+    name: Yüzdeyi uygula
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: ${{ contains(inputs.tag, '-') && 'beta' || 'production' }}
+    permissions:
+      contents: write # yalnız Release'in .yml bildirim varlıklarını günceller
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - name: Yüzdeyi uygula ve yükle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+          PCT: ${{ inputs.percent }}
+          REPO: ${{ github.repository }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.]+)?$ ]] || { echo "::error::Geçersiz etiket: $TAG"; exit 1; }
+          [ "$(gh release view "$TAG" -R "$REPO" --json isDraft --jq .isDraft)" = "false" ] || { echo "::error::Release yok ya da taslak: $TAG"; exit 1; }
+          mkdir -p yml && gh release download "$TAG" -R "$REPO" -p '*.yml' -D yml
+          ls yml
+          node scripts/rollout-yml.mjs "$PCT" yml/*.yml
+          gh release upload "$TAG" yml/*.yml -R "$REPO" --clobber
+          { echo "### Kademeli yayın: $TAG"; echo; echo "- Yüzde: **$PCT%** (100 = herkese)"; echo "- Güncellenen bildirimler: $(ls yml | tr '\n' ' ')"; echo "- Artırmak için bu iş akışını daha yüksek yüzdeyle yeniden çalıştır; geri çekmek için daha düşük yüzde ya da Release'i prerelease yap."; } >> "$GITHUB_STEP_SUMMARY"

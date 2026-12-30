@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **351** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **23**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **352** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **24**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -113,7 +113,7 @@
 		{
 			"id": "t-ci-cd",
 			"type": "text",
-			"text": "## ci-cd (12 test)\n\n[[ci-cd]]\n\n`repo-meta` · `deps` · `ci-timing` · `merge-weights` · `changelog-gate` · `ci-trend` · +6",
+			"text": "## ci-cd (14 test)\n\n[[ci-cd]]\n\n`repo-meta` · `deps` · `ci-timing` · `merge-weights` · `changelog-gate` · `ci-trend` · +8",
 			"x": 520,
 			"y": 1248,
 			"width": 440,

@@ -779,6 +779,7 @@
 | `scripts/render-bench.mjs` | 263 |
 | `scripts/repo-meta-lib.mjs` | 28 |
 | `scripts/repo-meta.mjs` | 55 |
+| `scripts/rollout-yml.mjs` | 34 |
 | `scripts/run-tests.mjs` | 300 |
 | `scripts/runtime-watch.mjs` | 55 |
 | `scripts/size-report.mjs` | 39 |
@@ -1054,6 +1055,7 @@
 | `scripts/tests/replace.test.cjs` | 71 |
 | `scripts/tests/repo-meta.test.cjs` | 56 |
 | `scripts/tests/rollback-hint.test.cjs` | 17 |
+| `scripts/tests/rollout-yml.test.cjs` | 25 |
 | `scripts/tests/run-history.test.cjs` | 79 |
 | `scripts/tests/run-tests.test.cjs` | 102 |
 | `scripts/tests/run-writer-lock.test.cjs` | 32 |
@@ -1403,6 +1405,7 @@
 | `.github/workflows/release-beta.yml` | Beta (ön sürüm) etiketle ve yayınla | `beta` (Beta etiketi) |
 | `.github/workflows/release-finalize.yml` | Sürüm etiketini tamamla | `finalize` (Etiketsiz sürüm varsa etiketle ve yayınla) |
 | `.github/workflows/repo-meta.yml` | Depo bilgileri (About ve etiketler) | `sync` (Depo bilgilerini uygula) |
+| `.github/workflows/rollout.yml` | Kademeli yayın (elle) | `yuzde` (Yüzdeyi uygula) |
 | `.github/workflows/runtime-watch.yml` | Electron, Chromium ve Node.js izleyici | `watch` (Yeni Electron varsa yükselt ve tara) |
 | `.github/workflows/scorecard.yml` | OpenSSF Scorecard (haftalık) | `analiz` (Scorecard analizi) |
 | `.github/workflows/security.yml` | Güvenlik Taraması | `codeql` (CodeQL), `secrets` (Gizli anahtar taraması (gitleaks)), `dependency-review` (Bağımlılık incelemesi), `audit-scan` (Sürekli denetim raporu), `audit-weekly` (Haftalık npm audit), `osv-scanner` (Açık taraması (OSV, package-lock)), `osv-scanner-pr` (Açık taraması (OSV, PR farkı)), `semgrep` (Statik kod taraması (Semgrep)) |
