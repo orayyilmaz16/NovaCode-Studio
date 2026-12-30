@@ -6,6 +6,24 @@
 
 ### en
 
+## 1.44.8 - 30.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Düzeltmeler
+- **Test kararlılığı:** Senkron sunucusu GitHub girişi testi bazen CI'da kırılıyordu (günlük borusu gecikmesi); sayımdan önce bekleme eklendi.
+
+#### Güvenlik
+- **Bağımlılık güvenliği:** Derleme araçlarındaki minimatch (11.0.31) ve tar (8.2.3) yeni güvenlik uyarıları için güncellendi; uygulama davranışı değişmedi.
+- **Sunucu imajı sabitlendi:** Senkron ve analitik sunucu imajlarının temel imajı digest ile, bağımlılıkları kilit dosyasıyla sabitlendi; kurulum betiği artık indirip çalıştırma (curl | sh) yapmıyor, Docker'ı kendin kurarsın.
+
+### English
+#### Fixes
+- **Test stability:** The sync server GitHub login test sometimes failed in CI (log pipe delay); a settle wait was added before counting.
+
+#### Security
+- **Dependency security:** minimatch (11.0.31) and tar (8.2.3) in build tooling were updated for new security advisories; app behavior is unchanged.
+- **Server images pinned:** The sync and analytics server images now pin the base image by digest and the dependencies by lockfile; the install script no longer pipes a download into a shell (curl | sh), you install Docker yourself.
+
 ## 1.44.7 - 29.12.2026
 <!-- level: patch -->
 ### Türkçe

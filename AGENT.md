@@ -4,8 +4,10 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.44.7** (patch, 29.12.2026) · notlar `release-notes/v1.44.7.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- Düzeltmeler: macOS Intel paketi
+**Son sürüm v1.44.8** (patch, 30.12.2026) · notlar `release-notes/v1.44.8.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Düzeltmeler: Test kararlılığı
+- Güvenlik: Bağımlılık güvenliği
+- Güvenlik: Sunucu imajı sabitlendi
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
