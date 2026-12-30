@@ -901,6 +901,7 @@
 | `scripts/tests/diagram-export.test.cjs` | 31 |
 | `scripts/tests/doc-gen.test.cjs` | 33 |
 | `scripts/tests/doc-secrets.test.cjs` | 62 |
+| `scripts/tests/docker-deps-sync.test.cjs` | 18 |
 | `scripts/tests/docsync.test.cjs` | 112 |
 | `scripts/tests/draft-notes.test.cjs` | 86 |
 | `scripts/tests/e2e-live.test.cjs` | 28 |

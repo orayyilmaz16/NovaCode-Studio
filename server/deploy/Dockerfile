@@ -1,11 +1,11 @@
 # NovaCode senkron sunucusu: yalnız çalışma zamanı bağımlılıkları, root olmayan kullanıcı.
 # Derleme bağlamı depo kökü: docker compose build (docker-compose.yml bunu ayarlar).
-FROM node:24-alpine
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
 ENV NODE_ENV=production
 WORKDIR /app
-# Sürümler package.json ile aynı (sabit)
-RUN npm init -y >/dev/null && npm install --omit=dev --no-audit --no-fund --ignore-scripts \
-    ws@8.23.0 yjs@13.6.33 y-protocols@1.0.7 lib0@0.2.120 && npm cache clean --force
+# Bağımlılıklar server/deploy/package-lock.json ile kilitli (bütünlük özetli); sürümler kök package.json ile aynı
+COPY server/deploy/package.json server/deploy/package-lock.json ./
+RUN npm ci --omit=dev --no-audit --no-fund --ignore-scripts && npm cache clean --force
 COPY server/sync-server.mjs ./sync-server.mjs
 USER node
 EXPOSE 1234

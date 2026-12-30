@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-command -v docker >/dev/null || { echo "Docker kuruluyor…"; curl -fsSL https://get.docker.com | sh; }
+command -v docker >/dev/null || { echo "Docker kurulu değil. Dağıtımının resmi paketiyle kur (https://docs.docker.com/engine/install/), sonra bu betiği yeniden çalıştır." >&2; exit 1; }
 docker compose version >/dev/null 2>&1 || { echo "HATA: 'docker compose' eklentisi yok (docker-compose-plugin kur)."; exit 1; }
 
 if [ ! -f .env ]; then

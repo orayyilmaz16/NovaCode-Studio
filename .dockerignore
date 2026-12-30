@@ -1,4 +1,6 @@
 # Docker derleme bağlamı depo köküdür; yalnız gereken dosyalar gönderilsin (hız + sır sızıntısı önlemi)
 **
 !server/sync-server.mjs
+!server/deploy/package.json
+!server/deploy/package-lock.json
 !server/analytics-server.mjs

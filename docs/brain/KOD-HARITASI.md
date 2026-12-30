@@ -6,7 +6,7 @@ type: harita
 
 > `scripts/vault.mjs` üretir (aksiyon ön yazısındaki `watches` ve `enforcedBy`'dan); **elle düzenleme**. Bir kod dosyasını ya da klasörü değiştirince hangi aksiyon notunu (ve hangi testi) gözden geçireceğini söyler. Bağlam: [[MAP]].
 
-626 izlenen yol, 46 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
+628 izlenen yol, 46 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
 
 | Kod yolu | Aksiyon | Denetleyen test |
 |---|---|---|
@@ -133,7 +133,7 @@ type: harita
 | `scripts/size-report.mjs` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs`, `ci-report.test.cjs` |
 | `scripts/ssh-live.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
 | `scripts/ssh-testserver.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
-| `scripts/sync-load.mjs` | [[sync-deploy]] | `sync.test.cjs`, `syncserver.test.cjs`, `syncserver-github.test.cjs`, `sync-load.test.cjs` |
+| `scripts/sync-load.mjs` | [[sync-deploy]] | `sync.test.cjs`, `syncserver.test.cjs`, `syncserver-github.test.cjs`, `sync-load.test.cjs`, `docker-deps-sync.test.cjs` |
 | `scripts/sync-main.mjs` | [[merge-conflicts]] | `sync-main.test.cjs` |
 | `scripts/test-weights.json` | [[ci-cd]] | `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs`, `ci-report.test.cjs` |
 | `scripts/triage.mjs` | [[qa-automation]] | `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs` |
@@ -143,7 +143,9 @@ type: harita
 | `scripts/vite-i18n-split.mjs` | [[i18n]] · [[performance]] | `i18n.test.cjs`, `i18n-chunks.test.cjs`, `i18n-split.test.cjs`, `memory-soak.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs` |
 | `scripts/watch-owner-check.mjs` | [[obsidian]] | `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs` |
 | `server/analytics-deploy/` | [[analytics]] | `analytics.test.cjs` |
-| `server/sync-server.mjs` | [[sync-deploy]] | `sync.test.cjs`, `syncserver.test.cjs`, `syncserver-github.test.cjs`, `sync-load.test.cjs` |
+| `server/deploy/Dockerfile` | [[sync-deploy]] | `sync.test.cjs`, `syncserver.test.cjs`, `syncserver-github.test.cjs`, `sync-load.test.cjs`, `docker-deps-sync.test.cjs` |
+| `server/deploy/package.json` | [[sync-deploy]] | `sync.test.cjs`, `syncserver.test.cjs`, `syncserver-github.test.cjs`, `sync-load.test.cjs`, `docker-deps-sync.test.cjs` |
+| `server/sync-server.mjs` | [[sync-deploy]] | `sync.test.cjs`, `syncserver.test.cjs`, `syncserver-github.test.cjs`, `sync-load.test.cjs`, `docker-deps-sync.test.cjs` |
 | `src/AgentApp.tsx` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `dep-audit.test.cjs`, `library.test.cjs`, `lessons.test.cjs`, `model-compare.test.cjs`, `ollama-advice.test.cjs`, `model-route.test.cjs`, `project-memory.test.cjs`, `context-suggest.test.cjs`, `line-why.test.cjs`, `chat-summary.test.cjs`, `chat-dal.test.cjs`, `from-comment.test.cjs`, `doc-gen.test.cjs`, `crash-ask.test.cjs`, `usage-stats.test.cjs`, `prompt-history.test.cjs`, `chat-bookmarks.test.cjs`, `chat-branch.test.cjs`, `speak.test.cjs`, `context-sets.test.cjs`, `think-trace.test.cjs`, `chat-transfer.test.cjs`, `injection-scan.test.cjs`, `inline-edit.test.cjs`, `plan-board.test.cjs`, `task-templates.test.cjs`, `code-ask.test.cjs`, `agent-touched.test.cjs`, `problem-ask.test.cjs`, `context-mentions.test.cjs`, `agent-flow.test.cjs`, `agent-guard.test.cjs`, `context-meter.test.cjs`, `agent-plan.test.cjs`, `project-instructions.test.cjs`, `chat-usage.test.cjs`, `secret-mask.test.cjs`, `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs`, `prompt-library.test.cjs`, `chat-find.test.cjs`, `command-file.test.cjs`, `secret-scan.test.cjs`, `partial-edit.test.cjs`, `ollama-manager.test.cjs`, `command-manager.test.cjs`, `chat-session-search.test.cjs`, `confirm-dialog.test.cjs` |
 | `src/App.tsx` | [[ui-design]] | `named-layouts.test.cjs`, `test-announce.test.cjs`, `confirm-dialog.test.cjs`, `radio-nav.test.cjs`, `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/components/AccordionMenu.tsx` | [[ui-design]] | `named-layouts.test.cjs`, `test-announce.test.cjs`, `confirm-dialog.test.cjs`, `radio-nav.test.cjs`, `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
@@ -742,6 +744,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `diagram-export.test.cjs` | [[preview]] |
 | `doc-gen.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
 | `doc-secrets.test.cjs` | [[security-kvkk]] |
+| `docker-deps-sync.test.cjs` | [[sync-deploy]] |
 | `docsync.test.cjs` | [[doc-sync]] |
 | `draft-notes.test.cjs` | [[obsidian]] |
 | `e2e-live.test.cjs` | [[qa-automation]] |
