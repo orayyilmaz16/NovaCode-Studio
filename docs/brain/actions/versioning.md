@@ -4,7 +4,7 @@ purpose: SemVer sürümleme otomasyonu: patch/minor/major kararı, sürüm notla
 reads: [CLAUDE, AGENT, CHANGELOG, release, ci-cd]
 writes: [CHANGELOG, VERSIONS, DECISIONS, AGENT]
 watches: [scripts/release.mjs, scripts/release-draft.mjs, scripts/beta-release.mjs]
-enforcedBy: [scripts/tests/release-draft.test.cjs, scripts/tests/release.test.cjs, scripts/tests/changelog-fragments.test.cjs, scripts/tests/release-beta.test.cjs, scripts/tests/update-channel.test.cjs]
+enforcedBy: [scripts/tests/release-draft.test.cjs, scripts/tests/release.test.cjs, scripts/tests/changelog-fragments.test.cjs, scripts/tests/release-beta.test.cjs, scripts/tests/update-channel.test.cjs, scripts/tests/release-notes-tr-en.test.cjs]
 triggers: ["sürüm", "versiyon", "major", "minor", "patch", "bugfix", "etiket", "tag", "release", "changelog"]
 type: aksiyon
 ---
@@ -115,7 +115,7 @@ v1.36.0-beta.1 etiketi CI kalitesinde kırıldı (vault beta notunu yetim saydı
 - **Yazar:** [[CHANGELOG]] · [[VERSIONS]] · [[DECISIONS]] · [[AGENT]]
 - **İlgili notlar:** [[SKILL|nova-release becerisi]]
 - **Ayrıntı notları:** [[versioning-bulut-etiket]]
-- **Denetleyen testler:** `release-draft.test.cjs`, `release.test.cjs`, `changelog-fragments.test.cjs`, `release-beta.test.cjs`, `update-channel.test.cjs`
+- **Denetleyen testler:** `release-draft.test.cjs`, `release.test.cjs`, `changelog-fragments.test.cjs`, `release-beta.test.cjs`, `update-channel.test.cjs`, `release-notes-tr-en.test.cjs`
 - **İzlediği kod:** `scripts/release.mjs`, `scripts/release-draft.mjs`, `scripts/beta-release.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[release]] (kod ×1, test ×2) · [[updates]] (test ×1)
 - **Açık işler:** [[20261228-174205-beta-betik-duzeltme-a80e|28.12.2026 · beta-betik-duzeltme]]: betik tam akışıyla henüz bir kez uçtan uca bitmedi. · [[20261228-073201-beta-istemcide-dogrulandi-b05f|28.12.2026 · beta-istemcide-dogrulandi]]: kararlı kanalın betayı görmediği denenmedi; beta/ssh-duzeltmeleri ve beta/guncelleme-dene… · [[20261228-053129-beta-kanali-ayar-hatasi-ca7e|28.12.2026 · beta-kanali-ayar-hatasi]]: 1.43.0 ve v1.43.1-beta.1 bu hatayı taşıyor; beta güncellemenin gerçek istemcide denenmesi… · [[20261228-052029-beta-1-43-1-yayinda-70d9|28.12.2026 · beta-1-43-1-yayinda]]: Beta kanalından güncellemenin gerçek istemcide (Ayarlar → Güncelle) denenmesi; kararlı ka…
