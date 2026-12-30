@@ -49,6 +49,6 @@ Kapsam: kod imzalama (10) kurucu başvurusunu bekler, onun dışında hepsi sır
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[ci-cd]]
-- **Kardeş notlar:** [[ci-cd-gecmis]] · [[ci-cd-yol-haritasi]] · [[kod-imzalama-arastirma]] · [[surum-geri-alma]]
+- **Kardeş notlar:** [[ci-cd-gecmis]] · [[ci-cd-kurucu-adimlari]] · [[ci-cd-yol-haritasi]] · [[kod-imzalama-arastirma]] · [[surum-geri-alma]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -12,13 +12,13 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[ci-cd]] (2): [[DECISIONS#29.12.2026 — CI/CD güvenlik sertleştirmesi zizmor, Scorecard, npm audit signatures (yeni araçlar)|29.12.2026 — CI/CD güvenlik sertleştirmesi: ziz…]] · [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52…]]
 - [[debugging]] (2): [[DECISIONS#27.12.2026 — Python hata ayıklama genişlemesi, komut etkilerinin geri alınması, yorum sayısı sınırı|27.12.2026 — Python hata ayıklama genişlemesi, …]] · [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]]
 - [[devcontainer]] (2): [[DECISIONS#26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol eşlemesi (G75), katı ağ yok (G14)|26.12.2026 — Kuyruk durumu (G4), kapsayıcı yol …]] · [[DECISIONS#26.12.2026 — Açık işler kapsayıcı zaman aşımı kimlikle öldürülür (G75), yarım worktree'ler otomatik süpürülür (G26)|26.12.2026 — Açık işler: kapsayıcı zaman aşımı …]]
+- [[performance]] (2): [[DECISIONS#30.12.2026 — main korumasına imzalı commit zorunluluğu (`required_signatures`) ve ertelenen CI/CD işlerinin kapanışı|30.12.2026 — main korumasına imzalı commit zoru…]] · [[DECISIONS#29.12.2026 — auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi|29.12.2026 — auto-release changelog.d'yi de izl…]]
 - [[search-palette]] (2): [[DECISIONS#29.12.2026 — Bellek denetimi kapısı eklendi; ana süreç paketleme ve arama iş parçacığı ölçümle elendi|29.12.2026 — Bellek denetimi kapısı eklendi; an…]] · [[DECISIONS#26.12.2026 — Yapısal arama/değiştirme (G64) prettier ayrıştırıcıları, örnekle desen, yeni bağımlılık yok|26.12.2026 — Yapısal arama/değiştirme (G64): pr…]]
 - [[brain-maintenance]] (1): [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]]
 - [[collab-invite]] (1): [[DECISIONS#26.12.2026 — Eşzamanlama sunucusunda oda başına belge boyutu sınırı|26.12.2026 — Eşzamanlama sunucusunda oda başına…]]
 - [[extensions]] (1): [[DECISIONS#26.12.2026 — Eklenti ajan araçlarına şema katmanı (G61)|26.12.2026 — Eklenti ajan araçlarına şema katma…]]
+- [[git-github]] (1): [[DECISIONS#30.12.2026 — main korumasına imzalı commit zorunluluğu (`required_signatures`) ve ertelenen CI/CD işlerinin kapanışı|30.12.2026 — main korumasına imzalı commit zoru…]]
 - [[i18n]] (1): [[DECISIONS#29.12.2026 — `public/vs/language/` (kullanılmayan AMD dil hizmetleri) kaldırıldı|29.12.2026 — `public/vs/language/` (kullanılmay…]]
-- [[lsp]] (1): [[DECISIONS#26.12.2026 — Çoklu klasör çalışma alanı (G69) kök kümesi + yol doğrulaması genişlemesi, ağaç/LSP/ajan kapsam dışı (kurucu talimatıyla not gösterilmeden uygulandı)|26.12.2026 — Çoklu klasör çalışma alanı (G69): …]]
-- [[mcp]] (1): [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52…]]
 <!-- vault:topics:end -->
 
 ### 25.12.2026 — Terminalde "# istek" komut önerisi varsayılan kapalı
@@ -45,6 +45,9 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Karar:** son 30 açılışın/kapanışın ms değerleri yerelde `perf-history.json`a yazılır (rıza gerektirmez: kişisel veri yok, ağa çıkmaz); `npm run perf:report` özetler. Vite `server.warmup` ve `optimizeDeps.include` ölçümde yarar sağlamadığı için eklenmedi. Tailwind taraması `src` + `index.html` ile sınırlandı.
 - **Gerekçe:** ölçmeden hızlandırma tahmindir; dev açılışında asıl yavaşlık Tailwind'in depo geneli taramasıydı (−%12).
 - **Geri dönüş:** `perf-history.json`u silmek yeter; `style.css` ilk satırı eski `@import "tailwindcss";` haline alınabilir.
+
+## 30.12.2026 — main korumasına imzalı commit zorunluluğu (`required_signatures`) ve ertelenen CI/CD işlerinin kapanışı
+**Karar:** `main-koruma` ruleset'ine `required_signatures` eklendi; B6 (indirme aynası), A3, A4/A5, B5 yapılmadı. **Neden:** main'deki son 100 commit'in 100'ü doğrulanmıştı (squash birleşmelerini GitHub imzalar), kural mevcut akışı bozmuyor ve kötü niyetli ya da yanlış kimlikli commit'i engelliyor. Aynası: indirme hızı/sınırı sorunu yok (1.186 indirme), yeni yurt dışı aktarım (KVKK) gereksiz risk. A3/A4/A5: kazanç küçük, risk var. B5: imza (E9) olmadan güvenlik gevşetilmeden yapılamaz. **Sonuç:** kuruluş/App/imza işleri kurucu hesabı ister (`details/ci-cd-kurucu-adimlari.md`). **Geri alma (E7):** ruleset'ten kuralı çıkar; yedek `ruleset-yedek-2.json` (oturum scratchpad'i). İlk imzasız push ya da hat hatasında kural önce gözden geçirilir.
 
 ## 30.12.2026 — Açılış hızı kovaları (RUM) mevcut rızalı analitiğe eklendi
 **Karar:** `startup_fast` / `startup_mid` / `startup_slow` olayları (< 2 sn, 2–5 sn, > 5 sn): açılışta, rıza varsa, tek kova sayılır. **KVKK:** *veri* = üç kovadan birinin günlük sayısı (kişisel değil; süre, cihaz, kullanıcı/oturum kimliği, IP kaydı yok, mevcut olay biçimiyle aynı); *amaç* = açılış performansını gerçek makinelerde izleyip iyileştirmek; *hukuki sebep* = açık rıza (KVKK m.5/1; rıza yoksa sayım ve ağ isteği yok, mevcut kapı değişmedi); *saklama* = mevcut analitik politikası (sunucuda günlük toplam, ham olay yok); *yurt dışı* = ENDPOINT hâlâ boş, sunucu konumu (Türkiye/Almanya) belirlenince ayrıca açıklanır, şimdilik hiçbir şey gönderilmez. Yeni aydınlatma metni gerekmedi: uygulama içi ve wiki metni zaten "yalnız anonim olay sayıları" diyor. Kurucu onayı 30.12.2026. **Geri alma:** üç olayı kaldır (3 yer + tablo + test).
@@ -177,13 +180,8 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Neden:** ajana adım/yazma yetkisi vermek süreç üzerinde kontrolsüz etki demek; "neden null?" sorusu için yığın+değişken yeterli. Süreç çalıştırdığı için `run_command` gibi her seferinde onay.
 - **Sonuç:** koşullu kesme noktası/adım/Python yok; kapsayıcıda değil ana makinede çalışır (onay metni söyler).
 
-## 26.12.2026 — Ağ yok kipi (G14): kısmi ortam kısıtı + onay, dürüst "tam yalıtım değil" uyarısı (yeni bağımlılık yok)
-- **Karar:** ana makinede gerçek ağ kesilemediği için (işletim sistemi güvenlik duvarı/sandbox eklemek kapsam dışı) proxy/çevrimdışı ortam değişkenleri + ağ komutlarının her seferinde uyarılı onayı; sağlam yalıtım yolu olarak G75 kapsayıcısı `--network none`.
-- **Neden:** yanlış güven vermemek (madde şartı): arayüz, belge ve onay özeti sınırı açıkça söyler; değişken tablosu sabit ve testli.
-- **Sonuç:** MCP/eklenti araçları ve değişkenleri yok sayan programlar kapsam dışı kalır.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (198) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (199) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

@@ -79,7 +79,7 @@ purpose: CI/CD, hızlı dağıtım, performans, ölçeklenebilirlik ve güvenlik
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[ci-cd]]
-- **Kardeş notlar:** [[ci-cd-gecmis]] · [[ci-hizlandirma-29-12]] · [[kod-imzalama-arastirma]] · [[surum-geri-alma]]
+- **Kardeş notlar:** [[ci-cd-gecmis]] · [[ci-cd-kurucu-adimlari]] · [[ci-hizlandirma-29-12]] · [[kod-imzalama-arastirma]] · [[surum-geri-alma]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 
@@ -111,3 +111,9 @@ purpose: CI/CD, hızlı dağıtım, performans, ölçeklenebilirlik ve güvenlik
 - **B3 (30.12.2026, yapıldı, kurucu onayı):** `scripts/rollback-hint.sh` (yalnız metin, etiketi doğrular): imza doğrulama ve kurulum duman issue'larına geri alma önerisi eklenir (`gh release edit <etiket> --prerelease`, geri alma komutu, silme/yeniden üretme için onay uyarısı). Hat hiçbir şeyi kendisi geri almaz.
 - **B4 (30.12.2026, yapıldı, kurucu onayı):** `release-desktop` işi `environment`: ön sürüm (etiket/sürümde `-`) `beta`, kararlı `production`. Koruma kuralı (onaycı/bekleme) YOK; yalnız dağıtım kaydı + ileride imza anahtarını yalnız bu ortama koymak için bağ. İlk gerçek sürümde doğrulanır (ortam kendiliğinden oluşur; `gh attestation verify` yalnız depoya baktığı için etkilenmez). Onaycı eklenirse sürüm hattı onay bekler: bilinçli karar.
 - **B1 (30.12.2026, yapıldı, kurucu onayı; varsayılan davranış değişmedi):** `rollout.yml` (yalnız elle) + `scripts/rollout-yml.mjs`: `stagingPercentage` yazar/kaldırır. Önce beta etiketinde denenmeli (henüz denenmedi: açık). Kılavuz: `surum-geri-alma.md` "Kademeli yayın".
+
+## Kapanış durumu (30.12.2026, kurucu "açık işlerin hepsini yap, KVKK/hukuk onayı veriyorum")
+- **Yapıldı:** C6 (açılış hızı kovaları, mevcut rızalı analitiğe; KVKK kararı DECISIONS'ta), E7 (`required_signatures`, 100/100 commit imzalı olduğu doğrulandı), E1–E3, E5, E6, A1/A2/A7/A8, B1–B4, B7, C2–C5, D1, D2, F1–F5.
+- **Ölçüldü, iş gerekmedi:** **A6** (`npm ci` Linux 5 sn; önbellek kazancı yok). **D4:** eşik altında (`npm test` ≈ 140 sn < 4 dk, `brain` 5 sn < 30 sn, 352 test, 190 md). **D3:** plan: depo açık kaynak (ücretsiz runner); dakika darboğazı ölçülünce macOS işi yalnız etiket koşusuna alınır (şimdi gereksiz). **B6 (indirme aynası):** gerek yok: toplam 1.186 indirme, 123 MB paket bu makineden ≈ 53 sn (yerel hat sınırı), GitHub hız sınırı belirtisi yok; aynası KVKK'da yeni yurt dışı aktarım doğurur, gereksiz risk → yapılmadı, yeniden değerlendirme ölçütü: indirme sayısı ≫ 100 bin ya da hız sınırı hatası.
+- **Bilinçli yapılmadı:** **A3** (paths-filter): PR zaten ≈ 2 dk; yanlış eşleme gerçek kırığı kaçırır, kazanç küçük. **A4/A5:** bkz. yukarıdaki gerekçe. **B5** (yama kanalı): asar bütünlük fuse'u ve imzasız ortamda güvenlik gevşetmeden yapılamıyor; E9 (kod imzalama) gelmeden tasarlanmaz.
+- **Yalnız kurucu hesabıyla yapılabilir:** E9, E4, D5 → adımlar [[details/ci-cd-kurucu-adimlari|ci-cd-kurucu-adimlari]]. E8 E9'a bağlı.
