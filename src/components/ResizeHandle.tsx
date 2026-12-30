@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 interface ResizeHandleProps {
   /** horizontal: dikey çizgi, sağa/sola sürüklenir. vertical: yatay çizgi, yukarı/aşağı sürüklenir. */
@@ -14,11 +14,33 @@ interface ResizeHandleProps {
 export const ResizeHandle: React.FC<ResizeHandleProps> = ({ direction, onResize, title, onReset }) => {
   const last = useRef<number | null>(null);
   const isH = direction === 'horizontal';
+  const self = useRef<HTMLDivElement | null>(null);
+  // Odaklanabilir ayırıcı (WAI-ARIA window splitter) aria-valuenow ister: önceki kardeş panelin kapsayıcıdaki payı (%), boyut değişince güncellenir.
+  const [pct, setPct] = useState(50);
+  const measure = useCallback(() => {
+    const el = self.current, parent = el?.parentElement, prev = el?.previousElementSibling as HTMLElement | null;
+    if (!el || !parent || !prev) return;
+    const total = isH ? parent.clientWidth : parent.clientHeight;
+    const part = isH ? prev.getBoundingClientRect().width : prev.getBoundingClientRect().height;
+    if (total > 0) setPct(Math.max(0, Math.min(100, Math.round((part / total) * 100))));
+  }, [isH]);
+  useEffect(() => {
+    measure();
+    const parent = self.current?.parentElement;
+    if (!parent || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(parent);
+    return () => ro.disconnect();
+  }, [measure]);
 
   return (
     <div
+      ref={self}
       role="separator"
       aria-orientation={isH ? 'vertical' : 'horizontal'}
+      aria-valuenow={pct}
+      aria-valuemin={0}
+      aria-valuemax={100}
       title={title}
       tabIndex={0}
       onDoubleClick={() => onReset?.()}
@@ -30,6 +52,7 @@ export const ResizeHandle: React.FC<ResizeHandleProps> = ({ direction, onResize,
         if (e.key === dec) { e.preventDefault(); onResize(-step); }
         else if (e.key === inc) { e.preventDefault(); onResize(step); }
         else if (e.key === 'Home' && onReset) { e.preventDefault(); onReset(); }
+        if (typeof requestAnimationFrame === 'function') requestAnimationFrame(measure); // yeni boyut yerleşince aria-valuenow güncellenir
       }}
       onPointerDown={(e) => {
         last.current = isH ? e.clientX : e.clientY;

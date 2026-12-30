@@ -904,8 +904,8 @@ ${t('expIgnoredTip')}` : item.path}
       <div aria-live="polite" className="sr-only">{picked.size > 1 ? t('expSelectedCount').replace('{n}', String(picked.size)) : ''}</div>
       <div
         ref={treeRef}
-        role="tree"
-        aria-multiselectable="true"
+        role={tree.length > 0 ? 'tree' : undefined} // öğesiz 'tree' rolü geçersiz (aria-required-children); boş durumda düz kapsayıcı
+        aria-multiselectable={tree.length > 0 ? 'true' : undefined}
         tabIndex={0}
         onKeyDown={onKeyDown}
         onContextMenu={(e) => {

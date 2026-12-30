@@ -7,17 +7,17 @@
 			"x": -24,
 			"y": -64,
 			"width": 448,
-			"height": 1184,
+			"height": 1208,
 			"color": "4"
 		},
 		{
 			"id": "alan-src-components",
 			"type": "text",
-			"text": "## `src/components` (29)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[collab-invite]] · [[data-viewers]] · [[debugging]] · [[devcontainer]] · [[editor-tools]] · [[explorer]] · [[extensions]] · [[git-github]] · [[http-client]] · [[lsp]] · [[mcp]] · [[notebook]] · [[preview]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[docs/brain/actions/shortcuts|shortcuts]] · [[smart-welcome]] · [[source-control]] · [[sqlite-viewer]] · [[templates]] · [[terminal]] · [[testing]] · [[text-buffer]] · [[ui-design]] · [[updates]]",
+			"text": "## `src/components` (30)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[collab-invite]] · [[data-viewers]] · [[debugging]] · [[devcontainer]] · [[editor-tools]] · [[explorer]] · [[extensions]] · [[git-github]] · [[http-client]] · [[lsp]] · [[mcp]] · [[notebook]] · [[preview]] · [[qa-automation]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[docs/brain/actions/shortcuts|shortcuts]] · [[smart-welcome]] · [[source-control]] · [[sqlite-viewer]] · [[templates]] · [[terminal]] · [[testing]] · [[text-buffer]] · [[ui-design]] · [[updates]]",
 			"x": 0,
 			"y": 0,
 			"width": 400,
-			"height": 304,
+			"height": 328,
 			"color": "4"
 		},
 		{
@@ -25,7 +25,7 @@
 			"type": "text",
 			"text": "## `src/services` (31)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[collab-invite]] · [[data-viewers]] · [[debugging]] · [[devcontainer]] · [[editor-tools]] · [[explorer]] · [[extensions]] · [[git-github]] · [[http-client]] · [[i18n]] · [[lsp]] · [[mcp]] · [[notebook]] · [[performance]] · [[preview]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[docs/brain/actions/shortcuts|shortcuts]] · [[smart-welcome]] · [[source-control]] · [[sqlite-viewer]] · [[terminal]] · [[testing]] · [[text-buffer]] · [[ui-design]] · [[updates]]",
 			"x": 0,
-			"y": 344,
+			"y": 368,
 			"width": 400,
 			"height": 328,
 			"color": "4"
@@ -35,7 +35,7 @@
 			"type": "text",
 			"text": "## `src/i18n` (16)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]] · [[collab-invite]] · [[data-viewers]] · [[devcontainer]] · [[editor-tools]] · [[explorer]] · [[extensions]] · [[git-github]] · [[i18n]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[docs/brain/actions/shortcuts|shortcuts]] · [[templates]] · [[terminal]] · [[updates]]",
 			"x": 0,
-			"y": 712,
+			"y": 736,
 			"width": 400,
 			"height": 208,
 			"color": "4"
@@ -45,7 +45,7 @@
 			"type": "text",
 			"text": "## `src` (7)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]] · [[explorer]] · [[i18n]] · [[motion]] · [[performance]] · [[text-buffer]] · [[ui-design]]",
 			"x": 0,
-			"y": 960,
+			"y": 984,
 			"width": 400,
 			"height": 136,
 			"color": "4"

@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 30.12.2026: axe-core (devDep) ile smoke-ui --a11y/--a11y-strict eklendi, CI cizim kapisi. Karsilama ekraninda 3 ihlal: 2 duzeltildi (ResizeHandle aria-value*, bos FileTree role), label-content-name-mismatch bilinen istisna. Acik: editor/terminal/ayarlar durumlarinda a11y taramasi. <!-- alan: qa-automation -->
 - 30.12.2026: Fuzz testi (json-index + csvExportText, 400+400 tohumlu girdi) eklendi. IPC raporundaki "yol doğrulayıcısı görünmüyor" 6 kanal elle okundu: hepsinde doğrulama yardımcı işlevde (wt.validNewDir/removable, dropUpload mutlak yol+onay diyaloğu, NAME_RE, isJsonPath), açık yok; ama rapor sezgisel olduğundan sayı 6 kalır (ipc-reviewed.json yalnız "işaretsiz" sayacını etkiler). Test süresi: json-index tek başına 6 sn, 59 sn paralel koşu çekişmesi.
 - 30.12.2026: E7: setup-signing.mjs ile yerel SSH imza anahtari kuruldu (repo-yerel). Acik (kurucu): gh auth refresh -s admin:ssh_signing_key + gh ssh-key add ... --type signing; sonra required_signatures'i PR dal commit'lerini olcerek yeniden ekle. <!-- alan: doc-sync -->
 - 30.12.2026: kasa-split.mjs ile 8 aksiyon notu bolundu (>=18 KB -> 10-16 KB), yol haritasi ilerleme kaydi ayri nota tasindi; acilis olcumu artifact adi inputs.release_tag ile duzeltildi. <!-- alan: obsidian -->
@@ -164,5 +165,4 @@ Kurallar:
 - 30.12.2026: B1: rollout.yml (elle, yuzde 10/25/50/100) + rollout-yml.mjs eklendi; varsayilan %100 degismedi. Acik: bir sonraki beta etiketinde rollout'u dene (25 -> 100), electron-updater'in beklenen davranisini dogrula; sonra kararli icin kullan. <!-- alan: ci-cd -->
 - 30.12.2026: B4: release-desktop environment (beta/production), korumasiz. Acik: sonraki gercek surumde ortamin olustugunu ve release+attestation'in sorunsuz gectigini dogrula. Siradaki B1 (kademeli yayin, once beta). <!-- alan: ci-cd -->
 - 30.12.2026: B3: basarisiz verify-release/kurulum-duman issue'suna geri alma onerisi (rollback-hint.sh, yalniz metin). Siradaki B4 (environment), B1 (kademeli yayin, beta once). <!-- alan: ci-cd -->
-- 30.12.2026: C3: bellek dongusune terminal+AI paneli eklendi (40 dongude +562 KB, DOM/dinleyici +0). Acik: web derlemesinde terminal paneli acilmiyor; masaustu (Electron) terminal sizintisi icin ayri deneme. <!-- alan: performance -->
 <!-- durum:end -->
