@@ -157,6 +157,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 30.12.2026: B4: release-desktop environment (beta/production), korumasiz. Acik: sonraki gercek surumde ortamin olustugunu ve release+attestation'in sorunsuz gectigini dogrula. Siradaki B1 (kademeli yayin, once beta). <!-- alan: ci-cd -->
 - 30.12.2026: B3: basarisiz verify-release/kurulum-duman issue'suna geri alma onerisi (rollback-hint.sh, yalniz metin). Siradaki B4 (environment), B1 (kademeli yayin, beta once). <!-- alan: ci-cd -->
 - 30.12.2026: C3: bellek dongusune terminal+AI paneli eklendi (40 dongude +562 KB, DOM/dinleyici +0). Acik: web derlemesinde terminal paneli acilmiyor; masaustu (Electron) terminal sizintisi icin ayri deneme. <!-- alan: performance -->
 - 30.12.2026: C5: cizim farki PR yorumu (cizim isine pull-requests: write). Sirada C3 (bellek senaryosu), B3, B4, B1 (onayli, sirayla). Not: Scorecard TokenPermissions icin yeni uyari acilabilir. <!-- alan: ci-cd -->
@@ -166,5 +167,4 @@ Kurallar:
 - 30.12.2026: npm audit signatures: kayit sunucusu electron-publish@26.18.0 icin kalici 'OK' (gecersiz JSON) dondurdu; FETCH_ERROR artik 3 denemeden sonra uyari, gercek imza sorunu kapiyi kirmaya devam eder. Acik: kayit duzelince uyarinin kalktigini kontrol et. <!-- alan: ci-cd -->
 - 30.12.2026: npm audit minimatch<=11.0.24 ve tar<=8.2.0 (GHSA) CI kapisini kirdi; overrides ile minimatch 11.0.31, tar 8.2.3. Yalniz derleme araci (dev). <!-- alan: ci-cd -->
 - 30.12.2026: C1: acilis suresi olcumu her surumde artifact olarak 90 gun saklaniyor. Acik: >=20 surum birikince kararlilik hesaplayip startup_ci tavanini kapiya cevir. Siradaki: A4/A5, C3, C5, D2, B1, B3, B4, B7, E5 (kurucu karari). <!-- alan: ci-cd -->
-- 29.12.2026: Yol haritasi D1 (senkron sunucusu yuk testi, bellek CI isinde kapi) yapildi. C1 veri toplama gerektiriyor. Siradaki: C1 kayit, A4/A5, C3, C5, D2, B1, B3, B4, B7, E5 (kurucu karari). <!-- alan: ci-cd -->
 <!-- durum:end -->
