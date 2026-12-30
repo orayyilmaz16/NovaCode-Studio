@@ -5,9 +5,9 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 <!-- vault:topics:start -->
 **Konular (tahmini, aksiyon tetikleyicilerine göre):**
 
-- [[docs/brain/actions/ai-assistant|ai-assistant]] (5): [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]] · [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]] · [[DECISIONS#26.12.2026 — Eklenti ajan araçlarına şema katmanı (G61)|26.12.2026 — Eklenti ajan araçlarına şema katma…]] …(+2)
 - [[docs/brain/actions/audit|audit]] (5): [[DECISIONS#30.12.2026 — harden-runner (izleme kipi) ve Trivy imaj taraması eklendi|30.12.2026 — harden-runner (izleme kipi) ve Tri…]] · [[DECISIONS#29.12.2026 — CI/CD güvenlik sertleştirmesi zizmor, Scorecard, npm audit signatures (yeni araçlar)|29.12.2026 — CI/CD güvenlik sertleştirmesi: ziz…]] · [[DECISIONS#29.12.2026 — Bellek denetimi kapısı eklendi; ana süreç paketleme ve arama iş parçacığı ölçümle elendi|29.12.2026 — Bellek denetimi kapısı eklendi; an…]] …(+2)
 - [[versioning]] (5): [[DECISIONS#29.12.2026 — auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi|29.12.2026 — auto-release changelog.d'yi de izl…]] · [[DECISIONS#28.12.2026 — Beta ve kararlı sürümler onay sorulmadan otomatik çıkar|28.12.2026 — Beta ve kararlı sürümler onay soru…]] · [[DECISIONS#28.12.2026 — Sürümler listesi yalnız kendi kanalının sürümlerini gösterir|28.12.2026 — Sürümler listesi yalnız kendi kana…]] …(+2)
+- [[docs/brain/actions/ai-assistant|ai-assistant]] (4): [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]] · [[DECISIONS#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G…]] · [[DECISIONS#26.12.2026 — Eklenti ajan araçlarına şema katmanı (G61)|26.12.2026 — Eklenti ajan araçlarına şema katma…]] …(+1)
 - [[updates]] (3): [[DECISIONS#28.12.2026 — Güncelleme sonrası yeniden açılış arayüz paketleri devDependencies, yalnız 7 locale|28.12.2026 — Güncelleme sonrası yeniden açılış:…]] · [[DECISIONS#28.12.2026 — Yenilikler penceresi güncellemeden sonra kendiliğinden açılır|28.12.2026 — Yenilikler penceresi güncellemeden…]] · [[DECISIONS#28.12.2026 — Sürüm seçici eski/belirli sürüme geçiş sürümün kendi Release klasöründen|28.12.2026 — Sürüm seçici: eski/belirli sürüme …]]
 - [[ci-cd]] (2): [[DECISIONS#29.12.2026 — CI/CD güvenlik sertleştirmesi zizmor, Scorecard, npm audit signatures (yeni araçlar)|29.12.2026 — CI/CD güvenlik sertleştirmesi: ziz…]] · [[DECISIONS#26.12.2026 — Açık işler pip-audit desteği (G52), IDE MCP kaynakları ve stdio köprüsü (G60)|26.12.2026 — Açık işler: pip-audit desteği (G52…]]
 - [[debugging]] (2): [[DECISIONS#27.12.2026 — Python hata ayıklama genişlemesi, komut etkilerinin geri alınması, yorum sayısı sınırı|27.12.2026 — Python hata ayıklama genişlemesi, …]] · [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]]
@@ -45,6 +45,9 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Karar:** son 30 açılışın/kapanışın ms değerleri yerelde `perf-history.json`a yazılır (rıza gerektirmez: kişisel veri yok, ağa çıkmaz); `npm run perf:report` özetler. Vite `server.warmup` ve `optimizeDeps.include` ölçümde yarar sağlamadığı için eklenmedi. Tailwind taraması `src` + `index.html` ile sınırlandı.
 - **Gerekçe:** ölçmeden hızlandırma tahmindir; dev açılışında asıl yavaşlık Tailwind'in depo geneli taramasıydı (−%12).
 - **Geri dönüş:** `perf-history.json`u silmek yeter; `style.css` ilk satırı eski `@import "tailwindcss";` haline alınabilir.
+
+## 30.12.2026 — `required_signatures` geri alındı (önceki kayıt düzeltmesi)
+**Karar:** `main-koruma` ruleset'inden `required_signatures` çıkarıldı (yedekten geri yüklendi, ruleset önceki hâlinde). **Neden:** kural PR'daki dal commit'lerinin imzasını da ister; otomatik commit'ler imzasız, #918/#919 tüm kontroller yeşilken `BLOCKED` kaldı (squash'ın GitHub imzası yetmedi). "Main'deki 100 commit imzalı" ölçümü yanlış güvence verdi: ölçülmesi gereken PR dal commit'leriydi. **Sonuç:** önceki kayıttaki E7 ifadesi geçersiz; kural ancak commit imzalama yerelde kurulup `auto-commit` imzalı commit atınca (deneme PR'ıyla doğrulanarak) yeniden eklenir. Etki süresi ≈ 10 dk, hiçbir şey birleşmemiş/bozulmamış.
 
 ## 30.12.2026 — main korumasına imzalı commit zorunluluğu (`required_signatures`) ve ertelenen CI/CD işlerinin kapanışı
 **Karar:** `main-koruma` ruleset'ine `required_signatures` eklendi; B6 (indirme aynası), A3, A4/A5, B5 yapılmadı. **Neden:** main'deki son 100 commit'in 100'ü doğrulanmıştı (squash birleşmelerini GitHub imzalar), kural mevcut akışı bozmuyor ve kötü niyetli ya da yanlış kimlikli commit'i engelliyor. Aynası: indirme hızı/sınırı sorunu yok (1.186 indirme), yeni yurt dışı aktarım (KVKK) gereksiz risk. A3/A4/A5: kazanç küçük, risk var. B5: imza (E9) olmadan güvenlik gevşetilmeden yapılamaz. **Sonuç:** kuruluş/App/imza işleri kurucu hesabı ister (`details/ci-cd-kurucu-adimlari.md`). **Geri alma (E7):** ruleset'ten kuralı çıkar; yedek `ruleset-yedek-2.json` (oturum scratchpad'i). İlk imzasız push ya da hat hatasında kural önce gözden geçirilir.
@@ -175,13 +178,8 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Neden:** prettier zaten çalışma bağımlılığı (kurulum boyutu/derleme riski sıfır); tree-sitter yerel ikili modül (paketleme riski), `typescript` ~9 MB ek yük. Risk: `__debug` iç API — testle korunur, sürüm yükseltmede kırılırsa yerini acorn/typescript alabilir.
 - **Sonuç:** yalnız JS/TS; uygulama her dosyada sonucu yeniden ayrıştırır ve geçersizse yazmaz; önizleme zorunlu, uygulama onaylı.
 
-## 26.12.2026 — Hata ayıklayıcıyla ajan (G50): tek atımlık salt okunur `debug_inspect`, onay şart (yeni bağımlılık yok)
-- **Karar:** ajan etkileşimli hata ayıklama oturumu yerine tek atımlık inceleme yapar: onaylı çalıştırma → ilk durakta yığın/değişken/izleme → oturum kapanır. İzleme `throwOnSideEffect`, gizli adlı değişkenler maskeli, yeni IPC yok, kullanıcı oturumunu bozmaz.
-- **Neden:** ajana adım/yazma yetkisi vermek süreç üzerinde kontrolsüz etki demek; "neden null?" sorusu için yığın+değişken yeterli. Süreç çalıştırdığı için `run_command` gibi her seferinde onay.
-- **Sonuç:** koşullu kesme noktası/adım/Python yok; kapsayıcıda değil ana makinede çalışır (onay metni söyler).
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (199) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (200) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

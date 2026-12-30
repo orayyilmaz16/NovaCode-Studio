@@ -20,8 +20,8 @@ purpose: CI/CD yol haritasında yalnız kurucunun hesabıyla yapılabilen işler
 - **Neden:** merge queue, ortam onaycıları ve ruleset rolleri kişisel hesapta yok ya da kısıtlı.
 - **Adım:** Yalnız bu özelliklere gerçekten ihtiyaç doğarsa: Settings → Transfer ownership (kuruluşa). Depo adresi değişir (yönlendirme otomatik); `orayyilmaz16/NovaCode-Studio` geçen her yer (README, `package.json` publish ayarı, güncelleyici `latest.yml` kaynağı) güncellenmeli. Şimdilik **önermiyorum** (güncelleyici adresi kırılırsa kurulu uygulamalar güncelleme bulamaz).
 
-## E7: Zaten yapıldı
-`main-koruma`'ya `required_signatures` eklendi (30.12.2026): main'deki son 100 commit'in tamamı doğrulanmıştı (GitHub squash birleşmeleri imzalar). Doğrudan imzasız push zaten PR zorunluluğuyla kapalıydı. Geri almak: ruleset'ten kuralı çıkar (yedek: scratchpad `ruleset-yedek-2.json`).
+## E7: İmzalı commit zorunluluğu (denendi, geri alındı)
+`required_signatures` kuralı 30.12.2026'da `main-koruma`'ya eklendi ve **aynı gün geri alındı**: main'deki 100 commit imzalıydı (GitHub squash birleşmelerini imzalar) ama kural PR'daki **dal commit'lerinin** de imzalı olmasını ister; otomatik commit'ler (`chore(auto)`, kullanıcı `autopilot`) imzasız olduğundan tüm kontroller yeşilken PR'lar `BLOCKED` kaldı. Tekrar denemek için önce bu makinede commit imzalama kurulmalı: SSH imza anahtarı üret (`ssh-keygen -t ed25519`), `git config --global gpg.format ssh`, `user.signingkey`, `commit.gpgsign true`, genel anahtarı GitHub'a **Signing key** olarak ekle (özel anahtarı paylaşma). Sonra `scripts/auto-commit.mjs`'in commit'leri imzaladığını bir deneme PR'ıyla doğrulayıp kuralı eklemeyi ben yaparım. Olmadan açma.
 
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)

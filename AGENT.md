@@ -157,6 +157,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 30.12.2026: E7 required_signatures denendi ve geri alindi: dal commit'leri imzasiz (autopilot). Acik: kurucu yerelde SSH commit imzalama kurunca auto-commit imzali mi dogrula, sonra kurali yeniden ekle. Ders: kural eklemeden once PR dal commit'lerini olc, main'i degil. <!-- alan: ci-cd -->
 - 30.12.2026: CI/CD yol haritasi kapandi: E7 required_signatures etkin (100/100 imzali). Acik: kurucu adimlari E9 (SignPath), E4 (GitHub App), D5 (opsiyonel) - details/ci-cd-kurucu-adimlari.md; sonraki gercek surumde production ortami ve rollout.yml beta denemesi; ENDPOINT bos (C6 veri gelmez). <!-- alan: ci-cd -->
 - 30.12.2026: C6: acilis hizi 3 kova olayi (startup_fast/mid/slow) riza varsa sayilir; KVKK karari DECISIONS'ta (kurucu onayi 30.12.2026). Acik: ENDPOINT hala bos; sunucu alan adi/konumu belirlenince doldur ve aydinlatmaya yurt disi bilgisini ekle. <!-- alan: analytics -->
 - 30.12.2026: B1: rollout.yml (elle, yuzde 10/25/50/100) + rollout-yml.mjs eklendi; varsayilan %100 degismedi. Acik: bir sonraki beta etiketinde rollout'u dene (25 -> 100), electron-updater'in beklenen davranisini dogrula; sonra kararli icin kullan. <!-- alan: ci-cd -->
@@ -166,5 +167,4 @@ Kurallar:
 - 30.12.2026: C5: cizim farki PR yorumu (cizim isine pull-requests: write). Sirada C3 (bellek senaryosu), B3, B4, B1 (onayli, sirayla). Not: Scorecard TokenPermissions icin yeni uyari acilabilir. <!-- alan: ci-cd -->
 - 30.12.2026: Scorecard PinnedDependencies: Dockerfile digest + kilitli npm ci, install.sh curl|sh kaldirildi. Kalanlar (security.yml pip semgrep, runtime-watch npm install electron) bilincli; TokenPermissions/BranchProtection vb. depo-duzeyi uyarilar gerekceyle kapatilacak. <!-- alan: sync-deploy -->
 - 30.12.2026: E5 (harden-runner audit, hizli isi) ve D2 (Trivy, docker.yml) eklendi; DECISIONS kaydi var. Acik: ilk kosuda Trivy gurultusunu ve harden-runner panelini kontrol et; birkac hafta sonra E5 engelleme kipi karari. A4/A5/B1/B3/B4 imza gelince. <!-- alan: ci-cd -->
-- 30.12.2026: B7 (surum notu TR/EN tutarlilik testi) yapildi. A4/A5, B1, B3, B4, D2 gerekceyle ertelendi (yol haritasinda). Acik: C3 bellek senaryosu, C5 cizim PR yorumu, C1 kapi (>=20 surum veri), kayit duzelince npm audit signatures uyarisi. <!-- alan: ci-cd -->
 <!-- durum:end -->
