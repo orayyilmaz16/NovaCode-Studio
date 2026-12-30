@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261230-092610-erisilebilirlik-denetimi-1c0c|improve · Erişilebilirlik]] → [[preview]] · [[docs/brain/actions/shortcuts|shortcuts]] · [[ui-design]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
