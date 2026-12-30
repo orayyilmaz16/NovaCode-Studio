@@ -23,8 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261230-173439-onizleme-izin-sertlestirme-f04c|improve · Önizleme ve pencere izinleri sıkılaştı]] → [[preview]] · [[testing]] · [[docs/brain/actions/ai-assistant|ai-assistant]]
-- [[20261230-173438-onizleme-hizli-yenileme-efff|improve · Önizleme daha hızlı yenileniyor]] → [[preview]] · [[settings]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
