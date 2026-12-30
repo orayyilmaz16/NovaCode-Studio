@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261230-053645-minimatch-tar-guncelleme-caea|security · Bağımlılık güvenliği]] → [[security-kvkk]] · [[updates]] · [[testing]]
 - [[20261229-173617-sync-test-kararsiz-1ef5|fix · Test kararlılığı]] → [[sync-deploy]] · [[git-github]] · [[motion]]
 
 Bağlam: [[MAP]]
