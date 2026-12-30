@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 30.12.2026: Fuzz testi (json-index + csvExportText, 400+400 tohumlu girdi) eklendi. IPC raporundaki "yol doğrulayıcısı görünmüyor" 6 kanal elle okundu: hepsinde doğrulama yardımcı işlevde (wt.validNewDir/removable, dropUpload mutlak yol+onay diyaloğu, NAME_RE, isJsonPath), açık yok; ama rapor sezgisel olduğundan sayı 6 kalır (ipc-reviewed.json yalnız "işaretsiz" sayacını etkiler). Test süresi: json-index tek başına 6 sn, 59 sn paralel koşu çekişmesi.
 - 30.12.2026: E7: setup-signing.mjs ile yerel SSH imza anahtari kuruldu (repo-yerel). Acik (kurucu): gh auth refresh -s admin:ssh_signing_key + gh ssh-key add ... --type signing; sonra required_signatures'i PR dal commit'lerini olcerek yeniden ekle. <!-- alan: doc-sync -->
 - 30.12.2026: kasa-split.mjs ile 8 aksiyon notu bolundu (>=18 KB -> 10-16 KB), yol haritasi ilerleme kaydi ayri nota tasindi; acilis olcumu artifact adi inputs.release_tag ile duzeltildi. <!-- alan: obsidian -->
 - 30.12.2026: E7 required_signatures denendi ve geri alindi: dal commit'leri imzasiz (autopilot). Acik: kurucu yerelde SSH commit imzalama kurunca auto-commit imzali mi dogrula, sonra kurali yeniden ekle. Ders: kural eklemeden once PR dal commit'lerini olc, main'i degil. <!-- alan: ci-cd -->
@@ -164,5 +165,4 @@ Kurallar:
 - 30.12.2026: B4: release-desktop environment (beta/production), korumasiz. Acik: sonraki gercek surumde ortamin olustugunu ve release+attestation'in sorunsuz gectigini dogrula. Siradaki B1 (kademeli yayin, once beta). <!-- alan: ci-cd -->
 - 30.12.2026: B3: basarisiz verify-release/kurulum-duman issue'suna geri alma onerisi (rollback-hint.sh, yalniz metin). Siradaki B4 (environment), B1 (kademeli yayin, beta once). <!-- alan: ci-cd -->
 - 30.12.2026: C3: bellek dongusune terminal+AI paneli eklendi (40 dongude +562 KB, DOM/dinleyici +0). Acik: web derlemesinde terminal paneli acilmiyor; masaustu (Electron) terminal sizintisi icin ayri deneme. <!-- alan: performance -->
-- 30.12.2026: C5: cizim farki PR yorumu (cizim isine pull-requests: write). Sirada C3 (bellek senaryosu), B3, B4, B1 (onayli, sirayla). Not: Scorecard TokenPermissions icin yeni uyari acilabilir. <!-- alan: ci-cd -->
 <!-- durum:end -->
