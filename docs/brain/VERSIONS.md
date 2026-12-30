@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.15 | 30.12.2026 | patch | 2 fix, 1 improved: Fixed memory leak when closing tabs | [v1.44.15](../../release-notes/v1.44.15.md) |
 | v1.44.14 | 30.12.2026 | patch | 1 fix: macOS extension watching | [v1.44.14](../../release-notes/v1.44.14.md) |
 | v1.44.13 | 30.12.2026 | patch | 1 improved: Close tabs from the keyboard | [v1.44.13](../../release-notes/v1.44.13.md) |
 | v1.44.12 | 30.12.2026 | patch | 1 fix: Terminal memory | [v1.44.12](../../release-notes/v1.44.12.md) |

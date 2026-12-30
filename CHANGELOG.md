@@ -6,6 +6,24 @@
 
 ### en
 
+## 1.44.15 - 30.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Düzeltmeler
+- **Sekme kapatınca bellek sızıntısı giderildi:** her açılıp kapanan editör sekmesi, Monaco'nun komut kayıtları yüzünden bellekte birkaç ayrık öğe bırakıyordu; kayıtlar artık editörle birlikte bırakılıyor.
+- **Açık temada açılış flaşı giderildi:** pencere artık son kullandığınız temanın zemin rengiyle açılıyor, koyu bir kare görünmüyor.
+
+#### İyileştirmeler
+- **Kurulum paketi küçüldü:** kullanılmayan Monaco dil paketleri (≈ 2,6 MB) çıkarıldı; yerel açılış ölçümüne etkileşime hazır süresi eklendi.
+
+### English
+#### Fixes
+- **Fixed memory leak when closing tabs:** every opened and closed editor tab left a few detached items in memory because of Monaco command registrations; they are now released together with the editor.
+- **Fixed dark flash on startup in light theme:** the window now opens with the background of your last used theme, so no dark frame shows up.
+
+#### Improvements
+- **Smaller install package:** unused Monaco language packs (about 2.6 MB) were removed; time-to-interactive was added to local startup measurements.
+
 ## 1.44.14 - 30.12.2026
 <!-- level: patch -->
 ### Türkçe
