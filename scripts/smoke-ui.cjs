@@ -13,7 +13,9 @@ const { pathToFileURL } = require('url');
 const OUT_DIR = path.join(process.cwd(), 'smoke-ui-out');
 const BUDGET_RENDER_MS = Number(process.env.SMOKE_RENDER_BUDGET_MS || 8000); // ilk render bütçesi: aşılırsa uyarı
 const MATRIX = process.argv.includes('--matrix');
-const HARD_TIMEOUT_MS = MATRIX ? 180000 : 30000;
+const A11Y_STRICT = process.argv.includes('--a11y-strict'); // ciddi/kritik ihlal CI'ı kırar (kapı kapalıyken yalnız uyarı)
+const A11Y = A11Y_STRICT || process.argv.includes('--a11y'); // axe-core ile erişilebilirlik denetimi (WCAG 2.x A/AA); ağ yok, axe dev bağımlılığıdır, pakete girmez
+const HARD_TIMEOUT_MS = MATRIX ? 180000 : A11Y ? 60000 : 30000;
 const IDLE_MS = 3000; // ilk render sonrası tembel parça hataları için bekleme
 // Bilinen zararsız konsol gürültüsü (web kipinde masaüstü köprüsü yok); gerçek hata değil
 const BENIGN = [/electron-?api/i, /Autofill\./, /DevTools/i, /ResizeObserver loop/];
@@ -73,6 +75,22 @@ async function runMatrix(win, wc) {
   if (sigs.size < 4) add('error', 'matris-dil-uygulanmadi', `8 dilde yalnız ${sigs.size} farklı arayüz metni görüldü; language ayarı uygulanmıyor olabilir`);
 }
 
+/** axe-core denetimi: karşılama ekranında WCAG 2.x A/AA kuralları. Kritik/ciddi ihlal = hata, diğerleri uyarı (rapor sonuçta `a11y`). Çıktı kuraldan ve düğüm sayısından ibarettir. */
+async function runA11y(wc) {
+  const axeSrc = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+  await wc.executeJavaScript(axeSrc).catch(() => undefined);
+  const res = await wc.executeJavaScript(`axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }, resultTypes: ['violations'] })
+    .then((r) => r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.length, sample: v.nodes.slice(0, 2).map((n) => n.target.join(' ')), html: v.nodes.slice(0, 2).map((n) => String(n.html).slice(0, 220)), why: v.nodes.slice(0, 1).map((n) => String(n.any.concat(n.all, n.none).map((c) => c.message + ' ' + JSON.stringify(c.data)).join(' ')).slice(0, 420)) })))`).catch((e) => ({ error: String(e && e.message || e) }));
+  if (!Array.isArray(res)) { add('error', 'a11y-calismadi', 'axe-core çalışmadı: ' + (res && res.error)); return; }
+  result.a11y = res;
+  // Bilinen, gerekçeli istisna: görünür metin (ör. kısayol ipucu, sayaç) bitişik düğümlerle birleşip axe'in ad karşılaştırmasını tutturmuyor; adlar zaten anlamlı (başlık + aria-label). Yeni ihlaller kapıyı kırar.
+  const KNOWN = new Set(['label-content-name-mismatch']);
+  for (const v of res) {
+    const serious = (v.impact === 'critical' || v.impact === 'serious') && !KNOWN.has(v.id);
+    add(serious && A11Y_STRICT ? 'error' : 'warn', 'a11y-' + v.id, `${v.impact}: ${v.help} (${v.nodes} öğe, ör. ${v.sample.join(' | ').slice(0, 160)})`);
+  }
+}
+
 app.whenReady().then(async () => {
   const index = path.join(process.cwd(), 'dist', 'index.html');
   if (!fs.existsSync(index)) { add('error', 'build-yok', 'dist/index.html yok; önce npm run build'); return finish(1); }
@@ -125,6 +143,7 @@ app.whenReady().then(async () => {
       if (dom.buttonsNoName > 0) add('warn', 'adsiz-dugme', `${dom.buttonsNoName} düğme erişilebilir ad taşımıyor (aria-label/title/metin)`);
     }
   }
+  if (A11Y && rendered) await runA11y(wc);
   if (MATRIX && rendered) await runMatrix(win, wc);
   if (result.consoleErrors.length) add('error', 'konsol-hatasi', `${result.consoleErrors.length} konsol hatası: ${result.consoleErrors[0]}`);
   clearTimeout(hard);

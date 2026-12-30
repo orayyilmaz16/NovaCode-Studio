@@ -12,6 +12,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 ## Notlar (otomatik)
 
 - [[20261230-093640-cokme-sorun-bildir-9ba7|30.12.2026 · cokme-sorun-bildir]] → [[updates]]
+- [[20261230-092611-a11y-denetim-bb58|30.12.2026 · a11y-denetim]] → [[qa-automation]]
 - [[20261230-084121-fuzz-ipc-inceleme-92d9|30.12.2026 · fuzz-ipc-inceleme]] → [[testing]] · [[security-kvkk]]
 - [[20261230-083326-e7-imza-hazir-854f|30.12.2026 · e7-imza-hazir]] → [[doc-sync]]
 - [[20261230-082710-kasa-bolme-cc1a|30.12.2026 · kasa-bolme]] → [[obsidian]]

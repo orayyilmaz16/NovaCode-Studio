@@ -243,11 +243,11 @@ jobs:
           if [ -n "$id" ]; then gh api -X PATCH "repos/$REPO/issues/comments/$id" -F body=@render-comment.md >/dev/null
           else gh api -X POST "repos/$REPO/issues/$PR/comments" -F body=@render-comment.md >/dev/null; fi
 
-      # Arayüz duman testi (C2): derlenmiş arayüz gizli Electron'da açılır; çökme, konsol hatası, ErrorBoundary, boş arayüz, yatay taşma (scripts/smoke-ui.cjs).
+      # Arayüz duman testi (C2): derlenmiş arayüz gizli Electron'da açılır; çökme, konsol hatası, ErrorBoundary, boş arayüz, yatay taşma (scripts/smoke-ui.cjs). Erişilebilirlik: axe-core (WCAG 2.x A/AA), kritik/ciddi yeni ihlal kapıyı kırar (--a11y-strict).
       # Gece qa-sweep tam matrisi (8 dil x 3 boyut) koşar; PR'da tek açılış (~10 sn). Linux'ta sanal ekran gerekir.
       - if: steps.chg.outputs.run == 'true'
         name: Arayüz duman testi (smoke:ui)
-        run: xvfb-run -a npx electron --no-sandbox scripts/smoke-ui.cjs
+        run: xvfb-run -a npx electron --no-sandbox scripts/smoke-ui.cjs --a11y-strict
 
       - if: always() && steps.chg.outputs.run == 'true'
         name: Duman sonucunu sakla (hata halinde)

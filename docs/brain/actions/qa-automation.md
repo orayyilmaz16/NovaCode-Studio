@@ -3,8 +3,8 @@ action: qa-automation
 purpose: Otomatik arayüz/çökme kalite sistemi: duman testi ve dil/boyut matrisi (smoke:ui/matrix), yerel çökme günlüğü, bulgu önceliklendirme skoru (triage), günlük QA kapısı ve sınırlar
 reads: [BRAIN, qa-agile, autopilot, monitoring, testing, security-kvkk]
 writes: [qa-agile, SMOKE, DECISIONS, AGENT, CHANGELOG]
-watches: [scripts/e2e-live.cjs, scripts/a11y-audit.cjs, scripts/lib/a11y-rules.cjs, scripts/triage.mjs, electron/app/crashlog.cjs]
-enforcedBy: [scripts/tests/e2e-live.test.cjs, scripts/tests/a11y-audit.test.cjs, scripts/tests/triage.test.cjs, scripts/tests/crashlog.test.cjs]
+watches: [scripts/e2e-live.cjs, scripts/a11y-audit.cjs, scripts/lib/a11y-rules.cjs, scripts/triage.mjs, electron/app/crashlog.cjs, scripts/smoke-ui.cjs, src/components/ResizeHandle.tsx]
+enforcedBy: [scripts/tests/e2e-live.test.cjs, scripts/tests/a11y-audit.test.cjs, scripts/tests/triage.test.cjs, scripts/tests/crashlog.test.cjs, scripts/tests/a11y-smoke.test.cjs]
 triggers: ["smoke", "duman testi", "arayüz çökmesi", "ui testi", "qa otomasyonu", "konsol hatası", "açılış süresi", "ErrorBoundary"]
 type: aksiyon
 ---
@@ -87,10 +87,11 @@ CSV (gerçek fareyle hücre seçme/kopyalama, süzme, dosyaya aktarma: görünen
 - **Okur:** [[BRAIN]] · [[qa-agile]] · [[autopilot]] · [[monitoring]] · [[testing]] · [[security-kvkk]]
 - **Yazar:** [[qa-agile]] · [[SMOKE]] · [[DECISIONS]] · [[AGENT]] · [[CHANGELOG]]
 - **Ayrıntı notları:** [[qa-e2e-senaryolari]]
-- **Denetleyen testler:** `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs`
-- **İzlediği kod:** `scripts/e2e-live.cjs`, `scripts/a11y-audit.cjs`, `scripts/lib/a11y-rules.cjs`, `scripts/triage.mjs`, `electron/app/crashlog.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Komşu aksiyonlar:** [[autopilot]] (test ×1) · [[monitoring]] (test ×1)
+- **Denetleyen testler:** `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs`, `a11y-smoke.test.cjs`
+- **İzlediği kod:** `scripts/e2e-live.cjs`, `scripts/a11y-audit.cjs`, `scripts/lib/a11y-rules.cjs`, `scripts/triage.mjs`, `electron/app/crashlog.cjs`, `scripts/smoke-ui.cjs`, `src/components/ResizeHandle.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Komşu aksiyonlar:** [[autopilot]] (test ×1) · [[monitoring]] (test ×1) · [[ui-design]] (kod ×1)
 - **Açık işler:** [[20261227-082701-is-yuku-7-dilim-89-f82b|27.12.2026 · is-yuku-7-dilim-89]]: ajan penceresinin (ayrı BrowserWindow) arayüzü elle/DOM ile gezilmedi; model komutu bozar…
+- **Son devir notları:** [[20261230-092611-a11y-denetim-bb58|30.12.2026 · a11y-denetim]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Otomatik arayüz duman testi (smoke ui)|06.12.2026 — Otomatik arayüz duman testi (smoke:ui)]]
 - **Son sürümler (tahmini):** [[v1.19.2]]
 - **Harita:** [[MAP]]
@@ -104,3 +105,9 @@ CSV (gerçek fareyle hücre seçme/kopyalama, süzme, dosyaya aktarma: görünen
 `e2e-live.cjs`: `realClick` fare hareketinden sonra 150 ms bekler (hover ile açılan eylem düğmeleri) ve `click` öğeyi tıklamadan önce `scrollIntoView` ile görünür alana getirir. **Kök neden (27.12.2026):** "Dal karşılaştır" bölümündeki 10 denetim, Git paneli listesi kaydırılmış olduğu için düğme kırpılmışken tıklandığından (nokta GitHub hesap kartına düşüyordu) başarısızdı; ürün hatası değil, test eksiğiydi (#798 öncesinde de vardı). Tam e2e 317/317, `E2E_ONLY=git` 59/59.
 
 **Gerçek modelle ajan e2e (27.12.2026):** `E2E_ONLY=agentreal node scripts/e2e-live.cjs` gerçek Electron'da ana süreçteki ajan döngüsünü (`ai:run`, gerçek onay IPC'si) yerel `qwen2.5-coder:7b` ile sınar (Ollama ve model yoksa atlanır; `E2E_MODEL` ile değişir; varsayılan paketin parçası DEĞİL, çünkü model çıktısı deterministik değil ve yavaş). Sözleşme denetlenir, model kalitesi değil: komut onay ister, dosya etkisi kontrol noktasında listelenir ve geri alma depoyu komut öncesi temiz duruma döndürür, reddedilen komut dosyayı değiştirmez, `debug_inspect` onay ister ve depoyu değiştirmez. Ajan kipi çalışma klasörü ister: harness klasörü `openRecentFolder` ile açar (açılmazsa model araçsız düz sohbet eder). Komut istemde birebir verilir; model iki denemede de yapamazsa komut denetimleri atlanır (bilgi satırı). Ajan **penceresinin** (ayrı BrowserWindow) DOM'u bu bölümde gezilmez.
+
+## Erişilebilirlik denetimi (axe-core, 30.12.2026)
+`npm run smoke:a11y` (`smoke-ui.cjs --a11y`): derlenmiş arayüzün karşılama ekranında axe-core ile WCAG 2.x A/AA (`wcag2a/2aa/21a/21aa`) kuralları koşar; sonuç `smoke-ui-out/result.json` içinde `a11y` (kural, etki, öğe sayısı, örnek seçici/HTML). `--a11y-strict` (CI `cizim` işi): kritik/ciddi **yeni** ihlal hatadır. Yeni bağımlılık `axe-core@4.14.1` (yalnız `devDependencies`, MPL-2.0, pakete girmez; neden: kontrast/ARIA kurallarını elle yazmak çok eksik kalırdı); ağ yok, veri toplanmaz.
+- İlk koşu 3 ihlal buldu, 2'si düzeltildi: `ResizeHandle` (odaklanabilir `separator` → `aria-valuenow/min/max`, kapsayıcıdaki pay %) ve `FileTree` (öğesiz iken `role="tree"` geçersizdi, boşken kaldırıldı).
+- **Bilinen istisna:** `label-content-name-mismatch` (komut paleti düğmesi, durum çubuğu Sorunlar düğmesi): görünür metin bitişik düğümlerle birleşiyor, axe adı eşleştiremiyor; adlar zaten anlamlı. Iki denemede (etikete metin eklemek) çözülmedi, geri alındı; `KNOWN` listesinde gerekçeli.
+- Kapsam yalnız karşılama ekranı; editör/terminal/ayarlar durumları sonraki iş (açık).

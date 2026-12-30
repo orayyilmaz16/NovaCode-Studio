@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **355** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **24**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **356** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **24**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -217,7 +217,7 @@
 			"x": 1016,
 			"y": -64,
 			"width": 488,
-			"height": 3200,
+			"height": 3224,
 			"color": "6"
 		},
 		{
@@ -343,11 +343,11 @@
 		{
 			"id": "t-qa-automation",
 			"type": "text",
-			"text": "## qa-automation (4 test)\n\n[[qa-automation]]\n\n`e2e-live` · `a11y-audit` · `triage` · `crashlog`",
+			"text": "## qa-automation (5 test)\n\n[[qa-automation]]\n\n`e2e-live` · `a11y-audit` · `triage` · `crashlog` · `a11y-smoke`",
 			"x": 1040,
 			"y": 2352,
 			"width": 440,
-			"height": 148,
+			"height": 172,
 			"color": "6"
 		},
 		{
@@ -355,7 +355,7 @@
 			"type": "text",
 			"text": "## release (2 test)\n\n[[release]]\n\n`release` · `release-beta`",
 			"x": 1040,
-			"y": 2540,
+			"y": 2564,
 			"width": 440,
 			"height": 148,
 			"color": "6"
@@ -365,7 +365,7 @@
 			"type": "text",
 			"text": "## remote-ssh (8 test)\n\n[[remote-ssh]]\n\n`ssh-search` · `ssh` · `ssh-sftp` · `ssh-tunnel` · `ssh-transfer` · `ssh-reconnect` · +2",
 			"x": 1040,
-			"y": 2728,
+			"y": 2752,
 			"width": 440,
 			"height": 172,
 			"color": "6"
@@ -375,7 +375,7 @@
 			"type": "text",
 			"text": "## search-palette (19 test)\n\n[[search-palette]]\n\n`struct-search` · `semindex` · `recipes` · `symbol-refs` · `ai-palette` · `symbol-search` · +13",
 			"x": 1040,
-			"y": 2940,
+			"y": 2964,
 			"width": 440,
 			"height": 172,
 			"color": "6"
