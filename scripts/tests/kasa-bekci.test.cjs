@@ -68,6 +68,12 @@ const root = path.join(__dirname, '..', '..');
   spawnSync(process.execPath, [path.join(root, 'scripts/kasa-bekci.mjs'), '--json'], { cwd: root, encoding: 'utf8', timeout: 120000 });
   ok(spawnSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' }).stdout === before, 'bekçi hiçbir dosyayı değiştirmez');
 
+  // ---- haftanın özeti (bilgi)
+  const wk = B.weekFromGit('A\tdocs/brain/actions/yeni.md\nM\tdocs/brain/actions/eski.md\nA\trelease-notes/v1.0.0.md\nA\tdocs/brain/LOG.md\nR100\tx.md\tdocs/a.md', '+## 30.12.2026 — Yeni karar\n+gövde\n-## 01.01.2020 — eski\n+## başlık tarihsiz');
+  ok(wk.added.length === 1 && wk.added[0] === 'docs/brain/actions/yeni.md' && wk.changed === 2 && wk.decisions.length === 1 && wk.decisions[0].startsWith('30.12.2026'), 'haftanın özeti: yeni/değişen not, yeni karar başlıkları (üretilen belgeler ve sürüm notları sayılmaz)');
+  const withWeek = B.toMarkdown({ ...empty, week: wk }, now);
+  ok(/Haftanın özeti/.test(withWeek) && /yeni karar: 1/.test(withWeek) && /kasa-bekci:sayi=0/.test(withWeek), 'rapor: özet bölümü var ve bakılacak iş sayısını değiştirmez');
+
   // ---- iş akışı
   const wf = fs.readFileSync(path.join(root, '.github/workflows/kasa-bekci.yml'), 'utf8');
   ok(/cron:\s*"\d+ \d+ \* \* 1"/.test(wf) && /workflow_dispatch/.test(wf), 'iş akışı: haftalık ve elle tetiklenir');

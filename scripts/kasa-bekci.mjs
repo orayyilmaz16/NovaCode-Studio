@@ -4,10 +4,11 @@
 // uygulama onayla). CI: `.github/workflows/kasa-bekci.yml` raporu tek bir issue olarak açar/günceller, sorun kalmayınca kapatır.
 //   node scripts/kasa-bekci.mjs [--out rapor.md] [--json]   çıkış her zaman 0 (bekçi uyarır, CI'ı kırmaz)
 // Gizlilik/KVKK: yalnız yerel dosya ve git geçmişi okunur; rapora gizli değer yazılmaz (doc-secrets yalnız ön ek verir).
+import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { DECISIONS_DIR, DECISIONS_FILE, HEALTH, health, splitDecisions } from "./vault.mjs";
+import { DECISIONS_DIR, DECISIONS_FILE, HEALTH, health, healthScore, splitDecisions } from "./vault.mjs";
 import { scanDocs } from "./doc-secrets.mjs";
 import { scan as egressScan } from "./egress-scan.mjs";
 import { scan as openScan, OPEN_STALE_DAYS } from "./open-items.mjs";
@@ -65,10 +66,29 @@ function flakyHistory(root) {
   try { return flakyStats(JSON.parse(readFileSync(join(root, "node_modules", ".cache", "nova-test-flaky.json"), "utf8"))); } catch { return []; }
 }
 
+/** Haftanın özeti (bilgi, bakılacak iş sayısına GİRMEZ): son 7 günde eklenen/değişen not ve yeni karar başlıkları. git yoksa null. Saf parça: weekFromGit. */
+export function weekFromGit(nameStatus, decisionsDiff) {
+  const added = [], changed = new Set();
+  for (const l of String(nameStatus).split(/\r?\n/)) {
+    const m = /^([AMR]\d*)\t(?:.*\t)?(.+\.md)$/.exec(l.trim());
+    if (!m || /^(release-notes|durum\.d|changelog\.d|docs\/brain\/(LOG|STATE|KOD-HARITASI|MAP|PANO|AUDIT))/.test(m[2])) continue;
+    if (m[1][0] === "A") added.push(m[2]); else changed.add(m[2]);
+  }
+  const decisions = String(decisionsDiff).split(/\r?\n/).filter((l) => /^\+## \d\d\.\d\d\.\d{4}/.test(l)).map((l) => l.slice(4).trim());
+  return { added: [...new Set(added)], changed: changed.size, decisions };
+}
+function weekSummary(root, now) {
+  try {
+    const since = new Date(now.getTime() - 7 * 864e5).toISOString().slice(0, 10);
+    const git = (a) => execFileSync("git", ["-C", root, ...a], { encoding: "utf8", maxBuffer: 1 << 26 });
+    return weekFromGit(git(["log", `--since=${since}`, "--name-status", "--pretty=format:", "--", "*.md"]), git(["log", `--since=${since}`, "-p", "--pretty=format:", "--", "docs/brain/DECISIONS.md"]));
+  } catch { return null; }
+}
+
 /** Rapor verisi (saf; `h` = vault.health sonucu). */
 export function collect({ root = ROOT, now = new Date(), h = health(root, undefined, now) } = {}) {
   const plans = h.split.map((r) => splitPlan(readFileSync(join(root, r.f), "utf8"), r.f.replace(/^.*\//, "").replace(/\.md$/, "")));
-  return { h, plans, aged: agedDecisions(allDecisions(root), now), secrets: scanDocs(root), egress: egressScan(root), open: openScan(root, now), flaky: flakyHistory(root) };
+  return { h, plans, aged: agedDecisions(allDecisions(root), now), secrets: scanDocs(root), egress: egressScan(root), open: openScan(root, now), flaky: flakyHistory(root), week: weekSummary(root, now) };
 }
 
 export function actionable(d) {
@@ -77,6 +97,7 @@ export function actionable(d) {
 
 const cap = (a, n = BEKCI.listMax) => (a.length > n ? [...a.slice(0, n), null] : a);
 const more = (a, n = BEKCI.listMax) => (a.length > n ? [`- … ve ${a.length - n} tane daha`] : []);
+const scoreOf = (h) => { try { return healthScore(h).score; } catch { return "—"; } };
 export function toMarkdown(d, now = new Date()) {
   const { h } = d, L = [];
   L.push(`# Kasa bekçisi haftalık raporu (${trDate(now)})`, "", `Bekçi **hiçbir dosyayı değiştirmez**; aşağıdakiler bakılacak işler. Sorun kalmayınca bu issue kendiliğinden kapanır.`, "");
@@ -97,6 +118,7 @@ export function toMarkdown(d, now = new Date()) {
   ], "_Kapanabilir ya da bayat açık iş yok._");
   sec("Kararsız testler (yerel koşu geçmişi, ≥ 2 kez; bilgi, sayıya girmez)", (d.flaky || []).slice(0, BEKCI.listMax).map((x) => `- \`${x.test}\`: ${x.count} koşuda ilk denemede düştü`), "_Tekrarlayan kararsız test yok (geçmiş yalnız bu makinede tutulur)._");
   sec("Kural → test bağı (enforcedBy)", (h.enforce.uncovered || []).map((a) => `- Testi olmayan aksiyon: \`${a}\``), "_Tüm aksiyonlar testle bağlı._");
+  if (d.week) sec("Haftanın özeti (bilgi, sayıya girmez)", [`- Yeni not: ${d.week.added.length} · değişen not: ${d.week.changed} · yeni karar: ${d.week.decisions.length} · sağlık skoru: ${scoreOf(h)}/100`, ...d.week.decisions.slice(0, 5).map((x) => `  - ${x}`)], "");
   L.push(`<!-- kasa-bekci:sayi=${actionable(d)} -->`);
   return L.join("\n");
 }
