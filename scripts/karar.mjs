@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Karar günlüğünde ara (DECISIONS.md + decisions/ arşivi) ve bir dosya yolunu etkileyen kararları/aksiyonları göster. Yalnız okur, ağa gitmez.
 //   npm run karar -- "egress"            metin araması (başlık + gövde, büyük/küçük harf yok sayılır)
+//   npm run karar -- --ekle "Başlık" "Karar: … Neden: … Sonuç: … Geri dönüş: …"   günlüğün en üstüne bugünün tarihiyle yeni kayıt ekler (şablon: sablon-karar)
 //   npm run karar -- --yol electron/ai/ai.cjs   o dosyayı anan kararlar + onu izleyen aksiyonlar (`watches`)
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -32,6 +33,18 @@ export function byPath(entries, p) {
   const keys = [norm, ...parts.slice(0, -1).map((_, i) => parts.slice(0, i + 1).join("/") + "/").filter((k) => k.split("/").length > 2)];
   return entries.filter((e) => keys.some((k) => (e.title + "\n" + e.body).includes(k)));
 }
+/** Saf: günlüğe en üste (ilk `## ` girdisinin önüne) tarihli yeni kayıt ekler. Başlık boşsa ya da gövde yoksa hata fırlatır. */
+export function insertEntry(text, title, body, date) {
+  const t0 = String(title ?? "").trim(), b0 = String(body ?? "").trim();
+  if (!t0 || !b0) throw new Error("başlık ve gövde gerekli");
+  if (/^## /m.test(b0)) throw new Error("gövde `## ` ile başlayan satır içeremez");
+  const nl = String(text).includes("\r\n") ? "\r\n" : "\n";
+  const src = String(text).replace(/\r\n/g, "\n");
+  const at = src.search(/^## /m);
+  const entry = `## ${date} — ${t0}\n${b0}\n\n`;
+  return (at < 0 ? src.replace(/\n*$/, "\n\n") + entry : src.slice(0, at) + entry + src.slice(at)).replace(/\n/g, nl);
+}
+const today = (d = new Date()) => `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.${d.getFullYear()}`;
 export function loadEntries(root = ROOT) {
   const files = [join(root, "docs/brain/DECISIONS.md")];
   const dir = join(root, "docs/brain/decisions");
@@ -56,7 +69,10 @@ const show = (list) => list.map((e) => `- ${e.title}  (${e.source})`).join("\n")
 if (process.argv[1] && /karar\.mjs$/.test(process.argv[1].replace(/\\/g, "/"))) {
   const a = process.argv.slice(2);
   const entries = loadEntries();
-  if (a[0] === "--yol" && a[1]) {
+  if (a[0] === "--ekle") {
+    const file = join(ROOT, "docs/brain/DECISIONS.md");
+    try { writeFileSync(file, insertEntry(readFileSync(file, "utf8"), a[1], a.slice(2).join(" "), today())); console.log("Karar eklendi (en üstte). Sonra: npm run brain"); } catch (e) { console.error("Eklenemedi: " + e.message); process.exitCode = 1; }
+  } else if (a[0] === "--yol" && a[1]) {
     console.log(`Aksiyonlar (watches): ${watchers(ROOT, a[1]).join(", ") || "—"}\n\nKararlar:\n${show(byPath(entries, a[1]))}`);
   } else if (a.length) console.log(show(search(entries, a.join(" "))));
   else console.log("Kullanım: npm run karar -- \"metin\"   |   npm run karar -- --yol <dosya>");
