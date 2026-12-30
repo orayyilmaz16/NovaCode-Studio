@@ -85,13 +85,15 @@ jobs:
       # Tedarik zinciri: kayıt imzaları ve (varsa) provenans doğrulanır; kırılırsa paket kayıttan değişmiş ya da imzasız demektir.
       - name: Paket kayıt imzaları (npm audit signatures)
         run: |
-          # Kayıt sunucusu arada geçersiz JSON döndürebiliyor (FETCH_ERROR, 29.12.2026): ağ hatasında 3 kez dene.
-          # Gerçek imza sorunu ("invalid signature" / "missing") her denemede aynı çıkar ve kapıyı yine kırar.
+          # Kayıt erişim hatası (FETCH_ERROR: sunucu JSON yerine "OK" döndürüyor, 29-30.12.2026 electron-publish) imza sorunu DEĞİLDİR:
+          # 3 denemeden sonra uyarıya düşer. Gerçek imza sorunu ("invalid"/"missing" imza) FETCH_ERROR içermez ve kapıyı kırar.
           for i in 1 2 3; do
-            npm audit signatures && exit 0
-            [ "$i" = 3 ] || { echo "::warning::npm audit signatures başarısız (deneme $i/3), yeniden deneniyor"; sleep 10; }
+            npm audit signatures > "$RUNNER_TEMP/sig.log" 2>&1 && { cat "$RUNNER_TEMP/sig.log"; exit 0; }
+            cat "$RUNNER_TEMP/sig.log"
+            grep -q "FETCH_ERROR" "$RUNNER_TEMP/sig.log" || exit 1
+            [ "$i" = 3 ] || sleep 10
           done
-          exit 1
+          echo "::warning title=npm audit signatures atlandı::Kayıt sunucusu doğrulama verisi vermedi (FETCH_ERROR, 3 deneme); imza doğrulanamadı, imza SORUNU bulunmadı."
       - name: Tip kontrolü
         run: npx tsc --noEmit
 

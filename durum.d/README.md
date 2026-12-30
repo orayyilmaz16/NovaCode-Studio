@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261230-054741-audit-signatures-fetch-error-e297|30.12.2026 · audit-signatures-fetch-error]] → [[ci-cd]]
 - [[20261230-053646-minimatch-tar-audit-581e|30.12.2026 · minimatch-tar-audit]] → [[ci-cd]]
 - [[20261230-053034-ci-yol-c1-veri-b431|30.12.2026 · ci-yol-c1-veri]] → [[ci-cd]]
 - [[20261229-193034-ci-yol-d1-33a5|29.12.2026 · ci-yol-d1]] → [[ci-cd]]
@@ -41,7 +42,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261229-132604-ci-hizlandirma-dengeleme-5a9a|29.12.2026 · ci-hizlandirma-dengeleme]] → [[ci-cd]]
 - [[20261229-130834-ci-hizlandirma-sonuc-bca3|29.12.2026 · ci-hizlandirma-sonuc]] → [[ci-cd]]
 - [[20261229-130325-ci-hizlandirma-3b-94ec|29.12.2026 · ci-hizlandirma-3b]] → [[ci-cd]]
-- [[20261229-125529-ci-hizlandirma-3a-c092|29.12.2026 · ci-hizlandirma-3a]] → [[ci-cd]]
 - [[20261229-124458-ci-hizlandirma-1-e6b5|29.12.2026 · ci-hizlandirma-1]] → [[ci-cd]]
 - [[20261229-101213-editor-paketi-kucuk-c252|29.12.2026 · editor-paketi-kucuk]] → [[performance]]
 - [[20261229-095327-bellek-sizinti-denetimi-de48|29.12.2026 · bellek-sizinti-denetimi]] → [[performance]]
