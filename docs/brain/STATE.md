@@ -91,7 +91,7 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | Servisler | 270 | 21107 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 370 |
 | i18n | 50 | 12821 | `uiTextAi.ts` 1181, `uiTextTheme.ts` 1150, `uiText.ts` 1074 |
 | Betikler | 87 | 14059 | `e2e-live.cjs` 2615, `vault.mjs` 1382, `health-monitor.mjs` 679 |
-| Testler | 367 | 31135 | `github.test.cjs` 502, `vault.test.cjs` 498, `update.test.cjs` 486 |
+| Testler | 368 | 31179 | `github.test.cjs` 502, `vault.test.cjs` 498, `update.test.cjs` 486 |
 | Sunucu | 2 | 587 | `sync-server.mjs` 451, `analytics-server.mjs` 136 |
 
 ## IPC kanalları
