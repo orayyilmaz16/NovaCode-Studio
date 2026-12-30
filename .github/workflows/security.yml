@@ -6,7 +6,7 @@ on:
   push:
     branches: ["main"]
   schedule:
-    - cron: "0 5 * * 1" # Her pazartesi 05:00 UTC
+    - cron: "11 5 * * 1" # Her pazartesi 05:00 UTC
   workflow_dispatch: # runtime-watch.yml yeni Electron PR'ında taramayı tetikler
 
 permissions:
@@ -16,6 +16,7 @@ jobs:
   codeql:
     name: CodeQL
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
       security-events: write # CodeQL sonuçlarını Code scanning'e yükler
@@ -32,6 +33,7 @@ jobs:
   secrets:
     name: Gizli anahtar taraması (gitleaks)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -45,6 +47,7 @@ jobs:
     name: Bağımlılık incelemesi
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -57,6 +60,7 @@ jobs:
     name: Sürekli denetim raporu
     if: github.event_name == 'schedule' || github.event_name == 'push'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -76,6 +80,7 @@ jobs:
     name: Haftalık npm audit
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -124,6 +129,7 @@ jobs:
     # Kural kayıtları indirilir; kodunuz ve sonuçlar Semgrep'e gönderilmez (--metrics=off). Temiz taban oluştu (16.12.2026, 0 bulgu): ERROR düzeyi bulgu koşuyu kırar.
     # PR'da da koşar (16.12.2026): bulgu `main`'e girmeden önce görünür; belirteç yazma izni istemez (Dependabot PR'ında da çalışır).
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
