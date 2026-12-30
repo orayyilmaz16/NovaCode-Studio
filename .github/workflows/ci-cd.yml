@@ -561,6 +561,10 @@ jobs:
     if: always() && needs.quality.result == 'success' && needs.build-desktop.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Dağıtım ortamı (B4): kararlı sürüm `production`, ön sürüm (etikette `-`) `beta`. Şimdilik koruma kuralı YOK (onaycı/bekleme yok), yalnız dağıtım kaydı ve
+    # ileride kod imzalama anahtarını yalnız bu ortama koymak için bağ. Koruma eklenirse sürüm hattı onay bekler: docs/brain/details/ci-cd-yol-haritasi.md B4
+    environment:
+      name: ${{ contains(inputs.release_tag || needs.version.outputs.version || '', '-') && 'beta' || 'production' }}
     permissions:
       contents: write
       id-token: write # sağlayıcı (provenans) imzası için kısa ömürlü OIDC belirteci; yalnız bu işte
