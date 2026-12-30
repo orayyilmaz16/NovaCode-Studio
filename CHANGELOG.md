@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.13 - 30.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Sekmeyi klavyeyle kapat:** Odaktaki editör sekmesi artık Delete tuşuyla kapanıyor (sabitlenmiş sekmeler hariç). Erişilebilirlik denetimi editör, komut paleti ve ayarlar ekranlarını da kapsıyor.
+
+### English
+#### Improvements
+- **Close tabs from the keyboard:** The focused editor tab now closes with the Delete key (pinned tabs excepted). The accessibility check now also covers the editor, command palette and settings screens.
+
 ## 1.44.12 - 30.12.2026
 <!-- level: patch -->
 ### Türkçe
