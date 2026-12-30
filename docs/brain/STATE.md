@@ -759,7 +759,7 @@
 | `scripts/kasa-bekci.mjs` | 113 |
 | `scripts/live-check.cjs` | 159 |
 | `scripts/make-icons.cjs` | 29 |
-| `scripts/memory-soak.mjs` | 121 |
+| `scripts/memory-soak.mjs` | 124 |
 | `scripts/merge-weights.mjs` | 37 |
 | `scripts/not-dogrula.mjs` | 30 |
 | `scripts/nova-ext.mjs` | 90 |

@@ -83,7 +83,7 @@ async function main() {
     await S("Page.navigate", { url: `http://127.0.0.1:${s.port}/index.html` });
     await sleep(4000);
     const press = async (k, modifiers = 0) => {
-      const code = k.length === 1 ? `Key${k.toUpperCase()}` : k, vk = k.length === 1 ? k.toUpperCase().charCodeAt(0) : ({ Escape: 27, ArrowDown: 40 }[k] || 0);
+      const code = k === "`" ? "Backquote" : k.length === 1 ? `Key${k.toUpperCase()}` : k, vk = k === "`" ? 192 : k.length === 1 ? k.toUpperCase().charCodeAt(0) : ({ Escape: 27, ArrowDown: 40 }[k] || 0);
       await S("Input.dispatchKeyEvent", { type: "rawKeyDown", key: k, code, windowsVirtualKeyCode: vk, modifiers });
       await S("Input.dispatchKeyEvent", { type: "keyUp", key: k, code, windowsVirtualKeyCode: vk, modifiers });
     };
@@ -96,6 +96,9 @@ async function main() {
     const series = []; let warm = null;
     for (let c = 1; c <= CYCLES; c++) {
       await press("b", 2); await sleep(80); await press("b", 2); await sleep(80);
+      // Terminal paneli (Ctrl+`) ve AI paneli (Ctrl+Shift+L) aç/kapa döngüsü (C3): panel bileşenlerinin dinleyici/DOM sızıntısı
+      await press("`", 2); await sleep(150); await press("`", 2); await sleep(150);
+      await press("l", 2 | 8); await sleep(150); await press("l", 2 | 8); await sleep(150);
       await press("p", 2 | 8); await sleep(200); for (let i = 0; i < 3; i++) { await press("ArrowDown"); await sleep(30); } await press("Escape"); await sleep(120);
       await S("Emulation.setDeviceMetricsOverride", { width: c % 2 ? 1100 : 1280, height: 800, deviceScaleFactor: 1, mobile: false }); await sleep(100);
       if (c === WARM || c === CYCLES || c % 10 === 0) { const m = await measure(); series.push({ cycle: c, ...m }); if (c === WARM) warm = m; }
