@@ -194,6 +194,9 @@ jobs:
     name: Renderer çizim sayımı (kapı)
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write # yalnız PR'a çizim farkı yorumu için (C5)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -224,7 +227,21 @@ jobs:
 
       - if: steps.chg.outputs.run == 'true'
         name: Renderer çizim sayımı (tavan scripts/render-baseline.json)
-        run: node scripts/render-bench.mjs --check --summary
+        run: node scripts/render-bench.mjs --check --summary --comment-out render-comment.md
+
+      # C5: çizim sayılarının tabana göre farkı PR'a TEK yorum olarak yazılır/güncellenir (kapı kırılsa da). Yalnız aynı depodaki PR'larda (fork'ta yazma izni yok).
+      - if: always() && steps.chg.outputs.run == 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        name: Çizim farkını PR'a yorumla
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          [ -s render-comment.md ] || exit 0
+          id=$(gh api "repos/$REPO/issues/$PR/comments" --paginate --jq '[.[]|select(.body|startswith("<!-- nova-render-bench -->"))][0].id // empty')
+          if [ -n "$id" ]; then gh api -X PATCH "repos/$REPO/issues/comments/$id" -F body=@render-comment.md >/dev/null
+          else gh api -X POST "repos/$REPO/issues/$PR/comments" -F body=@render-comment.md >/dev/null; fi
 
       # Arayüz duman testi (C2): derlenmiş arayüz gizli Electron'da açılır; çökme, konsol hatası, ErrorBoundary, boş arayüz, yatay taşma (scripts/smoke-ui.cjs).
       # Gece qa-sweep tam matrisi (8 dil x 3 boyut) koşar; PR'da tek açılış (~10 sn). Linux'ta sanal ekran gerekir.
