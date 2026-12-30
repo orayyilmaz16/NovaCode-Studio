@@ -61,6 +61,7 @@
 | `ipc:girdi` | `node scripts/ipc-input-report.mjs` |
 | `boot:check` | `node scripts/boot-check.cjs` |
 | `smoke:ui` | `electron scripts/smoke-ui.cjs` |
+| `smoke:a11y` | `electron scripts/smoke-ui.cjs --a11y` |
 | `harden:check` | `node scripts/tests/electron-hardening.test.cjs` |
 | `audit` | `node scripts/audit-scan.mjs` |
 | `ssh:live` | `node scripts/ssh-live.cjs` |
@@ -350,7 +351,7 @@
 | `src/components/RemoteReconnect.tsx` | 208 |
 | `src/components/RenamePreview.tsx` | 133 |
 | `src/components/ResizableBody.tsx` | 139 |
-| `src/components/ResizeHandle.tsx` | 108 |
+| `src/components/ResizeHandle.tsx` | 131 |
 | `src/components/SaveAsTemplate.tsx` | 76 |
 | `src/components/SearchPanel.tsx` | 749 |
 | `src/components/SemIndexPanel.tsx` | 42 |
@@ -785,7 +786,7 @@
 | `scripts/runtime-watch.mjs` | 55 |
 | `scripts/setup-signing.mjs` | 51 |
 | `scripts/size-report.mjs` | 39 |
-| `scripts/smoke-ui.cjs` | 132 |
+| `scripts/smoke-ui.cjs` | 151 |
 | `scripts/sprint-cadence.mjs` | 101 |
 | `scripts/ssh-live.cjs` | 97 |
 | `scripts/ssh-testserver.cjs` | 43 |
@@ -806,6 +807,7 @@
 |---|---|
 | `scripts/tests/_app-src.cjs` | 9 |
 | `scripts/tests/a11y-audit.test.cjs` | 88 |
+| `scripts/tests/a11y-smoke.test.cjs` | 18 |
 | `scripts/tests/accept-review.test.cjs` | 30 |
 | `scripts/tests/agent-board.test.cjs` | 81 |
 | `scripts/tests/agent-container-kill.test.cjs` | 32 |
