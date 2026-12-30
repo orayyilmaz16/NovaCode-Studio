@@ -9,9 +9,10 @@ on:
   push:
     branches: ["main"]
     paths: ["package.json"]
-  # GITHUB_TOKEN ile birleşirse push olayı üretilmez: yedek olarak sık yoklama
+  # Yedek yoklama saatlik (30.12.2026: 10 dk'dan indi, günde ~120 boş koşu azaldı). Asıl tetikleyiciler yukarıdaki push (RELEASE_TOKEN ile birleşen sürüm PR'ı)
+  # ve aşağıdaki workflow_run (auto-release bitince); ikisi de kaçarsa en geç 1 saatte etiket atılır.
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "7 * * * *"
   workflow_run:
     workflows: ["Otomatik sürüm hazırlığı"]
     types: [completed]
