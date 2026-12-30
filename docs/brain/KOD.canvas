@@ -123,7 +123,7 @@
 		{
 			"id": "alan-electron-terminal",
 			"type": "text",
-			"text": "## `electron/terminal` (1)\n\n[[terminal]]",
+			"text": "## `electron/terminal` (2)\n\n[[performance]] · [[terminal]]",
 			"x": 1280,
 			"y": 656,
 			"width": 400,

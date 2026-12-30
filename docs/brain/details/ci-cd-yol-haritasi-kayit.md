@@ -42,3 +42,9 @@ purpose: CI/CD yol haritası madde madde ilerleme kaydı (29-30.12.2026): ne yap
 - **Kardeş notlar:** [[ci-cd-gecmis]] · [[ci-cd-guvenlik-kapilari-pr-da-hata-bildirimi-a]] · [[ci-cd-kurucu-adimlari]] · [[ci-cd-otonom-akis-ozeti-25-11-2026]] · [[ci-cd-pr-ozeti-16-12-2026-anahtarsiz]] · [[ci-cd-yol-haritasi]] · [[ci-hizlandirma-29-12]] · [[kod-imzalama-arastirma]] · [[surum-geri-alma]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Ek iyileştirmeler: kararlar (30.12.2026)
+- **Test süresi:** `vault` ve `git-conflicts` **tek başına** ölçüldü (başka koşu yokken): vault 27 sn, git-conflicts 16,5 sn; tam `npm test` içinde paralel çekişmeyle 40 sn'ye çıkıyor. Bölmenin kazancı küçük (en uzun parça ≈ 15 sn), riski var → **bölünmedi**. `json-index` tek başına 6 sn, `fuzz-parsers` 2 sn. Ölçüm kuralı: bir testi başka koşu sürerken ölçme.
+- **Ölü kod taraması:** `find_dead_code` 3019 "kullanılmayan" sembol bildirdi, örnekler (`openExternalSafe`, `createWindow`, `dropStaleBlockmap`, `callIfFn`) kodda kullanılıyor: araç CJS/Electron kapanışlarını ve `module.exports` kullanımını görmüyor, **güvenilmez**. Hiçbir şey silinmedi. Gerçek ölü kod için TS tarafında `knip` ayrı iş (yapılandırma gerekir).
+- **SBOM + yapı kanıtı:** zaten hatta (`release-desktop`): v1.44.9'da `sbom.cdx.json` yayında ve imzalı kanıtı (attestation) kayıtlı; ek iş yok.
+- **Commit imzalama (E7):** `setup-signing.mjs` kuruldu ama **geçici olarak kapatıldı**: GitHub anahtarı tanımadığı için imzalı commit'ler `unknown_key` oluyor ve ruleset'teki `require_extra_approval_for_unattributed_changes` PR'ı BLOKE ediyor (#924). Anahtar GitHub'a eklenince `node scripts/setup-signing.mjs --apply` ile yeniden açılır.
