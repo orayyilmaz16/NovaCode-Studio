@@ -2,11 +2,6 @@
  "date": "30.12.2026",
  "items": [
   {
-   "k": "SEC-SRV-PATH|scripts/memory-soak-desktop.cjs",
-   "n": 1,
-   "sev": "yüksek"
-  },
-  {
    "k": "PERF-DYN-RE|src/components/Markdown.tsx",
    "n": 1,
    "sev": "düşük"

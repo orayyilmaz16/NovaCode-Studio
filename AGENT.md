@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 30.12.2026: memory-soak-desktop statik sunucusu istek yolundan dosya yolu kurmak yerine on-indeks tablosundan sunuyor (SEC-SRV-PATH yuksek 1 -> 0). Etiket v1.36.0-beta.1 (yayinsiz, yetim) silindi; yedek nesne d97465e4 (geri: git tag -a v1.36.0-beta.1 d97465e4). <!-- alan: performance -->
 - 30.12.2026: macOS gece testi (ext-sandbox-host) kirigi: FSEvents bos 'extensions' olayi, darwin'de atlandi (yerelde denenemedi, kanit gece kosusu). CodeQL js/bad-code-sanitization (memory-soak-desktop) duzeltildi. <!-- alan: extensions -->
 - 30.12.2026: Renderer detached-DOM buyumesinin kok nedeni: gorunmez pencerede cerceve cizilmedigi icin CSS gecisleri bitmiyor, DocumentTimeline silinen terminal sekmesini tutuyordu (test artefakti). Pencere gorunur + setBackgroundThrottling(false) ile 4/4 temiz; uygulama kodu degismedi. Arac: heap-detached.cjs + memory-soak-desktop --snapshot. <!-- alan: performance -->
 - 30.12.2026: axe taramasi 4 duruma genisledi (karsilama/editor/palet/ayarlar); nested-interactive (sekme ve gezgin basligi) gerekceli istisna, gercek cozum sekme cubugu yeniden yapilandirmasi (acik). Sekme Delete ile kapanir. <!-- alan: qa-automation -->
@@ -164,5 +165,4 @@ Kurallar:
 - 30.12.2026: Masaustu bellek denemesi (memory-soak-desktop.cjs) PTY sizintisini buldu: kapanan her terminal ~11 MB (conout worker); releaseConout ile duzeltildi. Acik: renderer'da aralikli detached DOM buyumesi (~250 KB/terminal, 6 koşunun 3'unde); kok neden icin heap snapshot karsilastirmasi gerek, CI kapisi degil. <!-- alan: performance -->
 - 30.12.2026: Fuzz testi (json-index + csvExportText, 400+400 tohumlu girdi) eklendi. IPC raporundaki "yol doğrulayıcısı görünmüyor" 6 kanal elle okundu: hepsinde doğrulama yardımcı işlevde (wt.validNewDir/removable, dropUpload mutlak yol+onay diyaloğu, NAME_RE, isJsonPath), açık yok; ama rapor sezgisel olduğundan sayı 6 kalır (ipc-reviewed.json yalnız "işaretsiz" sayacını etkiler). Test süresi: json-index tek başına 6 sn, 59 sn paralel koşu çekişmesi.
 - 30.12.2026: E7: setup-signing.mjs ile yerel SSH imza anahtari kuruldu (repo-yerel). Acik (kurucu): gh auth refresh -s admin:ssh_signing_key + gh ssh-key add ... --type signing; sonra required_signatures'i PR dal commit'lerini olcerek yeniden ekle. <!-- alan: doc-sync -->
-- 30.12.2026: kasa-split.mjs ile 8 aksiyon notu bolundu (>=18 KB -> 10-16 KB), yol haritasi ilerleme kaydi ayri nota tasindi; acilis olcumu artifact adi inputs.release_tag ile duzeltildi. <!-- alan: obsidian -->
 <!-- durum:end -->

@@ -6,7 +6,7 @@ Son tarama: 30.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 ## Özet
 | Alan | Bulgu |
 |---|---|
-| Güvenlik | kritik 0 · yüksek 1 · orta 0 · düşük 1 |
+| Güvenlik | kritik 0 · yüksek 0 · orta 0 · düşük 1 |
 | Performans | kritik 0 · yüksek 0 · orta 0 · düşük 152 |
 | Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 34 |
 
@@ -19,7 +19,6 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Güvenlik
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| yüksek | SEC-SRV-PATH | `scripts/memory-soak-desktop.cjs:35` | Yerel sunucu istek yolundan dosya yolu kuruyor (path traversal / CodeQL js/path-injection); yolu önceden indekslenmiş tablodan sun |
 | düşük | SEC-HTTP | `electron/app/update-helper.cjs:50` | Şifresiz http:// adresi |
 
 ## Performans
