@@ -27,15 +27,28 @@ const ws = path.join(work, 'calisma'); fs.mkdirSync(ws, { recursive: true }); fs
 fs.writeFileSync(path.join(work, 'profile', 'recent-folders.json'), JSON.stringify([ws])); // karşılama sayfasındaki "son klasörler" listesi: terminal bir çalışma klasörü ister
 const cleanup = () => { try { fs.rmSync(work, { recursive: true, force: true }); } catch { /* geçici klasör */ } };
 
+/** Derleme klasöründeki dosyaların URL → mutlak yol tablosu (açılışta bir kez). İstek yolu ASLA dosya yoluna çevrilmez, tabloda aranır (path traversal yok). */
+function indexDir(dir, base = '') {
+  const out = new Map();
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (e.isDirectory()) { for (const [k, v] of indexDir(path.join(dir, e.name), base + '/' + e.name)) out.set(k, v); }
+    else if (e.isFile()) out.set(base + '/' + e.name, path.join(dir, e.name));
+  }
+  return out;
+}
+
 function serve(root) {
   const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.wasm': 'application/wasm' };
+  const files = indexDir(root);
   return new Promise((ok) => {
     const srv = http.createServer((req, res) => {
-      const rel = decodeURIComponent((req.url || '/').split('?')[0]).replace(/^\/+/, '') || 'index.html';
-      const f = path.resolve(root, rel);
-      if (!f.startsWith(path.resolve(root) + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end(); return; }
-      res.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' });
-      fs.createReadStream(f).pipe(res);
+      let p = (req.url || '/').split('?')[0];
+      try { p = decodeURIComponent(p); } catch { res.writeHead(400); res.end(); return; }
+      if (p.endsWith('/')) p += 'index.html';
+      const target = files.get(p);
+      if (!target) { res.writeHead(404); res.end(); return; }
+      res.writeHead(200, { 'content-type': types[path.extname(target)] || 'application/octet-stream' });
+      fs.createReadStream(target).pipe(res);
     }).listen(0, '127.0.0.1', () => ok({ srv, port: srv.address().port }));
   });
 }
