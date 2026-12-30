@@ -4,6 +4,7 @@ import { useConfirm } from './ConfirmDialog';
 import {
   Palette,
   ClipboardCopy,
+  Bug,
   Trash2,
   Type,
   Files,
@@ -26,6 +27,8 @@ import {
 } from 'lucide-react';
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextAi'; // AI ve ayar metinleri (gecikmeli yüklenen ek sözlük)
+import '../i18n/uiTextProduct'; // çökme raporu düğmesi metni
+import { requestReportCrash } from '../services/reportIssue';
 import '../i18n/uiTextComp'; // AI kod tamamlama ayar metinleri
 import '../i18n/uiTextTheme'; // renk teması, ek vurgu ve yazı tipi metinleri
 import '../i18n/uiTextMcp'; // MCP sunucu ayarları metinleri
@@ -509,6 +512,10 @@ const CrashLog: React.FC = () => {
     if (r.ok) setAna({ busy: false, text: r.text });
     else setAna({ busy: false, err: t(r.error === 'no-model' ? 'aiExplainNoModel' : r.error === 'empty' ? 'aiExplainEmpty' : 'aiExplainFailed') });
   };
+  const report = async () => {
+    const text = await api.text();
+    if (text) requestReportCrash(text); // onay penceresi özeti gösterir; kullanıcı onaylamadan hiçbir şey açılmaz
+  };
   const clear = async () => {
     if (!(await confirm(t('aboutCrashClearConfirm'), { danger: true }))) return;
     await api.clear();
@@ -529,6 +536,10 @@ const CrashLog: React.FC = () => {
           {t('aboutCrashCopy')}
         </button>
         <button onClick={() => void analyze()} disabled={!count || ana.busy} className={btn} data-crash-analyze>{ana.busy ? t('aboutCrashBusy') : t('aboutCrashAnalyze')}</button>
+        <button onClick={() => void report()} disabled={!count} className={btn} data-crash-report>
+          <Bug size={14} />
+          {t('aboutCrashReport')}
+        </button>
         <button onClick={() => void clear()} disabled={!count} className={btn}>
           <Trash2 size={14} />
           {t('aboutCrashClear')}

@@ -13,7 +13,7 @@ Son tarama: 30.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: `SEC-SRV-PATH` scripts/memory-soak-desktop.cjs
+- Yeni/artan: yok
 - Giderilen: yok
 
 ## Güvenlik
@@ -118,7 +118,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - **Kasa sağlık skoru: 90/100** (ceza: yaklaşan boyut −10)
 - Kabul listesi inceleyeni: kurucu 16
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
-- Yaklaşan (≥ 16 KB): [[actions/agent-board|agent-board]] 16 KB, [[actions/ai-assistant|ai-assistant]] 17 KB, [[actions/editor-tools|editor-tools]] 16 KB, [[actions/performance|performance]] 19 KB, [[actions/qa-automation|qa-automation]] 19 KB, [[actions/ui-design|ui-design]] 16 KB, [[actions/updates|updates]] 17 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 19 KB
+- Yaklaşan (≥ 16 KB): [[actions/agent-board|agent-board]] 16 KB, [[actions/ai-assistant|ai-assistant]] 17 KB, [[actions/editor-tools|editor-tools]] 16 KB, [[actions/performance|performance]] 19 KB, [[actions/qa-automation|qa-automation]] 19 KB, [[actions/ui-design|ui-design]] 16 KB, [[actions/updates|updates]] 18 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 19 KB
 - Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
@@ -129,5 +129,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 1199, `src/components/SettingsPage.tsx` 1186, `src/i18n/uiTextAi.ts` 1182, `src/components/FileTree.tsx` 1154, `src/i18n/uiTextTheme.ts` 1151, `src/types.ts` 1147
+- En büyük kaynak dosyalar: `src/App.tsx` 1199, `src/components/SettingsPage.tsx` 1197, `src/i18n/uiTextAi.ts` 1182, `src/components/FileTree.tsx` 1154, `src/i18n/uiTextTheme.ts` 1151, `src/types.ts` 1147
 - Üretim paketi (dist varsa): toplam JS 11487 KB; en büyük: xterm-BXnN4agy.js 322 KB, babel-CzenBvJ4.js 312 KB, index-snVVOhsf.js 312 KB, babel-BChUdTLU.js 311 KB

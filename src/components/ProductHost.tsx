@@ -7,7 +7,7 @@ import { WhatsNew } from './WhatsNew';
 import { useFocusTrap } from '../services/useFocusTrap';
 import { useSettingValue, useSettingsActions, useSettingsGetter } from '../services/SettingsContext';
 import { WHATS_NEW_EVENT, clearPending, isNewPending, loadNotes, noteLaunch, readPending, type WhatsNewEntry, type WhatsNewPending } from '../services/whatsNew';
-import { REPORT_ISSUE_EVENT, buildIssueUrl, collectIssueInfo, openIssueDraft, type IssueInfo } from '../services/reportIssue';
+import { REPORT_ISSUE_EVENT, buildIssueUrl, collectIssueInfo, fitCrash, openIssueDraft, type IssueInfo } from '../services/reportIssue';
 
 // Ürün/bakım köprüsü (App.tsx'e mantık eklememek için tek bileşende): "Yenilikler" rozeti + penceresi ve "Sorun bildir" onay penceresi.
 // Pencereler yalnız kullanıcı isteğiyle (menü, palet, rozet) açılır; güncelleme sonrası zorla açılmaz. Ayrıntı: docs/brain/actions/updates.md
@@ -37,7 +37,13 @@ const ReportIssueDialog: React.FC<{ info: IssueInfo; onClose: () => void }> = ({
               ))}
             </dl>
           </div>
-          <p className="text-zinc-400">{t('riNever')}</p>
+          {fitCrash(info) && (
+            <div>
+              <div className="text-[11px] uppercase tracking-wide text-zinc-500 mb-1.5">{t('riCrashWhat')}</div>
+              <pre dir="ltr" tabIndex={0} aria-label={t('riCrashWhat')} className="max-h-40 overflow-auto rounded-lg border border-nv-border p-2.5 text-[11px] leading-snug text-zinc-300 whitespace-pre-wrap break-words select-text">{fitCrash(info)}</pre>
+            </div>
+          )}
+          <p className="text-zinc-400">{fitCrash(info) ? t('riCrashNote') : t('riNever')}</p>
           <p className="text-zinc-400">{t('riPublic')}</p>
         </div>
         <div className="flex items-center justify-end gap-2 px-4 py-3 border-t border-nv-border">
@@ -89,7 +95,7 @@ export const ProductHost: React.FC<{ onAllNotes: () => void }> = ({ onAllNotes }
 
   useEffect(() => {
     const a = () => openNotes();
-    const b = () => setIssue(collectIssueInfo());
+    const b = (e: Event) => { const crash = (e as CustomEvent<{ crash?: string }>).detail?.crash; setIssue({ ...collectIssueInfo(), ...(crash ? { crash } : {}) }); };
     window.addEventListener(WHATS_NEW_EVENT, a);
     window.addEventListener(REPORT_ISSUE_EVENT, b);
     return () => { window.removeEventListener(WHATS_NEW_EVENT, a); window.removeEventListener(REPORT_ISSUE_EVENT, b); };

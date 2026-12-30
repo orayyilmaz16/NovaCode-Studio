@@ -4,8 +4,8 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.44.10** (patch, 30.12.2026) · notlar `release-notes/v1.44.10.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- İyileştirmeler: Erişilebilirlik
+**Son sürüm v1.44.11** (patch, 30.12.2026) · notlar `release-notes/v1.44.11.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Yeni özellikler: Çökmeyi sorun olarak bildir
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)
@@ -156,6 +156,7 @@ Kurallar:
 ## Durum
 <!-- durum:start -->
 - 30.12.2026: Test suresi bolunmedi (vault 27 sn, git-conflicts 16.5 sn tek basina; cekisme 40 sn), find_dead_code guvenilmez (3019 yanlis pozitif), SBOM/attestation zaten hatta. E7: imzali commit unknown_key ile PR'i blokluyor (require_extra_approval_for_unattributed_changes); yerel imza kapatildi, anahtar GitHub'a eklenince setup-signing --apply. Acik (kurucu): gh auth refresh -s admin:ssh_signing_key + gh ssh-key add. <!-- alan: ci-cd -->
+- 30.12.2026: Cokme gunlugunden 'Sorun olarak bildir': onay penceresi ozeti gosterir, onaylarsa GitHub taslagi actual alani dolu acilir; adres 2048 siniri icin fitCrash ile kirpilir. KVKK: GitHub'a (ABD) yalnizca kullanici onayiyla, herkese acik. Elle denenmedi: gercek Electron'da dugme+pencere akisi. <!-- alan: updates -->
 - 30.12.2026: axe-core (devDep) ile smoke-ui --a11y/--a11y-strict eklendi, CI cizim kapisi. Karsilama ekraninda 3 ihlal: 2 duzeltildi (ResizeHandle aria-value*, bos FileTree role), label-content-name-mismatch bilinen istisna. Acik: editor/terminal/ayarlar durumlarinda a11y taramasi. <!-- alan: qa-automation -->
 - 30.12.2026: Masaustu bellek denemesi (memory-soak-desktop.cjs) PTY sizintisini buldu: kapanan her terminal ~11 MB (conout worker); releaseConout ile duzeltildi. Acik: renderer'da aralikli detached DOM buyumesi (~250 KB/terminal, 6 koşunun 3'unde); kok neden icin heap snapshot karsilastirmasi gerek, CI kapisi degil. <!-- alan: performance -->
 - 30.12.2026: Fuzz testi (json-index + csvExportText, 400+400 tohumlu girdi) eklendi. IPC raporundaki "yol doğrulayıcısı görünmüyor" 6 kanal elle okundu: hepsinde doğrulama yardımcı işlevde (wt.validNewDir/removable, dropUpload mutlak yol+onay diyaloğu, NAME_RE, isJsonPath), açık yok; ama rapor sezgisel olduğundan sayı 6 kalır (ipc-reviewed.json yalnız "işaretsiz" sayacını etkiler). Test süresi: json-index tek başına 6 sn, 59 sn paralel koşu çekişmesi.
@@ -164,5 +165,4 @@ Kurallar:
 - 30.12.2026: E7 required_signatures denendi ve geri alindi: dal commit'leri imzasiz (autopilot). Acik: kurucu yerelde SSH commit imzalama kurunca auto-commit imzali mi dogrula, sonra kurali yeniden ekle. Ders: kural eklemeden once PR dal commit'lerini olc, main'i degil. <!-- alan: ci-cd -->
 - 30.12.2026: CI/CD yol haritasi kapandi: E7 required_signatures etkin (100/100 imzali). Acik: kurucu adimlari E9 (SignPath), E4 (GitHub App), D5 (opsiyonel) - details/ci-cd-kurucu-adimlari.md; sonraki gercek surumde production ortami ve rollout.yml beta denemesi; ENDPOINT bos (C6 veri gelmez). <!-- alan: ci-cd -->
 - 30.12.2026: C6: acilis hizi 3 kova olayi (startup_fast/mid/slow) riza varsa sayilir; KVKK karari DECISIONS'ta (kurucu onayi 30.12.2026). Acik: ENDPOINT hala bos; sunucu alan adi/konumu belirlenince doldur ve aydinlatmaya yurt disi bilgisini ekle. <!-- alan: analytics -->
-- 30.12.2026: B1: rollout.yml (elle, yuzde 10/25/50/100) + rollout-yml.mjs eklendi; varsayilan %100 degismedi. Acik: bir sonraki beta etiketinde rollout'u dene (25 -> 100), electron-updater'in beklenen davranisini dogrula; sonra kararli icin kullan. <!-- alan: ci-cd -->
 <!-- durum:end -->

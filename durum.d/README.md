@@ -12,6 +12,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 ## Notlar (otomatik)
 
 - [[20261230-094356-ek-iyilestirme-kararlar-97ba|30.12.2026 · ek-iyilestirme-kararlar]] → [[ci-cd]]
+- [[20261230-093640-cokme-sorun-bildir-9ba7|30.12.2026 · cokme-sorun-bildir]] → [[updates]]
 - [[20261230-092611-a11y-denetim-bb58|30.12.2026 · a11y-denetim]] → [[qa-automation]]
 - [[20261230-091313-pty-sizinti-3d67|30.12.2026 · pty-sizinti]] → [[performance]]
 - [[20261230-084121-fuzz-ipc-inceleme-92d9|30.12.2026 · fuzz-ipc-inceleme]] → [[testing]] · [[security-kvkk]]

@@ -78,6 +78,24 @@ const rd = (p) => fs.readFileSync(path.join(root, p), 'utf8');
     const P = await vite.ssrLoadModule('/src/i18n/uiTextProduct.ts');
     const langs = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     ok(Object.entries(P.PRODUCT_TEXT).every(([, v]) => langs.every((l) => typeof v[l] === 'string' && v[l].trim())), '8 dil dolu');
+    // Çökme raporu (30.12.2026): özet yalnız onay penceresinin gösterdiği metin, adres sınırı 2048 altında, başka alan eklenmez
+    const crashText = 'NovaCode Studio çökme günlüğü (yerel)\n\n[2026-12-30T08:00:00.000Z] render-gone · v1.44.9 · win32\nError: boom (exit 1)\n  at a (main.js:10:5)\n  at b (main.js:20:7)\n\n[2026-12-29T08:00:00.000Z] main-exception · v1.44.9 · win32\nError: eski';
+    const ex = R.crashExcerpt(crashText);
+    ok(ex.startsWith('[2026-12-30') && !ex.includes('eski') && !ex.includes('çökme günlüğü (yerel)'), 'çökme özeti: yalnız en yeni kayıt, başlık ve eski kayıtlar yok');
+    ok(R.crashExcerpt('') === '' && R.crashExcerpt('rastgele metin') === '', 'çökme özeti: boş/biçimsiz girdide boş döner');
+    ok(R.crashExcerpt('[2026-12-30T08:00:00.000Z] x\n' + 'satır '.repeat(600), 300).length <= 305, 'çökme özeti: sınırda kırpılır');
+    const withCrash = { ...info, crash: crashText };
+    const cu = new URL(R.buildIssueUrl(withCrash));
+    ok([...cu.searchParams.keys()].sort().join() === 'actual,platform,template,version', 'çökme taslağı: yalnız actual alanı eklenir', [...cu.searchParams.keys()].join());
+    ok(cu.searchParams.get('actual') === R.fitCrash(withCrash) && cu.searchParams.get('actual').startsWith('[2026-12-30'), 'actual alanı onay penceresinin gösterdiği metinle aynıdır');
+    const big = { ...info, crash: '[2026-12-30T08:00:00.000Z] k\n' + Array.from({ length: 200 }, (_, i) => `  at fn${i} (file${i}.js:${i}:${i}) "çok özel & karakter %"`).join('\n') };
+    const bigUrl = R.buildIssueUrl(big);
+    ok(bigUrl.length <= 2048 && bigUrl.length <= R.URL_BUDGET + 40, 'büyük özet kodlanmış adreste bile 2048 sınırının altında', String(bigUrl.length));
+    ok(R.buildIssueUrl(info) === R.buildIssueUrl({ ...info, crash: undefined }) && !R.buildIssueUrl(info).includes('actual'), 'çökme yokken adres değişmez');
+    const ph = rd('src/components/ProductHost.tsx'), st = rd('src/components/SettingsPage.tsx');
+    ok(/fitCrash\(info\)/.test(ph) && /riCrashNote/.test(ph), 'onay penceresi özeti gösterir ve arındırma notunu yazar');
+    ok(/requestReportCrash\(text\)/.test(st) && /data-crash-report/.test(st), 'Ayarlar çökme günlüğünde "Sorun olarak bildir" düğmesi onay penceresini açar (doğrudan açmaz)');
+    ok(!/openIssueDraft/.test(st), 'Ayarlar sayfası taslağı kendisi açmaz');
   } finally { await vite.close(); }
   console.log(fails ? `\n${fails} test başarısız` : '\nTüm ürün/bakım testleri geçti');
 })().catch((e) => { console.error(e); process.exit(1); });
