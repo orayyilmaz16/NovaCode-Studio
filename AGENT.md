@@ -4,8 +4,8 @@ Bu dosya, repoda çalışan her ajanın (Claude Code, alt ajanlar, CI botları) 
 
 ## Son sürüm (otomatik)
 <!-- release:start -->
-**Son sürüm v1.44.13** (patch, 30.12.2026) · notlar `release-notes/v1.44.13.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
-- İyileştirmeler: Sekmeyi klavyeyle kapat
+**Son sürüm v1.44.14** (patch, 30.12.2026) · notlar `release-notes/v1.44.14.md` · geçmiş `docs/brain/VERSIONS.md` · otomatik güncellenir
+- Düzeltmeler: macOS eklenti izleme
 <!-- release:end -->
 
 ## 1. Çalışma döngüsü (hızlı)

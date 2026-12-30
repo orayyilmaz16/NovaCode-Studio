@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.14 - 30.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Düzeltmeler
+- **macOS eklenti izleme:** Eklenti klasöründe bir dosya değişince macOS'ta eklenti olmayan gürültü olayı da bildiriliyordu; artık yalnızca gerçek eklenti adı bildirilir.
+
+### English
+#### Fixes
+- **macOS extension watching:** On macOS a change inside the extensions folder also reported a spurious non-extension event; only the real extension name is reported now.
+
 ## 1.44.13 - 30.12.2026
 <!-- level: patch -->
 ### Türkçe
