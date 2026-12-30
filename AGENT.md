@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 30.12.2026: macOS gece testi (ext-sandbox-host) kirigi: FSEvents bos 'extensions' olayi, darwin'de atlandi (yerelde denenemedi, kanit gece kosusu). CodeQL js/bad-code-sanitization (memory-soak-desktop) duzeltildi. <!-- alan: extensions -->
 - 30.12.2026: Renderer detached-DOM buyumesinin kok nedeni: gorunmez pencerede cerceve cizilmedigi icin CSS gecisleri bitmiyor, DocumentTimeline silinen terminal sekmesini tutuyordu (test artefakti). Pencere gorunur + setBackgroundThrottling(false) ile 4/4 temiz; uygulama kodu degismedi. Arac: heap-detached.cjs + memory-soak-desktop --snapshot. <!-- alan: performance -->
 - 30.12.2026: axe taramasi 4 duruma genisledi (karsilama/editor/palet/ayarlar); nested-interactive (sekme ve gezgin basligi) gerekceli istisna, gercek cozum sekme cubugu yeniden yapilandirmasi (acik). Sekme Delete ile kapanir. <!-- alan: qa-automation -->
 - 30.12.2026: Test suresi bolunmedi (vault 27 sn, git-conflicts 16.5 sn tek basina; cekisme 40 sn), find_dead_code guvenilmez (3019 yanlis pozitif), SBOM/attestation zaten hatta. E7: imzali commit unknown_key ile PR'i blokluyor (require_extra_approval_for_unattributed_changes); yerel imza kapatildi, anahtar GitHub'a eklenince setup-signing --apply. Acik (kurucu): gh auth refresh -s admin:ssh_signing_key + gh ssh-key add. <!-- alan: ci-cd -->
@@ -164,5 +165,4 @@ Kurallar:
 - 30.12.2026: Fuzz testi (json-index + csvExportText, 400+400 tohumlu girdi) eklendi. IPC raporundaki "yol doğrulayıcısı görünmüyor" 6 kanal elle okundu: hepsinde doğrulama yardımcı işlevde (wt.validNewDir/removable, dropUpload mutlak yol+onay diyaloğu, NAME_RE, isJsonPath), açık yok; ama rapor sezgisel olduğundan sayı 6 kalır (ipc-reviewed.json yalnız "işaretsiz" sayacını etkiler). Test süresi: json-index tek başına 6 sn, 59 sn paralel koşu çekişmesi.
 - 30.12.2026: E7: setup-signing.mjs ile yerel SSH imza anahtari kuruldu (repo-yerel). Acik (kurucu): gh auth refresh -s admin:ssh_signing_key + gh ssh-key add ... --type signing; sonra required_signatures'i PR dal commit'lerini olcerek yeniden ekle. <!-- alan: doc-sync -->
 - 30.12.2026: kasa-split.mjs ile 8 aksiyon notu bolundu (>=18 KB -> 10-16 KB), yol haritasi ilerleme kaydi ayri nota tasindi; acilis olcumu artifact adi inputs.release_tag ile duzeltildi. <!-- alan: obsidian -->
-- 30.12.2026: E7 required_signatures denendi ve geri alindi: dal commit'leri imzasiz (autopilot). Acik: kurucu yerelde SSH commit imzalama kurunca auto-commit imzali mi dogrula, sonra kurali yeniden ekle. Ders: kural eklemeden once PR dal commit'lerini olc, main'i degil. <!-- alan: ci-cd -->
 <!-- durum:end -->

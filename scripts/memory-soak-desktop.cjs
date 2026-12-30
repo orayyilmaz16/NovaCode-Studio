@@ -74,7 +74,8 @@ function serve(root) {
       return { heap: h.usedSize, nodes: d.nodes, listeners: d.jsEventListeners, mainRss: mu.rss, mainHeap: mu.heapUsed, mainExt: mu.external + mu.arrayBuffers, ptyProcs: app.getAppMetrics().length, xterms: await evalJs("document.querySelectorAll('[data-terminal] .xterm').length"), tabs: await evalJs("document.querySelectorAll('[data-terminal] [role=tab]').length"), termNodes: await evalJs("(document.querySelector('[data-terminal]')||{querySelectorAll:()=>[]}).querySelectorAll('*').length") };
     };
     const clickJs = (expr) => evalJs(`(() => { const el = ${expr}; if (!el) return false; el.click(); return true; })()`);
-    const opened0 = await clickJs(`document.querySelector('button[title=${JSON.stringify(JSON.stringify(ws)).slice(1, -1)}]')`);
+    // Koda hiçbir değer gömülmez (kod enjeksiyonu kalıbı yok): tohumlanan tek son klasörün adı sabit ('calisma')
+    const opened0 = await clickJs("[...document.querySelectorAll('button[title]')].find((b) => /calisma$/.test(b.title))");
     await sleep(2500);
     await press('`', 2); await sleep(3000); // terminal paneli: ilk PTY oturumu çalışma klasöründe kendiliğinden açılır
     const KILL = "[...document.querySelectorAll('[data-terminal] button[aria-label]')].find((b) => /sonland|kill terminal|beenden|terminate|terminar|terminer|sonlandır/i.test(b.getAttribute('aria-label')))";
