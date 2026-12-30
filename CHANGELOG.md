@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.9 - 30.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Açılış hızı sayacı:** Anonim kullanım istatistiği açıksa açılış hızı yalnız üç kovadan biri olarak (hızlı / orta / yavaş) sayılır; süre, cihaz ya da kimlik gönderilmez. İstatistik kapalıysa hiçbir şey değişmez.
+
+### English
+#### Improvements
+- **Startup speed counter:** When anonymous usage stats are on, startup speed is counted only as one of three buckets (fast / medium / slow); no duration, device or identity is sent. Nothing changes when stats are off.
+
 ## 1.44.8 - 30.12.2026
 <!-- level: patch -->
 ### Türkçe
