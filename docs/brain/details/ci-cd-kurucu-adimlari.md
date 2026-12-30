@@ -30,3 +30,9 @@ purpose: CI/CD yol haritasında yalnız kurucunun hesabıyla yapılabilen işler
 - **Kardeş notlar:** [[ci-cd-gecmis]] · [[ci-cd-guvenlik-kapilari-pr-da-hata-bildirimi-a]] · [[ci-cd-otonom-akis-ozeti-25-11-2026]] · [[ci-cd-pr-ozeti-16-12-2026-anahtarsiz]] · [[ci-cd-yol-haritasi-kayit]] · [[ci-cd-yol-haritasi]] · [[ci-hizlandirma-29-12]] · [[kod-imzalama-arastirma]] · [[surum-geri-alma]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## E7 hazırlığı: commit imzalama kuruldu (30.12.2026)
+`node scripts/setup-signing.mjs --apply` bu depo için özel, parolasız bir SSH imza anahtarı üretti (`~/.ssh/nova_signing_ed25519`; yalnız imza, GitHub erişimi yok; özel anahtar paylaşılmaz) ve yalnız **yerel** git ayarına yazdı (`--undo` ile kalkar). Commit'ler artık imzalı atılır ama GitHub'da **Unverified** görünür; doğrulanması için genel anahtarı eklemen gerekir (tek seferlik, sende):
+1. `gh auth refresh -s admin:ssh_signing_key` (tarayıcıda onayla)
+2. `gh ssh-key add ~/.ssh/nova_signing_ed25519.pub --type signing --title nova-signing`
+Sonra bana "imza anahtarı eklendi" de: bir deneme PR'ında dal commit'lerinin `verified: true` olduğunu ölçüp `required_signatures` kuralını yeniden eklerim (önce yedek, ölçüm PR dal commit'leri üzerinden).
