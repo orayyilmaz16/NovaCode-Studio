@@ -783,6 +783,7 @@
 | `scripts/rollout-yml.mjs` | 34 |
 | `scripts/run-tests.mjs` | 300 |
 | `scripts/runtime-watch.mjs` | 55 |
+| `scripts/setup-signing.mjs` | 51 |
 | `scripts/size-report.mjs` | 39 |
 | `scripts/smoke-ui.cjs` | 132 |
 | `scripts/sprint-cadence.mjs` | 101 |
@@ -1078,6 +1079,7 @@
 | `scripts/tests/settings-modified.test.cjs` | 41 |
 | `scripts/tests/settings-search.test.cjs` | 53 |
 | `scripts/tests/settings-selectors.test.cjs` | 173 |
+| `scripts/tests/setup-signing.test.cjs` | 16 |
 | `scripts/tests/shard-budget.test.cjs` | 24 |
 | `scripts/tests/shell-integration.test.cjs` | 163 |
 | `scripts/tests/shortcut-handler.test.cjs` | 67 |

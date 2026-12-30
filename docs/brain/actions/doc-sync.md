@@ -3,8 +3,8 @@ action: doc-sync
 purpose: Her istem ve değişiklikte proje beyninin otomatik güncel tutulması (hatırlatma, denetim, değişiklik günlüğü)
 reads: [CLAUDE, AGENT, BRAIN, brain-maintenance]
 writes: [DECISIONS, AGENT, LOG, PROJECT]
-watches: [scripts/doc-sync.mjs, scripts/draft-notes.mjs, scripts/error-loop.mjs, .claude/settings.json]
-enforcedBy: [scripts/tests/docsync.test.cjs, scripts/tests/open-items.test.cjs, scripts/tests/error-loop.test.cjs]
+watches: [scripts/doc-sync.mjs, scripts/draft-notes.mjs, scripts/error-loop.mjs, .claude/settings.json, scripts/setup-signing.mjs]
+enforcedBy: [scripts/tests/docsync.test.cjs, scripts/tests/open-items.test.cjs, scripts/tests/error-loop.test.cjs, scripts/tests/setup-signing.test.cjs]
 triggers: ["belgele", "dökümante", "beyne kaydet", "md güncelle", "otomasyon", "kural"]
 type: aksiyon
 ---
@@ -74,8 +74,9 @@ Devir notlarındaki `Açık: …` maddeleri elle "yok"a çevriliyordu; bu yüzde
 
 - **Okur:** [[CLAUDE]] · [[AGENT]] · [[BRAIN]] · [[brain-maintenance]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]] · [[LOG]] · [[PROJECT]]
-- **Denetleyen testler:** `docsync.test.cjs`, `open-items.test.cjs`, `error-loop.test.cjs`
-- **İzlediği kod:** `scripts/doc-sync.mjs`, `scripts/draft-notes.mjs`, `scripts/error-loop.mjs`, `.claude/settings.json` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `docsync.test.cjs`, `open-items.test.cjs`, `error-loop.test.cjs`, `setup-signing.test.cjs`
+- **İzlediği kod:** `scripts/doc-sync.mjs`, `scripts/draft-notes.mjs`, `scripts/error-loop.mjs`, `.claude/settings.json`, `scripts/setup-signing.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Son devir notları:** [[20261230-083326-e7-imza-hazir-854f|30.12.2026 · e7-imza-hazir]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — Semgrep zorunlu kontrol; LLM yerine kural …]] · [[karar-2026-12#16.12.2026 — App/Landing memo, SEC-SRV-PATH kuralı, IPC girdi raporu, kararsız test geçmişi|16.12.2026 — App/Landing memo, SEC-SRV-PATH kuralı, IPC…]] · [[karar-2026-12#13.12.2026 — Kasa senkron (sync main), koddaki belge yolu denetimi, wiki kayması, açık işler, kural→test bağı, taslak|13.12.2026 — Kasa: senkron (sync:main), koddaki belge y…]] · [[karar-2026-12#03.12.2026 — Üst belgeler tutarlılık denetimiyle bağlandı|03.12.2026 — Üst belgeler tutarlılık denetimiyle bağlan…]] · [[karar-2026-11#17.11.2026 (Sürümleme otomasyonu ve main koruması)|17.11.2026 (Sürümleme otomasyonu ve main koruması)]]
 - **Son sürümler (tahmini):** [[v1.44.2]] · [[v1.27.3]] · [[v1.27.1]]
 - **Harita:** [[MAP]]
