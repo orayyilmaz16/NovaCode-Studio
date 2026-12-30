@@ -36,9 +36,7 @@ jobs:
           fetch-depth: 0
           # RELEASE_TOKEN (fine-grained PAT: contents + pull requests yazma) varsa dal ve PR onunla açılır, kontroller kendiliğinden başlar.
           token: ${{ secrets.RELEASE_TOKEN || github.token }}
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: 24
+      - uses: ./.github/actions/kur-node
 
       - name: Bağımlılık değişikliğinden CHANGELOG maddesi (Electron yığını, çalışma zamanı bağımlılıkları)
         run: node scripts/dep-changelog.mjs

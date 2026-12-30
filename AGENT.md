@@ -156,6 +156,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 30.12.2026: İş akışı 2. dilim: kur-node composite eylemi (32 kullanım). Açık: B2 bot-PR composite, A1 release-finalize olaya çevirme, A2, B3, D1–D5. <!-- alan: ci-cd -->
 - 30.12.2026: İş akışı iyileştirme 1. dilim: tüm işlere timeout, kuyruk bekçisi, hata bildirimi daraltma. Açık: composite kur-node (B1), release-finalize olaya çevirme (A1), B2/B3, D1–D5. <!-- alan: ci-cd -->
 - 30.12.2026: Performans turu: Monaco komut kaydi sizintisi (sekme basina ayrik DOM) giderildi, acik temada koyu flas giderildi, interactive_ms eklendi, nls/lang 2,6 MB cikarildi; olcum araclari (boot-profile, search-lag, --scenario editor|tabs, --quit-terminals, NOVA_PERF_IPC). Acik: macOS/Linux'ta editor senaryosu dogrulanmadi; paketli taban (499->788 ms en iyi) kaynagi ayrilamadi, bir sonraki beta etiketinde startup_ci ile bak. <!-- alan: performance -->
 - 30.12.2026: memory-soak-desktop statik sunucusu istek yolundan dosya yolu kurmak yerine on-indeks tablosundan sunuyor (SEC-SRV-PATH yuksek 1 -> 0). Etiket v1.36.0-beta.1 (yayinsiz, yetim) silindi; yedek nesne d97465e4 (geri: git tag -a v1.36.0-beta.1 d97465e4). <!-- alan: performance -->
@@ -165,5 +166,4 @@ Kurallar:
 - 30.12.2026: Test suresi bolunmedi (vault 27 sn, git-conflicts 16.5 sn tek basina; cekisme 40 sn), find_dead_code guvenilmez (3019 yanlis pozitif), SBOM/attestation zaten hatta. E7: imzali commit unknown_key ile PR'i blokluyor (require_extra_approval_for_unattributed_changes); yerel imza kapatildi, anahtar GitHub'a eklenince setup-signing --apply. Acik (kurucu): gh auth refresh -s admin:ssh_signing_key + gh ssh-key add. <!-- alan: ci-cd -->
 - 30.12.2026: Cokme gunlugunden 'Sorun olarak bildir': onay penceresi ozeti gosterir, onaylarsa GitHub taslagi actual alani dolu acilir; adres 2048 siniri icin fitCrash ile kirpilir. KVKK: GitHub'a (ABD) yalnizca kullanici onayiyla, herkese acik. Elle denenmedi: gercek Electron'da dugme+pencere akisi. <!-- alan: updates -->
 - 30.12.2026: axe-core (devDep) ile smoke-ui --a11y/--a11y-strict eklendi, CI cizim kapisi. Karsilama ekraninda 3 ihlal: 2 duzeltildi (ResizeHandle aria-value*, bos FileTree role), label-content-name-mismatch bilinen istisna. Acik: editor/terminal/ayarlar durumlarinda a11y taramasi. <!-- alan: qa-automation -->
-- 30.12.2026: Masaustu bellek denemesi (memory-soak-desktop.cjs) PTY sizintisini buldu: kapanan her terminal ~11 MB (conout worker); releaseConout ile duzeltildi. Acik: renderer'da aralikli detached DOM buyumesi (~250 KB/terminal, 6 koşunun 3'unde); kok neden icin heap snapshot karsilastirmasi gerek, CI kapisi degil. <!-- alan: performance -->
 <!-- durum:end -->
