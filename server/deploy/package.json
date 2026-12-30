@@ -1,0 +1,13 @@
+{
+  "name": "novacode-sync-server",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Senkron sunucusu çalışma zamanı bağımlılıkları (Docker imajı için kilitli; sürümler kök package.json ile aynı tutulur)",
+  "dependencies": {
+    "lib0": "0.2.121",
+    "ws": "8.23.4",
+    "y-protocols": "1.0.7",
+    "yjs": "13.6.33"
+  }
+}

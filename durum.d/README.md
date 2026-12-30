@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261230-061948-scorecard-pinned-6f86|30.12.2026 · scorecard-pinned]] → [[sync-deploy]]
 - [[20261230-060800-ci-yol-e5-d2-fc16|30.12.2026 · ci-yol-e5-d2]] → [[ci-cd]]
 - [[20261230-055828-ci-yol-b7-erteleme-91f1|30.12.2026 · ci-yol-b7-erteleme]] → [[ci-cd]]
 - [[20261230-054741-audit-signatures-fetch-error-e297|30.12.2026 · audit-signatures-fetch-error]] → [[ci-cd]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261227-162839-ssh-ajan-hata-9a7c|27.12.2026 · ssh-ajan-hata]] → [[remote-ssh]]
 - [[20261227-161702-ssh-gercek-deneme-5015|27.12.2026 · ssh-gercek-deneme]] → [[remote-ssh]]
 - [[20261227-082701-is-yuku-7-dilim-89-f82b|27.12.2026 · is-yuku-7-dilim-89]] → [[qa-automation]]
-- [[20261227-075318-is-yuku-7-dilim-88-e7f0|27.12.2026 · is-yuku-7-dilim-88]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

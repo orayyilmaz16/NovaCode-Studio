@@ -6,8 +6,8 @@
 
 | Servis | İmaj (GHCR) | Taban | Port | Kullanıcı | Sağlık | Bellek | PID |
 |---|---|---|---|---|---|---|---|
-| Senkron sunucusu (Yjs) | `ghcr.io/orayyilmaz16/novacode-sync` | `node:24-alpine` | 1234 | `node` | `http://127.0.0.1:1234/` | 512m | 256 |
-| Anonim analitik toplayıcı | `ghcr.io/orayyilmaz16/novacode-analytics` | `node:24-alpine` | 8788 | `node` | `http://127.0.0.1:8788/healthz` | 256m | 128 |
+| Senkron sunucusu (Yjs) | `ghcr.io/orayyilmaz16/novacode-sync` | `node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f` | 1234 | `node` | `http://127.0.0.1:1234/` | 512m | 256 |
+| Anonim analitik toplayıcı | `ghcr.io/orayyilmaz16/novacode-analytics` | `node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f` | 8788 | `node` | `http://127.0.0.1:8788/healthz` | 256m | 128 |
 
 ## Sertleştirme ve ortam
 

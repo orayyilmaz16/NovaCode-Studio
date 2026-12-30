@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **347** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **23**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **348** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **23**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -453,7 +453,7 @@
 		{
 			"id": "t-sync-deploy",
 			"type": "text",
-			"text": "## sync-deploy (4 test)\n\n[[sync-deploy]]\n\n`sync` · `syncserver` · `syncserver-github` · `sync-load`",
+			"text": "## sync-deploy (5 test)\n\n[[sync-deploy]]\n\n`sync` · `syncserver` · `syncserver-github` · `sync-load` · `docker-deps-sync`",
 			"x": 1560,
 			"y": 1296,
 			"width": 440,
