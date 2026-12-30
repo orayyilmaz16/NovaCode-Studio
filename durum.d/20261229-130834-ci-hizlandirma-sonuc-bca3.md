@@ -1,1 +1,0 @@
-- 29.12.2026: CI hizlandirma: PR 200-223 sn -> 109 sn. Acik: test parcalari dengesiz (35/56/76 sn), ilk gercek surum kosusunda sure olc, macOS arch bolme latest-mac.yml birlestirmesi olmadan yapilmaz. <!-- alan: ci-cd -->

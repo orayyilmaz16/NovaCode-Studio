@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261230-055828-ci-yol-b7-erteleme-91f1|30.12.2026 · ci-yol-b7-erteleme]] → [[ci-cd]]
 - [[20261230-054741-audit-signatures-fetch-error-e297|30.12.2026 · audit-signatures-fetch-error]] → [[ci-cd]]
 - [[20261230-053646-minimatch-tar-audit-581e|30.12.2026 · minimatch-tar-audit]] → [[ci-cd]]
 - [[20261230-053034-ci-yol-c1-veri-b431|30.12.2026 · ci-yol-c1-veri]] → [[ci-cd]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261229-135243-ci-hizlandirma-mac-geri-b90b|29.12.2026 · ci-hizlandirma-mac-geri]] → [[ci-cd]]
 - [[20261229-133219-ci-hizlandirma-mac-bol-cee4|29.12.2026 · ci-hizlandirma-mac-bol]] → [[ci-cd]]
 - [[20261229-132604-ci-hizlandirma-dengeleme-5a9a|29.12.2026 · ci-hizlandirma-dengeleme]] → [[ci-cd]]
-- [[20261229-130834-ci-hizlandirma-sonuc-bca3|29.12.2026 · ci-hizlandirma-sonuc]] → [[ci-cd]]
 - [[20261229-130325-ci-hizlandirma-3b-94ec|29.12.2026 · ci-hizlandirma-3b]] → [[ci-cd]]
 - [[20261229-124458-ci-hizlandirma-1-e6b5|29.12.2026 · ci-hizlandirma-1]] → [[ci-cd]]
 - [[20261229-101213-editor-paketi-kucuk-c252|29.12.2026 · editor-paketi-kucuk]] → [[performance]]
@@ -71,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261227-082701-is-yuku-7-dilim-89-f82b|27.12.2026 · is-yuku-7-dilim-89]] → [[qa-automation]]
 - [[20261227-075318-is-yuku-7-dilim-88-e7f0|27.12.2026 · is-yuku-7-dilim-88]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261227-073754-is-yuku-7-dilim-87-f04e|27.12.2026 · is-yuku-7-dilim-87]] → [[debugging]]
-- [[20261227-070751-is-yuku-7-dilim-86-093d|27.12.2026 · is-yuku-7-dilim-86]] → [[debugging]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

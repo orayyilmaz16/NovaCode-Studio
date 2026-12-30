@@ -1044,6 +1044,7 @@
 | `scripts/tests/recipes.test.cjs` | 62 |
 | `scripts/tests/release-beta.test.cjs` | 157 |
 | `scripts/tests/release-draft.test.cjs` | 36 |
+| `scripts/tests/release-notes-tr-en.test.cjs` | 21 |
 | `scripts/tests/release-verify.test.cjs` | 22 |
 | `scripts/tests/release.test.cjs` | 161 |
 | `scripts/tests/render-bench.test.cjs` | 34 |
