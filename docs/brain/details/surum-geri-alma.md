@@ -41,3 +41,6 @@ purpose: Kötü çıkan sürümde geri alma kılavuzu: neyi güvenle yapabilirsi
 - **Kardeş notlar:** [[ci-cd-gecmis]] · [[ci-cd-yol-haritasi]] · [[ci-hizlandirma-29-12]] · [[kod-imzalama-arastirma]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Kademeli yayın (B1, 30.12.2026)
+`Actions → Kademeli yayın (elle)`: etiket + yüzde (10/25/50/100). Release'in `latest*.yml` / `beta*.yml` bildirimlerine `stagingPercentage` yazar; electron-updater o sürümü yalnız o yüzdedeki kullanıcılara gösterir. **Hiçbir şey otomatik değildir:** çalıştırılmayan sürüm %100 çıkar (bugünkü davranış). Önerilen: beta etiketinde dene (25 → 100), sonra kararlıda kullan. Artırmak için daha yüksek yüzdeyle yeniden çalıştır; **geri çekmek** için daha düşük yüzde ya da `gh release edit <etiket> --prerelease`. Yalnız .yml dosyaları değişir (imzalı paketlere dokunulmaz; sha512 aynı). Kural: yüzde 100 anahtarı kaldırır.
