@@ -776,7 +776,7 @@
 | `scripts/release-draft.mjs` | 62 |
 | `scripts/release-verify.mjs` | 64 |
 | `scripts/release.mjs` | 391 |
-| `scripts/render-bench.mjs` | 242 |
+| `scripts/render-bench.mjs` | 263 |
 | `scripts/repo-meta-lib.mjs` | 28 |
 | `scripts/repo-meta.mjs` | 55 |
 | `scripts/run-tests.mjs` | 300 |
@@ -1049,6 +1049,7 @@
 | `scripts/tests/release-verify.test.cjs` | 22 |
 | `scripts/tests/release.test.cjs` | 161 |
 | `scripts/tests/render-bench.test.cjs` | 34 |
+| `scripts/tests/render-diff.test.cjs` | 14 |
 | `scripts/tests/replace.test.cjs` | 71 |
 | `scripts/tests/repo-meta.test.cjs` | 56 |
 | `scripts/tests/run-history.test.cjs` | 79 |

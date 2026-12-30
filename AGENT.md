@@ -157,6 +157,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 30.12.2026: C5: cizim farki PR yorumu (cizim isine pull-requests: write). Sirada C3 (bellek senaryosu), B3, B4, B1 (onayli, sirayla). Not: Scorecard TokenPermissions icin yeni uyari acilabilir. <!-- alan: ci-cd -->
 - 30.12.2026: Scorecard PinnedDependencies: Dockerfile digest + kilitli npm ci, install.sh curl|sh kaldirildi. Kalanlar (security.yml pip semgrep, runtime-watch npm install electron) bilincli; TokenPermissions/BranchProtection vb. depo-duzeyi uyarilar gerekceyle kapatilacak. <!-- alan: sync-deploy -->
 - 30.12.2026: E5 (harden-runner audit, hizli isi) ve D2 (Trivy, docker.yml) eklendi; DECISIONS kaydi var. Acik: ilk kosuda Trivy gurultusunu ve harden-runner panelini kontrol et; birkac hafta sonra E5 engelleme kipi karari. A4/A5/B1/B3/B4 imza gelince. <!-- alan: ci-cd -->
 - 30.12.2026: B7 (surum notu TR/EN tutarlilik testi) yapildi. A4/A5, B1, B3, B4, D2 gerekceyle ertelendi (yol haritasinda). Acik: C3 bellek senaryosu, C5 cizim PR yorumu, C1 kapi (>=20 surum veri), kayit duzelince npm audit signatures uyarisi. <!-- alan: ci-cd -->
@@ -166,5 +167,4 @@ Kurallar:
 - 29.12.2026: Yol haritasi D1 (senkron sunucusu yuk testi, bellek CI isinde kapi) yapildi. C1 veri toplama gerektiriyor. Siradaki: C1 kayit, A4/A5, C3, C5, D2, B1, B3, B4, B7, E5 (kurucu karari). <!-- alan: ci-cd -->
 - 29.12.2026: Yol haritasi C2 (PR'da smoke:ui) eklendi, E6 zaten saglaniyor, B2 kismen mevcut. Siradaki: A4/A5, C1, C3, C5, D1, D2, B1, B3, B4, B7, E5 (harden-runner: ucuncu taraf telemetri, KVKK etkisi, kurucu karari gerek). <!-- alan: ci-cd -->
 - 29.12.2026: npm audit signatures adimina 3 deneme eklendi (npm kayit sunucusu bir kez gecersiz JSON dondurup hizli kapiyi kirdi). <!-- alan: ci-cd -->
-- 29.12.2026: #881 syncserver-github kararsizligi kok neden: stderr boru gecikmesi; settle eklendi. Siradaki: A4/A5, C1-C3, C5, D1, D2, B1-B4, B7, E5, E6. <!-- alan: ci-cd -->
 <!-- durum:end -->

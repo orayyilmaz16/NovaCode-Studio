@@ -18,6 +18,21 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const BASE_FILE = join(ROOT, "scripts", "render-baseline.json");
+/** Ölçüm ile tabanı (main'deki son ölçüm) karşılaştıran Markdown tablo: yalnız değişen ya da tavana %80'den fazla yaklaşan satırlar (saf, testli). */
+export function diffTable(flat, measured, ceiling) {
+  const rows = [];
+  for (const [k, v] of Object.entries(flat)) {
+    const base = measured[k], cap = ceiling[k];
+    const delta = base == null ? null : v - base;
+    const near = cap != null && cap > 0 && v / cap >= 0.8;
+    if (delta === 0 && !near) continue;
+    const d = delta == null ? "yeni" : `${delta > 0 ? "+" : ""}${delta}`;
+    rows.push(`| ${k} | ${base ?? "—"} | ${v} | ${d} | ${cap ?? "—"}${near ? " ⚠" : ""} |`);
+  }
+  if (!rows.length) return "<!-- nova-render-bench -->\n### Renderer çizim sayımı\n\nTabana göre değişiklik yok.\n";
+  return ["<!-- nova-render-bench -->", "### Renderer çizim sayımı (tabana göre fark)", "", "| metrik | taban | bu PR | fark | tavan |", "|---|---|---|---|---|", ...rows, "", "_Tavan aşılırsa kapı kırılır; ⚠ = tavanın %80'inden fazlası._", ""].join("\n");
+}
+
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : ""; };
@@ -225,6 +240,12 @@ async function main() {
     const b = existsSync(BASE_FILE) ? JSON.parse(readFileSync(BASE_FILE, "utf8")) : {};
     const rows = Object.entries(flat).map(([k, v]) => `| ${k} | ${v} | ${(b.ceiling && b.ceiling[k] != null) ? b.ceiling[k] : "—"} |`);
     writeFileSync(process.env.GITHUB_STEP_SUMMARY, ["", "### Renderer ölçümü (web derlemesi, headless)", "", "| metrik | ölçüm | tavan |", "|---|---|---|", ...rows, "", `Açılışta inen JS: ${result.startup.js_kb} KB · parçalar: ${result.startup.chunks.join(", ")}`, ""].join("\n"), { flag: "a" });
+  }
+  // --comment-out <dosya>: tabana (main'deki ölçüm) göre farkı PR yorumu için Markdown olarak yazar (C5). Yalnız sayaçlar, kişisel veri yok.
+  const ci = args.indexOf("--comment-out");
+  if (ci >= 0 && args[ci + 1]) {
+    const b = existsSync(BASE_FILE) ? JSON.parse(readFileSync(BASE_FILE, "utf8")) : {};
+    writeFileSync(args[ci + 1], diffTable(flat, b.measured || {}, b.ceiling || {}));
   }
   if (flag("--write-baseline")) {
     const ceiling = {}; for (const [k, v] of Object.entries(flat)) ceiling[k] = ceilingOf(v, k);
