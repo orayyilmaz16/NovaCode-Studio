@@ -1,6 +1,7 @@
 ---
 action: doc-sync
 purpose: Her istem ve değişiklikte proje beyninin otomatik güncel tutulması (hatırlatma, denetim, değişiklik günlüğü)
+komsu-gerekce: "Belge otomasyonunun kendisi: izlediği betikler ve testler yalnız bu aksiyona aittir."
 reads: [CLAUDE, AGENT, BRAIN, brain-maintenance]
 writes: [DECISIONS, AGENT, LOG, PROJECT]
 watches: [scripts/doc-sync.mjs, scripts/draft-notes.mjs, scripts/error-loop.mjs, .claude/settings.json, scripts/setup-signing.mjs]

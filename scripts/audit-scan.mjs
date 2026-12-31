@@ -6,7 +6,7 @@
 // Ağa çıkmaz, yapay zekâ çağrısı yok; saniyeler sürer. Değer/sır yazdırmaz, yalnız dosya:satır.
 // Derin (elle/ajan) bulgular docs/brain/BACKLOG.md içinde tutulur. Kural: docs/brain/actions/audit.md
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
-import { health, healthScore, HEALTH } from "./vault.mjs";
+import { dirHygiene, health, healthScore, HEALTH } from "./vault.mjs";
 import { dueForReview, ACCEPT_REVIEW_DAYS } from "./vault-lib.mjs";
 import { join } from "node:path";
 
@@ -246,6 +246,11 @@ const accDue = dueForReview([...VERIFIED.map((v) => ({ label: `${v.id} ${v.file}
 // Aksiyon adları wiki sayfalarıyla çakışabilir (ai-assistant ↔ AI-Assistant): yol nitelikli bağlantı
 const kbList = (rows) => rows.map((r) => { const n = r.f.split("/").pop().replace(/\.md$/, ""); return `[[${r.f.replace(/^docs\/brain\//, "").replace(/\.md$/, "")}|${n}]] ${r.kb} KB`; }).join(", ");
 const vs = healthScore(vh);
+const dh = dirHygiene();
+// Kasa ölçümü (KASA-YOL-HARITASI O5): sayılar koddan sayılır, notlara elle yazılmaz; önce/sonra karşılaştırması için
+const cntFiles = (dir, re) => { try { return readdirSync(join(ROOT, dir)).filter((f) => re.test(f)).length; } catch { return 0; } };
+let colorGroups = 0; try { colorGroups = (JSON.parse(readFileSync(join(ROOT, ".obsidian", "graph.json"), "utf8")).colorGroups || []).length; } catch { /* graph.json yok */ }
+const measure = { actions: cntFiles("docs/brain/actions", /\.md$/), details: cntFiles("docs/brain/details", /\.md$/), canvas: cntFiles("docs/brain", /\.canvas$/), bases: cntFiles("docs/brain/bases", /\.base$/), tests: cntFiles("scripts/tests", /\.test\.cjs$/), colorGroups };
 const vaultHealth = [
   `- **Kasa sağlık skoru: ${vs.score}/100**${vs.parts.length ? ` (ceza: ${vs.parts.map(([k, p]) => `${k} −${p}`).join(", ")})` : " (ceza yok)"}`,
   `- Kabul listesi inceleyeni: ${Object.entries(accBy).map(([k, c]) => `${k} ${c}`).join(", ")}${accBy.agent ? " (agent incelemesi kurucu onayı yerine geçmez; kurucu gözden geçirince kayda `by: \"kurucu\"` yaz)" : ""}`,
@@ -255,7 +260,9 @@ const vaultHealth = [
   `- Kod notun önüne geçti (izlenen kod, aksiyon notundan >${HEALTH.driftDays} gün sonra değişti; ön yazı \`watches\`): ${vh.drift.length ? vh.drift.slice(0, 8).map((d) => `[[actions/${d.action}|${d.action}]] (${d.days} gün; \`${d.file}\` ${d.code}, not ${d.doc})`).join(", ") + (vh.drift.length > 8 ? ` …(+${vh.drift.length - 8})` : "") : "yok"}`,
   `- Wiki TR↔EN kayması (çiftin biri >${HEALTH.wikiDriftDays} gün geride): ${vh.wiki.length ? vh.wiki.map((w) => `\`${w.behind}\` geride (${w.days} gün; çift ${w.tr} / ${w.en})`).join(", ") : "yok"}`,
   `- Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; ${vh.links.weakTotal} not): ${vh.links.weak.length ? vh.links.weak.map((x) => `\`${x.f}\` (${x.n})`).join(", ") : "yok"}`,
-  `- Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): ${vh.links.lonely.length ? vh.links.lonely.join(", ") : "yok"}`,
+  `- Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): ${vh.links.lonely.length ? vh.links.lonely.join(", ") : "yok"}${(vh.links.reasoned || []).length ? ` · gerekçeli ayrık: ${vh.links.reasoned.length}` : ""}`,
+  `- Kasa ölçümü: ${measure.actions} aksiyon, ${measure.details} ayrıntı, ${measure.canvas} tuval, ${measure.bases} Base dosyası, ${measure.colorGroups} grafik renk grubu, ${measure.tests} test dosyası`,
+  `- Dizin hijyeni (hiçbir notun bağlamadığı tuval/Base/ek: ${dh.orphans.length ? dh.orphans.map((f) => `\`${f}\``).join(", ") : "yok"}; yalnız .gitkeep taşıyan klasör: ${dh.keepOnly.length ? dh.keepOnly.map((f) => `\`${f}\``).join(", ") : "yok"})`,
   `- Kural→test bağı (\`enforcedBy\`): ${vh.enforce.covered}/${vh.enforce.actions} aksiyonda tanımlı${vh.enforce.uncovered.length ? `; testsiz: ${vh.enforce.uncovered.slice(0, 12).join(", ")}${vh.enforce.uncovered.length > 12 ? ` …(+${vh.enforce.uncovered.length - 12})` : ""}` : ""}; hiçbir aksiyonda anılmayan test: ${vh.enforce.orphanTests.length}/${vh.enforce.tests}`,
   `- ${HEALTH.staleDays} günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: ${vh.stale.length ? vh.stale.slice(0, 12).map((x) => `\`${x.f.split("/").pop().replace(/\.md$/, "")}\` (${x.d})`).join(", ") + (vh.stale.length > 12 ? ` …(+${vh.stale.length - 12})` : "") : "yok"} (kod değiştiyse içerik güncel mi bak)`,
   `- Kabul listesi yeniden inceleme (>${ACCEPT_REVIEW_DAYS} gün): ${accDue.length ? accDue.slice(0, 8).map((x) => `\`${x.label}\` (${x.on || "tarihsiz"})`).join(", ") : "yok"}`,

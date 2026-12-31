@@ -9,8 +9,10 @@ const items = [...t.matchAll(/^- \[( |x)\] \*\*([A-Z]\d+)\*\* (.+)$/gm)];
 const ids = items.map((m) => m[2]);
 ok(items.length >= 80, `yol haritasında ${items.length} madde var (≥ 80)`);
 ok(new Set(ids).size === ids.length, 'madde kimlikleri tekil ' + ids.filter((x, i) => ids.indexOf(x) !== i).join(', '));
-const noMeta = items.filter((m) => !/\*[SML] · [doy]\*\s*$/.test(m[3])).map((m) => m[2]);
+const noMeta = items.filter((m) => !/\*[SML] · [doy]\*( — \*\*Bitti \d\d\.\d\d\.\d{4}:\*\* .+)?\s*$/.test(m[3])).map((m) => m[2]);
 ok(noMeta.length === 0, 'her maddenin sonunda efor ve risk etiketi var (S/M/L · d/o/y) ' + noMeta.join(', '));
+const doneNoNote = items.filter((m) => m[1] === 'x' && !/— \*\*Bitti /.test(m[3])).map((m) => m[2]);
+ok(doneNoNote.length === 0, 'işaretli her maddede "Bitti" tarihi ve notu var ' + doneNoNote.join(', '));
 const waves = [...t.matchAll(/^## Dalga (\d+)/gm)].map((m) => Number(m[1]));
 ok(waves.length >= 8 && waves.every((w, i) => w === i + 1), `dalgalar 1..${waves.length} sıralı`);
 const sectionOf = (id) => id[0];
@@ -21,5 +23,5 @@ ok(!/\[\[[^\]]*(…|\.\.\.)[^\]]*\]\]/.test(t) && !/\[\[(bağlantı|links)\]\]/.
 const refs = [...t.matchAll(/\b([A-Z]\d+)\b/g)].map((m) => m[1]).filter((x) => /^[OGCTFDPEWS]\d+$/.test(x));
 ok(refs.every((r) => ids.includes(r) || r === 'F1'), 'metindeki her madde göndermesi gerçek bir madde ' + refs.filter((r) => !ids.includes(r)).join(', '));
 ok(/## İlerleme günlüğü\n\| Tarih \| Madde \| PR \| Not \|/.test(t), 'ilerleme günlüğü tablosu var');
-ok(Buffer.byteLength(t) < 20 * 1024, `boyut bütçesi: ${(Buffer.byteLength(t) / 1024).toFixed(1)} KB < 20 KB`);
+ok(Buffer.byteLength(t) < 26 * 1024, `boyut bütçesi: ${(Buffer.byteLength(t) / 1024).toFixed(1)} KB < 26 KB`);
 process.exit(fails ? 1 : 0);

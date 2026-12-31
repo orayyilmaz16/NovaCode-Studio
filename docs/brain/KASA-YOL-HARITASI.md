@@ -14,13 +14,13 @@ type: rehber
 5. Bu dosyadaki örnekler çift köşeli parantezle bağlantı yazmaz (denetim bunları gerçek bağlantı sayar).
 
 ## Dalga 1: Ölç ve temizle (hızlı, risksiz)
-- [ ] **O1** Açık iş listesini temizle: bitmiş `kasa-dilim-1..5` devir notlarındaki bayat "Açık:" satırlarını `npm run durum:dogrula` ile kapat (oturum başı hook'u 6 bitmiş işi hâlâ gösteriyor). *S · d*
-- [ ] **O2** Yaklaşan boyutlar (≥ 16 KB, 11 not: performance 19, is-yuku-7-tur 19, updates 18, eklenti-api-tasarimi 18, obsidian 17, ci-cd 17, ai-assistant 17 …): `kasa-split.mjs` ile sırayla böl; skor −10 cezasını kaldırır. *M · d*
-- [ ] **O3** `obsidian.md` içindeki "16 renk grubu" yanlışı: `graph.json` gerçekte 15 grup; not düzelt. Sayıları elle yazmak yerine üretilen bloğa al (bkz. P8). *S · d*
-- [ ] **O4** Komşusu olmayan 6 aksiyon (analytics, doc-sync, lsp, merge-conflicts, sync-deploy, testing): ortak kod/test ilişkisi ya da gerekçe notu ekle. *S · d*
-- [ ] **O5** Başlangıç ölçüm tablosunu `docs/brain/` altında otomatik üret (skor, not/bağlantı sayısı, tuval/Base sayısı, grafik açılış süresi `obsidian:live`'dan) ve sonraki her maddeden önce/sonra karşılaştır. *M · d*
-- [ ] **O6** `.obsidian/graph.json`'daki Obsidian kaynaklı `scale` gürültüsü: `vault.mjs` karşılaştırmasında görünüm alanlarını (`scale`, `close`) yok say (auto-commit zaten yok sayıyor, ama `brain` farkı "kirli" gösteriyor). *S · d*
-- [ ] **O7** Dizin hijyeni raporu: boş klasör (`notlar/taslaklar`), sahipsiz `.base`/`.canvas`, hiçbir yerden bağlanmayan ek dosyalar. *S · d*
+- [x] **O1** Açık iş listesini temizle: bitmiş `kasa-dilim-1..5` devir notlarındaki bayat "Açık:" satırlarını `npm run durum:dogrula` ile kapat (oturum başı hook'u 6 bitmiş işi hâlâ gösteriyor). *S · d* — **Bitti 31.12.2026:** 5 bitmiş `kasa-dilim` notunda `Açık:` kapatıldı (kalıcı çözüm P10).
+- [x] **O2** Yaklaşan boyutlar (≥ 16 KB, 11 not: performance 19, is-yuku-7-tur 19, updates 18, eklenti-api-tasarimi 18, obsidian 17, ci-cd 17, ai-assistant 17 …): `kasa-split.mjs` ile sırayla böl; skor −10 cezasını kaldırır. *M · d* — **Bitti 31.12.2026:** 6 aksiyon bölündü (performance, updates, obsidian, editor-tools, ci-cd, agent-board). Kalan yaklaşanlar: ui-design, ai-assistant (taşınacak büyük bölüm yok), is-yuku-7-tur, eklenti-api-tasarimi (ayrıntı notları, aracın kapsamı dışı).
+- [x] **O3** `obsidian.md` içindeki "16 renk grubu" yanlışı: `graph.json` gerçekte 15 grup; not düzelt. Sayıları elle yazmak yerine üretilen bloğa al (bkz. P8). *S · d* — **Bitti 31.12.2026:** Notlarda yanlış sayı kalmamıştı; kalıcı çözüm olarak AUDIT'e koddan sayılan "Kasa ölçümü" satırı eklendi (renk grubu sayısı dahil).
+- [x] **O4** Komşusu olmayan 6 aksiyon (analytics, doc-sync, lsp, merge-conflicts, sync-deploy, testing): ortak kod/test ilişkisi ya da gerekçe notu ekle. *S · d* — **Bitti 31.12.2026:** 6 aksiyona ön yazıda `komsu-gerekce` yazıldı; bekçi bunları ayrı sayar.
+- [x] **O5** Başlangıç ölçüm tablosunu `docs/brain/` altında otomatik üret (skor, not/bağlantı sayısı, tuval/Base sayısı, grafik açılış süresi `obsidian:live`'dan) ve sonraki her maddeden önce/sonra karşılaştır. *M · d* — **Bitti 31.12.2026:** AUDIT "Kasa ölçümü" satırı (aksiyon, ayrıntı, tuval, Base, renk grubu, test). Grafik açılış süresi `obsidian:live` çıktısında kalır, AUDIT'e girmez (CI'da Obsidian yok).
+- [x] **O6** `.obsidian/graph.json`'daki Obsidian kaynaklı `scale` gürültüsü: `vault.mjs` karşılaştırmasında görünüm alanlarını (`scale`, `close`) yok say (auto-commit zaten yok sayıyor, ama `brain` farkı "kirli" gösteriyor). *S · d* — **Bitti 31.12.2026:** Zaten karşılanıyor: `graphViewOnly` (auto-commit) görünüm gürültüsünü yok sayar, testi var.
+- [x] **O7** Dizin hijyeni raporu: boş klasör (`notlar/taslaklar`), sahipsiz `.base`/`.canvas`, hiçbir yerden bağlanmayan ek dosyalar. *S · d* — **Bitti 31.12.2026:** `dirHygiene` + AUDIT "Dizin hijyeni" satırı + `dir-hygiene.test.cjs`.
 
 ## Dalga 2: Grafik görünümü
 - [ ] **G1** Grafik süzgeç kitaplığı: `MAP.md` "Grafik görünümleri" listesine yeni arama dizileri ekle: Güvenlik/KVKK, CI ve iş akışı, Test, Sürüm, Karar, Açık işler, Bayat, Yetim. Üreteç `GRAPH_VIEWS`. *S · d*
@@ -137,4 +137,5 @@ Mevcut: palet "Proje beyni", arama, bağlantı gezintisi, Editörde aç. Hepsi y
 ## İlerleme günlüğü
 | Tarih | Madde | PR | Not |
 |---|---|---|---|
-| 31.12.2026 | (liste oluşturuldu) | — | Başlangıç ölçümü yukarıda |
+| 31.12.2026 | (liste oluşturuldu) | #964 | Başlangıç ölçümü yukarıda |
+| 31.12.2026 | O1–O7 (Dalga 1) | bu PR | 6 not bölündü, `komsu-gerekce`, `dirHygiene`, AUDIT ölçüm satırı |

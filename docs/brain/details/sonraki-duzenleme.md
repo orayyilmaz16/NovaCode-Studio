@@ -17,7 +17,7 @@ Ayarlar > Yapay zekâ > "Sonraki düzenleme tahmini" (`NextEditPanel.tsx`, yerel
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[editor-tools]]
-- **Kardeş notlar:** [[editor-nav-4-tur]] · [[editor-tools-dorduncu-tur-24-12-2026]] · [[editor-tools-gezinti-izi-menusu-24-12-2026]] · [[editor-tools-sekme-gruplari-kaydedilmedi-ve-girinti-g]] · [[env-maske]]
+- **Kardeş notlar:** [[editor-nav-4-tur]] · [[editor-tools-diskle-karsilastir-23-12-2026-ikinci-tur]] · [[editor-tools-dorduncu-tur-24-12-2026]] · [[editor-tools-gezinti-izi-menusu-24-12-2026]] · [[editor-tools-sekme-gruplari-kaydedilmedi-ve-girinti-g]] · [[env-maske]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 

@@ -1,6 +1,7 @@
 ---
 action: analytics
 purpose: Anonim, rızaya bağlı kullanım sayacı: ne sayılır, ne gönderilir, nerede toplanır, KVKK ve geri alma
+komsu-gerekce: "Tek başına bir ürün alanı: anonim sayaç, başka aksiyonla ortak kod ya da test paylaşmaz (rıza ve gizlilik sınırı bilinçli ayrı tutulur)."
 reads: [CLAUDE, security-kvkk, settings, i18n, monitoring]
 writes: [DECISIONS, CHANGELOG, security-kvkk]
 watches: [src/services/analytics.ts, server/analytics-deploy/, electron/app/analytics.cjs]
