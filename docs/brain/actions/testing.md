@@ -75,7 +75,7 @@ Test panelinde başarısız test varken ve çalıştırıcı biliniyorsa (jest, 
 - **Komşu aksiyonlar:** [[debugging]] (kod ×1)
 - **Son devir notları:** [[20261231-223528-hd3-basarisiz-8513|31.12.2026 · hd3-basarisiz]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#31.12.2026 — test Yerel depo anahtar kaydı (G4, 1. dilim)|31.12.2026 — [test  Yerel depo anahtar kaydı (G4, 1. di…]] · [[DECISIONS#31.12.2026 — test Lint için Biome, kapsam için kendi V8 betiği (E2/E4; kurucu onayı)|31.12.2026 — [test  Lint için Biome, kapsam için kendi …]] · [[karar-2026-12#26.12.2026 — ai Çoklu klasör çalışma alanı (G69) kök kümesi + yol doğrulaması genişlemesi, ağaç/LSP/ajan kapsam dışı (kurucu talimatıyla not gösterilmeden uygulandı)|26.12.2026 — [ai  Çoklu klasör çalışma alanı (G69): kök…]] · [[karar-2026-12#24.12.2026 — eklenti Eklenti imzası yerel doğrulama çekirdeği + yerel TOFU + `nova-ext` aracı; mağaza ertelendi, geliştirici modu kalır (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — [eklenti  Eklenti imzası: yerel doğrulama …]] · [[karar-2026-12#24.12.2026 — test Görüntüleyiciler beşinci tur 64 MB akışlı JSON, SQLite sütun süzme (parametreli LIKE), görsel yan yana/üst üste karşılaştırma, CSV dosyaya aktarma, "bu dosyada" rozeti, gerçek Electron e2e (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — [test  Görüntüleyiciler beşinci tur: 64 MB…]]
-- **Son sürümler (tahmini):** [[v1.44.16]] · [[v1.44.8]] · [[v1.42.1]]
+- **Son sürümler (tahmini):** [[v1.44.41]] · [[v1.44.16]] · [[v1.44.8]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 
