@@ -2,6 +2,13 @@
 
 Bu klasör, projeyi çalıştıran her ajanın (Claude Code, alt ajanlar, CI botları) ve insanın **aynı bağlamdan** başlaması için vardır. Bilgi tek yerde durur; dosyalar birbirine çift köşeli parantezli bağlantılarla işaret eder, kopyalamaz.
 
+## İlk 5 dakika (yeni oturum için asgari okuma)
+1. Bu dosyanın "Okuma sırası" bölümü (aşağıda): CLAUDE → AGENT (Durum) → STATE.
+2. İşin alanını söyle, tek komutla okuma planını al: `npm run beyin -- <aksiyon>` (aksiyon, ayrıntı, kod, test, karar sırayla).
+3. Aksiyon notunu aç; yalnız gereken satırları oku (tüm repoyu tarama). Kural ve koruyan test notun ön yazısındadır.
+4. Soru "X nerede?" ise [[NEREDE]]; neden böyle ise `npm run karar -- "metin"`.
+5. Bitirirken: ilgili aksiyon notu, karar (varsa), sürüm notu, devir notu; `npm run brain` ve `npm run brain:check`.
+
 ## Okuma sırası (oturum başı)
 1. [[CLAUDE]] — kalıcı kurallar (kısa).
 2. [[AGENT]] — iş akışı ve **Durum** (devir notu).

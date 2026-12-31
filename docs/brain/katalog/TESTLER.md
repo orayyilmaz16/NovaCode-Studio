@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: cd92a8a2a208
+kaynak-ozeti: 0cc1c83cd9cd
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `cd92a8a2a208`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `0cc1c83cd9cd`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-375 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+376 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -198,6 +198,7 @@ kaynak-ozeti: cd92a8a2a208
 | `kasa-bekci.test.cjs` | Kasa bekçisi (scripts/kasa-bekci.mjs + .github/workflows/kasa-bekci.yml): karar yaşlanması, bölme taslağı, rapor, iş akışı. | [[actions/obsidian|obsidian]] |
 | `kasa-sema.test.cjs` | Kasa ön yazı şeması (scripts/kasa-sema.mjs, F1–F7): değer doğrulama, yasak kişi alanları, toplu ekleme (deneme), doğrulama tarihi, gerçek ka | [[actions/obsidian|obsidian]] |
 | `kasa-split.test.cjs` | scripts/kasa-split.mjs applySplit: bölüm gövdesi aynen taşınır, ana notta başlık + işaretçi kalır, ayrıntı notu parent ön yazısı alır. | [[actions/obsidian|obsidian]] |
+| `kasa-stil.test.cjs` | Proje beyni iyileştirmeleri (Dalga 7): aksiyon özeti çıtası (P2), bağlam bütçesi (P3), beyin komutu (P4), sayı tutarlılığı (P8), Açık: uyarı | [[actions/obsidian|obsidian]] |
 | `kasa-yol-haritasi.test.cjs` | docs/brain/KASA-YOL-HARITASI.md biçimi: kimlikler tekil ve sıralı dalgalarda, her madde efor ve risk taşır, çift köşeli örnek yok, günlük ta | [[actions/obsidian|obsidian]] |
 | `katalog.test.cjs` | Üretilen katalog belgeleri (scripts/katalog.mjs, Dalga 6): güncel, eksiksiz, deterministik, gizli bilgi yok, i18n/analitik/lisans bulguları  | [[actions/obsidian|obsidian]] |
 | `keybinding-presets.test.cjs` | Klavye ön ayarları (src/services/keybindings.ts): her ön ayar geçerli, kendi içinde çakışmasız, sabit tuşlara dokunmaz; arayüz bağı. | [[actions/shortcuts|shortcuts]] |

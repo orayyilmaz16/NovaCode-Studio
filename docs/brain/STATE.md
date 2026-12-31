@@ -47,6 +47,8 @@
 | `karar` | `node scripts/karar.mjs` |
 | `kasa:sema` | `node scripts/kasa-sema.mjs` |
 | `kasa:sema-ekle` | `node scripts/kasa-sema-ekle.mjs` |
+| `beyin` | `node scripts/beyin.mjs` |
+| `kasa:stil` | `node scripts/kasa-stil.mjs` |
 | `katalog` | `node scripts/katalog.mjs` |
 | `katalog:check` | `node scripts/katalog.mjs --check` |
 | `brain:check` | `node scripts/brain.mjs --check` |
@@ -94,8 +96,8 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | Bileşenler | 191 | 30095 | `SettingsPage.tsx` 1196, `FileTree.tsx` 1153, `GitPanel.tsx` 1118 |
 | Servisler | 271 | 21176 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 370 |
 | i18n | 51 | 12870 | `uiTextAi.ts` 1181, `uiTextTheme.ts` 1150, `uiText.ts` 1075 |
-| Betikler | 90 | 14578 | `e2e-live.cjs` 2615, `vault.mjs` 1590, `health-monitor.mjs` 679 |
-| Testler | 377 | 31485 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
+| Betikler | 92 | 14684 | `e2e-live.cjs` 2615, `vault.mjs` 1590, `health-monitor.mjs` 679 |
+| Testler | 378 | 31550 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
 | Sunucu | 2 | 587 | `sync-server.mjs` 451, `analytics-server.mjs` 136 |
 
 ## IPC kanalları
@@ -557,6 +559,7 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | [[LOG]] | `docs/brain/LOG.md` | Değişiklik günlüğü (otomatik) |
 | [[MAP]] | `docs/brain/MAP.md` | Kasa haritası |
 | [[MIMARI]] | `docs/brain/MIMARI.md` | Mimari genel bakış |
+| [[NEREDE]] | `docs/brain/NEREDE.md` | Sık sorulan "X nerede, nasıl yapılır?" sorularının kısa cevap dizini: komut, dosya ve ilgili aksiyon |
 | [[Gelen-kutusu]] | `docs/brain/notlar/Gelen-kutusu.md` | Gelen kutusu |
 | [[ONBOARDING]] | `docs/brain/ONBOARDING.md` | Yeni katkıcı rehberi |
 | [[PANO]] | `docs/brain/PANO.md` | Kasa panosu |
