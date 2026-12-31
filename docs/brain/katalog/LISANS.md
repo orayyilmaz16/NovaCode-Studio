@@ -1,16 +1,17 @@
 ---
 type: katalog
 purpose: Doğrudan bağımlılıklar ve lisansları, copyleft uyarısı
-kaynak-ozeti: 59d738cff9d0
+kaynak-ozeti: 44171864082c
 ---
 # Bağımlılık ve lisans envanteri
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `59d738cff9d0`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `44171864082c`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-38 doğrudan bağımlılık (çalışma zamanı 6, geliştirme 32). Lisans bilgisi kurulu paketin `package.json`'ından okunur; bu belge hukuki görüş değildir.
+39 doğrudan bağımlılık (çalışma zamanı 6, geliştirme 33). Lisans bilgisi kurulu paketin `package.json`'ından okunur; bu belge hukuki görüş değildir.
 
 ## Lisans dağılımı
 - MIT: 34
+- MIT OR Apache-2.0: 1
 - MPL-2.0: 1
 - ISC: 1
 - çoklu: 1
@@ -22,6 +23,7 @@ Doğrudan bağımlılıklarda yok.
 ## Liste
 | Paket | İstenen sürüm | Lisans | Tür |
 |---|---|---|---|
+| `@biomejs/biome` | `^2.6.12` | MIT OR Apache-2.0 | geliştirme |
 | `@lydell/node-pty` | `^1.1.0` | MIT | çalışma zamanı |
 | `@monaco-editor/react` | `^4.7.0` | MIT | geliştirme |
 | `@tailwindcss/vite` | `^4.3.5` | MIT | geliştirme |

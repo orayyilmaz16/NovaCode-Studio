@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261231-145525-proje-e2-e4-80df|31.12.2026 · proje-e2-e4]] → [[docs/brain/actions/audit|audit]]
 - [[20261231-143715-proje-dalga-5-40f3|31.12.2026 · proje-dalga-5]] → [[docs/brain/actions/audit|audit]]
 - [[20261231-135828-proje-dalga-4-10ca|31.12.2026 · proje-dalga-4]] → [[updates]]
 - [[20261231-103837-proje-dalga-3b-0174|31.12.2026 · proje-dalga-3b]] → [[security-kvkk]]

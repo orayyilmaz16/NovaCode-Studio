@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 31.12.2026: E2 Biome lint (hata 0, useExhaustiveDependencies 265 uyarı tabanı, 2 hook ihlali düzeltildi), E4 kendi V8 kapsam betiği (%63,4 bayt kapsamı; c8 reddedildi: 3 orta açık). Açık: kapsam alt süreç başlatıp ortamı temizleyen testleri görmüyor (sync-server %0 görünür). <!-- alan: audit -->
 - 31.12.2026: Dalga 5: E1 tip kaçışı tabanı, E5/E6 (kasa health 10→5,8 sn), E7 ve F1 zaten vardı. Açık: E2 (ESLint) ve E4 (kapsam) yeni dev bağımlılık kararı bekliyor; F2 açılış kapısı için ≥ 20 sürümlük veri birikmeli. <!-- alan: audit -->
 - 31.12.2026: Dalga 4: A3 deneme planı yazıldı (24 deneme, 36 açık iş bağlandı), D2 zaten kodda (update-helper), D4 wiki platform tablosu. Açık: D1, D7, J1, K1 kurucunun gerçek makine denemesini bekliyor (docs/brain/details/gercek-makine-deneme-plani.md); D7 geri alma tatbikatı beta çıkarmayı gerektirir. <!-- alan: updates -->
 - 31.12.2026: Dalga 3 dilim 2: C3 (yol adlı 6 IPC incelendi), C4 (trust-coverage), C5 (kurulum betiği tabanı), C6 (pre-push gizli kapı), C8 (egress onay testi), I1 (ajan komut sınıflandırıcı açığı kapandı). Açık: ajan penceresi arayüz gezintisi (I11) yapılmadı. <!-- alan: security-kvkk -->
@@ -164,5 +165,4 @@ Kurallar:
 - 31.12.2026: Yol haritasının kalanı kapatıldı: gezgin v3 (E4, E5, E7), C4, C6, C8, T1, T6, S5 ve diğerleri; C9, G8, P6, W1, W2 gerekçeyle yapılmayacak/yapılamadı olarak işaretlendi. S3 (ilk gün denemesi) bir insanın yapacağı iş. Açık: yok (KASA-YOL-HARITASI'nda kapandı; D7 hukuk onayı PROJE-YOL-HARITASI B5'te). <!-- alan: obsidian -->
 - 31.12.2026: Kurucu kararları (F3, G3, P7, E8 CLI, D7 taslak, S2, açık tema renkleri) ve ertelenenlerin çoğu (P5, D4, D5, G2, T3, S1, D11) uygulandı; kasa skoru 100. Açık: yok (KASA-YOL-HARITASI'nda kapandı; D7 hukuk onayı PROJE-YOL-HARITASI B5'te). <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 9–10: W3–W6 ve S6 yapıldı (GUVENLIK-ESLEME kataloğu, belge-tutarlilik testi, katkı rehberi, wiki adres düzeltmesi). Açık: yok (KASA-YOL-HARITASI'nda kapandı; D7 hukuk onayı PROJE-YOL-HARITASI B5'te). <!-- alan: obsidian -->
-- 31.12.2026: Kasa yol haritası Dalga 8 (beyin gezgini v2): E1, E2, E3, E9, E6 kısmen. Açık: yok (KASA-YOL-HARITASI'nda kapandı; D7 hukuk onayı PROJE-YOL-HARITASI B5'te). <!-- alan: obsidian -->
 <!-- durum:end -->

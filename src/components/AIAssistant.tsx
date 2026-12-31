@@ -775,6 +775,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
     return false;
   };
 
+  const prefs = useChatPrefs(); // koşulsuz çağrı: erken dönüşten ÖNCE (hook sırası sabit kalsın)
   if (!api) {
     return (
       <div className="flex flex-col h-full bg-nv-side p-4 text-[12px] text-zinc-400">
@@ -783,8 +784,6 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ activeFile, hasWorkspa
       </div>
     );
   }
-
-  const prefs = useChatPrefs();
   const canSend = (!!input.trim() || images.length > 0) && !busy;
   const icoBtn = 'size-7 rounded-md flex items-center justify-center text-zinc-400 hover:text-zinc-100 hover:bg-nv-hover motion-press disabled:opacity-40';
   const banner = 'mx-3 mt-2 p-2.5 rounded-lg border text-[11.5px] leading-snug';

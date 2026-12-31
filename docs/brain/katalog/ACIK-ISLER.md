@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Devir notlarındaki açık işler: tarih, alan, metin, otomatik doğrulama var mı
-kaynak-ozeti: 18db8dab3b16
+kaynak-ozeti: fd4ec7c7caf8
 ---
 # Açık işler
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `18db8dab3b16`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `fd4ec7c7caf8`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-39 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
+40 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
 
 | Tarih | Not | Alan | Açık iş | Doğrulama |
 |---|---|---|---|---|
@@ -50,3 +50,4 @@ kaynak-ozeti: 18db8dab3b16
 | 31.12.2026 | proje-dalga-3b | security-kvkk | ajan penceresi arayüz gezintisi (I11) yapılmadı. | yok |
 | 31.12.2026 | proje-dalga-4 | updates | D1, D7, J1, K1 kurucunun gerçek makine denemesini bekliyor (docs/brain/details/gercek-makine-deneme-plani.md); D7 geri alma tatbikatı beta ç… | yok |
 | 31.12.2026 | proje-dalga-5 | audit | E2 (ESLint) ve E4 (kapsam) yeni dev bağımlılık kararı bekliyor; F2 açılış kapısı için ≥ 20 sürümlük veri birikmeli. | yok |
+| 31.12.2026 | proje-e2-e4 | audit | kapsam alt süreç başlatıp ortamı temizleyen testleri görmüyor (sync-server %0 görünür). | yok |

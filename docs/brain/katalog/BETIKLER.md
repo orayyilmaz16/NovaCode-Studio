@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: npm betikleri ve scripts/ dosyalarının amacı ve sahibi aksiyon
-kaynak-ozeti: c1fe0d11da5b
+kaynak-ozeti: e75eb5b7039a
 ---
 # Betikler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `c1fe0d11da5b`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `e75eb5b7039a`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-## npm betikleri (79)
+## npm betikleri (81)
 | Komut | Çalıştırır |
 |---|---|
 | `npm run a11y:audit` | `node scripts/a11y-audit.cjs` |
@@ -27,6 +27,7 @@ kaynak-ozeti: c1fe0d11da5b
 | `npm run changelog:add` | `node scripts/changelog-add.mjs` |
 | `npm run ci:lint` | `node scripts/ci-lint.mjs` |
 | `npm run ci:report` | `node scripts/ci-report.mjs` |
+| `npm run coverage` | `node scripts/coverage-report.mjs` |
 | `npm run dev` | `vite` |
 | `npm run docs:check` | `node scripts/top-docs.mjs lint` |
 | `npm run docs:secrets` | `node scripts/doc-secrets.mjs` |
@@ -55,6 +56,7 @@ kaynak-ozeti: c1fe0d11da5b
 | `npm run katalog` | `node scripts/katalog.mjs` |
 | `npm run katalog:check` | `node scripts/katalog.mjs --check` |
 | `npm run links:check` | `node scripts/check-links.mjs` |
+| `npm run lint` | `biome lint` |
 | `npm run live:check` | `node scripts/live-check.cjs` |
 | `npm run not:dogrula` | `node scripts/not-dogrula.mjs` |
 | `npm run nova-ext` | `node scripts/nova-ext.mjs` |
@@ -90,7 +92,7 @@ kaynak-ozeti: c1fe0d11da5b
 | `npm run version:check` | `node scripts/check-version.mjs` |
 | `npm run watch:owner` | `node scripts/watch-owner-check.mjs` |
 
-## scripts/ dosyaları (98)
+## scripts/ dosyaları (99)
 | Dosya | Amaç (ilk yorum satırı) | Sahibi aksiyon (`watches`) |
 |---|---|---|
 | `scripts/a11y-audit.cjs` | Erişilebilirlik denetimi: GERÇEK Electron'u (derlenmiş dist/, ayrı profil, geçici klasör) 8 dilde açar, ana ekranları gezer ve | [[actions/qa-automation|qa-automation]] |
@@ -120,6 +122,7 @@ kaynak-ozeti: c1fe0d11da5b
 | `scripts/ci-report.mjs` | CI/CD sağlık raporu (tek komut): son koşuların süresi, açık CI/kararsız test issue'ları ve son kararlı Release'in zorunlu dosyaları. | [[actions/ci-cd|ci-cd]] |
 | `scripts/ci-timing.mjs` | CI süre özeti: koşunun iş ve adım sürelerini GitHub API'sinden okuyup iş özetine tablo yazar (bilgi; hiçbir şeyi engellemez). | [[actions/ci-cd|ci-cd]] |
 | `scripts/ci-trend.mjs` | CI süre trendi: son N günün BAŞARILI ci-cd koşularının duvar saati (PR / main push ayrı) ve en yavaş işlerin ortancası. | [[actions/ci-cd|ci-cd]] |
+| `scripts/coverage-report.mjs` | Bağımlılıksız test kapsamı (PROJE-YOL-HARITASI E4): Node'un yerleşik V8 kapsamıyla (NODE_V8_COVERAGE) testleri koşar, ana süreç ve betik dos | — |
 | `scripts/dep-changelog.mjs` | Bağımlılık değişikliğinden otomatik CHANGELOG maddesi (tr+en) üretir; sürümü release.mjs hazırlar. | — |
 | `scripts/dep-review.mjs` | Bağımlılık PR incelemesi: iki package.json (taban, PR) arasındaki bağımlılık farkını Markdown yorum olarak yazar (stdout). | — |
 | `scripts/dep-update.mjs` | Bağımlılık otopilotu (kural ve akış: docs/brain/actions/updates.md → "Bağımlılık otopilotu"). | — |

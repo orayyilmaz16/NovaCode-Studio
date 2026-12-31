@@ -42,6 +42,8 @@
     "docs:check": "node scripts/top-docs.mjs lint",
     "sync:main": "node scripts/sync-main.mjs",
     "bugun": "node scripts/bugun.mjs",
+    "lint": "biome lint",
+    "coverage": "node scripts/coverage-report.mjs",
     "durum:add": "node scripts/durum-add.mjs",
     "durum:dogrula": "node scripts/open-items.mjs",
     "changelog:add": "node scripts/changelog-add.mjs",
@@ -198,6 +200,7 @@
     ]
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
     "@monaco-editor/react": "^4.7.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/js-yaml": "^4.0.9",
