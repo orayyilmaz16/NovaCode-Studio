@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261231-060255-beyin-gezgini-v2-2a8c|feat · Proje beyni gezgini]] → [[explorer]] · [[qa-agile]] · [[search-palette]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
