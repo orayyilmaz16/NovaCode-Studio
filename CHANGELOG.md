@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.34 - 31.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Yerel depo:** panel/tercih bayrakları ortak yardımcıya taşındı (davranış aynı).
+
+### English
+#### Improvements
+- **Local storage:** panel/preference flags moved to the shared helper (same behavior).
+
 ## 1.44.33 - 31.12.2026
 <!-- level: patch -->
 ### Türkçe
