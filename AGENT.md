@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 31.12.2026: Kasa yol haritası Dalga 5 (ön yazı şeması): kasa-sema.mjs (kişi adı alanı yasak), types.json, verifyDue, bayat renk grubu, şablonlar. Açık: F3 toplu ekleme (179 nota status) kurucu onayı bekliyor; sıradaki Dalga 6. <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 4 (tablolar): Kasa.base 13 görünüm (kararlar, boyut bütçesi), PANO tablo amaç satırları, base-views testi, obsidian:live temiz. Açık: T1, T3, T6 ön yazı şemasına bağlı; sıradaki Dalga 5. <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 3 (tuvaller): ISAKISI, BOT, KARAR, VERI.canvas (koddan üretilir), tuval bütçesi testi, obsidian:live temiz. Açık: C4, C6 (ok kesişimi), C8, C9 ertelendi; sıradaki Dalga 4 (tablolar). <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 2 (grafik): süzgeç kitaplığı +4, hub'sız görünüm, göreve göre odak tablosu, karar arşivi ay süzgeçleri, renk kontrast testi (harita grubu beyazdan gök mavisine), AUDIT grafik bütçesi ve bağlantı üçgeni. Açık: G2 etiket sözlüğü (F1 ile) ve G8 bu hafta tuvali (ertelendi); sıradaki Dalga 3. <!-- alan: obsidian -->
@@ -164,5 +165,4 @@ Kurallar:
 - 30.12.2026: Kasa 6. dilim: Base bu hafta görünümü (Obsidian'da doğrulandı) ve Proje beyni not gezgini (salt okunur, yerel, gerçek Electron'da denendi). Açık: yok. <!-- alan: obsidian -->
 - 30.12.2026: Kasa 5. dilim: onboarding ilk gün yolu, mobil okuma notu. Açık: yok (31.12.2026: kalanlar docs/brain/KASA-YOL-HARITASI.md'ye taşındı) <!-- alan: obsidian -->
 - 30.12.2026: Kasa 4. dilim: karar --ekle, bekçi haftanın özeti. Açık: yok (31.12.2026: kalanlar docs/brain/KASA-YOL-HARITASI.md'ye taşındı) <!-- alan: obsidian -->
-- 30.12.2026: Kasa 3. dilim: belge doğruluk denetimi testi (yol, npm, tuval, zayıf bağ). Açık: yok (31.12.2026: kalanlar docs/brain/KASA-YOL-HARITASI.md'ye taşındı) <!-- alan: obsidian -->
 <!-- durum:end -->

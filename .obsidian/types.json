@@ -2,6 +2,12 @@
   "types": {
     "action": "text",
     "purpose": "text",
+    "komsu-gerekce": "text",
+    "status": "text",
+    "risk": "text",
+    "kvkk": "text",
+    "area": "text",
+    "verified": "text",
     "type": "text",
     "parent": "text",
     "month": "text",

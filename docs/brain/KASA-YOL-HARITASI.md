@@ -56,13 +56,13 @@ type: rehber
 - [x] **T8** PANO'da her tablonun yanında tek satır amaç ve "ne zaman bakılır" notu. *S · d* — **Bitti 31.12.2026:** `BASE_PURPOSE`: PANO'da her tablonun altında "amaç + Ne zaman" satırı (test sınar).
 
 ## Dalga 5: Ön yazı şeması (kasa dili)
-- [ ] **F1** Ortak alanlar: `status` (taslak, güncel, bayat, arşiv), `area`, `risk` (d/o/y), `kvkk` (yok/var), `verified` (GG.AA.YYYY). **Kişi adı alanı yok** (KVKK: rol yazılır, ad yazılmaz). *S · o*
-- [ ] **F2** Şema doğrulama testi: izinli değerler, zorunlu alanlar (aksiyon/ayrıntı/karar), `PROPERTY_TYPES` ile uyum. *M · o*
-- [ ] **F3** Toplu ön yazı ekleme betiği: önce `--dry-run` raporu, sonra `--apply`; **onay ister** (430 dosyaya dokunur). *M · y*
-- [ ] **F4** `.obsidian/types.json` üretecini yeni alanlarla genişlet (liste/tarih/onay kutusu türleri). *S · d*
-- [ ] **F5** Bekçi: `verified` 180+ gün → "içerik hâlâ doğru mu?" (şimdi yalnız koda göre bayatlık var). *S · d*
-- [ ] **F6** `status: bayat` işaretli notları Base ve grafikte soluklaştır (renk grubu + CSS). *S · d*
-- [ ] **F7** `docs/brain/sablonlar/` şablonlarını yeni ön yazı alanlarıyla güncelle; şablonlardan üretilen not şema testini geçmeli. *S · d*
+- [x] **F1** Ortak alanlar: `status` (taslak, güncel, bayat, arşiv), `area`, `risk` (d/o/y), `kvkk` (yok/var), `verified` (GG.AA.YYYY). **Kişi adı alanı yok** (KVKK: rol yazılır, ad yazılmaz). *S · o* — **Bitti 31.12.2026:** `scripts/kasa-sema.mjs` `SCHEMA`: status, risk, kvkk, verified (GG.AA.YYYY), area; hepsi isteğe bağlı. Kişi adı alanları (owner, author, sahip, yazar …) YASAK ve testle sınanır.
+- [x] **F2** Şema doğrulama testi: izinli değerler, zorunlu alanlar (aksiyon/ayrıntı/karar), `PROPERTY_TYPES` ile uyum. *M · o* — **Bitti 31.12.2026:** `validateFm` + `checkSchema` (gerçek kasa 190 not, 0 hata) + `kasa-sema.test.cjs`; AUDIT "Ön yazı şeması" satırı.
+- [x] **F3** Toplu ön yazı ekleme betiği: önce `--dry-run` raporu, sonra `--apply`; **onay ister** (430 dosyaya dokunur). *M · y* — **Bitti 31.12.2026:** `npm run kasa:sema-ekle` yazıldı ve DENEME modunda doğrulandı (179 nota `status: güncel` eklenecek). `--apply` ÇALIŞTIRILMADI: 179 dosyaya toplu yazma kurucu onayı bekliyor.
+- [x] **F4** `.obsidian/types.json` üretecini yeni alanlarla genişlet (liste/tarih/onay kutusu türleri). *S · d* — **Bitti 31.12.2026:** `PROPERTY_TYPES` + `.obsidian/types.json` yeni alanlarla yenilendi (hepsi metin; tarih GG.AA.YYYY olduğu için Obsidian tarih türü kullanılmadı).
+- [x] **F5** Bekçi: `verified` 180+ gün → "içerik hâlâ doğru mu?" (şimdi yalnız koda göre bayatlık var). *S · d* — **Bitti 31.12.2026:** `verifyDue`: `verified` (ya da eski `doğrulandı` işareti) 180 günden eski notlar, AUDIT "Doğrulama tarihi" satırı.
+- [x] **F6** `status: bayat` işaretli notları Base ve grafikte soluklaştır (renk grubu + CSS). *S · d* — **Bitti 31.12.2026:** Grafikte `[status:bayat]` ilk renk grubu (kurşun gri); `status: bayat` işaretli not hemen ayrışır. Henüz işaretli not yok.
+- [x] **F7** `docs/brain/sablonlar/` şablonlarını yeni ön yazı alanlarıyla güncelle; şablonlardan üretilen not şema testini geçmeli. *S · d* — **Bitti 31.12.2026:** `sablon-aksiyon` ve `sablon-ayrinti` şablonları `status: güncel` taşır; test sınar.
 
 ## Dalga 6: Belge toplama (üretilen katalog belgeler)
 Hepsi koddan üretilir, elle yazılmaz; değer/anahtar/e-posta içermez.
@@ -142,3 +142,4 @@ Mevcut: palet "Proje beyni", arama, bağlantı gezintisi, Editörde aç. Hepsi y
 | 31.12.2026 | G1, G3 (ölçüm + hub'sız süzgeç), G4–G7, G9, G10 (Dalga 2) | bu PR | G2 (etiket sözlüğü) ve G8 (bu hafta tuvali) sonraki dilime kaldı |
 | 31.12.2026 | C1, C2, C3, C5, C7 (Dalga 3) | bu PR | 4 yeni üretilen tuval; C4, C6 (kısmen), C8, C9 gerekçeyle ertelendi |
 | 31.12.2026 | T2, T4, T5, T7, T8 (Dalga 4) | bu PR | Kasa.base 13 görünüm, `obsidian:live` temiz; T1, T3, T6 ön yazı şemasına (F1, F5, P10) bağlandı |
+| 31.12.2026 | F1, F2, F4–F7 (Dalga 5); F3 aracı hazır, uygulama onay bekliyor | bu PR | Şema `kasa-sema.mjs`, kişi adı alanı yok; 179 not için `--apply` kurucu onayı |

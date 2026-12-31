@@ -2,6 +2,7 @@
 type: ayrinti
 parent: aksiyon-adi
 purpose: Bu ayrıntı notu neyi anlatır, bir cümle
+status: güncel
 ---
 # {{title}}
 

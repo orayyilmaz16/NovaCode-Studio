@@ -45,6 +45,8 @@
 | `beta:release` | `node scripts/beta-release.mjs` |
 | `brain` | `node scripts/brain.mjs` |
 | `karar` | `node scripts/karar.mjs` |
+| `kasa:sema` | `node scripts/kasa-sema.mjs` |
+| `kasa:sema-ekle` | `node scripts/kasa-sema-ekle.mjs` |
 | `brain:check` | `node scripts/brain.mjs --check` |
 | `links:check` | `node scripts/check-links.mjs` |
 | `kasa:bekci` | `node scripts/kasa-bekci.mjs` |
@@ -90,8 +92,8 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | Bileşenler | 191 | 30095 | `SettingsPage.tsx` 1196, `FileTree.tsx` 1153, `GitPanel.tsx` 1118 |
 | Servisler | 271 | 21176 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 370 |
 | i18n | 51 | 12870 | `uiTextAi.ts` 1181, `uiTextTheme.ts` 1150, `uiText.ts` 1075 |
-| Betikler | 87 | 14306 | `e2e-live.cjs` 2615, `vault.mjs` 1580, `health-monitor.mjs` 679 |
-| Testler | 375 | 31413 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
+| Betikler | 89 | 14426 | `e2e-live.cjs` 2615, `vault.mjs` 1588, `health-monitor.mjs` 679 |
+| Testler | 376 | 31453 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
 | Sunucu | 2 | 587 | `sync-server.mjs` 451, `analytics-server.mjs` 136 |
 
 ## IPC kanalları

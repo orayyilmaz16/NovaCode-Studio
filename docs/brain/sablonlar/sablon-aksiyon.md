@@ -1,6 +1,7 @@
 ---
 action: {{title}}
 purpose: Bu aksiyon neyi yapar, bir cümle
+status: güncel
 reads: [BRAIN]
 writes: [DECISIONS]
 watches: []

@@ -8,6 +8,13 @@
   "collapse-color-groups": false,
   "colorGroups": [
     {
+      "query": "[status:bayat]",
+      "color": {
+        "a": 1,
+        "rgb": 6583435
+      }
+    },
+    {
       "query": "[type:harita]",
       "color": {
         "a": 1,
