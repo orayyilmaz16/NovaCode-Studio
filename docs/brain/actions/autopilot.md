@@ -160,6 +160,6 @@ Secret'lar repoya kod olarak yazılmaz. Değer yapıştırmak için:
 - **İzlediği kod:** `scripts/auto-commit.mjs`, `scripts/auto-commit-lib.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[qa-agile]] (test ×1) · [[qa-automation]] (test ×1)
 - **İlgili kararlar (tahmini):** [[DECISIONS#31.12.2026 — ci Yeni üretilen tuvaller iş akışı, bot PR, karar zaman çizelgesi, dış istek (Dalga 3)|31.12.2026 — [ci  Yeni üretilen tuvaller: iş akışı, bot…]] · [[DECISIONS#30.12.2026 — güvenlik Güvenlik fuzz'ı, bot PR'ı CI'ı ve harden-runner engelleme denemesi (kurucu onayı)|30.12.2026 — [güvenlik  Güvenlik fuzz'ı, bot PR'ı CI'ı …]] · [[karar-2026-11#28.11.2026 (Sürüm hattı bot birleşmesi etiketi ve yayını tetiklemez)|28.11.2026 (Sürüm hattı: bot birleşmesi etiketi ve yayı…]] · [[karar-2026-11#28.11.2026 (Otopilot zamanlanmış tarama, sprint devri, proje senkronu, mekanik düzeltme)|28.11.2026 (Otopilot: zamanlanmış tarama, sprint devri,…]] · [[karar-2026-11#28.11.2026 (Milestone yapısı sprint ve karar)|28.11.2026 (Milestone yapısı: sprint ve karar)]]
-- **Son sürümler (tahmini):** [[v1.44.2]] · [[v1.27.3]] · [[v1.26.1]]
+- **Son sürümler (tahmini):** [[v1.44.37]] · [[v1.44.2]] · [[v1.27.3]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

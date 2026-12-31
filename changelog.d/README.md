@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261231-202853-github-app-belirteci-opsiyonel-2902|improve · Sürüm otomasyonu]] → [[versioning]] · [[autopilot]] · [[doc-sync]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
