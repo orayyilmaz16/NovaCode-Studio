@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.31 - 31.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Ana süreç yapısı:** çökme günlüğü ve pencere düğmeleri kanalları ayrı bir modüle taşındı (davranış aynı).
+
+### English
+#### Improvements
+- **Main process structure:** the crash-log and window-button channels moved into their own module (same behavior).
+
 ## 1.44.30 - 31.12.2026
 <!-- level: patch -->
 ### Türkçe
