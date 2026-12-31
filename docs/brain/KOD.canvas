@@ -163,7 +163,7 @@
 		{
 			"id": "alan-electron-app",
 			"type": "text",
-			"text": "## `electron/app` (5)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[performance]] · [[qa-automation]] · [[updates]]",
+			"text": "## `electron/app` (6)\n\n[[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[monitoring]] · [[performance]] · [[qa-automation]] · [[updates]]",
 			"x": 1280,
 			"y": 1360,
 			"width": 400,

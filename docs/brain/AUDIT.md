@@ -29,7 +29,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-DYN-RE | `src/services/symbolSearch.ts:11` | Döngüde dinamik RegExp üretimi olabilir |
 | düşük | PERF-LS-WRITE | `src/components/AgentWorktreePanel.tsx:26,27` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et (2×) |
 | düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:155` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et |
-| düşük | PERF-SYNC-FS | `electron-main.cjs:126,128,520` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (3×) |
+| düşük | PERF-SYNC-FS | `electron-main.cjs:126,128,499` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (3×) |
 | düşük | PERF-SYNC-FS | `electron/ai/agent-container.cjs:52` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/ai/agent-worktree.cjs:18,19` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-prompts.cjs:26` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
@@ -132,7 +132,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Tutarsız sayı (canlı belgelerde "N aksiyon/tuval/iş akışı" ≠ gerçek): yok
 - Yazım denetimi (el yazısı notlar): ISO tarih 0, e-posta 0, anahtar kalıbı 0
 - Ön yazı şeması: 215 not, 190 notta `status`, 0 hata
-- Grafik bütçesi: 483/600 not; en çok bağlı 10 notun kenar payı %35 (uyarı eşiği %45); en büyük merkezler: MAP.md (464), SURUM-HARITASI.md (195), VERSIONS.md (157), actions/security-kvkk.md (104)
+- Grafik bütçesi: 484/600 not; en çok bağlı 10 notun kenar payı %35 (uyarı eşiği %45); en büyük merkezler: MAP.md (465), SURUM-HARITASI.md (195), VERSIONS.md (157), actions/security-kvkk.md (104)
 - Bağlantı üçgeni (aksiyon → ayrıntı → test → karar; bilgi): kararda anılmayan 5/47 (collab-invite, http-client, preview, sync-deploy, wiki), ayrıntısı olmayan 24/47, testsiz 0/47
 - Dizin hijyeni (hiçbir notun bağlamadığı tuval/Base/ek: yok; yalnız .gitkeep taşıyan klasör: `docs/brain/ekler`)
 - Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/389
