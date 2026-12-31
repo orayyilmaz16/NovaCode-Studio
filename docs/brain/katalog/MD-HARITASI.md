@@ -250,5 +250,6 @@ purpose: Her md dosyası için ad, yol ve amaç
 | `VERSIONS` | `docs/brain/VERSIONS.md` | Sürüm geçmişi (otomatik) |
 | `PRIVACY` | `PRIVACY.md` | Gizlilik Politikası / Privacy Policy |
 | `README` | `README.md` | NovaCode Studio |
+| `ROADMAP` | `ROADMAP.md` | Yol haritası / Roadmap |
 | `SECURITY` | `SECURITY.md` | Güvenlik Politikası / Security Policy |
 | `SUPPORT` | `SUPPORT.md` | Destek / Support |

@@ -7,7 +7,7 @@
   "license": "MIT",
   "author": {
     "name": "Oray Yılmaz",
-    "email": "orayyilmaz16@gmail.com"
+    "email": "orayyilmaz16@users.noreply.github.com"
   },
   "main": "electron-main.cjs",
   "engines": {
@@ -153,7 +153,7 @@
       "icon": "public/icon.png",
       "category": "Development",
       "synopsis": "NovaCode Studio",
-      "maintainer": "Oray Yılmaz <orayyilmaz16@gmail.com>",
+      "maintainer": "Oray Yılmaz <orayyilmaz16@users.noreply.github.com>",
       "target": [
         {
           "target": "AppImage",

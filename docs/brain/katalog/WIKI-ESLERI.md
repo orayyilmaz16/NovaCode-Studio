@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Wiki sayfa çiftleri: var mı, boyut ve başlık sayısı farkı
-kaynak-ozeti: 758ae7aa2124
+kaynak-ozeti: fcee83546c45
 ---
 # Wiki TR↔EN eşleri
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `758ae7aa2124`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `fcee83546c45`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 10 sayfa çifti; 1 çiftte uyarı. Satır ve başlık sayıları TR / EN sırasıyla. "başlık farkı": başlık sayıları 2'den fazla ayrışıyor, çeviri güncel olmayabilir (sezgisel).
 

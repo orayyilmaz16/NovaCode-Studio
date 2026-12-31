@@ -23,7 +23,7 @@
 		{
 			"id": "kat-1",
 			"type": "group",
-			"label": "2026-12 · 233 karar",
+			"label": "2026-12 · 234 karar",
 			"x": 456,
 			"y": -64,
 			"width": 468,
@@ -33,7 +33,7 @@
 		{
 			"id": "ay-2026-12",
 			"type": "text",
-			"text": "## 2026-12\n\n- 31.12 [test] Lint için Biome, kapsam için kendi V8 betiği (E2/E4; kurucu onayı)\n- 31.12 [güvenlik] Dalga 3: push öncesi gizli bilgi kapısı her zaman açık, CSP görs…\n- 31.12 [kasa] Proje ve depo geneli yol haritası eklendi (kurucu isteği)\n- 31.12 [kvkk] Üst belge tutarlılığı (Dalga 9–10)\n- 31.12 [kasa] Beyin gezgini v2 (Dalga 8)\n- 31.12 [kasa] Yol haritasının kalanı kapatıldı (Dalga 12)\n\nTümü: [[DECISIONS]]",
+			"text": "## 2026-12\n\n- 31.12 [test] Yerel depo anahtar kaydı (G4, 1. dilim)\n- 31.12 [test] Lint için Biome, kapsam için kendi V8 betiği (E2/E4; kurucu onayı)\n- 31.12 [güvenlik] Dalga 3: push öncesi gizli bilgi kapısı her zaman açık, CSP görs…\n- 31.12 [kasa] Proje ve depo geneli yol haritası eklendi (kurucu isteği)\n- 31.12 [kvkk] Üst belge tutarlılığı (Dalga 9–10)\n- 31.12 [kasa] Beyin gezgini v2 (Dalga 8)\n\nTümü: [[DECISIONS]]",
 			"x": 480,
 			"y": 0,
 			"width": 420,

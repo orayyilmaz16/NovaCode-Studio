@@ -15,13 +15,16 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[brain-maintenance]] (2): [[DECISIONS#31.12.2026 — kasa Beyin gezgini v2 (Dalga 8)|31.12.2026 — [kasa  Beyin gezgini v2 (Dalga 8)]] · [[DECISIONS#30.12.2026 — kasa Kasa ve beyin iyileştirme akışı (kurucu onayı)|30.12.2026 — [kasa  Kasa ve beyin iyileştirme a…]]
 - [[explorer]] (2): [[DECISIONS#31.12.2026 — kasa Beyin gezgini v2 (Dalga 8)|31.12.2026 — [kasa  Beyin gezgini v2 (Dalga 8)]] · [[DECISIONS#30.12.2026 — kasa Proje beyni not gezgini (F4) ve Base "bu hafta" görünümü (D2), kurucu onayı|30.12.2026 — [kasa  Proje beyni not gezgini (F4…]]
 - [[monitoring]] (2): [[DECISIONS#30.12.2026 — ci İş akışı iyileştirme B2/B3 yapılmadı, D1 yalnız izleme|30.12.2026 — [ci  İş akışı iyileştirme: B2/B3 y…]] · [[DECISIONS#30.12.2026 — güvenlik harden-runner (izleme kipi) ve Trivy imaj taraması eklendi|30.12.2026 — [güvenlik  harden-runner (izleme k…]]
+- [[testing]] (2): [[DECISIONS#31.12.2026 — test Yerel depo anahtar kaydı (G4, 1. dilim)|31.12.2026 — [test  Yerel depo anahtar kaydı (G…]] · [[DECISIONS#31.12.2026 — test Lint için Biome, kapsam için kendi V8 betiği (E2/E4; kurucu onayı)|31.12.2026 — [test  Lint için Biome, kapsam içi…]]
 - [[ci-cd]] (1): [[DECISIONS#29.12.2026 — güvenlik CI/CD güvenlik sertleştirmesi zizmor, Scorecard, npm audit signatures (yeni araçlar)|29.12.2026 — [güvenlik  CI/CD güvenlik sertleşt…]]
 - [[doc-sync]] (1): [[DECISIONS#31.12.2026 — kasa Katalog belgeleri (Dalga 6)|31.12.2026 — [kasa  Katalog belgeleri (Dalga 6)]]
 - [[i18n]] (1): [[DECISIONS#29.12.2026 — git `public/vs/language/` (kullanılmayan AMD dil hizmetleri) kaldırıldı|29.12.2026 — [git  `public/vs/language/` (kulla…]]
-- [[search-palette]] (1): [[DECISIONS#29.12.2026 — performans Bellek denetimi kapısı eklendi; ana süreç paketleme ve arama iş parçacığı ölçümle elendi|29.12.2026 — [performans  Bellek denetimi kapıs…]]
 <!-- vault:topics:end -->
 
-### 31.12.2026 — [test] Yerel depo anahtar kaydı (G4, 1. dilim)
+### 31.12.2026 — [karar] Dalga 2 kurucu kararları (B1, B3, B4, B7/A7, B8, I10, J4, O5)
+Kurucu verdi: **B1** Windows paketleri şimdilik imzasız (SmartScreen uyarısı sürer; SignPath sonra değerlendirilebilir). **B3** macOS "deneysel", imzasız ve notarize edilmemiş; otomatik güncelleme yok (README/wiki güncellendi). **B7/A7** ayrı proje adresi yok: destek ve güvenlik bildirimi GitHub kanallarından; paket üst verisindeki kişisel e-posta GitHub noreply adresiyle değiştirildi (KVKK: kişisel adres artık yeni sürümlerde yok; geçmiş sürüm/commit kayıtlarında kalır, silinmez). **B4** kuruluşa taşıma yok. **B8** sponsorluk yok. **I10** uzak/bulut model yok (yerel öncelikli). **J4** yalnız GitHub. **O5** `ROADMAP.md` kamuya açık özet olarak eklendi (iç notlar yok). Açık kalan kurucu işleri: B2, B5, B6, B9, C10.
+
+## 31.12.2026 — [test] Yerel depo anahtar kaydı (G4, 1. dilim)
 `src/` içindeki 83 `nova.*` localStorage anahtarı `scripts/storage-keys.json`da sınıflandı (tercih / içerik); yeni anahtar kaydedilmeden testi geçmez. KVKK: hepsi yalnız cihazda, ağa gitmez, kullanıcı temizleyene kadar; içerik sınıfı (32) yol/ad/geçmiş içerebileceği için ayrı işaretli. `collab.token` yalnız eski sürümden taşıma için okunur (şifreli depoya alınıp silinir). Okuma/yazma yardımcısı sonraki dilim.
 
 ## 31.12.2026 — [test] Lint için Biome, kapsam için kendi V8 betiği (E2/E4; kurucu onayı)
@@ -123,13 +126,8 @@ Kurucu "hepsi kontrollü, risksiz" dedi. Bot-PR hatlarının (7 iş akışı) or
 - **Neden:** Betadayken kararlıya (ve tersine) listeden kolayca kayılması istenmedi; beta-yalnız öneri kararıyla tutarlı.
 - **Sonuç:** Sürüm seçici kanal içinde eski/belirli sürüme geçişe devam eder.
 
-## 28.12.2026 — [arayüz] Güncelleme sonrası yeniden açılış: arayüz paketleri devDependencies, yalnız 7 locale
-- **Karar:** vite'in `dist`e gömdüğü arayüz paketleri (monaco, react, mermaid, lucide, yjs…) `devDependencies`e taşındı; yalnız ana sürecin kullandıkları `dependencies`te. `electronLanguages` desteklenen dillerle sınırlı.
-- **Neden:** Kurucu ölçümü: kapanış→açılış 24,6 sn. `app.asar` 230 MB'ın büyük kısmı aynı kodun ikinci kopyasıydı.
-- **Sonuç:** Açılmış boyut 600→368 MB, kurulum dosyası 160,7→118,5 MB. Güvenlik kapsamı azalmadı: `npm audit` artık `--omit=dev` olmadan tüm ağacı tarar. Yeni bağımlılık yok.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (219) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (220) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

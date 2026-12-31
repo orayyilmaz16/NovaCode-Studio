@@ -33,18 +33,18 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 - [x] **A4** (P1) Sürümü kontrol eden küçük bir "bugün" betiği: açık PR, açık issue, son CI, son sürüm etiketi, ACIK-ISLER sayısı tek komutta (`npm run durum`). Oturum başında hook zaten açık işleri ekliyor; bu rapor ona bağlanır. *S · d* — **Bitti 31.12.2026:** `npm run bugun` (scripts/bugun.mjs): dal, son etiket, açık PR/issue, son main CI, açık iş sayısı; yalnız okur.
 - [x] **A5** (P2) `npm outdated` 5 paketi sınıfla: yalnız patch/minor olanları (js-yaml, hyparquet, lucide-react) dependabot'a bırak; node-pty beta'ya geçme (kararlı yok); electron-builder "düşüş" görünümü (26.18.1 → 26.18.0) yanlış pozitif mi bak. *S · d* — **Bitti 31.12.2026:** 5 paket sınıflandı: js-yaml, hyparquet, lucide-react patch/minor (dependabot); node-pty yalnız beta var, geçilmez; electron-builder 26.18.1 → 26.18.0 düşüş yanlış pozitif (yüklü olan daha yeni), dokunulmaz.
 - [x] **A6** (P2) 16 `TODO/FIXME/HACK` satırını tara: her biri ya issue'ya, ya karar notuna, ya silinmeye bağlansın; yeni TODO'ya issue numarası zorunlu kılan hijyen testi. *S · d* — **Bitti 31.12.2026:** 16 eşleşmenin hepsi özellik kodu ya da örnek metin (TODO arama özelliği, eklenti şablonu); gerçek bırakılmış TODO yok; yeni TODO zaten AUDIT Q-TODO ile raporlanıyor, ek test gerekmedi.
-- [ ] **A7** (P2) `package.json` `maintainer` alanında kişisel e-posta var: paket üst verisinde kalması KVKK ve spam açısından bilinçli mi karar ver; gerekirse proje adresi ya da boş. (Değeri belgeye yazma.) *S · y*
+- [x] **A7** (P2) **`package.json` kişisel e-posta kararı.** *S · y* — **Bitti 31.12.2026:** Kurucu kararı: paket üst verisinde kişisel e-posta yerine GitHub noreply adresi.
 - [ ] **A8** (P3) `smoke-ui-out/` ve `health-out/` çıktı klasörleri kökte duruyor: `.gitignore` ve temizlik betiği ile kökü sadeleştir. *S · d*
 
 ## B. Kurucu ve hesap işleri (yalnız kurucu yapar, ben hazırlarım)
-- [ ] **B1** (P1, kurucu) **Windows kod imzalama (S-04):** SignPath Foundation başvurusu (MFA'lı hesap) ya da ücretli sertifika. Onaydan sonra ben `ci-cd.yml` imza adımı, `publisherName` ve blockmap sırasını yazarım. Etki: SmartScreen/Defender uyarısı azalır, macOS otomatik güncelleme zip'i geri gelir. Ayrıntı: [[details/kod-imzalama-arastirma|kod imzalama araştırması]]. *M · y*
+- [x] **B1** (P1, kurucu) **Windows kod imzalama (S-04).** *M · y* — **Bitti 31.12.2026:** Kurucu kararı: şimdilik imzasız dağıtım; SmartScreen uyarısı sürer (README/wiki söyler).
 - [ ] **B2** (P1, kurucu) **GitHub App ile `RELEASE_TOKEN`:** kişisel PAT'e bağımlılığı kaldırır; bot PR'larının CI'ı kendiliğinden tetiklenir. Adımlar `ci-cd-kurucu-adimlari` notunda (anahtarı sohbete yapıştırma). *S · y*
-- [ ] **B3** (P2, kurucu) **macOS notarization:** Apple Developer hesabı (ücretli) ister; yoksa macOS yalnız imzasız dağıtılır. Karar: macOS desteği resmî mi, "deneysel" mi? *S · y*
-- [ ] **B4** (P2, kurucu) **Kuruluşa taşıma (D5):** merge queue, ortam onaycıları ve ruleset rolleri için; yalnız gerçekten ihtiyaç doğarsa. Depo adresi değişir. *S · y*
+- [x] **B3** (P2, kurucu) **macOS notarization.** *S · y* — **Bitti 31.12.2026:** Kurucu kararı: macOS deneysel ve imzasız; README/wiki "deneysel" der.
+- [x] **B4** (P2, kurucu) **Kuruluşa taşıma (D5).** *S · y* — **Bitti 31.12.2026:** Kurucu kararı: kişisel hesapta kalınır; ihtiyaç doğarsa yeniden değerlendirilir.
 - [ ] **B5** (P2, kurucu) **Hukuk onayı:** [[details/kvkk-veri-envanteri-taslak|KVKK veri envanteri taslağı]] ve 6 açık soru (veri sorumlusu, aydınlatma, yurt dışı aktarım, VERBİS, analitik rıza metni, saklama). Onaysız analitik açılmaz. *M · y*
 - [ ] **B6** (P2, kurucu) **Analitik toplama sunucusu:** `ENDPOINT` hâlâ boş; sunucu kurulunca alan adıyla doldur. Açmadan önce B5 ve rıza metni. (Bellek notu: kurucuya hatırlat.) *M · y*
-- [ ] **B7** (P2, kurucu) **Alan adı ve e-posta:** destek ve güvenlik bildirimi için proje adresi (`SECURITY.md`, `SUPPORT`, paket üst verisi); kişisel adrese bağımlılığı azaltır. *S · y*
-- [ ] **B8** (P3, kurucu) **Sponsorluk/bağış** (GitHub Sponsors ya da başka) kararı; `FUNDING.yml` ancak karardan sonra. *S · d*
+- [x] **B7** (P2, kurucu) **Alan adı ve e-posta.** *S · y* — **Bitti 31.12.2026:** Kurucu kararı: ayrı proje adresi yok; destek ve güvenlik bildirimi GitHub kanallarından.
+- [x] **B8** (P3, kurucu) **Sponsorluk/bağış.** *S · d* — **Bitti 31.12.2026:** Kurucu kararı: sponsorluk/bağış şimdilik yok; `FUNDING.yml` eklenmez.
 - [ ] **B9** (P3, kurucu) **Marka ve ad:** "NovaCode Studio" adı için marka/ad çakışması taraması (ürün adı, alan adı, mağaza adı). Hukuki işlem kurucuda. *S · y*
 
 ## C. Güvenlik ve KVKK
@@ -143,7 +143,7 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 - [ ] **I7** (P3) **İstem şablonları kütüphanesi:** `.nova/commands` var; paylaşılabilir şablon paketi, içe/dışa aktarma, imza/güven gösterimi. *M · o*
 - [ ] **I8** (P3) **Çok ajan orkestrasyonu:** worktree/konteyner kafesi var; ajanlar arası çakışma (aynı dosya) çözümü, birleştirme önerisi. *L · o*
 - [ ] **I9** (P3) **Ajan geçmişi:** varsayılan kapalı; açıkken 30 gün saklama, kullanıcı "tümünü sil" ve dışa aktarma. KVKK silme/erişim hakkı akışı testli. *S · y*
-- [ ] **I10** (P3) **Uzak model seçeneği:** yerel dışına çıkan her sağlayıcı ayrı karar (ürün çizgisi: yerel öncelikli; kayıtlı karar için DECISIONS taranmalı). Eklenecekse KVKK maddesi, açık rıza, anahtar saklama, maliyet; kurucu kararı olmadan yapılmaz. *L · y*
+- [x] **I10** (P3) **Uzak model seçeneği.** *L · y* — **Bitti 31.12.2026:** Kurucu kararı: uzak model eklenmez; yerel öncelikli çizgi sürer.
 - [ ] **I11** (P2) **Ajan penceresi arayüz gezintisi:** ayrı BrowserWindow (`agent-window.cjs`) gerçek Electron'da DOM ile gezilsin (açılış, görev başlatma, onay, kapanış); `e2e-live` içine ajan penceresi senaryosu. *M · o*
 
 ## J. Ürün: Git, GitHub ve kaynak denetimi
@@ -151,6 +151,7 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 - [ ] **J2** (P2) **Çakışma çözümü:** 3 yönlü birleştirme editörü, yapay zekâ önerisi (yerel), "kabul et ve devam et" akışı; büyük çakışmada performans. *M · o*
 - [ ] **J3** (P2) **Dal/etiket/stash/rebase:** etkileşimli rebase (satır sırası), cherry-pick, bisect arayüzü; yıkıcı işlemlerde onay ve geri alma bilgisi. *L · o*
 - [ ] **J4** (P2) **PR ve issue:** PR inceleme yorumları, CI durumu, issue bağlama; GitHub dışı sağlayıcılar (GitLab/Bitbucket) için ayrı karar. *L · o*
+  - *Karar 31.12.2026 (kurucu):* yalnız GitHub; GitLab/Bitbucket planlanmaz.
 - [ ] **J5** (P3) **Git geçmişi:** satır geçmişi (blame), dosya geçmişi grafiği, büyük depoda sayfalama. *M · d*
 - [ ] **J6** (P3) **İmzalı commit desteği:** kullanıcı için GPG/SSH imza ayarı arayüzü (projenin kendi commit imzalaması ayrı, bkz. bellek notu: anahtar GitHub'a eklenmeden açma). *M · o*
 - [ ] **J7** (P3) **Alt modül ve LFS** desteği: durum gösterimi ve büyük dosya uyarısı. *M · o*
@@ -191,7 +192,7 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 - [ ] **O2** (P1) **Wiki ekran görüntüleri (W1):** gerçek Electron penceresinden üretilen güncel ekran görüntüsü seti (yerel, sürüm başına); `smoke:ui` genişletilir. *L · d*
 - [ ] **O3** (P2) **"İyi ilk issue" etiketleri ve katkı yolu:** 10 küçük, iyi tanımlı issue (ör. çeviri düzeltme, belge), CONTRIBUTING'e ilk PR adımları; kasa denemesi S3 ile birleşir. *S · d*
 - [ ] **O4** (P2) **Issue/PR şablonları gözden geçirme:** 5 issue şablonu var; yinelenen soru ayıklama, `config.yml` bağlantıları (SUPPORT, güvenlik). *S · d*
-- [ ] **O5** (P2) **Tartışmalar (Discussions) ve yol haritası görünürlüğü:** bu belge kamuya uygunsa özetini `ROADMAP.md` olarak yayınla (kurucu onayıyla; iç notlar ayıklanır). *S · o*
+- [x] **O5** (P2) **Yol haritası görünürlüğü.** *S · o* — **Bitti 31.12.2026:** Kurucu kararı: kamuya açık özet `ROADMAP.md` eklendi (iç notlar yok).
 - [ ] **O6** (P2) **Wiki "Neler yeni" tutarlılığı (W2):** görünür her `[feat]` için wiki karşılığı kontrolü, yanlış alarmı azaltacak biçimde bilgi amaçlı. *M · d*
 - [ ] **O7** (P3) **Kısa tanıtım videosu/GIF'ler:** README için 3 kısa ekran kaydı (yerel üretim), erişilebilir alt metin. *M · d*
 - [ ] **O8** (P3) **Sürüm notu dili:** Release notu TR+EN testli; sade dil, clickbait yok, marka sesi (samimi, meraklı, teknik ama anlaşılır) için örnek kılavuz. *S · d*
@@ -234,10 +235,11 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 10. **Dalga 10: Uzun vadeli ve büyük işler:** H1, I8, J3, J4, K2, K4, L3, G8, C10, E9, P5.
 
 ## Kurucu kararı gerektirenler (özet)
-B1 imzalama yolu (SignPath ya da ücretli), B2 GitHub App, B3 macOS desteği düzeyi, B4 kuruluşa taşıma, B5 hukuk onayı, B6 analitik sunucusu ve açılışı, B7 proje e-postası, B9 marka taraması, A7 paket e-posta alanı, C10 OAuth kapsamı, I10 uzak model, J4 GitHub dışı sağlayıcılar, O5 yol haritasını kamuya açma, P3 topluluk kanalı, Q6 geçmiş sadeleştirme (force push).
+Açık kalanlar (kurucu işi): B2 GitHub App, B5 hukuk onayı, B6 analitik sunucusu (B5'ten sonra), B9 marka taraması, C10 OAuth kapsamı. Karar verilenler: B1, B3, B4, B7/A7, B8, I10, J4, O5.
 
 ## Bilerek yapılmayacaklar (gerekçeli)
 - **Yerleşik bulut yapay zekâ sağlayıcısı** (ürün çizgisi: yerel öncelikli): KVKK ve yurt dışı aktarım yükü; I10 ancak ayrı kararla.
+- **GitLab/Bitbucket, `FUNDING.yml`, kuruluşa taşıma** (31.12.2026 kurucu kararı): şimdilik yok.
 - **Zorunlu telemetri:** analitik rıza olmadan yüklenmez; varsayılan kapalı kalır.
 - **Prettier'ı tüm koda zorlama:** devasa fark, blame bozulur; yalnız yeni dosya ve E3 satır sonu politikası.
 - **Kapsam eşiği ile PR bloklama:** sayı oyununa döner; E4 yalnız bilgi.

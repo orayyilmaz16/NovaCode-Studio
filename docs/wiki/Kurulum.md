@@ -11,7 +11,7 @@ Güncel kurulum dosyaları: [Releases / En son sürüm](https://github.com/orayy
 ## İmza uyarıları
 Paketlerin hiçbiri imzalı değildir.
 - **Windows:** SmartScreen uyarısı çıkabilir.
-- **macOS:** ilk açılışta "yine de aç" onayı ister. İmzasız macOS'ta otomatik güncelleme yoktur; yeni sürümü elle indirirsin.
+- **macOS (deneysel):** ilk açılışta "yine de aç" onayı ister. İmzasız macOS'ta otomatik güncelleme yoktur; yeni sürümü elle indirirsin.
 
 ## İndirdiğin dosyayı doğrula
 Paketler imzasız olduğu için dosyanın bu depodan, değiştirilmeden çıktığını kendin doğrulayabilirsin (GitHub CLI gerekir):

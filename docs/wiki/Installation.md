@@ -11,7 +11,7 @@ Download from [Releases / Latest](https://github.com/orayyilmaz16/NovaCode-Studi
 ## Signing warnings
 None of the packages are signed.
 - **Windows:** SmartScreen may warn.
-- **macOS:** asks for an "open anyway" confirmation on first launch. Unsigned macOS has no auto-update; download new versions manually.
+- **macOS (experimental):** asks for an "open anyway" confirmation on first launch. Unsigned macOS has no auto-update; download new versions manually.
 
 ## Verify what you downloaded
 Packages are unsigned, so you can check yourself that the file came from this repository unchanged (needs the GitHub CLI):

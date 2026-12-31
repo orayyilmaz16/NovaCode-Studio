@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Devir notlarındaki açık işler: tarih, alan, metin, otomatik doğrulama var mı
-kaynak-ozeti: 48a83a896d9c
+kaynak-ozeti: 7ef170609547
 ---
 # Açık işler
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `48a83a896d9c`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `7ef170609547`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-40 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
+41 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
 
 | Tarih | Not | Alan | Açık iş | Doğrulama |
 |---|---|---|---|---|
@@ -51,3 +51,4 @@ kaynak-ozeti: 48a83a896d9c
 | 31.12.2026 | proje-dalga-6d | ui-design | G1 kalan sekme durumu (openFiles/handleCloseTab) ve olay işleyicileri. | yok |
 | 31.12.2026 | proje-g3b | monitoring | G3 kalan kayıtlar (modül modül, mainWindow/workspaceRoot kapanışlarına bağlı). | yok |
 | 31.12.2026 | proje-g4d | security-kvkk | G4 okuma tarafı ve ~35 çağrı, AYARLAR bağlama; G1 sekme durumu; G2; G3 kalan. | yok |
+| 31.12.2026 | proje-dalga-2 | versioning | B2 GitHub App, B5 hukuk onayı, B6 analitik sunucusu, B9 marka taraması, C10 OAuth kapsamı (kurucu işi). | yok |
