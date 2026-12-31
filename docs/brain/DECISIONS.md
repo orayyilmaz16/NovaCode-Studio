@@ -46,6 +46,9 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Gerekçe:** ölçmeden hızlandırma tahmindir; dev açılışında asıl yavaşlık Tailwind'in depo geneli taramasıydı (−%12).
 - **Geri dönüş:** `perf-history.json`u silmek yeter; `style.css` ilk satırı eski `@import "tailwindcss";` haline alınabilir.
 
+## 31.12.2026 — Üst belge tutarlılığı (Dalga 9–10)
+README komutları, wiki gizlilik sayfaları (dış adres envanteri ile) ve SECURITY.md koruma maddeleri testle birbirine bağlandı; güvenlik eşlemesi `katalog/GUVENLIK-ESLEME.md` olarak üretilir (sezgisel, kapı değil). Test wiki'de iki eksik adres buldu ve eklendi. Ekran görüntüsü üretimi (W1), "neler yeni" eşlemesi (W2), kasa skoru zaman serisi (S1), yıllık arşiv (S2) ve PR özetinde not önerisi (S5) bilerek ertelendi.
+
 ## 31.12.2026 — Beyin gezgini v2 (Dalga 8)
 Gezgin salt okunur kalır: tam metin arama (gövdeler yalnız bellekte, tembel, not başına 256 KB), geri bağlantılar, içindekiler, son/sabit notlar. Son/sabit listeler yalnız not yolunu `localStorage`'da tutar (`nova.brain.*`), sunucuya, yapay zekâya ya da analitiğe gitmez; arayüzde belirtilir. Yeni metinler 8 dilde. Yazma içeren iskele sihirbazı (E8) kurucu onayı olmadan yapılmaz.
 
@@ -156,13 +159,8 @@ Kurucu "hepsi kontrollü, risksiz" dedi. Bot-PR hatlarının (7 iş akışı) or
 - **Karar:** (1) Python `debug_inspect`: koşullu kesme noktası, N. isabet, adımlama (into/over/out ≤20) ve ifade yürütme; ifadeler hedef süreçte AST beyaz listesiyle yalnız yerleşik basit değerlerde değerlendirilir. (2) `run_command` dosya etkileri git deposunda kontrol noktasına yazılır (`cmd-effects.cjs`); git geçmişi geri alınmaz, yalnız raporlanır. (3) Sync sunucusu oda başına yorum sayısını sınırlar (`NOVA_SYNC_MAX_COMMENTS`, 250). (4) G32 model önerisine tutarlılık denetimi.
 - **Neden:** (1) debugpy bağımlılığı yok; kullanıcı `__eq__/__bool__/__repr__` kodunun ifade değerlendirmesiyle çalışması salt okunur sözleşmeyi bozar, gizli ad içeren koşul ikili aramayla sızıntıya yol açar (reddedilir). (2) Ajanın komutu geri alınabilir olmadan güvenli kullanılamaz; `git reset` otomatik yapılmaz çünkü kullanıcı işini kaybedebilir. (3) Yorum şişirme sunucuda da sınırlanmalı, istemci sınırına güvenilmez. (4) Gerçek yerel modelle denemede yarım düzeltilmiş yanıt geçerli sayılıyordu. Yeni bağımlılık yok. KVKK: yeni veri toplanmaz; komut etkileri yalnız bu cihazda, uygulama verisi altında 7 gün tutulur (mevcut kontrol noktası kuralı).
 
-## 27.12.2026 — App.tsx bölmesi: sunumsal bloklar bileşene, bağımsız efektler kancaya
-- **Karar:** `App.tsx` (2006 satır) JSX bloklarını prop alan bileşenlere, bağımsız efektleri `useAppEffects.ts`'e ayırarak 1196 satıra indi; boyut bütçesi 1200.
-- **Neden:** `PERF-BIGFILE` ve çakışma riski. Durum App'te kaldığı için davranış değişmez; tek maliyet ayrılan bileşen başına +1 render (render-bench %2–6, tavan içinde).
-- **Geri dönüş:** parçaları App'e geri gömmek yeterli.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (212) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (213) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

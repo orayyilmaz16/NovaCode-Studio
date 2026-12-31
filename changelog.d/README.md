@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261231-061347-wiki-adres-tutarliligi-35b8|improve · Gizlilik sayfası]] → [[extensions]] · [[testing]] · [[versioning]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

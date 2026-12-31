@@ -107,20 +107,20 @@ Mevcut: palet "Proje beyni", arama, bağlantı gezintisi, Editörde aç. Hepsi y
 - [x] **E9** Gezgin not görünümü: uzun notlarda başlık anahatı (içindekiler), tablo ve görev listesi çizim kontrolü. *M · d* — **Bitti 31.12.2026:** Not başında başlık anahattı (3+ başlıkta, 3 düzey, kod bloğu atlanır). Tablo/görev listesi çizimi mevcut Markdown bileşenine bağlı, ayrıca ölçülmedi.
 
 ## Dalga 9: Kullanıcı belgeleri ve wiki
-- [ ] **W1** Wiki ekran görüntüleri: e2e ile üret (yerel), sürüm başına tazele. *L · d*
-- [ ] **W2** "Neler yeni" ↔ `changelog.d` tutarlılık testi (görünür değişikliğin wiki karşılığı var mı). *M · d*
-- [ ] **W3** `README` özellik listesi ↔ aksiyon listesi tutarlılığı (`docs:check` kapsamını genişlet). *S · d*
-- [ ] **W4** `SECURITY.md` ↔ güvenlik aksiyonu ↔ test eşlemesi tablosu. *M · d*
-- [ ] **W5** Katkı rehberi: "yeni aksiyon / yeni üretilen belge nasıl eklenir" 1 sayfa (TR+EN). *S · d*
-- [ ] **W6** Wiki gizlilik sayfası ↔ kodun dış istek envanteri (`egress-scan`) otomatik tutarlılık testi. *M · d*
+- [ ] **W1** *(ertelendi: e2e ekran görüntüsü altyapısı gerekir)* Wiki ekran görüntüleri: e2e ile üret (yerel), sürüm başına tazele. *L · d*
+- [ ] **W2** *(ertelendi: görünür değişiklik ↔ wiki eşlemesi sezgisel, yanlış alarm riski)* "Neler yeni" ↔ `changelog.d` tutarlılık testi (görünür değişikliğin wiki karşılığı var mı). *M · d*
+- [x] **W3** `README` özellik listesi ↔ aksiyon listesi tutarlılığı (`docs:check` kapsamını genişlet). *S · d* — **Bitti 31.12.2026:** `belge-tutarlilik.test.cjs`: README'deki her `npm run` komutu `package.json`'da var; kasa/belge komutları README tablosunda (yeni `beyin`, `katalog`, `kasa:stil` satırları eklendi). Özellik listesi ↔ aksiyon eşlemesi yapılmadı (metin serbest).
+- [x] **W4** `SECURITY.md` ↔ güvenlik aksiyonu ↔ test eşlemesi tablosu. *M · d* — **Bitti 31.12.2026:** Yeni üretilen `docs/brain/katalog/GUVENLIK-ESLEME.md`: SECURITY.md "Otomatik korumalar" maddeleri ↔ anılan kod yolu/IPC kanalı ↔ onu anan testler (sezgisel; eşleşmeyen madde eksik demek değildir). Madde sayısı SECURITY.md ile testle eşitlenir.
+- [x] **W5** Katkı rehberi: "yeni aksiyon / yeni üretilen belge nasıl eklenir" 1 sayfa (TR+EN). *S · d* — **Bitti 31.12.2026:** CONTRIBUTING.md'de TR+EN "Yeni aksiyon ya da üretilen belge eklemek" (4 adım); anılan kayıt dosyalarının varlığı testle denetlenir.
+- [x] **W6** Wiki gizlilik sayfası ↔ kodun dış istek envanteri (`egress-scan`) otomatik tutarlılık testi. *M · d* — **Bitti 31.12.2026:** Test: wiki gizlilik sayfalarındaki (TR+EN) her adres envanterde var; envanterdeki her `istek` konağı sayfalarda anılır. Test gerçek bir eksiği buldu: `electronjs.org` ve `openvsx.eclipsecontent.org` wiki'ye eklendi.
 
 ## Dalga 10: Süreç ve sürdürme
-- [ ] **S1** Kasa skoru hedefi ≥ 95 ve zaman serisi (git geçmişinden, haftalık); PR'da skor düşüşü uyarısı (kapı değil, bilgi). *M · d*
-- [ ] **S2** Yıllık arşiv kuralı: 12 aydan eski ayrıntı/karar `arsiv/`; grafikten süzülür, aranabilir kalır. *M · o*
-- [ ] **S3** Yeni katılımcı denemesi: ONBOARDING "ilk gün" yolunu bir kişiye 30 dk'da uygulat, takıldığı yeri belgele (insan işi). *S · d*
-- [ ] **S4** Çeyreklik kasa gözden geçirmesi: bu dosyanın kendisini yenile (bitenleri arşivle, yeni fikirleri ekle). *S · d*
-- [ ] **S5** PR'da "bu değişiklik hangi notları güncellemeli" özeti (değişen koda göre `KOD-HARITASI` eşlemesi; `pr-summary` genişlemesi, bilgi amaçlı). *M · d*
-- [ ] **S6** `watch-coverage` hatasına "önerilen aksiyon" ipucu (yeni dosyanın klasörüne en yakın aksiyon). *S · d*
+- [ ] **S1** *(ertelendi: git geçmişi/zaman serisi ayrı tasarım ister)* Kasa skoru hedefi ≥ 95 ve zaman serisi (git geçmişinden, haftalık); PR'da skor düşüşü uyarısı (kapı değil, bilgi). *M · d*
+- [ ] **S2** *(ertelendi: arşiv kuralı karar günlüğü ve grafik süzgeçleriyle birlikte, kurucu kararı)* Yıllık arşiv kuralı: 12 aydan eski ayrıntı/karar `arsiv/`; grafikten süzülür, aranabilir kalır. *M · o*
+- [ ] **S3** *(insan işi: bir kişiye denetlettirilir)* Yeni katılımcı denemesi: ONBOARDING "ilk gün" yolunu bir kişiye 30 dk'da uygulat, takıldığı yeri belgele (insan işi). *S · d*
+- [ ] **S4** *(çeyreklik; ilk gözden geçirme 31.03.2027)* Çeyreklik kasa gözden geçirmesi: bu dosyanın kendisini yenile (bitenleri arşivle, yeni fikirleri ekle). *S · d*
+- [ ] **S5** *(ertelendi: pr-summary iş akışı değişikliği ayrı onay ister)* PR'da "bu değişiklik hangi notları güncellemeli" özeti (değişen koda göre `KOD-HARITASI` eşlemesi; `pr-summary` genişlemesi, bilgi amaçlı). *M · d*
+- [x] **S6** `watch-coverage` hatasına "önerilen aksiyon" ipucu (yeni dosyanın klasörüne en yakın aksiyon). *S · d* — **Bitti 31.12.2026:** `watch-coverage` testi eksik dosya için aynı klasörde en çok izlenen yolu olan aksiyonu "öneri" olarak yazar.
 
 ## Karar gerektirenler (kurucu)
 - **F3** toplu ön yazı (430 dosya), **E8** yazan sihirbaz, **D7** KVKK envanteri (hukuk onayı), **G3** hub bağlantılarını kaldırma (grafik tek parça riski), **F1** kişi adı alanı eklenmemesi (öneri: eklenmez).
@@ -146,3 +146,4 @@ Mevcut: palet "Proje beyni", arama, bağlantı gezintisi, Editörde aç. Hepsi y
 | 31.12.2026 | D1–D3, D6, D8–D10, D12, D13 (Dalga 6) | bu PR | `docs/brain/katalog/` 8 üretilen belge; D4, D5, D7, D11 ertelendi |
 | 31.12.2026 | P1–P4, P8, P10 (kısmen), P11, P12 (Dalga 7) | bu PR | `beyin`, `NEREDE`, `kasa-stil`; P5, P6, P7, P9 ertelendi |
 | 31.12.2026 | E1, E2, E3, E6 (kısmen), E9 (Dalga 8) | bu PR | gezgin v2; E4, E5, E7 ertelendi, E8 kurucu onayı |
+| 31.12.2026 | W3–W6, S6 (Dalga 9–10) | bu PR | `GUVENLIK-ESLEME`, `belge-tutarlilik` testi, katkı rehberi; W1, W2, S1–S5 ertelendi |

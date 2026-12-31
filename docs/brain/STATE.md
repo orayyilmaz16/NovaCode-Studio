@@ -96,8 +96,8 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | Bileşenler | 191 | 30162 | `SettingsPage.tsx` 1196, `FileTree.tsx` 1153, `GitPanel.tsx` 1118 |
 | Servisler | 271 | 21239 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 370 |
 | i18n | 51 | 12897 | `uiTextAi.ts` 1181, `uiTextTheme.ts` 1150, `uiText.ts` 1075 |
-| Betikler | 92 | 14692 | `e2e-live.cjs` 2615, `vault.mjs` 1590, `health-monitor.mjs` 679 |
-| Testler | 379 | 31586 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
+| Betikler | 92 | 14714 | `e2e-live.cjs` 2615, `vault.mjs` 1590, `health-monitor.mjs` 679 |
+| Testler | 380 | 31638 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
 | Sunucu | 2 | 587 | `sync-server.mjs` 451, `analytics-server.mjs` 136 |
 
 ## IPC kanalları
@@ -550,6 +550,7 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | [[AKSIYON-KARTLARI]] | `docs/brain/katalog/AKSIYON-KARTLARI.md` | Her aksiyon için amaç ve izlenen kod, test, ayrıntı sayıları |
 | [[ANALITIK]] | `docs/brain/katalog/ANALITIK.md` | Gönderilebilecek anonim olay adları ve rıza kapısı |
 | [[BETIKLER]] | `docs/brain/katalog/BETIKLER.md` | npm betikleri ve scripts/ dosyalarının amacı ve sahibi aksiyon |
+| [[GUVENLIK-ESLEME]] | `docs/brain/katalog/GUVENLIK-ESLEME.md` | SECURITY.md korumaları, anılan kod yolları ve onları anan testler |
 | [[I18N-KAPSAMA]] | `docs/brain/katalog/I18N-KAPSAMA.md` | Sözlük dosyası başına dil kapsamı |
 | [[LISANS]] | `docs/brain/katalog/LISANS.md` | Doğrudan bağımlılıklar ve lisansları, copyleft uyarısı |
 | [[ORTAM]] | `docs/brain/katalog/ORTAM.md` | Koddaki process.env adları ve iş akışı değişkenleri (değer yok) |

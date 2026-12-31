@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 6f7079387f79
+kaynak-ozeti: beeafa1b9bd9
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `6f7079387f79`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `beeafa1b9bd9`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-377 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+378 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -54,6 +54,7 @@ kaynak-ozeti: 6f7079387f79
 | `autopilot.test.cjs` | Otopilot saf kuralları: sprint takvimi, devir (rollover), çıktı temizleme, kapı sınıflandırma, | [[actions/autopilot|autopilot]], [[actions/qa-agile|qa-agile]] |
 | `backlog-stats.test.cjs` | BACKLOG durum sözlüğü ve PANO özeti: her kayıt giderildi/kabul/kısmen/yapılmadı/açık ile başlar; açık iş sayısı PANO'da görünür. | [[actions/obsidian|obsidian]] |
 | `base-views.test.cjs` | Kasa.base görünümleri ve PANO açıklamaları (T2, T4, T5, T7, T8): formülsüz, adlar tekil, dosya = tohum, her tabloya amaç satırı. | [[actions/obsidian|obsidian]] |
+| `belge-tutarlilik.test.cjs` | Üst belgeler tutarlılığı (Dalga 9): README komutları (W3), güvenlik eşleme kataloğu (W4), katkı rehberi (W5), gizlilik sayfası ↔ dış istek e | [[actions/obsidian|obsidian]] |
 | `blame.test.cjs` | Satır blame yardımcıları (src/services/blame.ts) ve durum çubuğu/IPC/preload bağları (kaynak denetimi). | [[actions/git-github|git-github]] |
 | `block-rerun.test.cjs` | Komut bloğunu yeniden çalıştır (terminalBlockOps.rerunBlock, terminalMenu.buildRerunMenu) ve bağlantıları. | [[actions/terminal|terminal]] |
 | `bookmarks.test.cjs` | Yer imleri: saf mantık (bookmarks.ts) + editör bağlantısı ve durum çubuğu satır sonu (kaynak denetimi). | [[actions/editor-tools|editor-tools]] |
