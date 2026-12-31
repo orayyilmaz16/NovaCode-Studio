@@ -80,7 +80,6 @@ Veri sorumlusu: NovaCode Studio. **İşlenen veri:** uygulama sürümü, işleti
 - **Kullanıcı belgesi:** [[Gizlilik-ve-Guvenlik]] · [[Privacy-and-Security]]
 - **Denetleyen testler:** `analytics.test.cjs`
 - **İzlediği kod:** `src/services/analytics.ts`, `server/analytics-deploy/`, `electron/app/analytics.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Son devir notları:** [[20261230-074745-c6-acilis-kovasi-4c3e|30.12.2026 · c6-acilis-kovasi]]
 - **İlgili kararlar (tahmini):** [[karar-2026-11#27.11.2026 (anonim analitik)|27.11.2026 (anonim analitik)]] · [[karar-2026-11#27.11.2026 — Senkron sunucusu metrik ve hata izleme (`/metrics`, `status.sh`)|27.11.2026 — Senkron sunucusu metrik ve hata izleme (`/…]]
 - **Son sürümler (tahmini):** [[v1.9.4]]
 - **Harita:** [[MAP]]

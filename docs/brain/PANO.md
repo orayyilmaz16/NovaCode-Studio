@@ -6,7 +6,7 @@ type: harita
 
 > `scripts/vault.mjs` üretir; **elle düzenleme**. Aşağıdaki tablolar Obsidian Bases ile **canlı** gömülüdür (not açıkken güncel kalır). Giriş: [[MAP]] · [[BRAIN]].
 
-**47** aksiyon · **9** tablo · **8** tuval.
+**47** aksiyon · **9** tablo · **12** tuval.
 **Bulgular** ([[BACKLOG]]): 99 kayıt · giderildi 95 · kısmen 1 · kabul 2 · yapılmadı 1.
 
 ## Ajan için okuma sırası
@@ -54,6 +54,10 @@ type: harita
 - [[TEST.canvas|TEST]]: aksiyon ↔ onu koruyan testler (ön yazıdaki enforcedBy'dan sayılır; hiçbir aksiyonda anılmayan test görünür)
 - [[RAPOR.canvas|RAPOR]]: rapor üreten araçlar: tetikleyici → üretici → çıktı → sahibi aksiyon
 - [[IPC.canvas|IPC]]: preload köprüsü → ana süreç konularındaki IPC kanalları ve onları izleyen aksiyonlar (koddan sayılır)
+- [[ISAKISI.canvas|ISAKISI]]: GitHub Actions iş akışları: her push/PR, zamanlı, olay zinciri (gizli anahtarın yalnız adı; koddan sayılır)
+- [[BOT.canvas|BOT]]: bot PR hattı: kendi PR açan iş akışları, belirteç türü ve zorunlu kontroller
+- [[KARAR.canvas|KARAR]]: karar zaman çizelgesi: ay başına karar sayısı ve en yeni başlıklar
+- [[VERI.canvas|VERI]]: dış istek konakları türüne göre (taslak; hukuki onay değildir, KVKK tablosu security-kvkk notunda)
 
 ## Grafik görünümü
 Süzgeç görünümleri ve renk grupları [[MAP]] içinde listelenir; okunabilirlik ayarları `.obsidian/nova-graph-seed.json` damgasıyla bir kez uygulanır.

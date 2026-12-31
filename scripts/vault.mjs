@@ -20,6 +20,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { makeIgnore } from "./obsidian-lib.mjs";
+import { INVENTORY as EGRESS_INVENTORY, parseInventory } from "./egress-scan.mjs";
 import { actionMatcher, buildGraph, frontmatter, nodeHeight, reachable, removeBlock, stripHtmlComments, upsertBlock } from "./vault-lib.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -50,6 +51,10 @@ export const THEME_CANVASES = {
   "docs/brain/TEST.canvas": ["buildTestCanvas", "aksiyon ↔ onu koruyan testler (ön yazıdaki enforcedBy'dan sayılır; hiçbir aksiyonda anılmayan test görünür)"],
   "docs/brain/RAPOR.canvas": ["buildReportCanvas", "rapor üreten araçlar: tetikleyici → üretici → çıktı → sahibi aksiyon"],
   "docs/brain/IPC.canvas": ["buildIpcCanvas", "preload köprüsü → ana süreç konularındaki IPC kanalları ve onları izleyen aksiyonlar (koddan sayılır)"],
+  "docs/brain/ISAKISI.canvas": ["buildWorkflowCanvas", "GitHub Actions iş akışları: her push/PR, zamanlı, olay zinciri (gizli anahtarın yalnız adı; koddan sayılır)"],
+  "docs/brain/BOT.canvas": ["buildBotCanvas", "bot PR hattı: kendi PR açan iş akışları, belirteç türü ve zorunlu kontroller"],
+  "docs/brain/KARAR.canvas": ["buildDecisionTimeline", "karar zaman çizelgesi: ay başına karar sayısı ve en yeni başlıklar"],
+  "docs/brain/VERI.canvas": ["buildEgressCanvas", "dış istek konakları türüne göre (taslak; hukuki onay değildir, KVKK tablosu security-kvkk notunda)"],
 };
 export const DECISIONS_FILE = "docs/brain/DECISIONS.md";
 export const DECISIONS_DIR = "docs/brain/decisions";
@@ -707,13 +712,19 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   if (oldCode !== JSON.stringify(codeCanvas)) writes.set(CODE_CANVAS_FILE, JSON.stringify(codeCanvas, null, "\t") + "\n");
 
   // ---- tema tuvalleri (akış, sürüm, güvenlik)
-  const builders = { buildFlowCanvas, buildReleaseCanvas, buildTrustCanvas, buildIpcCanvas, buildTestCanvas, buildReportCanvas };
+  const builders = { buildFlowCanvas, buildReleaseCanvas, buildTrustCanvas, buildIpcCanvas, buildTestCanvas, buildReportCanvas, buildWorkflowCanvas, buildBotCanvas, buildDecisionTimeline, buildEgressCanvas };
+  const wf = root === ROOT ? workflowInfo(root) : [];
+  const decs = root === ROOT ? decisionMonths(root) : new Map();
+  const egress = root === ROOT ? egressInventory(root) : [];
   const testcov = root === ROOT ? testCoverage(root, actions) : { total: 0, byTest: new Map(), orphan: [] }; // sahte kasalarda scripts/tests yok: tuval üretilmez
   const ipc = root === ROOT ? ipcCounts(root) : { total: 0, byArea: new Map() }; // sahte kasalarda electron/ yok: IPC tuvali üretilmez
   for (const [file, [fn]] of Object.entries(THEME_CANVASES)) {
     if (fn === "buildIpcCanvas" && !ipc.total) continue;
     if (fn === "buildTestCanvas" && !testcov.total) continue;
-    const cv = decorateCanvas(builders[fn]({ wl, has, releases, actions, ipc, testcov }), file, allCanvases);
+    if ((fn === "buildWorkflowCanvas" || fn === "buildBotCanvas") && !wf.length) continue;
+    if (fn === "buildDecisionTimeline" && !decs.size) continue;
+    if (fn === "buildEgressCanvas" && !egress.length) continue;
+    const cv = decorateCanvas(builders[fn]({ wl, has, releases, actions, ipc, testcov, wf, decs, egress }), file, allCanvases);
     let old = null;
     try { old = exists(file) ? JSON.stringify(JSON.parse(read(file))) : null; } catch { /* bozuk: yeniden yazılır */ }
     if (old !== JSON.stringify(cv)) writes.set(file, JSON.stringify(cv, null, "\t") + "\n");
@@ -821,7 +832,7 @@ function buildCanvas({ wl, has, actions, details, archives, releases }) {
 
 // ---- tema tuvalleri -------------------------------------------------------------------------------------------------
 // Ortak yerleşim: sütunlar (x), her sütunda kutular alt alta (yükseklik metinden), her sütun bir group; oklar group'lar ve kutular arası.
-function layoutColumns(cols, { W = 420, step = 640, labelOf = (c) => c.title } = {}) {
+function layoutColumns(cols, { W = 420, step = 640, labelOf = (c) => c.title, grow = 1 } = {}) {
   const nodes = [], gid = (i) => `kat-${i}`;
   cols.forEach((c, i) => {
     const x = i * step; let y = 0;
@@ -829,7 +840,7 @@ function layoutColumns(cols, { W = 420, step = 640, labelOf = (c) => c.title } =
     nodes.push(g);
     for (const it of c.items) {
       if (it.file) { nodes.push({ id: it.id, type: "file", file: it.file, x, y, width: W, height: it.height ?? 260, color: c.color }); y += (it.height ?? 260) + 40; continue; }
-      const text = `## ${it.title}\n\n${it.body}`; const h = nodeHeight(text, W);
+      const text = `## ${it.title}\n\n${it.body}`; const h = Math.ceil(nodeHeight(text, W) * grow) + (grow > 1 ? 16 : 0); // grow: kod/liste ağırlıklı kutularda gerçek Obsidian çizimi tahminden uzun çıkar (obsidian:live ölçümü)
       nodes.push({ id: it.id, type: "text", text, x, y, width: W, height: h, color: c.color }); y += h + 40;
     }
     g.height = y - 40 + 64 + 24;
@@ -1034,6 +1045,99 @@ export function buildIpcCanvas({ wl, has, actions, ipc }) {
   ];
   const { nodes, gid } = layoutColumns(cols, { step: 660 });
   const edges = [edgeOf("i-pre", gid(0), "right", gid(1), "left", "IPC kanalı"), edgeOf("i-kapi", gid(1), "right", gid(2), "left", "kapıdan geçen")];
+  return { nodes, edges };
+}
+
+/** Dış istek konak envanteri (C1): izin listesinden { host, kind, note }; liste yoksa boş. */
+export function egressInventory(root = ROOT) {
+  try { return parseInventory(readFileSync(join(root, EGRESS_INVENTORY), "utf8")); } catch { return []; }
+}
+
+/** İş akışı envanteri (C2/C3): `.github/workflows/*.yml` dosyalarından ad, tetikleyici, cron, iş sayısı, gizli anahtar ADLARI (değer yok), bot PR işareti. Yalnız yerel okur. */
+export function workflowInfo(root = ROOT) {
+  const dir = join(root, ".github", "workflows");
+  let names = [];
+  try { names = readdirSync(dir).filter((f) => /\.ya?ml$/.test(f)).sort(); } catch { return []; }
+  const KNOWN = ["push", "pull_request", "pull_request_target", "merge_group", "schedule", "workflow_run", "workflow_dispatch", "workflow_call", "release", "issues", "issue_comment", "check_suite"];
+  return names.map((file) => {
+    const text = readFileSync(join(dir, file), "utf8").replace(/\r\n/g, "\n");
+    const name = (/^name:\s*["']?(.+?)["']?\s*$/m.exec(text) || [, file])[1];
+    const onBlock = (/^on:\s*\n((?:[ \t]+.*\n|\n)*)/m.exec(text) || [, ""])[1];
+    const onInline = (/^on:\s*\[?([^\n\[\]]+)\]?\s*$/m.exec(text) || [, ""])[1];
+    const triggers = KNOWN.filter((k) => new RegExp(`^[ \\t]{2}${k}\\s*:`, "m").test(onBlock) || new RegExp(`\\b${k}\\b`).test(onInline));
+    const crons = [...onBlock.matchAll(/cron:\s*["']([^"']+)["']/g)].map((m) => m[1]);
+    const jobsBlock = (/^jobs:\s*\n([\s\S]*)$/m.exec(text) || [, ""])[1];
+    const jobs = (jobsBlock.match(/^  [A-Za-z0-9_-]+:\s*$/gm) || []).length;
+    const secrets = [...new Set([...text.matchAll(/secrets\.([A-Z][A-Z0-9_]*)/g)].map((m) => m[1]))].filter((s) => s !== "GITHUB_TOKEN").sort();
+    const botPr = /gh pr create|create-pull-request|gh pr merge|--auto --squash/.test(text);
+    const token = /RELEASE_TOKEN/.test(text) ? "RELEASE_TOKEN" : /GITHUB_TOKEN|github\.token/.test(text) ? "GITHUB_TOKEN" : "—";
+    return { file, name, triggers, crons, jobs, secrets, botPr, token, timeouts: (text.match(/timeout-minutes:/g) || []).length };
+  });
+}
+
+/** Karar günlüğü ay özeti (C5): DECISIONS.md ve arşivlerindeki `## GG.AA.YYYY — başlık` satırları → Map("2026-12" → { count, titles:[{d,t}] }), yeniden eskiye. */
+export function decisionMonths(root = ROOT) {
+  const files = [DECISIONS_FILE];
+  try { for (const f of readdirSync(join(root, DECISIONS_DIR)).filter((x) => x.endsWith(".md")).sort()) files.push(`${DECISIONS_DIR}/${f}`); } catch { /* arşiv yok */ }
+  const months = new Map();
+  for (const f of files) {
+    let text = ""; try { text = readFileSync(join(root, f), "utf8"); } catch { continue; }
+    for (const m of text.matchAll(/^##\s+(\d{2})\.(\d{2})\.(\d{4})\s*[—-]\s*(.+)$/gm)) {
+      const key = `${m[3]}-${m[2]}`;
+      if (!months.has(key)) months.set(key, { count: 0, titles: [] });
+      const e = months.get(key); e.count++; e.titles.push({ d: `${m[1]}.${m[2]}`, t: m[4].trim() });
+    }
+  }
+  return new Map([...months].sort((a, b) => (a[0] < b[0] ? 1 : -1)));
+}
+
+const TRIG_AD = { pull_request: "PR", pull_request_target: "PR(hedef)", workflow_dispatch: "elle", workflow_run: "zincir", schedule: "zamanlı" };
+const trigText = (w) => w.triggers.map((t) => TRIG_AD[t] || t).join(", ") || "—";
+const wfBody = (w) => `\`${w.file}\`\n\nTetik: ${trigText(w)}${w.crons.length ? ` · cron ${w.crons.join(" ; ")}` : ""}\n\nİş: ${w.jobs} · zaman aşımı: ${w.timeouts}${w.secrets.length ? `\n\nGizli anahtar adları: ${w.secrets.join(", ")}` : ""}`;
+const wfId = (w) => `w-${w.file.replace(/\.ya?ml$/, "")}`;
+
+/** C2: iş akışı tuvali. Üç sütun: her push/PR, zamanlı, olay zinciri/elle. Üretilir; gizli anahtarın yalnız ADI görünür, değeri hiçbir yerde yok. */
+export function buildWorkflowCanvas({ wf }) {
+  const pick = (w) => (w.triggers.some((t) => ["push", "pull_request", "pull_request_target", "merge_group"].includes(t)) ? 0 : w.triggers.includes("schedule") ? 1 : 2);
+  const titles = ["Her push ve PR", "Zamanlı (cron)", "Olay zinciri, elle, çağrılan"];
+  const cols = titles.map((title, i) => ({ title: `${title} (${wf.filter((w) => pick(w) === i).length})`, color: ["4", "5", "6"][i], items: wf.filter((w) => pick(w) === i).map((w) => ({ id: wfId(w), title: w.name, body: wfBody(w) })) }));
+  const { nodes, gid } = layoutColumns(cols, { step: 480, grow: 1.2 });
+  return { nodes, edges: [edgeOf("wf-0-2", gid(0), "right", gid(2), "left", "workflow_run zinciri"), edgeOf("wf-1-2", gid(1), "right", gid(2), "left", "zamanlı iş sonucu")] };
+}
+
+/** C3: bot PR hattı. Kendi PR açan/birleştiren iş akışları, kullandıkları belirteçle ayrılır (RELEASE_TOKEN PR olayını tetikler, GITHUB_TOKEN tetiklemez). */
+export function buildBotCanvas({ wf, wl, has }) {
+  const lk = (f, label) => (has(f) ? wl(f, label) : label);
+  const bots = wf.filter((w) => w.botPr);
+  const cols = [
+    { title: "RELEASE_TOKEN: PR olayı CI'yi tetikler", color: "4", items: bots.filter((w) => w.token === "RELEASE_TOKEN").map((w) => ({ id: wfId(w), title: w.name, body: wfBody(w) })) },
+    { title: "GITHUB_TOKEN: CI'yi tetiklemez", color: "2", items: bots.filter((w) => w.token !== "RELEASE_TOKEN").map((w) => ({ id: wfId(w), title: w.name, body: wfBody(w) })) },
+    { title: "Kural", color: "6", items: [{ id: "bot-kural", title: "Zorunlu kontroller", body: `\`main\` korumalı: PR squash, "Kalite, Güvenlik ve Performans" ve "Statik kod taraması (Semgrep)" yeşil olmadan birleşmez. Ayrıntı: ${lk("docs/brain/actions/ci-cd.md", "ci-cd")}, ${lk("docs/brain/actions/autopilot.md", "autopilot")}.` }] },
+  ];
+  const { nodes, gid } = layoutColumns(cols, { step: 480, grow: 1.2 });
+  return { nodes, edges: [edgeOf("bot-0-2", gid(0), "right", gid(2), "left", "kapıdan geçer"), edgeOf("bot-1-2", gid(1), "right", gid(2), "left", "kapıdan geçer")] };
+}
+
+/** C5: karar zaman çizelgesi: ay başına bir sütun (karar sayısı + en yeni 6 başlık). DECISIONS ve arşivlerden okunur. */
+export function buildDecisionTimeline({ decs, wl, has }) {
+  const lk = (f, label) => (has(f) ? wl(f, label) : label);
+  const months = [...decs].slice(0, 6).reverse(); // en eski → en yeni, en çok 6 ay
+  const cols = months.map(([key, m], i) => ({ title: `${key} · ${m.count} karar`, color: ["3", "4", "5", "6", "2", "1"][i % 6], items: [{ id: `ay-${key}`, title: key, body: m.titles.slice(0, 6).map((x) => `- ${x.d} ${x.t.length > 78 ? `${x.t.slice(0, 75)}…` : x.t}`).join("\n") + `\n\nTümü: ${lk(key >= "2026-12" ? "docs/brain/DECISIONS.md" : `docs/brain/decisions/karar-${key}.md`, key >= "2026-12" ? "DECISIONS" : `karar-${key}`)}` }] }));
+  const { nodes, gid } = layoutColumns(cols, { step: 480, grow: 1.2 });
+  const edges = months.slice(1).map((_, i) => edgeOf(`ay-${i}`, gid(i), "right", gid(i + 1), "left", "sonraki ay"));
+  return { nodes, edges };
+}
+
+/** C1: dış istek veri akışı taslağı: konaklar türüne göre (istek, bağlayıcı, tıklama, örnek). Kaynak `security-dis-istekler.md` izin listesi. HUKUKİ ONAY İÇERMEZ: hukuki sebep, saklama, yurt dışı aktarım kurucu onayıyla `security-kvkk` tablosunda. */
+export function buildEgressCanvas({ egress, wl, has }) {
+  const lk = (f, label) => (has(f) ? wl(f, label) : label);
+  const KINDS = [["istek", "İstek: uygulama kendisi ağa gider", "1"], ["bağlayıcı", "Bağlayıcı: kullanıcının eklediği MCP sunucusu", "2"], ["tıklama", "Tıklama: yalnız kullanıcı tıklayınca tarayıcıda açılır", "4"], ["örnek", "Örnek: ağ isteği yok (karşılaştırma/arayüz örneği)", "6"]];
+  const cols = KINDS.map(([k, title, color]) => ({ title: `${k} (${egress.filter((x) => x.kind === k).length})`, color, items: [{ id: `egress-${k}`, title, body: egress.filter((x) => x.kind === k).map((x) => `- \`${x.host}\`: ${x.note}`).join("\n") || "—" }] }));
+  const { nodes, gid } = layoutColumns(cols, { step: 480, grow: 1.2 });
+  nodes.push({ id: "egress-not", type: "text", text: `## Taslak, hukuki onay değil\n\nBu tuval koddaki gerçek konak adreslerinden üretilir (izin listesi + \`egress-scan\`). Veri türü, amaç, hukuki sebep, saklama süresi ve yurt dışı aktarım değerlendirmesi ${lk("docs/brain/actions/security-kvkk.md", "security-kvkk")} tablosunda ve kurucu onayına tabidir; bu tuval onların yerine geçmez.`, x: 0, y: -380, width: 900, height: 200, color: "1" });
+  nodes[nodes.length - 1].height = nodeHeight(nodes[nodes.length - 1].text, 900);
+  nodes[nodes.length - 1].y = -64 - 24 - nodes[nodes.length - 1].height - 40;
+  const edges = [edgeOf("egress-n0", "egress-not", "bottom", gid(0), "top"), edgeOf("egress-n1", "egress-not", "bottom", gid(1), "top"), edgeOf("egress-n2", "egress-not", "bottom", gid(2), "top"), edgeOf("egress-n3", "egress-not", "bottom", gid(3), "top")];
   return { nodes, edges };
 }
 

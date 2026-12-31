@@ -63,11 +63,11 @@
 		{
 			"id": "nav-tuvaller",
 			"type": "text",
-			"text": "## Tuvaller\n\n[[KOD.canvas|KOD]] · [[AKIS.canvas|AKIS]] · [[SURUM.canvas|SURUM]] · [[GUVEN.canvas|GUVEN]] · [[TEST.canvas|TEST]] · [[RAPOR.canvas|RAPOR]] · [[IPC.canvas|IPC]]",
+			"text": "## Tuvaller\n\n[[KOD.canvas|KOD]] · [[AKIS.canvas|AKIS]] · [[SURUM.canvas|SURUM]] · [[GUVEN.canvas|GUVEN]] · [[TEST.canvas|TEST]] · [[RAPOR.canvas|RAPOR]] · [[IPC.canvas|IPC]] · [[ISAKISI.canvas|ISAKISI]] · [[BOT.canvas|BOT]] · [[KARAR.canvas|KARAR]] · [[VERI.canvas|VERI]]",
 			"x": 0,
-			"y": -136,
+			"y": -160,
 			"width": 520,
-			"height": 112
+			"height": 136
 		}
 	],
 	"edges": [

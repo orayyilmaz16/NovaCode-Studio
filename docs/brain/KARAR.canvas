@@ -1,0 +1,64 @@
+{
+	"nodes": [
+		{
+			"id": "kat-0",
+			"type": "group",
+			"label": "2026-11 · 21 karar",
+			"x": -24,
+			"y": -64,
+			"width": 468,
+			"height": 599,
+			"color": "3"
+		},
+		{
+			"id": "ay-2026-11",
+			"type": "text",
+			"text": "## 2026-11\n\n- 29.11 P-13: ayar okuyan bileşenler seçiciye geçti\n- 29.11 PRIVACY.md eklendi (SignPath başvurusu için)\n- 28.11 Git gösterimi tek mavi işaret ve sıkı commit görünümü\n- 27.11 Sürüm düzeyi: küçük = patch, büyük toplu = minor\n- 27.11 Sürekli sağlık, güvenlik ve performans izleme\n- 27.11 Etiket tamamlayıcı (`release-finalize.yml`); bot PR onayı otomatikleştirilmedi\n\nTümü: [[karar-2026-11]]",
+			"x": 0,
+			"y": 0,
+			"width": 420,
+			"height": 511,
+			"color": "3"
+		},
+		{
+			"id": "kat-1",
+			"type": "group",
+			"label": "2026-12 · 222 karar",
+			"x": 456,
+			"y": -64,
+			"width": 468,
+			"height": 599,
+			"color": "4"
+		},
+		{
+			"id": "ay-2026-12",
+			"type": "text",
+			"text": "## 2026-12\n\n- 31.12 Yeni üretilen tuvaller: iş akışı, bot PR, karar zaman çizelgesi, dış istek …\n- 31.12 Kasa yol haritası uygulanıyor (kurucu: \"hepsini uygula, sırayla aşamalı\")\n- 30.12 Proje beyni not gezgini (F4) ve Base \"bu hafta\" görünümü (D2), kurucu onayı\n- 30.12 Kasa iyileştirme: C4/C5/B2/C2 yeniden yazılmadı\n- 30.12 Kasa ve beyin iyileştirme akışı (kurucu onayı)\n- 30.12 İş akışı iyileştirme: B2/B3 yapılmadı, D1 yalnız izleme\n\nTümü: [[DECISIONS]]",
+			"x": 480,
+			"y": 0,
+			"width": 420,
+			"height": 511,
+			"color": "4"
+		},
+		{
+			"id": "nav-tuvaller",
+			"type": "text",
+			"text": "## Tuvaller\n\n[[MAP.canvas|MAP]] · [[KOD.canvas|KOD]] · [[AKIS.canvas|AKIS]] · [[SURUM.canvas|SURUM]] · [[GUVEN.canvas|GUVEN]] · [[TEST.canvas|TEST]] · [[RAPOR.canvas|RAPOR]] · [[IPC.canvas|IPC]] · [[ISAKISI.canvas|ISAKISI]] · [[BOT.canvas|BOT]] · [[VERI.canvas|VERI]]",
+			"x": -24,
+			"y": -224,
+			"width": 520,
+			"height": 136
+		}
+	],
+	"edges": [
+		{
+			"id": "ay-0",
+			"fromNode": "kat-0",
+			"fromSide": "right",
+			"toNode": "kat-1",
+			"toSide": "left",
+			"label": "sonraki ay",
+			"color": "4"
+		}
+	]
+}

@@ -35,15 +35,15 @@ type: rehber
 - [x] **G10** Görev tabanlı odak setleri: sürüm çıkarma, yeni özellik, hata ayıklama, güvenlik incelemesi için hangi grafik süzgeci/tuval açılır (tek tablo, `MAP`'e bağlı). *S · d* — **Bitti 31.12.2026:** MAP "Göreve göre odak" tablosu (6 görev); `FOCUS_SETS`, süzgeç, tuval ve tablo adları testle sınanır.
 
 ## Dalga 3: Tuvaller
-- [ ] **C1** KVKK veri akışı tuvali (üretilen): veri → modül → 3. parti/aktarım → saklama; kaynak: `egress-scan` envanteri + analitik ayarı. İnsan hukuk onayı notu zorunlu. *L · o*
-- [ ] **C2** İş akışı tuvali (üretilen): 32 workflow, tetikleyici → iş → çıktı/gizli anahtar adı (değer yok); kaynak `.github/workflows/*.yml`. *M · d*
-- [ ] **C3** Bot PR hattı tuvali: auto-release, runtime-watch, dep-autopilot, test-weights, docker, auto-fix, dep-advisory (hangi belirteç, hangi kontrol tetiklenir). *M · d*
-- [ ] **C4** Ajan akışı tuvalini (AKIS) araç → onay → IPC → güvenlik doğrulaması zinciriyle genişlet. *M · o*
-- [ ] **C5** Karar zaman çizelgesi tuvali (ay satırları, konu renkleri; `DECISIONS` + arşiv). *M · d*
-- [ ] **C6** Tuval düzen denetimi: kutu çakışması ve ok kesişimi ölçümü `obsidian:live`'a eklenir (şimdi yalnız kırpılma ölçülüyor). *M · o*
-- [ ] **C7** Tuval bütçesi testi: düğüm ≤ 60, kenar ≤ 120, her düğümün hedefi var (doc-audit zaten ölü düğümü sınar). *S · d*
-- [ ] **C8** Tuval ekran görüntüleri (`obsidian:live --out`) sürüm başına yerel arşive; yalnız yerel, repoya girmez. *S · d*
-- [ ] **C9** Tuval üreteç yardımcıları tek modülde (düğüm yerleşimi, renk, kenar); yeni tuval = tek küçük dosya + test. *M · o*
+- [x] **C1** KVKK veri akışı tuvali (üretilen): veri → modül → 3. parti/aktarım → saklama; kaynak: `egress-scan` envanteri + analitik ayarı. İnsan hukuk onayı notu zorunlu. *L · o* — **Bitti 31.12.2026:** `VERI.canvas` (dış istek konakları türüne göre, izin listesinden). Taslaktır; hukuki sebep, saklama ve yurt dışı aktarım değerlendirmesi kurucu onayıyla `security-kvkk` tablosunda kalır, tuval bunu açıkça yazıyor.
+- [x] **C2** İş akışı tuvali (üretilen): 32 workflow, tetikleyici → iş → çıktı/gizli anahtar adı (değer yok); kaynak `.github/workflows/*.yml`. *M · d* — **Bitti 31.12.2026:** `ISAKISI.canvas`: 33 iş akışı, 3 sütun, gizli anahtarın yalnız adı (`workflowInfo`).
+- [x] **C3** Bot PR hattı tuvali: auto-release, runtime-watch, dep-autopilot, test-weights, docker, auto-fix, dep-advisory (hangi belirteç, hangi kontrol tetiklenir). *M · d* — **Bitti 31.12.2026:** `BOT.canvas`: PR açan/birleştiren 8 iş akışı, belirteç türüne göre (RELEASE_TOKEN 3, GITHUB_TOKEN 5) ve zorunlu kontroller.
+- [ ] **C4** *(ertelendi: elle yazılan tuval, araç/onay/IPC zinciri için ayrı tasarım gerekir)* Ajan akışı tuvalini (AKIS) araç → onay → IPC → güvenlik doğrulaması zinciriyle genişlet. *M · o*
+- [x] **C5** Karar zaman çizelgesi tuvali (ay satırları, konu renkleri; `DECISIONS` + arşiv). *M · d* — **Bitti 31.12.2026:** `KARAR.canvas`: ay başına karar sayısı ve en yeni 6 başlık (`decisionMonths`).
+- [ ] **C6** *(kısmen var: kutu çakışması `canvas.test.cjs`'te statik sınanıyor; ok kesişimi ölçümü kaldı)* Tuval düzen denetimi: kutu çakışması ve ok kesişimi ölçümü `obsidian:live`'a eklenir (şimdi yalnız kırpılma ölçülüyor). *M · o*
+- [x] **C7** Tuval bütçesi testi: düğüm ≤ 60, kenar ≤ 120, her düğümün hedefi var (doc-audit zaten ölü düğümü sınar). *S · d* — **Bitti 31.12.2026:** `canvas-budget.test.cjs`: her tuval ≤ 60 düğüm, ≤ 120 ok, gizli anahtar/IP kalıbı yok; ayrıştırıcılar test edilir.
+- [ ] **C8** *(ertelendi: `obsidian:live` çıktısı geçici klasördedir, kalıcı arşiv ayrı karar ister)* Tuval ekran görüntüleri (`obsidian:live --out`) sürüm başına yerel arşive; yalnız yerel, repoya girmez. *S · d*
+- [ ] **C9** *(ertelendi: `layoutColumns`/`edgeOf` zaten ortak; dosyayı taşımak risk, kazanç az)* Tuval üreteç yardımcıları tek modülde (düğüm yerleşimi, renk, kenar); yeni tuval = tek küçük dosya + test. *M · o*
 
 ## Dalga 4: Tablolar (Bases)
 - [ ] **T1** "Açık işler" görünümü: `durum.d` notlarındaki `Açık:` satırları ön yazıya `open: true/false` olarak yazılırsa tablo olur (devir notu üreteci). *M · o*
@@ -140,3 +140,4 @@ Mevcut: palet "Proje beyni", arama, bağlantı gezintisi, Editörde aç. Hepsi y
 | 31.12.2026 | (liste oluşturuldu) | #964 | Başlangıç ölçümü yukarıda |
 | 31.12.2026 | O1–O7 (Dalga 1) | #968 | 6 not bölündü, `komsu-gerekce`, `dirHygiene`, AUDIT ölçüm satırı |
 | 31.12.2026 | G1, G3 (ölçüm + hub'sız süzgeç), G4–G7, G9, G10 (Dalga 2) | bu PR | G2 (etiket sözlüğü) ve G8 (bu hafta tuvali) sonraki dilime kaldı |
+| 31.12.2026 | C1, C2, C3, C5, C7 (Dalga 3) | bu PR | 4 yeni üretilen tuval; C4, C6 (kısmen), C8, C9 gerekçeyle ertelendi |
