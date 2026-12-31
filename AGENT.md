@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 31.12.2026: Kasa yol haritası Dalga 2 (grafik): süzgeç kitaplığı +4, hub'sız görünüm, göreve göre odak tablosu, karar arşivi ay süzgeçleri, renk kontrast testi (harita grubu beyazdan gök mavisine), AUDIT grafik bütçesi ve bağlantı üçgeni. Açık: G2 etiket sözlüğü (F1 ile) ve G8 bu hafta tuvali (ertelendi); sıradaki Dalga 3. <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 1 (O1–O7) bitti: 6 not bölündü, komsu-gerekce, dirHygiene, AUDIT ölçüm satırı. Sıradaki: Dalga 2 (G1, G3, G2). Açık: yol haritasındaki Dalga 2–10. <!-- alan: obsidian -->
 - 31.12.2026: glob@14 ailesinde yeni moderate uyarı (GHSA-c2rc, ph72, w4g8; yalnız derleme aracı zinciri): override glob@^14 → 15.0.20, npm audit 0, asar paketleme denendi. Açık: yok. <!-- alan: ci-cd -->
 - 31.12.2026: Kasa yol haritası yazıldı: docs/brain/KASA-YOL-HARITASI.md, 10 dalga, 87 kimlikli madde (O, G, C, T, F, D, P, E, W, S). Sıradaki: O1, O2, O6, O7, G1. Açık: yol haritasındaki maddeler sırayla. <!-- alan: obsidian -->
@@ -164,5 +165,4 @@ Kurallar:
 - 30.12.2026: Kasa 3. dilim: belge doğruluk denetimi testi (yol, npm, tuval, zayıf bağ). Açık: yok (31.12.2026: kalanlar docs/brain/KASA-YOL-HARITASI.md'ye taşındı) <!-- alan: obsidian -->
 - 30.12.2026: Kasa 2. dilim: STATE özetlendi (68 KB), karar aracı, BACKLOG sözlüğü+PANO. Açık: yok (31.12.2026: kalanlar docs/brain/KASA-YOL-HARITASI.md'ye taşındı) <!-- alan: obsidian -->
 - 30.12.2026: Kasa iyileştirme 1. dilim: performance/qa-automation bölündü, sahipsiz testler bağlandı, brain-budget testi. Açık: yok (31.12.2026: kalanlar docs/brain/KASA-YOL-HARITASI.md'ye taşındı) <!-- alan: obsidian -->
-- 30.12.2026: İş akışı 5. dilim: bot-PR ve zorunlu kontrol adı değişmezleri teste bağlandı, security.yml'e harden-runner izleme. Açık: panel verisiyle D1 engelleme (kurucu paneli), F1–F4. <!-- alan: ci-cd -->
 <!-- durum:end -->

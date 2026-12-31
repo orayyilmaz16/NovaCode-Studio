@@ -11,7 +11,7 @@
       "query": "[type:harita]",
       "color": {
         "a": 1,
-        "rgb": 16777215
+        "rgb": 959977
       }
     },
     {
@@ -123,6 +123,6 @@
   "repelStrength": 12,
   "linkStrength": 1,
   "linkDistance": 200,
-  "scale": 0.18462326225855386,
+  "scale": 0.18462326225855344,
   "close": false
 }

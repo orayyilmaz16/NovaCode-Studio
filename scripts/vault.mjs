@@ -92,7 +92,7 @@ export const GRAPH_MANAGED = {
   hideUnresolved: false,
   showTags: false,
   colorGroups: [
-    { query: "[type:harita]", color: C("ffffff") }, // harita (merkez)
+    { query: "[type:harita]", color: C("0ea5e9") }, // harita (merkez); beyaz açık temada görünmezdi (kontrast 1.0), gök mavisi iki temada da seçilir
     { query: "[type:aksiyon]", color: C("6362ff") }, // aksiyonlar
     { query: "[type:ayrinti]", color: C("93c5fd") }, // aksiyon ayrıntı notları
     { query: "[type:rehber]", color: C("34d399") }, // rehber notlar (mimari, sözlük)
@@ -665,6 +665,17 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     "## Grafik görünümleri",
     "Grafik görünümünde süzgeç kutusuna yapıştır (renkler türe göre kalır):",
     ...GRAPH_VIEWS.map(([label, q]) => `- ${label}: \`${q}\``),
+    // Karar arşivi: ay ayrı süzgeç (dosya adı karar-YYYY-AA)
+    ...archives.map((f) => { const n = f.split("/").pop().replace(/\.md$/, ""); return `- Karar arşivi, ${n.replace(/^karar-/, "")}: \`file:${n}\``; }),
+    "",
+    "## Göreve göre odak",
+    "Hangi iş için hangi süzgeç, tuval ve tablo (süzgeç adları yukarıdaki listeden):",
+    "",
+    "| Görev | Grafik süzgeci | Tuval | Tablo |",
+    "|---|---|---|---|",
+    ...FOCUS_SETS.map(([task, view, canvas, base]) => `| ${task} | ${view} | \`${canvas}\` | \`${base}\` |`),
+    "",
+    "Yetim notlar için grafik ayarında \"Yetim\" açık kalır; bayat notlar için Bakım ve Bayat-notlar tablolarına bak.",
   ].filter((x) => x !== null);
 
   // Erişilebilirlik: üretilen blokları da hesaba katmak için grafiği yazılacak içerikle kur
@@ -757,6 +768,21 @@ export const GRAPH_VIEWS = [
   ["Şablonlar ve gelen kutusu", "path:docs/brain/sablonlar OR path:docs/brain/notlar OR file:MAP"],
   ["Sağlık ve denetim", "file:AUDIT OR file:STATE OR file:BACKLOG OR file:monitoring OR file:audit OR file:RAPORLAR"],
   ["Güvenlik ve gizlilik", "[type:aksiyon] path:docs/brain/actions/security OR file:SECURITY OR file:PRIVACY"],
+  ["CI ve iş akışı", "file:ci-cd OR file:workflow OR file:autopilot OR file:monitoring OR path:.github"],
+  ["Test ve kapsam", "file:testing OR file:qa OR file:TEST OR path:docs/brain/qa"],
+  ["Hub'sız sade grafik (dizin notları gizli)", "-file:STATE -file:SURUM-HARITASI -file:VERSIONS -file:KOD-HARITASI -file:LOG"],
+  ["Açık işler ve bulgular", "path:durum.d OR file:BACKLOG OR file:AUDIT"],
+  ["Sürüm ve yayın", "file:versioning OR file:updates OR file:VERSIONS OR file:SURUM-HARITASI OR path:release-notes"],
+];
+
+// Göreve göre odak seti (MAP'te tablo): görev → grafik süzgeci + tuval + tablo. İsimler üretilen/seed dosyalarla birebir aynıdır (testle sınanır).
+export const FOCUS_SETS = [
+  ["Sürüm çıkarma", "Sürüm ve yayın", "SURUM.canvas", "Surum-parcalari.base"],
+  ["Yeni özellik", "Aksiyonlar ve ayrıntıları", "KOD.canvas", "Aksiyonlar.base"],
+  ["Hata ayıklama", "Kalite ve test (aksiyonlar + qa)", "TEST.canvas", "Test-kapsami.base"],
+  ["Güvenlik incelemesi", "Güvenlik ve gizlilik", "GUVEN.canvas", "Bakim.base"],
+  ["CI ve iş akışı", "CI ve iş akışı", "AKIS.canvas", "Bakim.base"],
+  ["Kasa bakımı", "Sağlık ve denetim", "RAPOR.canvas", "Bayat-notlar.base"],
 ];
 
 /** JSON Canvas (Obsidian .canvas): katman kutuları (metin düğümleri, hafif) ve akış okları. */
@@ -1261,6 +1287,35 @@ export function linkHealth(root, files, { weakMax = 4, top = 8 } = {}) {
 }
 
 /** Aksiyon ön yazıları (bir kez okunur): [{ name, file, fm }] */
+/**
+ * Bağlantı üçgeni (G7): aksiyon → ayrıntı → test → karar. Salt okunur bilgi raporu; "bu aksiyonun kararı/ayrıntısı/testi nerede?" sorusuna cevap.
+ * Dönen: { noDecision:[ad], noDetail:[ad], noTest:[ad], total }. Karar = DECISIONS ve karar arşivlerinde `actions/<ad>` ya da `[[<ad>]]` anılması.
+ */
+export function linkTriangle(root = ROOT, files = listNotes(root)) {
+  const acts = actionMeta(root, files);
+  const read = (f) => { try { return readFileSync(join(root, f), "utf8"); } catch { return ""; } };
+  const decisionText = files.filter((f) => f === DECISIONS_FILE || /^docs\/brain\/decisions\//.test(f)).map(read).join("\n");
+  const parents = new Set();
+  for (const f of files.filter((x) => /^docs\/brain\/details\//.test(x))) { const p = frontmatter(read(f)).parent; if (p) parents.add(String(p)); }
+  const noDecision = acts.filter((a) => !new RegExp(`actions/${a.name}\\b|\\[\\[${a.name}(\\||\\])`).test(decisionText)).map((a) => a.name);
+  const noDetail = acts.filter((a) => !parents.has(a.name)).map((a) => a.name);
+  const noTest = acts.filter((a) => !(a.fm.enforcedBy || []).length).map((a) => a.name);
+  return { noDecision, noDetail, noTest, total: acts.length };
+}
+
+/** Grafik bütçesi (G6): not sayısı ve en çok bağlı 10 notun kenar payı. Eşik aşılırsa arşiv klasörlerini grafikten süzmek önerilir (bilgi, kapı değil). */
+export const GRAPH_BUDGET = { notes: 600, hubShare: 45 };
+export function graphBudget(root = ROOT, files = listNotes(root)) {
+  const md = files.filter((f) => f.endsWith(".md"));
+  const read = (f) => { try { return readFileSync(join(root, f), "utf8"); } catch { return ""; } };
+  const g = buildGraph(md, read);
+  const deg = md.map((f) => ({ f, out: g.out.get(f).size, n: g.out.get(f).size + g.inn.get(f).size })).sort((a, b) => b.n - a.n);
+  const top = new Set(deg.slice(0, 10).map((x) => x.f));
+  let edges = 0, viaTop = 0;
+  for (const f of md) for (const t of g.out.get(f)) { edges++; if (top.has(f) || top.has(t)) viaTop++; }
+  return { notes: md.length, edges, hubShare: edges ? Math.round((100 * viaTop) / edges) : 0, hubs: deg.slice(0, 4).map((x) => `${x.f.replace(/^docs\/brain\//, "")} (${x.n})`) };
+}
+
 function actionMeta(root, files) {
   return files.filter((f) => /^docs\/brain\/actions\/[^/]+\.md$/.test(f)).map((f) => {
     let fm = {};

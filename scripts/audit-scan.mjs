@@ -6,7 +6,7 @@
 // Ağa çıkmaz, yapay zekâ çağrısı yok; saniyeler sürer. Değer/sır yazdırmaz, yalnız dosya:satır.
 // Derin (elle/ajan) bulgular docs/brain/BACKLOG.md içinde tutulur. Kural: docs/brain/actions/audit.md
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
-import { dirHygiene, health, healthScore, HEALTH } from "./vault.mjs";
+import { dirHygiene, GRAPH_BUDGET, graphBudget, health, healthScore, HEALTH, linkTriangle } from "./vault.mjs";
 import { dueForReview, ACCEPT_REVIEW_DAYS } from "./vault-lib.mjs";
 import { join } from "node:path";
 
@@ -247,6 +247,8 @@ const accDue = dueForReview([...VERIFIED.map((v) => ({ label: `${v.id} ${v.file}
 const kbList = (rows) => rows.map((r) => { const n = r.f.split("/").pop().replace(/\.md$/, ""); return `[[${r.f.replace(/^docs\/brain\//, "").replace(/\.md$/, "")}|${n}]] ${r.kb} KB`; }).join(", ");
 const vs = healthScore(vh);
 const dh = dirHygiene();
+const lt = linkTriangle();
+const gb = graphBudget();
 // Kasa ölçümü (KASA-YOL-HARITASI O5): sayılar koddan sayılır, notlara elle yazılmaz; önce/sonra karşılaştırması için
 const cntFiles = (dir, re) => { try { return readdirSync(join(ROOT, dir)).filter((f) => re.test(f)).length; } catch { return 0; } };
 let colorGroups = 0; try { colorGroups = (JSON.parse(readFileSync(join(ROOT, ".obsidian", "graph.json"), "utf8")).colorGroups || []).length; } catch { /* graph.json yok */ }
@@ -262,6 +264,8 @@ const vaultHealth = [
   `- Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; ${vh.links.weakTotal} not): ${vh.links.weak.length ? vh.links.weak.map((x) => `\`${x.f}\` (${x.n})`).join(", ") : "yok"}`,
   `- Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): ${vh.links.lonely.length ? vh.links.lonely.join(", ") : "yok"}${(vh.links.reasoned || []).length ? ` · gerekçeli ayrık: ${vh.links.reasoned.length}` : ""}`,
   `- Kasa ölçümü: ${measure.actions} aksiyon, ${measure.details} ayrıntı, ${measure.canvas} tuval, ${measure.bases} Base dosyası, ${measure.colorGroups} grafik renk grubu, ${measure.tests} test dosyası`,
+  `- Grafik bütçesi: ${gb.notes}/${GRAPH_BUDGET.notes} not; en çok bağlı 10 notun kenar payı %${gb.hubShare} (uyarı eşiği %${GRAPH_BUDGET.hubShare}); en büyük merkezler: ${gb.hubs.join(", ")}${gb.notes >= GRAPH_BUDGET.notes || gb.hubShare >= GRAPH_BUDGET.hubShare ? " → grafikte arşiv klasörlerini (decisions, eski details) süz" : ""}`,
+  `- Bağlantı üçgeni (aksiyon → ayrıntı → test → karar; bilgi): kararda anılmayan ${lt.noDecision.length}/${lt.total}${lt.noDecision.length ? ` (${lt.noDecision.slice(0, 8).join(", ")}${lt.noDecision.length > 8 ? ", …" : ""})` : ""}, ayrıntısı olmayan ${lt.noDetail.length}/${lt.total}, testsiz ${lt.noTest.length}/${lt.total}`,
   `- Dizin hijyeni (hiçbir notun bağlamadığı tuval/Base/ek: ${dh.orphans.length ? dh.orphans.map((f) => `\`${f}\``).join(", ") : "yok"}; yalnız .gitkeep taşıyan klasör: ${dh.keepOnly.length ? dh.keepOnly.map((f) => `\`${f}\``).join(", ") : "yok"})`,
   `- Kural→test bağı (\`enforcedBy\`): ${vh.enforce.covered}/${vh.enforce.actions} aksiyonda tanımlı${vh.enforce.uncovered.length ? `; testsiz: ${vh.enforce.uncovered.slice(0, 12).join(", ")}${vh.enforce.uncovered.length > 12 ? ` …(+${vh.enforce.uncovered.length - 12})` : ""}` : ""}; hiçbir aksiyonda anılmayan test: ${vh.enforce.orphanTests.length}/${vh.enforce.tests}`,
   `- ${HEALTH.staleDays} günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: ${vh.stale.length ? vh.stale.slice(0, 12).map((x) => `\`${x.f.split("/").pop().replace(/\.md$/, "")}\` (${x.d})`).join(", ") + (vh.stale.length > 12 ? ` …(+${vh.stale.length - 12})` : "") : "yok"} (kod değiştiyse içerik güncel mi bak)`,
