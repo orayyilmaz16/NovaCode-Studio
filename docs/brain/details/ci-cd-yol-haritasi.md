@@ -14,60 +14,62 @@ status: güncel
 - Var: CodeQL, Semgrep, gitleaks, dependency-review, OSV, SBOM, SLSA provenans (`attest-build-provenance`), yayın sonrası imza doğrulama, CODEOWNERS, SHA sabitli action'lar, actionlint, blockmap (Windows/macOS fark indirme), `smoke:ui` betiği.
 - Yok (bu listenin konusu): OpenSSF Scorecard, zizmor, runner ağ denetimi, `npm audit signatures`, tekrar kullanılabilir workflow/composite action, deployment ortamı ve kademeli yayın, uygulama için uçtan uca arayüz testi CI'da, sunucu yük testi, otomatik geri alma.
 
+> Kutular 31.12.2026'da [[details/ci-cd-yol-haritasi-kayit|ilerleme kaydına]] göre eşlendi: işaretli = yapıldı ya da gerekçeyle kapandı; kalanlar genel listede: [[PROJE-YOL-HARITASI]].
+
 ## A. CI hızı ve verimlilik
-- [ ] **A1 (P1, K) Test parçalarını dinamik sayıya bağla.** Test sayısı arttıkça 3 parça yetmez. `testler` matrisini `scripts/run-tests.mjs --list` toplam ağırlığından hesaplanan parça sayısıyla (hedef parça ≈ 45 sn) kur. Doğrulama: yeni testler eklenince parçalar ≤ %15 sapma.
-- [ ] **A2 (P1, K) `Testler (3/3)` dengesi.** CI ağırlıkları haftalık yenilemeyle düzelmeli; 2 hafta sonra parça süreleri (ci-trend) arasındaki fark > 15 sn ise ağırlık yenileme eşiğini %10'a çek.
-- [ ] **A3 (P2, O) Değişiklik süzgeci (paths-filter) ile akıllı atlama.** Yalnız `electron/` değişince arayüz çizim/bellek işleri, yalnız `src/` değişince ana süreç testleri atlansın. Kapı işi "atlandı = başarılı" saysın (şimdi `cizim`/`bellek` için yarım var). Risk: yanlış eşleme gerçek kırığı kaçırır; her atlamayı iş özetine yaz.
+- [x] **A1 (P1, K) Test parçalarını dinamik sayıya bağla.** Test sayısı arttıkça 3 parça yetmez. `testler` matrisini `scripts/run-tests.mjs --list` toplam ağırlığından hesaplanan parça sayısıyla (hedef parça ≈ 45 sn) kur. Doğrulama: yeni testler eklenince parçalar ≤ %15 sapma.
+- [x] **A2 (P1, K) `Testler (3/3)` dengesi.** CI ağırlıkları haftalık yenilemeyle düzelmeli; 2 hafta sonra parça süreleri (ci-trend) arasındaki fark > 15 sn ise ağırlık yenileme eşiğini %10'a çek.
+- [x] **A3 (P2, O) Değişiklik süzgeci (paths-filter) ile akıllı atlama.** Yalnız `electron/` değişince arayüz çizim/bellek işleri, yalnız `src/` değişince ana süreç testleri atlansın. Kapı işi "atlandı = başarılı" saysın (şimdi `cizim`/`bellek` için yarım var). Risk: yanlış eşleme gerçek kırığı kaçırır; her atlamayı iş özetine yaz.
 - [ ] **A4 (P2, O) Tekrarlanan kurulum adımlarını composite action'a topla.** `checkout + setup-node + npm ci` 8+ işte kopya. `.github/actions/kurulum/action.yml` ile tek yer; actionlint zaten denetler.
 - [ ] **A5 (P2, O) Tekrar kullanılabilir workflow (`workflow_call`).** Issue açma/yorumlama kalıbı (kararsız test, gece testi, kurulum duman, doğrulama) 5 yerde kopya; tek `bildir.yml`.
 - [ ] **A6 (P3, O) `node_modules` önbelleği ölçümü.** `npm ci` Linux'ta 5 sn, Windows'ta 16–23 sn; Windows'ta önbellek geri yükleme de dosya sayısına bağlı, kazanç beklenmiyor. Yalnız ölçüp kapat.
-- [ ] **A7 (P3, K) Artifact saklama süresini kısalt.** PR artifact'ı 7 gün, paketler 14 gün; depolama kotası şişerse 3/7 güne indir.
-- [ ] **A8 (P2, O) Bağımlılık önbellek isabet oranını raporla.** `actions/cache` çıktısındaki `cache-hit` iş özetine yazılsın; isabet < %80 ise anahtar (lock hash) gözden geçirilir.
+- [x] **A7 (P3, K) Artifact saklama süresini kısalt.** PR artifact'ı 7 gün, paketler 14 gün; depolama kotası şişerse 3/7 güne indir.
+- [x] **A8 (P2, O) Bağımlılık önbellek isabet oranını raporla.** `actions/cache` çıktısındaki `cache-hit` iş özetine yazılsın; isabet < %80 ise anahtar (lock hash) gözden geçirilir.
 
 ## B. Hızlı ve güvenli dağıtım (deployment)
-- [ ] **B1 (P1, O) Kademeli yayın (staged rollout).** `electron-updater` `latest.yml`'deki `stagingPercentage` ile kararlı sürümü önce %10–25 kullanıcıya sunar; sorun yoksa %100. Aracı: yayın sonrası iş `latest*.yml`'i günceller. Dikkat: asset güncelleme "aynı etiketi yeniden üretme" kuralına (onay ister) girmez, yalnız yml; yine de ilk denemeyi beta kanalında yap.
-- [ ] **B2 (P1, O) Yayın sonrası otomatik sağlık kapısı.** `kurulum-duman` (Windows) var; Linux AppImage'ı açan ve macOS dmg'yi bağlayıp imza/yapı denetleyen duman testi ekle. Üçü de kırmızıysa Release'i otomatik `prerelease` yap (geri alınabilir; silme yok).
-- [ ] **B3 (P2, O) Otomatik geri alma önerisi.** Duman testi/imza doğrulama kırılınca issue yerine "Release'i prerelease yap" düğmesi taşıyan yorum (kılavuz komutuyla); karar insanda kalır.
-- [ ] **B4 (P2, O) Dağıtım ortamları (`environment`).** Kararlı yayını `production` ortamına bağla, beta `beta`. Ortam secret'ları ve (isteğe bağlı) kurucu onayı; imza anahtarı geldiğinde yalnız bu ortamda görünür.
+- [x] **B1 (P1, O) Kademeli yayın (staged rollout).** `electron-updater` `latest.yml`'deki `stagingPercentage` ile kararlı sürümü önce %10–25 kullanıcıya sunar; sorun yoksa %100. Aracı: yayın sonrası iş `latest*.yml`'i günceller. Dikkat: asset güncelleme "aynı etiketi yeniden üretme" kuralına (onay ister) girmez, yalnız yml; yine de ilk denemeyi beta kanalında yap.
+- [x] **B2 (P1, O) Yayın sonrası otomatik sağlık kapısı.** `kurulum-duman` (Windows) var; Linux AppImage'ı açan ve macOS dmg'yi bağlayıp imza/yapı denetleyen duman testi ekle. Üçü de kırmızıysa Release'i otomatik `prerelease` yap (geri alınabilir; silme yok).
+- [x] **B3 (P2, O) Otomatik geri alma önerisi.** Duman testi/imza doğrulama kırılınca issue yerine "Release'i prerelease yap" düğmesi taşıyan yorum (kılavuz komutuyla); karar insanda kalır.
+- [x] **B4 (P2, O) Dağıtım ortamları (`environment`).** Kararlı yayını `production` ortamına bağla, beta `beta`. Ortam secret'ları ve (isteğe bağlı) kurucu onayı; imza anahtarı geldiğinde yalnız bu ortamda görünür.
 - [ ] **B5 (P2, B) Güncelleme boyutunu küçült.** Windows tam kurulum ≈ 120 MB, fark indirme blockmap ile var; ölçülen güncelleme süresi 10–12 sn ve tabanı LZMA çıkarma. Asar-only güncelleme asar bütünlük fuse'u yüzünden güvenlik gevşetmeden yapılamıyor (bkz. updates); yeni fikir: `electron` ikilisi aynı sürümdeyse yalnız uygulama katmanını indiren imzalı "yama kanalı" tasarımı (araştırma, kurucu kararı).
 - [ ] **B6 (P3, O) İndirme aynası.** GitHub Releases bant genişliği ve hız sınırı için CDN/ayna (ör. kendi sunucumuz ya da Cloudflare R2) araştırması; KVKK: indirme IP'si üçüncü tarafa gider, aydınlatma gerekir. Önce GitHub'ın gerçek indirme hızları ölçülsün (ihtiyaç doğrulanmadı).
-- [ ] **B7 (P2, K) Sürüm notu ve duyuru.** Release notlarının TR+EN kısa özeti uygulama içi "Yenilikler" ile aynı kaynaktan; zaten changelog.d'den üretiliyor, tutarlılık testi ekle.
+- [x] **B7 (P2, K) Sürüm notu ve duyuru.** Release notlarının TR+EN kısa özeti uygulama içi "Yenilikler" ile aynı kaynaktan; zaten changelog.d'den üretiliyor, tutarlılık testi ekle.
 
 ## C. Performans (uygulama ve CI kapıları)
-- [ ] **C1 (P1, K) Açılış süresi kapısı.** `startup_ci` Windows'ta bilgi/issue; sürüm hattında kapı yapılacak kadar kararlı mı? 20 sürümlük veriyi ci-trend ile topla, kararlıysa tavanı kapı yap (şimdi gürültü nedeniyle bilgi).
-- [ ] **C2 (P1, O) Uçtan uca arayüz testi CI'da.** `npm run smoke:ui` (Electron + sahte profil) PR'da yalnız Linux xvfb'de, geçici bir iş olarak; hedef ≤ 90 sn, paralel. Kırılırsa kapı değil önce bilgi (2 hafta), kararlıysa kapı.
-- [ ] **C3 (P2, O) Bellek senaryosunu genişlet.** `memory-soak`: dosya açma/kapama, terminal, AI paneli döngüsü (açık iş). Tavan ölçümden sonra.
-- [ ] **C4 (P2, K) Paket boyutu bütçesi.** `dist` (34 MB) ve kurulum (≈ 120 MB) için tavan; PR'da büyüme > %5 ise uyarı (bundle bütçesi `check-bundle` var, kurulum boyutu yok).
-- [ ] **C5 (P2, O) Çizim bütçesini PR yorumuna taşı.** Kapı olarak var; sayıların PR'a tablo olarak yazılması (öncekine göre fark) gerileme nedenini hızlı gösterir.
+- [x] **C1 (P1, K) Açılış süresi kapısı.** `startup_ci` Windows'ta bilgi/issue; sürüm hattında kapı yapılacak kadar kararlı mı? 20 sürümlük veriyi ci-trend ile topla, kararlıysa tavanı kapı yap (şimdi gürültü nedeniyle bilgi).
+- [x] **C2 (P1, O) Uçtan uca arayüz testi CI'da.** `npm run smoke:ui` (Electron + sahte profil) PR'da yalnız Linux xvfb'de, geçici bir iş olarak; hedef ≤ 90 sn, paralel. Kırılırsa kapı değil önce bilgi (2 hafta), kararlıysa kapı.
+- [x] **C3 (P2, O) Bellek senaryosunu genişlet.** `memory-soak`: dosya açma/kapama, terminal, AI paneli döngüsü (açık iş). Tavan ölçümden sonra.
+- [x] **C4 (P2, K) Paket boyutu bütçesi.** `dist` (34 MB) ve kurulum (≈ 120 MB) için tavan; PR'da büyüme > %5 ise uyarı (bundle bütçesi `check-bundle` var, kurulum boyutu yok).
+- [x] **C5 (P2, O) Çizim bütçesini PR yorumuna taşı.** Kapı olarak var; sayıların PR'a tablo olarak yazılması (öncekine göre fark) gerileme nedenini hızlı gösterir.
 - [ ] **C6 (P3, B) Performans izleme (RUM) yalnız rızayla.** Analitik ENDPOINT henüz boş; kurulunca açılış süresi ve çökme oranı toplanabilir. **KVKK:** veri = süre/sürüm/platform (kişisel değil, anonim kimlik yok), amaç = performans iyileştirme, hukuki sebep = açık rıza (analitik rıza olmadan yüklenmez), saklama = 90 gün öneri, yurt dışı = sunucu Türkiye/Almanya kararına bağlı. Hukuk onayı olmadan açılmaz.
 
 ## D. Ölçeklenebilirlik
-- [ ] **D1 (P1, O) Senkron sunucusu yük testi.** `server/sync-server.mjs` (Yjs) için eş zamanlı bağlantı/belge sayısı ölçümü (k6 ya da Node betiği); sonuç `docs`'a yazılır, eşik üstünde uyarı. Üretim sunucusuna bağlanma; yalnız yerel/Docker.
-- [ ] **D2 (P2, O) Docker imajı: boyut, tarama ve çok mimarili yayın.** `docker.yml` var; Trivy ile imaj taraması ve `linux/amd64,arm64` derleme (QEMU maliyeti ölçülsün).
+- [x] **D1 (P1, O) Senkron sunucusu yük testi.** `server/sync-server.mjs` (Yjs) için eş zamanlı bağlantı/belge sayısı ölçümü (k6 ya da Node betiği); sonuç `docs`'a yazılır, eşik üstünde uyarı. Üretim sunucusuna bağlanma; yalnız yerel/Docker.
+- [x] **D2 (P2, O) Docker imajı: boyut, tarama ve çok mimarili yayın.** `docker.yml` var; Trivy ile imaj taraması ve `linux/amd64,arm64` derleme (QEMU maliyeti ölçülsün).
 - [ ] **D3 (P2, B) Çalıştırıcı (runner) planı.** Açık kaynak depoda ücretsiz; depo özel olur ya da kota dolarsa: macOS işi sürüm koşusuna sınırlı (zaten PR'da yalnız arm64 duman), Windows paketi yalnız etiket koşusu. Büyük runner/self-hosted yalnız ölçüm "dakika darboğazı" gösterirse.
 - [ ] **D4 (P3, B) Depo büyümesi.** 342 test, 27 workflow, 380 belge. Test klasörünü alt gruplara bölme ve eski belge arşivleme ölçütleri (zaten decisions arşivi var). Kriter: `npm test` > 4 dk ya da `brain` > 30 sn olunca.
 - [ ] **D5 (P3, O) Kuruluşa taşıma değerlendirmesi.** Kişisel hesapta merge queue, rulesets için ek rol, GitHub Environments onayı yok ya da kısıtlı; bir GitHub organizasyonu bunları açar. Yalnız ihtiyaç doğarsa (kurucu kararı).
 
 ## E. Güvenlik
-- [ ] **E1 (P1, K) OpenSSF Scorecard.** Haftalık `ossf/scorecard-action` (SARIF → Code scanning). Mevcut sertleştirmeyi (SHA sabitleme, izinler, CODEOWNERS) puanlar, eksikleri gösterir. Yeni üçüncü taraf action: SHA'ya sabitlenir, `DECISIONS`'a gerekçe.
-- [ ] **E2 (P1, K) zizmor ile Actions güvenlik taraması.** Komut enjeksiyonu (`${{ github.event... }}` doğrudan `run`'da), aşırı izin, `pull_request_target` hataları. actionlint sözdizimini, zizmor güvenliği denetler. Önce bilgi, bulgular temizlenince kapı.
-- [ ] **E3 (P1, K) `npm audit signatures`.** Kayıt imzalarını/provenans'ı doğrular (tedarik zinciri). Hızlı kapı işine tek adım; kırılırsa önce istisna listesi değil nedenine bak.
+- [x] **E1 (P1, K) OpenSSF Scorecard.** Haftalık `ossf/scorecard-action` (SARIF → Code scanning). Mevcut sertleştirmeyi (SHA sabitleme, izinler, CODEOWNERS) puanlar, eksikleri gösterir. Yeni üçüncü taraf action: SHA'ya sabitlenir, `DECISIONS`'a gerekçe.
+- [x] **E2 (P1, K) zizmor ile Actions güvenlik taraması.** Komut enjeksiyonu (`${{ github.event... }}` doğrudan `run`'da), aşırı izin, `pull_request_target` hataları. actionlint sözdizimini, zizmor güvenliği denetler. Önce bilgi, bulgular temizlenince kapı.
+- [x] **E3 (P1, K) `npm audit signatures`.** Kayıt imzalarını/provenans'ı doğrular (tedarik zinciri). Hızlı kapı işine tek adım; kırılırsa önce istisna listesi değil nedenine bak.
 - [ ] **E4 (P1, O) Güvenilen `RELEASE_TOKEN` yerine GitHub App.** `auto-release`/`test-weights` PAT ya da `GITHUB_TOKEN`+elle tetikleme kullanıyor. Kısa ömürlü, kapsamlı App token'ı PR olaylarını CI'a kendiliğinden bağlar ve kişisel hesabın PAT'ine bağımlılığı kaldırır. Kurucu: App kurulumu.
-- [ ] **E5 (P2, O) Runner ağ denetimi.** `step-security/harden-runner` ile CI'da giden bağlantıları izle (önce `audit`, sonra `block` izin listesiyle). Tedarik zinciri ihlalinde veri çıkışını yakalar. Üçüncü taraf action; SHA sabit.
-- [ ] **E6 (P2, K) Her iş için en düşük izin.** Üst düzey `contents: read` var; her işin izni gözden geçirilsin (özellikle `issues: write`, `actions: write` taşıyanlar). Test: actionlint + elle tablo.
+- [x] **E5 (P2, O) Runner ağ denetimi.** `step-security/harden-runner` ile CI'da giden bağlantıları izle (önce `audit`, sonra `block` izin listesiyle). Tedarik zinciri ihlalinde veri çıkışını yakalar. Üçüncü taraf action; SHA sabit.
+- [x] **E6 (P2, K) Her iş için en düşük izin.** Üst düzey `contents: read` var; her işin izni gözden geçirilsin (özellikle `issues: write`, `actions: write` taşıyanlar). Test: actionlint + elle tablo.
 - [ ] **E7 (P2, K) İmzalı commit/etiket zorunluluğu değerlendirmesi.** `main-koruma`'ya `required_signatures`: bot commit'leri (`novacode-bot`) ve squash birleşmeleri GitHub tarafından imzalanır; kurucu yerel commit'leri imzalı değilse engellenir. Önce kurucu imza anahtarı kurulumu.
 - [ ] **E8 (P2, O) Sürüm artefaktlarını gerçek istemcide doğrula.** Güncelleyici `sha512` doğruluyor; Windows'ta yayıncı imzası (`publisherName`) kod imzasından sonra devreye girer. İmza gelince `latest.yml` `publisherName` ve doğrulama testi.
 - [ ] **E9 (P1, B, kurucu) Kod imzalama.** SignPath Foundation başvurusu (MFA'lı hesap) ya da ücretli sertifika; Defender/SmartScreen uyarısını azaltır, macOS otomatik güncelleme için şart (zip geri gelir). Ayrıntı: [[details/kod-imzalama-arastirma|araştırma]].
-- [ ] **E10 (P3, K) Gizli bilgi taraması geçmişe.** gitleaks push/PR'da var; tam geçmiş taramasını (`--log-opts=--all`) aylık çalıştır; yeni kural: `<API_KEY>` yer tutucu dışı bulgu issue.
-- [ ] **E11 (P3, K) Güvenlik duyuru kanalı.** `SECURITY.md` var; GitHub Private Vulnerability Reporting açık mı kontrol et (ayar), yanıt süresini yaz.
+- [x] **E10 (P3, K) Gizli bilgi taraması geçmişe.** gitleaks push/PR'da var; tam geçmiş taramasını (`--log-opts=--all`) aylık çalıştır; yeni kural: `<API_KEY>` yer tutucu dışı bulgu issue.
+- [x] **E11 (P3, K) Güvenlik duyuru kanalı.** `SECURITY.md` var; GitHub Private Vulnerability Reporting açık mı kontrol et (ayar), yanıt süresini yaz.
 - **KVKK (hepsi için):** yeni işler yalnız iş adı, süre, dosya yolu ve test adı işler; kişisel veri yok. C6 ve B6 dışında dış servise veri gitmez; o ikisi ayrıca onay ister.
 
 ## F. İş akışı ve geliştirici deneyimi
-- [ ] **F1 (P2, K) Yerelde workflow denemesi.** `act` ile hızlı döngü ya da en azından `actionlint` + `node scripts/ci-timing.mjs` yerel komutları `npm run ci:lint` olarak ekle.
-- [ ] **F2 (P2, K) PR otomatik etiketleme.** Değişen yola göre (`ui`, `electron`, `ci`, `docs`) etiket; sürüm ve triyaj için. `actions/labeler` (SHA sabit).
-- [ ] **F3 (P3, K) Durum rozetleri.** README'ye CI, Scorecard, son sürüm rozeti (yalnız yeni üçüncü taraf kaynaksız: GitHub'ın kendi rozetleri).
-- [ ] **F4 (P2, O) Tek komutla "sürüm sağlığı" raporu.** `npm run ci:report`: son 10 koşu süresi, kararsız testler, Release dosya kontrolü, açık CI issue'ları (hepsi zaten API'de).
-- [ ] **F5 (P3, O) Sürüm notlarının dil denetimi.** 8 dil kuralı arayüz için; sürüm notları TR+EN. `changelog:add` biçim testi var; çevirisiz madde uyarısı.
+- [x] **F1 (P2, K) Yerelde workflow denemesi.** `act` ile hızlı döngü ya da en azından `actionlint` + `node scripts/ci-timing.mjs` yerel komutları `npm run ci:lint` olarak ekle.
+- [x] **F2 (P2, K) PR otomatik etiketleme.** Değişen yola göre (`ui`, `electron`, `ci`, `docs`) etiket; sürüm ve triyaj için. `actions/labeler` (SHA sabit).
+- [x] **F3 (P3, K) Durum rozetleri.** README'ye CI, Scorecard, son sürüm rozeti (yalnız yeni üçüncü taraf kaynaksız: GitHub'ın kendi rozetleri).
+- [x] **F4 (P2, O) Tek komutla "sürüm sağlığı" raporu.** `npm run ci:report`: son 10 koşu süresi, kararsız testler, Release dosya kontrolü, açık CI issue'ları (hepsi zaten API'de).
+- [x] **F5 (P3, O) Sürüm notlarının dil denetimi.** 8 dil kuralı arayüz için; sürüm notları TR+EN. `changelog:add` biçim testi var; çevirisiz madde uyarısı.
 
 ## Önerilen sıra
 1. E3, E2, E1 (güvenlik, hepsi K, hızlı kapıya adım): tedarik zinciri ve Actions güvenliği.

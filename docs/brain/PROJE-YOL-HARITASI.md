@@ -27,12 +27,12 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 - Açık işler: ACIK-ISLER tablosunda 46 kayıt, ama çoğu iki gruba ayrılıyor: **gerçek makinede/istemcide denenmemiş** güncelleme, SSH ve kurulum akışları, ve **bitmiş ama kapatılmamış** kasa notları.
 
 ## A. Açık iş hijyeni ve hızlı kazançlar
-- [ ] **A1** (P1) Biten `Açık:` notlarını kapat: `kasa-dalga-*` ve yol haritası notlarındaki açıklar KASA-YOL-HARITASI'nda kapandı; `durum:dogrula` ya da yeni "Açık: yok" notuyla temizle, ACIK-ISLER tablosu gerçek işi göstersin. *S · d*
-- [ ] **A2** (P1) Kalan açık işlere `--dogrula` koşulu ekle: dosya/içerir koşulu yazılabilenleri bağla, yazılamayanları (gerçek makine denemesi) A3'e taşı. *M · d*
+- [x] **A1** (P1) Biten `Açık:` notlarını kapat: `kasa-dalga-*` ve yol haritası notlarındaki açıklar KASA-YOL-HARITASI'nda kapandı; `durum:dogrula` ya da yeni "Açık: yok" notuyla temizle, ACIK-ISLER tablosu gerçek işi göstersin. *S · d* — **Bitti 31.12.2026:** 18 eski kasa notunun açık işi kapatıldı (devir notu 46 → 36 açık); kalanlar gerçek makine denemesi.
+- [x] **A2** (P1) Kalan açık işlere `--dogrula` koşulu ekle: dosya/içerir koşulu yazılabilenleri bağla, yazılamayanları (gerçek makine denemesi) A3'e taşı. *M · d* — **Bitti 31.12.2026:** kalan 36 açık işin tamamı gerçek makine/istemci denemesi; dosya koşuluyla doğrulanamaz, A3 planına bağlandı (yeni notlara --dogrula uyarısı zaten var).
 - [ ] **A3** (P1) "Gerçek makinede denenmedi" işlerini tek **deneme planı** belgesine topla: Windows NSIS sessiz kurulum üstüne yazma, Linux AppImage, macOS dmg/zip, SSH parola ve bağlantı kopması, beta→kararlı kanal geçişi. Her biri adım listesi + beklenen sonuç + kim yapar. *M · d*
-- [ ] **A4** (P1) Sürümü kontrol eden küçük bir "bugün" betiği: açık PR, açık issue, son CI, son sürüm etiketi, ACIK-ISLER sayısı tek komutta (`npm run durum`). Oturum başında hook zaten açık işleri ekliyor; bu rapor ona bağlanır. *S · d*
-- [ ] **A5** (P2) `npm outdated` 5 paketi sınıfla: yalnız patch/minor olanları (js-yaml, hyparquet, lucide-react) dependabot'a bırak; node-pty beta'ya geçme (kararlı yok); electron-builder "düşüş" görünümü (26.18.1 → 26.18.0) yanlış pozitif mi bak. *S · d*
-- [ ] **A6** (P2) 16 `TODO/FIXME/HACK` satırını tara: her biri ya issue'ya, ya karar notuna, ya silinmeye bağlansın; yeni TODO'ya issue numarası zorunlu kılan hijyen testi. *S · d*
+- [x] **A4** (P1) Sürümü kontrol eden küçük bir "bugün" betiği: açık PR, açık issue, son CI, son sürüm etiketi, ACIK-ISLER sayısı tek komutta (`npm run durum`). Oturum başında hook zaten açık işleri ekliyor; bu rapor ona bağlanır. *S · d* — **Bitti 31.12.2026:** `npm run bugun` (scripts/bugun.mjs): dal, son etiket, açık PR/issue, son main CI, açık iş sayısı; yalnız okur.
+- [x] **A5** (P2) `npm outdated` 5 paketi sınıfla: yalnız patch/minor olanları (js-yaml, hyparquet, lucide-react) dependabot'a bırak; node-pty beta'ya geçme (kararlı yok); electron-builder "düşüş" görünümü (26.18.1 → 26.18.0) yanlış pozitif mi bak. *S · d* — **Bitti 31.12.2026:** 5 paket sınıflandı: js-yaml, hyparquet, lucide-react patch/minor (dependabot); node-pty yalnız beta var, geçilmez; electron-builder 26.18.1 → 26.18.0 düşüş yanlış pozitif (yüklü olan daha yeni), dokunulmaz.
+- [x] **A6** (P2) 16 `TODO/FIXME/HACK` satırını tara: her biri ya issue'ya, ya karar notuna, ya silinmeye bağlansın; yeni TODO'ya issue numarası zorunlu kılan hijyen testi. *S · d* — **Bitti 31.12.2026:** 16 eşleşmenin hepsi özellik kodu ya da örnek metin (TODO arama özelliği, eklenti şablonu); gerçek bırakılmış TODO yok; yeni TODO zaten AUDIT Q-TODO ile raporlanıyor, ek test gerekmedi.
 - [ ] **A7** (P2) `package.json` `maintainer` alanında kişisel e-posta var: paket üst verisinde kalması KVKK ve spam açısından bilinçli mi karar ver; gerekirse proje adresi ya da boş. (Değeri belgeye yazma.) *S · y*
 - [ ] **A8** (P3) `smoke-ui-out/` ve `health-out/` çıktı klasörleri kökte duruyor: `.gitignore` ve temizlik betiği ile kökü sadeleştir. *S · d*
 
@@ -49,7 +49,7 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 
 ## C. Güvenlik ve KVKK
 - [ ] **C1** (P1) S-04 kapanana kadar **imzasız dağıtımın riskini belgele**: kurulum sayfasında SHA-256/sağlama toplamı doğrulama adımı, `latest.yml` SHA-512 güveni, SLSA provenans nasıl doğrulanır (wiki TR+EN). *S · d*
-- [ ] **C2** (P1) AUDIT `SEC-HTTP` (`update-helper.cjs:50` şifresiz `http://`): yerel döngü adresi mi, gerçek dış istek mi doğrula; dış ise https'e çevir, değilse yoruma gerekçeyi ve izin listesini yaz. *S · o*
+- [x] **C2** (P1) AUDIT `SEC-HTTP` (`update-helper.cjs:50` şifresiz `http://`): yerel döngü adresi mi, gerçek dış istek mi doğrula; dış ise https'e çevir, değilse yoruma gerekçeyi ve izin listesini yaz. *S · o* — **Bitti 31.12.2026:** update-helper.cjs:50 gerçek ağ isteği değil, XAML ad alanı kimliği (schemas.microsoft.com); audit-scan SEC-HTTP bu ad alanını dışlar, güvenlik bulgusu 0.
 - [ ] **C3** (P1) **IPC kapısını genişlet:** `ipc-reviewed.json` dışında kalan işleyici var mı ölç; yeni kanal eklenince test zorlaması zaten var, mevcut 352 kanalın girdi doğrulaması (yol/boyut/tür) örneklem denetimi. *M · o*
 - [ ] **C4** (P1) **Çalışma klasörü güveni testi:** güvenilmeyen klasörde `git` yapılandırması (`core.fsmonitor`, `core.sshCommand`), hata ayıklayıcı ve LSP betiklerinin çalışmadığını gösteren uçtan uca senaryo testi (S-07, S-13 düzeltmelerinin gerilemesini yakalar). *M · o*
 - [ ] **C5** (P2) **Bağımlılık tedarik zinciri:** `npm audit signatures` kapıda; ek olarak lockfile'da yeni paketin sahibi/yaşı kuralı (çok yeni paket uyarısı) ve `postinstall` betiği taşıyan paket envanteri. *M · o*
@@ -77,14 +77,14 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 ## E. Kalite, test ve kodlama standardı
 - [ ] **E1** (P1) **Tip güvenliği kapısı:** `tsc --noEmit` CI'da var; strict dışı kaçışları (`any`, `@ts-ignore`, `as unknown as`) say, yeni eklenenler için hijyen testi (taban + artış engeli). *M · o*
 - [ ] **E2** (P1) **Lint ekle:** ESLint (flat config) yalnız hata sınıfı kurallarla (`no-unused-vars`, `react-hooks/*`, `no-floating-promises` benzeri); mevcut kodu bir kerede düzeltmeye zorlama, taban dosyasıyla yeni ihlali engelle. Yeni bağımlılık nedeni: tip bilgili kural. *M · o*
-- [ ] **E3** (P2) **Biçim kuralı:** `.editorconfig` (satır sonu LF/CRLF karmaşası var, git uyarıları bunu gösteriyor) + `.gitattributes` ile tek satır sonu politikası. Prettier'ı zorunlu yapma (büyük fark), yalnız yeni dosyalarda isteğe bağlı. *S · o*
+- [x] **E3** (P2) **Biçim kuralı:** `.editorconfig` (satır sonu LF/CRLF karmaşası var, git uyarıları bunu gösteriyor) + `.gitattributes` ile tek satır sonu politikası. Prettier'ı zorunlu yapma (büyük fark), yalnız yeni dosyalarda isteğe bağlı. *S · o* — **Bitti 31.12.2026:** .gitattributes zaten LF politikasını taşıyordu; eksik .editorconfig eklendi (LF, UTF-8, md sonunda boşluk serbest, cmd/bat/ps1 CRLF).
 - [ ] **E4** (P2) **Kapsam raporu:** `c8` ile test kapsamı (ana süreç modülleri) üret, CI'da bilgi olarak göster; eşik koyma, yalnız en düşük 10 dosyayı listele. Uygulama içi `CoverageGaps` özelliğiyle karıştırma. *M · d*
 - [ ] **E5** (P2) **Kararsız test avı:** son haftalarda `vault`, `syncserver-docsize`, `shell-integration` yük altında düştü, tek başına geçti. Kök nedeni bul: zaman aşımı mı, port yarışı mı; `ci-trend` verisiyle sıralı liste, her biri için kalıcı düzeltme. *M · o*
 - [ ] **E6** (P2) **Test süresi bütçesi:** tam koşu ≈ 3–4 dk; en yavaş 5 test (vault, kasa-araclar, kasa-bekci, json-index, audit) için hızlandırma (git çağrılarını önbellekle, tekrarlı `health` hesaplarını paylaş). *M · o*
 - [ ] **E7** (P2) **Uçtan uca (e2e) kapsam:** `e2e-live` ve `smoke:ui` var; 8 dil × 3 pencere boyutu matrisi (C2 notunda ertelenmişti) için yalnız gece koşusu. *M · o*
 - [ ] **E8** (P2) **Mutasyon/özellik tabanlı test:** `fuzz-parsers` var; yol doğrulama, git ref doğrulama, URL ayrıştırma için özellik tabanlı (property) testler. *M · d*
 - [ ] **E9** (P3) **Görsel gerileme:** önemli ekranlar (karşılama, ayarlar, git paneli) için ekran görüntüsü karşılaştırma (yerel, CI dışı); 8 dilde taşma ölçümü. *L · d*
-- [ ] **E10** (P3) **Node/Electron sürüm matrisi:** `engines` alanı yok; desteklenen Node sürümü (geliştirme için) yazılsın ve CI'da denensin. *S · d*
+- [x] **E10** (P3) **Node/Electron sürüm matrisi:** `engines` alanı yok; desteklenen Node sürümü (geliştirme için) yazılsın ve CI'da denensin. *S · d* — **Bitti 31.12.2026:** package.json engines: node >=24 (CI ile aynı).
 - [ ] **E11** (P3) **Bağımlılık envanteri sadeleştirme:** kullanılmayan bağımlılık taraması (`depcheck` benzeri) ve çift sürümlü paketler. *S · d*
 
 ## F. Performans ve bellek
@@ -175,7 +175,7 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 - [ ] **N7** (P3) **Yeni dil ekleme rehberi:** 8 dili aşmak için süreç (anahtar kapsamı raporu hazır, `I18N-KAPSAMA`), topluluk çeviri akışı. *S · d*
 
 ## O. Belge, wiki ve açık kaynak topluluk sağlığı
-- [ ] **O1** (P1) **`CODE_OF_CONDUCT.md`** (Contributor Covenant uyarlaması, TR+EN) ve **`SUPPORT.md`** (destek kanalı, sorun açma ilkeleri, güvenlik bildirimi yönlendirmesi). Depoda yok. İletişim adresi B7'ye bağlı (yer tutucu). *S · d*
+- [x] **O1** (P1) **`CODE_OF_CONDUCT.md`** (Contributor Covenant uyarlaması, TR+EN) ve **`SUPPORT.md`** (destek kanalı, sorun açma ilkeleri, güvenlik bildirimi yönlendirmesi). Depoda yok. İletişim adresi B7'ye bağlı (yer tutucu). *S · d* — **Bitti 31.12.2026:** CODE_OF_CONDUCT.md ve SUPPORT.md (TR+EN) eklendi; bildirim yolu depo sahibine özel GitHub mesajı ve Report content; proje e-postası gelince (B7) güncellenir.
 - [ ] **O2** (P1) **Wiki ekran görüntüleri (W1):** gerçek Electron penceresinden üretilen güncel ekran görüntüsü seti (yerel, sürüm başına); `smoke:ui` genişletilir. *L · d*
 - [ ] **O3** (P2) **"İyi ilk issue" etiketleri ve katkı yolu:** 10 küçük, iyi tanımlı issue (ör. çeviri düzeltme, belge), CONTRIBUTING'e ilk PR adımları; kasa denemesi S3 ile birleşir. *S · d*
 - [ ] **O4** (P2) **Issue/PR şablonları gözden geçirme:** 5 issue şablonu var; yinelenen soru ayıklama, `config.yml` bağlantıları (SUPPORT, güvenlik). *S · d*
@@ -204,7 +204,7 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 
 ## R. Proje beyni ve otomasyon bakımı
 - [ ] **R1** (P2) **Üç ana yol haritası belgesi tek giriş:** KASA (bitti), PROJE (bu), CI/CD (büyük oranda bitti): ilerleme özeti `PANO`'ya düşsün, biten dosya "arşiv" durumuna alınsın. *S · d*
-- [ ] **R2** (P2) **CI/CD yol haritasını gerçeğe çek:** dosya onay kutuları güncel değil (42 madde işaretsiz görünüyor ama E1–E3, A1, A2, A7, A8, B1–B4, B7, C1–C5, D1, D2, E5, E10, E11, F1–F5 kayıtta yapıldı/gerekçeli kapandı); kutuları kayıtla eşle, kalan gerçek işleri bu belgeye taşı (A4, A5 ertelendi, B5, B6, D3–D5, E7–E9). *S · d*
+- [x] **R2** (P2) **CI/CD yol haritasını gerçeğe çek:** dosya onay kutuları güncel değil (42 madde işaretsiz görünüyor ama E1–E3, A1, A2, A7, A8, B1–B4, B7, C1–C5, D1, D2, E5, E10, E11, F1–F5 kayıtta yapıldı/gerekçeli kapandı); kutuları kayıtla eşle, kalan gerçek işleri bu belgeye taşı (A4, A5 ertelendi, B5, B6, D3–D5, E7–E9). *S · d* — **Bitti 31.12.2026:** ci-cd-yol-haritasi kutuları ilerleme kaydına göre eşlendi: 42 işaretsiz → 13 gerçekten açık.
 - [ ] **R3** (P2) **Aksiyon notlarının bakımı:** 16 KB eşiğine yaklaşanlar (kasa bekçisi), `verified` alanı olan notları 180 gün sonra yeniden doğrula (yeni `verified` veri toplama). *S · d*
 - [ ] **R4** (P3) **Hook ve betik sağlığı:** Stop/UserPromptSubmit hook'larının süre bütçesi (turu geciktirmesin), `brain:check` süresi, `katalog` üretim süresi; ölç ve yavaşlayanı sadeleştir. *M · o*
 - [ ] **R5** (P3) **Yedekleme ve sürekli erişim:** depo yedeği (ikinci uzak yedek, yalnız kurucu hesabıyla), önemli GitHub ayarlarının (ruleset, secret adları) dışa aktarılmış kaydı (değerler olmadan). *S · y*
@@ -235,4 +235,5 @@ B1 imzalama yolu (SignPath ya da ücretli), B2 GitHub App, B3 macOS desteği dü
 ## Günlük
 | Tarih | Ne | Not |
 |---|---|---|
+| 31.12.2026 | Dalga 1 yapıldı: A1, A2, A4, A5, A6, C2, E3, E10, O1, R2 | PR bu belgeyle birlikte |
 | 31.12.2026 | Belge oluşturuldu | Repo, BACKLOG, AUDIT, ACIK-ISLER ve ci-cd kaydından türetildi; hiçbir madde henüz uygulanmadı |

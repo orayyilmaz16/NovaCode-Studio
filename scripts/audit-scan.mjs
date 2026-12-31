@@ -116,7 +116,7 @@ for (const f of MAIN) {
 }
 rule(MAIN, /\b(exec|execSync)\s*\(\s*[`'"].*(\$\{|\+)/, "SEC-EXEC", "yüksek", "güvenlik", "Birleştirilmiş dizeyle exec: komut enjeksiyonu riski (execFile + argüman dizisi kullan)");
 rule(MAIN, /spawn\([^)]*shell:\s*true/, "SEC-SHELL", "yüksek", "güvenlik", "spawn shell:true: argüman enjeksiyonu riski");
-rule(ALL_CODE, /http:\/\/(?!localhost|127\.0\.0\.1|\[::1\]|www\.w3\.org)/, "SEC-HTTP", "düşük", "güvenlik", "Şifresiz http:// adresi");
+rule(ALL_CODE, /http:\/\/(?!localhost|127\.0\.0\.1|\[::1\]|www\.w3\.org|schemas\.microsoft\.com)/, "SEC-HTTP", "düşük", "güvenlik", "Şifresiz http:// adresi");
 rule(ALL_CODE, /rejectUnauthorized:\s*false|NODE_TLS_REJECT_UNAUTHORIZED/, "SEC-TLS", "kritik", "güvenlik", "TLS doğrulaması kapatılmış");
 rule(ALL_CODE, /\b(?:sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{30,})/, "SEC-SECRET", "kritik", "güvenlik", "Kodda gizli anahtar benzeri değer (değer gösterilmez)");
 // IPC gönderen doğrulaması tek yerde (ipc-guard: ipcMain.handle/on/once sarılır). Kurulu ve ilk kayıttan önce ise tek tek bildirmeye gerek yok; kurulu değilse her işleyici bildirilir.

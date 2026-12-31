@@ -11,6 +11,7 @@ purpose: Her md dosyası için ad, yol ve amaç
 | `AGENT` | `AGENT.md` | AGENT.md — NovaCode Studio ajan sözleşmesi |
 | `CHANGELOG` | `CHANGELOG.md` | Changelog |
 | `CLAUDE` | `CLAUDE.md` | NovaCode Studio |
+| `CODE_OF_CONDUCT` | `CODE_OF_CONDUCT.md` | Davranış kuralları / Code of Conduct |
 | `CONTRIBUTING` | `CONTRIBUTING.md` | Katkı rehberi / Contributing |
 | `agent-board` | `docs/brain/actions/agent-board.md` | Çoklu ajan panosu: eşzamanlı ajan çalıştırmalarının durumu ve dosya çakışması uyarısı |
 | `ai-assistant` | `docs/brain/actions/ai-assistant.md` | Yapay zekâ asistanı: çoklu sağlayıcı, Ask/Agent modları, araçlar, oturumlar, görsel girdi, sesli dikte, özel komutlar |
@@ -248,3 +249,4 @@ purpose: Her md dosyası için ad, yol ve amaç
 | `PRIVACY` | `PRIVACY.md` | Gizlilik Politikası / Privacy Policy |
 | `README` | `README.md` | NovaCode Studio |
 | `SECURITY` | `SECURITY.md` | Güvenlik Politikası / Security Policy |
+| `SUPPORT` | `SUPPORT.md` | Destek / Support |
