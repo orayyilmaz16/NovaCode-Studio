@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261231-160836-son-commit-kancasi-327c|improve · Kabuk düzeni]] → [[git-github]] · [[explorer]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

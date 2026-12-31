@@ -4,6 +4,7 @@ import { useTrust } from './services/trustService';
 import { useExtSandbox } from './services/useExtSandbox';
 import { useSettingValue, useSettingsActions, useSettingsEffect, useSettingsGetter } from './services/SettingsContext';
 import { useAppSettings } from './services/useAppSettings';
+import { useLastCommit } from './services/useLastCommit';
 import { useCollabToken } from './services/useCollabToken';
 import { getCollabRoomId } from './services/collabRoom';
 import { loadSettings } from './services/settings';
@@ -149,23 +150,7 @@ export function App() {
   const [compMenu, setCompMenu] = useState<{ x: number; y: number } | null>(null);
   const [histMenu, setHistMenu] = useState<{ x: number; y: number } | null>(null);
   // Durum çubuğundaki "son commit" özeti: depo/dal/ileri sayısı/değişiklik sayısı değişince tazelenir (commit sonrası liste küçülür)
-  const [lastCommit, setLastCommit] = useState<{ author: string; ts?: number; when: string } | null>(null);
-  const [agoTick, setAgoTick] = useState(0);
-  useEffect(() => {
-    if (!currentRootPath || !gitStatus.isRepo || !window.electronAPI?.gitLog) { setLastCommit(null); return; }
-    let alive = true;
-    void window.electronAPI.gitLog(currentRootPath, 1).then((r) => {
-      if (!alive) return;
-      const c = r.success ? r.commits[0] : undefined;
-      setLastCommit(c ? { author: c.author, ts: c.ts, when: c.when } : null);
-    }).catch(() => { if (alive) setLastCommit(null); });
-    return () => { alive = false; };
-  }, [currentRootPath, gitStatus.isRepo, gitStatus.branch, gitStatus.ahead, gitStatus.files?.length]);
-  useEffect(() => {
-    if (!lastCommit?.ts) return;
-    const id = window.setInterval(() => setAgoTick((n) => n + 1), 60000);
-    return () => window.clearInterval(id);
-  }, [lastCommit?.ts]);
+  const { lastCommit, agoTick } = useLastCommit(currentRootPath, gitStatus);
 
   // Paneller (src/services/usePanelState.ts)
   const {

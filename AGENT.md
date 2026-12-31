@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 31.12.2026: G1 dilim 2: useLastCommit (App.tsx 1164 satır, render bütçesi ve smoke geçti). Açık: G1 yerleşim ve menü/komut kayıtları, kalan sekme durumu; G2–G5, F3. <!-- alan: ui-design -->
 - 31.12.2026: Dalga 6 öncesi tarama: bayat durum notu düzeltildi; C15 incelendi (nodeCliInspect kapatılamaz, file: ayrıcalığı paketli denemeye bağlandı). Açık: C15 fuse paketli denemesi, I11 ajan penceresi gezintisi. <!-- alan: security-kvkk -->
 - 31.12.2026: Dalga 6 dilim 1: App.tsx ayar okumaları useAppSettings kancasına (1199→1179 satır, render bütçesi içinde, smoke geçti); F4/F5 yanlış pozitif kapatıldı. Açık: G1 devam (oturum/sekme, yerleşim, menü kayıtları), G2–G5, F3. <!-- alan: ui-design -->
 - 31.12.2026: E2 Biome lint (hata 0, useExhaustiveDependencies 265 uyarı tabanı, 2 hook ihlali düzeltildi), E4 kendi V8 kapsam betiği (%63,4 bayt kapsamı; c8 reddedildi: 3 orta açık). Açık: kapsam alt süreç başlatıp ortamı temizleyen testleri görmüyor (sync-server %0 görünür). <!-- alan: audit -->
@@ -164,5 +165,4 @@ Kurallar:
 - 31.12.2026: Dalga 3 dilim 1: C1 (indirme doğrulama wiki), C7 (Electron denetim tablosu), C14 (CSP img-src daraltıldı, main-csp testi). Açık: ana pencerede eklenti simgeleri ve GitHub avatarı gerçek uygulamada gözle denenmedi; smoke:ui koşulmadı. <!-- alan: security-kvkk -->
 - 31.12.2026: Proje yol haritası Dalga 1 yapıldı: A1, A2, A4, A5, A6, C2, E3, E10, O1, R2 (bugun komutu, .editorconfig, engines, SUPPORT/CODE_OF_CONDUCT, ci-cd kutuları eşlendi). Açık: yok (sıradaki Dalga 2 kurucu kararları). <!-- alan: obsidian -->
 - 31.12.2026: Proje ve depo geneli yol haritası yazıldı (docs/brain/PROJE-YOL-HARITASI.md, biçim testi eklendi). Açık: maddeler sırayla uygulanacak; kurucu kararı gerektirenler B bölümünde. <!-- alan: obsidian -->
-- 31.12.2026: Yol haritasının kalanı kapatıldı: gezgin v3 (E4, E5, E7), C4, C6, C8, T1, T6, S5 ve diğerleri; C9, G8, P6, W1, W2 gerekçeyle yapılmayacak/yapılamadı olarak işaretlendi. S3 (ilk gün denemesi) bir insanın yapacağı iş. Açık: yok (KASA-YOL-HARITASI'nda kapandı; D7 hukuk onayı PROJE-YOL-HARITASI B5'te). <!-- alan: obsidian -->
 <!-- durum:end -->
