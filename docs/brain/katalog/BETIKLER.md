@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: npm betikleri ve scripts/ dosyalarının amacı ve sahibi aksiyon
-kaynak-ozeti: a9af5205cc2a
+kaynak-ozeti: c3705826ff3a
 ---
 # Betikler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `a9af5205cc2a`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `c3705826ff3a`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 ## npm betikleri (74)
 | Komut | Çalıştırır |
@@ -85,7 +85,7 @@ kaynak-ozeti: a9af5205cc2a
 | `npm run version:check` | `node scripts/check-version.mjs` |
 | `npm run watch:owner` | `node scripts/watch-owner-check.mjs` |
 
-## scripts/ dosyaları (93)
+## scripts/ dosyaları (94)
 | Dosya | Amaç (ilk yorum satırı) | Sahibi aksiyon (`watches`) |
 |---|---|---|
 | `scripts/a11y-audit.cjs` | Erişilebilirlik denetimi: GERÇEK Electron'u (derlenmiş dist/, ayrı profil, geçici klasör) 8 dilde açar, ana ekranları gezer ve | [[actions/qa-automation|qa-automation]] |
@@ -129,6 +129,7 @@ kaynak-ozeti: a9af5205cc2a
 | `scripts/health-monitor.mjs` | Sağlık ve güvenlik izleyici: bağımlılık açıkları, statik denetim, paket boyutu/derleme süresi eğilimi, dış servis sağlığı. | — |
 | `scripts/heap-detached.cjs` | V8 yığın görüntüsü çözümleyici (sızıntı kök nedeni): iki görüntüde (ısınma, son) belgeden AYRILMIŞ (detached) DOM düğümlerini ada göre sayar | [[actions/performance|performance]] |
 | `scripts/ipc-input-report.mjs` | IPC girdi doğrulama raporu (yalnız RAPOR, hiçbir dosyayı değiştirmez, çıkış kodu hep 0). | — |
+| `scripts/karar-etiket.mjs` | Karar başlıklarına konu etiketi ekler (KASA-YOL-HARITASI P7): "## 31.12.2026 — [kasa] Başlık". Varsayılan DENEME (yazmaz); --apply yazar. | — |
 | `scripts/karar.mjs` | Karar günlüğünde ara (DECISIONS.md + decisions/ arşivi) ve bir dosya yolunu etkileyen kararları/aksiyonları göster. Yalnız okur, ağa gitmez. | [[actions/obsidian|obsidian]] |
 | `scripts/kasa-bekci.mjs` | Kasa bekçisi (haftalık, otonom): bayat belge, kod kayması, wiki kayması, boyut bütçesi (+ bölme taslağı), karar yaşlanması, | — |
 | `scripts/kasa-sema-ekle.mjs` | Toplu ön yazı ekleme (F3). VARSAYILAN DENEME: hangi notlara dokunulacağını listeler, dosya yazmaz. | [[actions/obsidian|obsidian]] |

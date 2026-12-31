@@ -96,7 +96,7 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | Bileşenler | 191 | 30162 | `SettingsPage.tsx` 1196, `FileTree.tsx` 1153, `GitPanel.tsx` 1118 |
 | Servisler | 271 | 21239 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 370 |
 | i18n | 51 | 12897 | `uiTextAi.ts` 1181, `uiTextTheme.ts` 1150, `uiText.ts` 1075 |
-| Betikler | 92 | 14716 | `e2e-live.cjs` 2615, `vault.mjs` 1590, `health-monitor.mjs` 679 |
+| Betikler | 93 | 14774 | `e2e-live.cjs` 2615, `vault.mjs` 1590, `health-monitor.mjs` 679 |
 | Testler | 380 | 31638 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
 | Sunucu | 2 | 587 | `sync-server.mjs` 451, `analytics-server.mjs` 136 |
 

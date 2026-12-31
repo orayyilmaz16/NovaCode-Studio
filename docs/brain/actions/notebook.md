@@ -44,7 +44,7 @@ Defter **.py betiği** olarak dışa aktarılır (`nb:exportPy`, kayıt penceres
 - **Denetleyen testler:** `notebook.test.cjs`, `viewers.test.cjs`
 - **İzlediği kod:** `electron/dev/notebook-kernel.cjs`, `src/services/notebook.ts`, `src/components/NotebookView.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[data-viewers]] (test ×1) · [[sqlite-viewer]] (test ×1) · [[debugging]] (kod ×1)
-- **İlgili kararlar (tahmini):** [[karar-2026-12#23.12.2026 — Terminal üçüncü tur tek komutun çıktısı (kopyala/kaydet, ana süreçte kayıt penceresi), 2-4 terminalli bölme (yan yana/alt alta, sürüklenen ayırıcı), hücre bazlı konumlar|23.12.2026 — Terminal üçüncü tur: tek komutun çıktısı (…]] · [[karar-2026-12#17.12.2026 — Notebook (.ipynb) Jupyter gerektirmeyen yerel çekirdek|17.12.2026 — Notebook (.ipynb): Jupyter gerektirmeyen y…]]
+- **İlgili kararlar (tahmini):** [[karar-2026-12#23.12.2026 — genel Terminal üçüncü tur tek komutun çıktısı (kopyala/kaydet, ana süreçte kayıt penceresi), 2-4 terminalli bölme (yan yana/alt alta, sürüklenen ayırıcı), hücre bazlı konumlar|23.12.2026 — [genel  Terminal üçüncü tur: tek komutun ç…]] · [[karar-2026-12#17.12.2026 — güvenlik Notebook (.ipynb) Jupyter gerektirmeyen yerel çekirdek|17.12.2026 — [güvenlik  Notebook (.ipynb): Jupyter gere…]]
 - **Son sürümler (tahmini):** [[v1.29.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
