@@ -229,6 +229,7 @@
     "monaco-editor": {
       "dompurify": "^3.5.1"
     },
+    "glob@^14": "15.0.20",
     "minimatch@^11": "11.0.31",
     "plist": "^5.2.2",
     "semver@^7": "^7.8.6",

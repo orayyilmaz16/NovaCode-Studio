@@ -155,6 +155,8 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 31.12.2026: glob@14 ailesinde yeni moderate uyarı (GHSA-c2rc, ph72, w4g8; yalnız derleme aracı zinciri): override glob@^14 → 15.0.20, npm audit 0, asar paketleme denendi. Açık: yok. <!-- alan: ci-cd -->
+- 31.12.2026: Kasa yol haritası yazıldı: docs/brain/KASA-YOL-HARITASI.md, 10 dalga, 87 kimlikli madde (O, G, C, T, F, D, P, E, W, S). Sıradaki: O1, O2, O6, O7, G1. Açık: yol haritasındaki maddeler sırayla. <!-- alan: obsidian -->
 - 30.12.2026: Kasa 6. dilim: Base bu hafta görünümü (Obsidian'da doğrulandı) ve Proje beyni not gezgini (salt okunur, yerel, gerçek Electron'da denendi). Açık: yok. <!-- alan: obsidian -->
 - 30.12.2026: Kasa 5. dilim: onboarding ilk gün yolu, mobil okuma notu. Açık: D2 Base bu hafta görünümü (Obsidian'da canlı doğrulama), F4 uygulama içi beyin gezgini (ayrı karar). <!-- alan: obsidian -->
 - 30.12.2026: Kasa 4. dilim: karar --ekle, bekçi haftanın özeti. Açık: B1 grafik renk katmanları, D2 Base bu hafta görünümü (Obsidian'da canlı deneme), F4 uygulama içi beyin gezgini (ayrı karar). <!-- alan: obsidian -->
@@ -163,6 +165,4 @@ Kurallar:
 - 30.12.2026: Kasa iyileştirme 1. dilim: performance/qa-automation bölündü, sahipsiz testler bağlandı, brain-budget testi. Açık: C1 STATE bölme, C3 BACKLOG, C2 karar indeksi, B3/B4/E1/E2 denetimleri, B1/B2/D1/D2, F1/F3/C4/C5. <!-- alan: obsidian -->
 - 30.12.2026: İş akışı 5. dilim: bot-PR ve zorunlu kontrol adı değişmezleri teste bağlandı, security.yml'e harden-runner izleme. Açık: panel verisiyle D1 engelleme (kurucu paneli), F1–F4. <!-- alan: ci-cd -->
 - 30.12.2026: İş akışı 4. dilim: haftalık CI raporuna tüm iş akışlarının sağlık tablosu (E1). Açık: B2 bot-PR composite, B3 ci-cd.yml bölme, D1 engelleme yayma, F1 geçici hata yeniden deneme. <!-- alan: ci-cd -->
-- 30.12.2026: İş akışı 3. dilim: release-finalize saatlik yedek, güvenlik değişmezleri testi (enjeksiyon, izin, pull_request_target, artifact süresi), gizli anahtar kapsam notu. Açık: B2 bot-PR composite, B3 ci-cd bölme, D1 engelleme yayma, E1/E3, F. <!-- alan: ci-cd -->
-- 30.12.2026: İş akışı 2. dilim: kur-node composite eylemi (32 kullanım). Açık: B2 bot-PR composite, A1 release-finalize olaya çevirme, A2, B3, D1–D5. <!-- alan: ci-cd -->
 <!-- durum:end -->
