@@ -14,6 +14,6 @@ Kullanıcı "İndir ve güncelle"ye basınca ana süreç durumda `foreground: tr
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[updates]]
-- **Kardeş notlar:** [[updates-bulgular]] · [[updates-cokme-gunlugunden-sorun-bildirme-30-12-2]] · [[updates-gecmis]] · [[updates-kurulum-araligi-penceresi-28-12-2026]] · [[updates-sorun-bildir-ve-sessiz-yenilikler-rozeti]] · [[updates-surum-secici-belirli-surume-gec-eski-sur]] · [[updates-yenilikler-karsilamasi-06-12-2026]]
+- **Kardeş notlar:** [[gercek-makine-deneme-plani]] · [[updates-bulgular]] · [[updates-cokme-gunlugunden-sorun-bildirme-30-12-2]] · [[updates-gecmis]] · [[updates-kurulum-araligi-penceresi-28-12-2026]] · [[updates-sorun-bildir-ve-sessiz-yenilikler-rozeti]] · [[updates-surum-secici-belirli-surume-gec-eski-sur]] · [[updates-yenilikler-karsilamasi-06-12-2026]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
