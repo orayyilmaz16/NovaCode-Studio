@@ -47,8 +47,10 @@ export function insertEntry(text, title, body, date) {
 const today = (d = new Date()) => `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.${d.getFullYear()}`;
 export function loadEntries(root = ROOT) {
   const files = [join(root, "docs/brain/DECISIONS.md")];
-  const dir = join(root, "docs/brain/decisions");
-  if (existsSync(dir)) for (const f of readdirSync(dir).filter((x) => x.endsWith(".md")).sort()) files.push(join(dir, f));
+  for (const sub of ["decisions", "arsiv"]) { // arsiv: 12 aydan eski aylık arşivler (scripts/kasa-arsiv.mjs); aranabilir kalır
+    const dir = join(root, "docs/brain", sub);
+    if (existsSync(dir)) for (const f of readdirSync(dir).filter((x) => x.endsWith(".md")).sort()) files.push(join(dir, f));
+  }
   return files.filter(existsSync).flatMap((f) => parseEntries(readFileSync(f, "utf8"), f.slice(root.length + 1).replace(/\\/g, "/")));
 }
 export function watchers(root, p) {
