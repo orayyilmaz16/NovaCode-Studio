@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Doğrudan bağımlılıklar ve lisansları, copyleft uyarısı
-kaynak-ozeti: 3e78ca9106b1
+kaynak-ozeti: 59d738cff9d0
 ---
 # Bağımlılık ve lisans envanteri
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `3e78ca9106b1`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `59d738cff9d0`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 38 doğrudan bağımlılık (çalışma zamanı 6, geliştirme 32). Lisans bilgisi kurulu paketin `package.json`'ından okunur; bu belge hukuki görüş değildir.
 

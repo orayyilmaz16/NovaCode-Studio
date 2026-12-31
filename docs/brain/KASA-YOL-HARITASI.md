@@ -77,7 +77,7 @@ Hepsi koddan üretilir, elle yazılmaz; değer/anahtar/e-posta içermez.
 - [x] **D9** i18n kapsama raporu: modül başına anahtar sayısı, eksik dil 0, en uzun metinler (taşma riski). *S · d* — **Bitti 31.12.2026:** `katalog/I18N-KAPSAMA.md`: 51 sözlük × 8 dil sayıları, tutarsızlık işareti; kesin denetim `i18n.test.cjs`. En uzun metin/taşma riski ölçümü yapılmadı.
 - [x] **D10** Analitik olay sözlüğü (ad, tetikleyici, rıza koşulu, alanlar): rıza dışı olay olmadığını sınar. *M · o* — **Bitti 31.12.2026:** `katalog/ANALITIK.md`: olay adları koddan, rıza kapısı koddan doğrulanır.
 - [ ] **D11** *(ertelendi: sezgisel terim bulma gürültülü; P12 ile birlikte)* Sözlük adayları: notlarda sık geçip `SOZLUK`'ta olmayan terimleri listeler. *S · d*
-- [x] **D12** Üretilen kataloglara "son üretim" damgası; bayat (kodla uyumsuz) katalog `brain:check`'te hata (`docs:check` kalıbı). *S · o* — **Bitti 31.12.2026:** Yapıldı: `kaynak-ozeti` (girdi SHA-1) + `npm run katalog:check`, `brain:check`'te hata (tarih damgası yerine içerik özeti; deterministik).
+- [x] **D12** Üretilen kataloglara "son üretim" damgası; bayat (kodla uyumsuz) katalog `brain:check`'te hata (`docs:check` kalıbı). *S · o* — **Bitti 31.12.2026:** Yapıldı: `kaynak-ozeti` (girdi SHA-256) + `npm run katalog:check`, `brain:check`'te hata (tarih damgası yerine içerik özeti; deterministik).
 - [x] **D13** Aksiyon kimlik kartları (üretilen, aksiyon başına tek sayfa): izlenen kod, testler, iş akışları, tuval, son karar. Ajan tek dosyadan okur (P2 ile birlikte). *M · d* — **Bitti 31.12.2026:** `katalog/AKSIYON-KARTLARI.md`: 47 aksiyon, izlenen kod/test/ayrıntı sayıları (tek tablo).
 
 ## Dalga 7: Proje beyni (ajan bağlamı)

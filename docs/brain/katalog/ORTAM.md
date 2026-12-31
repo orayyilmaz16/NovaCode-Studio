@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Koddaki process.env adları ve iş akışı değişkenleri (değer yok)
-kaynak-ozeti: 58722ad20d4d
+kaynak-ozeti: 6e5b8b731cd2
 ---
 # Ortam değişkeni envanteri
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `58722ad20d4d`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `6e5b8b731cd2`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 Kod içinde `process.env` ile okunan adlar (102) ve iş akışı değişkenleri (`vars.*`, 1). **Değer yazılmaz.**
 

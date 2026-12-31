@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Gönderilebilecek anonim olay adları ve rıza kapısı
-kaynak-ozeti: 733f00392564
+kaynak-ozeti: fc17a3f9e9c8
 ---
 # Analitik olay sözlüğü
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `733f00392564`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `fc17a3f9e9c8`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 Kaynak `src/services/analytics.ts`. Olay adı sabit bir birleşimdir; serbest metin, kullanıcı adı, dosya adı ya da yol gönderilemez. Rıza kapısı (`setConsent`, varsayılan kapalı) koddan doğrulandı: **evet**.
 

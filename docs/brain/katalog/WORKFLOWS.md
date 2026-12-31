@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: GitHub Actions iş akışları: tetikleyici, zamanlama, zaman aşımı, gizli anahtar adları
-kaynak-ozeti: 8837f0cea7eb
+kaynak-ozeti: dfeef4c11f1c
 ---
 # İş akışları kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `8837f0cea7eb`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `dfeef4c11f1c`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 33 iş akışı. Gizli anahtarın yalnız ADI yazılır.
 

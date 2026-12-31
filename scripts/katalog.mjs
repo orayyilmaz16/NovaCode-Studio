@@ -2,7 +2,7 @@
 // Üretilen katalog belgeleri (KASA-YOL-HARITASI Dalga 6): docs/brain/katalog/*.md. KODDAN üretilir, elle yazılmaz; değer/anahtar/e-posta içermez.
 //   node scripts/katalog.mjs           yazar (yalnız değişen dosyayı)      npm run katalog
 //   node scripts/katalog.mjs --check   güncel değilse çıkış 1 (D12: "son üretim" damgası yerine içerik özeti)  npm run katalog:check
-// Her belgenin ön yazısında `kaynak-ozeti` (girdilerin SHA-1'inden 12 hane) vardır: elle düzenlenirse ya da kod değişip yeniden üretilmezse --check yakalar.
+// Her belgenin ön yazısında `kaynak-ozeti` (girdilerin SHA-256'sından 12 hane) vardır: elle düzenlenirse ya da kod değişip yeniden üretilmezse --check yakalar.
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -16,11 +16,11 @@ export const KATALOG_DIR = "docs/brain/katalog";
 const rd = (root, f) => { try { return readFileSync(join(root, f), "utf8").replace(/\r\n/g, "\n"); } catch { return ""; } };
 const ls = (root, dir, re) => { try { return readdirSync(join(root, dir)).filter((f) => re.test(f)).sort(); } catch { return []; } };
 const tracked = (root, spec) => { try { return execFileSync("git", ["ls-files", "-z", "-co", "--exclude-standard", "--", ...spec], { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }).split("\0").filter(Boolean).sort(); } catch { return []; } };
-const esc = (s) => String(s).replace(/\|/g, "\\|").replace(/\n/g, " ").replace(/\[\[/g, "[ [").replace(/\]\]/g, "] ]"); // metindeki çift köşeli parantez bağlantı sayılmasın
+const esc = (s) => String(s).replace(/[\\|]/g, "\\$&").replace(/\n/g, " ").replace(/\[\[/g, "[ [").replace(/\]\]/g, "] ]"); // metindeki çift köşeli parantez bağlantı sayılmasın
 const firstComment = (text) => { for (const l of text.split("\n").slice(0, 12)) { const m = /^\s*(?:\/\/|#)\s?(?!!)(.+)$/.exec(l); if (m && !/^eslint|^@ts-|^!\//.test(m[1])) return m[1].trim().slice(0, 140); } return ""; };
 const actionsOf = (root) => ls(root, "docs/brain/actions", /\.md$/).map((f) => ({ name: f.replace(/\.md$/, ""), fm: frontmatter(rd(root, `docs/brain/actions/${f}`)) }));
 const wrap = (title, purpose, inputs, body) => {
-  const hash = createHash("sha1").update(inputs).digest("hex").slice(0, 12);
+  const hash = createHash("sha256").update(inputs).digest("hex").slice(0, 12);
   return `---\ntype: katalog\npurpose: ${purpose}\nkaynak-ozeti: ${hash}\n---\n# ${title}\n\n> Üretilir (\`npm run katalog\`), **elle düzenleme**. Kaynak özeti \`${hash}\`; kod değişip belge yenilenmezse \`npm run brain:check\` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.\n\n${body}\n`;
 };
 
