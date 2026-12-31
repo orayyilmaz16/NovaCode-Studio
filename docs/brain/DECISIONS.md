@@ -10,7 +10,7 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[docs/brain/actions/audit|audit]] (5): [[DECISIONS#30.12.2026 — performans Performans turu ölçülmüş işler yapıldı, kazancı küçük olanlar yapılmadı|30.12.2026 — [performans  Performans turu: ölçü…]] · [[DECISIONS#30.12.2026 — güvenlik harden-runner (izleme kipi) ve Trivy imaj taraması eklendi|30.12.2026 — [güvenlik  harden-runner (izleme k…]] · [[DECISIONS#29.12.2026 — güvenlik CI/CD güvenlik sertleştirmesi zizmor, Scorecard, npm audit signatures (yeni araçlar)|29.12.2026 — [güvenlik  CI/CD güvenlik sertleşt…]] …(+2)
 - [[performance]] (5): [[DECISIONS#30.12.2026 — kasa Kasa ve beyin iyileştirme akışı (kurucu onayı)|30.12.2026 — [kasa  Kasa ve beyin iyileştirme a…]] · [[DECISIONS#30.12.2026 — ci main korumasına imzalı commit zorunluluğu (`required_signatures`) ve ertelenen CI/CD işlerinin kapanışı|30.12.2026 — [ci  main korumasına imzalı commit…]] · [[DECISIONS#30.12.2026 — performans Performans turu ölçülmüş işler yapıldı, kazancı küçük olanlar yapılmadı|30.12.2026 — [performans  Performans turu: ölçü…]] …(+2)
 - [[git-github]] (4): [[DECISIONS#31.12.2026 — güvenlik Dalga 3 push öncesi gizli bilgi kapısı her zaman açık, CSP görsel konakları daraltıldı|31.12.2026 — [güvenlik  Dalga 3: push öncesi gi…]] · [[DECISIONS#30.12.2026 — git `required_signatures` geri alındı (önceki kayıt düzeltmesi)|30.12.2026 — [git  `required_signatures` geri a…]] · [[DECISIONS#30.12.2026 — ci main korumasına imzalı commit zorunluluğu (`required_signatures`) ve ertelenen CI/CD işlerinin kapanışı|30.12.2026 — [ci  main korumasına imzalı commit…]] …(+1)
-- [[versioning]] (4): [[DECISIONS#29.12.2026 — sürüm auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi|29.12.2026 — [sürüm  auto-release changelog.d'y…]] · [[DECISIONS#28.12.2026 — sürüm Beta ve kararlı sürümler onay sorulmadan otomatik çıkar|28.12.2026 — [sürüm  Beta ve kararlı sürümler o…]] · [[DECISIONS#28.12.2026 — sürüm Sürümler listesi yalnız kendi kanalının sürümlerini gösterir|28.12.2026 — [sürüm  Sürümler listesi yalnız ke…]] …(+1)
+- [[versioning]] (3): [[DECISIONS#29.12.2026 — sürüm auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi|29.12.2026 — [sürüm  auto-release changelog.d'y…]] · [[DECISIONS#28.12.2026 — sürüm Beta ve kararlı sürümler onay sorulmadan otomatik çıkar|28.12.2026 — [sürüm  Beta ve kararlı sürümler o…]] · [[DECISIONS#28.12.2026 — sürüm Sürümler listesi yalnız kendi kanalının sürümlerini gösterir|28.12.2026 — [sürüm  Sürümler listesi yalnız ke…]]
 - [[autopilot]] (2): [[DECISIONS#31.12.2026 — ci Yeni üretilen tuvaller iş akışı, bot PR, karar zaman çizelgesi, dış istek (Dalga 3)|31.12.2026 — [ci  Yeni üretilen tuvaller: iş ak…]] · [[DECISIONS#30.12.2026 — güvenlik Güvenlik fuzz'ı, bot PR'ı CI'ı ve harden-runner engelleme denemesi (kurucu onayı)|30.12.2026 — [güvenlik  Güvenlik fuzz'ı, bot PR…]]
 - [[brain-maintenance]] (2): [[DECISIONS#31.12.2026 — kasa Beyin gezgini v2 (Dalga 8)|31.12.2026 — [kasa  Beyin gezgini v2 (Dalga 8)]] · [[DECISIONS#30.12.2026 — kasa Kasa ve beyin iyileştirme akışı (kurucu onayı)|30.12.2026 — [kasa  Kasa ve beyin iyileştirme a…]]
 - [[explorer]] (2): [[DECISIONS#31.12.2026 — kasa Beyin gezgini v2 (Dalga 8)|31.12.2026 — [kasa  Beyin gezgini v2 (Dalga 8)]] · [[DECISIONS#30.12.2026 — kasa Proje beyni not gezgini (F4) ve Base "bu hafta" görünümü (D2), kurucu onayı|30.12.2026 — [kasa  Proje beyni not gezgini (F4…]]
@@ -21,7 +21,10 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[search-palette]] (1): [[DECISIONS#29.12.2026 — performans Bellek denetimi kapısı eklendi; ana süreç paketleme ve arama iş parçacığı ölçümle elendi|29.12.2026 — [performans  Bellek denetimi kapıs…]]
 <!-- vault:topics:end -->
 
-### 31.12.2026 — [test] Lint için Biome, kapsam için kendi V8 betiği (E2/E4; kurucu onayı)
+### 31.12.2026 — [test] Yerel depo anahtar kaydı (G4, 1. dilim)
+`src/` içindeki 83 `nova.*` localStorage anahtarı `scripts/storage-keys.json`da sınıflandı (tercih / içerik); yeni anahtar kaydedilmeden testi geçmez. KVKK: hepsi yalnız cihazda, ağa gitmez, kullanıcı temizleyene kadar; içerik sınıfı (32) yol/ad/geçmiş içerebileceği için ayrı işaretli. `collab.token` yalnız eski sürümden taşıma için okunur (şifreli depoya alınıp silinir). Okuma/yazma yardımcısı sonraki dilim.
+
+## 31.12.2026 — [test] Lint için Biome, kapsam için kendi V8 betiği (E2/E4; kurucu onayı)
 `typescript-eslint` TypeScript 7.1 ile uyumsuz (peer `typescript <6.1`), `--force` güvenli değil; bu yüzden **ESLint yerine Biome** (tek dev bağımlılık, TS peer yok, kurulum betiği yok, `npm audit` 0). `c8` denendi ve **reddedildi**: `test-exclude` → eski `glob` yüzünden 3 orta düzey açık getiriyordu; yerine bağımlılıksız `scripts/coverage-report.mjs` (Node `NODE_V8_COVERAGE`, bayt kapsamı, eşik yok). Lint kuralları: hata düzeyi 0 (kullanılmayan import, `==`, ulaşılamaz kod…), `useHookAtTopLevel` hata (iki gerçek ihlal giderildi), `useExhaustiveDependencies` 265 uyarı tabanıyla izlenir (toplu düzeltme yok). Sınır: kapsam, ortamı temizleyip alt süreç başlatan testleri göremez (ör. sync-server görünür %0). Etki: kişisel veri yok, ağ yok.
 
 ## 31.12.2026 — [güvenlik] Dalga 3: push öncesi gizli bilgi kapısı her zaman açık, CSP görsel konakları daraltıldı
@@ -125,13 +128,8 @@ Kurucu "hepsi kontrollü, risksiz" dedi. Bot-PR hatlarının (7 iş akışı) or
 - **Neden:** Kurucu ölçümü: kapanış→açılış 24,6 sn. `app.asar` 230 MB'ın büyük kısmı aynı kodun ikinci kopyasıydı.
 - **Sonuç:** Açılmış boyut 600→368 MB, kurulum dosyası 160,7→118,5 MB. Güvenlik kapsamı azalmadı: `npm audit` artık `--omit=dev` olmadan tüm ağacı tarar. Yeni bağımlılık yok.
 
-## 28.12.2026 — [sürüm] Beta kanalı kararlı sürüm önermez
-- **Karar (kurucu isteği):** Beta kanalındaki kullanıcıya Güncelle yalnız beta sürümlerini önerir. Kararlıya geçmek için kanal değiştirilir ya da Sürümler sekmesinden seçilir.
-- **Neden:** Betadayken kararlıya geçilebilmesi istenmedi (aynı gün önceki "betada kalıp son kararlı gelsin" isteğinin yerine geçer).
-- **Sonuç:** Kararlı sürüm tüm betalardan yeniyse betalar görünmez; yeni beta gelene kadar "güncel" gösterilir.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (218) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (219) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->
