@@ -126,11 +126,11 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 0 not): yok
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): yok · gerekçeli ayrık: 6
-- Kasa ölçümü: 47 aksiyon, 132 ayrıntı, 8 tuval, 9 Base dosyası, 15 grafik renk grubu, 371 test dosyası
+- Kasa ölçümü: 47 aksiyon, 132 ayrıntı, 12 tuval, 9 Base dosyası, 15 grafik renk grubu, 372 test dosyası
 - Grafik bütçesi: 445/600 not; en çok bağlı 10 notun kenar payı %38 (uyarı eşiği %45); en büyük merkezler: MAP.md (413), STATE.md (246), SURUM-HARITASI.md (186), VERSIONS.md (148)
 - Bağlantı üçgeni (aksiyon → ayrıntı → test → karar; bilgi): kararda anılmayan 4/47 (http-client, preview, sync-deploy, wiki), ayrıntısı olmayan 24/47, testsiz 0/47
 - Dizin hijyeni (hiçbir notun bağlamadığı tuval/Base/ek: yok; yalnız .gitkeep taşıyan klasör: `docs/brain/ekler`)
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/371
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/372
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 

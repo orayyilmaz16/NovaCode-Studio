@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **371** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **24**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **372** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **24**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -217,7 +217,7 @@
 			"x": 1016,
 			"y": -64,
 			"width": 488,
-			"height": 3224,
+			"height": 3248,
 			"color": "6"
 		},
 		{
@@ -303,11 +303,11 @@
 		{
 			"id": "t-obsidian",
 			"type": "text",
-			"text": "## obsidian (20 test)\n\n[[obsidian]]\n\n`graph-views` · `dir-hygiene` · `kasa-yol-haritasi` · `brain-notes` · `brain-explorer` · `doc-audit` · +14",
+			"text": "## obsidian (21 test)\n\n[[obsidian]]\n\n`canvas-budget` · `graph-views` · `dir-hygiene` · `kasa-yol-haritasi` · `brain-notes` · `brain-explorer` · +15",
 			"x": 1040,
 			"y": 1528,
 			"width": 440,
-			"height": 172,
+			"height": 196,
 			"color": "6"
 		},
 		{
@@ -315,7 +315,7 @@
 			"type": "text",
 			"text": "## performance (11 test)\n\n[[performance]]\n\n`editor-dispose` · `memory-soak` · `i18n-split` · `app-helpers` · `perf` · `render-bench` · +5",
 			"x": 1040,
-			"y": 1740,
+			"y": 1764,
 			"width": 440,
 			"height": 172,
 			"color": "6"
@@ -325,7 +325,7 @@
 			"type": "text",
 			"text": "## preview (7 test)\n\n[[preview]]\n\n`preview-assets` · `preview-url` · `diagram-export` · `md-export` · `preview-csp` · `md-outline` · +1",
 			"x": 1040,
-			"y": 1952,
+			"y": 1976,
 			"width": 440,
 			"height": 172,
 			"color": "6"
@@ -335,7 +335,7 @@
 			"type": "text",
 			"text": "## qa-agile (2 test)\n\n[[qa-agile]]\n\n`autopilot` · `repo-meta`",
 			"x": 1040,
-			"y": 2164,
+			"y": 2188,
 			"width": 440,
 			"height": 148,
 			"color": "6"
@@ -345,7 +345,7 @@
 			"type": "text",
 			"text": "## qa-automation (5 test)\n\n[[qa-automation]]\n\n`e2e-live` · `a11y-audit` · `triage` · `crashlog` · `a11y-smoke`",
 			"x": 1040,
-			"y": 2352,
+			"y": 2376,
 			"width": 440,
 			"height": 172,
 			"color": "6"
@@ -355,7 +355,7 @@
 			"type": "text",
 			"text": "## release (2 test)\n\n[[release]]\n\n`release` · `release-beta`",
 			"x": 1040,
-			"y": 2564,
+			"y": 2588,
 			"width": 440,
 			"height": 148,
 			"color": "6"
@@ -365,7 +365,7 @@
 			"type": "text",
 			"text": "## remote-ssh (8 test)\n\n[[remote-ssh]]\n\n`ssh-search` · `ssh` · `ssh-sftp` · `ssh-tunnel` · `ssh-transfer` · `ssh-reconnect` · +2",
 			"x": 1040,
-			"y": 2752,
+			"y": 2776,
 			"width": 440,
 			"height": 172,
 			"color": "6"
@@ -375,7 +375,7 @@
 			"type": "text",
 			"text": "## search-palette (19 test)\n\n[[search-palette]]\n\n`struct-search` · `semindex` · `recipes` · `symbol-refs` · `ai-palette` · `symbol-search` · +13",
 			"x": 1040,
-			"y": 2964,
+			"y": 2988,
 			"width": 440,
 			"height": 172,
 			"color": "6"
@@ -543,11 +543,11 @@
 		{
 			"id": "nav-tuvaller",
 			"type": "text",
-			"text": "## Tuvaller\n\n[[MAP.canvas|MAP]] · [[KOD.canvas|KOD]] · [[AKIS.canvas|AKIS]] · [[SURUM.canvas|SURUM]] · [[GUVEN.canvas|GUVEN]] · [[RAPOR.canvas|RAPOR]] · [[IPC.canvas|IPC]]",
+			"text": "## Tuvaller\n\n[[MAP.canvas|MAP]] · [[KOD.canvas|KOD]] · [[AKIS.canvas|AKIS]] · [[SURUM.canvas|SURUM]] · [[GUVEN.canvas|GUVEN]] · [[RAPOR.canvas|RAPOR]] · [[IPC.canvas|IPC]] · [[ISAKISI.canvas|ISAKISI]] · [[BOT.canvas|BOT]] · [[KARAR.canvas|KARAR]] · [[VERI.canvas|VERI]]",
 			"x": -24,
-			"y": -200,
+			"y": -224,
 			"width": 520,
-			"height": 112
+			"height": 136
 		}
 	],
 	"edges": [

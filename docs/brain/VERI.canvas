@@ -1,0 +1,137 @@
+{
+	"nodes": [
+		{
+			"id": "kat-0",
+			"type": "group",
+			"label": "istek (4)",
+			"x": -24,
+			"y": -64,
+			"width": 468,
+			"height": 412,
+			"color": "1"
+		},
+		{
+			"id": "egress-istek",
+			"type": "text",
+			"text": "## İstek: uygulama kendisi ağa gider\n\n- `api.github.com`: GitHub API: güncelleme denetimi, Git/GitHub paneli (kullanıcı eylemiyle)\n- `electronjs.org`: Electron sürüm bilgisi (Hakkında)\n- `open-vsx.org`: Eklenti arama/indirme (Open VSX)\n- `openvsx.eclipsecontent.org`: Open VSX CDN",
+			"x": 0,
+			"y": 0,
+			"width": 420,
+			"height": 324,
+			"color": "1"
+		},
+		{
+			"id": "kat-1",
+			"type": "group",
+			"label": "bağlayıcı (13)",
+			"x": 456,
+			"y": -64,
+			"width": 468,
+			"height": 671,
+			"color": "2"
+		},
+		{
+			"id": "egress-bağlayıcı",
+			"type": "text",
+			"text": "## Bağlayıcı: kullanıcının eklediği MCP sunucusu\n\n- `huggingface.co`: Hugging Face MCP kataloğu girdisi\n- `api.githubcopilot.com`: GitHub MCP sunucusu kataloğu\n- `mcp.asana.com`: Asana MCP sunucusu\n- `mcp.context7.com`: Context7 MCP sunucusu\n- `docs.mcp.cloudflare.com`: Cloudflare MCP sunucuları\n- `mcp.linear.app`: Linear MCP sunucusu\n- `mcp.atlassian.com`: Atlassian MCP sunucusu\n- `mcp.figma.com`: Figma MCP sunucusu\n- `mcp.notion.com`: Notion MCP sunucusu\n- `mcp.sentry.dev`: Sentry MCP sunucusu\n- `mcp.stripe.com`: Stripe MCP sunucusu\n- `mcp.supabase.com`: Supabase MCP sunucusu\n- `mcp.vercel.com`: Vercel MCP sunucusu",
+			"x": 480,
+			"y": 0,
+			"width": 420,
+			"height": 583,
+			"color": "2"
+		},
+		{
+			"id": "kat-2",
+			"type": "group",
+			"label": "tıklama (17)",
+			"x": 936,
+			"y": -64,
+			"width": 468,
+			"height": 853,
+			"color": "4"
+		},
+		{
+			"id": "egress-tıklama",
+			"type": "text",
+			"text": "## Tıklama: yalnız kullanıcı tıklayınca tarayıcıda açılır\n\n- `github.com`: GitHub sayfaları, sürüm notları, belirteç rehberi\n- `docs.github.com`: GitHub belgeleri bağlantısı\n- `github.dev`: Tarayıcıda düzenleme bağlantısı\n- `app.asana.com`: Asana belirteç sayfası\n- `asana.com`: Asana tanıtım bağlantısı\n- `context7.com`: Context7 bağlantısı\n- `dash.cloudflare.com`: Cloudflare belirteç sayfası\n- `developers.cloudflare.com`: Cloudflare belgeleri\n- `linear.app`: Linear belirteç sayfası\n- `www.atlassian.com`: Atlassian bağlantısı\n- `www.figma.com`: Figma belirteç sayfası\n- `www.notion.com`: Notion bağlantısı\n- `www.notion.so`: Notion belirteç sayfası\n- `sentry.io`: Sentry belirteç sayfası\n- `stripe.com`: Stripe bağlantısı\n- `supabase.com`: Supabase belirteç sayfası\n- `vercel.com`: Vercel belirteç sayfası",
+			"x": 960,
+			"y": 0,
+			"width": 420,
+			"height": 765,
+			"color": "4"
+		},
+		{
+			"id": "kat-3",
+			"type": "group",
+			"label": "örnek (2)",
+			"x": 1416,
+			"y": -64,
+			"width": 468,
+			"height": 335,
+			"color": "6"
+		},
+		{
+			"id": "egress-örnek",
+			"type": "text",
+			"text": "## Örnek: ağ isteği yok (karşılaştırma/arayüz örneği)\n\n- `www.github.com`: Yalnız konak karşılaştırması (simge eşleme), ağ isteği yok\n- `example.com`: Arayüzde örnek adres metni",
+			"x": 1440,
+			"y": 0,
+			"width": 420,
+			"height": 247,
+			"color": "6"
+		},
+		{
+			"id": "egress-not",
+			"type": "text",
+			"text": "## Taslak, hukuki onay değil\n\nBu tuval koddaki gerçek konak adreslerinden üretilir (izin listesi + `egress-scan`). Veri türü, amaç, hukuki sebep, saklama süresi ve yurt dışı aktarım değerlendirmesi [[security-kvkk]] tablosunda ve kurucu onayına tabidir; bu tuval onların yerine geçmez.",
+			"x": 0,
+			"y": -288,
+			"width": 900,
+			"height": 160,
+			"color": "1"
+		},
+		{
+			"id": "nav-tuvaller",
+			"type": "text",
+			"text": "## Tuvaller\n\n[[MAP.canvas|MAP]] · [[KOD.canvas|KOD]] · [[AKIS.canvas|AKIS]] · [[SURUM.canvas|SURUM]] · [[GUVEN.canvas|GUVEN]] · [[TEST.canvas|TEST]] · [[RAPOR.canvas|RAPOR]] · [[IPC.canvas|IPC]] · [[ISAKISI.canvas|ISAKISI]] · [[BOT.canvas|BOT]] · [[KARAR.canvas|KARAR]]",
+			"x": -24,
+			"y": -448,
+			"width": 520,
+			"height": 136
+		}
+	],
+	"edges": [
+		{
+			"id": "egress-n0",
+			"fromNode": "egress-not",
+			"fromSide": "bottom",
+			"toNode": "kat-0",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "egress-n1",
+			"fromNode": "egress-not",
+			"fromSide": "bottom",
+			"toNode": "kat-1",
+			"toSide": "top",
+			"color": "2"
+		},
+		{
+			"id": "egress-n2",
+			"fromNode": "egress-not",
+			"fromSide": "bottom",
+			"toNode": "kat-2",
+			"toSide": "top",
+			"color": "4"
+		},
+		{
+			"id": "egress-n3",
+			"fromNode": "egress-not",
+			"fromSide": "bottom",
+			"toNode": "kat-3",
+			"toSide": "top",
+			"color": "6"
+		}
+	]
+}
