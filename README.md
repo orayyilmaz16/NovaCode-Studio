@@ -180,6 +180,7 @@ npm run electron:build:linux   # Linux AppImage + .deb (Linux makinesinde)
 | `npm run egress:check` | Koddaki dış konakları KVKK envanteriyle karşılaştırır; listede olmayan konak hata |
 | `npm run links:check` | Belgelerdeki dış http(s) adreslerinin yaşadığını doğrular (README, SECURITY, wiki, docs/brain); CI'da haftalık çalışır. Yalnız halka açık adreslere genel User-Agent'la gider, kişisel veri gitmez |
 | `npm run obsidian:check` | Obsidian kasası denetimi: depo kökü kasa olarak açılır (`.obsidian/`), bağlantılar ve kasa ayarı doğrulanır; kurulum: [`docs/brain/actions/obsidian.md`](docs/brain/actions/obsidian.md) |
+| `npm run bugun` | Tek komutta proje durumu: dal, son etiket, açık PR/issue, son main CI, açık iş sayısı (yalnız okur; `gh` gerekir). |
 | `npm run brain` / `npm run brain:check` | Proje beynini üret / tutarlılığı denetle (md bağlantıları, IPC, i18n, ayar şeması, README/SECURITY/CLAUDE/AGENT/LICENSE tutarlılığı) |
 | `npm run docs:sync` / `npm run docs:check` | README ve SECURITY'deki otomatik blokları (sürüm, aksiyon listesi) güncelle / güncel mi denetle |
 | `npm run audit:check` | Sezgisel güvenlik ve performans denetimi |

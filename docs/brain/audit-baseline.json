@@ -350,11 +350,6 @@
    "k": "Q-TODO|src/services/todoSearch.ts",
    "n": 4,
    "sev": "düşük"
-  },
-  {
-   "k": "SEC-HTTP|electron/app/update-helper.cjs",
-   "n": 1,
-   "sev": "düşük"
   }
  ]
 }

@@ -620,7 +620,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   const has = (f) => all.includes(f);
   const L = (f, label) => (has(f) ? wl(f, label, MAP_FILE) : null);
   const join2 = (xs) => xs.filter(Boolean).join(" · ");
-  const rootDocs = ["README.md", "AGENT.md", "CLAUDE.md", "SECURITY.md", "PRIVACY.md", "CHANGELOG.md"].map((f) => L(f, basename(f, ".md")));
+  const rootDocs = ["README.md", "AGENT.md", "CLAUDE.md", "SECURITY.md", "PRIVACY.md", "SUPPORT.md", "CODE_OF_CONDUCT.md", "CHANGELOG.md"].map((f) => L(f, basename(f, ".md")));
   const brain = ["BRAIN", "PROJECT", "DECISIONS", "BACKLOG", "STATE", "LOG", "AUDIT", "VERSIONS", "DOCKER"].map((n) => L(`docs/brain/${n}.md`, n));
   const guide = ["MIMARI", "SOZLUK", "ONBOARDING"].map((n) => L(`docs/brain/${n}.md`, n)).filter(Boolean);
   const qa = all.filter((f) => f.startsWith("docs/brain/qa/")).map((f) => wl(f));

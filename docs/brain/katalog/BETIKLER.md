@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: npm betikleri ve scripts/ dosyalarının amacı ve sahibi aksiyon
-kaynak-ozeti: 618fbba3db24
+kaynak-ozeti: c1fe0d11da5b
 ---
 # Betikler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `618fbba3db24`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `c1fe0d11da5b`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-## npm betikleri (78)
+## npm betikleri (79)
 | Komut | Çalıştırır |
 |---|---|
 | `npm run a11y:audit` | `node scripts/a11y-audit.cjs` |
@@ -22,6 +22,7 @@ kaynak-ozeti: 618fbba3db24
 | `npm run boot:check` | `node scripts/boot-check.cjs` |
 | `npm run brain` | `node scripts/brain.mjs` |
 | `npm run brain:check` | `node scripts/brain.mjs --check` |
+| `npm run bugun` | `node scripts/bugun.mjs` |
 | `npm run build` | `vite build` |
 | `npm run changelog:add` | `node scripts/changelog-add.mjs` |
 | `npm run ci:lint` | `node scripts/ci-lint.mjs` |
@@ -89,7 +90,7 @@ kaynak-ozeti: 618fbba3db24
 | `npm run version:check` | `node scripts/check-version.mjs` |
 | `npm run watch:owner` | `node scripts/watch-owner-check.mjs` |
 
-## scripts/ dosyaları (97)
+## scripts/ dosyaları (98)
 | Dosya | Amaç (ilk yorum satırı) | Sahibi aksiyon (`watches`) |
 |---|---|---|
 | `scripts/a11y-audit.cjs` | Erişilebilirlik denetimi: GERÇEK Electron'u (derlenmiş dist/, ayrı profil, geçici klasör) 8 dilde açar, ana ekranları gezer ve | [[actions/qa-automation|qa-automation]] |
@@ -107,6 +108,7 @@ kaynak-ozeti: 618fbba3db24
 | `scripts/boot-check.cjs` | Paketli uygulama açılış denetimi: gerçek ana süreci (sahte electron yok) ayrı, geçici bir profille gizli pencerede açar ve | — |
 | `scripts/boot-profile.cjs` | Açılış CPU profili (renderer): gerçek ana süreç + derlenmiş arayüz, YALITILMIŞ geçici profil, 127.0.0.1 statik sunucu. Sayfa yüklenirken V8  | [[actions/performance|performance]] |
 | `scripts/brain.mjs` | Proje beyni: docs/brain/STATE.md dosyasını koddan üretir ve beynin tutarlılığını denetler. | [[actions/brain-maintenance|brain-maintenance]] |
+| `scripts/bugun.mjs` | `npm run bugun`: tek komutta proje durumu (yalnız okur): dal, açık PR/issue, son CI koşusu, son etiket, açık iş sayısı. | — |
 | `scripts/changelog-add.mjs` | Sürüm notu parçası ekler: changelog.d/<zaman>-<ad>.md (CHANGELOG.md'ye dokunmaz, çakışma çıkarmaz). | — |
 | `scripts/changelog-gate.mjs` | Sürüm notu denetimi (bilgi): kullanıcıya görünen koda dokunan PR'da `changelog.d/` parçası ya da CHANGELOG.md değişikliği yoksa uyarır. | [[actions/ci-cd|ci-cd]] |
 | `scripts/changelog-lib.mjs` | Sürüm notu parçaları (changelog.d/*.md): her değişiklik kendi dosyasına yazar, böylece PR'lar CHANGELOG.md'nin aynı satırlarında çakışmaz. | — |

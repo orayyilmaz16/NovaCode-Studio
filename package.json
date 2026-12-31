@@ -10,6 +10,7 @@
     "email": "orayyilmaz16@gmail.com"
   },
   "main": "electron-main.cjs",
+  "engines": { "node": ">=24" },
   "scripts": {
     "dev": "vite",
     "obsidian:check": "node scripts/obsidian-check.mjs",
@@ -38,6 +39,7 @@
     "docs:sync": "node scripts/top-docs.mjs sync",
     "docs:check": "node scripts/top-docs.mjs lint",
     "sync:main": "node scripts/sync-main.mjs",
+    "bugun": "node scripts/bugun.mjs",
     "durum:add": "node scripts/durum-add.mjs",
     "durum:dogrula": "node scripts/open-items.mjs",
     "changelog:add": "node scripts/changelog-add.mjs",

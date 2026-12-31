@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Devir notlarındaki açık işler: tarih, alan, metin, otomatik doğrulama var mı
-kaynak-ozeti: ead7d5172cf7
+kaynak-ozeti: a5740837a395
 ---
 # Açık işler
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `ead7d5172cf7`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `a5740837a395`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-47 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
+36 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
 
 | Tarih | Not | Alan | Açık iş | Doğrulama |
 |---|---|---|---|---|
@@ -46,15 +46,4 @@ kaynak-ozeti: ead7d5172cf7
 | 30.12.2026 | is-akisi-dilim-3 | ci-cd | B2 bot-PR composite, B3 ci-cd bölme, D1 engelleme yayma, E1/E3, F. | yok |
 | 30.12.2026 | is-akisi-dilim-4 | ci-cd | B2 bot-PR composite, B3 ci-cd.yml bölme, D1 engelleme yayma, F1 geçici hata yeniden deneme. | yok |
 | 30.12.2026 | is-akisi-dilim-5 | ci-cd | panel verisiyle D1 engelleme (kurucu paneli), F1–F4. | yok |
-| 31.12.2026 | kasa-yol-haritasi | obsidian | yol haritasındaki maddeler sırayla. | yok |
-| 31.12.2026 | kasa-dalga-1 | obsidian | yol haritasındaki Dalga 2–10. | yok |
-| 31.12.2026 | kasa-dalga-2 | obsidian | G2 etiket sözlüğü (F1 ile) ve G8 bu hafta tuvali (ertelendi); sıradaki Dalga 3. | yok |
-| 31.12.2026 | kasa-dalga-3 | obsidian | C4, C6 (ok kesişimi), C8, C9 ertelendi; sıradaki Dalga 4 (tablolar). | yok |
-| 31.12.2026 | kasa-dalga-4 | obsidian | T1, T3, T6 ön yazı şemasına bağlı; sıradaki Dalga 5. | yok |
-| 31.12.2026 | kasa-dalga-5 | obsidian | F3 toplu ekleme (179 nota status) kurucu onayı bekliyor; sıradaki Dalga 6. | yok |
-| 31.12.2026 | kasa-dalga-6 | obsidian | D4, D5, D7, D11 ertelendi; sıradaki Dalga 7. | yok |
-| 31.12.2026 | kasa-dalga-7 | obsidian | P5, P6, P7, P9 ertelendi (ayrı karar); sıradaki Dalga 8. | yok |
-| 31.12.2026 | kasa-dalga-8 | obsidian | E4, E5, E7 ertelendi, E8 kurucu onayı bekliyor; sıradaki Dalga 9 (wiki). | yok |
-| 31.12.2026 | kasa-dalga-9-10 | obsidian | W1, W2, S1–S5 ertelendi; tüm dalgalar tamam, kalanlar KASA-YOL-HARITASI'nda. | yok |
-| 31.12.2026 | kasa-dalga-11 | obsidian | T1, T6, P6, P9, W1, W2, S3–S5, G8, C4, C6, C8, C9, E4, E5, E7 yapılmadı; D7 hukuki onay bekliyor. | yok |
 | 31.12.2026 | proje-yol-haritasi | obsidian | maddeler sırayla uygulanacak; kurucu kararı gerektirenler B bölümünde. | yok |
