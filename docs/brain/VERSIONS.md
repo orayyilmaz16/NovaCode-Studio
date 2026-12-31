@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.19 | 31.12.2026 | patch | 1 fix: Dependency security | [v1.44.19](../../release-notes/v1.44.19.md) |
 | v1.44.18 | 30.12.2026 | patch | 1 new: Project brain note browser | [v1.44.18](../../release-notes/v1.44.18.md) |
 | v1.44.17 | 30.12.2026 | patch | 2 improved: Faster preview refresh | [v1.44.17](../../release-notes/v1.44.17.md) |
 | v1.44.16 | 30.12.2026 | patch | 2 fix, 1 security: Security: hardened link/.. path resolution | [v1.44.16](../../release-notes/v1.44.16.md) |
