@@ -110,7 +110,9 @@ function acikIsler(root) {
     const raw = rd(root, `durum.d/${f}`);
     const area = (/<!--\s*alan:\s*([^>]*?)\s*-->/.exec(raw) || [, ""])[1];
     const hasCheck = /<!--\s*doğrula:/u.test(raw);
-    const body = raw.replace(/<!--[\s\S]*?-->/g, "").replace(/\s+/g, " ").trim();
+    let stripped = raw;
+    for (let prev = ""; prev !== stripped;) { prev = stripped; stripped = stripped.replace(/<!--[\s\S]*?-->/g, ""); } // kalıp kalmayana dek (CodeQL: çok karakterli temizleme)
+    const body = stripped.replace(/\s+/g, " ").trim();
     const m = /A[çÇ]ık(?:\s+i[şŞ](?:ler)?)?\s*:\s*(.+)$/u.exec(body);
     if (!m || /^(yok|—|-)\b/i.test(m[1].trim())) continue;
     const d = `${f.slice(6, 8)}.${f.slice(4, 6)}.${f.slice(0, 4)}`;
