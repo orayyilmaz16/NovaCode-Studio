@@ -131,6 +131,56 @@
 			"color": "2"
 		},
 		{
+			"id": "kat-4",
+			"type": "group",
+			"label": "5 · Ajan araç zinciri",
+			"x": 2536,
+			"y": -64,
+			"width": 468,
+			"height": 824,
+			"color": "5"
+		},
+		{
+			"id": "arac",
+			"type": "text",
+			"text": "## Araç çağrısı\n\nAjan dosya okur/düzenler, komut önerir; araçlar ana süreçte, yalnız güvenilen klasörde. [[docs/brain/actions/ai-assistant|ai-assistant]]",
+			"x": 2560,
+			"y": 0,
+			"width": 420,
+			"height": 160,
+			"color": "5"
+		},
+		{
+			"id": "onay",
+			"type": "text",
+			"text": "## Kullanıcı onayı\n\nDüzenleme ve komut onay ister (satır satır kabul, otomatik onay yalnız ayarla). [[agent-board]]",
+			"x": 2560,
+			"y": 200,
+			"width": 420,
+			"height": 160,
+			"color": "5"
+		},
+		{
+			"id": "ipcdog",
+			"type": "text",
+			"text": "## IPC doğrulama\n\nHer kanal yolu, boyutu ve türü ana süreçte doğrular; renderer'a Node yok. [[security-kvkk]]",
+			"x": 2560,
+			"y": 400,
+			"width": 420,
+			"height": 136,
+			"color": "5"
+		},
+		{
+			"id": "guvkapi",
+			"type": "text",
+			"text": "## Güvenlik kapısı\n\nYeni IPC işleyicisi `ipc-reviewed.json` ve testle kapıdan geçer; sır tarama ve yol sınırı. [[testing]]",
+			"x": 2560,
+			"y": 576,
+			"width": 420,
+			"height": 160,
+			"color": "5"
+		},
+		{
 			"id": "nav-tuvaller",
 			"type": "text",
 			"text": "## Tuvaller\n\n[[MAP.canvas|MAP]] · [[KOD.canvas|KOD]] · [[SURUM.canvas|SURUM]] · [[GUVEN.canvas|GUVEN]] · [[TEST.canvas|TEST]] · [[RAPOR.canvas|RAPOR]] · [[IPC.canvas|IPC]] · [[ISAKISI.canvas|ISAKISI]] · [[BOT.canvas|BOT]] · [[KARAR.canvas|KARAR]] · [[VERI.canvas|VERI]]",
@@ -167,6 +217,40 @@
 			"toSide": "left",
 			"label": "gönder",
 			"color": "2"
+		},
+		{
+			"id": "g4-5",
+			"fromNode": "kat-3",
+			"fromSide": "right",
+			"toNode": "kat-4",
+			"toSide": "left",
+			"label": "ajan çalışırsa",
+			"color": "5"
+		},
+		{
+			"id": "arac-onay",
+			"fromNode": "arac",
+			"fromSide": "bottom",
+			"toNode": "onay",
+			"toSide": "top",
+			"color": "5"
+		},
+		{
+			"id": "onay-ipc",
+			"fromNode": "onay",
+			"fromSide": "bottom",
+			"toNode": "ipcdog",
+			"toSide": "top",
+			"label": "onaylanınca",
+			"color": "5"
+		},
+		{
+			"id": "ipc-guv",
+			"fromNode": "ipcdog",
+			"fromSide": "bottom",
+			"toNode": "guvkapi",
+			"toSide": "top",
+			"color": "5"
 		},
 		{
 			"id": "istem-oku",

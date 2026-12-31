@@ -33,5 +33,22 @@ const root = path.join(__dirname, '..', '..');
   ok(eg.length >= 20 && eg.every((x) => x.host && x.kind), `dış istek envanteri okundu (${eg.length} konak)`);
   const v = fs.readFileSync(path.join(dir, 'VERI.canvas'), 'utf8');
   ok(/hukuki onay değil/.test(v), 'VERI.canvas: taslak, hukuki onay değildir uyarısı');
+  // C6: ok kesişimi: ortak düğümü olmayan iki ok düz çizgi olarak kesişmemeli (kutu çakışması canvas.test.cjs'te)
+  const side = (n, s2) => ({ top: [n.x + n.width / 2, n.y], bottom: [n.x + n.width / 2, n.y + n.height], left: [n.x, n.y + n.height / 2], right: [n.x + n.width, n.y + n.height / 2] }[s2]);
+  const ccw = (a, b, c) => (c[1] - a[1]) * (b[0] - a[0]) > (b[1] - a[1]) * (c[0] - a[0]);
+  const cross = (a, b, c, d) => ccw(a, c, d) !== ccw(b, c, d) && ccw(a, b, c) !== ccw(a, b, d);
+  const crossings = {};
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.canvas'))) {
+    const j = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    const N = new Map(j.nodes.map((n) => [n.id, n]));
+    const E = (j.edges || []).filter((e) => N.get(e.fromNode) && N.get(e.toNode)).map((e) => ({ e, a: side(N.get(e.fromNode), e.fromSide), b: side(N.get(e.toNode), e.toSide) }));
+    let c = 0;
+    for (let i = 0; i < E.length; i++) for (let k = i + 1; k < E.length; k++) {
+      if ([E[i].e.fromNode, E[i].e.toNode].some((id) => [E[k].e.fromNode, E[k].e.toNode].includes(id))) continue;
+      if (cross(E[i].a, E[i].b, E[k].a, E[k].b)) c++;
+    }
+    if (c) crossings[f] = c;
+  }
+  ok(Object.keys(crossings).length === 0, 'C6: hiçbir tuvalde kesişen ok yok', JSON.stringify(crossings));
   process.exit(fails ? 1 : 0);
 })();

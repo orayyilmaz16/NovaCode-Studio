@@ -73,3 +73,6 @@ docs/brain/notlar/taslaklar/
 
 # Yerel SBOM çıktısı (npm run sbom); depoya girmez
 sbom.cdx.json
+
+# Obsidian tuval ekran görüntüleri (obsidian:live --surum), yalnız yerel
+.kasa-ekran/

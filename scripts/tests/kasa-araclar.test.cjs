@@ -51,6 +51,16 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
   ok(V.health(root).near.length === 0 && V.healthScore(V.health(root)).score >= Sk.TARGET, `S1: kasa skoru hedefte (≥ ${Sk.TARGET})`, JSON.stringify(V.healthScore(V.health(root))));
   const St = await imp('scripts/kasa-stil.mjs');
   ok(Array.isArray(St.glossaryCandidates(root)), 'D11: sözlük adayları hesaplanır');
+  // S5, P9, T1
+  const PS = await imp('scripts/pr-summary.mjs');
+  const wm = new Map([['ci-cd', ['.github/workflows/', 'scripts/a.mjs']], ['testing', ['scripts/run-tests.mjs']]]);
+  ok(PS.actionsFor(['.github/workflows/x.yml', 'scripts/run-tests.mjs', 'src/z.ts'], wm).map((x) => x[0]).sort().join() === 'ci-cd,testing' && PS.actionsFor(['src/z.ts'], wm).length === 0, 'S5: değişen kodu izleyen aksiyonlar bulunur');
+  const diff = 'diff --git a/electron/git/x.cjs b/electron/git/x.cjs\n--- a/electron/git/x.cjs\n+++ b/electron/git/x.cjs\n@@ -1,1 +1,2 @@\n+const a = 1;\n';
+  ok(PS.analyze(diff, new Map([['git-github', ['electron/git/']]])).some((x) => /Güncellenmesi gereken notlar/.test(x.title) && /git-github/.test(x.detail)), 'S5: PR özeti güncellenecek notları bilgi olarak yazar');
+  ok(/kasa-split\.mjs \$\{p\.name\} --apply/.test(fs.readFileSync(path.join(root, 'scripts/kasa-bekci.mjs'), 'utf8')), 'P9: bekçi raporu hazır bölme komutunu yazar');
+  ok(/\| Tarih \| Not \| Alan \| Açık iş \| Doğrulama \|/.test(rd('docs/brain/katalog/ACIK-ISLER.md')), 'T1: açık işler kataloğu üretilir');
+  ok(/--surum/.test(fs.readFileSync(path.join(root, 'scripts/obsidian-live.mjs'), 'utf8')) && /\.kasa-ekran\//.test(rd('.gitignore')), 'C8: ekran görüntüsü arşivi yerel ve .gitignore\'da');
+  ok(/g4-5/.test(rd('docs/brain/AKIS.canvas')) && /Ajan araç zinciri/.test(rd('docs/brain/AKIS.canvas')), 'C4: AKIS tuvalinde ajan araç zinciri sütunu var');
   // D7
   const kv = rd('docs/brain/details/kvkk-veri-envanteri-taslak.md');
   ok(/status: taslak/.test(kv) && /hukuk/i.test(kv) && ['Veri türü', 'Önerilen hukuki sebep', 'Saklama', 'Yurt dışı'].every((h) => kv.includes(h)), 'D7: KVKK envanteri taslak olarak işaretli ve tüm sütunları içerir');

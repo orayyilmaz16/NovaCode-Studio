@@ -1,1 +1,0 @@
-- 30.12.2026: Cokme gunlugunden 'Sorun olarak bildir': onay penceresi ozeti gosterir, onaylarsa GitHub taslagi actual alani dolu acilir; adres 2048 siniri icin fitCrash ile kirpilir. KVKK: GitHub'a (ABD) yalnizca kullanici onayiyla, herkese acik. Elle denenmedi: gercek Electron'da dugme+pencere akisi. <!-- alan: updates -->

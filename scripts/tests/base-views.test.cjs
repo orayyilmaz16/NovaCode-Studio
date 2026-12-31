@@ -10,7 +10,7 @@ const root = path.join(__dirname, '..', '..');
   const file = fs.readFileSync(path.join(root, 'docs/brain/bases/Kasa.base'), 'utf8').replace(/\r\n/g, '\n');
   ok(file === V.KASA_BASE, 'Kasa.base dosyası tohumla aynı (tohum değişince dosya yeniden yazılmalı)');
   const names = [...file.matchAll(/^ {4}name: (.+)$/gm)].map((m) => m[1]);
-  ok(names.length >= 13 && new Set(names).size === names.length, `görünüm adları tekil (${names.length})`, names.join(' | '));
+  ok(names.length >= 14 && new Set(names).size === names.length, `görünüm adları tekil (${names.length})`, names.join(' | '));
   ok(!/formula/i.test(file), 'T7: Base görünümlerinde formül yok (bozuk formül ölçülemez)');
   ok(names.some((n) => /^Kararlar \(güncel/.test(n)) && /DECISIONS/.test(file), 'T2: güncel + arşiv karar görünümü');
   ok(names.some((n) => /^Boyut bütçesi/.test(n)) && /file\.size > 14000/.test(file), 'T5: boyut bütçesi görünümü');
