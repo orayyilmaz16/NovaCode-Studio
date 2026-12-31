@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261231-103837-ajan-komut-siniflandirma-3fb6|fix · Ajan komut riski doğru gösteriliyor]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
