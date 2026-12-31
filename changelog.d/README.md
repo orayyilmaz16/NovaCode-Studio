@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261231-165856-ajan-penceresi-koprusu-3b27|improve · Kabuk düzeni]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[explorer]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
