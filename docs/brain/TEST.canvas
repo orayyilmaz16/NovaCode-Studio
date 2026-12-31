@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **380** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **24**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **381** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **24**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -393,7 +393,7 @@
 		{
 			"id": "t-security-kvkk",
 			"type": "text",
-			"text": "## security-kvkk (19 test)\n\n[[security-kvkk]]\n\n`fuzz-security` · `workspace-roots` · `ext-sandbox` · `ext-sandbox-host` · `data-flow-summary` · `external-url` · +13",
+			"text": "## security-kvkk (20 test)\n\n[[security-kvkk]]\n\n`main-csp` · `fuzz-security` · `workspace-roots` · `ext-sandbox` · `ext-sandbox-host` · `data-flow-summary` · +14",
 			"x": 1560,
 			"y": 0,
 			"width": 440,

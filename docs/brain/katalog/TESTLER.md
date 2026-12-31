@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 88335c91e939
+kaynak-ozeti: ac84b3c34104
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `88335c91e939`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `ac84b3c34104`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-380 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+381 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -213,6 +213,7 @@ kaynak-ozeti: 88335c91e939
 | `location-picker.test.cjs` | Konum sekmesi (Bu bilgisayar / klasör) sözleşme testi: 8 dil, ana süreç yetki kontrolleri, preload köprüsü, App/AgentApp bağlantısı, erişile | [[actions/ui-design|ui-design]] |
 | `lsp-rename.test.cjs` | Çalışma alanı yeniden adlandırma önizlemesi: electron/dev/lsp-edit.cjs (WorkspaceEdit süzgeci) + src/services/lspRename.ts (uygulama/önizlem | [[actions/editor-tools|editor-tools]] |
 | `lsp.test.cjs` | Dil sunucusu köprüsü testleri: güvenlik (proje içi program çalıştırılmaz), doğrulama ve (PATH'te pyright varsa) gerçek bir sunucuyla | [[actions/lsp|lsp]] |
+| `main-csp.test.cjs` | Ana pencere CSP'si (index.html): görsel kaynağı yalnız bilinen konaklar; düz `https:` ve joker yok; temel kilitler yerinde. | [[actions/security-kvkk|security-kvkk]] |
 | `mcp-diagnose.test.cjs` | MCP ayrıntılı kenar çubuğu ve sohbet seçicisi testleri: | [[actions/mcp|mcp]] |
 | `mcp-host.test.cjs` | NovaCode'u MCP sunucusu olarak açan modül testleri: kapalı varsayılan, token/Host/Origin korumaları, hız ve boyut sınırı, | [[actions/mcp|mcp]] |
 | `mcp-ide-server.test.cjs` | Yerel MCP sunucusu (G60): loopback + belirteç + salt okunur, gizli dosya/kök dışı yok, Origin/Host denetimi, IPC onayı. Çalıştırma: node scr | [[actions/mcp|mcp]] |

@@ -1,1 +1,0 @@
-- 30.12.2026: Renderer detached-DOM buyumesinin kok nedeni: gorunmez pencerede cerceve cizilmedigi icin CSS gecisleri bitmiyor, DocumentTimeline silinen terminal sekmesini tutuyordu (test artefakti). Pencere gorunur + setBackgroundThrottling(false) ile 4/4 temiz; uygulama kodu degismedi. Arac: heap-detached.cjs + memory-soak-desktop --snapshot. <!-- alan: performance -->

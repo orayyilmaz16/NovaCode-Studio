@@ -48,19 +48,21 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 - [ ] **B9** (P3, kurucu) **Marka ve ad:** "NovaCode Studio" adı için marka/ad çakışması taraması (ürün adı, alan adı, mağaza adı). Hukuki işlem kurucuda. *S · y*
 
 ## C. Güvenlik ve KVKK
-- [ ] **C1** (P1) S-04 kapanana kadar **imzasız dağıtımın riskini belgele**: kurulum sayfasında SHA-256/sağlama toplamı doğrulama adımı, `latest.yml` SHA-512 güveni, SLSA provenans nasıl doğrulanır (wiki TR+EN). *S · d*
+- [x] **C1** (P1) S-04 kapanana kadar **imzasız dağıtımın riskini belgele**: kurulum sayfasında SHA-256/sağlama toplamı doğrulama adımı, `latest.yml` SHA-512 güveni, SLSA provenans nasıl doğrulanır (wiki TR+EN). *S · d* — **Bitti 31.12.2026:** wiki Kurulum/Installation: `gh attestation verify` ve latest.yml SHA-512 karşılaştırma adımları (TR+EN).
 - [x] **C2** (P1) AUDIT `SEC-HTTP` (`update-helper.cjs:50` şifresiz `http://`): yerel döngü adresi mi, gerçek dış istek mi doğrula; dış ise https'e çevir, değilse yoruma gerekçeyi ve izin listesini yaz. *S · o* — **Bitti 31.12.2026:** update-helper.cjs:50 gerçek ağ isteği değil, XAML ad alanı kimliği (schemas.microsoft.com); audit-scan SEC-HTTP bu ad alanını dışlar, güvenlik bulgusu 0.
 - [ ] **C3** (P1) **IPC kapısını genişlet:** `ipc-reviewed.json` dışında kalan işleyici var mı ölç; yeni kanal eklenince test zorlaması zaten var, mevcut 352 kanalın girdi doğrulaması (yol/boyut/tür) örneklem denetimi. *M · o*
 - [ ] **C4** (P1) **Çalışma klasörü güveni testi:** güvenilmeyen klasörde `git` yapılandırması (`core.fsmonitor`, `core.sshCommand`), hata ayıklayıcı ve LSP betiklerinin çalışmadığını gösteren uçtan uca senaryo testi (S-07, S-13 düzeltmelerinin gerilemesini yakalar). *M · o*
 - [ ] **C5** (P2) **Bağımlılık tedarik zinciri:** `npm audit signatures` kapıda; ek olarak lockfile'da yeni paketin sahibi/yaşı kuralı (çok yeni paket uyarısı) ve `postinstall` betiği taşıyan paket envanteri. *M · o*
 - [ ] **C6** (P2) **Gizli bilgi taraması yerelde:** push öncesi hızlı gitleaks benzeri yerel tarama (`.githooks/pre-push` var; kapsamı ölç) ve `docs:secrets` kapsamını CI ile karşılaştır. *S · o*
-- [ ] **C7** (P2) **Electron güvenlik denetim listesi** (resmî kontrol listesi) madde madde: fuses, CSP, `webSecurity`, izin istekleri (`setPermissionRequestHandler`), `will-navigate`, webview kullanımı; sonucu tabloya yaz, boşlukları madde yap. *M · d*
+- [x] **C7** (P2) **Electron güvenlik denetim listesi** (resmî kontrol listesi) madde madde: fuses, CSP, `webSecurity`, izin istekleri (`setPermissionRequestHandler`), `will-navigate`, webview kullanımı; sonucu tabloya yaz, boşlukları madde yap. *M · d* — **Bitti 31.12.2026:** koddaki gerçek ayarlarla tablo: details/electron-guvenlik-denetimi.md; boşluklar C14 ve C15 olarak açıldı.
 - [ ] **C8** (P2) **Yapay zekâ veri akışı yeniden denetimi:** sağlayıcı yerel (Ollama) olduğundan veri çıkmıyor; MCP sunucularına giden araç girdisi ve `.http` istemcisi kullanıcı eylemiyle. KVKK tablosunda bu iki çıkış kapısının açık rıza metni ve "göndermeden önce göster" davranışı testle sabitlensin. *M · y*
 - [ ] **C9** (P2) **S-27 kalan boşluk:** dikte ikilisi ilk kullanımda güven. Kullanıcı kendi kurulumunu seçtiğinde imza/özet gösterimi ve "tanımlı sürüm" listesi. *M · o*
 - [ ] **C10** (P2) **S-18 yeniden değerlendirme:** OAuth `repo` kapsamı yerine GitHub App (ince ayarlı izinler) kullanıcı hesabı akışı; ürün kararı, kurucu ile. *L · y*
 - [ ] **C11** (P3) **Güvenlik duyuruları:** `SECURITY.md` yanıt sürelerini ölç (ilk yanıt/çözüm hedefi), özel güvenlik danışmanlığı (GHSA) şablonu ve CVE süreci notu. *S · d*
 - [ ] **C12** (P3) **Penetrasyon deneme listesi:** sync sunucusu (WebSocket, token, oda adı), `.http` istemcisi (SSRF, yönlendirme), eklenti çalışma ortamı (yalıtım kaçışı) için elle test senaryoları; bulgular BACKLOG'a. *L · d*
 - [ ] **C13** (P3) **Günlük/çökme verisinde kişisel veri taraması:** yerel çökme günlüğü, ajan geçmişi ve karşılama sayacı için "kişisel veri sızıyor mu" fuzz testi (yol, kullanıcı adı, e-posta kalıbı). *M · o*
+- [x] **C14** (P2) **Ana pencere CSP görsel kaynağını daralt:** `img-src https:` her https görsele izin verir; kodda uzak görseli yalnız eklenti mağazası simgeleri (`https://open-vsx.org/`) kullanıyor. Ana pencerede `img-src` bu konağa daraltılsın (önizleme `nova-preview:` kendi CSP'sinde ayrı kalır, kullanıcı sayfası dış görsel isteyebilir). Doğrulama: eklenti mağazası simgeleri hâlâ görünür (`smoke:ui`). Ayrıntı: [[details/electron-guvenlik-denetimi|denetim]]. *S · o* — **Bitti 31.12.2026:** index.html CSP img-src düz https: yerine yalnız open-vsx.org ve avatars.githubusercontent.com; main-csp.test.cjs ile sabitlendi.
+- [ ] **C15** (P3) **Kalan fuse sıkılaştırması:** `nodeCliInspect`, `grantFileProtocolExtraPrivileges`: kapatılabilenleri ölç ve kapat, kalanını gerekçeyle yaz. *S · o*
 
 ## D. Güncelleme, sürüm ve dağıtım
 - [ ] **D1** (P1) **Gerçek istemci denemeleri** (A3 planına göre): beta kanalı, kararlı kanalın betayı görmemesi, NSIS sessiz kurulum, kurulum aralığı penceresi, güncelleme boyutu/hızı. Sonuçlar ölçüm tablosuna yazılır, açık işler kapanır. *M · y*
@@ -236,4 +238,5 @@ B1 imzalama yolu (SignPath ya da ücretli), B2 GitHub App, B3 macOS desteği dü
 | Tarih | Ne | Not |
 |---|---|---|
 | 31.12.2026 | Dalga 1 yapıldı: A1, A2, A4, A5, A6, C2, E3, E10, O1, R2 | PR bu belgeyle birlikte |
+| 31.12.2026 | Dalga 3, 1. dilim: C1, C7, C14 | CSP daraltma, Electron denetim tablosu, indirme doğrulama rehberi |
 | 31.12.2026 | Belge oluşturuldu | Repo, BACKLOG, AUDIT, ACIK-ISLER ve ci-cd kaydından türetildi; hiçbir madde henüz uygulanmadı |

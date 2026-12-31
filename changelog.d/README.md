@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261231-100646-ana-pencere-csp-gorsel-c155|improve · Daha dar görsel kaynağı]] → [[extensions]] · [[git-github]] · [[security-kvkk]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
