@@ -8,7 +8,7 @@ purpose: NovaCode Studio proje ve depo için genel iş akışı listesi: güvenl
 
 > Elle yazılır (üretilmez). Kasa ve proje beyni işleri ayrı belgededir: [[KASA-YOL-HARITASI]] (bitti). CI/CD ayrıntısı: [[details/ci-cd-yol-haritasi|CI/CD yol haritası]] ve [[details/ci-cd-yol-haritasi-kayit|ilerleme kaydı]]. Ajan/IDE özellik adayları: [[details/is-yuku-7-tur|7. iş yükü]]. Denetim bulguları: [[BACKLOG]] ve [[brain/AUDIT|AUDIT]]. Açık işler: [[katalog/ACIK-ISLER]]. Okuma sırası: [[BRAIN]].
 
-Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen bir gerçeğe ya da kayıtlı bir açık işe dayanır; "öneri" yazanlar kanıtsız fikirdir, önce ölçülür. Rakam uydurulmaz: bilinmeyen yerde "ölç" yazar.
+Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Yeni özellik fikirleri: [[OZELLIK-IYILESTIRME-LISTESI]]. Her madde repodan ölçülen bir gerçeğe ya da kayıtlı bir açık işe dayanır; "öneri" yazanlar kanıtsız fikirdir, önce ölçülür. Rakam uydurulmaz: bilinmeyen yerde "ölç" yazar.
 
 ## Nasıl ilerlenir
 1. Sıradaki **işaretsiz** maddeyi seç (dalga sırası en altta). Sohbette yalnız kimliği yaz: "C3'ü yap".

@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 59a9f0b84877
+kaynak-ozeti: c5714e6f43b7
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `59a9f0b84877`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `c5714e6f43b7`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-391 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+392 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -250,6 +250,7 @@ kaynak-ozeti: 59a9f0b84877
 | `ollama-manager.test.cjs` | Ollama model yöneticisi: ana süreç modülü (electron/ai/ollama-manager.cjs, sahte fetch ile), IPC/preload/tip bağları, renderer yardımcıları | [[actions/ai-assistant|ai-assistant]] |
 | `open-items.test.cjs` | Açık iş doğrulayıcı testi (scripts/open-items.mjs): koşul ayrıştırma, güvenli yol, doğrulama, tarama durumları, kapatma, durum:add --dogrula | [[actions/doc-sync|doc-sync]] |
 | `openapi-spec.test.cjs` | OpenAPI/Swagger önizleme servisi (src/services/openapiSpec.ts): ayrıştırma, özet, örnek üretimi, .http çıktısı, güvenlik sınırları. | [[actions/data-viewers|data-viewers]] |
+| `ozellik-listesi.test.cjs` | docs/brain/OZELLIK-IYILESTIRME-LISTESI.md biçim ve tutarlılık denetimi. | [[actions/audit|audit]] |
 | `palettes.test.cjs` | Renk temaları testi: her tema geçerli renkler üretir, okunabilirlik (WCAG kontrastı) eşiklerini geçer, şema ile tablo tutarlıdır. | [[actions/ui-design|ui-design]] |
 | `panel-layout.test.cjs` | Panel yerleşim kararları (src/services/panelLayout.ts): kenar çubuğu aç/kapat, Zen anlık görüntüsü, YZ düğmesi, sağ panel yerleşimi. | [[actions/explorer|explorer]] |
 | `panel-sizes.test.cjs` | usePanelSizes (App.tsx bölmesi, 21.12.2026): anahtarlar ve varsayılanlar eskisiyle AYNI olmalı (kullanıcının kayıtlı boyutları bozulmasın). | [[actions/performance|performance]] |

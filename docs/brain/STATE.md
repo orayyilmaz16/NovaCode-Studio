@@ -104,7 +104,7 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | Servisler | 276 | 21493 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 370 |
 | i18n | 53 | 12932 | `uiText.ts` 1075, `uiTextAgentWin.ts` 902, `uiTextAiPreview.ts` 830 |
 | Betikler | 98 | 15192 | `e2e-live.cjs` 2615, `vault.mjs` 1628, `health-monitor.mjs` 679 |
-| Testler | 393 | 32064 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
+| Testler | 394 | 32089 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
 | Sunucu | 2 | 587 | `sync-server.mjs` 451, `analytics-server.mjs` 136 |
 
 ## IPC kanalları
@@ -160,5 +160,5 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | `.github/workflows/windows-tests.yml` | Windows ve macOS testleri (gece) | `testler` (Testler (${{ matrix.label }})), `bildir` (Issue aç / güncelle / kapat) |
 
 ## Md haritası
-247 md dosyası; tam tablo (ad, yol, amaç): [[MD-HARITASI]] (`docs/brain/katalog/MD-HARITASI.md`). Gezinme için [[MAP]].
+248 md dosyası; tam tablo (ad, yol, amaç): [[MD-HARITASI]] (`docs/brain/katalog/MD-HARITASI.md`). Gezinme için [[MAP]].
 

@@ -1,0 +1,25 @@
+// docs/brain/OZELLIK-IYILESTIRME-LISTESI.md biçim ve tutarlılık denetimi.
+const fs = require('fs');
+const path = require('path');
+const root = path.join(__dirname, '..', '..');
+let fails = 0;
+const ok = (c, m) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m); };
+const t = fs.readFileSync(path.join(root, 'docs', 'brain', 'OZELLIK-IYILESTIRME-LISTESI.md'), 'utf8').replace(/\r\n/g, '\n');
+const items = [...t.matchAll(/^- \[( |x)\] \*\*([A-Z]{2}\d+)\*\* (.+)$/gm)];
+const ids = items.map((m) => m[2]);
+ok(items.length >= 150, `${items.length} madde (≥ 150)`);
+ok(new Set(ids).size === ids.length, 'kimlikler tekil ' + ids.filter((x, i) => ids.indexOf(x) !== i).join(', '));
+const bad = items.filter((m) => !/^\(P[123]\) .+ \*[SML] · [doy]\*( — \*\*Bitti \d\d\.\d\d\.\d{4}:\*\* .+?)? · KVKK: .+$/.test(m[3]) && !/^\(P[123]\) .+ \*[SML] · [doy]\* · KVKK: .+( — \*\*Bitti \d\d\.\d\d\.\d{4}:\*\* .+)?$/.test(m[3])).map((m) => m[2]);
+ok(bad.length === 0, 'her maddede öncelik, efor/risk ve KVKK notu var ' + bad.join(', '));
+const cats = [...t.matchAll(/^## ([A-Z]{2})\. /gm)].map((m) => m[1]);
+ok(cats.length >= 20, `${cats.length} kategori (≥ 20)`);
+ok(items.every((m) => cats.includes(m[2].slice(0, 2))), 'her madde kendi kategorisinde');
+for (const c of cats) ok(items.filter((m) => m[2].startsWith(c)).length >= 4, `${c}: en az 4 madde`);
+const quick = (t.match(/## Hızlı kazançlar[^\n]*\n([^\n]+)/) || [])[1] || '';
+const q = quick.match(/[A-Z]{2}\d+/g) || [];
+ok(q.length >= 10 && q.every((id) => ids.includes(id)), 'hızlı kazançlar gerçek madde: ' + q.filter((id) => !ids.includes(id)).join(','));
+const big = (t.match(/## Büyük bahisler[^\n]*\n([^\n]+)/) || [])[1] || '';
+ok((big.match(/[A-Z]{2}\d+/g) || []).every((id) => ids.includes(id)), 'büyük bahisler gerçek madde');
+ok(!/bulut yapay zek[âa] sa[ğg]lay[ıi]c[ıi]s[ıi] ekle|zorunlu telemetri ekle/i.test(t), 'çizgiyle çelişen fikir yok');
+ok(t.length < 60 * 1024, `boyut ${(t.length / 1024).toFixed(1)} KB < 60 KB`);
+process.exit(fails ? 1 : 0);

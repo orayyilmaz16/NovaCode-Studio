@@ -28,5 +28,6 @@ status: güncel
 | Kasada grafik süzgeci? | [[MAP]] "Grafik görünümleri" ve "Göreve göre odak" | [[actions/obsidian]] |
 | Sıradaki kasa işleri? | [[KASA-YOL-HARITASI]] | [[actions/obsidian]] |
 | Sıradaki proje/depo işleri? | [[PROJE-YOL-HARITASI]] | [[actions/obsidian]] |
+| Yeni özellik ve iyileştirme fikirleri? | [[OZELLIK-IYILESTIRME-LISTESI]] | [[PROJE-YOL-HARITASI]] |
 | Kamuya açık yol haritası? | [[ROADMAP]] | [[PROJE-YOL-HARITASI]] |
 | Destek, davranış kuralları? | [[SUPPORT]] · [[CODE_OF_CONDUCT]] | [[actions/obsidian]] |

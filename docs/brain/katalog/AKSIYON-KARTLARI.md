@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Her aksiyon için amaç ve izlenen kod, test, ayrıntı sayıları
-kaynak-ozeti: 252d33ffe52f
+kaynak-ozeti: 67a7f76b6525
 ---
 # Aksiyon kimlik kartları
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `252d33ffe52f`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `67a7f76b6525`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 47 aksiyon. İzlenen kod yolu (`watches`) ve koruyan test (`enforcedBy`) sayıları; ayrıntı sayısı `parent` ile. Ajan önce bu tabloya bakıp tek notu açar.
 
@@ -14,7 +14,7 @@ kaynak-ozeti: 252d33ffe52f
 | [[actions/agent-board|agent-board]] | Çoklu ajan panosu: eşzamanlı ajan çalıştırmalarının durumu ve dosya çakışması uyarısı | 15 | 14 | 3 |
 | [[actions/ai-assistant|ai-assistant]] | Yapay zekâ asistanı: çoklu sağlayıcı, Ask/Agent modları, araçlar, oturumlar, görsel girdi, sesli dikte, özel komutlar | 100 | 63 | 21 |
 | [[actions/analytics|analytics]] | Anonim, rızaya bağlı kullanım sayacı: ne sayılır, ne gönderilir, nerede toplanır, KVKK ve geri alma | 3 | 1 | 0 |
-| [[actions/audit|audit]] | Sürekli denetim: güvenlik açıkları, performans kayıpları, hatalar, arayüz ve özellik eksikleri | 2 | 10 | 0 |
+| [[actions/audit|audit]] | Sürekli denetim: güvenlik açıkları, performans kayıpları, hatalar, arayüz ve özellik eksikleri | 2 | 11 | 0 |
 | [[actions/autopilot|autopilot]] | Sprint, proje ve kalite otomasyonu: zamanlanmış tarama, issue açma ve kapatma, proje durumu, sprint devri, mekanik düzel | 2 | 6 | 0 |
 | [[actions/brain-maintenance|brain-maintenance]] | Proje beynini (docs/brain) güncel ve tutarlı tutmak | 3 | 2 | 4 |
 | [[actions/ci-cd|ci-cd]] | GitHub Actions, audit, bundle bütçesi ve yayın hattı (sıradaki işler: details/ci-cd-yol-haritasi) | 16 | 15 | 13 |
