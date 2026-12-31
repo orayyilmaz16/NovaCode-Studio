@@ -38,7 +38,7 @@ Yalıtılmış düzenek (kendi Vite portu, geçici profil, yerel sahte besleme, 
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[updates]]
-- **Kardeş notlar:** [[updates-cokme-gunlugunden-sorun-bildirme-30-12-2]] · [[updates-gecmis]] · [[updates-kurulum-araligi-penceresi-28-12-2026]] · [[updates-sorun-bildir-ve-sessiz-yenilikler-rozeti]] · [[updates-surum-secici-belirli-surume-gec-eski-sur]] · [[updates-tam-pencere-guncelleme-ekrani-28-12-2026]] · [[updates-yenilikler-karsilamasi-06-12-2026]]
+- **Kardeş notlar:** [[gercek-makine-deneme-plani]] · [[updates-cokme-gunlugunden-sorun-bildirme-30-12-2]] · [[updates-gecmis]] · [[updates-kurulum-araligi-penceresi-28-12-2026]] · [[updates-sorun-bildir-ve-sessiz-yenilikler-rozeti]] · [[updates-surum-secici-belirli-surume-gec-eski-sur]] · [[updates-tam-pencere-guncelleme-ekrani-28-12-2026]] · [[updates-yenilikler-karsilamasi-06-12-2026]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 

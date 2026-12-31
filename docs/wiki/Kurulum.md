@@ -23,6 +23,14 @@ Uygulama içi güncelleme de aynı `latest.yml` özetini kendiliğinden doğrula
 ## Güncelleme
 Güncellemeler GitHub Releases üzerinden gelir. Açılışta denetim açık, otomatik indirme kapalıdır; "İndir ve güncelle"ye basınca sihirbaz açılmadan arka planda kurulur ve editör yeni sürümle yeniden açılır (kaydedilmemiş değişiklikler taslak olarak geri gelir). Güncellemeden sonraki ilk açılışta durum çubuğunda sessiz bir "Yenilikler" rozeti çıkar (pencere zorla açılmaz; Yardım → Yenilikler ile de açılır); Ayarlar → Hakkında'dan kapatılabilir. Aynı yerden Kararlı ya da Beta güncelleme kanalını seçersin. Güncelleme penceresindeki **Sürümler** sekmesinden istediğin bir sürüme geçebilir, eski bir sürüme de dönebilirsin (Beta kanalında ön sürümler de listelenir); dosyaların ve ayarların silinmez, ama eski sürüm yeni ayarları tanımayabilir.
 
+### Hangi platformda güncelleme nasıl?
+| Platform | Güncelleme |
+|---|---|
+| Windows (kurulum) | Uygulama içinden; kurulurken "Güncelleniyor" penceresi görünür. |
+| Linux AppImage | Uygulama içi güncelleme beklenir; gerçek Linux makinede henüz denenmedi. |
+| Linux `.deb` | Otomatik güncelleme garanti edilmez; yeni sürümü elle kur. |
+| macOS | Paketler imzasız olduğundan otomatik güncelleme yok; yeni sürümü elle indir. |
+
 ## Güncelleme sonrası açılış yavaşsa
 
 Güncelleme sessiz kurulur: uygulama kapanır, eski sürüm kaldırılır, yeni dosyalar (yaklaşık 370 MB) açılır ve uygulama yeniden başlar. Hızlı bir bilgisayarda bu 10–12 sn sürer. Süre belirgin biçimde daha uzunsa (20 sn üstü) genellikle Windows Defender kurulan her dosyayı tarıyordur. Kurulum klasörünü taramadan çıkarmak süreyi kısaltır.

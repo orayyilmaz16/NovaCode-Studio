@@ -1,1 +1,0 @@
-- 30.12.2026: memory-soak-desktop statik sunucusu istek yolundan dosya yolu kurmak yerine on-indeks tablosundan sunuyor (SEC-SRV-PATH yuksek 1 -> 0). Etiket v1.36.0-beta.1 (yayinsiz, yetim) silindi; yedek nesne d97465e4 (geri: git tag -a v1.36.0-beta.1 d97465e4). <!-- alan: performance -->

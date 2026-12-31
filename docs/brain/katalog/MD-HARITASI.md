@@ -124,6 +124,7 @@ purpose: Her md dosyası için ad, yol ve amaç
 | `extensions-dosya-izleme-saglik-olcumu-ve-islem-yali` | `docs/brain/details/extensions-dosya-izleme-saglik-olcumu-ve-islem-yali.md` | Dosya izleme, sağlık ölçümü ve işlem yalıtımı (23.12.2026, ikinci tur) (ana nottan taşındı, 30.12.2026) |
 | `extensions-eklenti-sablon-turleri-24-12-2026` | `docs/brain/details/extensions-eklenti-sablon-turleri-24-12-2026.md` | Eklenti şablon türleri (24.12.2026) (ana nottan taşındı, 30.12.2026) |
 | `extensions-yerel-eklenti-calisma-ortami-23-12-2026-` | `docs/brain/details/extensions-yerel-eklenti-calisma-ortami-23-12-2026-.md` | Yerel eklenti çalışma ortamı (23.12.2026, varsayılan KAPALI) (ana nottan taşındı, 30.12.2026) |
+| `gercek-makine-deneme-plani` | `docs/brain/details/gercek-makine-deneme-plani.md` | Gerçek makinede/istemcide denenmemiş güncelleme, kurulum, SSH ve GitHub girişi akışları için tek deneme planı: adım, beklenen sonuç, kim yapar (PROJE-YOL-HARITASI A3) |
 | `git-cakisma-cozucu` | `docs/brain/details/git-cakisma-cozucu.md` | Çakışma çözücü, fark editörü kenar çubuğu satır seçimi, büyük blok sayfalama, yürütme biti ve ortak onay penceresi (GIT-2 turu, 24.12.2026) |
 | `git-calisma-agaci-pr-rebase` | `docs/brain/details/git-calisma-agaci-pr-rebase.md` | Git çalışma ağaçları (worktree), salt okunur pull request paneli ve etkileşimli rebase ayrıntıları (git-github notundan taşındı) |
 | `git-commit-akisi` | `docs/brain/details/git-commit-akisi.md` | Blok sahneleme, akıllı commit, yapay zekâ commit mesajı ve ana düğme ayrıntıları |

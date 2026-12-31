@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 31.12.2026: Dalga 4: A3 deneme planı yazıldı (24 deneme, 36 açık iş bağlandı), D2 zaten kodda (update-helper), D4 wiki platform tablosu. Açık: D1, D7, J1, K1 kurucunun gerçek makine denemesini bekliyor (docs/brain/details/gercek-makine-deneme-plani.md); D7 geri alma tatbikatı beta çıkarmayı gerektirir. <!-- alan: updates -->
 - 31.12.2026: Dalga 3 dilim 2: C3 (yol adlı 6 IPC incelendi), C4 (trust-coverage), C5 (kurulum betiği tabanı), C6 (pre-push gizli kapı), C8 (egress onay testi), I1 (ajan komut sınıflandırıcı açığı kapandı). Açık: ajan penceresi arayüz gezintisi (I11) yapılmadı. <!-- alan: security-kvkk -->
 - 31.12.2026: Dalga 3 dilim 1: C1 (indirme doğrulama wiki), C7 (Electron denetim tablosu), C14 (CSP img-src daraltıldı, main-csp testi). Açık: ana pencerede eklenti simgeleri ve GitHub avatarı gerçek uygulamada gözle denenmedi; smoke:ui koşulmadı. <!-- alan: security-kvkk -->
 - 31.12.2026: Proje yol haritası Dalga 1 yapıldı: A1, A2, A4, A5, A6, C2, E3, E10, O1, R2 (bugun komutu, .editorconfig, engines, SUPPORT/CODE_OF_CONDUCT, ci-cd kutuları eşlendi). Açık: yok (sıradaki Dalga 2 kurucu kararları). <!-- alan: obsidian -->
@@ -164,5 +165,4 @@ Kurallar:
 - 31.12.2026: Kasa yol haritası Dalga 9–10: W3–W6 ve S6 yapıldı (GUVENLIK-ESLEME kataloğu, belge-tutarlilik testi, katkı rehberi, wiki adres düzeltmesi). Açık: yok (KASA-YOL-HARITASI'nda kapandı; D7 hukuk onayı PROJE-YOL-HARITASI B5'te). <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 8 (beyin gezgini v2): E1, E2, E3, E9, E6 kısmen. Açık: yok (KASA-YOL-HARITASI'nda kapandı; D7 hukuk onayı PROJE-YOL-HARITASI B5'te). <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 7 (proje beyni): beyin komutu, NEREDE dizini, İlk 5 dakika, kasa-stil denetimleri, durum:add uyarısı. Açık: yok (KASA-YOL-HARITASI'nda kapandı; D7 hukuk onayı PROJE-YOL-HARITASI B5'te). <!-- alan: obsidian -->
-- 31.12.2026: Kasa yol haritası Dalga 6 (katalog): docs/brain/katalog 8 üretilen belge (iş akışı, betik, test, ortam, lisans, i18n, analitik, aksiyon kartı), kaynak özeti ve brain:check. Açık: yok (KASA-YOL-HARITASI'nda kapandı; D7 hukuk onayı PROJE-YOL-HARITASI B5'te). <!-- alan: obsidian -->
 <!-- durum:end -->
