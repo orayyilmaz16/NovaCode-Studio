@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.25 - 31.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Kod kalitesi araçları:** `npm run lint` (Biome) ve `npm run coverage` (bağımlılıksız test kapsamı raporu) eklendi; yapay zekâ panelinde ve kapsayıcı panelinde erken dönüşten sonra çağrılan iki React kancası düzeltildi.
+
+### English
+#### Improvements
+- **Code quality tools:** added `npm run lint` (Biome) and `npm run coverage` (dependency-free test coverage report); fixed two React hooks called after an early return in the AI panel and the container panel.
+
 ## 1.44.24 - 31.12.2026
 <!-- level: patch -->
 ### Türkçe
