@@ -1,0 +1,1 @@
+- 01.01.2027: ED6 bitti: sekme menüsüne Gezginde göster eklendi (diğer maddeler vardı). GZ2 denetimi: dosya:satır ve son açılanlar zaten var; yalnız dosya#sembol eksik. <!-- alan: editor-tools -->

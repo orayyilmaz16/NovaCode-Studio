@@ -48,6 +48,7 @@ export const TabContextMenu: React.FC<Props> = ({ menu, openFiles, rootPath, gro
     { separator: true },
     { label: t('expCopyPath'), onClick: copy('abs'), disabled: !tabPathText(file, rootPath, 'abs') },
     { label: t('expCopyRelPath'), onClick: copy('rel'), disabled: !tabPathText(file, rootPath, 'rel') },
+    { label: t('expReveal'), onClick: () => { if (file.path) void window.electronAPI?.revealInFolder(file.path); }, disabled: !file.path || !!file.diff },
     { label: t('wfCompareDisk'), onClick: () => window.dispatchEvent(new CustomEvent(COMPARE_DISK_EVENT, { detail: { id: file.id } })), disabled: !file.path || !!file.diff || !file.isModified, hint: t('wfCompareDiskSame').replace('{n}', file.name) },
     { separator: true },
     { label: pin ? t('edUnpinTab') : t('edPinTab'), onClick: () => { togglePinned(file); } },

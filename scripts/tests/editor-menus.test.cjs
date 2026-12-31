@@ -81,6 +81,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
   ok(/<TabContextMenu /.test(area), 'EditorArea sekme menüsünü çizer');
   const menu = rd('src/components/TabContextMenu.tsx');
   ok(/closeTargets\(/.test(menu) && /flushEditorChanges\(\)/.test(menu) && /navigator\.clipboard\.writeText/.test(menu) && /'new-right'/.test(menu), 'menü: toplu kapatma, bekleyen yazımı aktarma, yol kopyalama, sağa bölme');
+  ok(/t\('expReveal'\)[^\n]*revealInFolder\(file\.path\)[^\n]*disabled: !file\.path/.test(menu), 'sekme menüsü: "Gezginde göster" yalnız yolu olan dosyada etkin (ED6)');
   ok(/aria-haspopup="menu"/.test(rd('src/components/StatusIndent.tsx')) && /<StatusIndent /.test(appSource()), 'girinti göstergesi düğmedir (aria) ve durum çubuğuna bağlı');
   ok(/editorToolCommands\(\)/.test(rd('src/services/appMenus.ts')), 'komut paleti dönüştürme komutlarını içerir');
   ok(!/localStorage|fetch\(|sendBeacon|XMLHttpRequest/.test(rd('src/services/textTransforms.ts') + rd('src/services/tabMenu.ts') + rd('src/services/indentTools.ts') + rd('src/services/editorToolCommands.ts')), 'KVKK: yeni servisler depolama/ağ kullanmaz');

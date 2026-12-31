@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261231-215821-sekme-gezginde-goster-41db|improve · Sekme menüsü]] → [[explorer]]
 - [[20261231-214507-editorconfig-kaydet-3673|improve · .editorconfig desteği]] → [[editor-tools]] · [[qa-agile]] · [[settings]]
 
 Bağlam: [[MAP]]

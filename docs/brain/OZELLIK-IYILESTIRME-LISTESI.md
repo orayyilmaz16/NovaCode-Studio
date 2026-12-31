@@ -27,7 +27,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [x] **ED3** (P1) **Kaydederken eylemler:** satır sonu boşlukları, son satır sonu, import sıralama gibi seçilebilir kaydet eylemleri; proje `.editorconfig` ile uyumlu. *S · d* — **Bitti 01.01.2027:** .editorconfig (trim/son satır sonu) kaydetmede ayarın önüne geçer; indent/eol sonraki dilim · KVKK: yok
 - [ ] **ED4** (P3) **Çok imleç komutları:** sütun seçimi, "bir sonraki eşleşmeyi ekle" göstergesi, imleç geçmişi (geri/ileri). *M · d* · KVKK: yok
 - [ ] **ED5** (P3) **Satır/blok kopyala-taşı kısayolları ve görsel ipuçları** için ilk kullanım ipuçları ("biliyor muydun" kartı, kapatılabilir). *S · d* · KVKK: yok
-- [ ] **ED6** (P1) **Sekme bağlam menüsü tamamlama:** yolu kopyala, gezginde göster, sağdaki sekmeleri kapat, kaydedilmemişleri kapat, sabitle (var olanlarla tutarlı sıra). *S · d* · KVKK: yok
+- [x] **ED6** (P1) **Sekme bağlam menüsü tamamlama:** yolu kopyala, gezginde göster, sağdaki sekmeleri kapat, kaydedilmemişleri kapat, sabitle (var olanlarla tutarlı sıra). *S · d* — **Bitti 01.01.2027:** menüde "Gezginde göster" eksikti, eklendi (diğerleri vardı) · KVKK: yok
 - [ ] **ED7** (P2) **Karşılaştırma editörü:** iki dosya/panodaki metin ile karşılaştırma, satır içi/yan yana geçişi, boşluk yoksayma. *M · d* · KVKK: yok
 - [ ] **ED8** (P3) **Yerel geçmiş zaman çizelgesi iyileştirmesi:** dosya başına geri alma noktalarını etiketleme ("sürüm A'ya dön"), seçili iki nokta arası fark. *M · d* · KVKK: yok (yerel)
 - [ ] **ED9** (P3) **Metin düzenleme araçları menüsü:** büyük/küçük harf, sıralama, yinelenenleri sil, JSON/URL kodlama, satırları birleştir (seçime uygulanır). *S · d* · KVKK: yok
