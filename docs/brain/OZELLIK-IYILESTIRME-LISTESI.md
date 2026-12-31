@@ -73,11 +73,11 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 ## GT. Git, GitHub ve kaynak denetimi
 - [ ] **GT1** (P2) **Dal yönetimi paneli:** dal listesi, kaynak dalla karşılaştırma, silinen dalları geri getirme ipucu. *M · d* · KVKK: yok
 - [ ] **GT2** (P2) **İnteraktif rebase yardımcısı:** commit'leri sırala/birleştir/düzenle görsel arayüzü (güvenli yedek dalla). *L · y* · KVKK: yok
-- [ ] **GT3** (P1) **Commit şablonu ve kontrol listesi:** `.gitmessage`/Conventional Commits ipucu, uzun başlık uyarısı. *S · d* · KVKK: yok
+- [x] **GT3** (P1) **Commit şablonu ve kontrol listesi:** `.gitmessage`/Conventional Commits ipucu, uzun başlık uyarısı. *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: commit şablonu, uzun başlık ve boş satır uyarısı · KVKK: yok
 - [ ] **GT4** (P2) **Stash yöneticisi:** adlandırma, parça seçmeli stash, diff önizleme. *M · d* · KVKK: yok
 - [ ] **GT5** (P3) **Blame ve satır geçmişi iyileştirmesi:** dosya geçmişi, yeniden adlandırmaları izleme, "bu satırı kim neden değiştirdi" kartı (satır-neden var). *M · d* · KVKK: yazar adı/e-posta repo verisidir, uygulama dışarı göndermez
 - [ ] **GT6** (P2) **Çakışma çözümü:** üç yollu görünüm ve "ikisini de al" kısayolları (AI ile çözüm var; elle akış güçlendirme). *M · o* · KVKK: yok
-- [ ] **GT7** (P1) **Push/pull durumu:** ileri/geri sayısı ve "güvenli push" kontrolü (ana dala doğrudan itme uyarısı). *S · d* · KVKK: yok
+- [x] **GT7** (P1) **Push/pull durumu:** ileri/geri sayısı ve "güvenli push" kontrolü (ana dala doğrudan itme uyarısı). *S · d* — **Bitti 01.01.2027:** ana dala doğrudan push öncesi onay eklendi (ileri/geri sayısı zaten vardı) · KVKK: yok
 - [ ] **GT8** (P3) **Git kancaları (hooks) görünümü:** depodaki kancaları listeleme, açma/kapatma (yalnız görüntüleme ve etkinlik; çalıştırma değişmez). *S · d* · KVKK: yok
 - [ ] **GT9** (P2) **Alt modül (submodule) ve LFS desteği görünürlüğü:** durum, güncelleme, uyarılar. *M · o* · KVKK: yok
 - [ ] **GT10** (P2) **GitHub PR inceleme görünümü:** PR dosya listesi, satır yorumları, CI durumu, inceleme istek/onay (J4 ile bağlı). *L · o* · KVKK: GitHub ile mevcut oturum; veri GitHub'dan gelir, yerel önbellek kısa ömürlü
@@ -163,7 +163,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 ## KS. Kişiselleştirme, tema ve ayarlar
 - [ ] **KS1** (P2) **Ayarlar araması iyileştirmesi:** eşanlamlı arama ("yazı tipi" ↔ "font"), değiştirilen ayarları gösterme, ayarı varsayılana döndürme. *M · d* · KVKK: yok
 - [ ] **KS2** (P3) **Ayar profilleri:** "Çalışma", "Sunum", "Odak" profilleri arasında geçiş. *M · d* · KVKK: yok
-- [ ] **KS3** (P1) **Ayarları dışa/içe aktar:** yerel JSON; gizli ve yol bilgisi hariç tutulur, içe alırken önizleme. *S · d* · KVKK: dışa aktarım yalnız tercih sınıfı anahtarlar; içerik sınıfı hariç
+- [x] **KS3** (P1) **Ayarları dışa/içe aktar:** yerel JSON; gizli ve yol bilgisi hariç tutulur, içe alırken önizleme. *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: Ayarlar dışa/içe aktarma ve klasör ayarları (.nova/settings.json), gizli/yol hariç · KVKK: dışa aktarım yalnız tercih sınıfı anahtarlar; içerik sınıfı hariç
 - [ ] **KS4** (P3) **Yüksek karşıtlık ve renk körlüğü temaları** (H8 ile). *M · d* · KVKK: yok
 - [ ] **KS5** (P3) **Sunum modu:** büyük yazı, dikkat dağıtıcıları gizleme, kısayol göstergesi. *S · d* · KVKK: yok
 - [ ] **KS6** (P3) **Kenar çubuğu ve etkinlik çubuğu düzenleme:** öğeleri sürükleyip sıralama/gizleme. *M · o* · KVKK: yok

@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 01.01.2027: GT7 bitti: ana dala push onayı (pushGuarded, 6 denetim). Denetim: KS3 ve GT3 zaten vardı. Kalan P1 gerçekten eksik olanlar: HD3 yalnız başarısızları çalıştır, GV1 gizlilik panosu, GV2 yerel veri dışa aktar/sil, BS1 tur. <!-- alan: source-control -->
 - 01.01.2027: ED6 bitti: sekme menüsüne Gezginde göster eklendi (diğer maddeler vardı). GZ2 denetimi: dosya:satır ve son açılanlar zaten var; yalnız dosya#sembol eksik. <!-- alan: editor-tools -->
 - 01.01.2027: ED3 bitti: kaydederken .editorconfig (trim/son satır sonu) ayarın önüne geçer (editorConfig.ts, 19 denetim). Sıradaki P1: ED6, GZ2, GZ5, YZ2, YZ6, GT3, GT7... Açık: ED3 indent/eol kapsamı. <!-- alan: editor-tools -->
 - 01.01.2027: Pencere kapanış akışı gerçek Electron'da sınandı (E2E_ONLY=closeflow, 17 denetim geçti); G1/G3 taşımaları kapanışta davranış değiştirmedi. Tam e2e:live 317 denetim yeşil. Açık: I11 ajan penceresi gezintisi (Ollama gerekir). <!-- alan: qa-automation -->
@@ -164,5 +165,4 @@ Kurallar:
 - 31.12.2026: G4 dilim 3: 11 bayrak çağrısı localStore'a taşındı; eski G1/G3/G4 devir notlarındaki yinelenen açık işler tek nota indirildi. Açık: yok (sonraki devir notunda: proje-g4d). <!-- alan: security-kvkk -->
 - 31.12.2026: G4 dilim 2: localStore.ts yardımcısı + test, iki ajan panelinde kullanıldı. Açık: yok (sonraki devir notunda: proje-g4c). <!-- alan: security-kvkk -->
 - 31.12.2026: G3 dilim 2: kapanış akışı electron/app/close-flow.cjs'e taşındı (main 528 satır), 18 denetimli birim test, açılış denendi. Açık: G3 kalan kayıtlar (modül modül, mainWindow/workspaceRoot kapanışlarına bağlı). <!-- alan: monitoring -->
-- 31.12.2026: G3 dilim 1: crashlog ve win IPC kanalları electron/app/shell-ipc.cjs'e taşındı (main 569 satır), açılış denendi. Açık: yok (sonraki devir notunda sürüyor: proje-g1, proje-g3b, proje-g4b). <!-- alan: monitoring -->
 <!-- durum:end -->

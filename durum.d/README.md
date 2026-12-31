@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261231-220720-ana-dala-push-f546|31.12.2026 · ana-dala-push]] → [[source-control]]
 - [[20261231-215834-sekme-gezginde-goster-f987|31.12.2026 · sekme-gezginde-goster]] → [[editor-tools]]
 - [[20261231-214523-editorconfig-decd|31.12.2026 · editorconfig]] → [[editor-tools]]
 - [[20261231-213523-closeflow-e2e-1bd5|31.12.2026 · closeflow-e2e]] → [[qa-automation]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261231-074915-kasa-dalga-11-649a|31.12.2026 · kasa-dalga-11]] → [[obsidian]]
 - [[20261231-061348-kasa-dalga-9-10-a511|31.12.2026 · kasa-dalga-9-10]] → [[obsidian]]
 - [[20261231-060257-kasa-dalga-8-121e|31.12.2026 · kasa-dalga-8]] → [[obsidian]]
-- [[20261231-054530-kasa-dalga-7-e97b|31.12.2026 · kasa-dalga-7]] → [[obsidian]]
 - [[20261230-183803-is-akisi-dilim-5-ffcf|30.12.2026 · is-akisi-dilim-5]] → [[ci-cd]]
 - [[20261230-182817-is-akisi-dilim-4-49b4|30.12.2026 · is-akisi-dilim-4]] → [[ci-cd]]
 - [[20261230-182114-is-akisi-dilim-3-ab54|30.12.2026 · is-akisi-dilim-3]] → [[ci-cd]]

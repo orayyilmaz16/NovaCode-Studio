@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 940b7a8196a2
+kaynak-ozeti: 1d88ae07d816
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `940b7a8196a2`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `1d88ae07d816`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-393 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+394 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -280,6 +280,7 @@ kaynak-ozeti: 940b7a8196a2
 | `prompt-library.test.cjs` | Kayıtlı istem şablonları (src/services/promptLibrary.ts): ad üretme, doğrulama, içe/dışa aktarma, değişken doldurma, arayüz bağı. | [[actions/ai-assistant|ai-assistant]] |
 | `pty-release.test.cjs` | electron/terminal/pty.cjs releaseConout: Windows'ta çıkan PTY oturumunun conout worker'ı bırakılır (oturum başına ≈ 11 MB sızıntı, 30.12.202 | [[actions/performance|performance]] |
 | `pty.test.cjs` | Gerçek terminal (PTY) testleri: kimlik/kabuk/klasör reddi, gerçek PowerShell oturumu, gerçek Ctrl+C, yeniden boyutlandırma, çıkış. | [[actions/terminal|terminal]] |
+| `push-guard.test.cjs` | GT7: ana dala doğrudan push öncesi onay (GitPanel.pushGuarded). Kaynak metni denetler. | [[actions/source-control|source-control]] |
 | `py-inspect.test.cjs` | G50 Python: salt okunur denetim (stdlib sarmalayıcı, gerçek python süreci). Python yoksa gerçek kısım atlanır. Çalıştırma: node scripts/test | [[actions/debugging|debugging]] |
 | `quick-open-query.test.cjs` | Hızlı aç "dosya:satır[:sütun]" ayrıştırıcısı (src/services/quickOpenQuery.ts), palet bağlantısı ve uiTextExplorerNav sözlüğü (8 dil). | [[actions/search-palette|search-palette]] |
 | `radio-nav.test.cjs` | role="radio" grupları için ok tuşlu roving tabindex (src/services/radioNav.ts) + gruplara bağlanması. Çalıştırma: node scripts/tests/radio-n | [[actions/ui-design|ui-design]] |

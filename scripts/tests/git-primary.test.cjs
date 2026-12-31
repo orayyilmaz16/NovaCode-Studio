@@ -141,7 +141,7 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g,
     const panel = read('src/components/GitPanel.tsx');
     ok(/import \{ GitPrimaryButton \} from '\.\/GitPrimaryButton'/.test(panel) && /<GitPrimaryButton[\s\S]*?state=\{primary\}[\s\S]*?working=\{isPrimaryBusy\(primary\.kind, busy\)\}[\s\S]*?otherBusy=\{isBusy\}/.test(panel), 'panel: akıllı düğme bağlı (state, working, otherBusy)');
     ok(/const primary = primaryAction\(\{[\s\S]*?staged: staged\.length,[\s\S]*?hasUpstream: !!status\.hasUpstream,[\s\S]*?ahead: status\.ahead \?\? 0,[\s\S]*?behind: status\.behind \?\? 0/.test(panel), 'panel: karar girdileri durumdan (sahne, yukarı akış, önde/geride) besleniyor');
-    ok(/case 'publish': await doPublishBranch\(\)/.test(panel) && /case 'push': await run\('push'/.test(panel) && /case 'pull': await run\('pull'/.test(panel) && /case 'sync': await run\('sync'/.test(panel), 'panel: dört eylem de doğru işlevi çağırıyor');
+    ok(/case 'publish': await doPublishBranch\(\)/.test(panel) && /case 'push': await pushGuarded\(\)/.test(panel) && /case 'pull': await run\('pull'/.test(panel) && /case 'sync': await run\('sync'/.test(panel), 'panel: dört eylem de doğru işlevi çağırıyor');
     ok(!/<span>\s*\{t\('gitCommit'\)\} \(\{staged\.length > 0/.test(panel), 'panel: eski sabit "Commit (N)" düğmesi kalmadı');
     ok(/void doCommit\(\)/.test(panel) && /onSubmit=\{\(e\) => void doCommit\(e\)\}/.test(panel), 'panel: Ctrl+Enter ve form gönderimi hâlâ yalnız commit atar (düğme dönüşse de yanlışlıkla gönderme yapmaz)');
   } finally {

@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261231-220720-ana-dala-push-onayi-7596|improve · Güvenli push]] → [[source-control]] · [[git-github]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

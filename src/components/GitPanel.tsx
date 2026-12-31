@@ -364,7 +364,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
     }
     if (!ok) return;
     setMessage('');
-    if (after === 'push') await run('push', () => api.gitPush(repo), t('gitDone'));
+    if (after === 'push') await pushGuarded();
     else if (after === 'sync') await run('sync', () => api.gitSync(repo), t('gitSyncDone'));
   };
 
@@ -481,6 +481,13 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   };
 
   const defaultBranch = repoInfo?.defaultBranch;
+  /** Ana dala (varsayılan dal ya da main/master) doğrudan itmeden önce onay ister (GT7); diğer dallarda doğrudan iter. */
+  const pushGuarded = async () => {
+    const b = status.branch;
+    const isMain = !!b && !status.detached && (b === defaultBranch || (!defaultBranch && (b === 'main' || b === 'master')));
+    if (isMain && !(await confirm(t('scmPushDefaultAsk').replace('{b}', b).replace('{n}', String(status.ahead ?? 0))))) return;
+    await run('push', () => api.gitPush(repo), t('gitDone'));
+  };
   const canPr = !!hasRemote && !!status.branch && !status.detached && (!defaultBranch || defaultBranch !== status.branch);
   const canPublish = status.hasRemote === false && auth.connected;
   // Dal yayınlanmamış: uzak depo var, bu dalın yukarı akışı yok, ayrık HEAD değil
@@ -507,7 +514,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   const doPrimary = async () => {
     switch (primary.kind) {
       case 'publish': await doPublishBranch(); break;
-      case 'push': await run('push', () => api.gitPush(repo), t('gitDone')); break;
+      case 'push': await pushGuarded(); break;
       case 'pull': await run('pull', () => api.gitPull(repo), t('gitDone')); break;
       case 'sync': await run('sync', () => api.gitSync(repo), t('gitSyncDone')); break;
       default: break; // commit: form gönderimi (doCommit)
@@ -564,7 +571,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
 
   const moreItems: MenuItem[] = [
     { label: t('gitPull'), icon: <DownloadCloud size={14} />, disabled: !hasRemote, onClick: () => void run('pull', () => api.gitPull(repo), t('gitDone')) },
-    { label: t('gitPush'), icon: <UploadCloud size={14} />, disabled: !hasRemote, onClick: () => void run('push', () => api.gitPush(repo), t('gitDone')) },
+    { label: t('gitPush'), icon: <UploadCloud size={14} />, disabled: !hasRemote, onClick: () => void pushGuarded() },
     { label: t('scmPublishBranch'), icon: <CloudUpload size={14} />, disabled: !canPublishBranch, onClick: () => void doPublishBranch() },
     { label: t('scmFetch'), icon: <RefreshCw size={14} />, disabled: !hasRemote, onClick: () => void run('fetch', () => api.gitFetch(repo), t('gitDone')) },
     { label: t('gitSync'), icon: <RefreshCcw size={14} />, disabled: !hasRemote, onClick: () => void run('sync', () => api.gitSync(repo), t('gitSyncDone')) },
@@ -645,7 +652,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
             <button className={iconBtn} title={t('gitPull')} aria-label={t('gitPull')} disabled={isBusy || !hasRemote} onClick={() => run('pull', () => api.gitPull(repo), t('gitDone'))}>
               <DownloadCloud size={14} />
             </button>
-            <button className={iconBtn} title={t('gitPush')} aria-label={t('gitPush')} disabled={isBusy || !hasRemote} onClick={() => run('push', () => api.gitPush(repo), t('gitDone'))}>
+            <button className={iconBtn} title={t('gitPush')} aria-label={t('gitPush')} disabled={isBusy || !hasRemote} onClick={() => pushGuarded()}>
               <UploadCloud size={14} />
             </button>
             <button className={iconBtn} title={t('scmMerge')} aria-label={t('scmMerge')} disabled={isBusy} onClick={() => onPicker('merge')}>

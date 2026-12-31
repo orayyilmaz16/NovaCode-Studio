@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Sözlük dosyası başına dil kapsamı
-kaynak-ozeti: f1510cebe248
+kaynak-ozeti: 1635b8ca7231
 ---
 # i18n kapsama raporu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `f1510cebe248`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `1635b8ca7231`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 53 sözlük dosyası, 8 dil (tr, en, de, ru, ar, es, fr, az). Sayı dil başına `dil: '…'` girdisidir; dillerden biri farklıysa **eksik** olabilir (kesin denetim `i18n.test.cjs`).
 
@@ -53,7 +53,7 @@ kaynak-ozeti: f1510cebe248
 | `uiTextRemote.ts` | 57 | 57 | 57 | 57 | 57 | 57 | 57 | 57 | evet |
 | `uiTextRemoteIo.ts` | 52 | 52 | 52 | 52 | 52 | 52 | 52 | 52 | evet |
 | `uiTextRemoteXfer.ts` | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | evet |
-| `uiTextScm.ts` | 259 | 259 | 259 | 259 | 259 | 259 | 259 | 259 | evet |
+| `uiTextScm.ts` | 260 | 260 | 260 | 260 | 260 | 260 | 260 | 260 | evet |
 | `uiTextShellInt.ts` | 40 | 40 | 40 | 40 | 40 | 40 | 40 | 40 | evet |
 | `uiTextTemplates.ts` | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | evet |
 | `uiTextTerm.ts` | 37 | 37 | 37 | 37 | 37 | 37 | 37 | 37 | evet |

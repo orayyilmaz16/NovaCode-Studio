@@ -125,19 +125,19 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 3 not): `ROADMAP.md` (2), `docs/brain/OZELLIK-IYILESTIRME-LISTESI.md` (3), `CODE_OF_CONDUCT.md` (4)
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): yok · gerekçeli ayrık: 6
-- Kasa ölçümü: 47 aksiyon, 143 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 393 test dosyası
+- Kasa ölçümü: 47 aksiyon, 143 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 394 test dosyası
 - Doğrulama tarihi (>180 gün, `verified` ya da eski işaretle; "içerik hâlâ doğru mu?"): yok
 - Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.7 KB, tipik işe başlangıç ≈ 6394 jeton; en büyükler: ai-assistant 16.8 KB (+ayrıntı 139 KB), ui-design 16.7 KB (+ayrıntı 42 KB), editor-tools 16.4 KB (+ayrıntı 20 KB)
 - Tutarsız sayı (canlı belgelerde "N aksiyon/tuval/iş akışı" ≠ gerçek): yok
 - Yazım denetimi (el yazısı notlar): ISO tarih 0, e-posta 0, anahtar kalıbı 0
 - Ön yazı şeması: 218 not, 193 notta `status`, 0 hata
-- Grafik bütçesi: 496/600 not; en çok bağlı 10 notun kenar payı %35 (uyarı eşiği %45); en büyük merkezler: MAP.md (473), SURUM-HARITASI.md (204), VERSIONS.md (166), actions/security-kvkk.md (108)
+- Grafik bütçesi: 497/600 not; en çok bağlı 10 notun kenar payı %35 (uyarı eşiği %45); en büyük merkezler: MAP.md (473), SURUM-HARITASI.md (205), VERSIONS.md (167), actions/security-kvkk.md (108)
 - Bağlantı üçgeni (aksiyon → ayrıntı → test → karar; bilgi): kararda anılmayan 5/47 (collab-invite, http-client, preview, sync-deploy, wiki), ayrıntısı olmayan 24/47, testsiz 0/47
 - Dizin hijyeni (hiçbir notun bağlamadığı tuval/Base/ek: yok; yalnız .gitkeep taşıyan klasör: `docs/brain/ekler`)
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/393
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/394
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/components/SettingsPage.tsx` 1197, `src/components/FileTree.tsx` 1154, `src/types.ts` 1147, `src/App.tsx` 1123, `src/components/GitPanel.tsx` 1119, `src/components/AIAssistant.tsx` 1111
+- En büyük kaynak dosyalar: `src/components/SettingsPage.tsx` 1197, `src/components/FileTree.tsx` 1154, `src/types.ts` 1147, `src/components/GitPanel.tsx` 1126, `src/App.tsx` 1123, `src/components/AIAssistant.tsx` 1111
 - Üretim paketi (dist varsa): toplam JS 11540 KB; en büyük: xterm-BXnN4agy.js 322 KB, index-d8Wgr5uD.js 317 KB, babel-CzenBvJ4.js 312 KB, babel-BChUdTLU.js 311 KB
