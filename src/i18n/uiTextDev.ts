@@ -354,6 +354,15 @@ export const DEV_TEXT = {
   pnlTestStop: {
     tr: "Durdur", en: "Stop", de: "Stoppen", ru: "Остановить", ar: "إيقاف", es: "Detener", fr: "Arrêter", az: "Dayandır",
   },
+  pnlTestRerunFailed: {
+    tr: "Yalnız başarısızları çalıştır", en: "Run failed only", de: "Nur fehlgeschlagene ausführen", ru: "Только упавшие", ar: "تشغيل الفاشلة فقط", es: "Solo las fallidas", fr: "Seulement les échecs", az: "Yalnız uğursuzları işə sal",
+  },
+  pnlTestRerunFailedTip: {
+    tr: "Yalnızca başarısız olan testleri yeniden çalıştırır", en: "Re-runs only the tests that failed", de: "Führt nur die fehlgeschlagenen Tests erneut aus", ru: "Повторно запускает только упавшие тесты", ar: "يعيد تشغيل الاختبارات الفاشلة فقط", es: "Vuelve a ejecutar solo las pruebas que fallaron", fr: "Relance uniquement les tests en échec", az: "Yalnız uğursuz testləri yenidən işə salır",
+  },
+  pnlTestRerunFailedBad: {
+    tr: "Bu test çalıştırıcısı için başarısızlar süzülemedi; tüm testleri yeniden çalıştır.", en: "Failed tests can't be filtered for this test runner; run all tests again.", de: "Für diesen Test-Runner lassen sich Fehlschläge nicht filtern; führe alle Tests erneut aus.", ru: "Для этого тест-раннера нельзя отфильтровать упавшие; запустите все тесты заново.", ar: "لا يمكن تصفية الاختبارات الفاشلة لهذا المُشغّل؛ أعد تشغيل كل الاختبارات.", es: "No se pueden filtrar las pruebas fallidas para este ejecutor; ejecuta todas de nuevo.", fr: "Impossible de filtrer les échecs pour ce lanceur ; relancez tous les tests.", az: "Bu test icraçısı üçün uğursuzları süzmək olmur; bütün testləri yenidən işə sal.",
+  },
   pnlTestRerun: {
     tr: "Yeniden çalıştır", en: "Run again", de: "Erneut ausführen", ru: "Запустить снова", ar: "إعادة التشغيل", es: "Ejecutar de nuevo", fr: "Relancer", az: "Yenidən işə sal",
   },

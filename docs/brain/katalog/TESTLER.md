@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 1d88ae07d816
+kaynak-ozeti: 4690eeedd890
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `1d88ae07d816`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `4690eeedd890`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-394 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+395 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -370,6 +370,7 @@ kaynak-ozeti: 1d88ae07d816
 | `test-announce.test.cjs` | Test koşusu ekran okuyucu duyuruları (src/services/testAnnounce.ts) ve testRunStore bağı. | [[actions/ui-design|ui-design]] |
 | `test-fix.test.cjs` | Başarısız test kurtarma döngüsü (G48): src/services/testFix.ts + TestPanel bağlantısı. Çalıştırma: node scripts/tests/test-fix.test.cjs | [[actions/testing|testing]] |
 | `testparse.test.cjs` | Test çıktısı ayrıştırma testleri (src/services/testParse.ts): runner özetleri, canlı test satırları, hata ayrıntısı, nihai özet. | [[actions/testing|testing]] |
+| `testrun-filter.test.cjs` | electron/dev/testrun-filter.cjs: "yalnız başarısızları çalıştır" komutu (HD3). Test adları güvenilmez girdidir: komut enjeksiyonu olmamalı. | [[actions/testing|testing]] |
 | `testrun.test.cjs` | Test çalıştırıcı testleri (electron/dev/testrun.cjs): gerçek alt süreçlerle canlı akış, güven, görev çözümü, iptal, yol kaçışı. | [[actions/testing|testing]] |
 | `textbuffer.test.cjs` | Metin buffer'ı (piece table) testleri: basit metin modeline karşı rastgele (fuzz) düzenleme, atomiklik, geri alma/yineleme, satır düzenleme. | [[actions/text-buffer|text-buffer]] |
 | `theme-edit.test.cjs` | Tema canlı düzenleyici çekirdeği (src/services/themeIo.ts): renk değiştirme, ortak denetim, kontrast; arayüz bağlantıları. | [[actions/settings|settings]] |

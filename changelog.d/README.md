@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261231-223528-testleri-basarisiz-yeniden-1460|feat · Test paneli]] → [[preview]] · [[testing]] · [[terminal]]
 - [[20261231-220720-ana-dala-push-onayi-7596|improve · Güvenli push]] → [[source-control]] · [[git-github]]
 
 Bağlam: [[MAP]]

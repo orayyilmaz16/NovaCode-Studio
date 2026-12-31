@@ -133,7 +133,7 @@
 		{
 			"id": "alan-electron-dev",
 			"type": "text",
-			"text": "## `electron/dev` (4)\n\n[[debugging]] · [[editor-tools]] · [[http-client]] · [[notebook]]",
+			"text": "## `electron/dev` (5)\n\n[[debugging]] · [[editor-tools]] · [[http-client]] · [[notebook]] · [[testing]]",
 			"x": 1280,
 			"y": 808,
 			"width": 400,

@@ -20,7 +20,7 @@ export interface TestRunState {
   truncated: boolean;
   exit: { code: number; ms: number; cancelled: boolean; error?: string } | null;
   /** Başlatma hatası için i18n anahtarı */
-  errorKey: 'pnlTestBusy' | 'pnlTestUntrusted' | 'pnlTestStartFail' | null;
+  errorKey: 'pnlTestBusy' | 'pnlTestUntrusted' | 'pnlTestStartFail' | 'pnlTestRerunFailedBad' | null;
   watch: boolean;
 }
 
@@ -71,11 +71,14 @@ function wire() {
 }
 
 /** Etiketi verilen test görevini çalıştırır. Güvenilmeyen klasörde (ana süreç reddederse) tek sefer onay sorar. */
-export async function startTestRun(label: string, command = ''): Promise<boolean> {
+/** Yalnız başarısızları çalıştır (HD3): çalıştırıcı + başarısız test adları; komutu ana süreç kurar. */
+export type TestFilter = { runner: 'jest' | 'vitest' | 'node' | 'pytest'; names: string[] };
+
+export async function startTestRun(label: string, command = '', filter?: TestFilter): Promise<boolean> {
   wire();
   const api = window.electronAPI?.testrun;
   if (!api) { set({ errorKey: 'pnlTestStartFail' }); return false; }
-  const tryStart = () => api.start(label);
+  const tryStart = () => api.start(label, filter);
   let r = await tryStart();
   if (!r.success && r.error === 'untrusted') {
     if (command && (await askConfirm(t('taskTrust').replace('{cmd}', command), { danger: true }))) {
@@ -84,7 +87,7 @@ export async function startTestRun(label: string, command = ''): Promise<boolean
     }
   }
   if (r.success) { set({ errorKey: null, label, command: command || state.command }); return true; }
-  set({ errorKey: r.error === 'busy' ? 'pnlTestBusy' : r.error === 'untrusted' ? 'pnlTestUntrusted' : 'pnlTestStartFail' });
+  set({ errorKey: r.error === 'bad-filter' ? 'pnlTestRerunFailedBad' : r.error === 'busy' ? 'pnlTestBusy' : r.error === 'untrusted' ? 'pnlTestUntrusted' : 'pnlTestStartFail' });
   return false;
 }
 

@@ -9,6 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
 const { StringDecoder } = require('string_decoder');
+const { failedOnlyCommand } = require('./testrun-filter.cjs');
 
 const MAX_OUT = 2_000_000; // bir koşuda renderer'a gidecek en çok karakter
 const FLUSH_MS = 40; // çıktı bu aralıkla toplu gönderilir (her satırda IPC yok)
@@ -87,13 +88,19 @@ function killTree(child, force) {
   } catch { /* zaten kapanmış */ }
 }
 
-function start(label) {
+function start(label, filter) {
   const root = getRoot();
   if (!root) return { success: false, error: 'no-folder' };
   if (!isTrusted()) return { success: false, error: 'untrusted' };
   if (cur) return { success: false, error: 'busy' };
-  const task = resolveTask(root, label);
-  if (!task) return { success: false, error: 'not-found' };
+  const found = resolveTask(root, label);
+  if (!found) return { success: false, error: 'not-found' };
+  const task = { ...found }; // kopya: süzgeçli komut paylaşılan görev listesini değiştirmesin
+  if (filter) { // yalnız başarısızlar (HD3): komutu burada kurarız; geçersiz süzgeç koşuyu reddeder (sessizce tüm testleri çalıştırmaz)
+    const cmd = failedOnlyCommand(task.command, filter);
+    if (!cmd) return { success: false, error: 'bad-filter' };
+    task.command = cmd;
+  }
   const cwd = safeCwd(root, task.cwd);
   if (!cwd) return { success: false, error: 'bad-cwd' };
 
@@ -169,7 +176,7 @@ function killSync() {
 
 function register({ ipcMain, getWindow: gw, getRoot: gr, isTrusted: it }) {
   getWindow = gw; getRoot = gr; isTrusted = it;
-  ipcMain.handle('testrun:start', (_e, label) => start(label));
+  ipcMain.handle('testrun:start', (_e, label, filter) => start(label, filter));
   ipcMain.handle('testrun:cancel', () => cancel());
 }
 

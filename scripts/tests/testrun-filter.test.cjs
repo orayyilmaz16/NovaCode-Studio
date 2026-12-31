@@ -1,0 +1,26 @@
+// electron/dev/testrun-filter.cjs: "yalnız başarısızları çalıştır" komutu (HD3). Test adları güvenilmez girdidir: komut enjeksiyonu olmamalı.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { failedOnlyCommand, safePattern } = require('../../electron/dev/testrun-filter.cjs');
+let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; console.log('ok   ' + m); };
+ok(failedOnlyCommand('npm test', { runner: 'jest', names: ['a b'] }) === 'npm test -- -t "a b"', 'jest: npm betiğine -- ile -t eklenir');
+ok(failedOnlyCommand('npm run t -- --ci', { runner: 'vitest', names: ['x'] }) === 'npm run t -- --ci -t "x"', 'komutta -- varsa tekrar eklenmez');
+ok(failedOnlyCommand('npx vitest run', { runner: 'vitest', names: ['x', 'y'] }) === 'npx vitest run -t "x|y"', 'doğrudan çalıştırıcıda -- yok, adlar | ile birleşir');
+ok(failedOnlyCommand('node --test', { runner: 'node', names: ['k'] }) === 'node --test --test-name-pattern="k"', 'node test: --test-name-pattern');
+ok(failedOnlyCommand('pytest', { runner: 'pytest', names: [] }) === 'pytest --lf', 'pytest: --lf (ad gerekmez)');
+ok(failedOnlyCommand('npm test', { runner: 'generic', names: ['a'] }) === null, 'bilinmeyen çalıştırıcı reddedilir');
+ok(failedOnlyCommand('npm test', { runner: 'jest', names: [] }) === null && failedOnlyCommand('npm test', { runner: 'jest', names: ['!!!'] }) === null, 'kullanılabilir ad yoksa reddedilir (tüm testleri sessizce çalıştırmaz)');
+ok(failedOnlyCommand('', { runner: 'jest', names: ['a'] }) === null && failedOnlyCommand('npm test', null) === null && failedOnlyCommand('npm test', { runner: 'jest', names: 'x' }) === null, 'bozuk girdi reddedilir');
+const evil = ['a" & calc & "', 'b`whoami`', '$(rm -rf /)', 'c;d|e', "f'g", '%PATH%', 'x\\"y', 'bölüm 1 › şu'];
+const cmd = failedOnlyCommand('npm test', { runner: 'jest', names: evil });
+const arg = /-t "([^"]*)"$/.exec(cmd);
+ok(!!arg, 'çıktı tek bir çift tırnaklı argüman');
+ok(!/[`$&;<>^%'\\]/.test(arg[1]) && !arg[1].includes('"'), 'kabuk metakarakterleri komuta giremez');
+ok(safePattern('bölüm 1').includes('bölüm'), 'Unicode harfler korunur');
+ok(failedOnlyCommand('npm test', { runner: 'jest', names: Array.from({ length: 50 }, (_, i) => 'n' + i) }).split('|').length === 20, 'en fazla 20 ad');
+ok(safePattern('x'.repeat(500)).length === 120, 'ad 120 karaktere kısalır');
+const src = fs.readFileSync(path.join(__dirname, '..', '..', 'electron', 'dev', 'testrun.cjs'), 'utf8');
+ok(/const task = \{ \.\.\.found \}/.test(src) && /bad-filter/.test(src), 'ana süreç görev kopyasını süzer ve geçersiz süzgeci reddeder');
+ok(!/filter\.command|filter\.cmd/.test(src), 'renderer komut göndermez (yalnız çalıştırıcı + ad)');
+console.log(`testrun-filter: ${n} denetim geçti`);
