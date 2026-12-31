@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.39 - 31.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Sekme menüsü:** sağ tık menüsüne "Gezginde göster" eklendi.
+
+### English
+#### Improvements
+- **Tab menu:** added "Show in file manager" to the right-click menu.
+
 ## 1.44.38 - 31.12.2026
 <!-- level: patch -->
 ### Türkçe
