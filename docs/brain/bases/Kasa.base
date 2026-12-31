@@ -145,3 +145,29 @@ views:
     sort:
       - property: file.mtime
         direction: DESC
+  - type: table
+    name: Kararlar (güncel + arşiv, yeniden eskiye)
+    filters:
+      and:
+        - file.inFolder("docs/brain/decisions") || file.basename == "DECISIONS"
+    order:
+      - file.name
+      - month
+      - file.size
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: Boyut bütçesi (14 KB üstü aksiyon ve ayrıntı)
+    filters:
+      and:
+        - (file.inFolder("docs/brain/actions") || file.inFolder("docs/brain/details")) && file.size > 14000
+    order:
+      - file.name
+      - parent
+      - file.size
+      - file.mtime
+    sort:
+      - property: file.size
+        direction: DESC

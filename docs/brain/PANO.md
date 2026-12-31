@@ -19,30 +19,48 @@ type: harita
 ## Tablolar (canlı)
 
 ### Kasa: tüm görünümler tek dosyada (sekmelerle gez)
+*tüm görünümler tek dosyada; ne aradığına göre sekme seç (aksiyonlar, kararlar, bu hafta değişenler, boyut bütçesi). Ne zaman: genel bakış gerektiğinde.*
+
 ![[Kasa.base]]
 
 ### Aksiyonlar
+*her aksiyonun amacı, tetikleyicisi, yazdığı yerler. Ne zaman: işe başlarken doğru aksiyon notunu bulmak için.*
+
 ![[Aksiyonlar.base]]
 
 ### Ayrıntı notları
+*ayrıntı notları üst aksiyonuna göre gruplu. Ne zaman: bir aksiyonun tarihli ayrıntısını ararken.*
+
 ![[Ayrintilar.base]]
 
 ### Bakım: büyükten küçüğe
+*kasadaki notlar boyuta göre. Ne zaman: bölünecek ya da şişen not ararken.*
+
 ![[Bakim.base]]
 
 ### Bayat notlar
+*en uzun süredir dokunulmayan notlar. Ne zaman: belge temizliği ve gözden geçirme turunda.*
+
 ![[Bayat-notlar.base]]
 
 ### Devir notları
+*oturumlar arası devir notları, yeniden eskiye. Ne zaman: işe başlarken son durumu görmek için.*
+
 ![[Devir-notlari.base]]
 
 ### Karar arşivi
+*aylık karar arşivi dosyaları. Ne zaman: eski bir kararın gerekçesini ararken.*
+
 ![[Kararlar.base]]
 
 ### Sürüm notu parçaları
+*yayımlanmamış sürüm notu parçaları. Ne zaman: sürüm öncesi neyin çıkacağını görmek için.*
+
 ![[Surum-parcalari.base]]
 
 ### Test kapsamı: aksiyon → denetleyen test
+*her aksiyonu hangi testin koruduğu ve hangi kodu izlediği. Ne zaman: değişiklikten sonra hangi testi koşturacağını seçerken.*
+
 ![[Test-kapsami.base]]
 
 ## Tuvaller

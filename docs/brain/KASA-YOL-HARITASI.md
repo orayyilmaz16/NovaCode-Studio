@@ -46,14 +46,14 @@ type: rehber
 - [ ] **C9** *(ertelendi: `layoutColumns`/`edgeOf` zaten ortak; dosyayı taşımak risk, kazanç az)* Tuval üreteç yardımcıları tek modülde (düğüm yerleşimi, renk, kenar); yeni tuval = tek küçük dosya + test. *M · o*
 
 ## Dalga 4: Tablolar (Bases)
-- [ ] **T1** "Açık işler" görünümü: `durum.d` notlarındaki `Açık:` satırları ön yazıya `open: true/false` olarak yazılırsa tablo olur (devir notu üreteci). *M · o*
-- [ ] **T2** "Karar zaman çizelgesi": arşiv + güncel kararlar ay/konu gruplu. *S · d*
-- [ ] **T3** "Wiki TR↔EN eşi" tablosu (çift sayfa, son değişiklik farkı). *S · d*
-- [ ] **T4** Kod alanı × test kapsam matrisi (aksiyon, izlenen yol sayısı, test sayısı). *M · d*
-- [ ] **T5** Boyut bütçesi görünümü (kalan KB, bölünme tarihi tahmini). *S · d*
-- [ ] **T6** Doğrulama tarihi görünümü (F5'ten sonra): 180 günden eski `verified`. *S · d*
-- [ ] **T7** Kural korunur: Base'te formül yok (bozuk formül aynı çıktıyı veriyor, ölçülemiyor); yeni görünüm = `obsidian:live` ile satır ve hata denetimi. *S · d*
-- [ ] **T8** PANO'da her tablonun yanında tek satır amaç ve "ne zaman bakılır" notu. *S · d*
+- [ ] **T1** *(P10'a bağlandı: `Açık:` metni Base'te süzülemez, devir notu üreteci ön yazı yazmadan olmaz)* "Açık işler" görünümü: `durum.d` notlarındaki `Açık:` satırları ön yazıya `open: true/false` olarak yazılırsa tablo olur (devir notu üreteci). *M · o*
+- [x] **T2** "Karar zaman çizelgesi": arşiv + güncel kararlar ay/konu gruplu. *S · d* — **Bitti 31.12.2026:** `Kasa.base` 12. görünüm: güncel DECISIONS + arşivler, yeniden eskiye (`obsidian:live` 4 satır).
+- [ ] **T3** *(F1'e bağlandı: çift eşlemesi için `lang`/`pair` özelliği gerekir)* "Wiki TR↔EN eşi" tablosu (çift sayfa, son değişiklik farkı). *S · d*
+- [x] **T4** Kod alanı × test kapsam matrisi (aksiyon, izlenen yol sayısı, test sayısı). *M · d* — **Bitti 31.12.2026:** Zaten vardı: "Test kapsamı" görünümü `enforcedBy` ve `watches` sütunlarını gösterir; testle sabitlendi. Sayı sütunu formül ister (T7 yasaklar), bu yüzden listeler gösteriliyor.
+- [x] **T5** Boyut bütçesi görünümü (kalan KB, bölünme tarihi tahmini). *S · d* — **Bitti 31.12.2026:** `Kasa.base` 13. görünüm: 14 KB üstü aksiyon/ayrıntı, büyükten küçüğe (`obsidian:live` 23 satır).
+- [ ] **T6** *(F5'e bağlandı: `verified` alanı yok)* Doğrulama tarihi görünümü (F5'ten sonra): 180 günden eski `verified`. *S · d*
+- [x] **T7** Kural korunur: Base'te formül yok (bozuk formül aynı çıktıyı veriyor, ölçülemiyor); yeni görünüm = `obsidian:live` ile satır ve hata denetimi. *S · d* — **Bitti 31.12.2026:** `base-views.test.cjs`: formül yok, görünüm adları tekil, dosya = tohum.
+- [x] **T8** PANO'da her tablonun yanında tek satır amaç ve "ne zaman bakılır" notu. *S · d* — **Bitti 31.12.2026:** `BASE_PURPOSE`: PANO'da her tablonun altında "amaç + Ne zaman" satırı (test sınar).
 
 ## Dalga 5: Ön yazı şeması (kasa dili)
 - [ ] **F1** Ortak alanlar: `status` (taslak, güncel, bayat, arşiv), `area`, `risk` (d/o/y), `kvkk` (yok/var), `verified` (GG.AA.YYYY). **Kişi adı alanı yok** (KVKK: rol yazılır, ad yazılmaz). *S · o*
@@ -141,3 +141,4 @@ Mevcut: palet "Proje beyni", arama, bağlantı gezintisi, Editörde aç. Hepsi y
 | 31.12.2026 | O1–O7 (Dalga 1) | #968 | 6 not bölündü, `komsu-gerekce`, `dirHygiene`, AUDIT ölçüm satırı |
 | 31.12.2026 | G1, G3 (ölçüm + hub'sız süzgeç), G4–G7, G9, G10 (Dalga 2) | bu PR | G2 (etiket sözlüğü) ve G8 (bu hafta tuvali) sonraki dilime kaldı |
 | 31.12.2026 | C1, C2, C3, C5, C7 (Dalga 3) | bu PR | 4 yeni üretilen tuval; C4, C6 (kısmen), C8, C9 gerekçeyle ertelendi |
+| 31.12.2026 | T2, T4, T5, T7, T8 (Dalga 4) | bu PR | Kasa.base 13 görünüm, `obsidian:live` temiz; T1, T3, T6 ön yazı şemasına (F1, F5, P10) bağlandı |

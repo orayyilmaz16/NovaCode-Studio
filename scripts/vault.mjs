@@ -254,6 +254,8 @@ ${[
   VIEW("Bayat notlar (en eski üstte)", 'file.inFolder("docs/brain/actions") || file.inFolder("docs/brain/details")', ["file.name", "type", "file.mtime", "file.size"], "file.mtime"),
   VIEW("Bakım (büyükten küçüğe)", 'file.inFolder("docs/brain")', ["file.name", "type", "file.size", "file.mtime"], "file.size", "DESC"),
   VIEW("Bu hafta değişenler (son 7 gün)", 'file.mtime > now() - "7d"', ["file.name", "type", "file.folder", "file.mtime"], "file.mtime", "DESC"),
+  VIEW("Kararlar (güncel + arşiv, yeniden eskiye)", 'file.inFolder("docs/brain/decisions") || file.basename == "DECISIONS"', ["file.name", "month", "file.size", "file.mtime"], "file.mtime", "DESC"),
+  VIEW("Boyut bütçesi (14 KB üstü aksiyon ve ayrıntı)", '(file.inFolder("docs/brain/actions") || file.inFolder("docs/brain/details")) && file.size > 14000', ["file.name", "parent", "file.size", "file.mtime"], "file.size", "DESC"),
 ].join("")}`;
 /** Obsidian Özellikler (Properties) türleri: ön yazı alanları panelde doğru türle (liste/metin/etiket) görünür. Kasadaki her ön yazı anahtarı burada tanımlı olmalı (vault.test.cjs denetler). */
 export const PROPERTY_TYPES = { action: "text", purpose: "text", "komsu-gerekce": "text", type: "text", parent: "text", month: "text", reads: "multitext", writes: "multitext", watches: "multitext", enforcedBy: "multitext", triggers: "multitext", tags: "tags" };
@@ -964,6 +966,18 @@ export function testCoverage(root, actions) {
   return { total: tests.length, byTest, orphan: [...byTest].filter(([, v]) => !v.length).map(([t]) => t) };
 }
 
+/** PANO'da her tablonun altına yazılan tek satır: ne işe yarar, ne zaman bakılır (T8). */
+export const BASE_PURPOSE = {
+  "Kasa.base": "tüm görünümler tek dosyada; ne aradığına göre sekme seç (aksiyonlar, kararlar, bu hafta değişenler, boyut bütçesi). Ne zaman: genel bakış gerektiğinde.",
+  "Aksiyonlar.base": "her aksiyonun amacı, tetikleyicisi, yazdığı yerler. Ne zaman: işe başlarken doğru aksiyon notunu bulmak için.",
+  "Test-kapsami.base": "her aksiyonu hangi testin koruduğu ve hangi kodu izlediği. Ne zaman: değişiklikten sonra hangi testi koşturacağını seçerken.",
+  "Bayat-notlar.base": "en uzun süredir dokunulmayan notlar. Ne zaman: belge temizliği ve gözden geçirme turunda.",
+  "Bakim.base": "kasadaki notlar boyuta göre. Ne zaman: bölünecek ya da şişen not ararken.",
+  "Ayrintilar.base": "ayrıntı notları üst aksiyonuna göre gruplu. Ne zaman: bir aksiyonun tarihli ayrıntısını ararken.",
+  "Kararlar.base": "aylık karar arşivi dosyaları. Ne zaman: eski bir kararın gerekçesini ararken.",
+  "Devir-notlari.base": "oturumlar arası devir notları, yeniden eskiye. Ne zaman: işe başlarken son durumu görmek için.",
+  "Surum-parcalari.base": "yayımlanmamış sürüm notu parçaları. Ne zaman: sürüm öncesi neyin çıkacağını görmek için.",
+};
 const BASE_TITLES = { "Kasa.base": "Kasa: tüm görünümler tek dosyada (sekmelerle gez)", "Aksiyonlar.base": "Aksiyonlar", "Test-kapsami.base": "Test kapsamı: aksiyon → denetleyen test", "Bayat-notlar.base": "Bayat notlar", "Bakim.base": "Bakım: büyükten küçüğe", "Ayrintilar.base": "Ayrıntı notları", "Kararlar.base": "Karar arşivi", "Devir-notlari.base": "Devir notları", "Surum-parcalari.base": "Sürüm notu parçaları" };
 
 /** Kasa panosu (docs/brain/PANO.md): Bases tabloları gömülü, tuval bağlantıları ve ajan okuma sırası. Üretilir; elle yazılmaz. */
@@ -985,7 +999,7 @@ export function buildPano({ wl, has, actions, bases, canvases, themes, backlog }
     `4. ${L("AGENT.md", "AGENT")}: devir notu (Durum) · ${L("docs/brain/DECISIONS.md", "DECISIONS")}: karar günlüğü`,
     `5. ${L("docs/brain/RAPORLAR.md", "RAPORLAR")}: rapor üreten araçlar, tetikleyiciler, çıktılar (grafik: RAPOR tuvali)`,
     "", "## Tablolar (canlı)", "",
-    ...sorted.flatMap((b) => [`### ${baseTitle(b)}`, `![[${b}]]`, ""]),
+    ...sorted.flatMap((b) => [`### ${baseTitle(b)}`, ...(BASE_PURPOSE[b] ? [`*${BASE_PURPOSE[b]}*`, ""] : []), `![[${b}]]`, ""]),
     "## Tuvaller",
     ...canvases.map((f) => `- [[${f.split("/").pop()}|${f.split("/").pop().replace(".canvas", "")}]]: ${canvasDesc(f)}`),
     "", "## Grafik görünümü",
