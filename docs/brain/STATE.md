@@ -47,6 +47,8 @@
 | `karar` | `node scripts/karar.mjs` |
 | `kasa:sema` | `node scripts/kasa-sema.mjs` |
 | `kasa:sema-ekle` | `node scripts/kasa-sema-ekle.mjs` |
+| `katalog` | `node scripts/katalog.mjs` |
+| `katalog:check` | `node scripts/katalog.mjs --check` |
 | `brain:check` | `node scripts/brain.mjs --check` |
 | `links:check` | `node scripts/check-links.mjs` |
 | `kasa:bekci` | `node scripts/kasa-bekci.mjs` |
@@ -92,8 +94,8 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | Bileşenler | 191 | 30095 | `SettingsPage.tsx` 1196, `FileTree.tsx` 1153, `GitPanel.tsx` 1118 |
 | Servisler | 271 | 21176 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 370 |
 | i18n | 51 | 12870 | `uiTextAi.ts` 1181, `uiTextTheme.ts` 1150, `uiText.ts` 1075 |
-| Betikler | 89 | 14426 | `e2e-live.cjs` 2615, `vault.mjs` 1588, `health-monitor.mjs` 679 |
-| Testler | 376 | 31453 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
+| Betikler | 90 | 14578 | `e2e-live.cjs` 2615, `vault.mjs` 1590, `health-monitor.mjs` 679 |
+| Testler | 377 | 31485 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
 | Sunucu | 2 | 587 | `sync-server.mjs` 451, `analytics-server.mjs` 136 |
 
 ## IPC kanalları
@@ -543,6 +545,14 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | [[yapisal-arama]] | `docs/brain/details/yapisal-arama.md` | Yapısal arama/değiştirme (G64): örnekle desen (AST), üst-değişkenler, prettier ayrıştırıcıları, önizleme/uygulama güvenliği, sınırlar |
 | [[DOCKER]] | `docs/brain/DOCKER.md` | Docker (otomatik üretilir) |
 | [[KASA-YOL-HARITASI]] | `docs/brain/KASA-YOL-HARITASI.md` | Kasa, grafik ve proje beyni yol haritası |
+| [[AKSIYON-KARTLARI]] | `docs/brain/katalog/AKSIYON-KARTLARI.md` | Her aksiyon için amaç ve izlenen kod, test, ayrıntı sayıları |
+| [[ANALITIK]] | `docs/brain/katalog/ANALITIK.md` | Gönderilebilecek anonim olay adları ve rıza kapısı |
+| [[BETIKLER]] | `docs/brain/katalog/BETIKLER.md` | npm betikleri ve scripts/ dosyalarının amacı ve sahibi aksiyon |
+| [[I18N-KAPSAMA]] | `docs/brain/katalog/I18N-KAPSAMA.md` | Sözlük dosyası başına dil kapsamı |
+| [[LISANS]] | `docs/brain/katalog/LISANS.md` | Doğrudan bağımlılıklar ve lisansları, copyleft uyarısı |
+| [[ORTAM]] | `docs/brain/katalog/ORTAM.md` | Koddaki process.env adları ve iş akışı değişkenleri (değer yok) |
+| [[TESTLER]] | `docs/brain/katalog/TESTLER.md` | Test dosyaları: amaç, koruduğu aksiyon |
+| [[WORKFLOWS]] | `docs/brain/katalog/WORKFLOWS.md` | GitHub Actions iş akışları: tetikleyici, zamanlama, zaman aşımı, gizli anahtar adları |
 | [[KOD-HARITASI]] | `docs/brain/KOD-HARITASI.md` | Kod → aksiyon haritası |
 | [[LOG]] | `docs/brain/LOG.md` | Değişiklik günlüğü (otomatik) |
 | [[MAP]] | `docs/brain/MAP.md` | Kasa haritası |

@@ -3,6 +3,7 @@
     "action": "text",
     "purpose": "text",
     "komsu-gerekce": "text",
+    "kaynak-ozeti": "text",
     "status": "text",
     "risk": "text",
     "kvkk": "text",

@@ -66,19 +66,19 @@ type: rehber
 
 ## Dalga 6: Belge toplama (üretilen katalog belgeler)
 Hepsi koddan üretilir, elle yazılmaz; değer/anahtar/e-posta içermez.
-- [ ] **D1** `docs/brain/WORKFLOWS.md`: 32 iş akışının adı, tetikleyicisi, izinleri, gizli anahtar **adları**, zaman aşımı, zamanlaması (cron çakışma uyarısı). *M · d*
-- [ ] **D2** `docs/brain/BETIKLER.md`: npm betikleri + `scripts/*.mjs|cjs` amacı (dosyanın ilk yorum satırı), hangi aksiyon sahip. *M · d*
-- [ ] **D3** `docs/brain/TESTLER.md`: 368 test, amaç (ilk yorum), koruduğu aksiyon, tipik süre (`run-tests` süre geçmişi). *M · d*
-- [ ] **D4** IPC referansı: kanal → işleyici → doğrulama (yol/URL/boyut) → test; mevcut `IPC.canvas`'ın metin eşi, `STATE` IPC bölümünü taşır. *L · o*
-- [ ] **D5** Ayar referansı: ayar anahtarı, tür, varsayılan, hangi ekranda; `STATE` "Ayarlar" bölümünü taşır. *M · d*
-- [ ] **D6** Ortam değişkeni envanteri (`NOVA_*`, CI): ad, nerede okunur, amaç; değer yok. *M · d*
-- [ ] **D7** KVKK veri envanteri taslağı: veri türü → modül → amaç → hukuki sebep → saklama → yurt dışı aktarım. **Taslaktır, hukuki onay kurucudan**; kaynak: `egress-scan`, analitik, eşitleme sunucusu. *L · y*
-- [ ] **D8** Bağımlılık ve lisans envanteri (package.json + SBOM bağlantısı), lisans uyumsuzluğu denetimi. *M · d*
-- [ ] **D9** i18n kapsama raporu: modül başına anahtar sayısı, eksik dil 0, en uzun metinler (taşma riski). *S · d*
-- [ ] **D10** Analitik olay sözlüğü (ad, tetikleyici, rıza koşulu, alanlar): rıza dışı olay olmadığını sınar. *M · o*
-- [ ] **D11** Sözlük adayları: notlarda sık geçip `SOZLUK`'ta olmayan terimleri listeler. *S · d*
-- [ ] **D12** Üretilen kataloglara "son üretim" damgası; bayat (kodla uyumsuz) katalog `brain:check`'te hata (`docs:check` kalıbı). *S · o*
-- [ ] **D13** Aksiyon kimlik kartları (üretilen, aksiyon başına tek sayfa): izlenen kod, testler, iş akışları, tuval, son karar. Ajan tek dosyadan okur (P2 ile birlikte). *M · d*
+- [x] **D1** `docs/brain/WORKFLOWS.md`: 32 iş akışının adı, tetikleyicisi, izinleri, gizli anahtar **adları**, zaman aşımı, zamanlaması (cron çakışma uyarısı). *M · d* — **Bitti 31.12.2026:** `katalog/WORKFLOWS.md`: 33 iş akışı, tetik, cron, zaman aşımı, gizli anahtar ADLARI, zamanlama çakışması bölümü.
+- [x] **D2** `docs/brain/BETIKLER.md`: npm betikleri + `scripts/*.mjs|cjs` amacı (dosyanın ilk yorum satırı), hangi aksiyon sahip. *M · d* — **Bitti 31.12.2026:** `katalog/BETIKLER.md`: tüm npm betikleri ve `scripts/` dosyaları (ilk yorum satırı, sahibi aksiyon).
+- [x] **D3** `docs/brain/TESTLER.md`: 368 test, amaç (ilk yorum), koruduğu aksiyon, tipik süre (`run-tests` süre geçmişi). *M · d* — **Bitti 31.12.2026:** `katalog/TESTLER.md`: tüm test dosyaları (amaç, koruduğu aksiyon). Koşu süresi bilerek yok (her koşuda değişir, belge gürültüsü olur).
+- [ ] **D4** *(ertelendi: L işi; STATE'in IPC bölümünü taşımak P5 ile birlikte tasarlanmalı)* IPC referansı: kanal → işleyici → doğrulama (yol/URL/boyut) → test; mevcut `IPC.canvas`'ın metin eşi, `STATE` IPC bölümünü taşır. *L · o*
+- [ ] **D5** *(ertelendi: ayar anahtarlarının tek kaynağı yok, önce kaynak çıkarımı gerekir)* Ayar referansı: ayar anahtarı, tür, varsayılan, hangi ekranda; `STATE` "Ayarlar" bölümünü taşır. *M · d*
+- [x] **D6** Ortam değişkeni envanteri (`NOVA_*`, CI): ad, nerede okunur, amaç; değer yok. *M · d* — **Bitti 31.12.2026:** `katalog/ORTAM.md`: koddaki `process.env` adları ve iş akışı `vars.*` adları, değer yok.
+- [ ] **D7** *(kurucu/hukuk onayı bekliyor: taslak üretimi için hukuki sebep ve saklama bilgisi kurucudan gelmeli)* KVKK veri envanteri taslağı: veri türü → modül → amaç → hukuki sebep → saklama → yurt dışı aktarım. **Taslaktır, hukuki onay kurucudan**; kaynak: `egress-scan`, analitik, eşitleme sunucusu. *L · y*
+- [x] **D8** Bağımlılık ve lisans envanteri (package.json + SBOM bağlantısı), lisans uyumsuzluğu denetimi. *M · d* — **Bitti 31.12.2026:** `katalog/LISANS.md`: 38 doğrudan bağımlılık, lisans dağılımı, copyleft uyarısı (yok). Kurulu `node_modules` ister; yoksa üretilmez. Hukuki görüş değildir.
+- [x] **D9** i18n kapsama raporu: modül başına anahtar sayısı, eksik dil 0, en uzun metinler (taşma riski). *S · d* — **Bitti 31.12.2026:** `katalog/I18N-KAPSAMA.md`: 51 sözlük × 8 dil sayıları, tutarsızlık işareti; kesin denetim `i18n.test.cjs`. En uzun metin/taşma riski ölçümü yapılmadı.
+- [x] **D10** Analitik olay sözlüğü (ad, tetikleyici, rıza koşulu, alanlar): rıza dışı olay olmadığını sınar. *M · o* — **Bitti 31.12.2026:** `katalog/ANALITIK.md`: olay adları koddan, rıza kapısı koddan doğrulanır.
+- [ ] **D11** *(ertelendi: sezgisel terim bulma gürültülü; P12 ile birlikte)* Sözlük adayları: notlarda sık geçip `SOZLUK`'ta olmayan terimleri listeler. *S · d*
+- [x] **D12** Üretilen kataloglara "son üretim" damgası; bayat (kodla uyumsuz) katalog `brain:check`'te hata (`docs:check` kalıbı). *S · o* — **Bitti 31.12.2026:** Yapıldı: `kaynak-ozeti` (girdi SHA-256) + `npm run katalog:check`, `brain:check`'te hata (tarih damgası yerine içerik özeti; deterministik).
+- [x] **D13** Aksiyon kimlik kartları (üretilen, aksiyon başına tek sayfa): izlenen kod, testler, iş akışları, tuval, son karar. Ajan tek dosyadan okur (P2 ile birlikte). *M · d* — **Bitti 31.12.2026:** `katalog/AKSIYON-KARTLARI.md`: 47 aksiyon, izlenen kod/test/ayrıntı sayıları (tek tablo).
 
 ## Dalga 7: Proje beyni (ajan bağlamı)
 - [ ] **P1** `BRAIN.md` başına "ilk 5 dakika" tek sayfa özeti (yeni oturum için asgari okuma). *S · d*
@@ -143,3 +143,4 @@ Mevcut: palet "Proje beyni", arama, bağlantı gezintisi, Editörde aç. Hepsi y
 | 31.12.2026 | C1, C2, C3, C5, C7 (Dalga 3) | bu PR | 4 yeni üretilen tuval; C4, C6 (kısmen), C8, C9 gerekçeyle ertelendi |
 | 31.12.2026 | T2, T4, T5, T7, T8 (Dalga 4) | bu PR | Kasa.base 13 görünüm, `obsidian:live` temiz; T1, T3, T6 ön yazı şemasına (F1, F5, P10) bağlandı |
 | 31.12.2026 | F1, F2, F4–F7 (Dalga 5); F3 aracı hazır, uygulama onay bekliyor | bu PR | Şema `kasa-sema.mjs`, kişi adı alanı yok; 179 not için `--apply` kurucu onayı |
+| 31.12.2026 | D1–D3, D6, D8–D10, D12, D13 (Dalga 6) | bu PR | `docs/brain/katalog/` 8 üretilen belge; D4, D5, D7, D11 ertelendi |

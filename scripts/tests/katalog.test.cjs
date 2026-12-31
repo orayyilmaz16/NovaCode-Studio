@@ -1,0 +1,32 @@
+// Üretilen katalog belgeleri (scripts/katalog.mjs, Dalga 6): güncel, eksiksiz, deterministik, gizli bilgi yok, i18n/analitik/lisans bulguları temiz.
+const fs = require('fs');
+const path = require('path');
+const { pathToFileURL } = require('url');
+let fails = 0;
+const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };
+const root = path.join(__dirname, '..', '..');
+(async () => {
+  const K = await import(pathToFileURL(path.join(root, 'scripts/katalog.mjs')).href);
+  const r = K.run(root, { check: true });
+  ok(r.stale.length === 0, 'D12: katalog belgeleri güncel (npm run katalog)', r.stale.join(', '));
+  const a = K.generate(root), b = K.generate(root);
+  ok([...a].every(([f, t]) => b.get(f) === t), 'üretim deterministik (aynı girdi, aynı çıktı)');
+  const names = [...a.keys()].map((f) => path.basename(f));
+  ok(['WORKFLOWS.md', 'BETIKLER.md', 'TESTLER.md', 'ORTAM.md', 'I18N-KAPSAMA.md', 'ANALITIK.md', 'AKSIYON-KARTLARI.md'].every((n) => names.includes(n)), 'yedi temel katalog üretiliyor', names.join(', '));
+  ok([...a.values()].every((t) => /^---\ntype: katalog\n/.test(t) && /kaynak-ozeti: [0-9a-f]{12}\n/.test(t)), 'her belgede type: katalog ve kaynak özeti var');
+  const read = (n) => a.get(`docs/brain/katalog/${n}`) || '';
+  const wfFiles = fs.readdirSync(path.join(root, '.github/workflows')).filter((f) => /\.ya?ml$/.test(f));
+  ok(wfFiles.every((f) => read('WORKFLOWS.md').includes('`' + f + '`')), `D1: ${wfFiles.length} iş akışının hepsi WORKFLOWS'ta`);
+  ok(/## Zamanlama çakışması/.test(read('WORKFLOWS.md')), 'D1: zamanlama çakışması bölümü var');
+  const scripts = Object.keys(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).scripts);
+  ok(scripts.every((s) => read('BETIKLER.md').includes('`npm run ' + s + '`')), `D2: ${scripts.length} npm betiğinin hepsi BETIKLER'de`);
+  const tests = fs.readdirSync(path.join(root, 'scripts/tests')).filter((f) => /\.test\.cjs$/.test(f));
+  ok(tests.every((f) => read('TESTLER.md').includes('`' + f + '`')), `D3: ${tests.length} testin hepsi TESTLER'de`);
+  ok(!/^\| `[A-Z_]+` .*=/m.test(read('ORTAM.md')) && !/(ghp_|AKIA[0-9A-Z]{8}|sk-[A-Za-z0-9]{20})/.test([...a.values()].join('\n')), 'D6: ortam envanterinde değer ve gizli anahtar kalıbı yok');
+  ok(!/\*\*hayır\*\*/.test(read('I18N-KAPSAMA.md')), 'D9: hiçbir sözlükte dil kapsamı eksik görünmüyor', (read('I18N-KAPSAMA.md').match(/^\| `[^`]+` .*\*\*hayır\*\*.*$/gm) || []).join('\n'));
+  ok(/Rıza kapısı .* \*\*evet\*\*/.test(read('ANALITIK.md')) && /app_start/.test(read('ANALITIK.md')), 'D10: analitik rıza kapısı koddan doğrulandı, olay listesi var');
+  if (a.has('docs/brain/katalog/LISANS.md')) ok(/Doğrudan bağımlılıklarda yok\./.test(read('LISANS.md')), 'D8: doğrudan bağımlılıklarda copyleft lisans yok');
+  const acts = fs.readdirSync(path.join(root, 'docs/brain/actions')).filter((f) => f.endsWith('.md'));
+  ok(acts.every((f) => read('AKSIYON-KARTLARI.md').includes(`[[actions/${f.replace(/\.md$/, '')}|`)), `D13: ${acts.length} aksiyonun hepsi kartlarda`);
+  process.exit(fails ? 1 : 0);
+})();
