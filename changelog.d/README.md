@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261231-151230-app-ayar-kancasi-1f50|improve · Kabuk düzeni]] → [[explorer]] · [[settings]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

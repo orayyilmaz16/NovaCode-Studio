@@ -78,18 +78,6 @@ Ayrıntı: [[details/qa-automation-e2e-e2e-only-support-sorun-bildir-ve-yen|e2e 
 ## e2e `E2E_ONLY=viewers` (24.12.2026)
 Ayrıntı: [[details/qa-automation-e2e-e2e-only-viewers-24-12-2026|e2e `E2E_ONLY=viewers` (24.12.2026)]] (taşındı 30.12.2026).
 
-## Bağlantılar (otomatik)
-
-- **Okur:** [[BRAIN]] · [[qa-agile]] · [[autopilot]] · [[monitoring]] · [[testing]] · [[security-kvkk]]
-- **Yazar:** [[qa-agile]] · [[SMOKE]] · [[DECISIONS]] · [[AGENT]] · [[CHANGELOG]]
-- **Ayrıntı notları:** [[qa-e2e-senaryolari]]
-- **Denetleyen testler:** `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs`, `a11y-smoke.test.cjs`
-- **İzlediği kod:** `scripts/e2e-live.cjs`, `scripts/a11y-audit.cjs`, `scripts/lib/a11y-rules.cjs`, `scripts/triage.mjs`, `electron/app/crashlog.cjs`, `scripts/smoke-ui.cjs`, `src/components/ResizeHandle.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Komşu aksiyonlar:** [[autopilot]] (test ×1) · [[monitoring]] (test ×1) · [[ui-design]] (kod ×1)
-- **Açık işler:** [[20261227-082701-is-yuku-7-dilim-89-f82b|27.12.2026 · is-yuku-7-dilim-89]]: ajan penceresinin (ayrı BrowserWindow) arayüzü elle/DOM ile gezilmedi; model komutu bozar…
-- **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Otomatik arayüz duman testi (smoke ui)|06.12.2026 — Otomatik arayüz duman testi (smoke:ui)]]
-- **Son sürümler (tahmini):** [[v1.19.2]]
-- **Harita:** [[MAP]]
 
 
 ## Canlı denetim ve erişilebilirlik taraması (17.12.2026)
@@ -111,7 +99,6 @@ Ayrıntı: [[details/qa-automation-erisilebilirlik-denetimi-axe-core-30-12-|Eri�
 - **Denetleyen testler:** `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs`, `a11y-smoke.test.cjs`
 - **İzlediği kod:** `scripts/e2e-live.cjs`, `scripts/a11y-audit.cjs`, `scripts/lib/a11y-rules.cjs`, `scripts/triage.mjs`, `electron/app/crashlog.cjs`, `scripts/smoke-ui.cjs`, `src/components/ResizeHandle.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[autopilot]] (test ×1) · [[monitoring]] (test ×1) · [[ui-design]] (kod ×1)
-- **Açık işler:** [[20261227-082701-is-yuku-7-dilim-89-f82b|27.12.2026 · is-yuku-7-dilim-89]]: ajan penceresinin (ayrı BrowserWindow) arayüzü elle/DOM ile gezilmedi; model komutu bozar…
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — arayüz Otomatik arayüz duman testi (smoke ui)|06.12.2026 — [arayüz  Otomatik arayüz duman testi (smok…]]
 - **Son sürümler (tahmini):** [[v1.19.2]]
 - **Harita:** [[MAP]]

@@ -8,7 +8,8 @@ const KW = 'function\\*?|class|interface|type|enum|namespace|abstract\\s+class|c
 const NAME = '[\\w$\\u00C0-\\uFFFF]'; // ana süreç ifadesi 'u' bayrağı kullanmaz: \\p{L} yerine aralık
 
 /** Geçerli sembol sorgusu mu (yalnız ad karakterleri, 2–60). */
-export const validSymbolQuery = (q: string): boolean => q.length >= SYM_MIN && q.length <= SYM_MAX && new RegExp(`^${NAME}+$`).test(q);
+const ONLY_NAME_RE = new RegExp(`^${NAME}+$`); // bayraksız (g yok): paylaşılan lastIndex yok
+export const validSymbolQuery = (q: string): boolean => q.length >= SYM_MIN && q.length <= SYM_MAX && ONLY_NAME_RE.test(q);
 
 /** Aranacak ifade: tanım anahtar sözcüğü + (isteğe bağlı değiştiriciler) + adın içinde sorgu. ReDoS'a karşı iç içe nicelik yok. */
 export function symbolRegex(q: string): string | null {
