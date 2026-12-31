@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.39 | 31.12.2026 | patch | 1 improved: Tab menu | [v1.44.39](../../release-notes/v1.44.39.md) |
 | v1.44.38 | 31.12.2026 | patch | 1 improved: .editorconfig support | [v1.44.38](../../release-notes/v1.44.38.md) |
 | v1.44.37 | 31.12.2026 | patch | 1 improved: Release automation | [v1.44.37](../../release-notes/v1.44.37.md) |
 | v1.44.36 | 31.12.2026 | patch | 1 improved: Distribution and roadmap | [v1.44.36](../../release-notes/v1.44.36.md) |
