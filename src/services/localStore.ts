@@ -4,7 +4,12 @@
  * okumada varsayılan döner, yazma sessizce atlanır (yazılamadı = tercih bu oturumda kalır).
  */
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
-const store = (): Store | null => { try { return typeof window !== 'undefined' ? window.localStorage : null; } catch { return null; } };
+const store = (): Store | null => {
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) return window.localStorage;
+    return typeof localStorage !== 'undefined' ? localStorage : null; // pencere dışı ortam (test/çalışan) için genel nesne
+  } catch { return null; }
+};
 
 export function readString(key: string, fallback = ''): string {
   try { const v = store()?.getItem(key); return v == null ? fallback : v; } catch { return fallback; }

@@ -2,6 +2,7 @@
 // Yüzey değişkenleri (zinc-*, nv-*) bu tablodan türetilir ve <html> üzerine satır içi yazılır (SettingsContext.applyAppearance);
 // "auto" seçiliyse hiçbir şey yazılmaz, style.css'teki Nova Dark/Light geçerli olur. Vurgu rengi ayrıdır (ACCENTS) ve tema üzerine biner.
 // Yeni tema = PALETTES'e kayıt + şemada seçenek + i18n (pal_<id>). Ayrıntı: docs/brain/details/settings-tema.md → Renk temaları.
+import { removeKey, writeJson } from './localStore';
 
 export type PaletteMode = 'dark' | 'light';
 
@@ -126,12 +127,12 @@ export function setCustomPalette(p: PaletteSeed | null, slot: string = CUSTOM_PA
   const seed = p ? validatePaletteSeed(p) : null;
   if (p && !seed) return false;
   customCache.set(slot, seed);
-  try { if (seed) localStorage.setItem(slotKey(slot), JSON.stringify(seed)); else localStorage.removeItem(slotKey(slot)); } catch { /* depolama kapalı */ }
+  if (seed) writeJson(slotKey(slot), seed); else removeKey(slotKey(slot));
   const names = { ...readNames() };
   const nm = seed ? cleanSlotName(name) || names[slot] || '' : '';
   if (nm) names[slot] = nm; else delete names[slot];
   namesCache = names;
-  try { localStorage.setItem(NAMES_KEY, JSON.stringify(names)); } catch { /* depolama kapalı */ }
+  writeJson(NAMES_KEY, names);
   customVersion++;
   if (seed && lastMonaco) defineOne(lastMonaco, slot, seed); // açık editörde canlı yenilenir
   customSubs.forEach((f) => f());

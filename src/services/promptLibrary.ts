@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { writeJson } from './localStore';
 
 // Kayıtlı istem şablonları (kullanıcı kitaplığı): sohbet girişinde "/ad" ile çağrılır. Yalnız bu cihazda (localStorage
 // `nova.ai.prompts.v1`) tutulur; hiçbir yere gönderilmez, dışa aktarma kullanıcının kendi dosyasına yapılır. Çalışma klasöründeki
@@ -180,7 +181,7 @@ function read(): SavedPrompt[] {
 export const getPrompts = (): SavedPrompt[] => (cache ??= read());
 export function setPrompts(list: SavedPrompt[]): void {
   cache = list;
-  try { localStorage.setItem(PROMPT_KEY, JSON.stringify(list)); } catch { /* depolama kapalı ya da dolu */ }
+  writeJson(PROMPT_KEY, list);
   subs.forEach((f) => f());
 }
 const subscribe = (cb: () => void) => { subs.add(cb); return () => { subs.delete(cb); }; };

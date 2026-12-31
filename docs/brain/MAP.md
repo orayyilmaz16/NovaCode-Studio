@@ -27,7 +27,7 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
-- [[20261231-193314-proje-g4c-bfe8|31.12.2026 · proje-g4c]]: G4 JSON/liste çağrıları (~45) ve AYARLAR bağlama; G1 sekme durumu; G2; G3 kalan. → [[security-kvkk]]
+- [[20261231-195103-proje-g4d-7a1e|31.12.2026 · proje-g4d]]: G4 okuma tarafı ve ~35 çağrı, AYARLAR bağlama; G1 sekme durumu; G2; G3 kalan. → [[security-kvkk]]
 - [[20261231-181241-proje-g3b-857d|31.12.2026 · proje-g3b]]: G3 kalan kayıtlar (modül modül, mainWindow/workspaceRoot kapanışlarına bağlı). → [[monitoring]]
 - [[20261231-165856-proje-dalga-6d-69b1|31.12.2026 · proje-dalga-6d]]: G1 kalan sekme durumu (openFiles/handleCloseTab) ve olay işleyicileri. → [[ui-design]]
 - [[20261231-153152-proje-dalga-6-hazirlik-3508|31.12.2026 · proje-dalga-6-hazirlik]]: C15 fuse paketli denemesi, I11 ajan penceresi gezintisi. → [[security-kvkk]]

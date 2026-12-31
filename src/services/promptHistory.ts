@@ -1,6 +1,7 @@
 // İstem şablonu sürüm geçmişi (G78): bir şablon güncellenince ESKİ metni kaydeder; en çok 10 sürüm, geri yükleme düzenleme kutusuna konur
 // (kaydetmek kullanıcıya kalır). Yalnız bu cihazda (localStorage); şablon silinince geçmişi de silinir. Ağ yok. Test: prompt-history.test.cjs
 import { MAX_TEXT } from './promptLibrary';
+import { writeJson } from './localStore';
 
 export interface PromptVersion { text: string; at: number }
 export type PromptHistory = Record<string, PromptVersion[]>;
@@ -45,5 +46,5 @@ export function loadHistory(): PromptHistory {
   try { return normalizeHistory(JSON.parse(window.localStorage.getItem(HIST_KEY) || '{}')); } catch { return {}; }
 }
 export function storeHistory(h: PromptHistory): void {
-  try { window.localStorage.setItem(HIST_KEY, JSON.stringify(h)); } catch { /* dolu/yasak depolama */ }
+  writeJson(HIST_KEY, h);
 }
