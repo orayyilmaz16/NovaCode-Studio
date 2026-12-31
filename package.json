@@ -50,6 +50,7 @@
     "beyin": "node scripts/beyin.mjs",
     "beyin:iskele": "node scripts/beyin-iskele.mjs",
     "kasa:arsiv": "node scripts/kasa-arsiv.mjs",
+    "kasa:skor": "node scripts/kasa-skor.mjs",
     "karar:etiket": "node scripts/karar-etiket.mjs",
     "kasa:stil": "node scripts/kasa-stil.mjs",
     "katalog": "node scripts/katalog.mjs",

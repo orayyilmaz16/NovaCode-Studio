@@ -78,6 +78,6 @@ Performans/izlenebilirlik (Ayarlar'da açılış grafiği, uzun görev sayacı),
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[brain-maintenance]]
-- **Kardeş notlar:** [[is-yuku-7-tur]]
+- **Kardeş notlar:** [[is-yuku-7-tur-devam]] · [[is-yuku-7-tur]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

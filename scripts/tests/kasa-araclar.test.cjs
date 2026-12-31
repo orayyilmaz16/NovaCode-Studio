@@ -39,6 +39,18 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
   const ipc = rd('docs/brain/katalog/IPC-REFERANS.md'), set = rd('docs/brain/katalog/AYARLAR.md');
   ok(/`ai:/.test(ipc) && ipc.length > 4000, 'D4: IPC referansı katalogda (kanallar gruplu)');
   ok(/\| Kategori/.test(set) || /\| K/.test(set), 'D5: ayar tablosu katalogda');
+  // G2, T3, S1, kb, D11
+  const S = await imp('scripts/kasa-sema.mjs');
+  ok(S.validateFm({ tags: ['kasa', 'testing', 'uydurma-etiket'] }).length === 0 && S.validateFm({ tags: ['Büyük Harf'] }).length === 1, 'G2: tags kapalı sözlükte ya da aksiyon adı biçiminde olmalı');
+  ok(/\d+ sayfa çifti/.test(rd('docs/brain/katalog/WIKI-ESLERI.md')), 'T3: wiki TR↔EN eş kataloğu üretilir');
+  const Sk = await imp('scripts/kasa-skor.mjs');
+  const a1 = Sk.addRow('', new Date(2026, 11, 31), 90, [['x', 10]]);
+  ok(a1.added && /\| 2026-H53 \| 31\.12\.2026 \| 90 \|/.test(a1.text) && !Sk.addRow(a1.text, new Date(2026, 11, 30), 95, []).added, 'S1: haftada tek satır eklenir');
+  ok(Sk.addRow(a1.text, new Date(2027, 0, 8), 80, []).prev === 90, 'S1: önceki skor okunur (düşüş uyarısı için)');
+  const V = await imp('scripts/vault.mjs');
+  ok(V.health(root).near.length === 0 && V.healthScore(V.health(root)).score >= Sk.TARGET, `S1: kasa skoru hedefte (≥ ${Sk.TARGET})`, JSON.stringify(V.healthScore(V.health(root))));
+  const St = await imp('scripts/kasa-stil.mjs');
+  ok(Array.isArray(St.glossaryCandidates(root)), 'D11: sözlük adayları hesaplanır');
   // D7
   const kv = rd('docs/brain/details/kvkk-veri-envanteri-taslak.md');
   ok(/status: taslak/.test(kv) && /hukuk/i.test(kv) && ['Veri türü', 'Önerilen hukuki sebep', 'Saklama', 'Yurt dışı'].every((h) => kv.includes(h)), 'D7: KVKK envanteri taslak olarak işaretli ve tüm sütunları içerir');

@@ -1330,7 +1330,8 @@ export function verifyDue(root = ROOT, files = listNotes(root), now = new Date()
 }
 
 export function health(root = ROOT, files = listNotes(root), now = new Date()) {
-  const kb = (f) => Math.round(readFileSync(join(root, f)).length / 1024);
+  // Boyut ölçüsü elle yazılan metindir: üretilen `vault:*` blokları (otomatik bağlantılar) sayılmaz; yoksa bağlantı listesi büyüdükçe not "bölünmeli" görünürdü
+  const kb = (f) => Math.round(Buffer.byteLength(readFileSync(join(root, f), "utf8").replace(/<!-- vault:[\w-]+:start -->[\s\S]*?<!-- vault:[\w-]+:end -->/g, "")) / 1024);
   const generated = (f) => /^(CHANGELOG|docs\/brain\/(STATE|LOG|AUDIT|VERSIONS|MAP|PANO|KOD-HARITASI|SURUM-HARITASI))\.md$|^docs\/brain\/katalog\/|^release-notes\/|^durum\.d\/|^changelog\.d\/|^docs\/brain\/decisions\//.test(f);
   const rows = files.filter((f) => !generated(f)).map((f) => ({ f, kb: kb(f) }));
   const split = rows.filter((r) => /^docs\/brain\/(actions|details)\//.test(r.f) && r.kb >= HEALTH.splitKb);

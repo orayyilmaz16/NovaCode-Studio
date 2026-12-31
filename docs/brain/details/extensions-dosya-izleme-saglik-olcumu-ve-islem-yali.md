@@ -18,6 +18,6 @@ status: güncel
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[extensions]]
-- **Kardeş notlar:** [[eklenti-ajan-araclari]] · [[eklenti-api-tasarimi]] · [[eklenti-imza-magaza-tasarimi]] · [[eklenti-imza-uygulama]] · [[extensions-eklenti-sablon-turleri-24-12-2026]]
+- **Kardeş notlar:** [[eklenti-ajan-araclari]] · [[eklenti-api-tasarimi-ikinci-tur]] · [[eklenti-api-tasarimi]] · [[eklenti-imza-magaza-tasarimi]] · [[eklenti-imza-uygulama]] · [[extensions-calisirken-kod-degisimi-algisi-23-12-202]] · [[extensions-eklenti-sablon-turleri-24-12-2026]] · [[extensions-yerel-eklenti-calisma-ortami-23-12-2026-]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

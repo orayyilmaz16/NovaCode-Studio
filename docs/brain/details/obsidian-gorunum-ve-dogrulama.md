@@ -58,7 +58,7 @@ Kod tuvali, kapsam kapısı, rehber notlar, tuval/Bases doğrulaması, gerçek O
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[obsidian]]
-- **Kardeş notlar:** [[obsidian-baglanti-sistemi]] · [[obsidian-bekci]] · [[obsidian-gecmis]] · [[obsidian-guncel-akis-degisiklikten-kasaya-27-12-2]] · [[obsidian-kasa-ve-beyin-iyilestirme-akisi-30-12-20]]
+- **Kardeş notlar:** [[kasa-skor-serisi]] · [[obsidian-baglanti-sistemi]] · [[obsidian-bekci]] · [[obsidian-gecmis]] · [[obsidian-guncel-akis-degisiklikten-kasaya-27-12-2]] · [[obsidian-kasa-ve-beyin-iyilestirme-akisi-30-12-20]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 

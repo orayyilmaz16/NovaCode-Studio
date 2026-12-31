@@ -110,6 +110,7 @@ purpose: Her md dosyası için ad, yol ve amaç
 | `editor-tools-gezinti-izi-menusu-24-12-2026` | `docs/brain/details/editor-tools-gezinti-izi-menusu-24-12-2026.md` | Gezinti izi menüsü (24.12.2026) (ana nottan taşındı, 30.12.2026) |
 | `editor-tools-sekme-gruplari-kaydedilmedi-ve-girinti-g` | `docs/brain/details/editor-tools-sekme-gruplari-kaydedilmedi-ve-girinti-g.md` | Sekme grupları, "Kaydedilmedi" ve girinti geri alma (23.12.2026, üçüncü tur) (ana nottan taşındı, 30.12.2026) |
 | `eklenti-ajan-araclari` | `docs/brain/details/eklenti-ajan-araclari.md` | Eklenti ajan aracı kaydı (G61): agent.tool izni, contributes.tools, işçi API'si, onay/çıktı/profil kuralları, KVKK |
+| `eklenti-api-tasarimi-ikinci-tur` | `docs/brain/details/eklenti-api-tasarimi-ikinci-tur.md` | Eklenti API tasarımı: ikinci tur (24.12.2026) bellek eşikleri, yok-say, şablon, workspace.search |
 | `eklenti-api-tasarimi` | `docs/brain/details/eklenti-api-tasarimi.md` | Kod çalıştıran yerel eklenti API'sinin güvenli tasarımı ve uygulaması (23.12.2026): tehdit modeli, KVKK, izin modeli, yalıtım ortamı (nova-ext: + sandbox iframe + Worker), sınırlar, kapatma anahtarı (varsayılan kapalı); gerçek Electron doğrulaması e2e-live extsandbox |
 | `eklenti-imza-magaza-tasarimi` | `docs/brain/details/eklenti-imza-magaza-tasarimi.md` | Eklenti imzası ve mağaza doğrulaması güvenlik tasarım notu (24.12.2026): tehdit modeli, imza biçimi, anahtar yönetimi, kurucu kararları; adım 1-3 uygulandı, mağaza (adım 4) ertelendi |
 | `eklenti-imza-uygulama` | `docs/brain/details/eklenti-imza-uygulama.md` | Eklenti imzası uygulaması (24.12.2026): doğrulama çekirdeği, yerel TOFU, yerel değişiklik tespiti, nova-ext aracı, KVKK ve test kapsamı |
@@ -117,8 +118,10 @@ purpose: Her md dosyası için ad, yol ve amaç
 | `env-maske` | `docs/brain/details/env-maske.md` | .env dosyalarında değerleri editörde maskeleme (7. iş yükü G73): kapsam, güvenlik sınırı, açık işler |
 | `explorer-gecmis` | `docs/brain/details/explorer-gecmis.md` | Gezgin geçmiş bölümleri (17.11–22.12.2026): denetim düzeltmeleri, Akıllı Gezgin, dosya işlemleri kancaları, Kopyala/Kes/Yapıştır, Geri al |
 | `explorer-ozellikler` | `docs/brain/details/explorer-ozellikler.md` | Gezgin özellik listesi ve davranış ayrıntıları |
+| `extensions-calisirken-kod-degisimi-algisi-23-12-202` | `docs/brain/details/extensions-calisirken-kod-degisimi-algisi-23-12-202.md` | Çalışırken kod değişimi algısı (23.12.2026) (ana nottan taşındı, 30.12.2026) |
 | `extensions-dosya-izleme-saglik-olcumu-ve-islem-yali` | `docs/brain/details/extensions-dosya-izleme-saglik-olcumu-ve-islem-yali.md` | Dosya izleme, sağlık ölçümü ve işlem yalıtımı (23.12.2026, ikinci tur) (ana nottan taşındı, 30.12.2026) |
 | `extensions-eklenti-sablon-turleri-24-12-2026` | `docs/brain/details/extensions-eklenti-sablon-turleri-24-12-2026.md` | Eklenti şablon türleri (24.12.2026) (ana nottan taşındı, 30.12.2026) |
+| `extensions-yerel-eklenti-calisma-ortami-23-12-2026-` | `docs/brain/details/extensions-yerel-eklenti-calisma-ortami-23-12-2026-.md` | Yerel eklenti çalışma ortamı (23.12.2026, varsayılan KAPALI) (ana nottan taşındı, 30.12.2026) |
 | `git-cakisma-cozucu` | `docs/brain/details/git-cakisma-cozucu.md` | Çakışma çözücü, fark editörü kenar çubuğu satır seçimi, büyük blok sayfalama, yürütme biti ve ortak onay penceresi (GIT-2 turu, 24.12.2026) |
 | `git-calisma-agaci-pr-rebase` | `docs/brain/details/git-calisma-agaci-pr-rebase.md` | Git çalışma ağaçları (worktree), salt okunur pull request paneli ve etkileşimli rebase ayrıntıları (git-github notundan taşındı) |
 | `git-commit-akisi` | `docs/brain/details/git-commit-akisi.md` | Blok sahneleme, akıllı commit, yapay zekâ commit mesajı ve ana düğme ayrıntıları |
@@ -128,8 +131,10 @@ purpose: Her md dosyası için ad, yol ve amaç
 | `git-yerel-sahneleme-gecmis` | `docs/brain/details/git-yerel-sahneleme-gecmis.md` | Dal karşılaştırma, commit türü, yerel Git oturumsuz, satır sahneleme, geçmiş süzgeci/stash/bisect ayrıntıları (git-github notundan taşındı) |
 | `gorev-gecmisi` | `docs/brain/details/gorev-gecmisi.md` | Görev çalıştırıcı geçmişi: son çalıştırılan görevler, tek tıkla yeniden çalıştır (7. iş yükü G74) |
 | `is-yuku-6-tur` | `docs/brain/details/is-yuku-6-tur.md` | 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, efor, risk ve KVKK etkisiyle; bakım/performans işleri sonda ayrı |
+| `is-yuku-7-tur-devam` | `docs/brain/details/is-yuku-7-tur-devam.md` | 7. toplu iş yükünün ikinci yarısı: editörde yapay zekâ ve tüm IDE için ek özellik adayları |
 | `is-yuku-7-tur-sohbet-git-olcum` | `docs/brain/details/is-yuku-7-tur-sohbet-git-olcum.md` | 7. iş yükü listesi: 6. (sohbet), 8. (Git/işbirliği) ve 12. (ölçüm/kalite) bölümler (is-yuku-7-tur notundan taşındı) |
 | `is-yuku-7-tur` | `docs/brain/details/is-yuku-7-tur.md` | 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı özellik adayları + tüm IDE için ek özellikler; öncelik, efor, risk ve KVKK etkisiyle |
+| `kasa-skor-serisi` | `docs/brain/details/kasa-skor-serisi.md` | Kasa sağlık skorunun haftalık zaman serisi (hedef ≥ 95); npm run kasa:skor -- --kaydet ekler |
 | `kod-imzalama-arastirma` | `docs/brain/details/kod-imzalama-arastirma.md` | Windows kod imzalama: bugünkü durum, ücretsiz açık kaynak imza programı (SignPath Foundation) uygunluğu, kurucunun yapacakları, riskler (29.12.2026 araştırma) |
 | `kod-inceleme` | `docs/brain/details/kod-inceleme.md` | Yapay zekâ kod inceleme modu (Git paneli, 7. iş yükü G37): veri akışı, uydurma yorum süzgeci, sınırlar |
 | `kvkk-veri-envanteri-taslak` | `docs/brain/details/kvkk-veri-envanteri-taslak.md` | KVKK veri envanteri TASLAĞI: veri → modül → amaç → önerilen hukuki sebep → saklama → yurt dışı; hukuk onayı bekleyen sorular |
@@ -211,6 +216,7 @@ purpose: Her md dosyası için ad, yol ve amaç
 | `MD-HARITASI` | `docs/brain/katalog/MD-HARITASI.md` | Her md dosyası için ad, yol ve amaç |
 | `ORTAM` | `docs/brain/katalog/ORTAM.md` | Koddaki process.env adları ve iş akışı değişkenleri (değer yok) |
 | `TESTLER` | `docs/brain/katalog/TESTLER.md` | Test dosyaları: amaç, koruduğu aksiyon |
+| `WIKI-ESLERI` | `docs/brain/katalog/WIKI-ESLERI.md` | Wiki sayfa çiftleri: var mı, boyut ve başlık sayısı farkı |
 | `WORKFLOWS` | `docs/brain/katalog/WORKFLOWS.md` | GitHub Actions iş akışları: tetikleyici, zamanlama, zaman aşımı, gizli anahtar adları |
 | `KOD-HARITASI` | `docs/brain/KOD-HARITASI.md` | Kod → aksiyon haritası |
 | `LOG` | `docs/brain/LOG.md` | Değişiklik günlüğü (otomatik) |

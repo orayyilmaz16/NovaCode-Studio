@@ -26,8 +26,12 @@ export const REQUIRED = { aksiyon: ["action", "purpose"], ayrinti: ["parent", "p
 const validDate = (s) => { const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(s); if (!m) return false; const d = new Date(Date.UTC(+m[3], +m[2] - 1, +m[1])); return d.getUTCDate() === +m[1] && d.getUTCMonth() === +m[2] - 1; };
 
 /** Saf: ön yazı nesnesi → hata listesi (dizge). */
+/** G2: `tags` için kapalı sözlük: mevcut etiketler + konu etiketleri (karar-etiket.mjs ile aynı kavramlar). Yeni etiket eklemek = bu listeye yazmak (bilinçli karar). */
+export const TAG_VOCAB = ["harita", "rehber", "mimari", "sozluk", "nerede", "onboarding", "kasa", "yol-haritasi", "güvenlik", "kvkk", "performans", "ci", "arayüz", "ai", "git", "eklenti", "sürüm", "test", "genel"];
 export function validateFm(fm) {
   const errs = [];
+  const tags = Array.isArray(fm.tags) ? fm.tags : fm.tags ? String(fm.tags).split(",").map((x) => x.trim()) : [];
+  for (const tg of tags) if (tg && !TAG_VOCAB.includes(tg) && !/^[a-z0-9-]+$/.test(tg)) errs.push(`tags: "${tg}" sözlükte yok ve aksiyon adı biçiminde değil (TAG_VOCAB)`);
   for (const [k, rule] of Object.entries(SCHEMA)) {
     if (!(k in fm)) continue;
     const v = String(fm[k]);

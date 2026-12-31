@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: npm betikleri ve scripts/ dosyalarının amacı ve sahibi aksiyon
-kaynak-ozeti: c3705826ff3a
+kaynak-ozeti: 82257a9a84ae
 ---
 # Betikler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `c3705826ff3a`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `82257a9a84ae`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-## npm betikleri (74)
+## npm betikleri (78)
 | Komut | Çalıştırır |
 |---|---|
 | `npm run a11y:audit` | `node scripts/a11y-audit.cjs` |
@@ -18,6 +18,7 @@ kaynak-ozeti: c3705826ff3a
 | `npm run audit:check` | `node scripts/audit-scan.mjs --check` |
 | `npm run beta:release` | `node scripts/beta-release.mjs` |
 | `npm run beyin` | `node scripts/beyin.mjs` |
+| `npm run beyin:iskele` | `node scripts/beyin-iskele.mjs` |
 | `npm run boot:check` | `node scripts/boot-check.cjs` |
 | `npm run brain` | `node scripts/brain.mjs` |
 | `npm run brain:check` | `node scripts/brain.mjs --check` |
@@ -43,9 +44,12 @@ kaynak-ozeti: c3705826ff3a
 | `npm run icons:gen` | `node scripts/gen-file-icons.mjs` |
 | `npm run ipc:girdi` | `node scripts/ipc-input-report.mjs` |
 | `npm run karar` | `node scripts/karar.mjs` |
+| `npm run karar:etiket` | `node scripts/karar-etiket.mjs` |
+| `npm run kasa:arsiv` | `node scripts/kasa-arsiv.mjs` |
 | `npm run kasa:bekci` | `node scripts/kasa-bekci.mjs` |
 | `npm run kasa:sema` | `node scripts/kasa-sema.mjs` |
 | `npm run kasa:sema-ekle` | `node scripts/kasa-sema-ekle.mjs` |
+| `npm run kasa:skor` | `node scripts/kasa-skor.mjs` |
 | `npm run kasa:stil` | `node scripts/kasa-stil.mjs` |
 | `npm run katalog` | `node scripts/katalog.mjs` |
 | `npm run katalog:check` | `node scripts/katalog.mjs --check` |
@@ -85,7 +89,7 @@ kaynak-ozeti: c3705826ff3a
 | `npm run version:check` | `node scripts/check-version.mjs` |
 | `npm run watch:owner` | `node scripts/watch-owner-check.mjs` |
 
-## scripts/ dosyaları (94)
+## scripts/ dosyaları (97)
 | Dosya | Amaç (ilk yorum satırı) | Sahibi aksiyon (`watches`) |
 |---|---|---|
 | `scripts/a11y-audit.cjs` | Erişilebilirlik denetimi: GERÇEK Electron'u (derlenmiş dist/, ayrı profil, geçici klasör) 8 dilde açar, ana ekranları gezer ve | [[actions/qa-automation|qa-automation]] |
@@ -98,6 +102,7 @@ kaynak-ozeti: c3705826ff3a
 | `scripts/autopilot-lib.mjs` | Otopilot yardımcıları (sprint takvimi, kalite kapıları, issue planı, proje durumu). | [[actions/qa-agile|qa-agile]] |
 | `scripts/backfill-overlay.mjs` | Backfill helper: puts the current mac/linux electron-builder config onto an old tag's package.json | — |
 | `scripts/beta-release.mjs` | Beta (ön sürüm) yayınını baştan sona otomatik yapar: taze `beta/otomatik-<zaman>` dalı (origin/main'den, birleştirme çakışması yok) | [[actions/versioning|versioning]] |
+| `scripts/beyin-iskele.mjs` | Yeni bir projeye `docs/brain` iskeleti kurar (KASA-YOL-HARITASI E8; kurucu onayı 31.12.2026). | [[actions/obsidian|obsidian]] |
 | `scripts/beyin.mjs` | Bir iş alanı için okunacak her şeyi sırayla basar (KASA-YOL-HARITASI P4): aksiyon amacı, önce oku/bitince yaz, izlenen kod, koruyan testler, | [[actions/obsidian|obsidian]] |
 | `scripts/boot-check.cjs` | Paketli uygulama açılış denetimi: gerçek ana süreci (sahte electron yok) ayrı, geçici bir profille gizli pencerede açar ve | — |
 | `scripts/boot-profile.cjs` | Açılış CPU profili (renderer): gerçek ana süreç + derlenmiş arayüz, YALITILMIŞ geçici profil, 127.0.0.1 statik sunucu. Sayfa yüklenirken V8  | [[actions/performance|performance]] |
@@ -129,11 +134,13 @@ kaynak-ozeti: c3705826ff3a
 | `scripts/health-monitor.mjs` | Sağlık ve güvenlik izleyici: bağımlılık açıkları, statik denetim, paket boyutu/derleme süresi eğilimi, dış servis sağlığı. | — |
 | `scripts/heap-detached.cjs` | V8 yığın görüntüsü çözümleyici (sızıntı kök nedeni): iki görüntüde (ısınma, son) belgeden AYRILMIŞ (detached) DOM düğümlerini ada göre sayar | [[actions/performance|performance]] |
 | `scripts/ipc-input-report.mjs` | IPC girdi doğrulama raporu (yalnız RAPOR, hiçbir dosyayı değiştirmez, çıkış kodu hep 0). | — |
-| `scripts/karar-etiket.mjs` | Karar başlıklarına konu etiketi ekler (KASA-YOL-HARITASI P7): "## 31.12.2026 — [kasa] Başlık". Varsayılan DENEME (yazmaz); --apply yazar. | — |
+| `scripts/karar-etiket.mjs` | Karar başlıklarına konu etiketi ekler (KASA-YOL-HARITASI P7): "## 31.12.2026 — [kasa] Başlık". Varsayılan DENEME (yazmaz); --apply yazar. | [[actions/obsidian|obsidian]] |
 | `scripts/karar.mjs` | Karar günlüğünde ara (DECISIONS.md + decisions/ arşivi) ve bir dosya yolunu etkileyen kararları/aksiyonları göster. Yalnız okur, ağa gitmez. | [[actions/obsidian|obsidian]] |
+| `scripts/kasa-arsiv.mjs` | Yıllık arşiv kuralı (KASA-YOL-HARITASI S2; kurucu onayı 31.12.2026): 12 aydan eski aylık karar arşivleri `docs/brain/arsiv/` altına taşınır. | [[actions/obsidian|obsidian]] |
 | `scripts/kasa-bekci.mjs` | Kasa bekçisi (haftalık, otonom): bayat belge, kod kayması, wiki kayması, boyut bütçesi (+ bölme taslağı), karar yaşlanması, | — |
 | `scripts/kasa-sema-ekle.mjs` | Toplu ön yazı ekleme (F3). VARSAYILAN DENEME: hangi notlara dokunulacağını listeler, dosya yazmaz. | [[actions/obsidian|obsidian]] |
 | `scripts/kasa-sema.mjs` | Kasa ön yazı şeması (KASA-YOL-HARITASI F1, F2, F3). Saf doğrulama + toplu ekleme aracı (varsayılan DENEME: dosya yazmaz). | [[actions/obsidian|obsidian]] |
+| `scripts/kasa-skor.mjs` | Kasa sağlık skoru zaman serisi (KASA-YOL-HARITASI S1): skoru hesaplar; --kaydet haftada bir satır ekler (aynı ISO haftaya ikinci satır yazıl | — |
 | `scripts/kasa-split.mjs` | Kasa bekçisinin bölme taslağını UYGULAR (dosya yazar): aksiyon notundaki büyük `##` bölümlerini docs/brain/details/ altına taşır, ana nota k | [[actions/obsidian|obsidian]] |
 | `scripts/kasa-stil.mjs` | Kasa yazım ve tutarlılık denetimleri (KASA-YOL-HARITASI P3, P8, P11): salt okunur, bilgi/çıta amaçlı; dosya yazmaz, ağa çıkmaz. | [[actions/obsidian|obsidian]] |
 | `scripts/katalog.mjs` | Üretilen katalog belgeleri (KASA-YOL-HARITASI Dalga 6): docs/brain/katalog/*.md. KODDAN üretilir, elle yazılmaz; değer/anahtar/e-posta içerm | [[actions/obsidian|obsidian]] |

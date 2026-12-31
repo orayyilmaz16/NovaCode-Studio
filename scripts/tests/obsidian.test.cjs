@@ -85,7 +85,9 @@ try {
 
 // 4) üreticiler yol nitelikli bağlantı yazar
 const st = fs.readFileSync(path.join(root, 'docs', 'brain', 'STATE.md'), 'utf8');
-ok(st.includes('[[brain/AUDIT|AUDIT]]') && st.includes('[[brain/actions/audit|audit]]'), 'STATE.md: çakışan adlar yol nitelikli yazılır');
+// G3 (31.12.2026): md haritası düz metin; STATE hub olmaktan çıktı, tam tablo katalog/MD-HARITASI.md'de ve bağlantısız
+const mdmap = fs.readFileSync(path.join(root, 'docs', 'brain', 'katalog', 'MD-HARITASI.md'), 'utf8');
+ok(!st.includes('[[brain/AUDIT|AUDIT]]') && st.includes('[[MD-HARITASI]]') && /\| `AUDIT` \|/.test(mdmap) && !/\| \[\[/.test(mdmap), 'STATE.md: md haritası katalog belgesinde, bağlantısız (hub değil)');
 ok(!/\[\[(audit|AUDIT)\]\]/.test(fs.readFileSync(path.join(root, 'docs', 'brain', 'BRAIN.md'), 'utf8')), 'BRAIN.md: belirsiz [[audit]] yok');
 const ds = fs.readFileSync(path.join(root, 'scripts', 'doc-sync.mjs'), 'utf8');
 ok(ds.includes('[[actions/${x}|${x}]]'), 'doc-sync: LOG alan bağlantıları yol nitelikli');

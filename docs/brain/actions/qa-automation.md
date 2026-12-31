@@ -87,7 +87,7 @@ Ayrıntı: [[details/qa-automation-e2e-e2e-only-viewers-24-12-2026|e2e `E2E_ONLY
 - **İzlediği kod:** `scripts/e2e-live.cjs`, `scripts/a11y-audit.cjs`, `scripts/lib/a11y-rules.cjs`, `scripts/triage.mjs`, `electron/app/crashlog.cjs`, `scripts/smoke-ui.cjs`, `src/components/ResizeHandle.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[autopilot]] (test ×1) · [[monitoring]] (test ×1) · [[ui-design]] (kod ×1)
 - **Açık işler:** [[20261227-082701-is-yuku-7-dilim-89-f82b|27.12.2026 · is-yuku-7-dilim-89]]: ajan penceresinin (ayrı BrowserWindow) arayüzü elle/DOM ile gezilmedi; model komutu bozar…
-- **Son devir notları:** [[20261230-100221-a11y-durumlar-c81f|30.12.2026 · a11y-durumlar]] · [[20261230-092611-a11y-denetim-bb58|30.12.2026 · a11y-denetim]]
+- **Son devir notları:** [[20261230-100221-a11y-durumlar-c81f|30.12.2026 · a11y-durumlar]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — Otomatik arayüz duman testi (smoke ui)|06.12.2026 — Otomatik arayüz duman testi (smoke:ui)]]
 - **Son sürümler (tahmini):** [[v1.19.2]]
 - **Harita:** [[MAP]]
@@ -113,7 +113,7 @@ Ayrıntı: [[details/qa-automation-erisilebilirlik-denetimi-axe-core-30-12-|Eri�
 - **İzlediği kod:** `scripts/e2e-live.cjs`, `scripts/a11y-audit.cjs`, `scripts/lib/a11y-rules.cjs`, `scripts/triage.mjs`, `electron/app/crashlog.cjs`, `scripts/smoke-ui.cjs`, `src/components/ResizeHandle.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[autopilot]] (test ×1) · [[monitoring]] (test ×1) · [[ui-design]] (kod ×1)
 - **Açık işler:** [[20261227-082701-is-yuku-7-dilim-89-f82b|27.12.2026 · is-yuku-7-dilim-89]]: ajan penceresinin (ayrı BrowserWindow) arayüzü elle/DOM ile gezilmedi; model komutu bozar…
-- **Son devir notları:** [[20261230-100221-a11y-durumlar-c81f|30.12.2026 · a11y-durumlar]] · [[20261230-092611-a11y-denetim-bb58|30.12.2026 · a11y-denetim]]
+- **Son devir notları:** [[20261230-100221-a11y-durumlar-c81f|30.12.2026 · a11y-durumlar]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — arayüz Otomatik arayüz duman testi (smoke ui)|06.12.2026 — [arayüz  Otomatik arayüz duman testi (smok…]]
 - **Son sürümler (tahmini):** [[v1.19.2]]
 - **Harita:** [[MAP]]

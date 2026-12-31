@@ -117,25 +117,25 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - `Q-CONSOLE` `src/mockFiles.ts` (16.12.2026): örnek dosya içeriği (metin), uygulama kodu değil
 
 ## Kasa sağlığı (Obsidian notları)
-- **Kasa sağlık skoru: 90/100** (ceza: yaklaşan boyut −10)
+- **Kasa sağlık skoru: 100/100** (ceza yok)
 - Kabul listesi inceleyeni: kurucu 16
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
-- Yaklaşan (≥ 16 KB): [[actions/ai-assistant|ai-assistant]] 17 KB, [[actions/extensions|extensions]] 16 KB, [[actions/performance|performance]] 16 KB, [[actions/ui-design|ui-design]] 16 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 19 KB
+- Yaklaşan (≥ 16 KB): yok
 - Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 0 not): yok
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): yok · gerekçeli ayrık: 6
-- Kasa ölçümü: 47 aksiyon, 132 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 378 test dosyası
+- Kasa ölçümü: 47 aksiyon, 138 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 379 test dosyası
 - Doğrulama tarihi (>180 gün, `verified` ya da eski işaretle; "içerik hâlâ doğru mu?"): yok
-- Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.7 KB, tipik işe başlangıç ≈ 6400 jeton; en büyükler: ai-assistant 16.7 KB (+ayrıntı 138 KB), ui-design 16.1 KB (+ayrıntı 42 KB), performance 16.1 KB (+ayrıntı 49 KB)
+- Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.7 KB, tipik işe başlangıç ≈ 6400 jeton; en büyükler: ai-assistant 16.8 KB (+ayrıntı 139 KB), ui-design 16.1 KB (+ayrıntı 42 KB), performance 16.1 KB (+ayrıntı 49 KB)
 - Tutarsız sayı (canlı belgelerde "N aksiyon/tuval/iş akışı" ≠ gerçek): yok
 - Yazım denetimi (el yazısı notlar): ISO tarih 0, e-posta 0, anahtar kalıbı 0
-- Ön yazı şeması: 200 not, 3 notta `status`, 0 hata
-- Grafik bütçesi: 457/600 not; en çok bağlı 10 notun kenar payı %38 (uyarı eşiği %45); en büyük merkezler: MAP.md (431), STATE.md (256), SURUM-HARITASI.md (187), VERSIONS.md (149)
+- Ön yazı şeması: 210 not, 186 notta `status`, 0 hata
+- Grafik bütçesi: 467/600 not; en çok bağlı 10 notun kenar payı %35 (uyarı eşiği %45); en büyük merkezler: MAP.md (451), SURUM-HARITASI.md (187), VERSIONS.md (149), actions/security-kvkk.md (96)
 - Bağlantı üçgeni (aksiyon → ayrıntı → test → karar; bilgi): kararda anılmayan 5/47 (collab-invite, http-client, preview, sync-deploy, wiki), ayrıntısı olmayan 24/47, testsiz 0/47
 - Dizin hijyeni (hiçbir notun bağlamadığı tuval/Base/ek: yok; yalnız .gitkeep taşıyan klasör: `docs/brain/ekler`)
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/378
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/379
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 

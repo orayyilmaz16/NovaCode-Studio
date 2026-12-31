@@ -47,6 +47,16 @@ export function numberDrift(root = ROOT) {
   }
   return out;
 }
+/** D11: sözlük adayları: el yazısı notlarda en az 6 notta geçen, `SOZLUK`'ta olmayan `kod biçimli` tek sözcükler (yol, komut, nokta içerenler hariç). Bilgi amaçlı, sezgisel. */
+export function glossaryCandidates(root = ROOT, minNotes = 6, max = 8) {
+  const sozluk = rd(root, "docs/brain/SOZLUK.md").toLowerCase();
+  const seen = new Map();
+  for (const f of handWritten(root)) {
+    const text = rd(root, f).replace(/^---\n[\s\S]*?\n---\n/, "").replace(/```[\s\S]*?```/g, "");
+    for (const t of new Set([...text.matchAll(/`([A-Za-zÇĞİÖŞÜçğıöşü][\wÇĞİÖŞÜçğıöşü-]{4,24})`/g)].map((m) => m[1].toLowerCase()))) seen.set(t, (seen.get(t) || 0) + 1);
+  }
+  return [...seen].filter(([t, n]) => n >= minNotes && !sozluk.includes(t) && !/^(true|false|null|undefined|string|number|boolean|type|status|parent|purpose|reads|writes|watches|enforcedby|tags)$/.test(t)).sort((a, b) => b[1] - a[1]).slice(0, max).map(([t, n]) => ({ term: t, notes: n }));
+}
 /** P3: bir işe başlarken okunacak notların boyutu: BRAIN + MAP özeti yok, yalnız ilgili aksiyon + ayrıntıları. KB ve yaklaşık jeton (1 KB ≈ 256 jeton, Türkçe). */
 export function contextBudget(root = ROOT) {
   const kb = (f) => Buffer.byteLength(rd(root, f)) / 1024;
@@ -64,5 +74,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   console.log(`P11: ISO tarih ${s.iso.length}, e-posta ${s.mail.length}, anahtar ${s.secret.length}`);
   for (const x of s.iso) console.log(`  ${x.f}: ${x.v}`);
   console.log(`P8: tutarsız sayı ${n.length}`); for (const x of n) console.log(`  ${x.f}: "${x.says}" (gerçek ${x.actual})`);
+  const gc = glossaryCandidates();
+  console.log(`D11: sözlük adayı ${gc.length}${gc.length ? " (" + gc.map((x) => `${x.term} ${x.notes}`).join(", ") + ")" : ""}`);
   console.log(`P3: sabit okuma ${c.baseKb} KB, ortanca aksiyon ${c.medianKb} KB (≈ ${c.medianTokens} jeton); en büyük: ${c.biggest.join(", ")}`);
 }

@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Her aksiyon için amaç ve izlenen kod, test, ayrıntı sayıları
-kaynak-ozeti: e92fd25b2f18
+kaynak-ozeti: 018caad948da
 ---
 # Aksiyon kimlik kartları
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `e92fd25b2f18`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `018caad948da`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 47 aksiyon. İzlenen kod yolu (`watches`) ve koruyan test (`enforcedBy`) sayıları; ayrıntı sayısı `parent` ile. Ajan önce bu tabloya bakıp tek notu açar.
 
@@ -16,7 +16,7 @@ kaynak-ozeti: e92fd25b2f18
 | [[actions/analytics|analytics]] | Anonim, rızaya bağlı kullanım sayacı: ne sayılır, ne gönderilir, nerede toplanır, KVKK ve geri alma | 3 | 1 | 0 |
 | [[actions/audit|audit]] | Sürekli denetim: güvenlik açıkları, performans kayıpları, hatalar, arayüz ve özellik eksikleri | 2 | 7 | 0 |
 | [[actions/autopilot|autopilot]] | Sprint, proje ve kalite otomasyonu: zamanlanmış tarama, issue açma ve kapatma, proje durumu, sprint devri, mekanik düzel | 2 | 6 | 0 |
-| [[actions/brain-maintenance|brain-maintenance]] | Proje beynini (docs/brain) güncel ve tutarlı tutmak | 3 | 2 | 2 |
+| [[actions/brain-maintenance|brain-maintenance]] | Proje beynini (docs/brain) güncel ve tutarlı tutmak | 3 | 2 | 3 |
 | [[actions/ci-cd|ci-cd]] | GitHub Actions, audit, bundle bütçesi ve yayın hattı (sıradaki işler: details/ci-cd-yol-haritasi) | 16 | 15 | 13 |
 | [[actions/collab-invite|collab-invite]] | Ortak çalışma daveti: oda kimliği + sunucu adresi tek satırda paylaşılır, belirteç davete girmez | 11 | 4 | 0 |
 | [[actions/data-viewers|data-viewers]] | CSV/TSV ızgara, JSON ağaç ve görsel görüntüleyici (salt okunur); metin dosyasında araç çubuğundan geçiş, ikili görselde  | 26 | 10 | 2 |
@@ -25,7 +25,7 @@ kaynak-ozeti: e92fd25b2f18
 | [[actions/doc-sync|doc-sync]] | Her istem ve değişiklikte proje beyninin otomatik güncel tutulması (hatırlatma, denetim, değişiklik günlüğü) | 5 | 4 | 0 |
 | [[actions/editor-tools|editor-tools]] | Editör yardımcıları: yer imleri (Ctrl+Alt+K/L/J), satır sonu (LF/CRLF), sekme bağlam menüsü, girinti menüsü, satır/metin | 36 | 11 | 7 |
 | [[actions/explorer|explorer]] | Gezgin (dosya ağacı): görünüm seçenekleri, filtre, sürükle-bırak taşıma, bağlam menüsü, simge stilleri, güvenlik kuralla | 23 | 12 | 2 |
-| [[actions/extensions|extensions]] | Eklenti mağazası (Open VSX): arama, yükleme, güncelleme, kaldırma; tema katkısı | 17 | 8 | 6 |
+| [[actions/extensions|extensions]] | Eklenti mağazası (Open VSX): arama, yükleme, güncelleme, kaldırma; tema katkısı | 17 | 8 | 9 |
 | [[actions/git-github|git-github]] | Git paneli, GitHub hesabı bağlama, PR, eşzamanlama ve canlı takip | 57 | 29 | 8 |
 | [[actions/http-client|http-client]] | .http / .rest istemcisi (editörde "İsteği gönder"), Markdown içinde Mermaid diyagramı | 4 | 1 | 0 |
 | [[actions/i18n|i18n]] | Arayüze metin eklemek (8 dil zorunlu) | 6 | 3 | 0 |
@@ -35,7 +35,7 @@ kaynak-ozeti: e92fd25b2f18
 | [[actions/monitoring|monitoring]] | Sürekli sağlık, güvenlik ve performans izleme: açık, eğilim ve servis sağlığı otomatik ölçülür, loglanır, tek issue ile  | 0 | 1 | 0 |
 | [[actions/motion|motion]] | Geçiş, animasyon, hover, after ve gecikme efektleri; tek hareket dili | 1 | 1 | 1 |
 | [[actions/notebook|notebook]] | Jupyter defteri (.ipynb) görünümü ve Jupyter gerektirmeyen yerel Python çekirdeği | 3 | 2 | 0 |
-| [[actions/obsidian|obsidian]] | Projeyi Obsidian kasası olarak açmak: kurulum adımları, hazır ayarlar, bağlantı kuralları, denetim ve güvenlik sınırları | 29 | 27 | 6 |
+| [[actions/obsidian|obsidian]] | Projeyi Obsidian kasası olarak açmak: kurulum adımları, hazır ayarlar, bağlantı kuralları, denetim ve güvenlik sınırları | 32 | 28 | 7 |
 | [[actions/performance|performance]] | Performans ölçümü ve sertleştirme: açılış/kapanış süresi, dosya işleme bütçesi, IPC gönderen koruması, Electron fuses, e | 21 | 11 | 11 |
 | [[actions/preview|preview]] | HTML/SVG/Markdown önizleme, yerel sunucu önizleme, Çalıştır (F5) ve çalıştırma ayarları | 14 | 7 | 0 |
 | [[actions/qa-agile|qa-agile]] | QA ve çevik süreç: iş akışı, Hazır/Bitti tanımları, test seviyeleri, sprint takvimi, GitHub Project ve etiketler | 3 | 2 | 0 |
