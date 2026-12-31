@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.25 | 31.12.2026 | patch | 1 improved: Code quality tools | [v1.44.25](../../release-notes/v1.44.25.md) |
 | v1.44.24 | 31.12.2026 | patch | 1 fix: Agent command risk shown correctly | [v1.44.24](../../release-notes/v1.44.24.md) |
 | v1.44.23 | 31.12.2026 | patch | 1 improved: Narrower image sources | [v1.44.23](../../release-notes/v1.44.23.md) |
 | v1.44.22 | 31.12.2026 | patch | 1 new: Project brain browser | [v1.44.22](../../release-notes/v1.44.22.md) |

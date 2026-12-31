@@ -24,7 +24,6 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 ## Parçalar (otomatik)
 
 - [[20261231-151230-app-ayar-kancasi-1f50|improve · Kabuk düzeni]] → [[explorer]] · [[settings]]
-- [[20261231-145524-lint-ve-kapsam-f175|improve · Kod kalitesi araçları]] → [[devcontainer]] · [[terminal]] · [[testing]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
