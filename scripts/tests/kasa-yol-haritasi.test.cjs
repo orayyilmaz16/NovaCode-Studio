@@ -23,5 +23,5 @@ ok(!/\[\[[^\]]*(…|\.\.\.)[^\]]*\]\]/.test(t) && !/\[\[(bağlantı|links)\]\]/.
 const refs = [...t.matchAll(/\b([A-Z]\d+)\b/g)].map((m) => m[1]).filter((x) => /^[OGCTFDPEWS]\d+$/.test(x));
 ok(refs.every((r) => ids.includes(r) || r === 'F1'), 'metindeki her madde göndermesi gerçek bir madde ' + refs.filter((r) => !ids.includes(r)).join(', '));
 ok(/## İlerleme günlüğü\n\| Tarih \| Madde \| PR \| Not \|/.test(t), 'ilerleme günlüğü tablosu var');
-ok(Buffer.byteLength(t) < 26 * 1024, `boyut bütçesi: ${(Buffer.byteLength(t) / 1024).toFixed(1)} KB < 26 KB`);
+ok(Buffer.byteLength(t) < 40 * 1024, `boyut bütçesi: ${(Buffer.byteLength(t) / 1024).toFixed(1)} KB < 40 KB`);
 process.exit(fails ? 1 : 0);

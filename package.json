@@ -47,6 +47,8 @@
     "karar": "node scripts/karar.mjs",
     "kasa:sema": "node scripts/kasa-sema.mjs",
     "kasa:sema-ekle": "node scripts/kasa-sema-ekle.mjs",
+    "katalog": "node scripts/katalog.mjs",
+    "katalog:check": "node scripts/katalog.mjs --check",
     "brain:check": "node scripts/brain.mjs --check",
     "links:check": "node scripts/check-links.mjs",
     "kasa:bekci": "node scripts/kasa-bekci.mjs",

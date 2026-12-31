@@ -71,7 +71,7 @@ export function weekFromGit(nameStatus, decisionsDiff) {
   const added = [], changed = new Set();
   for (const l of String(nameStatus).split(/\r?\n/)) {
     const m = /^([AMR]\d*)\t(?:.*\t)?(.+\.md)$/.exec(l.trim());
-    if (!m || /^(release-notes|durum\.d|changelog\.d|docs\/brain\/(LOG|STATE|KOD-HARITASI|MAP|PANO|AUDIT))/.test(m[2])) continue;
+    if (!m || /^(release-notes|durum\.d|changelog\.d|docs\/brain\/(LOG|STATE|KOD-HARITASI|MAP|PANO|AUDIT|katalog))/.test(m[2])) continue;
     if (m[1][0] === "A") added.push(m[2]); else changed.add(m[2]);
   }
   const decisions = String(decisionsDiff).split(/\r?\n/).filter((l) => /^\+## \d\d\.\d\d\.\d{4}/.test(l)).map((l) => l.slice(4).trim());

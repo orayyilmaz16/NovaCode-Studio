@@ -259,7 +259,7 @@ ${[
   VIEW("Boyut bütçesi (14 KB üstü aksiyon ve ayrıntı)", '(file.inFolder("docs/brain/actions") || file.inFolder("docs/brain/details")) && file.size > 14000', ["file.name", "parent", "file.size", "file.mtime"], "file.size", "DESC"),
 ].join("")}`;
 /** Obsidian Özellikler (Properties) türleri: ön yazı alanları panelde doğru türle (liste/metin/etiket) görünür. Kasadaki her ön yazı anahtarı burada tanımlı olmalı (vault.test.cjs denetler). */
-export const PROPERTY_TYPES = { action: "text", purpose: "text", "komsu-gerekce": "text", status: "text", risk: "text", kvkk: "text", area: "text", verified: "text", type: "text", parent: "text", month: "text", reads: "multitext", writes: "multitext", watches: "multitext", enforcedBy: "multitext", triggers: "multitext", tags: "tags" };
+export const PROPERTY_TYPES = { action: "text", purpose: "text", "komsu-gerekce": "text", "kaynak-ozeti": "text", status: "text", risk: "text", kvkk: "text", area: "text", verified: "text", type: "text", parent: "text", month: "text", reads: "multitext", writes: "multitext", watches: "multitext", enforcedBy: "multitext", triggers: "multitext", tags: "tags" };
 export const TYPES_FILE = ".obsidian/types.json";
 export const SEED_FILES = {
   [TYPES_FILE]: JSON.stringify({ types: PROPERTY_TYPES }, null, 2) + "\n",
@@ -615,6 +615,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
   const archives = all.filter((f) => f.startsWith(`${DECISIONS_DIR}/karar-`)).sort().reverse();
   const templates = all.filter((f) => f.startsWith(TEMPLATES_DIR + "/"));
   const inbox = all.filter((f) => f.startsWith(INBOX_DIR + "/"));
+  const katalog = all.filter((f) => f.startsWith("docs/brain/katalog/") && f.endsWith(".md")).sort();
   const has = (f) => all.includes(f);
   const L = (f, label) => (has(f) ? wl(f, label, MAP_FILE) : null);
   const join2 = (xs) => xs.filter(Boolean).join(" · ");
@@ -663,6 +664,7 @@ export function plan({ root = ROOT, files = listNotes(root), read = (f) => readF
     details.length ? `- **Ayrıntı notları:** ${join2(details.map((d) => wl(d.file)))}` : null,
     archives.length ? `- **Karar arşivi:** ${join2(archives.map((f) => wl(f)))}` : null,
     templates.length ? `- **Şablonlar:** ${join2(templates.map((f) => wl(f)))}` : null,
+    katalog.length ? `- **Kataloglar (koddan üretilir, \`npm run katalog\`):** ${join2(katalog.map((f) => wl(f)))}` : null,
     inbox.length ? `- **Gelen kutusu:** ${join2(inbox.map((f) => wl(f)))}` : null,
     `- **Pano:** ${L(PANO_FILE, "PANO") ?? "PANO"} (tüm Bases tabloları tek notta gömülü ve canlı; tuvaller; ajan okuma sırası)`,
     `- **Tablolar (Bases):** \`${BASES_DIR}/\` (çok görünümlü [[Kasa.base|Kasa]] + aksiyonlar, test kapsamı, bakım, ayrıntılar, karar arşivi, devir notları, sürüm notu parçaları)`,
@@ -1329,7 +1331,7 @@ export function verifyDue(root = ROOT, files = listNotes(root), now = new Date()
 
 export function health(root = ROOT, files = listNotes(root), now = new Date()) {
   const kb = (f) => Math.round(readFileSync(join(root, f)).length / 1024);
-  const generated = (f) => /^(CHANGELOG|docs\/brain\/(STATE|LOG|AUDIT|VERSIONS|MAP|PANO|KOD-HARITASI|SURUM-HARITASI))\.md$|^release-notes\/|^durum\.d\/|^changelog\.d\/|^docs\/brain\/decisions\//.test(f);
+  const generated = (f) => /^(CHANGELOG|docs\/brain\/(STATE|LOG|AUDIT|VERSIONS|MAP|PANO|KOD-HARITASI|SURUM-HARITASI))\.md$|^docs\/brain\/katalog\/|^release-notes\/|^durum\.d\/|^changelog\.d\/|^docs\/brain\/decisions\//.test(f);
   const rows = files.filter((f) => !generated(f)).map((f) => ({ f, kb: kb(f) }));
   const split = rows.filter((r) => /^docs\/brain\/(actions|details)\//.test(r.f) && r.kb >= HEALTH.splitKb);
   const near = rows.filter((r) => /^docs\/brain\/(actions|details)\//.test(r.f) && r.kb >= HEALTH.warnKb && r.kb < HEALTH.splitKb);
@@ -1400,7 +1402,7 @@ export function linkHealth(root, files, { weakMax = 4, top = 8 } = {}) {
   const md = files.filter((f) => f.endsWith(".md"));
   const read = (f) => { try { return readFileSync(join(root, f), "utf8"); } catch { return ""; } };
   const g = buildGraph(md, read);
-  const skip = /^(CHANGELOG\.md|docs\/brain\/(STATE|LOG|AUDIT|VERSIONS|MAP|PANO|KOD-HARITASI|SURUM-HARITASI|DOCKER)\.md|release-notes\/|durum\.d\/|changelog\.d\/|docs\/brain\/decisions\/|docs\/brain\/sablonlar\/|docs\/wiki\/_)/;
+  const skip = /^(CHANGELOG\.md|docs\/brain\/(STATE|LOG|AUDIT|VERSIONS|MAP|PANO|KOD-HARITASI|SURUM-HARITASI|DOCKER)\.md|docs\/brain\/katalog\/|release-notes\/|durum\.d\/|changelog\.d\/|docs\/brain\/decisions\/|docs\/brain\/sablonlar\/|docs\/wiki\/_)/;
   const weak = md.filter((f) => !skip.test(f)).map((f) => ({ f, n: g.out.get(f).size + g.inn.get(f).size })).filter((x) => x.n <= weakMax)
     .sort((a, b) => a.n - b.n || a.f.localeCompare(b.f));
   const acts = actionMeta(root, files).map((a) => ({ name: a.name, watches: a.fm.watches || [], enforcedBy: a.fm.enforcedBy || [], why: String(a.fm["komsu-gerekce"] || "").trim() }));

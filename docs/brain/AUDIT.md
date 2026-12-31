@@ -126,13 +126,13 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 0 not): yok
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): yok · gerekçeli ayrık: 6
-- Kasa ölçümü: 47 aksiyon, 132 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 374 test dosyası
+- Kasa ölçümü: 47 aksiyon, 132 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 375 test dosyası
 - Doğrulama tarihi (>180 gün, `verified` ya da eski işaretle; "içerik hâlâ doğru mu?"): yok
-- Ön yazı şeması: 190 not, 2 notta `status`, 0 hata
-- Grafik bütçesi: 445/600 not; en çok bağlı 10 notun kenar payı %38 (uyarı eşiği %45); en büyük merkezler: MAP.md (413), STATE.md (246), SURUM-HARITASI.md (186), VERSIONS.md (148)
+- Ön yazı şeması: 198 not, 2 notta `status`, 0 hata
+- Grafik bütçesi: 453/600 not; en çok bağlı 10 notun kenar payı %38 (uyarı eşiği %45); en büyük merkezler: MAP.md (429), STATE.md (254), SURUM-HARITASI.md (186), VERSIONS.md (148)
 - Bağlantı üçgeni (aksiyon → ayrıntı → test → karar; bilgi): kararda anılmayan 4/47 (http-client, preview, sync-deploy, wiki), ayrıntısı olmayan 24/47, testsiz 0/47
 - Dizin hijyeni (hiçbir notun bağlamadığı tuval/Base/ek: yok; yalnız .gitkeep taşıyan klasör: `docs/brain/ekler`)
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/374
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/375
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 

@@ -336,6 +336,12 @@ function check() {
     if (errors.length === before) errors.push(`top-docs lint beklenmedik şekilde çöktü (çıkış ${e.status ?? "?"}): ${String(e.stderr || e.message).trim().split(String.fromCharCode(10))[0]}`); // sessiz geçmesin
   }
   if (current !== state) warnings.push("STATE.md güncel değil (npm run brain ile yenile)");
+  // Katalog belgeleri güncel mi (D12)
+  try {
+    execFileSync(process.execPath, [join(ROOT, "scripts", "katalog.mjs"), "--check"], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  } catch (e) {
+    for (const l of String(e.stderr || "").split(String.fromCharCode(10)).map((x) => x.trim())) if (l.startsWith("HATA: ")) errors.push(l.slice(6));
+  }
   // Obsidian kasa grafiği (scripts/vault.mjs): üretilen bağlantı blokları güncel, tek parça, yetim/çözülemeyen/belirsiz bağlantı yok
   try {
     const o = execFileSync(process.execPath, [join(ROOT, "scripts", "vault.mjs"), "--check", "--quiet"], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -370,6 +376,10 @@ if (args.has("--check")) {
   try {
     execFileSync(process.execPath, [join(ROOT, "scripts", "docker-docs.mjs")], { stdio: quiet ? "ignore" : "inherit" });
   } catch { /* belge üretimi başarısızsa sonraki turda yeniden denenir */ }
+  // Katalog belgeleri (docs/brain/katalog): koddan üretilir; hata hook'u engellemez
+  try {
+    execFileSync(process.execPath, [join(ROOT, "scripts", "katalog.mjs")], { cwd: ROOT, stdio: "ignore" });
+  } catch { /* sonraki turda yeniden denenir; --check yakalar */ }
   // Kasa bağlantı blokları ve MAP.md (STATE'ten sonra: STATE'in bağlantıları da hesaba katılır); hata hook'u engellemez
   try {
     execFileSync(process.execPath, [join(ROOT, "scripts", "vault.mjs"), ...(quiet ? ["--quiet"] : [])], { cwd: ROOT, stdio: quiet ? "ignore" : "inherit" });
