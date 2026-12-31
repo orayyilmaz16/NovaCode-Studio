@@ -1,0 +1,140 @@
+---
+tags: [yol-haritasi, kasa]
+type: rehber
+---
+# Kasa, grafik ve proje beyni yol haritası
+
+> Elle yazılır (üretilmez). Amaç: Obsidian grafiği, tuvaller, tablolar, belge toplama ve proje beyni **tek tek, sırayla, her adımı ölçerek** geliştirilsin. Mevcut durum: [[PANO]] · giriş [[MAP]] · kurallar [[actions/obsidian|obsidian]] · tarihçe [[obsidian-gorunum-ve-dogrulama]] · bekçi [[obsidian-bekci]]. Başlangıç ölçümü (31.12.2026): 430 not, 47 aksiyon, 8 tuval, 9 Base dosyası (Kasa.base 11 görünüm), 15 grafik renk grubu, sağlık skoru 90/100, 368 test.
+
+## Nasıl ilerlenir
+1. Sıradaki **işaretsiz** maddeyi seç (dalga sırası aşağıda). Sohbette yalnız kimliği yaz: "G3'ü yap".
+2. Her madde ayrı PR: aksiyon notunu oku → küçük değişiklik → test → `npm run brain` → `npm run brain:check` → grafik/tuval/Base değiştiyse `npm run obsidian:live` → changelog (görünür değişiklikse) + devir notu → birleşince kutuyu işaretle ve en alttaki günlüğe satır ekle.
+3. Efor: **S** ≤ yarım gün, **M** 1–2 gün, **L** 3+ gün. Risk: **d** düşük (yalnız okur/üretilen), **o** orta (kural/test/üreteç değişir), **y** yüksek (kullanıcı verisi ya da geri alması zor).
+4. Kural: üretilen dosyalara (`STATE`, `LOG`, `AUDIT`, `MAP`, `PANO`, `KOD-HARITASI`) elle yazılmaz; yeni üretilen belge `scripts/vault.mjs` ya da `scripts/brain.mjs` üreticisine eklenir ve GENERATED listelerine (hook, doc-sync, vault regex'leri) girer.
+5. Bu dosyadaki örnekler çift köşeli parantezle bağlantı yazmaz (denetim bunları gerçek bağlantı sayar).
+
+## Dalga 1: Ölç ve temizle (hızlı, risksiz)
+- [ ] **O1** Açık iş listesini temizle: bitmiş `kasa-dilim-1..5` devir notlarındaki bayat "Açık:" satırlarını `npm run durum:dogrula` ile kapat (oturum başı hook'u 6 bitmiş işi hâlâ gösteriyor). *S · d*
+- [ ] **O2** Yaklaşan boyutlar (≥ 16 KB, 11 not: performance 19, is-yuku-7-tur 19, updates 18, eklenti-api-tasarimi 18, obsidian 17, ci-cd 17, ai-assistant 17 …): `kasa-split.mjs` ile sırayla böl; skor −10 cezasını kaldırır. *M · d*
+- [ ] **O3** `obsidian.md` içindeki "16 renk grubu" yanlışı: `graph.json` gerçekte 15 grup; not düzelt. Sayıları elle yazmak yerine üretilen bloğa al (bkz. P8). *S · d*
+- [ ] **O4** Komşusu olmayan 6 aksiyon (analytics, doc-sync, lsp, merge-conflicts, sync-deploy, testing): ortak kod/test ilişkisi ya da gerekçe notu ekle. *S · d*
+- [ ] **O5** Başlangıç ölçüm tablosunu `docs/brain/` altında otomatik üret (skor, not/bağlantı sayısı, tuval/Base sayısı, grafik açılış süresi `obsidian:live`'dan) ve sonraki her maddeden önce/sonra karşılaştır. *M · d*
+- [ ] **O6** `.obsidian/graph.json`'daki Obsidian kaynaklı `scale` gürültüsü: `vault.mjs` karşılaştırmasında görünüm alanlarını (`scale`, `close`) yok say (auto-commit zaten yok sayıyor, ama `brain` farkı "kirli" gösteriyor). *S · d*
+- [ ] **O7** Dizin hijyeni raporu: boş klasör (`notlar/taslaklar`), sahipsiz `.base`/`.canvas`, hiçbir yerden bağlanmayan ek dosyalar. *S · d*
+
+## Dalga 2: Grafik görünümü
+- [ ] **G1** Grafik süzgeç kitaplığı: `MAP.md` "Grafik görünümleri" listesine yeni arama dizileri ekle: Güvenlik/KVKK, CI ve iş akışı, Test, Sürüm, Karar, Açık işler, Bayat, Yetim. Üreteç `GRAPH_VIEWS`. *S · d*
+- [ ] **G2** Etiket standardı: ön yazı `tags` için kapalı sözlük (güvenlik, kvkk, performans, ci, arayüz, ai, git, eklenti, sürüm); `graph.json` renk gruplarına etiket sorguları; `showTags` açma kararı (gürültü ölçülür). *M · o*
+- [ ] **G3** Hub gürültüsü: `STATE` "Md haritası" ve benzeri 400+ bağlantılı notlar grafiği saç yumağına çeviriyor. Önce ölç (en çok bağlı 10 not), sonra o bağlantıları düz metne çevirip grafiğin **tek parça** kaldığını `brain:check` ile doğrula. *M · o*
+- [ ] **G4** Yerel grafik rehberi: bir not açıkken derinlik 1–2 yerel grafik kullanımı; ONBOARDING'e "ilk gün" yanına 3 satır. *S · d*
+- [ ] **G5** Renk erişilebilirliği: 15 grup için kontrast ve renk körlüğü denetimi (üreteç testi: komşu gruplar yeterince ayrışmalı); `nova-kasa.css` ile uyum. *S · d*
+- [ ] **G6** Grafik başarım bütçesi: not sayısı 600'ü geçince arşiv klasörlerini (`decisions/`, `details/` eski) `userIgnoreFilters`'a önerir; `obsidian:live` grafik açılış süresini ölçüp eşiğe bağlar. *M · o*
+- [ ] **G7** Bağlantı kalitesi: aksiyon → ayrıntı → test → karar üçgeninde eksik kenarı bulan rapor (az bağlı not sayısı bütçesi zaten 24/14). *M · d*
+- [ ] **G8** "Bu hafta" tuvali: son 7 günde değişen notların üretilen tuvali (Base görünümünün görsel eşi), tuval kutu sınırı ≤ 60. *M · d*
+- [ ] **G9** Grafik zamanlı görünüm: karar arşivi için ay bazlı alt grafik süzgeçleri (`karar-2026-12` …). *S · d*
+- [ ] **G10** Görev tabanlı odak setleri: sürüm çıkarma, yeni özellik, hata ayıklama, güvenlik incelemesi için hangi grafik süzgeci/tuval açılır (tek tablo, `MAP`'e bağlı). *S · d*
+
+## Dalga 3: Tuvaller
+- [ ] **C1** KVKK veri akışı tuvali (üretilen): veri → modül → 3. parti/aktarım → saklama; kaynak: `egress-scan` envanteri + analitik ayarı. İnsan hukuk onayı notu zorunlu. *L · o*
+- [ ] **C2** İş akışı tuvali (üretilen): 32 workflow, tetikleyici → iş → çıktı/gizli anahtar adı (değer yok); kaynak `.github/workflows/*.yml`. *M · d*
+- [ ] **C3** Bot PR hattı tuvali: auto-release, runtime-watch, dep-autopilot, test-weights, docker, auto-fix, dep-advisory (hangi belirteç, hangi kontrol tetiklenir). *M · d*
+- [ ] **C4** Ajan akışı tuvalini (AKIS) araç → onay → IPC → güvenlik doğrulaması zinciriyle genişlet. *M · o*
+- [ ] **C5** Karar zaman çizelgesi tuvali (ay satırları, konu renkleri; `DECISIONS` + arşiv). *M · d*
+- [ ] **C6** Tuval düzen denetimi: kutu çakışması ve ok kesişimi ölçümü `obsidian:live`'a eklenir (şimdi yalnız kırpılma ölçülüyor). *M · o*
+- [ ] **C7** Tuval bütçesi testi: düğüm ≤ 60, kenar ≤ 120, her düğümün hedefi var (doc-audit zaten ölü düğümü sınar). *S · d*
+- [ ] **C8** Tuval ekran görüntüleri (`obsidian:live --out`) sürüm başına yerel arşive; yalnız yerel, repoya girmez. *S · d*
+- [ ] **C9** Tuval üreteç yardımcıları tek modülde (düğüm yerleşimi, renk, kenar); yeni tuval = tek küçük dosya + test. *M · o*
+
+## Dalga 4: Tablolar (Bases)
+- [ ] **T1** "Açık işler" görünümü: `durum.d` notlarındaki `Açık:` satırları ön yazıya `open: true/false` olarak yazılırsa tablo olur (devir notu üreteci). *M · o*
+- [ ] **T2** "Karar zaman çizelgesi": arşiv + güncel kararlar ay/konu gruplu. *S · d*
+- [ ] **T3** "Wiki TR↔EN eşi" tablosu (çift sayfa, son değişiklik farkı). *S · d*
+- [ ] **T4** Kod alanı × test kapsam matrisi (aksiyon, izlenen yol sayısı, test sayısı). *M · d*
+- [ ] **T5** Boyut bütçesi görünümü (kalan KB, bölünme tarihi tahmini). *S · d*
+- [ ] **T6** Doğrulama tarihi görünümü (F5'ten sonra): 180 günden eski `verified`. *S · d*
+- [ ] **T7** Kural korunur: Base'te formül yok (bozuk formül aynı çıktıyı veriyor, ölçülemiyor); yeni görünüm = `obsidian:live` ile satır ve hata denetimi. *S · d*
+- [ ] **T8** PANO'da her tablonun yanında tek satır amaç ve "ne zaman bakılır" notu. *S · d*
+
+## Dalga 5: Ön yazı şeması (kasa dili)
+- [ ] **F1** Ortak alanlar: `status` (taslak, güncel, bayat, arşiv), `area`, `risk` (d/o/y), `kvkk` (yok/var), `verified` (GG.AA.YYYY). **Kişi adı alanı yok** (KVKK: rol yazılır, ad yazılmaz). *S · o*
+- [ ] **F2** Şema doğrulama testi: izinli değerler, zorunlu alanlar (aksiyon/ayrıntı/karar), `PROPERTY_TYPES` ile uyum. *M · o*
+- [ ] **F3** Toplu ön yazı ekleme betiği: önce `--dry-run` raporu, sonra `--apply`; **onay ister** (430 dosyaya dokunur). *M · y*
+- [ ] **F4** `.obsidian/types.json` üretecini yeni alanlarla genişlet (liste/tarih/onay kutusu türleri). *S · d*
+- [ ] **F5** Bekçi: `verified` 180+ gün → "içerik hâlâ doğru mu?" (şimdi yalnız koda göre bayatlık var). *S · d*
+- [ ] **F6** `status: bayat` işaretli notları Base ve grafikte soluklaştır (renk grubu + CSS). *S · d*
+- [ ] **F7** `docs/brain/sablonlar/` şablonlarını yeni ön yazı alanlarıyla güncelle; şablonlardan üretilen not şema testini geçmeli. *S · d*
+
+## Dalga 6: Belge toplama (üretilen katalog belgeler)
+Hepsi koddan üretilir, elle yazılmaz; değer/anahtar/e-posta içermez.
+- [ ] **D1** `docs/brain/WORKFLOWS.md`: 32 iş akışının adı, tetikleyicisi, izinleri, gizli anahtar **adları**, zaman aşımı, zamanlaması (cron çakışma uyarısı). *M · d*
+- [ ] **D2** `docs/brain/BETIKLER.md`: npm betikleri + `scripts/*.mjs|cjs` amacı (dosyanın ilk yorum satırı), hangi aksiyon sahip. *M · d*
+- [ ] **D3** `docs/brain/TESTLER.md`: 368 test, amaç (ilk yorum), koruduğu aksiyon, tipik süre (`run-tests` süre geçmişi). *M · d*
+- [ ] **D4** IPC referansı: kanal → işleyici → doğrulama (yol/URL/boyut) → test; mevcut `IPC.canvas`'ın metin eşi, `STATE` IPC bölümünü taşır. *L · o*
+- [ ] **D5** Ayar referansı: ayar anahtarı, tür, varsayılan, hangi ekranda; `STATE` "Ayarlar" bölümünü taşır. *M · d*
+- [ ] **D6** Ortam değişkeni envanteri (`NOVA_*`, CI): ad, nerede okunur, amaç; değer yok. *M · d*
+- [ ] **D7** KVKK veri envanteri taslağı: veri türü → modül → amaç → hukuki sebep → saklama → yurt dışı aktarım. **Taslaktır, hukuki onay kurucudan**; kaynak: `egress-scan`, analitik, eşitleme sunucusu. *L · y*
+- [ ] **D8** Bağımlılık ve lisans envanteri (package.json + SBOM bağlantısı), lisans uyumsuzluğu denetimi. *M · d*
+- [ ] **D9** i18n kapsama raporu: modül başına anahtar sayısı, eksik dil 0, en uzun metinler (taşma riski). *S · d*
+- [ ] **D10** Analitik olay sözlüğü (ad, tetikleyici, rıza koşulu, alanlar): rıza dışı olay olmadığını sınar. *M · o*
+- [ ] **D11** Sözlük adayları: notlarda sık geçip `SOZLUK`'ta olmayan terimleri listeler. *S · d*
+- [ ] **D12** Üretilen kataloglara "son üretim" damgası; bayat (kodla uyumsuz) katalog `brain:check`'te hata (`docs:check` kalıbı). *S · o*
+- [ ] **D13** Aksiyon kimlik kartları (üretilen, aksiyon başına tek sayfa): izlenen kod, testler, iş akışları, tuval, son karar. Ajan tek dosyadan okur (P2 ile birlikte). *M · d*
+
+## Dalga 7: Proje beyni (ajan bağlamı)
+- [ ] **P1** `BRAIN.md` başına "ilk 5 dakika" tek sayfa özeti (yeni oturum için asgari okuma). *S · d*
+- [ ] **P2** Her aksiyon notunda ilk 12 satır = özet (amaç, 3 kural, ilgili test); test bunu sınar. Ajan çoğu işte yalnız bu parçayı okur. *M · o*
+- [ ] **P3** Bağlam bütçesi raporu: "şu işi yapmak için okunacak notların toplam KB/token tahmini" (AUDIT'e). *M · d*
+- [ ] **P4** `npm run beyin -- <alan>`: aksiyon + ilgili kararlar + testler + izlenen kod yollarını sırayla basar (`karar.mjs` genişlemesi). *M · d*
+- [ ] **P5** `STATE` küçültmenin ikinci adımı: IPC/Ayarlar bölümleri D4/D5'e taşınınca `STATE` ≤ 30 KB. *M · o*
+- [ ] **P6** `LOG.md` sürüm bazlı özet (tur günlüğü yerine v1.x özetleri); ham günlük arşive. *M · o*
+- [ ] **P7** Karar kaydına zorunlu `[konu]` etiketi + `vault:topics` dizinini bunla besle. *S · o*
+- [ ] **P8** Çelişki bulucu: aynı sayı farklı notlarda farklıysa (test sayısı, aksiyon sayısı) uyar; değişken sayıları üretilen bloğa taşı (O3, O5 ile). *M · o*
+- [ ] **P9** Bekçi taslağını PR'a çevir: bölünecek not için `kasa-split` çıktısını hazır PR olarak öner (birleştirme **onayla**). *M · o*
+- [ ] **P10** Devir notu yaşam döngüsü: `Açık:` kapanış koşulu (`--dogrula`) zorunlu; bitmiş iş kendiliğinden kapanır (O1'in kalıcı çözümü). *M · o*
+- [ ] **P11** Not yazım kılavuzu (kısa sade Türkçe, tarih GG.AA.YYYY, tutar 1.250 ₺, gizli bilgi yok) + denetim: ISO tarih (2026-12-30) ve düz anahtar/e-posta kalıbı yakalama. *M · o*
+- [ ] **P12** "X nerede?" sık sorular dizini (SOZLUK genişlemesi): komut, dosya, aksiyon eşlemesi; bekçi eksik terimi bildirir (D11 ile). *S · d*
+
+## Dalga 8: Uygulama içi beyin gezgini v2 (NovaCode içinde, salt okunur, yerel)
+Mevcut: palet "Proje beyni", arama, bağlantı gezintisi, Editörde aç. Hepsi yazma/ağ/analitik **olmadan**.
+- [ ] **E1** Tam metin arama (bellek içi, not başına 256 KB sınırı, ilk açılışta tembel dizin). *M · d*
+- [ ] **E2** Geri bağlantılar paneli (bu notu kimler anıyor). *M · d*
+- [ ] **E3** Son açılanlar ve sabitlenenler (yalnız yerel ayar; KVKK: sunucuya gitmez). *S · d*
+- [ ] **E4** Mini bağlantı grafiği (SVG, derinlik 1, ≤ 40 düğüm; canvas/HTML yok). *L · o*
+- [ ] **E5** "Bu dosya için notlar": açık editör dosyasına göre `KOD-HARITASI` eşlemesi (bağlam menüsü + palet). *M · d*
+- [ ] **E6** Klavye gezinmesi ve erişilebilirlik denetimi (axe), RTL (Arapça) düzen kontrolü, 8 dil metin taşması. *M · d*
+- [ ] **E7** 400 not üstü için liste sanallaştırma + ilk açılış süre bütçesi (`perf` testi). *M · o*
+- [ ] **E8** "Beyin iskeleti kur" sihirbazı (yeni projeye `docs/brain` oluşturur): **yazma içerir, ayrı onay ister**. *L · y*
+- [ ] **E9** Gezgin not görünümü: uzun notlarda başlık anahatı (içindekiler), tablo ve görev listesi çizim kontrolü. *M · d*
+
+## Dalga 9: Kullanıcı belgeleri ve wiki
+- [ ] **W1** Wiki ekran görüntüleri: e2e ile üret (yerel), sürüm başına tazele. *L · d*
+- [ ] **W2** "Neler yeni" ↔ `changelog.d` tutarlılık testi (görünür değişikliğin wiki karşılığı var mı). *M · d*
+- [ ] **W3** `README` özellik listesi ↔ aksiyon listesi tutarlılığı (`docs:check` kapsamını genişlet). *S · d*
+- [ ] **W4** `SECURITY.md` ↔ güvenlik aksiyonu ↔ test eşlemesi tablosu. *M · d*
+- [ ] **W5** Katkı rehberi: "yeni aksiyon / yeni üretilen belge nasıl eklenir" 1 sayfa (TR+EN). *S · d*
+- [ ] **W6** Wiki gizlilik sayfası ↔ kodun dış istek envanteri (`egress-scan`) otomatik tutarlılık testi. *M · d*
+
+## Dalga 10: Süreç ve sürdürme
+- [ ] **S1** Kasa skoru hedefi ≥ 95 ve zaman serisi (git geçmişinden, haftalık); PR'da skor düşüşü uyarısı (kapı değil, bilgi). *M · d*
+- [ ] **S2** Yıllık arşiv kuralı: 12 aydan eski ayrıntı/karar `arsiv/`; grafikten süzülür, aranabilir kalır. *M · o*
+- [ ] **S3** Yeni katılımcı denemesi: ONBOARDING "ilk gün" yolunu bir kişiye 30 dk'da uygulat, takıldığı yeri belgele (insan işi). *S · d*
+- [ ] **S4** Çeyreklik kasa gözden geçirmesi: bu dosyanın kendisini yenile (bitenleri arşivle, yeni fikirleri ekle). *S · d*
+- [ ] **S5** PR'da "bu değişiklik hangi notları güncellemeli" özeti (değişen koda göre `KOD-HARITASI` eşlemesi; `pr-summary` genişlemesi, bilgi amaçlı). *M · d*
+- [ ] **S6** `watch-coverage` hatasına "önerilen aksiyon" ipucu (yeni dosyanın klasörüne en yakın aksiyon). *S · d*
+
+## Karar gerektirenler (kurucu)
+- **F3** toplu ön yazı (430 dosya), **E8** yazan sihirbaz, **D7** KVKK envanteri (hukuk onayı), **G3** hub bağlantılarını kaldırma (grafik tek parça riski), **F1** kişi adı alanı eklenmemesi (öneri: eklenmez).
+
+## Bilinçli yapılmayacaklar
+- Obsidian **topluluk eklentileri** (yalnız çekirdek; güvenlik ve bakım yükü), **Sync/Publish** (not içeriği yurt dışına gider).
+- Not içeriğini bulut yapay zekâya gönderip özetletme (KVKK: veri aktarımı, rıza yok).
+- Base **formülleri** (ölçülemiyor), grafik düğüm şekli (Obsidian çizimi, CSS ile değişmez).
+- Gerçek üye/kullanıcı verisini kasaya almak; sahte referans, rakam ya da yorum üretmek.
+
+## Önerilen sıra (kısa)
+`O1 → O2 → O6 → O7 → G1 → G3 → G2 → T1 → T2 → D1 → D2 → D3 → D13 → P1 → P2 → P4 → E1 → E2 → E3 → C2 → C3 → F1 → F2 → D4 → D5 → P5 → …` Önce ölç/temizle, sonra görünüm, sonra üretilen kataloglar, en sonda şema ve yazan işler.
+
+## İlerleme günlüğü
+| Tarih | Madde | PR | Not |
+|---|---|---|---|
+| 31.12.2026 | (liste oluşturuldu) | — | Başlangıç ölçümü yukarıda |

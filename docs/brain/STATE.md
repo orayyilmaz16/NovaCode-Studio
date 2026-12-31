@@ -91,7 +91,7 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | Servisler | 271 | 21176 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 370 |
 | i18n | 51 | 12870 | `uiTextAi.ts` 1181, `uiTextTheme.ts` 1150, `uiText.ts` 1075 |
 | Betikler | 87 | 14098 | `e2e-live.cjs` 2615, `vault.mjs` 1383, `health-monitor.mjs` 679 |
-| Testler | 370 | 31246 | `github.test.cjs` 502, `vault.test.cjs` 498, `update.test.cjs` 486 |
+| Testler | 371 | 31271 | `github.test.cjs` 502, `vault.test.cjs` 498, `update.test.cjs` 486 |
 | Sunucu | 2 | 587 | `sync-server.mjs` 451, `analytics-server.mjs` 136 |
 
 ## IPC kanalları
@@ -527,6 +527,7 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | [[versioning-otomatik-yayin-onay-sorulmaz-28-12-2026]] | `docs/brain/details/versioning-otomatik-yayin-onay-sorulmaz-28-12-2026.md` | Otomatik yayın: onay sorulmaz (28.12.2026) (ana nottan taşındı, 30.12.2026) |
 | [[yapisal-arama]] | `docs/brain/details/yapisal-arama.md` | Yapısal arama/değiştirme (G64): örnekle desen (AST), üst-değişkenler, prettier ayrıştırıcıları, önizleme/uygulama güvenliği, sınırlar |
 | [[DOCKER]] | `docs/brain/DOCKER.md` | Docker (otomatik üretilir) |
+| [[KASA-YOL-HARITASI]] | `docs/brain/KASA-YOL-HARITASI.md` | Kasa, grafik ve proje beyni yol haritası |
 | [[KOD-HARITASI]] | `docs/brain/KOD-HARITASI.md` | Kod → aksiyon haritası |
 | [[LOG]] | `docs/brain/LOG.md` | Değişiklik günlüğü (otomatik) |
 | [[MAP]] | `docs/brain/MAP.md` | Kasa haritası |
