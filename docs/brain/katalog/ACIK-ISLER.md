@@ -1,17 +1,16 @@
 ---
 type: katalog
 purpose: Devir notlarındaki açık işler: tarih, alan, metin, otomatik doğrulama var mı
-kaynak-ozeti: 94efa8386017
+kaynak-ozeti: 6c1a21af6700
 ---
 # Açık işler
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `94efa8386017`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `6c1a21af6700`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 40 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
 
 | Tarih | Not | Alan | Açık iş | Doğrulama |
 |---|---|---|---|---|
-| 27.12.2026 | ssh-gercek-deneme | remote-ssh | SFTP açılamayınca ayrı hata mesajı (8 dil); parola yöntemi, ajan kapalı hatası, bağlantı kopması elle sınanmadı. | yok |
 | 27.12.2026 | ssh-ajan-hata | remote-ssh | bağlantı kopması ve parola yöntemi gerçek makinede elle sınanmadı. | yok |
 | 27.12.2026 | ssh-sftp-mesaj | remote-ssh | parola yöntemi ve bağlantı kopması sonuçları kullanıcıdan teyit bekliyor. | yok |
 | 27.12.2026 | ssh-deneme-bitti | remote-ssh | anahtar dosyası yöntemi gerçek makinede denenmedi. | yok |
@@ -48,6 +47,7 @@ kaynak-ozeti: 94efa8386017
 | 31.12.2026 | proje-dalga-3a | security-kvkk | ana pencerede eklenti simgeleri ve GitHub avatarı gerçek uygulamada gözle denenmedi; smoke:ui koşulmadı. | yok |
 | 31.12.2026 | proje-dalga-3b | security-kvkk | ajan penceresi arayüz gezintisi (I11) yapılmadı. | yok |
 | 31.12.2026 | proje-dalga-4 | updates | D1, D7, J1, K1 kurucunun gerçek makine denemesini bekliyor (docs/brain/details/gercek-makine-deneme-plani.md); D7 geri alma tatbikatı beta ç… | yok |
-| 31.12.2026 | proje-dalga-5 | audit | E2 (ESLint) ve E4 (kapsam) yeni dev bağımlılık kararı bekliyor; F2 açılış kapısı için ≥ 20 sürümlük veri birikmeli. | yok |
+| 31.12.2026 | proje-dalga-5 | audit | F2 açılış kapısı için ≥ 20 sürümlük veri birikmeli. | yok |
 | 31.12.2026 | proje-e2-e4 | audit | kapsam alt süreç başlatıp ortamı temizleyen testleri görmüyor (sync-server %0 görünür). | yok |
 | 31.12.2026 | proje-dalga-6a | ui-design | G1 devam (oturum/sekme, yerleşim, menü kayıtları), G2–G5, F3. | yok |
+| 31.12.2026 | proje-dalga-6-hazirlik | security-kvkk | C15 fuse paketli denemesi, I11 ajan penceresi gezintisi. | yok |
