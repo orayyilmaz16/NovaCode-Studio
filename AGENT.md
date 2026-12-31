@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 01.01.2027: ED3 bitti: kaydederken .editorconfig (trim/son satır sonu) ayarın önüne geçer (editorConfig.ts, 19 denetim). Sıradaki P1: ED6, GZ2, GZ5, YZ2, YZ6, GT3, GT7... Açık: ED3 indent/eol kapsamı. <!-- alan: editor-tools -->
 - 01.01.2027: Pencere kapanış akışı gerçek Electron'da sınandı (E2E_ONLY=closeflow, 17 denetim geçti); G1/G3 taşımaları kapanışta davranış değiştirmedi. Tam e2e:live 317 denetim yeşil. Açık: I11 ajan penceresi gezintisi (Ollama gerekir). <!-- alan: qa-automation -->
 - 31.12.2026: Yeni özellik ve iyileştirme listesi yazıldı: 22 kategori, 181 madde (docs/brain/OZELLIK-IYILESTIRME-LISTESI.md), test ile korunuyor. Hiçbiri uygulanmadı; seçim kullanıcı sinyali/ölçümle. Açık: yok (maddeler listede izlenir). <!-- alan: audit -->
 - 31.12.2026: Dalga 2 kurucu kararları işlendi: B1 imzasız, B3 macOS deneysel, B4 kişisel hesap, B7/A7 GitHub kanalları + noreply, B8 yok, I10 yok, J4 yalnız GitHub, O5 ROADMAP.md yayında. Açık: B2 (kurucu 5 adım), C10 (karar), B9 (resmî tarama), B5, B6 (kurucu işleri). <!-- alan: versioning -->
@@ -164,5 +165,4 @@ Kurallar:
 - 31.12.2026: G3 dilim 2: kapanış akışı electron/app/close-flow.cjs'e taşındı (main 528 satır), 18 denetimli birim test, açılış denendi. Açık: G3 kalan kayıtlar (modül modül, mainWindow/workspaceRoot kapanışlarına bağlı). <!-- alan: monitoring -->
 - 31.12.2026: G3 dilim 1: crashlog ve win IPC kanalları electron/app/shell-ipc.cjs'e taşındı (main 569 satır), açılış denendi. Açık: yok (sonraki devir notunda sürüyor: proje-g1, proje-g3b, proje-g4b). <!-- alan: monitoring -->
 - 31.12.2026: F3: 221 senkron fs çağrısı tarandı, sınırsız döngüdeki tek yol semindex.build async yapıldı; kalanlar tek dosya/boyut sınırlı. Açık: yok. <!-- alan: ai-assistant -->
-- 31.12.2026: G5: uiTextTheme ve uiTextAi ikiye bölündü (uiTextThemeOpts, uiTextAiRest); anahtar ve çeviri aynı, i18n/i18n-split testleri geçti. uiText.ts çekirdek olduğu için bölünmedi. Açık: yok. <!-- alan: i18n -->
 <!-- durum:end -->

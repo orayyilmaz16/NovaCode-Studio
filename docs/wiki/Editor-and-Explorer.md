@@ -171,3 +171,5 @@ In `.env` files the value after `=` is covered by a grey bar. Run "Show/hide .en
 
 ## Project brain (note browser)
 If the project folder has `docs/brain`, type "Project brain" in the command palette: you browse the notes inside the app **read-only** (full-text search inside notes, jump through double-bracket links, "notes linking here", a table of contents, a link graph (the note and its neighbours), notes that watch the open file, pinned and recent notes, "Open in editor"). Notes are read on this computer only and are never sent anywhere (the pinned and recent lists stay in this computer's local settings); there is no writing, deleting or running commands.
+
+- **.editorconfig:** trimming trailing whitespace and adding a final newline on save follow the project's `.editorconfig` (`trim_trailing_whitespace`, `insert_final_newline`); when defined it overrides the setting. The file is read locally only.

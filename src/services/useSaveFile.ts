@@ -12,6 +12,13 @@ import { findItem } from './fileTreeUtils';
 import { isBinaryViewName, setNodeContent } from './appHelpers';
 import { useSettingsEffect } from './SettingsContext';
 import { noteSaved } from './announcer';
+import { resolveEditorConfig, type EditorConfigProps } from './editorConfig';
+
+/** .editorconfig okuması: yoksa ya da okunamazsa null (ana süreç yol doğrulaması geçerli). */
+const readTextOrNull = async (p: string): Promise<string | null> => {
+  const r = await window.electronAPI?.readFile?.(p, { maxBytes: 65536, optional: true });
+  return typeof r === 'string' ? r : null;
+};
 
 // Ayar anahtar grupları (P-13): modül düzeyinde sabit; useSettingsEffect bu dizilere göre yeniden kurulur.
 const AUTOSAVE_KEYS = ['autoSave', 'autoSaveDelay'] as const;
@@ -56,8 +63,10 @@ export function useSaveFile(d: SaveFileDeps) {
     if (cur.path && window.electronAPI?.writeFile) {
       const edited = content; // dönüşümlerden önceki, editördeki sürüm
       // Ayarlara göre kayıt dönüşümleri
-      if (getSettings().trimTrailingWhitespace === true) content = content.replace(/[ \t]+$/gm, '');
-      if (getSettings().insertFinalNewline === true && content && !content.endsWith('\n')) content += '\n';
+      // Proje .editorconfig dosyası varsa ayarın önüne geçer (ED3)
+      const ec = await resolveEditorConfig(cur.path, readTextOrNull).catch(() => ({} as EditorConfigProps));
+      if (ec.trimTrailingWhitespace ?? (getSettings().trimTrailingWhitespace === true)) content = content.replace(/[ \t]+$/gm, '');
+      if ((ec.insertFinalNewline ?? (getSettings().insertFinalNewline === true)) && content && !content.endsWith('\n')) content += '\n';
       recentSaves.current.set(cur.id, Date.now());
       const res = await window.electronAPI.writeFile(cur.path, content);
       recentSaves.current.set(cur.id, Date.now());

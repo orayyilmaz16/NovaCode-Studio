@@ -24,7 +24,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 ## ED. Editör çekirdeği
 - [ ] **ED1** (P2) **Yapışkan kaydırma (sticky scroll) ayarları:** başlık/işlev satırlarının üstte sabit kalması için açma/kapama, satır sayısı ve tema. *S · d* · KVKK: yok
 - [ ] **ED2** (P2) **Dosyada akıllı katlama:** "tümünü katla/aç", seviye ile katlama, yorum bloklarını katlama, katlama durumunu dosya başına hatırlama (yalnız yerelde). *M · d* · KVKK: yok (yol bilgisi yerelde)
-- [ ] **ED3** (P1) **Kaydederken eylemler:** satır sonu boşlukları, son satır sonu, import sıralama gibi seçilebilir kaydet eylemleri; proje `.editorconfig` ile uyumlu. *S · d* · KVKK: yok
+- [x] **ED3** (P1) **Kaydederken eylemler:** satır sonu boşlukları, son satır sonu, import sıralama gibi seçilebilir kaydet eylemleri; proje `.editorconfig` ile uyumlu. *S · d* — **Bitti 01.01.2027:** .editorconfig (trim/son satır sonu) kaydetmede ayarın önüne geçer; indent/eol sonraki dilim · KVKK: yok
 - [ ] **ED4** (P3) **Çok imleç komutları:** sütun seçimi, "bir sonraki eşleşmeyi ekle" göstergesi, imleç geçmişi (geri/ileri). *M · d* · KVKK: yok
 - [ ] **ED5** (P3) **Satır/blok kopyala-taşı kısayolları ve görsel ipuçları** için ilk kullanım ipuçları ("biliyor muydun" kartı, kapatılabilir). *S · d* · KVKK: yok
 - [ ] **ED6** (P1) **Sekme bağlam menüsü tamamlama:** yolu kopyala, gezginde göster, sağdaki sekmeleri kapat, kaydedilmemişleri kapat, sabitle (var olanlarla tutarlı sıra). *S · d* · KVKK: yok

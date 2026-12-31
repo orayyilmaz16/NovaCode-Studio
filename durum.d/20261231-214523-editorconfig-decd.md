@@ -1,0 +1,1 @@
+- 01.01.2027: ED3 bitti: kaydederken .editorconfig (trim/son satır sonu) ayarın önüne geçer (editorConfig.ts, 19 denetim). Sıradaki P1: ED6, GZ2, GZ5, YZ2, YZ6, GT3, GT7... Açık: ED3 indent/eol kapsamı. <!-- alan: editor-tools -->
