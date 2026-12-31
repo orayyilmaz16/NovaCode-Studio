@@ -1,18 +1,18 @@
 ---
 type: katalog
 purpose: GitHub Actions iş akışları: tetikleyici, zamanlama, zaman aşımı, gizli anahtar adları
-kaynak-ozeti: dfeef4c11f1c
+kaynak-ozeti: dc50dffe03d0
 ---
 # İş akışları kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `dfeef4c11f1c`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `dc50dffe03d0`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 33 iş akışı. Gizli anahtarın yalnız ADI yazılır.
 
 | Dosya | Ad | Tetik | Cron | İş | Zaman aşımı | Gizli anahtar adları | Bot PR belirteci |
 |---|---|---|---|---|---|---|---|
 | `auto-fix.yml` | Otomatik düzeltme (mekanik kapı, ücretsiz) | workflow_dispatch | — | 1 | 1 | — | GITHUB_TOKEN |
-| `auto-release.yml` | Otomatik sürüm hazırlığı | push, schedule, workflow_dispatch | `17 5 * * *` | 1 | 1 | RELEASE_TOKEN | RELEASE_TOKEN |
+| `auto-release.yml` | Otomatik sürüm hazırlığı | push, schedule, workflow_dispatch | `17 5 * * *` | 1 | 1 | APP_PRIVATE_KEY, RELEASE_TOKEN | RELEASE_TOKEN |
 | `backfill-desktop.yml` | Eski sürümlere macOS ve Linux paketi ekle | workflow_dispatch | — | 2 | 2 | — | — |
 | `beta-haftalik.yml` | Haftalık beta (ön sürüm) | schedule, workflow_dispatch | `20 7 * * 3` | 1 | 1 | — | — |
 | `ci-cd.yml` | CI/CD - Kalite, Güvenlik, Sürüm, Masaüstü Release | push, pull_request, workflow_dispatch | — | 12 | 12 | CSC_KEY_PASSWORD, CSC_LINK | — |
@@ -36,12 +36,12 @@ kaynak-ozeti: dfeef4c11f1c
 | `release-finalize.yml` | Sürüm etiketini tamamla | push, schedule, workflow_run, workflow_dispatch | `7 * * * *` | 1 | 1 | — | — |
 | `repo-meta.yml` | Depo bilgileri (About ve etiketler) | push, schedule, workflow_dispatch | `23 5 * * 1` | 1 | 1 | REPO_META_TOKEN | — |
 | `rollout.yml` | Kademeli yayın (elle) | workflow_dispatch | — | 1 | 1 | — | — |
-| `runtime-watch.yml` | Electron, Chromium ve Node.js izleyici | schedule, workflow_dispatch | `37 3,15 * * *` | 1 | 1 | RELEASE_TOKEN | RELEASE_TOKEN |
+| `runtime-watch.yml` | Electron, Chromium ve Node.js izleyici | schedule, workflow_dispatch | `37 3,15 * * *` | 1 | 1 | APP_PRIVATE_KEY, RELEASE_TOKEN | RELEASE_TOKEN |
 | `scorecard.yml` | OpenSSF Scorecard (haftalık) | push, schedule, workflow_dispatch | `33 4 * * 2` | 1 | 1 | — | — |
 | `security.yml` | Güvenlik Taraması | push, pull_request, schedule, workflow_dispatch | `11 5 * * 1` | 8 | 6 | — | — |
 | `sprint-cadence.yml` | Sprint otomasyonu (haftalık) | schedule, workflow_dispatch | `5 5 * * 1` | 1 | 1 | — | — |
 | `template-fresh.yml` | Şablon güncelliği | schedule, workflow_dispatch | `29 6 * * 1` | 1 | 1 | — | — |
-| `test-weights.yml` | Test ağırlıklarını yenile (haftalık) | schedule, workflow_dispatch | `7 3 * * 0` | 1 | 1 | RELEASE_TOKEN | RELEASE_TOKEN |
+| `test-weights.yml` | Test ağırlıklarını yenile (haftalık) | schedule, workflow_dispatch | `7 3 * * 0` | 1 | 1 | APP_PRIVATE_KEY, RELEASE_TOKEN | RELEASE_TOKEN |
 | `wiki-sync.yml` | Wiki yayınla | push, workflow_dispatch | — | 1 | 1 | — | — |
 | `windows-tests.yml` | Windows ve macOS testleri (gece) | schedule, workflow_dispatch | `41 2 * * *` | 2 | 2 | — | — |
 

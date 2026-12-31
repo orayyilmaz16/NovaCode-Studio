@@ -33,6 +33,6 @@ status: güncel
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[security-kvkk]]
-- **Kardeş notlar:** [[coklu-klasor]] · [[kvkk-veri-envanteri-taslak]] · [[security-denetim-gecmisi]] · [[security-dis-istekler]] · [[security-eklenti-mcp-turlar]] · [[security-ipc-kanallari]]
+- **Kardeş notlar:** [[coklu-klasor]] · [[github-app-oauth-degerlendirme]] · [[kvkk-veri-envanteri-taslak]] · [[security-denetim-gecmisi]] · [[security-dis-istekler]] · [[security-eklenti-mcp-turlar]] · [[security-ipc-kanallari]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -125,13 +125,13 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 2 not): `ROADMAP.md` (2), `CODE_OF_CONDUCT.md` (4)
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): yok · gerekçeli ayrık: 6
-- Kasa ölçümü: 47 aksiyon, 141 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 391 test dosyası
+- Kasa ölçümü: 47 aksiyon, 143 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 391 test dosyası
 - Doğrulama tarihi (>180 gün, `verified` ya da eski işaretle; "içerik hâlâ doğru mu?"): yok
 - Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.7 KB, tipik işe başlangıç ≈ 6389 jeton; en büyükler: ai-assistant 16.8 KB (+ayrıntı 139 KB), ui-design 16.7 KB (+ayrıntı 42 KB), audit 15.7 KB (+ayrıntı 0 KB)
 - Tutarsız sayı (canlı belgelerde "N aksiyon/tuval/iş akışı" ≠ gerçek): yok
 - Yazım denetimi (el yazısı notlar): ISO tarih 0, e-posta 0, anahtar kalıbı 0
-- Ön yazı şeması: 215 not, 190 notta `status`, 0 hata
-- Grafik bütçesi: 490/600 not; en çok bağlı 10 notun kenar payı %35 (uyarı eşiği %45); en büyük merkezler: MAP.md (467), SURUM-HARITASI.md (201), VERSIONS.md (163), actions/security-kvkk.md (106)
+- Ön yazı şeması: 217 not, 192 notta `status`, 0 hata
+- Grafik bütçesi: 493/600 not; en çok bağlı 10 notun kenar payı %35 (uyarı eşiği %45); en büyük merkezler: MAP.md (471), SURUM-HARITASI.md (202), VERSIONS.md (164), actions/security-kvkk.md (108)
 - Bağlantı üçgeni (aksiyon → ayrıntı → test → karar; bilgi): kararda anılmayan 5/47 (collab-invite, http-client, preview, sync-deploy, wiki), ayrıntısı olmayan 24/47, testsiz 0/47
 - Dizin hijyeni (hiçbir notun bağlamadığı tuval/Base/ek: yok; yalnız .gitkeep taşıyan klasör: `docs/brain/ekler`)
 - Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/391

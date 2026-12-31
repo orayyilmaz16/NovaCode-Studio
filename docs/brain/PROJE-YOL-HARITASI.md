@@ -39,6 +39,7 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 ## B. Kurucu ve hesap işleri (yalnız kurucu yapar, ben hazırlarım)
 - [x] **B1** (P1, kurucu) **Windows kod imzalama (S-04).** *M · y* — **Bitti 31.12.2026:** Kurucu kararı: şimdilik imzasız dağıtım; SmartScreen uyarısı sürer (README/wiki söyler).
 - [ ] **B2** (P1, kurucu) **GitHub App ile `RELEASE_TOKEN`:** kişisel PAT'e bağımlılığı kaldırır; bot PR'larının CI'ı kendiliğinden tetiklenir. Adımlar `ci-cd-kurucu-adimlari` notunda (anahtarı sohbete yapıştırma). *S · y*
+  - *31.12.2026:* iş akışları hazır ve isteğe bağlı (`APP_CLIENT_ID` değişkeni yoksa davranış aynı); kurucunun 5 adımı [[details/ci-cd-kurucu-adimlari|kurucu adımları]] E4'te.
 - [x] **B3** (P2, kurucu) **macOS notarization.** *S · y* — **Bitti 31.12.2026:** Kurucu kararı: macOS deneysel ve imzasız; README/wiki "deneysel" der.
 - [x] **B4** (P2, kurucu) **Kuruluşa taşıma (D5).** *S · y* — **Bitti 31.12.2026:** Kurucu kararı: kişisel hesapta kalınır; ihtiyaç doğarsa yeniden değerlendirilir.
 - [ ] **B5** (P2, kurucu) **Hukuk onayı:** [[details/kvkk-veri-envanteri-taslak|KVKK veri envanteri taslağı]] ve 6 açık soru (veri sorumlusu, aydınlatma, yurt dışı aktarım, VERBİS, analitik rıza metni, saklama). Onaysız analitik açılmaz. *M · y*
@@ -46,6 +47,7 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 - [x] **B7** (P2, kurucu) **Alan adı ve e-posta.** *S · y* — **Bitti 31.12.2026:** Kurucu kararı: ayrı proje adresi yok; destek ve güvenlik bildirimi GitHub kanallarından.
 - [x] **B8** (P3, kurucu) **Sponsorluk/bağış.** *S · d* — **Bitti 31.12.2026:** Kurucu kararı: sponsorluk/bağış şimdilik yok; `FUNDING.yml` eklenmez.
 - [ ] **B9** (P3, kurucu) **Marka ve ad:** "NovaCode Studio" adı için marka/ad çakışması taraması (ürün adı, alan adı, mağaza adı). Hukuki işlem kurucuda. *S · y*
+  - *31.12.2026:* ön web taraması [[details/marka-taramasi|yapıldı]] (birebir ürün yok; "Nova" kelimesi aynı kategoride yoğun, Panic Nova en büyük risk); resmî TÜRKPATENT/EUIPO taraması ve hukuk görüşü kurucuda, ad aynı kalır.
 
 ## C. Güvenlik ve KVKK
 - [x] **C1** (P1) S-04 kapanana kadar **imzasız dağıtımın riskini belgele**: kurulum sayfasında SHA-256/sağlama toplamı doğrulama adımı, `latest.yml` SHA-512 güveni, SLSA provenans nasıl doğrulanır (wiki TR+EN). *S · d* — **Bitti 31.12.2026:** wiki Kurulum/Installation: `gh attestation verify` ve latest.yml SHA-512 karşılaştırma adımları (TR+EN).
@@ -58,6 +60,7 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 - [x] **C8** (P2) **Yapay zekâ veri akışı yeniden denetimi:** sağlayıcı yerel (Ollama) olduğundan veri çıkmıyor; MCP sunucularına giden araç girdisi ve `.http` istemcisi kullanıcı eylemiyle. KVKK tablosunda bu iki çıkış kapısının açık rıza metni ve "göndermeden önce göster" davranışı testle sabitlensin. *M · y* — **Bitti 31.12.2026:** agent-egress-consent.test.cjs: MCP salt okunur olmayan araç çağrıdan önce onay ister, kapatılan araç çağrılmaz, .http yalnız kullanıcı eylemiyle ve ağ korumasıyla gider; ilk gönderim rızası ve veri akışı özeti zaten data-flow-summary testinde.
 - [ ] **C9** (P2) **S-27 kalan boşluk:** dikte ikilisi ilk kullanımda güven. Kullanıcı kendi kurulumunu seçtiğinde imza/özet gösterimi ve "tanımlı sürüm" listesi. *M · o*
 - [ ] **C10** (P2) **S-18 yeniden değerlendirme:** OAuth `repo` kapsamı yerine GitHub App (ince ayarlı izinler) kullanıcı hesabı akışı; ürün kararı, kurucu ile. *L · y*
+  - *31.12.2026:* değerlendirme yazıldı: [[details/github-app-oauth-degerlendirme|öneri: `repo` kapsamı kalsın, dar mod sonra isteğe bağlı]]; karar kurucuda.
 - [ ] **C11** (P3) **Güvenlik duyuruları:** `SECURITY.md` yanıt sürelerini ölç (ilk yanıt/çözüm hedefi), özel güvenlik danışmanlığı (GHSA) şablonu ve CVE süreci notu. *S · d*
 - [ ] **C12** (P3) **Penetrasyon deneme listesi:** sync sunucusu (WebSocket, token, oda adı), `.http` istemcisi (SSRF, yönlendirme), eklenti çalışma ortamı (yalıtım kaçışı) için elle test senaryoları; bulgular BACKLOG'a. *L · d*
 - [ ] **C13** (P3) **Günlük/çökme verisinde kişisel veri taraması:** yerel çökme günlüğü, ajan geçmişi ve karşılama sayacı için "kişisel veri sızıyor mu" fuzz testi (yol, kullanıcı adı, e-posta kalıbı). *M · o*

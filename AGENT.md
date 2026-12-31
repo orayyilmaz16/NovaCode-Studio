@@ -155,7 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
-- 31.12.2026: Dalga 2 kurucu kararları işlendi: B1 imzasız, B3 macOS deneysel, B4 kişisel hesap, B7/A7 GitHub kanalları + noreply, B8 yok, I10 yok, J4 yalnız GitHub, O5 ROADMAP.md yayında. Açık: B2 GitHub App, B5 hukuk onayı, B6 analitik sunucusu, B9 marka taraması, C10 OAuth kapsamı (kurucu işi). <!-- alan: versioning -->
+- 31.12.2026: Dalga 2 kurucu kararları işlendi: B1 imzasız, B3 macOS deneysel, B4 kişisel hesap, B7/A7 GitHub kanalları + noreply, B8 yok, I10 yok, J4 yalnız GitHub, O5 ROADMAP.md yayında. Açık: B2 (kurucu 5 adım), C10 (karar), B9 (resmî tarama), B5, B6 (kurucu işleri). <!-- alan: versioning -->
 - 31.12.2026: G4 dilim 4: 8 JSON yazma çağrısı writeJson/removeKey'e taşındı; yardımcı genel localStorage'a da düşer. Açık: G4 okuma tarafı ve ~35 çağrı, AYARLAR bağlama; G1 sekme durumu; G2; G3 kalan. <!-- alan: security-kvkk -->
 - 31.12.2026: G4 dilim 3: 11 bayrak çağrısı localStore'a taşındı; eski G1/G3/G4 devir notlarındaki yinelenen açık işler tek nota indirildi. Açık: yok (sonraki devir notunda: proje-g4d). <!-- alan: security-kvkk -->
 - 31.12.2026: G4 dilim 2: localStore.ts yardımcısı + test, iki ajan panelinde kullanıldı. Açık: yok (sonraki devir notunda: proje-g4c). <!-- alan: security-kvkk -->

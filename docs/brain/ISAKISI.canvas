@@ -7,17 +7,17 @@
 			"x": -24,
 			"y": -64,
 			"width": 468,
-			"height": 4612,
+			"height": 4641,
 			"color": "4"
 		},
 		{
 			"id": "w-auto-release",
 			"type": "text",
-			"text": "## Otomatik sürüm hazırlığı\n\n`auto-release.yml`\n\nTetik: push, zamanlı, elle · cron 17 5 * * *\n\nİş: 1 · zaman aşımı: 1\n\nGizli anahtar adları: RELEASE_TOKEN",
+			"text": "## Otomatik sürüm hazırlığı\n\n`auto-release.yml`\n\nTetik: push, zamanlı, elle · cron 17 5 * * *\n\nİş: 1 · zaman aşımı: 1\n\nGizli anahtar adları: APP_PRIVATE_KEY, RELEASE_TOKEN",
 			"x": 0,
 			"y": 0,
 			"width": 420,
-			"height": 280,
+			"height": 309,
 			"color": "4"
 		},
 		{
@@ -25,7 +25,7 @@
 			"type": "text",
 			"text": "## CI/CD - Kalite, Güvenlik, Sürüm, Masaüstü Release\n\n`ci-cd.yml`\n\nTetik: push, PR, elle\n\nİş: 12 · zaman aşımı: 12\n\nGizli anahtar adları: CSC_KEY_PASSWORD, CSC_LINK",
 			"x": 0,
-			"y": 320,
+			"y": 349,
 			"width": 420,
 			"height": 348,
 			"color": "4"
@@ -35,7 +35,7 @@
 			"type": "text",
 			"text": "## Bağımlılık PR incelemesi\n\n`dep-review.yml`\n\nTetik: PR\n\nİş: 1 · zaman aşımı: 1",
 			"x": 0,
-			"y": 708,
+			"y": 737,
 			"width": 420,
 			"height": 237,
 			"color": "4"
@@ -45,7 +45,7 @@
 			"type": "text",
 			"text": "## Dependabot güvenli güncellemeleri otomatik birleştir\n\n`dependabot-automerge.yml`\n\nTetik: PR\n\nİş: 1 · zaman aşımı: 1",
 			"x": 0,
-			"y": 985,
+			"y": 1014,
 			"width": 420,
 			"height": 276,
 			"color": "4"
@@ -55,7 +55,7 @@
 			"type": "text",
 			"text": "## Docker - Derle, Test, Yayınla, Dağıt\n\n`docker.yml`\n\nTetik: push, PR, elle\n\nİş: 3 · zaman aşımı: 3",
 			"x": 0,
-			"y": 1301,
+			"y": 1330,
 			"width": 420,
 			"height": 237,
 			"color": "4"
@@ -65,7 +65,7 @@
 			"type": "text",
 			"text": "## Sağlık ve güvenlik izleme\n\n`health-monitor.yml`\n\nTetik: push, zamanlı, elle · cron 23 */6 * * *\n\nİş: 1 · zaman aşımı: 1\n\nGizli anahtar adları: NOVA_SYNC_HEALTH_URL, NOVA_SYNC_METRICS_TOKEN, SECURITY_ALERTS_TOKEN",
 			"x": 0,
-			"y": 1578,
+			"y": 1607,
 			"width": 420,
 			"height": 309,
 			"color": "4"
@@ -75,7 +75,7 @@
 			"type": "text",
 			"text": "## PR çakışma bildirimi\n\n`pr-conflict.yml`\n\nTetik: push, zamanlı, elle · cron 43 6 * * *\n\nİş: 1 · zaman aşımı: 1",
 			"x": 0,
-			"y": 1927,
+			"y": 1956,
 			"width": 420,
 			"height": 237,
 			"color": "4"
@@ -85,7 +85,7 @@
 			"type": "text",
 			"text": "## PR etiketleme\n\n`pr-etiket.yml`\n\nTetik: PR\n\nİş: 1 · zaman aşımı: 1",
 			"x": 0,
-			"y": 2204,
+			"y": 2233,
 			"width": 420,
 			"height": 237,
 			"color": "4"
@@ -95,7 +95,7 @@
 			"type": "text",
 			"text": "## PR özeti\n\n`pr-summary.yml`\n\nTetik: PR\n\nİş: 1 · zaman aşımı: 1",
 			"x": 0,
-			"y": 2481,
+			"y": 2510,
 			"width": 420,
 			"height": 237,
 			"color": "4"
@@ -105,7 +105,7 @@
 			"type": "text",
 			"text": "## Proje senkronu (issue ve PR → Projects)\n\n`project-sync.yml`\n\nTetik: PR, issues\n\nİş: 1 · zaman aşımı: 1\n\nGizli anahtar adları: PROJECT_TOKEN",
 			"x": 0,
-			"y": 2758,
+			"y": 2787,
 			"width": 420,
 			"height": 280,
 			"color": "4"
@@ -115,7 +115,7 @@
 			"type": "text",
 			"text": "## Sürüm etiketini tamamla\n\n`release-finalize.yml`\n\nTetik: push, zamanlı, zincir, elle · cron 7 * * * *\n\nİş: 1 · zaman aşımı: 1",
 			"x": 0,
-			"y": 3078,
+			"y": 3107,
 			"width": 420,
 			"height": 266,
 			"color": "4"
@@ -125,7 +125,7 @@
 			"type": "text",
 			"text": "## Depo bilgileri (About ve etiketler)\n\n`repo-meta.yml`\n\nTetik: push, zamanlı, elle · cron 23 5 * * 1\n\nİş: 1 · zaman aşımı: 1\n\nGizli anahtar adları: REPO_META_TOKEN",
 			"x": 0,
-			"y": 3384,
+			"y": 3413,
 			"width": 420,
 			"height": 280,
 			"color": "4"
@@ -135,7 +135,7 @@
 			"type": "text",
 			"text": "## OpenSSF Scorecard (haftalık)\n\n`scorecard.yml`\n\nTetik: push, zamanlı, elle · cron 33 4 * * 2\n\nİş: 1 · zaman aşımı: 1",
 			"x": 0,
-			"y": 3704,
+			"y": 3733,
 			"width": 420,
 			"height": 237,
 			"color": "4"
@@ -145,7 +145,7 @@
 			"type": "text",
 			"text": "## Güvenlik Taraması\n\n`security.yml`\n\nTetik: push, PR, zamanlı, elle · cron 11 5 * * 1\n\nİş: 8 · zaman aşımı: 6",
 			"x": 0,
-			"y": 3981,
+			"y": 4010,
 			"width": 420,
 			"height": 266,
 			"color": "4"
@@ -155,7 +155,7 @@
 			"type": "text",
 			"text": "## Wiki yayınla\n\n`wiki-sync.yml`\n\nTetik: push, elle\n\nİş: 1 · zaman aşımı: 1",
 			"x": 0,
-			"y": 4287,
+			"y": 4316,
 			"width": 420,
 			"height": 237,
 			"color": "4"
@@ -167,7 +167,7 @@
 			"x": 456,
 			"y": -64,
 			"width": 468,
-			"height": 3778,
+			"height": 3836,
 			"color": "5"
 		},
 		{
@@ -253,11 +253,11 @@
 		{
 			"id": "w-runtime-watch",
 			"type": "text",
-			"text": "## Electron, Chromium ve Node.js izleyici\n\n`runtime-watch.yml`\n\nTetik: zamanlı, elle · cron 37 3,15 * * *\n\nİş: 1 · zaman aşımı: 1\n\nGizli anahtar adları: RELEASE_TOKEN",
+			"text": "## Electron, Chromium ve Node.js izleyici\n\n`runtime-watch.yml`\n\nTetik: zamanlı, elle · cron 37 3,15 * * *\n\nİş: 1 · zaman aşımı: 1\n\nGizli anahtar adları: APP_PRIVATE_KEY, RELEASE_TOKEN",
 			"x": 480,
 			"y": 2259,
 			"width": 420,
-			"height": 280,
+			"height": 309,
 			"color": "5"
 		},
 		{
@@ -265,7 +265,7 @@
 			"type": "text",
 			"text": "## Sprint otomasyonu (haftalık)\n\n`sprint-cadence.yml`\n\nTetik: zamanlı, elle · cron 5 5 * * 1\n\nİş: 1 · zaman aşımı: 1",
 			"x": 480,
-			"y": 2579,
+			"y": 2608,
 			"width": 420,
 			"height": 237,
 			"color": "5"
@@ -275,7 +275,7 @@
 			"type": "text",
 			"text": "## Şablon güncelliği\n\n`template-fresh.yml`\n\nTetik: zamanlı, elle · cron 29 6 * * 1\n\nİş: 1 · zaman aşımı: 1",
 			"x": 480,
-			"y": 2856,
+			"y": 2885,
 			"width": 420,
 			"height": 237,
 			"color": "5"
@@ -283,11 +283,11 @@
 		{
 			"id": "w-test-weights",
 			"type": "text",
-			"text": "## Test ağırlıklarını yenile (haftalık)\n\n`test-weights.yml`\n\nTetik: zamanlı, elle · cron 7 3 * * 0\n\nİş: 1 · zaman aşımı: 1\n\nGizli anahtar adları: RELEASE_TOKEN",
+			"text": "## Test ağırlıklarını yenile (haftalık)\n\n`test-weights.yml`\n\nTetik: zamanlı, elle · cron 7 3 * * 0\n\nİş: 1 · zaman aşımı: 1\n\nGizli anahtar adları: APP_PRIVATE_KEY, RELEASE_TOKEN",
 			"x": 480,
-			"y": 3133,
+			"y": 3162,
 			"width": 420,
-			"height": 280,
+			"height": 309,
 			"color": "5"
 		},
 		{
@@ -295,7 +295,7 @@
 			"type": "text",
 			"text": "## Windows ve macOS testleri (gece)\n\n`windows-tests.yml`\n\nTetik: zamanlı, elle · cron 41 2 * * *\n\nİş: 2 · zaman aşımı: 2",
 			"x": 480,
-			"y": 3453,
+			"y": 3511,
 			"width": 420,
 			"height": 237,
 			"color": "5"

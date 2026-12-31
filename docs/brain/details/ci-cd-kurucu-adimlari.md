@@ -14,8 +14,15 @@ status: güncel
 - **KVKK:** imza servisi yalnız derlenmiş paketi görür; kişisel veri yok.
 
 ## E4: GitHub App ile `RELEASE_TOKEN`
-- **Neden:** auto-release/test-weights PR'larının CI'ı kendiliğinden tetiklemesi; kişisel PAT'e bağımlılığın kalkması.
-- **Adım:** Settings → Developer settings → GitHub Apps → New: izinler `contents: write`, `pull-requests: write` (yalnız bu depo). App ID ve private key'i depo secret'ı olarak ekle (`APP_ID`, `APP_PRIVATE_KEY`; **anahtarı sohbete yapıştırma**). Sonra bana "App hazır" de; `actions/create-github-app-token` (SHA sabit) adımını iki iş akışına ben eklerim.
+- **Neden:** auto-release / runtime-watch / test-weights PR'larının CI'ı kendiliğinden tetiklemesi; kişisel PAT'e bağımlılığın kalkması.
+- **Durum (31.12.2026):** iş akışları hazır (opt-in). `APP_CLIENT_ID` **değişkeni** tanımlıysa üç iş akışı `actions/create-github-app-token` (SHA sabit, v3.5.0) ile kısa ömürlü belirteç üretir; tanımlı değilse bugünkü sıra sürer: `RELEASE_TOKEN` (PAT) → `GITHUB_TOKEN`. Bu yüzden App kurulmadan hiçbir şey değişmez.
+- **Senin adımların (anahtarı sohbete yapıştırma):**
+  1. Settings → Developer settings → GitHub Apps → **New GitHub App**: Webhook kapalı; izinler yalnız **Contents: Read and write**, **Pull requests: Read and write** (Metadata otomatik okunur). "Only on this account".
+  2. Oluşturduktan sonra **Client ID**'yi kopyala; **Generate a private key** ile `.pem` indir.
+  3. App'in **Install App** sayfasından yalnız bu depoya kur (Only select repositories → NovaCode-Studio).
+  4. Depo Settings → Secrets and variables → Actions: **Variables** → `APP_CLIENT_ID` = Client ID; **Secrets** → `APP_PRIVATE_KEY` = `.pem` dosyasının tüm içeriği. `.pem`'i sonra sil.
+  5. Doğrula: "Otomatik sürüm hazırlığı" iş akışını elle çalıştır (workflow_dispatch) ya da sonraki push'u bekle; bot PR'ında "Kalite, Güvenlik ve Performans" kendiliğinden başlamalı. Olmazsa değişkeni sil: eski davranışa döner (geri dönüş).
+- **KVKK:** kişisel veri yok; App yalnız bu depoya içerik/PR yazar. Eski `RELEASE_TOKEN` (PAT) çalıştığı doğrulanınca silinebilir.
 
 ## D5: Kuruluşa taşıma (isteğe bağlı)
 - **Neden:** merge queue, ortam onaycıları ve ruleset rolleri kişisel hesapta yok ya da kısıtlı.
