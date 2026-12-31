@@ -14,7 +14,15 @@ export function handWritten(root = ROOT) {
 }
 /** Kod bloğu, satır içi kod, ön yazı, HTML yorumu ve bağlantı hedeflerini atar: kalan düz yazı. */
 export function proseOf(text) {
-  return String(text).replace(/^---\n[\s\S]*?\n---\n/, "").replace(/```[\s\S]*?```/g, "").replace(/<!--[\s\S]*?-->/g, "").replace(/`[^`\n]*`/g, "").replace(/\]\([^)]*\)/g, "]").replace(/\[\[[^\]]*\]\]/g, "").replace(/https?:\/\/\S+/g, "");
+  // Her kalıp, değişim bitene dek tekrarlanır: tek geçiş iç içe/kesişen işaretlerden parça bırakabilir (CodeQL: incomplete-multi-character-sanitization)
+  const strip = (s, re, to = "") => { let prev; do { prev = s; s = s.replace(re, to); } while (s !== prev); return s; };
+  let t = String(text).replace(/^---\n[\s\S]*?\n---\n/, "");
+  t = strip(t, /```[\s\S]*?```/g);
+  t = strip(t, /<!--[\s\S]*?-->/g);
+  t = strip(t, /`[^`\n]*`/g);
+  t = strip(t, /\]\([^)]*\)/g, "]");
+  t = strip(t, /\[\[[^\]]*\]\]/g);
+  return strip(t, /https?:\/\/\S+/g);
 }
 /** P11: düz yazıda ISO tarih (GG.AA.YYYY olmalı), e-posta ve anahtar kalıpları. Dönen: { iso:[{f,v}], mail:[...], secret:[...] }. */
 export function styleFindings(root = ROOT) {
