@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.20 - 31.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Proje beyni gezgini:** notların içinde tam metin arama, "bu notu anan notlar", içindekiler ve son açılan/sabitlenen notlar eklendi. Listeler yalnız bu bilgisayarda tutulur.
+
+### English
+#### New features
+- **Project brain browser:** full-text search inside notes, backlinks, a table of contents and recent/pinned notes. The lists stay on this computer only.
+
 ## 1.44.19 - 31.12.2026
 <!-- level: patch -->
 ### Türkçe

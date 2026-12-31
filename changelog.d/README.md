@@ -24,7 +24,6 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 ## Parçalar (otomatik)
 
 - [[20261231-061347-wiki-adres-tutarliligi-35b8|improve · Gizlilik sayfası]] → [[extensions]] · [[testing]] · [[versioning]]
-- [[20261231-060255-beyin-gezgini-v2-2a8c|feat · Proje beyni gezgini]] → [[explorer]] · [[qa-agile]] · [[search-palette]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
