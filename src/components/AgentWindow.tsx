@@ -44,6 +44,7 @@ import { McpBrandMark } from './McpBrandMark';
 import { mcpDisplayName } from '../services/connectorCatalog';
 import { loadSessions, type AiSession } from '../services/aiClient';
 import type { FileItem, GitFile } from '../types';
+import { writeFlag } from '../services/localStore';
 
 interface Props {
   /** Ajan sohbeti (AIAssistant); pencere çerçeveyi, yan gezintiyi ve sağ paneli sağlar. */
@@ -89,7 +90,7 @@ const flag = (k: string, d: boolean) => { try { const v = localStorage.getItem(k
 const REPO_KEY = 'nova.agentWin.repo';
 const loadRepo = () => { try { const v = localStorage.getItem(REPO_KEY) ?? ''; return /^[\w.-]+\/[\w.-]+$/.test(v) ? v : ''; } catch { return ''; } };
 const saveRepo = (v: string) => { try { if (v) localStorage.setItem(REPO_KEY, v); else localStorage.removeItem(REPO_KEY); } catch { /* depolama kapalı */ } };
-const save = (k: string, v: boolean) => { try { localStorage.setItem(k, v ? '1' : '0'); } catch { /* depolama kapalı */ } };
+const save = (k: string, v: boolean) => { writeFlag(k, v); };
 type PaneTab = 'plan' | 'board' | 'changes' | 'files' | 'browser';
 const PANES: { k: PaneTab; Icon: typeof ListChecks; label: () => string }[] = [
   { k: 'plan', Icon: ListChecks, label: () => t('agentWinPlan') },

@@ -12,7 +12,7 @@ const found = new Set();
     if (e.isDirectory()) walk(p);
     else if (/\.(ts|tsx)$/.test(e.name)) {
       const s = fs.readFileSync(p, 'utf8');
-      if (!/localStorage|sessionStorage|loadStoredNumber|storage/i.test(s)) continue;
+      if (!/localStorage|sessionStorage|loadStoredNumber|localStore|storage/i.test(s)) continue;
       for (const m of s.matchAll(/['"`](nova\.[A-Za-z0-9_.-]+)['"`]/g)) found.add(m[1]);
     }
   }

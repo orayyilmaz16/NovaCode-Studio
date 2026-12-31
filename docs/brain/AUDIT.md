@@ -87,7 +87,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | Q-ANY | `src/services/editorDispose.ts:6,7` | `any` kullanımı (strict tip güvenliği) (2×) |
 | düşük | Q-ANY | `src/services/envMask.ts:37` | `any` kullanımı (strict tip güvenliği) |
 | düşük | Q-ANY | `src/services/httpClient.ts:52` | `any` kullanımı (strict tip güvenliği) |
-| düşük | Q-ANY | `src/services/nextEditMonaco.ts:14,49,55` | `any` kullanımı (strict tip güvenliği) (3×) |
+| düşük | Q-ANY | `src/services/nextEditMonaco.ts:15,50,56` | `any` kullanımı (strict tip güvenliği) (3×) |
 | düşük | Q-CONSOLE | `src/components/StructuralSearch.tsx:9` | Kalan console.log |
 | düşük | Q-CONSOLE | `src/i18n/uiTextAiPreview.ts:683` | Kalan console.log |
 | düşük | Q-EMPTY-CATCH | `electron/app/update-helper.cjs:55,69` | Boş catch: hata yutuluyor (2×) |
@@ -127,11 +127,11 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): yok · gerekçeli ayrık: 6
 - Kasa ölçümü: 47 aksiyon, 141 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 391 test dosyası
 - Doğrulama tarihi (>180 gün, `verified` ya da eski işaretle; "içerik hâlâ doğru mu?"): yok
-- Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.7 KB, tipik işe başlangıç ≈ 6389 jeton; en büyükler: ui-design 16.9 KB (+ayrıntı 42 KB), ai-assistant 16.8 KB (+ayrıntı 139 KB), audit 15.7 KB (+ayrıntı 0 KB)
+- Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.7 KB, tipik işe başlangıç ≈ 6389 jeton; en büyükler: ai-assistant 16.8 KB (+ayrıntı 139 KB), ui-design 16.7 KB (+ayrıntı 42 KB), audit 15.7 KB (+ayrıntı 0 KB)
 - Tutarsız sayı (canlı belgelerde "N aksiyon/tuval/iş akışı" ≠ gerçek): yok
 - Yazım denetimi (el yazısı notlar): ISO tarih 0, e-posta 0, anahtar kalıbı 0
 - Ön yazı şeması: 215 not, 190 notta `status`, 0 hata
-- Grafik bütçesi: 486/600 not; en çok bağlı 10 notun kenar payı %35 (uyarı eşiği %45); en büyük merkezler: MAP.md (465), SURUM-HARITASI.md (198), VERSIONS.md (160), actions/security-kvkk.md (105)
+- Grafik bütçesi: 487/600 not; en çok bağlı 10 notun kenar payı %35 (uyarı eşiği %45); en büyük merkezler: MAP.md (466), SURUM-HARITASI.md (199), VERSIONS.md (161), actions/security-kvkk.md (106)
 - Bağlantı üçgeni (aksiyon → ayrıntı → test → karar; bilgi): kararda anılmayan 5/47 (collab-invite, http-client, preview, sync-deploy, wiki), ayrıntısı olmayan 24/47, testsiz 0/47
 - Dizin hijyeni (hiçbir notun bağlamadığı tuval/Base/ek: yok; yalnız .gitkeep taşıyan klasör: `docs/brain/ekler`)
 - Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/391

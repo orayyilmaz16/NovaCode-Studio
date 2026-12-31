@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261231-193314-yerel-depo-bayraklar-e32a|improve · Yerel depo]] → [[explorer]] · [[terminal]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

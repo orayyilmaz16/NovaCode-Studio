@@ -2,14 +2,15 @@ import { t } from '../i18n/uiText';
 import '../i18n/uiTextAiPreview';
 import { derivePattern, findNext, modelContext, parseModelEdit, type NextEdit } from './nextEdit';
 import { explain } from './debugAi';
+import { readFlag } from './localStore';
 
 // Sonraki düzenleme tahmini (G32) Monaco bağlantısı. Ayar: localStorage 'nova.nextEdit' = '1' (varsayılan kapalı; model/ağ yok, veri cihazdan çıkmaz).
 // Akış: bir satırı değiştirip ~0,7 sn durursan aynı parçanın başka geçtiği yer altı çizilir; Tab = oraya atla (seçer), Tab = uygula ve sıradakine geç, Esc = vazgeç.
 export const NEXT_EDIT_KEY = 'nova.nextEdit';
 export const NEXT_EDIT_MODEL_KEY = 'nova.nextEditModel'; // isteğe bağlı: kural bulamazsa YEREL modelden öner (varsayılan kapalı)
-const modelOn = () => { try { return localStorage.getItem(NEXT_EDIT_MODEL_KEY) === '1'; } catch { return false; } };
+const modelOn = () => readFlag(NEXT_EDIT_MODEL_KEY);
 const IDLE_MS = 700;
-const enabled = () => { try { return localStorage.getItem(NEXT_EDIT_KEY) === '1'; } catch { return false; } };
+const enabled = () => readFlag(NEXT_EDIT_KEY);
 
 export function attachNextEdit(ed: any, mon: any) {
   const ctxKey = ed.createContextKey('novaNextEdit', false);
