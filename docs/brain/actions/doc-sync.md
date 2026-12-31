@@ -79,7 +79,7 @@ Devir notlarındaki `Açık: …` maddeleri elle "yok"a çevriliyordu; bu yüzde
 - **Denetleyen testler:** `docsync.test.cjs`, `open-items.test.cjs`, `error-loop.test.cjs`, `setup-signing.test.cjs`
 - **İzlediği kod:** `scripts/doc-sync.mjs`, `scripts/draft-notes.mjs`, `scripts/error-loop.mjs`, `.claude/settings.json`, `scripts/setup-signing.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **İlgili kararlar (tahmini):** [[DECISIONS#31.12.2026 — kasa Katalog belgeleri (Dalga 6)|31.12.2026 — [kasa  Katalog belgeleri (Dalga 6)]] · [[karar-2026-12#16.12.2026 — ci Semgrep zorunlu kontrol; LLM yerine kural tabanlı PR özeti|16.12.2026 — [ci  Semgrep zorunlu kontrol; LLM yerine k…]] · [[karar-2026-12#16.12.2026 — test App/Landing memo, SEC-SRV-PATH kuralı, IPC girdi raporu, kararsız test geçmişi|16.12.2026 — [test  App/Landing memo, SEC-SRV-PATH kura…]] · [[karar-2026-12#03.12.2026 — ci Üst belgeler tutarlılık denetimiyle bağlandı|03.12.2026 — [ci  Üst belgeler tutarlılık denetimiyle b…]] · [[karar-2026-11#17.11.2026 (Sürümleme otomasyonu ve main koruması)|17.11.2026 (Sürümleme otomasyonu ve main koruması)]]
-- **Son sürümler (tahmini):** [[v1.44.2]] · [[v1.27.3]] · [[v1.27.1]]
+- **Son sürümler (tahmini):** [[v1.44.37]] · [[v1.44.2]] · [[v1.27.3]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 

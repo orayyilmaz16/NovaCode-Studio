@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.37 - 31.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Sürüm otomasyonu:** otomatik sürüm/ağırlık/çalışma zamanı PR'ları için isteğe bağlı GitHub App belirteci desteği eklendi (tanımlanmazsa davranış aynı).
+
+### English
+#### Improvements
+- **Release automation:** added optional GitHub App token support for the automated release/weights/runtime PRs (unchanged unless configured).
+
 ## 1.44.36 - 31.12.2026
 <!-- level: patch -->
 ### Türkçe
