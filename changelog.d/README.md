@@ -24,7 +24,6 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 ## Parçalar (otomatik)
 
 - [[20261231-162015-kabuk-yerlesim-son-klasorler-d444|improve · Kabuk düzeni]]
-- [[20261231-160836-son-commit-kancasi-327c|improve · Kabuk düzeni]] → [[git-github]] · [[explorer]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
