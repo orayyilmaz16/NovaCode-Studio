@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261231-174650-anlamsal-dizin-async-b6d2|improve · Anlamsal dizin]] → [[testing]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

@@ -72,13 +72,14 @@ function ensureExcluded(root) {
     if (!/^\.nova-cache\/?$/m.test(cur)) fs.appendFileSync(ex, (cur && !cur.endsWith('\n') ? '\n' : '') + '.nova-cache/\n');
   } catch { /* yazılamadı */ }
 }
-function saveCache(root, c) {
+/** Büyük JSON'u olay döngüsünü bloklamadan yazar (kurma sonunda). */
+async function saveCacheAsync(root, c) {
   const dir = path.join(root, '.nova-cache');
-  fs.mkdirSync(dir, { recursive: true });
+  await fs.promises.mkdir(dir, { recursive: true });
   ensureExcluded(root);
   const tmp = cachePath(root) + '.tmp';
-  fs.writeFileSync(tmp, JSON.stringify(c));
-  fs.renameSync(tmp, cachePath(root));
+  await fs.promises.writeFile(tmp, JSON.stringify(c));
+  await fs.promises.rename(tmp, cachePath(root));
 }
 
 /** Dizini kurar/günceller. progress({done,total}) çağrılır; signal ile iptal edilir. */
@@ -93,7 +94,7 @@ async function build(root, { base, fetchImpl = fetch, signal, progress = () => {
   const todo = [];
   for (const f of all) {
     if (signal && signal.aborted) return { ok: false, error: 'aborted' };
-    let st; try { st = fs.statSync(f); } catch { continue; }
+    let st; try { st = await fs.promises.stat(f); } catch { continue; } // async: büyük depoda olay döngüsünü bloklamaz (F3)
     if (!st.isFile() || st.size > MAX_FILE_BYTES) continue;
     const key = rel(root, f); const sig = `${Math.round(st.mtimeMs)}:${st.size}`;
     if (old[key] && old[key].sig === sig) { files[key] = old[key]; total += old[key].c.length; continue; }
@@ -108,7 +109,7 @@ async function build(root, { base, fetchImpl = fetch, signal, progress = () => {
   };
   for (const t of todo) {
     if (signal && signal.aborted) return { ok: false, error: 'aborted' };
-    let text; try { text = fs.readFileSync(t.f, 'utf8'); } catch { continue; }
+    let text; try { text = await fs.promises.readFile(t.f, 'utf8'); } catch { continue; }
     if (text.includes('\0')) continue;
     const parts = chunk(text);
     if (total + parts.length > MAX_CHUNKS) { truncated = true; continue; }
@@ -118,7 +119,7 @@ async function build(root, { base, fetchImpl = fetch, signal, progress = () => {
     done++; progress({ done, total: todo.length });
   }
   await flush();
-  saveCache(root, { v: 1, model, at: Date.now(), truncated, files });
+  await saveCacheAsync(root, { v: 1, model, at: Date.now(), truncated, files });
   return { ok: true, model, files: Object.keys(files).length, chunks: total, truncated };
 }
 
