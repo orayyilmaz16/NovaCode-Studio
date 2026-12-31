@@ -22,6 +22,6 @@ purpose: Ajan kontrol noktaları (G2): yazmadan önce eski içerik, "bu adımdan
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[agent-board]]
-- **Kardeş notlar:** [[ajan-eval-kosucusu]]
+- **Kardeş notlar:** [[agent-board-alt-gorev-devri-g27]] · [[ajan-eval-kosucusu]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -120,13 +120,15 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - **Kasa sağlık skoru: 90/100** (ceza: yaklaşan boyut −10)
 - Kabul listesi inceleyeni: kurucu 16
 - Bölme zamanı (aksiyon/ayrıntı ≥ 20 KB): yok
-- Yaklaşan (≥ 16 KB): [[actions/agent-board|agent-board]] 16 KB, [[actions/ai-assistant|ai-assistant]] 17 KB, [[actions/ci-cd|ci-cd]] 17 KB, [[actions/editor-tools|editor-tools]] 16 KB, [[actions/extensions|extensions]] 16 KB, [[actions/obsidian|obsidian]] 17 KB, [[actions/performance|performance]] 19 KB, [[actions/ui-design|ui-design]] 16 KB, [[actions/updates|updates]] 18 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 19 KB
+- Yaklaşan (≥ 16 KB): [[actions/ai-assistant|ai-assistant]] 17 KB, [[actions/extensions|extensions]] 16 KB, [[actions/performance|performance]] 16 KB, [[actions/ui-design|ui-design]] 16 KB, [[details/eklenti-api-tasarimi|eklenti-api-tasarimi]] 18 KB, [[details/is-yuku-7-tur|is-yuku-7-tur]] 19 KB
 - Diğer büyük notlar: yok
 - Kod notun önüne geçti (izlenen kod, aksiyon notundan >14 gün sonra değişti; ön yazı `watches`): yok
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 0 not): yok
-- Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): analytics, doc-sync, lsp, merge-conflicts, sync-deploy, testing
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/369
+- Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): yok · gerekçeli ayrık: 6
+- Kasa ölçümü: 47 aksiyon, 132 ayrıntı, 8 tuval, 9 Base dosyası, 15 grafik renk grubu, 370 test dosyası
+- Dizin hijyeni (hiçbir notun bağlamadığı tuval/Base/ek: yok; yalnız .gitkeep taşıyan klasör: `docs/brain/ekler`)
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/370
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 

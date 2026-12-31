@@ -90,8 +90,8 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | Bileşenler | 191 | 30095 | `SettingsPage.tsx` 1196, `FileTree.tsx` 1153, `GitPanel.tsx` 1118 |
 | Servisler | 271 | 21176 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 370 |
 | i18n | 51 | 12870 | `uiTextAi.ts` 1181, `uiTextTheme.ts` 1150, `uiText.ts` 1075 |
-| Betikler | 87 | 14098 | `e2e-live.cjs` 2615, `vault.mjs` 1383, `health-monitor.mjs` 679 |
-| Testler | 371 | 31271 | `github.test.cjs` 502, `vault.test.cjs` 498, `update.test.cjs` 486 |
+| Betikler | 87 | 14129 | `e2e-live.cjs` 2615, `vault.mjs` 1407, `health-monitor.mjs` 679 |
+| Testler | 372 | 31307 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
 | Sunucu | 2 | 587 | `sync-server.mjs` 451, `analytics-server.mjs` 136 |
 
 ## IPC kanalları
@@ -407,6 +407,7 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | [[DECISIONS]] | `docs/brain/DECISIONS.md` | Karar günlüğü |
 | [[karar-2026-11]] | `docs/brain/decisions/karar-2026-11.md` | Karar arşivi: Kasım 2026 |
 | [[karar-2026-12]] | `docs/brain/decisions/karar-2026-12.md` | Karar arşivi: Aralık 2026 |
+| [[agent-board-alt-gorev-devri-g27]] | `docs/brain/details/agent-board-alt-gorev-devri-g27.md` | Alt görev devri (G27) (ana nottan taşındı, 30.12.2026) |
 | [[ai-agent-modu]] | `docs/brain/details/ai-agent-modu.md` | Ajan modu: klasör kilidi, otonomi, derleme döngüsü ayrıntıları |
 | [[ai-agent-ozellestirme]] | `docs/brain/details/ai-agent-ozellestirme.md` | Özelleştirmeler penceresi, konum sekmesi, ortam menüsü ve sadeleştirme ayrıntıları |
 | [[ai-agent-window]] | `docs/brain/details/ai-agent-window.md` | Ayrı Ajanlar penceresi (Agent Window): düzen, sağ panel sekmeleri, konum, ortam menüsü, özelleştirmeler ve canlı eklenti bağlantıları |
@@ -431,11 +432,14 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | [[ajan-eval-kosucusu]] | `docs/brain/details/ajan-eval-kosucusu.md` | Ajan değerlendirme (eval) koşucusu: .nova/evals tanımları, doğrulama kontrolleri, güvenlik sınırları (G76) |
 | [[anlamsal-kod-dizini]] | `docs/brain/details/anlamsal-kod-dizini.md` | Yerel anlamsal kod dizini (G18): Ollama gömme, .nova-cache, @code anması, artımlı güncelleme, KVKK ve sınırlar |
 | [[arama-tarifleri]] | `docs/brain/details/arama-tarifleri.md` | Toplu yeniden düzenleme tarifleri (G35): .nova/recipes, yerleşik tarifler, arama paneli önizleme akışı, ajana devir, güvenlik |
+| [[ci-cd-electron-chromium-ve-node-js-hep-guncel-]] | `docs/brain/details/ci-cd-electron-chromium-ve-node-js-hep-guncel-.md` | Electron, Chromium ve Node.js hep güncel (25.11.2026) (ana nottan taşındı, 30.12.2026) |
 | [[ci-cd-gecmis]] | `docs/brain/details/ci-cd-gecmis.md` | CI/CD aksiyonunun tarihli geçmişi: denetim düzeltmeleri, PR #66 incelemesi, masaüstü derleme güvenilirliği |
 | [[ci-cd-guvenlik-kapilari-pr-da-hata-bildirimi-a]] | `docs/brain/details/ci-cd-guvenlik-kapilari-pr-da-hata-bildirimi-a.md` | Güvenlik kapıları PR'da, hata bildirimi, açılış ölçümü (16.12.2026) (ana nottan taşındı, 30.12.2026) |
 | [[ci-cd-kurucu-adimlari]] | `docs/brain/details/ci-cd-kurucu-adimlari.md` | CI/CD yol haritasında yalnız kurucunun hesabıyla yapılabilen işler: tam adımlar, neden, etkisi (30.12.2026) |
+| [[ci-cd-otomasyon-2026-11]] | `docs/brain/details/ci-cd-otomasyon-2026-11.md` | Otomasyon (2026-11) (ana nottan taşındı, 30.12.2026) |
 | [[ci-cd-otonom-akis-ozeti-25-11-2026]] | `docs/brain/details/ci-cd-otonom-akis-ozeti-25-11-2026.md` | Otonom akış özeti (25.11.2026) (ana nottan taşındı, 30.12.2026) |
 | [[ci-cd-pr-ozeti-16-12-2026-anahtarsiz]] | `docs/brain/details/ci-cd-pr-ozeti-16-12-2026-anahtarsiz.md` | PR özeti (16.12.2026, anahtarsız) (ana nottan taşındı, 30.12.2026) |
+| [[ci-cd-surum-hizlandirma-04-12-2026]] | `docs/brain/details/ci-cd-surum-hizlandirma-04-12-2026.md` | Sürüm hızlandırma (04.12.2026) (ana nottan taşındı, 30.12.2026) |
 | [[ci-cd-yol-haritasi-kayit]] | `docs/brain/details/ci-cd-yol-haritasi-kayit.md` | CI/CD yol haritası madde madde ilerleme kaydı (29-30.12.2026): ne yapıldı, ölçüm, gerekçe |
 | [[ci-cd-yol-haritasi]] | `docs/brain/details/ci-cd-yol-haritasi.md` | CI/CD, hızlı dağıtım, performans, ölçeklenebilirlik ve güvenlik için sıradaki iş listesi (öncelik, boyut, doğrulama ve risk ile; 29.12.2026) |
 | [[ci-hizlandirma-29-12]] | `docs/brain/details/ci-hizlandirma-29-12.md` | 29.12.2026 CI hızlandırma planı ve 18 maddelik CI/CD iş listesinin uygulama kayıtları (ölçümler, denenip geri alınanlar, açık işler) |
@@ -443,6 +447,7 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | [[cpu-profil]] | `docs/brain/details/cpu-profil.md` | CPU profil yorumlayıcı: .cpuprofile dosyasından en pahalı işlevler ve kural tabanlı öneriler (7. iş yükü G53) |
 | [[data-viewers-besinci-tur-24-12-2026-akisli-json-gorse]] | `docs/brain/details/data-viewers-besinci-tur-24-12-2026-akisli-json-gorse.md` | Beşinci tur (24.12.2026): akışlı JSON, görsel karşılaştırma, CSV dosyaya aktarma, "kim nerede" (ana nottan taşındı, 30.12.2026) |
 | [[editor-nav-4-tur]] | `docs/brain/details/editor-nav-4-tur.md` | Editör + gezgin dördüncü tur (24.12.2026): değişen dosya gezintisi, sekme grubu kapsamı, süzgeç dışlama, son değişenler, kısayollar, snippet uyarısı, büyük dosya görünümü |
+| [[editor-tools-diskle-karsilastir-23-12-2026-ikinci-tur]] | `docs/brain/details/editor-tools-diskle-karsilastir-23-12-2026-ikinci-tur.md` | Diskle karşılaştır (23.12.2026, ikinci tur) (ana nottan taşındı, 30.12.2026) |
 | [[editor-tools-dorduncu-tur-24-12-2026]] | `docs/brain/details/editor-tools-dorduncu-tur-24-12-2026.md` | Dördüncü tur (24.12.2026) (ana nottan taşındı, 30.12.2026) |
 | [[editor-tools-gezinti-izi-menusu-24-12-2026]] | `docs/brain/details/editor-tools-gezinti-izi-menusu-24-12-2026.md` | Gezinti izi menüsü (24.12.2026) (ana nottan taşındı, 30.12.2026) |
 | [[editor-tools-sekme-gruplari-kaydedilmedi-ve-girinti-g]] | `docs/brain/details/editor-tools-sekme-gruplari-kaydedilmedi-ve-girinti-g.md` | Sekme grupları, "Kaydedilmedi" ve girinti geri alma (23.12.2026, üçüncü tur) (ana nottan taşındı, 30.12.2026) |
@@ -477,13 +482,17 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | [[obsidian-bekci]] | `docs/brain/details/obsidian-bekci.md` | Haftalık kasa bekçisi: bayat belge, boyut bütçesi + bölme taslağı, karar yaşlanması, belge gizli bilgi taraması, dış istek envanteri |
 | [[obsidian-gecmis]] | `docs/brain/details/obsidian-gecmis.md` | Obsidian kasası tarihli bölümleri: kod tuvali, kapsam kapısı, tuval ve Bases doğrulaması, gerçek Obsidian doğrulaması, tema tuvalleri, src kapsamı |
 | [[obsidian-gorunum-ve-dogrulama]] | `docs/brain/details/obsidian-gorunum-ve-dogrulama.md` | Kasa görünümü ve doğrulama ayrıntıları: tuvaller, Bases, pano, rapor merkezi, sağlık skoru, canlı Obsidian denetimi |
+| [[obsidian-guncel-akis-degisiklikten-kasaya-27-12-2]] | `docs/brain/details/obsidian-guncel-akis-degisiklikten-kasaya-27-12-2.md` | Güncel akış: değişiklikten kasaya (27.12.2026, v1.43 hazırlığı) (ana nottan taşındı, 30.12.2026) |
+| [[obsidian-kasa-ve-beyin-iyilestirme-akisi-30-12-20]] | `docs/brain/details/obsidian-kasa-ve-beyin-iyilestirme-akisi-30-12-20.md` | Kasa ve beyin iyileştirme akışı (30.12.2026, 1. dilim) (ana nottan taşındı, 30.12.2026) |
 | [[performance-29-12]] | `docs/brain/details/performance-29-12.md` | Performans: 29.12.2026 ölçümleri ve bulguları (çizim gerilemesi, yazma senaryosu, çizim ve bellek kapıları, elenen denemeler) |
 | [[performance-30-12]] | `docs/brain/details/performance-30-12.md` | Performans turu 30.12.2026: paketli açılış taban ölçümü, renderer açılış profili, Monaco komut sızıntısı, kapanış, arama gecikmesi, çok sekme, IPC yükü, kurulum boyutu |
 | [[performance-acilis-gecmisi-require-kaynak-izleme-ve-]] | `docs/brain/details/performance-acilis-gecmisi-require-kaynak-izleme-ve-.md` | Açılış geçmişi, require/kaynak izleme ve dev açılışı (24.12.2026) (ana nottan taşındı, 30.12.2026) |
 | [[performance-gecmis]] | `docs/brain/details/performance-gecmis.md` | Performans geçmiş bölümleri (eski tarihli kararlar ve ölçümler) |
 | [[performance-guvenlik-acik]] | `docs/brain/details/performance-guvenlik-acik.md` | Performans güvenlik sertleştirme ve açık/sonraki işler |
+| [[performance-i18n-dil-parcalama-23-12-2026-olcum]] | `docs/brain/details/performance-i18n-dil-parcalama-23-12-2026-olcum.md` | i18n dil parçalama (23.12.2026, ölçüm) (ana nottan taşındı, 30.12.2026) |
 | [[performance-ilk-render]] | `docs/brain/details/performance-ilk-render.md` | Açılış paketi (ilk render) ölçümü: hangi modüller ilk yüklemeye giriyor, tembelleştirilenler ve ölçülen kazanç (24.12.2026) |
 | [[performance-masaustu-terminal-bellek-denemesi-ve-pty]] | `docs/brain/details/performance-masaustu-terminal-bellek-denemesi-ve-pty.md` | Masaüstü terminal bellek denemesi ve PTY sızıntısı (30.12.2026) (ana nottan taşındı, 30.12.2026) |
+| [[performance-olcum]] | `docs/brain/details/performance-olcum.md` | Ölçüm (ana nottan taşındı, 30.12.2026) |
 | [[performance-olcumler]] | `docs/brain/details/performance-olcumler.md` | Performans aksiyonunun tarihli ölçüm kayıtları: komut paleti memo denemesi, Monaco ayıklama kararı, ölçüm tekrarı |
 | [[performance-performans-turu-30-12-2026]] | `docs/brain/details/performance-performans-turu-30-12-2026.md` | Performans turu (30.12.2026) (ana nottan taşındı, 30.12.2026) |
 | [[qa-automation-e2e-e2e-only-support-sorun-bildir-ve-yen]] | `docs/brain/details/qa-automation-e2e-e2e-only-support-sorun-bildir-ve-yen.md` | e2e `E2E_ONLY=support`: Sorun bildir ve Yenilikler rozeti (24.12.2026) (ana nottan taşındı, 30.12.2026) |
@@ -518,9 +527,13 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | [[ui-onay-roving-kontrast]] | `docs/brain/details/ui-onay-roving-kontrast.md` | Ortak onay köprüsü (window.confirm kalmadı), role=radio roving tabindex, kontrast turu ve açık tema AA düzeltmesi |
 | [[ui-responsive]] | `docs/brain/details/ui-responsive.md` | Telefon, tablet ve masaüstü kırılımları, duyarlı kenar çubuğu ve duyarlılık kuralları |
 | [[updates-bulgular]] | `docs/brain/details/updates-bulgular.md` | Güncelleme sistemi: gerçek makine bulguları, düzeltmeler ve süre ölçümleri (28–29.12.2026) |
+| [[updates-cokme-gunlugunden-sorun-bildirme-30-12-2]] | `docs/brain/details/updates-cokme-gunlugunden-sorun-bildirme-30-12-2.md` | Çökme günlüğünden sorun bildirme (30.12.2026) (ana nottan taşındı, 30.12.2026) |
 | [[updates-gecmis]] | `docs/brain/details/updates-gecmis.md` | Güncelleme: denetim düzeltmeleri ve bağımlılık otopilotu ayrıntıları |
 | [[updates-kurulum-araligi-penceresi-28-12-2026]] | `docs/brain/details/updates-kurulum-araligi-penceresi-28-12-2026.md` | Kurulum aralığı penceresi (28.12.2026) (ana nottan taşındı, 30.12.2026) |
 | [[updates-sorun-bildir-ve-sessiz-yenilikler-rozeti]] | `docs/brain/details/updates-sorun-bildir-ve-sessiz-yenilikler-rozeti.md` | Sorun bildir ve sessiz Yenilikler rozeti (24.12.2026) (ana nottan taşındı, 30.12.2026) |
+| [[updates-surum-secici-belirli-surume-gec-eski-sur]] | `docs/brain/details/updates-surum-secici-belirli-surume-gec-eski-sur.md` | Sürüm seçici: belirli sürüme geç, eski sürüme dön (28.12.2026) (ana nottan taşındı, 30.12.2026) |
+| [[updates-tam-pencere-guncelleme-ekrani-28-12-2026]] | `docs/brain/details/updates-tam-pencere-guncelleme-ekrani-28-12-2026.md` | Tam pencere güncelleme ekranı (28.12.2026) (ana nottan taşındı, 30.12.2026) |
+| [[updates-yenilikler-karsilamasi-06-12-2026]] | `docs/brain/details/updates-yenilikler-karsilamasi-06-12-2026.md` | Yenilikler karşılaması (06.12.2026) (ana nottan taşındı, 30.12.2026) |
 | [[versioning-beta-kanali-23-12-2026]] | `docs/brain/details/versioning-beta-kanali-23-12-2026.md` | Beta kanalı (23.12.2026) (ana nottan taşındı, 30.12.2026) |
 | [[versioning-beta-kanali-gercek-istemcide-ayar-okunmu]] | `docs/brain/details/versioning-beta-kanali-gercek-istemcide-ayar-okunmu.md` | Beta kanalı gerçek istemcide: ayar okunmuyordu (28.12.2026) (ana nottan taşındı, 30.12.2026) |
 | [[versioning-bulut-etiket]] | `docs/brain/details/versioning-bulut-etiket.md` | Bulutta sürüm hazırlığı, etiket tamamlama, token ve PR şablonu ayrıntıları |

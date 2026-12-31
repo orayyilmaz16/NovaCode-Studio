@@ -1,6 +1,7 @@
 ---
 action: sync-deploy
 purpose: Senkron sunucusunu (Yjs) TLS/wss ile kendi sunucuna kurma paketi: Docker + Caddy, alan adsız sslip.io, token, sağlık izleme
+komsu-gerekce: "Eşitleme sunucusu kurulum paketi: sunucu tarafı kod, istemci aksiyonlarıyla ortak dosyası yok."
 reads: [BRAIN, security-kvkk, monitoring]
 writes: [DECISIONS, AGENT]
 watches: [server/sync-server.mjs, scripts/sync-load.mjs, server/deploy/package.json, server/deploy/Dockerfile]

@@ -1,6 +1,7 @@
 ---
 action: lsp
 purpose: Dil sunucuları (LSP): Monaco'nun yerleşik desteği olmayan diller için tamamlama, üzerine gelme, tanıma git, tanılama
+komsu-gerekce: "Dil sunucusu istemcisi kendi servisinde yaşar; editör aksiyonlarıyla ortak dosyası yok."
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, settings]
 writes: [CHANGELOG, DECISIONS, testing]
 watches: [src/services/lspClient.ts, src/services/lspStore.ts, src/components/HoverTip.tsx]

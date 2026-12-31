@@ -43,6 +43,6 @@ Büyük dosya görünümü (gerçek 5 MB+ dosya, odak/okuma), sekme grubu pencer
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[editor-tools]]
-- **Kardeş notlar:** [[editor-tools-dorduncu-tur-24-12-2026]] · [[editor-tools-gezinti-izi-menusu-24-12-2026]] · [[editor-tools-sekme-gruplari-kaydedilmedi-ve-girinti-g]] · [[env-maske]] · [[sonraki-duzenleme]]
+- **Kardeş notlar:** [[editor-tools-diskle-karsilastir-23-12-2026-ikinci-tur]] · [[editor-tools-dorduncu-tur-24-12-2026]] · [[editor-tools-gezinti-izi-menusu-24-12-2026]] · [[editor-tools-sekme-gruplari-kaydedilmedi-ve-girinti-g]] · [[env-maske]] · [[sonraki-duzenleme]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

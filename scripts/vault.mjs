@@ -251,7 +251,7 @@ ${[
   VIEW("Bu hafta değişenler (son 7 gün)", 'file.mtime > now() - "7d"', ["file.name", "type", "file.folder", "file.mtime"], "file.mtime", "DESC"),
 ].join("")}`;
 /** Obsidian Özellikler (Properties) türleri: ön yazı alanları panelde doğru türle (liste/metin/etiket) görünür. Kasadaki her ön yazı anahtarı burada tanımlı olmalı (vault.test.cjs denetler). */
-export const PROPERTY_TYPES = { action: "text", purpose: "text", type: "text", parent: "text", month: "text", reads: "multitext", writes: "multitext", watches: "multitext", enforcedBy: "multitext", triggers: "multitext", tags: "tags" };
+export const PROPERTY_TYPES = { action: "text", purpose: "text", "komsu-gerekce": "text", type: "text", parent: "text", month: "text", reads: "multitext", writes: "multitext", watches: "multitext", enforcedBy: "multitext", triggers: "multitext", tags: "tags" };
 export const TYPES_FILE = ".obsidian/types.json";
 export const SEED_FILES = {
   [TYPES_FILE]: JSON.stringify({ types: PROPERTY_TYPES }, null, 2) + "\n",
@@ -1220,6 +1220,27 @@ export function healthScore(h) {
 }
 
 /**
+ * Dizin hijyeni (salt okunur, git'in izlediği dosyalar; yerel boş klasörler sayılmaz, çıktı makineden bağımsız kalır):
+ * hiçbir notun bağlamadığı `.base`/`.canvas`/ek dosyaları ve yalnız `.gitkeep` taşıyan klasörler. `docs/brain` altına bakar.
+ */
+export function dirHygiene(root = ROOT) {
+  let tracked = [];
+  try { tracked = execFileSync("git", ["ls-files", "-z", "docs/brain"], { cwd: root, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 }).split("\0").filter(Boolean); } catch { return { orphans: [], keepOnly: [] }; }
+  const targets = new Set();
+  for (const f of tracked.filter((x) => x.endsWith(".md") || x.endsWith(".canvas"))) {
+    let text = ""; try { text = readFileSync(join(root, f), "utf8"); } catch { continue; }
+    for (const m of text.matchAll(/\[\[([^\]|#]+)/g)) targets.add(m[1].trim().replace(/^.*\//, "").replace(/\.(base|canvas)$/i, "").toLowerCase());
+    if (f.endsWith(".canvas")) for (const m of text.matchAll(/"file"\s*:\s*"([^"]+)"/g)) targets.add(m[1].replace(/^.*\//, "").replace(/\.[^.]+$/, "").toLowerCase());
+  }
+  const attach = tracked.filter((f) => /\.(base|canvas|png|jpe?g|gif|svg|pdf)$/i.test(f));
+  const orphans = attach.filter((f) => !targets.has(basename(f).replace(/\.[^.]+$/, "").toLowerCase()) && !/\bMAP\.canvas$/.test(f)).sort();
+  const dirs = new Map();
+  for (const f of tracked) { const d = dirname(f); if (!dirs.has(d)) dirs.set(d, []); dirs.get(d).push(basename(f)); }
+  const keepOnly = [...dirs].filter(([, fs]) => fs.every((n) => n === ".gitkeep")).map(([d]) => d).sort();
+  return { orphans, keepOnly };
+}
+
+/**
  * Bağıntı sağlığı: en az bağlı elle yazılan notlar (üretilen ve toplu dizinler hariç) ve komşusu olmayan aksiyonlar.
  * Salt okunur; amaç "bu not grafikte neden yalnız?" sorusuna erken cevap vermek. Eşik: toplam bağ (giden + gelen) ≤ 4.
  */
@@ -1230,10 +1251,13 @@ export function linkHealth(root, files, { weakMax = 4, top = 8 } = {}) {
   const skip = /^(CHANGELOG\.md|docs\/brain\/(STATE|LOG|AUDIT|VERSIONS|MAP|PANO|KOD-HARITASI|SURUM-HARITASI|DOCKER)\.md|release-notes\/|durum\.d\/|changelog\.d\/|docs\/brain\/decisions\/|docs\/brain\/sablonlar\/|docs\/wiki\/_)/;
   const weak = md.filter((f) => !skip.test(f)).map((f) => ({ f, n: g.out.get(f).size + g.inn.get(f).size })).filter((x) => x.n <= weakMax)
     .sort((a, b) => a.n - b.n || a.f.localeCompare(b.f));
-  const acts = actionMeta(root, files).map((a) => ({ name: a.name, watches: a.fm.watches || [], enforcedBy: a.fm.enforcedBy || [] }));
+  const acts = actionMeta(root, files).map((a) => ({ name: a.name, watches: a.fm.watches || [], enforcedBy: a.fm.enforcedBy || [], why: String(a.fm["komsu-gerekce"] || "").trim() }));
   const nb = neighbourActions(acts);
-  const lonely = acts.filter((a) => !nb.has(a.name)).map((a) => a.name);
-  return { weak: weak.slice(0, top), weakTotal: weak.length, lonely };
+  const alone = acts.filter((a) => !nb.has(a.name));
+  // Ön yazıda `komsu-gerekce` (neden tek başına durduğu) yazılı aksiyon bilinçli ayrıktır: bilgi listesinden çıkar, ayrıca sayılır.
+  const lonely = alone.filter((a) => !a.why).map((a) => a.name);
+  const reasoned = alone.filter((a) => a.why).map((a) => a.name);
+  return { weak: weak.slice(0, top), weakTotal: weak.length, lonely, reasoned };
 }
 
 /** Aksiyon ön yazıları (bir kez okunur): [{ name, file, fm }] */

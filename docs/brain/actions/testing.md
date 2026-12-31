@@ -1,6 +1,7 @@
 ---
 action: testing
 purpose: Değişikliği doğrulamak: tip, derleme, birim ve entegrasyon testleri, uygulamayı çalıştırma
+komsu-gerekce: "Test altyapısı (koşucu, kapsam boşlukları) kendi dosyalarını izler; özellik aksiyonlarıyla ortak dosya paylaşmaz."
 reads: [CLAUDE, AGENT, STATE]
 writes: [AGENT]
 watches: [src/services/coverageGaps.ts, src/components/CoverageGaps.tsx, src/services/testFix.ts, scripts/run-tests.mjs]

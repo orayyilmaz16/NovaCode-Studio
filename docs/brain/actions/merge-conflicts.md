@@ -1,6 +1,7 @@
 ---
 action: merge-conflicts
 purpose: Dal ile main birleşirken sık çıkan çakışmaları dosya başına bilinen kurala göre otomatik çözmek (npm run sync:main)
+komsu-gerekce: "Tek betik (sync-main) ve tek test; başka aksiyonla kesişmez."
 reads: [CLAUDE, AGENT, CHANGELOG, versioning, doc-sync]
 writes: [DECISIONS, AGENT]
 watches: [scripts/sync-main.mjs]

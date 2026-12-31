@@ -34,6 +34,6 @@ react-dom 201 · lucide-react 52 · `App.tsx` 51 · `FileTree.tsx` 33 · dompuri
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[performance]]
-- **Kardeş notlar:** [[performance-29-12]] · [[performance-30-12]] · [[performance-acilis-gecmisi-require-kaynak-izleme-ve-]] · [[performance-gecmis]] · [[performance-guvenlik-acik]] · [[performance-masaustu-terminal-bellek-denemesi-ve-pty]] · [[performance-olcumler]] · [[performance-performans-turu-30-12-2026]]
+- **Kardeş notlar:** [[performance-29-12]] · [[performance-30-12]] · [[performance-acilis-gecmisi-require-kaynak-izleme-ve-]] · [[performance-gecmis]] · [[performance-guvenlik-acik]] · [[performance-i18n-dil-parcalama-23-12-2026-olcum]] · [[performance-masaustu-terminal-bellek-denemesi-ve-pty]] · [[performance-olcum]] · [[performance-olcumler]] · [[performance-performans-turu-30-12-2026]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
