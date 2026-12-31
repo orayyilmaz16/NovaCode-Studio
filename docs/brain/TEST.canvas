@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **389** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **25**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **390** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **25**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -273,7 +273,7 @@
 		{
 			"id": "t-monitoring",
 			"type": "text",
-			"text": "## monitoring (1 test)\n\n[[monitoring]]\n\n`crashlog`",
+			"text": "## monitoring (2 test)\n\n[[monitoring]]\n\n`crashlog` · `close-flow`",
 			"x": 1040,
 			"y": 964,
 			"width": 440,

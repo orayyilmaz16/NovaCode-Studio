@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 1640c5ce492e
+kaynak-ozeti: 799b5518ec7a
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `1640c5ce492e`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `799b5518ec7a`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-389 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+390 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -85,6 +85,7 @@ kaynak-ozeti: 1640c5ce492e
 | `ci-report.test.cjs` | scripts/ci-report.mjs ve scripts/ci-lint.mjs: saf işlevler. | [[actions/ci-cd|ci-cd]] |
 | `ci-timing.test.cjs` | scripts/ci-timing.mjs: iş/adım süre özeti (saf işlevler). | [[actions/ci-cd|ci-cd]] |
 | `ci-trend.test.cjs` | scripts/ci-trend.mjs: CI süre trendi (saf işlevler). | [[actions/ci-cd|ci-cd]] |
+| `close-flow.test.cjs` | electron/app/close-flow.cjs: kapanış denetimi akışı (G3). Sahte pencere ve IPC ile; gerçek Electron gerekmez. | [[actions/monitoring|monitoring]] |
 | `cmd-effects.test.cjs` | run_command dosya etkileri → kontrol noktası (gerçek git deposu). Çalıştırma: node scripts/tests/cmd-effects.test.cjs | [[actions/agent-board|agent-board]] |
 | `code-ask.test.cjs` | Editörde seçili kod için yapay zekâ kartı (G34): src/services/codeAsk.ts, ai-prompts.cjs, ai:explain, CodeAskCard. Çalıştırma: node scripts/ | [[actions/ai-assistant|ai-assistant]] |
 | `code-review.test.cjs` | Kod inceleme modu (G37): fark numaralandırma, model çıktısı doğrulama (uydurma yorum atılır), istem, panel bağlantısı, 8 dil. | [[actions/git-github|git-github]] |

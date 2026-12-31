@@ -2,9 +2,9 @@
 action: monitoring
 purpose: Sürekli sağlık, güvenlik ve performans izleme: açık, eğilim ve servis sağlığı otomatik ölçülür, loglanır, tek issue ile bildirilir
 reads: [BRAIN, AUDIT, audit, ci-cd, security-kvkk]
-watches: [electron/app/shell-ipc.cjs]
+watches: [electron/app/shell-ipc.cjs, electron/app/close-flow.cjs]
 writes: [DECISIONS, AGENT]
-enforcedBy: [scripts/tests/crashlog.test.cjs]
+enforcedBy: [scripts/tests/crashlog.test.cjs, scripts/tests/close-flow.test.cjs]
 triggers: ["izleme", "monitor", "sağlık", "health", "servis çalışıyor mu", "performans metrik", "zaafiyet takibi"]
 type: aksiyon
 status: güncel
@@ -72,10 +72,10 @@ Yetki: `GITHUB_TOKEN` yalnız code scanning'i okur (`security-events: read`). De
 
 - **Okur:** [[BRAIN]] · [[docs/brain/AUDIT|AUDIT]] · [[docs/brain/actions/audit|audit]] · [[ci-cd]] · [[security-kvkk]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
-- **Denetleyen testler:** `crashlog.test.cjs`
-- **İzlediği kod:** `electron/app/shell-ipc.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `crashlog.test.cjs`, `close-flow.test.cjs`
+- **İzlediği kod:** `electron/app/shell-ipc.cjs`, `electron/app/close-flow.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[qa-automation]] (test ×1)
-- **Açık işler:** [[20261231-175756-proje-g3-831c|31.12.2026 · proje-g3]]: G3 kalan kayıtlar modül modül; G1 sekme durumu; G2; G4 yardımcı.
+- **Açık işler:** [[20261231-181241-proje-g3b-857d|31.12.2026 · proje-g3b]]: G3 kalan kayıtlar; G1 sekme durumu; G2; G4 yardımcı. · [[20261231-175756-proje-g3-831c|31.12.2026 · proje-g3]]: G3 kalan kayıtlar modül modül
 - **İlgili kararlar (tahmini):** [[DECISIONS#30.12.2026 — ci İş akışı iyileştirme B2/B3 yapılmadı, D1 yalnız izleme|30.12.2026 — [ci  İş akışı iyileştirme: B2/B3 yapılmadı…]] · [[DECISIONS#30.12.2026 — güvenlik harden-runner (izleme kipi) ve Trivy imaj taraması eklendi|30.12.2026 — [güvenlik  harden-runner (izleme kipi) ve …]] · [[karar-2026-12#23.12.2026 — test Eklenti dosya izleme, sağlık ölçümü ve işlem yalıtımı; gerçek OpenSSH e2e (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — [test  Eklenti dosya izleme, sağlık ölçümü…]] · [[karar-2026-12#02.12.2026 — git İzleme GitHub alert'lerini de okur|02.12.2026 — [git  İzleme GitHub alert'lerini de okur]] · [[karar-2026-11#27.11.2026 (izleme kapsamı ayrıntılı değil, kimliksiz)|27.11.2026 (izleme kapsamı: ayrıntılı değil, kimliksiz)]]
 - **Son sürümler (tahmini):** [[v1.44.14]] · [[v1.34.0]] · [[v1.18.0]]
 - **Harita:** [[MAP]]
