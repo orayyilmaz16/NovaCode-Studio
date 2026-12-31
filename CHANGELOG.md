@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.28 - 31.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Kabuk düzeni:** yerleşim hesabı ve son açılan klasörler `App.tsx`ten ayrıldı (davranış aynı).
+
+### English
+#### Improvements
+- **Shell structure:** layout math and recent folders split out of `App.tsx` (same behavior).
+
 ## 1.44.27 - 31.12.2026
 <!-- level: patch -->
 ### Türkçe
