@@ -1,0 +1,35 @@
+'use strict';
+// Ana süreç kabuk IPC'si: yerel çökme günlüğü (crashlog:*) ve pencere düğmeleri (win:*). electron-main.cjs'ten taşındı (G3, 31.12.2026): davranış aynı.
+// Her kanal gönderenin ana pencere (crashlog) ya da bilinen pencerelerden biri (win) olduğunu doğrular. Çökme günlüğü yalnız yerelde kalır (docs/brain/actions/monitoring.md).
+
+const CRASH_REPORT_KINDS = new Set(['renderer-error', 'renderer-rejection', 'render-boundary']);
+
+/**
+ * @param {{ ipcMain: import('electron').IpcMain, BrowserWindow: typeof import('electron').BrowserWindow, crashLog: any,
+ *           fromMain: (e: any) => boolean, getMainWindow: () => any, getAgentWindow: () => any }} deps
+ */
+function register({ ipcMain, BrowserWindow, crashLog, fromMain, getMainWindow, getAgentWindow }) {
+  ipcMain.on('crashlog:report', (e, kind, info) => {
+    if (!fromMain(e) || !CRASH_REPORT_KINDS.has(kind)) return;
+    crashLog.report(kind, info && typeof info === 'object' ? { name: info.name, message: info.message, stack: info.stack } : { message: info });
+  });
+  ipcMain.handle('crashlog:count', (e) => (fromMain(e) ? crashLog.list().length : 0));
+  ipcMain.handle('crashlog:text', (e) => (fromMain(e) ? crashLog.text() : ''));
+  ipcMain.handle('crashlog:clear', (e) => { if (fromMain(e)) crashLog.clear(); return true; });
+
+  const senderWin = (e) => {
+    const w = BrowserWindow.fromWebContents(e.sender);
+    return w && !w.isDestroyed() && (w === getMainWindow() || w === getAgentWindow()) ? w : null;
+  };
+  ipcMain.handle('win:minimize', (e) => { const w = senderWin(e); if (w) w.minimize(); });
+  ipcMain.handle('win:toggle-maximize', (e) => {
+    const w = senderWin(e);
+    if (!w) return false;
+    if (w.isMaximized()) w.unmaximize(); else w.maximize();
+    return w.isMaximized();
+  });
+  ipcMain.handle('win:close', (e) => { const w = senderWin(e); if (w) w.close(); });
+  ipcMain.handle('win:is-maximized', (e) => { const w = senderWin(e); return w ? w.isMaximized() : false; });
+}
+
+module.exports = { register, CRASH_REPORT_KINDS };

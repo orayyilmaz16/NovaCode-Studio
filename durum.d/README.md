@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261231-175756-proje-g3-831c|31.12.2026 · proje-g3]] → [[monitoring]]
 - [[20261231-174650-proje-f3-eee5|31.12.2026 · proje-f3]] → [[docs/brain/actions/ai-assistant|ai-assistant]]
 - [[20261231-172850-proje-g5-c721|31.12.2026 · proje-g5]] → [[i18n]]
 - [[20261231-171700-proje-g4-5faa|31.12.2026 · proje-g4]] → [[security-kvkk]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261231-034325-glob-gecici-cozum-9b98|31.12.2026 · glob-gecici-cozum]] → [[ci-cd]]
 - [[20261231-033104-kasa-yol-haritasi-bc7c|31.12.2026 · kasa-yol-haritasi]] → [[obsidian]]
 - [[20261230-195806-kasa-dilim-6-e860|30.12.2026 · kasa-dilim-6]] → [[obsidian]]
-- [[20261230-193743-kasa-dilim-5-9c06|30.12.2026 · kasa-dilim-5]] → [[obsidian]]
 - [[20261230-183803-is-akisi-dilim-5-ffcf|30.12.2026 · is-akisi-dilim-5]] → [[ci-cd]]
 - [[20261230-182817-is-akisi-dilim-4-49b4|30.12.2026 · is-akisi-dilim-4]] → [[ci-cd]]
 - [[20261230-182114-is-akisi-dilim-3-ab54|30.12.2026 · is-akisi-dilim-3]] → [[ci-cd]]

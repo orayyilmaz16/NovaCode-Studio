@@ -6,7 +6,7 @@ type: harita
 
 > `scripts/vault.mjs` üretir (aksiyon ön yazısındaki `watches` ve `enforcedBy`'dan); **elle düzenleme**. Bir kod dosyasını ya da klasörü değiştirince hangi aksiyon notunu (ve hangi testi) gözden geçireceğini söyler. Bağlam: [[MAP]].
 
-662 izlenen yol, 46 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
+663 izlenen yol, 47 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
 
 | Kod yolu | Aksiyon | Denetleyen test |
 |---|---|---|
@@ -54,6 +54,7 @@ type: harita
 | `electron/app/analytics.cjs` | [[analytics]] | `analytics.test.cjs` |
 | `electron/app/crashlog.cjs` | [[qa-automation]] | `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs`, `a11y-smoke.test.cjs` |
 | `electron/app/perf.cjs` | [[performance]] | `editor-dispose.test.cjs`, `memory-soak.test.cjs`, `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs`, `pty-release.test.cjs` |
+| `electron/app/shell-ipc.cjs` | [[monitoring]] | `crashlog.test.cjs` |
 | `electron/app/update-helper.cjs` | [[updates]] | `try-actions.test.cjs`, `update.test.cjs`, `update-channel.test.cjs`, `update-helper.test.cjs`, `whats-new.test.cjs`, `product-support.test.cjs` |
 | `electron/app/update.cjs` | [[updates]] | `try-actions.test.cjs`, `update.test.cjs`, `update-channel.test.cjs`, `update-helper.test.cjs`, `whats-new.test.cjs`, `product-support.test.cjs` |
 | `electron/dev/` | [[debugging]] | `py-inspect.test.cjs`, `agent-debug.test.cjs`, `debug.test.cjs`, `debug-ai.test.cjs` |

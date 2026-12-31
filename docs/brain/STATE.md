@@ -98,7 +98,7 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 
 | Grup | Dosya | Satır | En büyük 3 |
 |---|---|---|---|
-| Ana süreç ve preload | 107 | 20962 | `git.cjs` 1023, `ai.cjs` 974, `fs-ipc.cjs` 747 |
+| Ana süreç ve preload | 108 | 20976 | `git.cjs` 1023, `ai.cjs` 974, `fs-ipc.cjs` 747 |
 | Arayüz kabuğu | 3 | 2318 | `types.ts` 1146, `App.tsx` 1122, `main.tsx` 50 |
 | Bileşenler | 192 | 30220 | `SettingsPage.tsx` 1196, `FileTree.tsx` 1153, `GitPanel.tsx` 1118 |
 | Servisler | 275 | 21446 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 370 |

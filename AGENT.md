@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 31.12.2026: G3 dilim 1: crashlog ve win IPC kanalları electron/app/shell-ipc.cjs'e taşındı (main 569 satır), açılış denendi. Açık: G3 kalan kayıtlar modül modül; G1 sekme durumu; G2; G4 yardımcı. <!-- alan: monitoring -->
 - 31.12.2026: F3: 221 senkron fs çağrısı tarandı, sınırsız döngüdeki tek yol semindex.build async yapıldı; kalanlar tek dosya/boyut sınırlı. Açık: yok. <!-- alan: ai-assistant -->
 - 31.12.2026: G5: uiTextTheme ve uiTextAi ikiye bölündü (uiTextThemeOpts, uiTextAiRest); anahtar ve çeviri aynı, i18n/i18n-split testleri geçti. uiText.ts çekirdek olduğu için bölünmedi. Açık: yok. <!-- alan: i18n -->
 - 31.12.2026: G4 dilim 1: yerel depo anahtar kaydı (83 anahtar) + test. Açık: G4 okuma/yazma yardımcısı ve AYARLAR kataloğuna bağlama; G1 kalan sekme durumu; G2, G3, G5, F3. <!-- alan: security-kvkk -->
@@ -164,5 +165,4 @@ Kurallar:
 - 31.12.2026: Dalga 6 öncesi tarama: bayat durum notu düzeltildi; C15 incelendi (nodeCliInspect kapatılamaz, file: ayrıcalığı paketli denemeye bağlandı). Açık: C15 fuse paketli denemesi, I11 ajan penceresi gezintisi. <!-- alan: security-kvkk -->
 - 31.12.2026: Dalga 6 dilim 1: App.tsx ayar okumaları useAppSettings kancasına (1199→1179 satır, render bütçesi içinde, smoke geçti); F4/F5 yanlış pozitif kapatıldı. Açık: G1 devam (oturum/sekme, yerleşim, menü kayıtları), G2–G5, F3. <!-- alan: ui-design -->
 - 31.12.2026: E2 Biome lint (hata 0, useExhaustiveDependencies 265 uyarı tabanı, 2 hook ihlali düzeltildi), E4 kendi V8 kapsam betiği (%63,4 bayt kapsamı; c8 reddedildi: 3 orta açık). Açık: kapsam alt süreç başlatıp ortamı temizleyen testleri görmüyor (sync-server %0 görünür). <!-- alan: audit -->
-- 31.12.2026: Dalga 5: E1 tip kaçışı tabanı, E5/E6 (kasa health 10→5,8 sn), E7 ve F1 zaten vardı. E2 ve E4 sonradan yapıldı (Biome + kendi kapsam betiği). Açık: F2 açılış kapısı için ≥ 20 sürümlük veri birikmeli. <!-- alan: audit -->
 <!-- durum:end -->

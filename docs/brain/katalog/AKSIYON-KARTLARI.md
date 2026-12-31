@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Her aksiyon için amaç ve izlenen kod, test, ayrıntı sayıları
-kaynak-ozeti: 12c9ce211a38
+kaynak-ozeti: dfd1ff30ecf8
 ---
 # Aksiyon kimlik kartları
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `12c9ce211a38`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `dfd1ff30ecf8`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 47 aksiyon. İzlenen kod yolu (`watches`) ve koruyan test (`enforcedBy`) sayıları; ayrıntı sayısı `parent` ile. Ajan önce bu tabloya bakıp tek notu açar.
 
@@ -32,7 +32,7 @@ kaynak-ozeti: 12c9ce211a38
 | [[actions/lsp|lsp]] | Dil sunucuları (LSP): Monaco'nun yerleşik desteği olmayan diller için tamamlama, üzerine gelme, tanıma git, tanılama | 3 | 1 | 0 |
 | [[actions/mcp|mcp]] | MCP (Model Context Protocol) istemcisi: yerel/uzak sunuculara bağlanır, araçları AI ajanına verir | 24 | 15 | 3 |
 | [[actions/merge-conflicts|merge-conflicts]] | Dal ile main birleşirken sık çıkan çakışmaları dosya başına bilinen kurala göre otomatik çözmek (npm run sync:main) | 1 | 1 | 0 |
-| [[actions/monitoring|monitoring]] | Sürekli sağlık, güvenlik ve performans izleme: açık, eğilim ve servis sağlığı otomatik ölçülür, loglanır, tek issue ile  | 0 | 1 | 0 |
+| [[actions/monitoring|monitoring]] | Sürekli sağlık, güvenlik ve performans izleme: açık, eğilim ve servis sağlığı otomatik ölçülür, loglanır, tek issue ile  | 1 | 1 | 0 |
 | [[actions/motion|motion]] | Geçiş, animasyon, hover, after ve gecikme efektleri; tek hareket dili | 1 | 1 | 1 |
 | [[actions/notebook|notebook]] | Jupyter defteri (.ipynb) görünümü ve Jupyter gerektirmeyen yerel Python çekirdeği | 3 | 2 | 0 |
 | [[actions/obsidian|obsidian]] | Projeyi Obsidian kasası olarak açmak: kurulum adımları, hazır ayarlar, bağlantı kuralları, denetim ve güvenlik sınırları | 35 | 29 | 7 |

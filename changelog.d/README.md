@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261231-175756-kabuk-ipc-modulu-d96c|improve · Ana süreç yapısı]] → [[explorer]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

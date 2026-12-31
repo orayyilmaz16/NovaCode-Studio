@@ -290,14 +290,7 @@ let appQuittingForLog = false;
 app.on('before-quit', () => { appQuittingForLog = true; });
 app.on('render-process-gone', (_e, _wc, details) => { if (!appQuittingForLog) crashLog.record('render-gone', details); });
 app.on('child-process-gone', (_e, details) => { if (!appQuittingForLog) crashLog.record('child-gone', details); });
-const CRASH_REPORT_KINDS = new Set(['renderer-error', 'renderer-rejection', 'render-boundary']);
-ipcMain.on('crashlog:report', (e, kind, info) => {
-  if (!fromMain(e) || !CRASH_REPORT_KINDS.has(kind)) return;
-  crashLog.report(kind, info && typeof info === 'object' ? { name: info.name, message: info.message, stack: info.stack } : { message: info });
-});
-ipcMain.handle('crashlog:count', (e) => (fromMain(e) ? crashLog.list().length : 0));
-ipcMain.handle('crashlog:text', (e) => (fromMain(e) ? crashLog.text() : ''));
-ipcMain.handle('crashlog:clear', (e) => { if (fromMain(e)) crashLog.clear(); return true; });
+require('./electron/app/shell-ipc.cjs').register({ ipcMain, BrowserWindow, crashLog, fromMain, getMainWindow: () => mainWindow, getAgentWindow: () => agentWindow() }); // crashlog:* ve win:* (electron/app/shell-ipc.cjs)
 
 // Uzak çalışma alanı (SSH/SFTP): sanal yol `ssh://<ana>/<yol>`. Uzak klasör açıkken yerel çalışma klasörü boştur:
 // yerel git/LSP/arama/yapay zekâ araçları kapalı kalır (güvenli varsayılan). Ayrıntı: docs/brain/actions/remote-ssh.md
@@ -327,20 +320,6 @@ ipcMain.on('app:close-pending', (e) => {
 ipcMain.on('app:close-response', (e, allow) => {
   if (fromMain(e) && typeof allow === 'boolean') settleClose(allow);
 });
-
-const senderWin = (e) => {
-  const w = BrowserWindow.fromWebContents(e.sender);
-  return w && !w.isDestroyed() && (w === mainWindow || w === agentWindow()) ? w : null;
-};
-ipcMain.handle('win:minimize', (e) => { const w = senderWin(e); if (w) w.minimize(); });
-ipcMain.handle('win:toggle-maximize', (e) => {
-  const w = senderWin(e);
-  if (!w) return false;
-  if (w.isMaximized()) w.unmaximize(); else w.maximize();
-  return w.isMaximized();
-});
-ipcMain.handle('win:close', (e) => { const w = senderWin(e); if (w) w.close(); });
-ipcMain.handle('win:is-maximized', (e) => { const w = senderWin(e); return w ? w.isMaximized() : false; });
 
 // Ajanlar penceresi ve agent:* / workspace:*-wsl kanalları: electron/app/agent-window.cjs
 // (git argümanları ve PTY modülü aşağıda tanımlanır; yalnız çağrı anında okunur)

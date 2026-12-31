@@ -63,21 +63,21 @@
 		{
 			"id": "ipc-3",
 			"type": "text",
-			"text": "## electron/mcp (29 kanal)\n\nÖnekler: `mcp` 25 · `mcphost` 4\n\nİzleyen aksiyonlar: [[mcp]]",
+			"text": "## electron/app (34 kanal)\n\nÖnekler: `agent` 9 · `update` 8 · `analytics` 6 · `crashlog` 4\n\nİzleyen aksiyonlar: [[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[monitoring]] · [[performance]]",
 			"x": 660,
 			"y": 612,
 			"width": 420,
-			"height": 148,
+			"height": 196,
 			"color": "4"
 		},
 		{
 			"id": "ipc-4",
 			"type": "text",
-			"text": "## electron/app (26 kanal)\n\nÖnekler: `agent` 9 · `update` 8 · `analytics` 6 · `workspace` 2\n\nİzleyen aksiyonlar: [[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[performance]] · [[qa-automation]]",
+			"text": "## electron/mcp (29 kanal)\n\nÖnekler: `mcp` 25 · `mcphost` 4\n\nİzleyen aksiyonlar: [[mcp]]",
 			"x": 660,
-			"y": 800,
+			"y": 848,
 			"width": 420,
-			"height": 196,
+			"height": 148,
 			"color": "4"
 		},
 		{
@@ -103,7 +103,7 @@
 		{
 			"id": "ipc-7",
 			"type": "text",
-			"text": "## electron-köprü (12 kanal)\n\nÖnekler: `crashlog` 4 · `win` 4 · `app` 3 · `ui` 1\n\nİzleyen aksiyonlar: [[security-kvkk]]",
+			"text": "## electron/terminal (12 kanal)\n\nÖnekler: `pty` 7 · `term` 3 · `ports` 2\n\nİzleyen aksiyonlar: [[performance]] · [[terminal]]",
 			"x": 660,
 			"y": 1436,
 			"width": 420,
@@ -113,7 +113,7 @@
 		{
 			"id": "ipc-8",
 			"type": "text",
-			"text": "## electron/terminal (12 kanal)\n\nÖnekler: `pty` 7 · `term` 3 · `ports` 2\n\nİzleyen aksiyonlar: [[performance]] · [[terminal]]",
+			"text": "## electron/security (8 kanal)\n\nÖnekler: `trust` 5 · `secrets` 3\n\nİzleyen aksiyonlar: [[security-kvkk]]",
 			"x": 660,
 			"y": 1624,
 			"width": 420,
@@ -123,7 +123,7 @@
 		{
 			"id": "ipc-9",
 			"type": "text",
-			"text": "## electron/security (8 kanal)\n\nÖnekler: `trust` 5 · `secrets` 3\n\nİzleyen aksiyonlar: [[security-kvkk]]",
+			"text": "## electron-köprü (4 kanal)\n\nÖnekler: `app` 3 · `ui` 1\n\nİzleyen aksiyonlar: [[security-kvkk]]",
 			"x": 660,
 			"y": 1812,
 			"width": 420,
