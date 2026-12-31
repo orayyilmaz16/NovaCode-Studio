@@ -65,3 +65,66 @@ export function filterNotes(index: BrainNote[], query: string): BrainNote[] {
   if (!words.length) return index;
   return index.filter((n) => words.every((w) => n.rel.toLowerCase().includes(w)));
 }
+
+/** Not başına tam metin dizinine alınacak en çok bayt (E1): büyük notlar kırpılır, bellek sınırlı kalır. */
+export const BODY_INDEX_LIMIT = 256 * 1024;
+
+/** E1: gövde metinlerinde (küçük harfe çevrilmiş) kelimelerin hepsini arar; ad/yol eşleşmesi önce gelir. `bodies` yoksa yalnız ad/yol sayılır. */
+export function searchFullText(index: BrainNote[], bodies: Map<string, string>, query: string): BrainNote[] {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return index;
+  const byName: BrainNote[] = [];
+  const byBody: BrainNote[] = [];
+  for (const n of index) {
+    const rel = n.rel.toLowerCase();
+    if (words.every((w) => rel.includes(w))) { byName.push(n); continue; }
+    const b = bodies.get(n.path);
+    if (b && words.every((w) => b.includes(w))) byBody.push(n);
+  }
+  return [...byName, ...byBody];
+}
+
+/** E2: `target` notuna [[bağlantı]] veren notlar (kendisi hariç). `rawBodies` ön yazısız ham metindir; çözüm resolveTarget ile yapılır. */
+export function findBacklinks(target: BrainNote, index: BrainNote[], rawBodies: Map<string, string>): BrainNote[] {
+  const out: BrainNote[] = [];
+  for (const n of index) {
+    if (n.path === target.path) continue;
+    const text = rawBodies.get(n.path);
+    if (!text) continue;
+    if (parseWikilinks(text).some((l) => resolveTarget(l.target, index)?.path === target.path)) out.push(n);
+  }
+  return out;
+}
+
+export interface BrainHeading { level: number; text: string; slug: string }
+/** E9: Markdown başlıklarından (#, ##, ###; kod bloğu içindekiler hariç) içindekiler çıkarır. */
+export function extractHeadings(text: string): BrainHeading[] {
+  const out: BrainHeading[] = [];
+  let fence = false;
+  for (const line of text.replace(/\r\n/g, '\n').split('\n')) {
+    if (/^\s*```/.test(line)) { fence = !fence; continue; }
+    if (fence) continue;
+    const m = /^(#{1,3})\s+(.+?)\s*#*\s*$/.exec(line);
+    if (!m) continue;
+    const t = m[2].replace(/[`*_]/g, '').replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2').replace(/\[\[([^\]]+)\]\]/g, '$1').trim();
+    if (t) out.push({ level: m[1].length, text: t, slug: t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '') });
+  }
+  return out;
+}
+
+/** E3: sabitlenen/son açılan not listeleri (yalnız not yolu; yerel ayar). Saf: yeni liste döner. */
+export function pushRecent(list: string[], path: string, max = 8): string[] {
+  return [path, ...list.filter((p) => p !== path)].slice(0, max);
+}
+export function togglePin(list: string[], path: string, max = 12): string[] {
+  return list.includes(path) ? list.filter((p) => p !== path) : [path, ...list].slice(0, max);
+}
+/** E3: yerelde saklanan listeyi güvenle okur (bozuk/yanlış tür → boş); yalnız dizindeki yollar kalır. */
+export function sanitizeStored(raw: string | null, index: BrainNote[]): string[] {
+  try {
+    const v: unknown = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(v)) return [];
+    const known = new Set(index.map((n) => n.path));
+    return v.filter((p): p is string => typeof p === 'string' && known.has(p)).slice(0, 12);
+  } catch { return []; }
+}

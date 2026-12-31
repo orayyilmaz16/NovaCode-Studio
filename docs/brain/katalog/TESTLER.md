@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 0cc1c83cd9cd
+kaynak-ozeti: 6f7079387f79
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `0cc1c83cd9cd`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `6f7079387f79`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-376 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+377 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -59,6 +59,7 @@ kaynak-ozeti: 0cc1c83cd9cd
 | `bookmarks.test.cjs` | Yer imleri: saf mantık (bookmarks.ts) + editör bağlantısı ve durum çubuğu satır sonu (kaynak denetimi). | [[actions/editor-tools|editor-tools]] |
 | `boot-check.test.cjs` | scripts/boot-check.cjs karar işlevi (evaluateBoot) ve exe arama testleri. Uygulama başlatılmaz. | [[actions/testing|testing]] |
 | `brain-budget.test.cjs` | Kasa bütçesi: her test bir aksiyonun enforcedBy listesinde (sahipsiz test yok), hiçbir aksiyon/ayrıntı notu 20 KB'ı aşmaz. | [[actions/obsidian|obsidian]] |
+| `brain-explorer-v2.test.cjs` | Proje beyni gezgini v2 (Dalga 8): tam metin arama (E1), geri bağlantılar (E2), son/sabit (E3), içindekiler (E9) saf yardımcıları + kaynak dü | [[actions/obsidian|obsidian]] |
 | `brain-explorer.test.cjs` | Proje beyni gezgini (src/components/BrainExplorer.tsx): salt okunur ve yerel olduğu kaynak düzeyinde sabitlenir; palet/App bağlantısı; 8 dil | [[actions/obsidian|obsidian]] |
 | `brain-notes.test.cjs` | src/services/brainNotes.ts: proje beyni gezgininin saf yardımcıları (vite ssr ile gerçek .ts). | [[actions/obsidian|obsidian]] |
 | `breadcrumb-menu.test.cjs` | Gezinti izi menüsü (src/services/breadcrumbPath.ts) ve BreadcrumbBar bağlantıları. | [[actions/editor-tools|editor-tools]] |

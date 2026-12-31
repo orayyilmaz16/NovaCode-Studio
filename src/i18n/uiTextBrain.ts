@@ -38,6 +38,33 @@ export const BRAIN_TEXT = {
   brReadFail: {
     tr: "Not okunamadı (çok büyük ya da erişilemiyor).", en: "The note could not be read (too large or unavailable).", de: "Notiz konnte nicht gelesen werden (zu groß oder nicht verfügbar).", ru: "Не удалось прочитать заметку (слишком большая или недоступна).", ar: "تعذّرت قراءة الملاحظة (كبيرة جدًا أو غير متاحة).", es: "No se pudo leer la nota (demasiado grande o no disponible).", fr: "Impossible de lire la note (trop volumineuse ou indisponible).", az: "Qeydi oxumaq mümkün olmadı (çox böyük və ya əlçatmaz).",
   },
+  brFullText: {
+    tr: "Tam metin ara (not içinde)", en: "Full-text search (inside notes)", de: "Volltextsuche (in Notizen)", ru: "Полнотекстовый поиск (внутри заметок)", ar: "بحث نصي كامل (داخل الملاحظات)", es: "Búsqueda de texto completo (dentro de las notas)", fr: "Recherche plein texte (dans les notes)", az: "Tam mətn axtarışı (qeydlərin içində)",
+  },
+  brIndexing: {
+    tr: "Notlar okunuyor…", en: "Reading notes…", de: "Notizen werden gelesen…", ru: "Чтение заметок…", ar: "جارٍ قراءة الملاحظات…", es: "Leyendo notas…", fr: "Lecture des notes…", az: "Qeydlər oxunur…",
+  },
+  brBacklinks: {
+    tr: "Bu notu anan notlar", en: "Notes linking here", de: "Notizen, die hierher verlinken", ru: "Заметки, ссылающиеся сюда", ar: "الملاحظات التي تشير إلى هذه", es: "Notas que enlazan aquí", fr: "Notes qui pointent ici", az: "Bura keçid verən qeydlər",
+  },
+  brContents: {
+    tr: "İçindekiler", en: "Contents", de: "Inhalt", ru: "Содержание", ar: "المحتويات", es: "Contenido", fr: "Sommaire", az: "Mündəricat",
+  },
+  brPinned: {
+    tr: "Sabitlenenler", en: "Pinned", de: "Angeheftet", ru: "Закреплённые", ar: "المثبتة", es: "Fijadas", fr: "Épinglées", az: "Sabitlənənlər",
+  },
+  brRecent: {
+    tr: "Son açılanlar", en: "Recent", de: "Zuletzt geöffnet", ru: "Недавние", ar: "الأحدث", es: "Recientes", fr: "Récents", az: "Son açılanlar",
+  },
+  brPin: {
+    tr: "Sabitle", en: "Pin", de: "Anheften", ru: "Закрепить", ar: "تثبيت", es: "Fijar", fr: "Épingler", az: "Sabitlə",
+  },
+  brUnpin: {
+    tr: "Sabitlemeyi kaldır", en: "Unpin", de: "Lösen", ru: "Открепить", ar: "إلغاء التثبيت", es: "Quitar fijado", fr: "Désépingler", az: "Sabitləməni ləğv et",
+  },
+  brLocalLists: {
+    tr: "Son açılanlar ve sabitlenenler yalnız bu bilgisayarda, tarayıcı ayarında tutulur.", en: "Recent and pinned lists are kept only on this computer, in local settings.", de: "Zuletzt geöffnete und angeheftete Listen bleiben nur auf diesem Computer in den lokalen Einstellungen.", ru: "Списки недавних и закреплённых хранятся только на этом компьютере, в локальных настройках.", ar: "تُحفظ قوائم الأحدث والمثبتة على هذا الجهاز فقط ضمن الإعدادات المحلية.", es: "Las listas de recientes y fijadas se guardan solo en este equipo, en la configuración local.", fr: "Les listes des récents et des épinglés restent uniquement sur cet ordinateur, dans les réglages locaux.", az: "Son açılanlar və sabitlənənlər siyahısı yalnız bu kompüterdə, yerli ayarlarda saxlanılır.",
+  },
   brClose: {
     tr: "Kapat", en: "Close", de: "Schließen", ru: "Закрыть", ar: "إغلاق", es: "Cerrar", fr: "Fermer", az: "Bağla",
   },

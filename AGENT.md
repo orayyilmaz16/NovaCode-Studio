@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 31.12.2026: Kasa yol haritası Dalga 8 (beyin gezgini v2): E1, E2, E3, E9, E6 kısmen. Açık: E4, E5, E7 ertelendi, E8 kurucu onayı bekliyor; sıradaki Dalga 9 (wiki). <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 7 (proje beyni): beyin komutu, NEREDE dizini, İlk 5 dakika, kasa-stil denetimleri, durum:add uyarısı. Açık: P5, P6, P7, P9 ertelendi (ayrı karar); sıradaki Dalga 8. <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 6 (katalog): docs/brain/katalog 8 üretilen belge (iş akışı, betik, test, ortam, lisans, i18n, analitik, aksiyon kartı), kaynak özeti ve brain:check. Açık: D4, D5, D7, D11 ertelendi; sıradaki Dalga 7. <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 5 (ön yazı şeması): kasa-sema.mjs (kişi adı alanı yasak), types.json, verifyDue, bayat renk grubu, şablonlar. Açık: F3 toplu ekleme (179 nota status) kurucu onayı bekliyor; sıradaki Dalga 6. <!-- alan: obsidian -->
@@ -164,5 +165,4 @@ Kurallar:
 - 31.12.2026: Kasa yol haritası Dalga 1 (O1–O7) bitti: 6 not bölündü, komsu-gerekce, dirHygiene, AUDIT ölçüm satırı. Sıradaki: Dalga 2 (G1, G3, G2). Açık: yol haritasındaki Dalga 2–10. <!-- alan: obsidian -->
 - 31.12.2026: glob@14 ailesinde yeni moderate uyarı (GHSA-c2rc, ph72, w4g8; yalnız derleme aracı zinciri): override glob@^14 → 15.0.20, npm audit 0, asar paketleme denendi. Açık: yok. <!-- alan: ci-cd -->
 - 31.12.2026: Kasa yol haritası yazıldı: docs/brain/KASA-YOL-HARITASI.md, 10 dalga, 87 kimlikli madde (O, G, C, T, F, D, P, E, W, S). Sıradaki: O1, O2, O6, O7, G1. Açık: yol haritasındaki maddeler sırayla. <!-- alan: obsidian -->
-- 30.12.2026: Kasa 6. dilim: Base bu hafta görünümü (Obsidian'da doğrulandı) ve Proje beyni not gezgini (salt okunur, yerel, gerçek Electron'da denendi). Açık: yok. <!-- alan: obsidian -->
 <!-- durum:end -->

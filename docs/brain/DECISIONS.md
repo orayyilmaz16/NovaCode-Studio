@@ -12,12 +12,12 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[security-kvkk]] (3): [[DECISIONS#31.12.2026 — Yeni üretilen tuvaller iş akışı, bot PR, karar zaman çizelgesi, dış istek (Dalga 3)|31.12.2026 — Yeni üretilen tuvaller: iş akışı, …]] · [[DECISIONS#30.12.2026 — Güvenlik fuzz'ı, bot PR'ı CI'ı ve harden-runner engelleme denemesi (kurucu onayı)|30.12.2026 — Güvenlik fuzz'ı, bot PR'ı CI'ı ve …]] · [[DECISIONS#29.12.2026 — CI/CD güvenlik sertleştirmesi zizmor, Scorecard, npm audit signatures (yeni araçlar)|29.12.2026 — CI/CD güvenlik sertleştirmesi: ziz…]]
 - [[updates]] (3): [[DECISIONS#28.12.2026 — Güncelleme sonrası yeniden açılış arayüz paketleri devDependencies, yalnız 7 locale|28.12.2026 — Güncelleme sonrası yeniden açılış:…]] · [[DECISIONS#28.12.2026 — Yenilikler penceresi güncellemeden sonra kendiliğinden açılır|28.12.2026 — Yenilikler penceresi güncellemeden…]] · [[DECISIONS#28.12.2026 — Sürüm seçici eski/belirli sürüme geçiş sürümün kendi Release klasöründen|28.12.2026 — Sürüm seçici: eski/belirli sürüme …]]
 - [[autopilot]] (2): [[DECISIONS#31.12.2026 — Yeni üretilen tuvaller iş akışı, bot PR, karar zaman çizelgesi, dış istek (Dalga 3)|31.12.2026 — Yeni üretilen tuvaller: iş akışı, …]] · [[DECISIONS#30.12.2026 — Güvenlik fuzz'ı, bot PR'ı CI'ı ve harden-runner engelleme denemesi (kurucu onayı)|30.12.2026 — Güvenlik fuzz'ı, bot PR'ı CI'ı ve …]]
+- [[brain-maintenance]] (2): [[DECISIONS#31.12.2026 — Beyin gezgini v2 (Dalga 8)|31.12.2026 — Beyin gezgini v2 (Dalga 8)]] · [[DECISIONS#30.12.2026 — Kasa ve beyin iyileştirme akışı (kurucu onayı)|30.12.2026 — Kasa ve beyin iyileştirme akışı (k…]]
+- [[explorer]] (2): [[DECISIONS#31.12.2026 — Beyin gezgini v2 (Dalga 8)|31.12.2026 — Beyin gezgini v2 (Dalga 8)]] · [[DECISIONS#30.12.2026 — Proje beyni not gezgini (F4) ve Base "bu hafta" görünümü (D2), kurucu onayı|30.12.2026 — Proje beyni not gezgini (F4) ve Ba…]]
 - [[monitoring]] (2): [[DECISIONS#30.12.2026 — İş akışı iyileştirme B2/B3 yapılmadı, D1 yalnız izleme|30.12.2026 — İş akışı iyileştirme: B2/B3 yapılm…]] · [[DECISIONS#30.12.2026 — harden-runner (izleme kipi) ve Trivy imaj taraması eklendi|30.12.2026 — harden-runner (izleme kipi) ve Tri…]]
-- [[brain-maintenance]] (1): [[DECISIONS#30.12.2026 — Kasa ve beyin iyileştirme akışı (kurucu onayı)|30.12.2026 — Kasa ve beyin iyileştirme akışı (k…]]
 - [[ci-cd]] (1): [[DECISIONS#29.12.2026 — CI/CD güvenlik sertleştirmesi zizmor, Scorecard, npm audit signatures (yeni araçlar)|29.12.2026 — CI/CD güvenlik sertleştirmesi: ziz…]]
 - [[debugging]] (1): [[DECISIONS#27.12.2026 — Python hata ayıklama genişlemesi, komut etkilerinin geri alınması, yorum sayısı sınırı|27.12.2026 — Python hata ayıklama genişlemesi, …]]
 - [[doc-sync]] (1): [[DECISIONS#31.12.2026 — Katalog belgeleri (Dalga 6)|31.12.2026 — Katalog belgeleri (Dalga 6)]]
-- [[explorer]] (1): [[DECISIONS#30.12.2026 — Proje beyni not gezgini (F4) ve Base "bu hafta" görünümü (D2), kurucu onayı|30.12.2026 — Proje beyni not gezgini (F4) ve Ba…]]
 - [[git-github]] (1): [[DECISIONS#30.12.2026 — main korumasına imzalı commit zorunluluğu (`required_signatures`) ve ertelenen CI/CD işlerinin kapanışı|30.12.2026 — main korumasına imzalı commit zoru…]]
 <!-- vault:topics:end -->
 
@@ -45,6 +45,9 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Karar:** son 30 açılışın/kapanışın ms değerleri yerelde `perf-history.json`a yazılır (rıza gerektirmez: kişisel veri yok, ağa çıkmaz); `npm run perf:report` özetler. Vite `server.warmup` ve `optimizeDeps.include` ölçümde yarar sağlamadığı için eklenmedi. Tailwind taraması `src` + `index.html` ile sınırlandı.
 - **Gerekçe:** ölçmeden hızlandırma tahmindir; dev açılışında asıl yavaşlık Tailwind'in depo geneli taramasıydı (−%12).
 - **Geri dönüş:** `perf-history.json`u silmek yeter; `style.css` ilk satırı eski `@import "tailwindcss";` haline alınabilir.
+
+## 31.12.2026 — Beyin gezgini v2 (Dalga 8)
+Gezgin salt okunur kalır: tam metin arama (gövdeler yalnız bellekte, tembel, not başına 256 KB), geri bağlantılar, içindekiler, son/sabit notlar. Son/sabit listeler yalnız not yolunu `localStorage`'da tutar (`nova.brain.*`), sunucuya, yapay zekâya ya da analitiğe gitmez; arayüzde belirtilir. Yeni metinler 8 dilde. Yazma içeren iskele sihirbazı (E8) kurucu onayı olmadan yapılmaz.
 
 ## 31.12.2026 — Proje beyni iyileştirmeleri (Dalga 7)
 `npm run beyin -- <aksiyon>` okuma planını tek komutla basar; `NEREDE.md` sık soruların dizinidir (referansları testle denetlenir); BRAIN.md başında "İlk 5 dakika" bölümü var. Denetimler bilgi/çıta düzeyinde: bağlam bütçesi, tutarsız sayı, yazım (ISO tarih, e-posta, anahtar kalıbı). `durum:add` `Açık:` için doğrulama koşulu yoksa uyarır, zorunlu kılmaz. Ertelenenler (P5 STATE küçültme, P6 LOG özeti, P7 karar etiketi, P9 bekçi PR'ı) mevcut hook ve iş akışlarını etkilediği için ayrı kararla yapılacak.
@@ -158,13 +161,8 @@ Kurucu "hepsi kontrollü, risksiz" dedi. Bot-PR hatlarının (7 iş akışı) or
 - **Neden:** `PERF-BIGFILE` ve çakışma riski. Durum App'te kaldığı için davranış değişmez; tek maliyet ayrılan bileşen başına +1 render (render-bench %2–6, tavan içinde).
 - **Geri dönüş:** parçaları App'e geri gömmek yeterli.
 
-## 26.12.2026 — Büyük dosya bölme: davranış değişmeden, saf parçalar ayrı dosyada
-- **Karar:** ≥1200 satırlık dosyalar saf/sunumsal parçaları `*Parts.tsx` ve i18n için `*More.ts` dosyasına ayırarak küçültülür; arayüz ve davranış değişmez. i18n'de yalnız betik/testlerde adı geçmeyen anahtarlar taşınır (testler anahtarı dosyada metin olarak arıyor).
-- **Neden:** `PERF-BIGFILE` bulgusu; okunabilirlik ve değişiklik çakışması. Zorunlu `App.tsx` bölmesi riskli olduğundan dilim dilim sürer.
-- **Geri dönüş:** parça dosyalarını geri içe gömmek yeterli (dışa aktarımlar aynı).
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (211) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (212) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

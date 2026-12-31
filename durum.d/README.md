@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261231-060257-kasa-dalga-8-121e|31.12.2026 · kasa-dalga-8]] → [[obsidian]]
 - [[20261231-054530-kasa-dalga-7-e97b|31.12.2026 · kasa-dalga-7]] → [[obsidian]]
 - [[20261231-051812-kasa-dalga-6-c478|31.12.2026 · kasa-dalga-6]] → [[obsidian]]
 - [[20261231-050404-kasa-dalga-5-ce57|31.12.2026 · kasa-dalga-5]] → [[obsidian]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261230-093640-cokme-sorun-bildir-9ba7|30.12.2026 · cokme-sorun-bildir]] → [[updates]]
 - [[20261230-092611-a11y-denetim-bb58|30.12.2026 · a11y-denetim]] → [[qa-automation]]
 - [[20261230-091313-pty-sizinti-3d67|30.12.2026 · pty-sizinti]] → [[performance]]
-- [[20261230-084121-fuzz-ipc-inceleme-92d9|30.12.2026 · fuzz-ipc-inceleme]] → [[testing]] · [[security-kvkk]]
 - [[20261229-133219-ci-hizlandirma-mac-bol-cee4|29.12.2026 · ci-hizlandirma-mac-bol]] → [[ci-cd]]
 - [[20261229-132604-ci-hizlandirma-dengeleme-5a9a|29.12.2026 · ci-hizlandirma-dengeleme]] → [[ci-cd]]
 - [[20261229-130325-ci-hizlandirma-3b-94ec|29.12.2026 · ci-hizlandirma-3b]] → [[ci-cd]]
