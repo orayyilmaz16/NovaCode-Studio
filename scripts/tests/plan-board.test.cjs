@@ -35,7 +35,7 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
   const pa = rd('src/components/PlanApproval.tsx');
   ok(/data-plan-add/.test(pa) && /moveStep\(steps/.test(pa) && /removeStep\(steps/.test(pa) && /stepStates\(steps, chosen, done, busy, followText\)/.test(pa), 'bileşen: ekle/sil/taşı ve canlı durum bağlı');
   ok(/followText=\{allMsgs\.slice\(mi \+ 1\)/.test(rd('src/components/AIAssistant.tsx')), 'sohbet plandan sonraki ajan yanıtlarını panoya verir');
-  const tx = rd('src/i18n/uiTextAi.ts');
+  const tx = rd('src/i18n/uiTextAi.ts') + rd('src/i18n/uiTextAiRest.ts');
   ok(['aiPlanAdd', 'aiPlanRemove', 'aiPlanUp', 'aiPlanDown', 'aiPlanTodo', 'aiPlanDoing', 'aiPlanDone', 'aiPlanBlocked', 'aiPlanSkipped'].every((k) => { const i = tx.indexOf(`  ${k}: {`); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); }), 'metinler 8 dilde');
   console.log(fails ? `\n${fails} test başarısız` : '\nplan-board testleri geçti');
 })();

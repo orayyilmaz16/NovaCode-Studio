@@ -23,7 +23,7 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
   } finally { await vite.close(); }
   const ea = rd('src/components/EditorArea.tsx');
   ok(/id: 'nova\.fromComment'/.test(ea) && /inlineEditRun\(e, FROM_COMMENT_INSTRUCTION, true\)/.test(ea) && /lineIfEmpty && isCommentLine\(/.test(ea), 'editör: bağlam menüsü eylemi; seçim yoksa yalnız yorum satırı kullanılır');
-  const tx = rd('src/i18n/uiTextAi.ts');
+  const tx = rd('src/i18n/uiTextAi.ts') + rd('src/i18n/uiTextAiRest.ts');
   ok((() => { const i = tx.indexOf('  fromCommentMenu: {'); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); })(), 'metin 8 dilde');
   console.log(fails ? `\n${fails} test başarısız` : '\nfrom-comment testleri geçti');
 })();

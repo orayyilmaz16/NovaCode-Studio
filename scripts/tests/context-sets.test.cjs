@@ -38,7 +38,7 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
   const lib = rd('src/services/promptLibrary.ts');
   ok(/'ctx', 'ctx-save', 'ctx-del'/.test(lib), 'komut adları ayrılmış (kullanıcı şablonu ezemez)');
   ok(/'ctx-save', 'ctx', 'ctx-del'/.test(rd('src/components/ComposerPicker.tsx')), 'seçicide listelenir');
-  const tx = rd('src/i18n/uiTextAi.ts');
+  const tx = rd('src/i18n/uiTextAi.ts') + rd('src/i18n/uiTextAiRest.ts');
   ok(['aiSlashCtxSave', 'aiSlashCtx', 'aiSlashCtxDel', 'aiCtxSetSaved', 'aiCtxSetLoaded', 'aiCtxSetDeleted', 'aiCtxSetList', 'aiCtxSetNone', 'aiCtxSetMissing', 'aiCtxSetBad'].every((k) => { const i = tx.indexOf(`  ${k}: {`); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); }), 'metinler 8 dilde');
   console.log(fails ? `\n${fails} test başarısız` : '\ncontext-sets testleri geçti');
 })();

@@ -36,7 +36,7 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
   } finally { await vite.close(); }
   ok(/'refs', 'code'\]/.test(rd('src/services/contextMentions.ts')) && /selection\|library\|refs/.test(rd('src/services/contextMentions.ts')), '@refs anması tanınır');
   ok(/id === 'refs'\) body = await gatherRefs\(getSelectedText\(\), getWordAtCursor\(\)\)/.test(rd('src/components/AIAssistant.tsx')) && /'refs', 'aiCtxRefsHint'/.test(rd('src/components/ComposerPicker.tsx')), 'toplama ve seçici');
-  const txt = rd('src/i18n/uiTextAi.ts'); const i = txt.indexOf('  aiCtxRefsHint: {'); const b = txt.slice(i, txt.indexOf('\n  },', i) + 1);
+  const txt = rd('src/i18n/uiTextAi.ts') + rd('src/i18n/uiTextAiRest.ts'); const i = txt.indexOf('  aiCtxRefsHint: {'); const b = txt.slice(i, txt.indexOf('\n  },', i) + 1);
   ok(i > 0 && ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((x) => new RegExp(`\\b${x}:`).test(b)), 'metin 8 dilde');
   console.log(fails ? `\n${fails} test başarısız` : '\nsymbol-refs testleri geçti');
 })();

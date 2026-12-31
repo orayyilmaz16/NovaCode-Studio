@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 31.12.2026: G5: uiTextTheme ve uiTextAi ikiye bölündü (uiTextThemeOpts, uiTextAiRest); anahtar ve çeviri aynı, i18n/i18n-split testleri geçti. uiText.ts çekirdek olduğu için bölünmedi. Açık: yok. <!-- alan: i18n -->
 - 31.12.2026: G4 dilim 1: yerel depo anahtar kaydı (83 anahtar) + test. Açık: G4 okuma/yazma yardımcısı ve AYARLAR kataloğuna bağlama; G1 kalan sekme durumu; G2, G3, G5, F3. <!-- alan: security-kvkk -->
 - 31.12.2026: G1 dilim 4: useAgentWindowBridge (App.tsx 1122 satır, render/smoke geçti). Menü/komut kayıtları zaten appMenus.ts'te. Açık: G1 kalan sekme durumu ve olay işleyicileri; G2–G5, F3. <!-- alan: ui-design -->
 - 31.12.2026: G1 dilim 3: shellLayout + useRecentFolders (App.tsx 1149 satır, render ve smoke geçti). Açık: G1 menü/komut kayıtları ve kalan sekme durumu; G2–G5, F3. <!-- alan: ui-design -->
@@ -164,5 +165,4 @@ Kurallar:
 - 31.12.2026: E2 Biome lint (hata 0, useExhaustiveDependencies 265 uyarı tabanı, 2 hook ihlali düzeltildi), E4 kendi V8 kapsam betiği (%63,4 bayt kapsamı; c8 reddedildi: 3 orta açık). Açık: kapsam alt süreç başlatıp ortamı temizleyen testleri görmüyor (sync-server %0 görünür). <!-- alan: audit -->
 - 31.12.2026: Dalga 5: E1 tip kaçışı tabanı, E5/E6 (kasa health 10→5,8 sn), E7 ve F1 zaten vardı. E2 ve E4 sonradan yapıldı (Biome + kendi kapsam betiği). Açık: F2 açılış kapısı için ≥ 20 sürümlük veri birikmeli. <!-- alan: audit -->
 - 31.12.2026: Dalga 4: A3 deneme planı yazıldı (24 deneme, 36 açık iş bağlandı), D2 zaten kodda (update-helper), D4 wiki platform tablosu. Açık: D1, D7, J1, K1 kurucunun gerçek makine denemesini bekliyor (docs/brain/details/gercek-makine-deneme-plani.md); D7 geri alma tatbikatı beta çıkarmayı gerektirir. <!-- alan: updates -->
-- 31.12.2026: Dalga 3 dilim 2: C3 (yol adlı 6 IPC incelendi), C4 (trust-coverage), C5 (kurulum betiği tabanı), C6 (pre-push gizli kapı), C8 (egress onay testi), I1 (ajan komut sınıflandırıcı açığı kapandı). Açık: ajan penceresi arayüz gezintisi (I11) yapılmadı. <!-- alan: security-kvkk -->
 <!-- durum:end -->

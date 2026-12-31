@@ -44,7 +44,7 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
   ok(rt.indexOf('recordRun(loadHistory()', i) > rt.indexOf('grantTrust', i) && rt.indexOf('recordRun(loadHistory()', i) < rt.indexOf("action: 'run'", i), 'runTask: yalnız doğrulama/güven onayından sonra kaydeder');
   const tp = rd('src/components/TaskPicker.tsx');
   ok(/data-task-recent/.test(tp) && /onPick\(toTask\(r\)\)/.test(tp) && /clearHistory\(root\)/.test(tp) && /!q\.trim\(\) && recent\.length > 0/.test(tp), 'seçici: son çalıştırılanlar, tek tıkla yeniden çalıştır, temizle');
-  const tx = rd('src/i18n/uiTextTheme.ts');
+  const tx = rd('src/i18n/uiTextTheme.ts') + rd('src/i18n/uiTextThemeOpts.ts');
   ok(['taskRecent', 'taskRecentClear', 'taskRunTimes'].every((k) => { const j = tx.indexOf(`  ${k}: {`); if (j < 0) return false; const b = tx.slice(j, tx.indexOf('\n  },', j)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); }), 'metinler 8 dilde');
   console.log(fails ? `\n${fails} test başarısız` : '\ntask-history testleri geçti');
 })();

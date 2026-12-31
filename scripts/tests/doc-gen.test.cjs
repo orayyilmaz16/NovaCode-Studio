@@ -27,7 +27,7 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
   ok(/id: 'nova\.docGen'/.test(ea) && /inlineEditRun\(e, DOC_GEN_INSTRUCTION\)/.test(ea) && /precondition: 'editorHasSelection && !editorReadonly'/.test(ea.slice(ea.indexOf("nova.docGen"))), 'editör: bağlam menüsü eylemi, seçim şart, salt okunurda kapalı');
   const card = rd('src/components/InlineEditCard.tsx');
   ok(/if \(det\.preset\) startRun\(det, det\.preset\)/.test(card), 'kart hazır talimatla kendiliğinden çalışır, sonuç yine onaya sunulur');
-  const tx = rd('src/i18n/uiTextAi.ts');
+  const tx = rd('src/i18n/uiTextAi.ts') + rd('src/i18n/uiTextAiRest.ts');
   ok((() => { const i = tx.indexOf('  docGenMenu: {'); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); })(), 'metin 8 dilde');
   console.log(fails ? `\n${fails} test başarısız` : '\ndoc-gen testleri geçti');
 })();

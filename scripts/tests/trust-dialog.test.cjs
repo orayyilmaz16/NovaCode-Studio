@@ -123,7 +123,7 @@ const LANGS = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
     ok(T.getTrust().trusted === false && dialog() === '', 'ayarlardan geri alma: güven kalkar, pencere kendiliğinden açılmaz');
 
     // 8 dil: güven metinleri dolu
-    const src = fs.readFileSync(path.join(root, 'src/i18n/uiTextTheme.ts'), 'utf8');
+    const src = (fs.readFileSync(path.join(root, 'src/i18n/uiTextTheme.ts'), 'utf8') + fs.readFileSync(path.join(root, 'src/i18n/uiTextThemeOpts.ts'), 'utf8'));
     for (const k of ['trTitle', 'trBody', 'trTrust', 'trRestrictedBtn', 'trBadge', 'trBadgeTip', 'trSafeTag', 'trAccessOn', 'trAccessOff', 'trCapEdit', 'trCapGitRead', 'trCapChat', 'trCapLsp', 'trCapDebug', 'trCapTasks', 'trCapGitWrite', 'trCapAgentAuto', 'trCurFolder', 'trStateTrusted', 'trMakeRestricted', 'trRestrictConfirm', 'trNoFolder']) {
       const m = new RegExp('\\n  ' + k + ': \\{([\\s\\S]*?)\\n  \\}').exec(src);
       ok(!!m && LANGS.every((l) => new RegExp('\\b' + l + ": ['\"][^'\"]+['\"]").test(m[1])), `i18n 8 dil: ${k}`);

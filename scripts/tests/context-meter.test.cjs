@@ -44,7 +44,7 @@ const rd = (p) => fs.readFileSync(path.join(root, p), 'utf8');
     ok(set && set.default === 0 && set.options[0].value === 0 && /trimHistory\(/.test(rd('src/components/AIAssistant.tsx')) && /'aiCtxBudget'/.test(rd('src/components/AIAssistant.tsx')), 'ayar varsayılan kapalı ve AIAssistant bağlı');
     const ai2 = rd('src/components/AIAssistant.tsx');
     ok(/data-ai-ctx-meter/.test(ai2) && /modelContext\?\.\(model\)/.test(ai2), 'AIAssistant: gösterge bağlı');
-    const tx = rd('src/i18n/uiTextAi.ts');
+    const tx = rd('src/i18n/uiTextAi.ts') + rd('src/i18n/uiTextAiRest.ts');
     ok(['aiCtxMeter', 'aiCtxMeterTip', 'aiCtxMeterWarn'].every((k) => { const i = tx.indexOf(`  ${k}: {`); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); }), 'metinler 8 dilde');
   } finally { await vite.close(); }
   console.log(fails ? `\n${fails} test başarısız` : '\ncontext-meter testleri geçti');

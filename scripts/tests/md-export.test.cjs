@@ -26,7 +26,7 @@ const rd = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
   ok(/kind === 'md' && !urlMode && \(/.test(pv) && /exportMd/.test(pv) && /import\('dompurify'\)/.test(pv) && /ref=\{mdRef\}/.test(pv), 'önizleme: düğme yalnız Markdown önizlemesinde, DOMPurify tembel yüklenir');
   const mdc = rd('src/components/Markdown.tsx');
   ok(/const Heading = `h\$\{level\}`/.test(mdc) && !/<div key=\{key\+\+\} className=\{`mt-3 mb-1 font-semibold/.test(mdc), 'Markdown başlıkları anlamsal h1-h6 (div değil): dışa aktarılan HTML h1-h3 stilini alır, ekran okuyucu gezinir (gerçek uygulamada bulundu)');
-  const tx = /pvExportHtml: \{([\s\S]*?)\n  \},/.exec(rd('src/i18n/uiTextTheme.ts'));
+  const tx = /pvExportHtml: \{([\s\S]*?)\n  \},/.exec(rd('src/i18n/uiTextTheme.ts') + rd('src/i18n/uiTextThemeOpts.ts'));
   ok(tx && ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}: "`).test(tx[1])), 'pvExportHtml 8 dilde');
   console.log(fails ? `\n${fails} hata` : '\nmd-export testleri geçti');
 })();

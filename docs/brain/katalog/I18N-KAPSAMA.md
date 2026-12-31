@@ -1,23 +1,24 @@
 ---
 type: katalog
 purpose: Sözlük dosyası başına dil kapsamı
-kaynak-ozeti: 7244634a576f
+kaynak-ozeti: f1510cebe248
 ---
 # i18n kapsama raporu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `7244634a576f`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `f1510cebe248`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-51 sözlük dosyası, 8 dil (tr, en, de, ru, ar, es, fr, az). Sayı dil başına `dil: '…'` girdisidir; dillerden biri farklıysa **eksik** olabilir (kesin denetim `i18n.test.cjs`).
+53 sözlük dosyası, 8 dil (tr, en, de, ru, ar, es, fr, az). Sayı dil başına `dil: '…'` girdisidir; dillerden biri farklıysa **eksik** olabilir (kesin denetim `i18n.test.cjs`).
 
 | Dosya | tr | en | de | ru | ar | es | fr | az | Tutarlı |
 |---|---|---|---|---|---|---|---|---|---|
 | `uiText.ts` | 296 | 296 | 296 | 296 | 296 | 296 | 296 | 296 | evet |
 | `uiTextAgentBoard.ts` | 32 | 32 | 32 | 32 | 32 | 32 | 32 | 32 | evet |
 | `uiTextAgentWin.ts` | 297 | 297 | 297 | 297 | 297 | 297 | 297 | 297 | evet |
-| `uiTextAi.ts` | 389 | 389 | 389 | 389 | 389 | 389 | 389 | 389 | evet |
+| `uiTextAi.ts` | 194 | 194 | 194 | 194 | 194 | 194 | 194 | 194 | evet |
 | `uiTextAiChat.ts` | 81 | 81 | 81 | 81 | 81 | 81 | 81 | 81 | evet |
 | `uiTextAiMore.ts` | 30 | 30 | 30 | 30 | 30 | 30 | 30 | 30 | evet |
 | `uiTextAiPreview.ts` | 273 | 273 | 273 | 273 | 273 | 273 | 273 | 273 | evet |
+| `uiTextAiRest.ts` | 195 | 195 | 195 | 195 | 195 | 195 | 195 | 195 | evet |
 | `uiTextAiTools.ts` | 31 | 31 | 31 | 31 | 31 | 31 | 31 | 31 | evet |
 | `uiTextBrain.ts` | 24 | 24 | 24 | 24 | 24 | 24 | 24 | 24 | evet |
 | `uiTextCollabInvite.ts` | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | evet |
@@ -56,8 +57,9 @@ kaynak-ozeti: 7244634a576f
 | `uiTextShellInt.ts` | 40 | 40 | 40 | 40 | 40 | 40 | 40 | 40 | evet |
 | `uiTextTemplates.ts` | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | evet |
 | `uiTextTerm.ts` | 37 | 37 | 37 | 37 | 37 | 37 | 37 | 37 | evet |
-| `uiTextTheme.ts` | 379 | 379 | 379 | 379 | 379 | 379 | 379 | 379 | evet |
+| `uiTextTheme.ts` | 184 | 184 | 184 | 184 | 184 | 184 | 184 | 184 | evet |
 | `uiTextThemeMore.ts` | 117 | 117 | 117 | 117 | 117 | 117 | 117 | 117 | evet |
+| `uiTextThemeOpts.ts` | 195 | 195 | 195 | 195 | 195 | 195 | 195 | 195 | evet |
 | `uiTextViewExtra.ts` | 79 | 79 | 79 | 79 | 79 | 79 | 79 | 79 | evet |
 | `uiTextViewTools.ts` | 49 | 49 | 49 | 49 | 49 | 49 | 49 | 49 | evet |
 | `uiTextViewers.ts` | 60 | 60 | 60 | 60 | 60 | 60 | 60 | 60 | evet |

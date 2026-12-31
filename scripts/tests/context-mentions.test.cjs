@@ -60,7 +60,7 @@ const fakeToken = 'gh' + 'p_' + 'a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6q7R8';
     ok(/getData\(NOVA_PATH_MIME\)/.test(ai) && /setData\(NOVA_PATH_MIME/.test(fs.readFileSync(path.join(root, 'src/components/FileTree.tsx'), 'utf8')) && /setData\(NOVA_PATH_MIME/.test(fs.readFileSync(path.join(root, 'src/components/EditorArea.tsx'), 'utf8')), 'gezgin + sekme sürükler, sohbet bırakmayı alır');
     const pre = fs.readFileSync(path.join(root, 'electron-preload.cjs'), 'utf8');
     ok(/gitDiffText: \(repoPath\) => ipcRenderer\.invoke\('git:diffText', String\(repoPath\)\)/.test(pre), 'preload köprüsü');
-    const tx = fs.readFileSync(path.join(root, 'src/i18n/uiTextAi.ts'), 'utf8');
+    const tx = (fs.readFileSync(path.join(root, 'src/i18n/uiTextAi.ts'), 'utf8') + fs.readFileSync(path.join(root, 'src/i18n/uiTextAiRest.ts'), 'utf8'));
     ok(['aiPickGroupCtx', 'aiCtxDiffHint', 'aiCtxErrorsHint', 'aiCtxSelectionHint', 'aiPickFolderHint'].every((k) => { const i = tx.indexOf(`  ${k}: {`); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); }), 'metinler 8 dilde');
   } finally { await vite.close(); }
   console.log(fails ? `\n${fails} test başarısız` : '\ncontext-mentions testleri geçti');

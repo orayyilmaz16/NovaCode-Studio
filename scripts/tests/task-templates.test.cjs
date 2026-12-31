@@ -30,7 +30,7 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
   const seg = ai.slice(ai.indexOf('else if (isTaskId(name))'), ai.indexOf('else if (isTaskId(name))') + 520);
   ok(/if \(!hasWorkspace\) return;/.test(seg) && /askAssistant\(buildTaskPrompt\(/.test(seg) && /'agent'\)/.test(seg) && /isSecretFileName\(activeFile\)/.test(seg), 'slash: klasör şart, ajan kipi, gizli dosya adı ipucuna girmez');
   ok(/if \(opts\.hasWorkspace\) for \(const n of TASK_IDS\)/.test(rd('src/components/ComposerPicker.tsx')), 'seçici: görevler yalnız klasör açıkken listelenir');
-  const tx = rd('src/i18n/uiTextAi.ts');
+  const tx = rd('src/i18n/uiTextAi.ts') + rd('src/i18n/uiTextAiRest.ts');
   ok(['aiTplFix', 'aiTplTest', 'aiTplRefactor', 'aiTplDocs', 'aiTplDeps'].every((k) => { const i = tx.indexOf(`  ${k}: {`); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); }), 'metinler 8 dilde');
   console.log(fails ? `\n${fails} test başarısız` : '\ntask-templates testleri geçti');
 })();

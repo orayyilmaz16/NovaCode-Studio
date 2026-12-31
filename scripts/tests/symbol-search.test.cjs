@@ -47,7 +47,7 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
   const cp = rd('src/components/CommandPalette.tsx');
   ok(/mode === '#'/.test(cp) && /validSymbolQuery\(q\)/.test(cp) && /searchSymbols\(q\)/.test(cp) && /onOpenAt \? onOpenAt\(s\.path, s\.line\)/.test(cp), 'palet: # kipi, doğrulama, arama, satıra aç');
   ok(/id: 'symbolSearch'.*def: 'Ctrl\+T'/.test(rd('src/services/keybindings.ts')) && /case 'symbolSearch': return go\(\(\) => setPalette\('#'\)\)/.test(rd('src/services/shortcutHandler.ts')), 'Ctrl+T kısayolu bağlı');
-  const need = { 'src/i18n/uiText.ts': ['cmdSymbolSearch'], 'src/i18n/uiTextTheme.ts': ['cpSymHint', 'cpHintSymbol'] };
+  const need = { 'src/i18n/uiText.ts': ['cmdSymbolSearch'], 'src/i18n/uiTextThemeOpts.ts': ['cpSymHint', 'cpHintSymbol'] };
   ok(Object.entries(need).every(([f, ks]) => ks.every((k) => { const tx = rd(f); const i = tx.indexOf(`  ${k}: {`); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); })), 'metinler 8 dilde');
   console.log(fails ? `\n${fails} test başarısız` : '\nsymbol-search testleri geçti');
 })();

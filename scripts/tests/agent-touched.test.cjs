@@ -26,7 +26,7 @@ const root = path.join(__dirname, '..', '..');
     ok(/setAgentTouched\(ev\.changed\)/.test(rd('src/components/AIAssistant.tsx')) && /data-agent-touched>/.test(rd('src/components/AIAssistant.tsx')) && /nextAgentTouched\(\)/.test(rd('src/components/AIAssistant.tsx')), 'sohbet: tur sonunda küme güncellenir, "sıradakini incele" çubuğu');
     ok(/isAgentTouched\(item\.path\)/.test(rd('src/components/FileTree.tsx')) && /useAgentTouched\(\)/.test(rd('src/components/FileTree.tsx')), 'gezgin: dosya rozeti');
     ok(/emit\(\{ type: 'done', usage: total, changed: \[\.\.\.ctx\.changed\] \}\)/.test(rd('electron/ai/ai.cjs')), 'ana süreç değişen dosyaları done olayında gönderir');
-    const tx = rd('src/i18n/uiTextAi.ts');
+    const tx = rd('src/i18n/uiTextAi.ts') + rd('src/i18n/uiTextAiRest.ts');
     ok(['aiTouchedTip', 'aiTouchedReview', 'aiTouchedDismiss'].every((k) => { const i = tx.indexOf(`  ${k}: {`); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); }), 'metinler 8 dilde');
   } finally { await vite.close(); }
   console.log(fails ? `\n${fails} test başarısız` : '\nagent-touched testleri geçti');

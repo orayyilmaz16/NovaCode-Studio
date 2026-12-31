@@ -40,7 +40,7 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
   ok(/const imp = \{ \.\.\.r\.session, mode \}/.test(ai) && /file\.size > MAX_IMPORT_BYTES/.test(ai) && /parseImport\(raw\)/.test(ai), 'arayüz: boyut önkontrolü, doğrulama, etkin kipe ekleme');
   const cs = rd('src/components/ChatSessions.tsx');
   ok(/data-chat-import/.test(cs) && /accept="application\/json,\.json"/.test(cs) && /onExportJson\(s\.id\)/.test(cs), 'liste: JSON dışa aktar düğmesi ve içe aktarma girişi');
-  const tx = rd('src/i18n/uiTextAi.ts');
+  const tx = rd('src/i18n/uiTextAi.ts') + rd('src/i18n/uiTextAiRest.ts');
   ok(['aiExportJson', 'aiImportChat', 'aiImportOk', 'aiImportBad'].every((k) => { const i = tx.indexOf(`  ${k}: {`); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); }), 'metinler 8 dilde');
   console.log(fails ? `\n${fails} test başarısız` : '\nchat-transfer testleri geçti');
 })();

@@ -272,7 +272,7 @@
    "sev": "düşük"
   },
   {
-   "k": "Q-ANY|src/i18n/uiTextAi.ts",
+   "k": "Q-ANY|src/i18n/uiTextAiRest.ts",
    "n": 1,
    "sev": "düşük"
   },
@@ -334,6 +334,11 @@
   {
    "k": "Q-TODO|src/i18n/uiText.ts",
    "n": 1,
+   "sev": "düşük"
+  },
+  {
+   "k": "Q-TODO|src/i18n/uiTextAiRest.ts",
+   "n": 2,
    "sev": "düşük"
   },
   {

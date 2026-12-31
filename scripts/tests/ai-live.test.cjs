@@ -30,7 +30,7 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
   ok(!/aria-live/.test(ai), 'sohbet akışında canlı bölge yok (akan metin okutulmaz)');
   ok(/announce\(t\('aiLiveApproval'\)[^\n]*'assertive'\)/.test(ai) && /announce\(t\('aiLiveDone'\)\)/.test(ai), 'onay ve bitiş duyurulur');
   ok(/keyDecision\(e\)/.test(ai) && /canKeyAllow\(pend\.approval\)/.test(ai) && /aiLiveNeedClick/.test(ai), 'klavye kararı bağlı; onay sınırı uygulanır');
-  const txt = rd('src/i18n/uiTextAi.ts');
+  const txt = rd('src/i18n/uiTextAi.ts') + rd('src/i18n/uiTextAiRest.ts');
   ok(['aiLiveApproval', 'aiLiveDone', 'aiLiveNeedClick'].every((k) => { const i = txt.indexOf(`  ${k}: {`); if (i < 0) return false; const b = txt.slice(i, txt.indexOf('\n  },', i) + 1); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((x) => new RegExp(`\\b${x}:`).test(b)); }), 'metinler 8 dilde');
   console.log(fails ? `\n${fails} test başarısız` : '\nai-live testleri geçti');
 })();

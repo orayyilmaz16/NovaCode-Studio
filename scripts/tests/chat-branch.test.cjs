@@ -33,7 +33,7 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
   const ai = rd('src/components/AIAssistant.tsx');
   ok(/const editMessage = \(msgId: string\) => \{\s*if \(busy\) return;/.test(ai) && /flatMap\(\(s\) => \(s\.id === session\.id \? \[r\.current, r\.branch\] : \[s\]\)\)/.test(ai) && /setInput\(r\.text\)/.test(ai), 'arayüz: yanıt sürerken kapalı; etkin sohbet + dal; metin giriş kutusuna');
   ok(/data-edit-msg disabled=\{busy\}/.test(ai), 'düzenle düğmesi kullanıcı iletisinde, meşgulken gizli');
-  const tx = rd('src/i18n/uiTextAi.ts');
+  const tx = rd('src/i18n/uiTextAi.ts') + rd('src/i18n/uiTextAiRest.ts');
   ok(['aiEditMsg', 'aiBranchOld', 'aiEditedFrom'].every((k) => { const i = tx.indexOf(`  ${k}: {`); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); }), 'metinler 8 dilde');
   console.log(fails ? `\n${fails} test başarısız` : '\nchat-branch testleri geçti');
 })();

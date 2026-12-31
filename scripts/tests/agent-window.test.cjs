@@ -24,7 +24,7 @@ ok(dict.agentWinTools.tr.includes('{n}') && LANGS.every((l) => dict.agentWinTool
 const comp = read('src/components/AgentWindow.tsx');
 const used = [...comp.matchAll(/t\('(\w+)'\)/g)].map((m) => m[1]);
 const OTHER = ['aiGroupToday', 'aiGroupYesterday', 'aiGroupWeek', 'aiGroupOlder', 'aiAgentNeedsFolder', 'aiModeAsk', 'aiModeAgent', 'wcClose', 'layoutClose', 'czOpen', 'czMore', 'agentWinName', 'cnTitle', 'cnWinTitle', 'cnSignIn', 'cnSignInFail']; // başka sözlüklerde tanımlı, çekirdekte yüklü
-const otherSrc = ['uiText', 'uiTextAi', 'uiTextTheme', 'uiTextCustom', 'uiTextConnectors'].map((f) => read('src/i18n/' + f + '.ts')).join(' ');
+const otherSrc = ['uiText', 'uiTextAi', 'uiTextAiRest', 'uiTextTheme', 'uiTextThemeOpts', 'uiTextCustom', 'uiTextConnectors'].map((f) => read('src/i18n/' + f + '.ts')).join(' ');
 ok(OTHER.every((k) => otherSrc.includes('  ' + k + ': {')), 'paylaşılan anahtarlar başka sözlüklerde var');
 ok(used.every((k) => keys.includes(k) || OTHER.includes(k)), 'bileşende kullanılan tüm anahtarlar tanımlı', used.filter((k) => !keys.includes(k)).join());
 ok(read('src/i18n/uiText.ts').includes('AgentWinTextKey'), 'TextKey birleşiminde AgentWinTextKey var');
@@ -79,7 +79,7 @@ ok(/\.aw-rail\[data-open="false"\]/.test(read('src/style.css')) && /aw-scrim\[da
   const schema = JSON.parse(read('src/services/settingsSchema.json'));
   const defs = Object.fromEntries(schema.settings.map((d) => [d.id, d]));
   const want = { agentWinPrewarm: true, agentWinAlwaysOnTop: false, agentWinButton: true };
-  const aiSrc = read('src/i18n/uiTextAi.ts');
+  const aiSrc = read('src/i18n/uiTextAi.ts') + read('src/i18n/uiTextAiRest.ts');
   const entry = (k) => { const m = aiSrc.match(new RegExp('\\n  ' + k + ': \\{\\r?\\n([^\\r\\n]+)')); return m ? m[1] : ''; };
   ok(schema.settings.length > 0 && !!entry('grpAgentWin'), 'grpAgentWin grup başlığı var');
   for (const [id, def] of Object.entries(want)) {
