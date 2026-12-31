@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.35 | 31.12.2026 | patch | 1 improved: Local storage | [v1.44.35](../../release-notes/v1.44.35.md) |
 | v1.44.34 | 31.12.2026 | patch | 1 improved: Local storage | [v1.44.34](../../release-notes/v1.44.34.md) |
 | v1.44.33 | 31.12.2026 | patch | 1 improved: Local storage | [v1.44.33](../../release-notes/v1.44.33.md) |
 | v1.44.32 | 31.12.2026 | patch | 1 improved: Close flow | [v1.44.32](../../release-notes/v1.44.32.md) |

@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.35 - 31.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Yerel depo:** liste/JSON kayıtları ortak yazma yardımcısına taşındı (davranış aynı).
+
+### English
+#### Improvements
+- **Local storage:** list/JSON saves moved to the shared write helper (same behavior).
+
 ## 1.44.34 - 31.12.2026
 <!-- level: patch -->
 ### Türkçe
