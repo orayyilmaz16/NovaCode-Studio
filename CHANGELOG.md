@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.29 - 31.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Kabuk düzeni:** Ajanlar penceresi köprüsü `App.tsx`ten ayrı bir kancaya taşındı (davranış aynı).
+
+### English
+#### Improvements
+- **Shell structure:** the Agent window bridge moved out of `App.tsx` into its own hook (same behavior).
+
 ## 1.44.28 - 31.12.2026
 <!-- level: patch -->
 ### Türkçe
