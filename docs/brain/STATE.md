@@ -480,6 +480,7 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | `is-yuku-7-tur` | `docs/brain/details/is-yuku-7-tur.md` | 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı özellik adayları + tüm IDE için ek özellikler; öncelik, efor, risk ve KVKK etkisiyle |
 | `kod-imzalama-arastirma` | `docs/brain/details/kod-imzalama-arastirma.md` | Windows kod imzalama: bugünkü durum, ücretsiz açık kaynak imza programı (SignPath Foundation) uygunluğu, kurucunun yapacakları, riskler (29.12.2026 araştırma) |
 | `kod-inceleme` | `docs/brain/details/kod-inceleme.md` | Yapay zekâ kod inceleme modu (Git paneli, 7. iş yükü G37): veri akışı, uydurma yorum süzgeci, sınırlar |
+| `kvkk-veri-envanteri-taslak` | `docs/brain/details/kvkk-veri-envanteri-taslak.md` | KVKK veri envanteri TASLAĞI: veri → modül → amaç → önerilen hukuki sebep → saklama → yurt dışı; hukuk onayı bekleyen sorular |
 | `mcp-baglayicilar` | `docs/brain/details/mcp-baglayicilar.md` | Bağlayıcılar (eklentiler) sayfası, katalog, plugin içe aktarma ayrıntıları |
 | `mcp-gecmis` | `docs/brain/details/mcp-gecmis.md` | Hızlı kenar çubuğu ile 04.12.2026 boşluk kapatma turları ve dayanıklılık eklemeleri |
 | `mcp-protokol` | `docs/brain/details/mcp-protokol.md` | Kaynaklar/istemler, OAuth 2.1, sampling, NovaCode'u MCP sunucusu olarak açma, yazma araçları ve ağ koruması ayrıntıları |

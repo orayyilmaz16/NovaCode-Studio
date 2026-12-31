@@ -39,6 +39,6 @@ Yerel eklenti çalışma ortamı kanalları (`electron/workspace/ext-sandbox.cjs
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[security-kvkk]]
-- **Kardeş notlar:** [[coklu-klasor]] · [[security-denetim-gecmisi]] · [[security-dis-istekler]] · [[security-eklenti-mcp-turlar]]
+- **Kardeş notlar:** [[coklu-klasor]] · [[kvkk-veri-envanteri-taslak]] · [[security-denetim-gecmisi]] · [[security-dis-istekler]] · [[security-eklenti-mcp-turlar]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
