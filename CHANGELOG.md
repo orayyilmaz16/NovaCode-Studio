@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.30 - 31.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Anlamsal dizin:** büyük depolarda dizin kurulurken dosya okuma ve önbellek yazımı artık uygulamayı dondurmuyor.
+
+### English
+#### Improvements
+- **Semantic index:** building the index on large repositories no longer freezes the app (file reads and cache write are now async).
+
 ## 1.44.29 - 31.12.2026
 <!-- level: patch -->
 ### Türkçe
