@@ -27,6 +27,7 @@ type: harita
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
 ## Açık işler (devir notlarından)
+- [[20261231-143715-proje-dalga-5-40f3|31.12.2026 · proje-dalga-5]]: E2 (ESLint) ve E4 (kapsam) yeni dev bağımlılık kararı bekliyor; F2 açılış kapısı için ≥ 20 sürümlük veri birikmeli. → [[docs/brain/actions/audit|audit]]
 - [[20261231-135828-proje-dalga-4-10ca|31.12.2026 · proje-dalga-4]]: D1, D7, J1, K1 kurucunun gerçek makine denemesini bekliyor (docs/brain/details/gercek-makine-deneme-plani.md); D7 geri alma tatbikatı beta çıkarmayı gerektirir. → [[updates]]
 - [[20261231-103837-proje-dalga-3b-0174|31.12.2026 · proje-dalga-3b]]: ajan penceresi arayüz gezintisi (I11) yapılmadı. → [[security-kvkk]]
 - [[20261231-100646-proje-dalga-3a-c126|31.12.2026 · proje-dalga-3a]]: ana pencerede eklenti simgeleri ve GitHub avatarı gerçek uygulamada gözle denenmedi; smoke:ui koşulmadı. → [[security-kvkk]]
@@ -43,7 +44,6 @@ type: harita
 - [[20261229-101213-editor-paketi-kucuk-c252|29.12.2026 · editor-paketi-kucuk]]: Monaco yükseltmesinde language/ geri gelirse aynı sunucu-isteği denemesiyle doğrula. → [[performance]]
 - [[20261229-095327-bellek-sizinti-denetimi-de48|29.12.2026 · bellek-sizinti-denetimi]]: bellek senaryosuna dosya açma/terminal/AI paneli döngüsü eklenebilir. → [[performance]]
 - [[20261229-093958-kod-imzalama-arastirma-c2d5|29.12.2026 · kod-imzalama-arastirma]]: kurucu kararı: SignPath Foundation başvurusu (MFA'lı hesap) ya da ücretli sertifika; onaydan sonra ci-cd.yml imza adımı ve blockmap sırası. → [[ci-cd]]
-- [[20261229-071720-render-gerileme-886b|29.12.2026 · render-gerileme]]: perf:render CI'da continue-on-error, aşım sessiz geçiyor; ileride bilgilendirme olarak PR yorumu ya da zorunlu yapılabilir. → [[performance]]
 - [[20261229-060939-kurulum-suresi-ayrinti-0bff|29.12.2026 · kurulum-suresi-ayrinti]]: kullanıcı makinesinde installerMs ölçülecek. → [[updates]]
 - [[20261228-192926-kurulum-suresi-olcum-fd48|28.12.2026 · kurulum-suresi-olcum]]: kullanıcı makinesinde yeni installMs (önceki 32,5 sn) ölçülecek. → [[updates]]
 - [[20261228-174205-beta-betik-duzeltme-a80e|28.12.2026 · beta-betik-duzeltme]]: betik tam akışıyla henüz bir kez uçtan uca bitmedi. → [[versioning]]

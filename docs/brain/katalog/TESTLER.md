@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 9f9d58357a88
+kaynak-ozeti: ad9709905ef4
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `9f9d58357a88`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `ad9709905ef4`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-385 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+386 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -378,6 +378,7 @@ kaynak-ozeti: 9f9d58357a88
 | `trust-dialog.test.cjs` | Klasör güveni arayüzü testi (src/components/TrustDialog.tsx + src/services/trustService.ts). | [[actions/security-kvkk|security-kvkk]] |
 | `trust.test.cjs` | Çalışma klasörü güveni testleri: kalıcı depo, git komut sınıflandırması, kısıtlı mod argümanları. | [[actions/security-kvkk|security-kvkk]] |
 | `try-actions.test.cjs` | "Denemek için tıkla" bağlantıları (src/services/tryActions.ts): yalnız sabit eylem listesi; Markdown/App/WhatsNew bağlantıları. | [[actions/updates|updates]] |
+| `type-escapes.test.cjs` | Tip güvenliği tabanı (PROJE-YOL-HARITASI E1): src/ altında `any`, `as unknown as`, `@ts-ignore/@ts-expect-error/@ts-nocheck` sayısı tabanı a | [[actions/audit|audit]] |
 | `update-channel.test.cjs` | Güncelleme kanalı (kararlı/beta) ayarı gerçekten denetime ulaşıyor mu? Eski hata: loadSettings() { values } döndürür, kanal nesnenin üstünde | [[actions/updates|updates]], [[actions/versioning|versioning]] |
 | `update-helper.test.cjs` | Kurulum aralığı penceresi testleri (electron/app/update-helper.cjs): plan üretimi, girdi doğrulama ve enjeksiyon dayanıklılığı, 8 dil, | [[actions/updates|updates]] |
 | `update.test.cjs` | Güncelleme modülü testleri (electron/app/update.cjs): kanal ve durum makinesi (denetle → indir → hazır → kur), | [[actions/updates|updates]] |
