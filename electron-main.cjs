@@ -83,10 +83,7 @@ const fsIpc = require('./electron/workspace/fs-ipc.cjs').create({
 // ----------------------------------------------------
 const CLOSE_TIMEOUT_MS = 5000; // renderer yanıt vermezse (donmuş/yüklenmemiş) pencere kapatılır
 let quitting = false;      // app.quit() / güncelleme yeniden başlatması: kapanış denetimi devre dışı
-let forceClose = false;    // renderer onayladı ya da zaman aşımı: pencere gerçekten kapanır
-let closePending = false;
-let closeTimer = null;
-let quitAfterClose = false;
+const closeFlow = require('./electron/app/close-flow.cjs').create({ getWindow: () => mainWindow, isQuitting: () => quitting, timeoutMs: CLOSE_TIMEOUT_MS }); // kapanış denetimi: electron/app/close-flow.cjs
 
 const appIndexPath = () => pathToFileURL(path.join(__dirname, 'dist', 'index.html')).pathname;
 function isAppUrl(raw) {
@@ -109,15 +106,6 @@ function openExternalSafe(raw) {
   } catch {
     return false;
   }
-}
-
-function settleClose(allow) {
-  if (!closePending) return;
-  closePending = false;
-  if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
-  if (!allow) { quitAfterClose = false; return; }
-  forceClose = true;
-  if (mainWindow && !mainWindow.isDestroyed()) mainWindow.close();
 }
 
 // Son tema kipi (yalnız 'dark'/'light', yerel, kişisel veri yok): pencere ilk karede doğru zeminle açılır, açık temada koyu flaş olmaz.
@@ -238,33 +226,17 @@ function createWindow() {
   });
 
   // Kapanış: kaydedilmemiş değişiklik denetimi renderer'dadır (app:close-request → app:close-response).
-  mainWindow.on('close', (event) => {
-    if (quitting || forceClose) return;
-    const wc = mainWindow.webContents;
-    // Yüklenmemiş/çökmüş sayfa soruyu yanıtlayamaz: doğrudan kapat
-    if (wc.isDestroyed() || wc.isCrashed() || wc.isLoading()) return;
-    event.preventDefault();
-    if (closePending) return;
-    closePending = true;
-    closeTimer = setTimeout(() => settleClose(true), CLOSE_TIMEOUT_MS);
-    wc.send('app:close-request');
-  });
+  mainWindow.on('close', closeFlow.onClose);
   // Renderer onay penceresini açtıysa kullanıcıyı beklemek için zamanlayıcı durur; donma/çökme olursa yeniden başlar
-  mainWindow.webContents.on('render-process-gone', () => settleClose(true));
-  mainWindow.webContents.on('unresponsive', () => {
-    if (!closePending) return;
-    if (closeTimer) clearTimeout(closeTimer);
-    closeTimer = setTimeout(() => settleClose(true), CLOSE_TIMEOUT_MS);
-  });
+  mainWindow.webContents.on('render-process-gone', () => closeFlow.settle(true));
+  mainWindow.webContents.on('unresponsive', closeFlow.onUnresponsive);
 
   mainWindow.on('closed', () => {
     fsIpc.stopFileWatcher();
-    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
-    closePending = false;
-    forceClose = false;
+    const quitAfterClose = closeFlow.onClosed();
     mainWindow = null;
     if (agentMod) agentMod.destroy(); // gizli (ön ısıtılmış) ajan penceresi de kapanır
-    if (quitAfterClose) { quitAfterClose = false; app.quit(); }
+    if (quitAfterClose) app.quit();
   });
 }
 
@@ -305,21 +277,8 @@ const ssh = require('./electron/remote/ssh.cjs').create({
   onWorkspaceOpened: () => { fsIpc.stopFileWatcher(); workspaceRoot = ''; wsRoots.setPrimary(''); }
 });
 
-// Çıkış menüsü/düğmesi de kaydedilmemiş değişiklik denetiminden geçer (pencere kapatma yolu); pencere yoksa doğrudan çıkılır.
-ipcMain.handle('app:quit', (e) => {
-  if (!fromMain(e)) return;
-  quitAfterClose = true;
-  mainWindow.close();
-});
-// Renderer "yaşıyorum, kullanıcıya soruyorum" der: kapanış zamanlayıcısı karar gelene kadar durur
-ipcMain.on('app:close-pending', (e) => {
-  if (!fromMain(e) || !closePending) return;
-  if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
-});
-// Renderer yanıtı: true = kapat, false = vazgeç
-ipcMain.on('app:close-response', (e, allow) => {
-  if (fromMain(e) && typeof allow === 'boolean') settleClose(allow);
-});
+closeFlow.register({ ipcMain, fromMain }); // app:quit, app:close-pending, app:close-response
+
 
 // Ajanlar penceresi ve agent:* / workspace:*-wsl kanalları: electron/app/agent-window.cjs
 // (git argümanları ve PTY modülü aşağıda tanımlanır; yalnız çağrı anında okunur)

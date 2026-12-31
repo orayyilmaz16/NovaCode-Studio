@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Devir notlarındaki açık işler: tarih, alan, metin, otomatik doğrulama var mı
-kaynak-ozeti: 144cd5c6e74e
+kaynak-ozeti: 318abd5fd087
 ---
 # Açık işler
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `144cd5c6e74e`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `318abd5fd087`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-43 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
+44 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
 
 | Tarih | Not | Alan | Açık iş | Doğrulama |
 |---|---|---|---|---|
@@ -54,3 +54,4 @@ kaynak-ozeti: 144cd5c6e74e
 | 31.12.2026 | proje-dalga-6d | ui-design | G1 kalan sekme durumu ve olay işleyicileri; G2–G5, F3. | yok |
 | 31.12.2026 | proje-g4 | security-kvkk | G4 okuma/yazma yardımcısı ve AYARLAR kataloğuna bağlama; G1 kalan sekme durumu; G2, G3, G5, F3. | yok |
 | 31.12.2026 | proje-g3 | monitoring | G3 kalan kayıtlar modül modül; G1 sekme durumu; G2; G4 yardımcı. | yok |
+| 31.12.2026 | proje-g3b | monitoring | G3 kalan kayıtlar; G1 sekme durumu; G2; G4 yardımcı. | yok |

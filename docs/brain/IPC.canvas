@@ -63,7 +63,7 @@
 		{
 			"id": "ipc-3",
 			"type": "text",
-			"text": "## electron/app (34 kanal)\n\nÖnekler: `agent` 9 · `update` 8 · `analytics` 6 · `crashlog` 4\n\nİzleyen aksiyonlar: [[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[monitoring]] · [[performance]]",
+			"text": "## electron/app (37 kanal)\n\nÖnekler: `agent` 9 · `update` 8 · `analytics` 6 · `app` 4\n\nİzleyen aksiyonlar: [[docs/brain/actions/ai-assistant|ai-assistant]] · [[analytics]] · [[monitoring]] · [[performance]]",
 			"x": 660,
 			"y": 612,
 			"width": 420,
@@ -123,7 +123,7 @@
 		{
 			"id": "ipc-9",
 			"type": "text",
-			"text": "## electron-köprü (4 kanal)\n\nÖnekler: `app` 3 · `ui` 1\n\nİzleyen aksiyonlar: [[security-kvkk]]",
+			"text": "## electron-köprü (1 kanal)\n\nÖnekler: `ui` 1\n\nİzleyen aksiyonlar: [[security-kvkk]]",
 			"x": 660,
 			"y": 1812,
 			"width": 420,

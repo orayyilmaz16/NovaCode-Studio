@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261231-181241-kapanis-akisi-modulu-bb57|improve · Kapanış akışı]] → [[docs/brain/actions/audit|audit]] · [[performance]] · [[explorer]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

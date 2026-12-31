@@ -6,7 +6,7 @@ type: harita
 
 > `scripts/vault.mjs` üretir (aksiyon ön yazısındaki `watches` ve `enforcedBy`'dan); **elle düzenleme**. Bir kod dosyasını ya da klasörü değiştirince hangi aksiyon notunu (ve hangi testi) gözden geçireceğini söyler. Bağlam: [[MAP]].
 
-663 izlenen yol, 47 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
+664 izlenen yol, 47 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
 
 | Kod yolu | Aksiyon | Denetleyen test |
 |---|---|---|
@@ -52,9 +52,10 @@ type: harita
 | `electron/ai/semindex.cjs` | [[search-palette]] | `struct-search.test.cjs`, `semindex.test.cjs`, `recipes.test.cjs`, `symbol-refs.test.cjs`, `ai-palette.test.cjs`, `symbol-search.test.cjs`, `task-history.test.cjs`, `todo-board.test.cjs`, `search-scope.test.cjs`, `quick-open-query.test.cjs`, `recent-commands.test.cjs`, `todo-search.test.cjs`, `search-panel.test.cjs`, `search-redos.test.cjs`, `search-smart.test.cjs`, `replace.test.cjs`, `recent-files.test.cjs`, `tasks.test.cjs`, `editor-explorer.test.cjs` |
 | `electron/app/agent-window.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] | `dep-audit.test.cjs`, `library.test.cjs`, `lessons.test.cjs`, `model-compare.test.cjs`, `ollama-advice.test.cjs`, `model-route.test.cjs`, `project-memory.test.cjs`, `context-suggest.test.cjs`, `line-why.test.cjs`, `chat-summary.test.cjs`, `chat-dal.test.cjs`, `from-comment.test.cjs`, `doc-gen.test.cjs`, `crash-ask.test.cjs`, `usage-stats.test.cjs`, `prompt-history.test.cjs`, `chat-bookmarks.test.cjs`, `chat-branch.test.cjs`, `speak.test.cjs`, `context-sets.test.cjs`, `think-trace.test.cjs`, `chat-transfer.test.cjs`, `injection-scan.test.cjs`, `inline-edit.test.cjs`, `plan-board.test.cjs`, `task-templates.test.cjs`, `code-ask.test.cjs`, `agent-touched.test.cjs`, `problem-ask.test.cjs`, `context-mentions.test.cjs`, `agent-flow.test.cjs`, `agent-guard.test.cjs`, `context-meter.test.cjs`, `agent-plan.test.cjs`, `project-instructions.test.cjs`, `chat-usage.test.cjs`, `secret-mask.test.cjs`, `ai-button.test.cjs`, `ai-complete.test.cjs`, `ai-insight.test.cjs`, `ai-persona.test.cjs`, `ai-search.test.cjs`, `ai-tools.test.cjs`, `ai-commit.test.cjs`, `composer-picker.test.cjs`, `completion-schedule.test.cjs`, `completion-shape.test.cjs`, `agent-window.test.cjs`, `agent-window-ipc.test.cjs`, `customizations.test.cjs`, `environments.test.cjs`, `habits.test.cjs`, `ai-security.test.cjs`, `ai-context.test.cjs`, `prompt-library.test.cjs`, `chat-find.test.cjs`, `command-file.test.cjs`, `secret-scan.test.cjs`, `partial-edit.test.cjs`, `ollama-manager.test.cjs`, `command-manager.test.cjs`, `chat-session-search.test.cjs`, `confirm-dialog.test.cjs` |
 | `electron/app/analytics.cjs` | [[analytics]] | `analytics.test.cjs` |
+| `electron/app/close-flow.cjs` | [[monitoring]] | `crashlog.test.cjs`, `close-flow.test.cjs` |
 | `electron/app/crashlog.cjs` | [[qa-automation]] | `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs`, `a11y-smoke.test.cjs` |
 | `electron/app/perf.cjs` | [[performance]] | `editor-dispose.test.cjs`, `memory-soak.test.cjs`, `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs`, `pty-release.test.cjs` |
-| `electron/app/shell-ipc.cjs` | [[monitoring]] | `crashlog.test.cjs` |
+| `electron/app/shell-ipc.cjs` | [[monitoring]] | `crashlog.test.cjs`, `close-flow.test.cjs` |
 | `electron/app/update-helper.cjs` | [[updates]] | `try-actions.test.cjs`, `update.test.cjs`, `update-channel.test.cjs`, `update-helper.test.cjs`, `whats-new.test.cjs`, `product-support.test.cjs` |
 | `electron/app/update.cjs` | [[updates]] | `try-actions.test.cjs`, `update.test.cjs`, `update-channel.test.cjs`, `update-helper.test.cjs`, `whats-new.test.cjs`, `product-support.test.cjs` |
 | `electron/dev/` | [[debugging]] | `py-inspect.test.cjs`, `agent-debug.test.cjs`, `debug.test.cjs`, `debug-ai.test.cjs` |
@@ -754,6 +755,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `ci-report.test.cjs` | [[ci-cd]] |
 | `ci-timing.test.cjs` | [[ci-cd]] |
 | `ci-trend.test.cjs` | [[ci-cd]] |
+| `close-flow.test.cjs` | [[monitoring]] |
 | `cmd-effects.test.cjs` | [[agent-board]] |
 | `code-ask.test.cjs` | [[docs/brain/actions/ai-assistant|ai-assistant]] |
 | `code-review.test.cjs` | [[git-github]] |
