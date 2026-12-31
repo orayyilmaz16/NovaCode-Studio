@@ -21,6 +21,7 @@ export const AgentContainerPanel: React.FC = () => {
   const [cage, setCage] = useState(() => { try { return localStorage.getItem(AGENT_NONET_KEY) === '1'; } catch { return false; } });
   const load = useCallback(() => { void api?.ai?.ctrStatus?.().then((s) => setSt(s)).catch(() => {}); }, [api]);
   useEffect(() => { load(); }, [load]);
+  const [strict, setStrict] = useState(() => { try { return localStorage.getItem(AGENT_NONET_STRICT_KEY) === '1'; } catch { return false; } });
   if (!api?.ai?.ctrStatus) return null;
   const start = async () => {
     setMsg('');
@@ -36,7 +37,6 @@ export const AgentContainerPanel: React.FC = () => {
     setMsg(r.ok ? '' : r.error === 'no-docker' ? t('ctNoDocker') : t('ctErr').replace('{e}', r.error || '?'));
     load();
   };
-  const [strict, setStrict] = useState(() => { try { return localStorage.getItem(AGENT_NONET_STRICT_KEY) === '1'; } catch { return false; } });
   const toggleStrict = (v: boolean) => { setStrict(v); try { localStorage.setItem(AGENT_NONET_STRICT_KEY, v ? '1' : '0'); } catch { /* yazılamadı */ } };
   const toggleCage = (v: boolean) => { setCage(v); try { localStorage.setItem(AGENT_NONET_KEY, v ? '1' : '0'); } catch { /* yazılamadı */ } };
   const stop = async () => { await api.ai!.ctrStop!(); load(); };

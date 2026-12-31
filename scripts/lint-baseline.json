@@ -1,0 +1,4 @@
+{
+  "_not": "Biome lint (biome.json) uyarı tabanı, 31.12.2026. Hata düzeyindeki kurallar (kullanılmayan import, ===, ulaşılamaz kod, yinelenen anahtar, switch geçişi vb.) sıfırdır ve sıfır kalmalıdır. useHookAtTopLevel de hata düzeyindedir (31.12.2026: iki gerçek ihlal giderildi). useExhaustiveDependencies uyarı olarak izlenir: sayısı tabanı AŞARSA lint.test.cjs kırılır, azalınca tabanı düşür. Çoğu useExhaustiveDependencies bilinçli (ref, kararlı geri çağrı); toplu düzeltme yapılmaz, dosya dokunuldukça temizlenir.",
+  "lint/correctness/useExhaustiveDependencies": 265
+}
