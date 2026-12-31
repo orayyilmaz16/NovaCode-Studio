@@ -30,7 +30,7 @@ const rd = (p) => fs.readFileSync(path.join(root, p), 'utf8');
     ok(/the file "a\.ts"/.test(A.testGenPrompt('a.ts', '', '')) && /the active file/.test(A.testGenPrompt('', '', '')), 'seçim yoksa dosya adı / etkin dosya');
     const ai = rd('src/components/AIAssistant.tsx');
     ok(/name === 'plan' && mode === 'agent'/.test(ai) && /name === 'tests' && mode === 'agent'/.test(ai) && /!isSecretFileName\(activeFile\) \? getSelectedText\(\) : ''\, rest\.trim\(\)\.slice\(0, 200\)\)/.test(ai) && /<PlanApproval /.test(ai), 'AIAssistant: yalnız ajan kipinde; gizli dosyada seçim modele gitmez; plan onayı bağlı');
-    const tx = rd('src/i18n/uiTextAi.ts');
+    const tx = rd('src/i18n/uiTextAi.ts') + rd('src/i18n/uiTextAiRest.ts');
     ok(['aiPlanTitle', 'aiPlanApply', 'aiPlanSent'].every((k) => { const i = tx.indexOf(`  ${k}: {`); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); }), 'plan metinleri 8 dilde');
   } finally { await vite.close(); }
   console.log(fails ? `\n${fails} test başarısız` : '\nagent-plan testleri geçti');

@@ -167,7 +167,7 @@ const tool = (name, o = {}) => ({ name, title: '', description: name + ' açıkl
     ok(missing.length === 0, 'her nedenin açıklaması var', missing.join());
     const bad = keysAll.filter((m) => !LANGS.every((l) => new RegExp(`\\b${l}: "[^"]+"`).test(m[2]))).map((m) => m[1]);
     ok(keysAll.length >= 40 && bad.length === 0, `i18n 8 dil: ${keysAll.length} anahtar`, bad.join());
-    const asrc = fs.readFileSync(path.join(root, 'src/i18n/uiTextAi.ts'), 'utf8');
+    const asrc = (fs.readFileSync(path.join(root, 'src/i18n/uiTextAi.ts'), 'utf8') + fs.readFileSync(path.join(root, 'src/i18n/uiTextAiRest.ts'), 'utf8'));
     for (const k of ['aiPickGroupServer', 'aiPickTools', 'aiPickDanger', 'aiPickReadOnly']) {
       const m = new RegExp('\\n  ' + k + ': \\{([\\s\\S]*?)\\n  \\}').exec(asrc);
       ok(!!m && LANGS.every((l) => new RegExp('\\b' + l + ': "[^"]+"').test(m[1])), `i18n 8 dil: ${k}`);

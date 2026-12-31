@@ -42,7 +42,7 @@ const P = require(path.join(root, 'electron/ai/ai-prompts.cjs'));
   ok(/explainCancel/.test(card) && /seq\.current\+\+/.test(card), 'kart: kapanınca/yeni istekte eski istek iptal');
   const ea = rd('src/components/EditorArea.tsx');
   ok(/nova\.codeAsk\./.test(ea) && /precondition: 'editorHasSelection'/.test(ea.slice(ea.indexOf('nova.codeAsk'))) && /groupId === 'a' && <CodeAskCard \/>/.test(ea), 'editör: 4 bağlam menüsü eylemi (yalnız seçimde), kart yalnız birincil grupta');
-  const tx = rd('src/i18n/uiTextAi.ts');
+  const tx = rd('src/i18n/uiTextAi.ts') + rd('src/i18n/uiTextAiRest.ts');
   ok(['cakExplain', 'cakSimplify', 'cakPerf', 'cakSecurity', 'cakBusy', 'cakSecret', 'cakToChat', 'cakCopy', 'cakClose', 'cakCut'].every((k) => { const i = tx.indexOf(`  ${k}: {`); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); }), 'metinler 8 dilde');
   console.log(fails ? `\n${fails} test başarısız` : '\ncode-ask testleri geçti');
 })();

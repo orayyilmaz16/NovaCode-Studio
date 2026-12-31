@@ -61,7 +61,7 @@ ok(/className="icon-btn ms-auto lg:ms-0 shrink-0"/.test(sp), 'Ayarlar: kapat dü
 ok(/min-w-\[min\(240px,100%\)\]/.test(sp) && /w-\[280px\] max-w-full/.test(sp), 'Ayarlar: sabit genişlikli denetimler dar kapta taşmaz');
 
 // 8 dil
-const ui = read('src/i18n/uiTextTheme.ts');
+const ui = read('src/i18n/uiTextTheme.ts') + read('src/i18n/uiTextThemeOpts.ts');
 const langs = ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'];
 const keys = ['set_aiButtonVisible', 'set_menuBarVisible', 'set_centeredLayout', 'set_quickInputPosition', 'set_layoutDensity', 'optCenter', 'optDefault',
   'layoutCustomize', 'layoutSidebarPos', 'layoutSidebar', 'layoutMenuBar', 'layoutActivityBar', 'layoutSecondary', 'layoutPanel', 'layoutStatusBar',

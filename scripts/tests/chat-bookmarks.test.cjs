@@ -29,7 +29,7 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
   const ai = rd('src/components/AIAssistant.tsx') + rd('src/components/AIAssistantParts.tsx');
   ok((ai.match(/<MarkBtn on=\{!!m\.bookmark\}/g) || []).length === 2 && /<ChatBookmarks items=\{bookmarks\} onGo=\{\(id\) => setGotoMsg\(id\)\}/.test(ai), 'arayüz: kullanıcı ve asistan iletisinde düğme, başlıkta liste, tıklayınca kaydırma');
   ok(/aria-pressed=\{on\}/.test(ai) && /if \(!items\.length\) return null;/.test(rd('src/components/ChatBookmarks.tsx')), 'erişilebilir düğme; işaret yoksa liste görünmez');
-  const tx = rd('src/i18n/uiTextAi.ts');
+  const tx = rd('src/i18n/uiTextAi.ts') + rd('src/i18n/uiTextAiRest.ts');
   ok(['aiBookmarks', 'aiBookmarkAdd', 'aiBookmarkRemove'].every((k) => { const i = tx.indexOf(`  ${k}: {`); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); }), 'metinler 8 dilde');
   console.log(fails ? `\n${fails} test başarısız` : '\nchat-bookmarks testleri geçti');
 })();

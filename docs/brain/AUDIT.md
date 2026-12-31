@@ -8,13 +8,13 @@ Son tarama: 31.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 |---|---|
 | Güvenlik | kritik 0 · yüksek 0 · orta 0 · düşük 0 |
 | Performans | kritik 0 · yüksek 0 · orta 0 · düşük 155 |
-| Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 36 |
+| Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 38 |
 
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: yok
-- Giderilen: yok
+- Yeni/artan: `Q-ANY` src/i18n/uiTextAiRest.ts, `Q-TODO` src/i18n/uiTextAiRest.ts
+- Giderilen: `Q-ANY src/i18n/uiTextAi.ts`
 
 ## Güvenlik
 | Önem | Kural | Konum | Sorun |
@@ -82,7 +82,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
 | düşük | Q-ANY | `src/components/EditorArea.tsx:114,219,416…(+8)` | `any` kullanımı (strict tip güvenliği) (11×) |
-| düşük | Q-ANY | `src/i18n/uiTextAi.ts:887` | `any` kullanımı (strict tip güvenliği) |
+| düşük | Q-ANY | `src/i18n/uiTextAiRest.ts:302` | `any` kullanımı (strict tip güvenliği) |
 | düşük | Q-ANY | `src/services/bookmarkEditor.ts:6` | `any` kullanımı (strict tip güvenliği) |
 | düşük | Q-ANY | `src/services/collabTalk.ts:69,120` | `any` kullanımı (strict tip güvenliği) (2×) |
 | düşük | Q-ANY | `src/services/editorDispose.ts:6,7` | `any` kullanımı (strict tip güvenliği) (2×) |
@@ -95,6 +95,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | Q-EMPTY-CATCH | `src/components/StructuralSearch.tsx:10` | Boş catch: hata yutuluyor |
 | düşük | Q-TODO | `electron/workspace/ext-sandbox.cjs:316,335,336` | Açık TODO/FIXME (3×) |
 | düşük | Q-TODO | `src/i18n/uiText.ts:355` | Açık TODO/FIXME |
+| düşük | Q-TODO | `src/i18n/uiTextAiRest.ts:278,281` | Açık TODO/FIXME (2×) |
 | düşük | Q-TODO | `src/i18n/uiTextExtApi.ts:78` | Açık TODO/FIXME |
 | düşük | Q-TODO | `src/services/todoSearch.ts:2,8,9…(+1)` | Açık TODO/FIXME (4×) |
 
@@ -139,5 +140,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/components/SettingsPage.tsx` 1197, `src/i18n/uiTextAi.ts` 1182, `src/components/FileTree.tsx` 1154, `src/i18n/uiTextTheme.ts` 1151, `src/types.ts` 1147, `src/App.tsx` 1123
-- Üretim paketi (dist varsa): toplam JS 11536 KB; en büyük: xterm-BXnN4agy.js 322 KB, index-Xo7jzv5_.js 316 KB, babel-CzenBvJ4.js 312 KB, babel-BChUdTLU.js 311 KB
+- En büyük kaynak dosyalar: `src/components/SettingsPage.tsx` 1197, `src/components/FileTree.tsx` 1154, `src/types.ts` 1147, `src/App.tsx` 1123, `src/components/GitPanel.tsx` 1119, `src/components/AIAssistant.tsx` 1111
+- Üretim paketi (dist varsa): toplam JS 11538 KB; en büyük: xterm-BXnN4agy.js 322 KB, index-CC-tESHs.js 316 KB, babel-CzenBvJ4.js 312 KB, babel-BChUdTLU.js 311 KB

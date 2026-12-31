@@ -16,7 +16,7 @@ for (const id of ids) {
   ok(known, `${id} EditorArea'da kayıtlı`);
 }
 const keys = [...menus.matchAll(/id: 'ai[A-Za-z]+', label: `\$\{t\('cmdAiGroup'\)\}: \$\{t\('(\w+)'\)\}`/g)].map((m) => m[1]);
-const txt = rd('src/i18n/uiTextAi.ts') + rd('src/i18n/uiText.ts');
+const txt = rd('src/i18n/uiTextAi.ts') + rd('src/i18n/uiTextAiRest.ts') + rd('src/i18n/uiText.ts');
 ok(keys.length === 8 && keys.every((k) => { const i = txt.indexOf(`  ${k}: {`); if (i < 0) return false; const b = txt.slice(i, txt.indexOf('\n  },', i) + 1); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); }), 'palet etiketleri 8 dilde', keys.join());
-ok(/import '\.\.\/i18n\/uiTextAi'/.test(menus) && /cmdAiGroup/.test(rd('src/i18n/uiTextAi.ts')), 'metin modülü yüklenir, grup öneki var');
+ok(/import '\.\.\/i18n\/uiTextAi'/.test(menus) && /cmdAiGroup/.test(rd('src/i18n/uiTextAi.ts') + rd('src/i18n/uiTextAiRest.ts')), 'metin modülü yüklenir, grup öneki var');
 console.log(fails ? `\n${fails} test başarısız` : '\nai-palette testleri geçti');

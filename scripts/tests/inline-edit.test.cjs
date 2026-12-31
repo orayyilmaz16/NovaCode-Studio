@@ -43,7 +43,7 @@ const P = require(path.join(root, 'electron/ai/ai-prompts.cjs'));
   ok(/groupId === 'a' && <InlineEditCard \/>/.test(ea), 'kart yalnız ana grupta');
   const card = rd('src/components/InlineEditCard.tsx');
   ok(/data-inline-diff/.test(card) && /iedAccept/.test(card) && /iedReject/.test(card) && /iedRetry/.test(card) && !/dangerouslySetInnerHTML/.test(card), 'kart: fark, kabul/ret/yeniden dene; HTML basılmaz');
-  const tx = rd('src/i18n/uiTextAi.ts');
+  const tx = rd('src/i18n/uiTextAi.ts') + rd('src/i18n/uiTextAiRest.ts');
   ok(['iedTitle', 'iedPlaceholder', 'iedRun', 'iedAccept', 'iedReject', 'iedRetry', 'iedUndoHint', 'iedTooLong', 'iedTruncated', 'iedNoChange', 'iedStale', 'iedMenu'].every((k) => { const i = tx.indexOf(`  ${k}: {`); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); }), 'metinler 8 dilde');
   console.log(fails ? `\n${fails} test başarısız` : '\ninline-edit testleri geçti');
 })();

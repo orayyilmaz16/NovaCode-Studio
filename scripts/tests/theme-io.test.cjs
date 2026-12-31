@@ -86,7 +86,7 @@ const rd = (p) => fs.readFileSync(path.join(root, p), 'utf8');
     ok(/"value": "custom", "labelKey": "pal_custom"/.test(rd('src/services/settingsSchema.json')) && /isCustomSlot\(o\.value\) \|\| getPalette\(String\(o\.value\)\)/.test(rd('src/components/SettingsPage.tsx')), 'özel tema seçeneği şemada, yalnız içe aktarılmışsa listelenir');
     ok(/customVer/.test(rd('src/services/SettingsContext.tsx')) && /subscribeCustomPalette/.test(rd('src/services/SettingsContext.tsx')), 'SettingsContext özel tema değişince görünümü yeniden uygular');
     const dict = rd('src/i18n/uiTextAiChat.ts');
-    ok(['thIoTitle', 'thIoDesc', 'thExport', 'thImport', 'thExported', 'thErrJson', 'thErrKind', 'thErrSize', 'thErrName', 'thErrColor', 'thErrMode', 'thErrContrast', 'thPreview', 'thPreviewLabel', 'thWarnWeak', 'thApply', 'thApplied'].every((k) => new RegExp(`\\b${k}: \\{`).test(dict)) && /pal_custom: \{\s+tr:/.test(rd('src/i18n/uiTextTheme.ts')), 'tema metinleri 8 dilli sözlükte (pal_custom, diğer pal_* gibi uiTextTheme.ts içinde)');
+    ok(['thIoTitle', 'thIoDesc', 'thExport', 'thImport', 'thExported', 'thErrJson', 'thErrKind', 'thErrSize', 'thErrName', 'thErrColor', 'thErrMode', 'thErrContrast', 'thPreview', 'thPreviewLabel', 'thWarnWeak', 'thApply', 'thApplied'].every((k) => new RegExp(`\\b${k}: \\{`).test(dict)) && /pal_custom: \{\s+tr:/.test(rd('src/i18n/uiTextTheme.ts') + rd('src/i18n/uiTextThemeOpts.ts')), 'tema metinleri 8 dilli sözlükte (pal_custom, diğer pal_* gibi uiTextTheme.ts içinde)');
   } finally { await vite.close(); }
   console.log(fails ? `\n${fails} hata` : '\ntheme-io testleri geçti');
 })();

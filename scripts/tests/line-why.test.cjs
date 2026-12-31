@@ -43,7 +43,7 @@ const P = require(path.join(root, 'electron/ai/ai-prompts.cjs'));
   const card = rd('src/components/CodeAskCard.tsx');
   ok(/'line-why': 'lwTitle'/.test(card) && /'lwNone'/.test(card) && !/dangerouslySetInnerHTML/.test(card), 'kart: başlık ve hata iletileri; düz metin');
   ok(/hasOwnProperty\.call\(CODE_ASK, r\.kind\)/.test(rd('electron/ai/ai.cjs')), 'ai:explain tür beyaz listesi');
-  const tx = rd('src/i18n/uiTextAi.ts');
+  const tx = rd('src/i18n/uiTextAi.ts') + rd('src/i18n/uiTextAiRest.ts');
   ok(['lwMenu', 'lwTitle', 'lwNone', 'lwNoGit'].every((k) => { const i = tx.indexOf(`  ${k}: {`); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); }), 'metinler 8 dilde');
   console.log(fails ? `\n${fails} test başarısız` : '\nline-why testleri geçti');
 })();

@@ -25,7 +25,7 @@ const root = path.join(__dirname, '..', '..');
     ok(new RegExp(T.TODO_QUERY).test('x TODO y') && T.TODO_TAGS.length === 4, 'sorgu ve etiket listesi');
     const sp = fs.readFileSync(path.join(root, 'src/components/SearchPanel.tsx'), 'utf8');
     ok(/data-todo-filter/.test(sp) && /data-todo-solve/.test(sp) && /askAssistant\(buildTodoPrompt\(/.test(sp) && /'agent'\)/.test(sp) && /regex && query === TODO_QUERY/.test(sp), 'panel: yalnız TODO aramasında süzgeç ve ajanla çöz');
-    const tx = fs.readFileSync(path.join(root, 'src/i18n/uiTextAi.ts'), 'utf8');
+    const tx = (fs.readFileSync(path.join(root, 'src/i18n/uiTextAi.ts'), 'utf8') + fs.readFileSync(path.join(root, 'src/i18n/uiTextAiRest.ts'), 'utf8'));
     ok(['srTodoSolve', 'srTodoPrompt', 'srTodoOwner'].every((k) => { const i = tx.indexOf(`  ${k}: {`); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); }), 'metinler 8 dilde');
   } finally { await vite.close(); }
   console.log(fails ? `\n${fails} test başarısız` : '\ntodo-board testleri geçti');

@@ -34,7 +34,7 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
   const ai = rd('src/components/AIAssistant.tsx') + rd('src/components/AIAssistantParts.tsx');
   ok(/data-think/.test(ai) && /<details/.test(ai) && /stripThink\(m\.text\)\} className="mt-1"/.test(ai) && /<CopyMsg text=\{stripThink\(m\.text\)\} \/>/.test(ai), 'arayüz: katlı blok ve kopyalamada hariç');
   ok(/: stripThink\(m\.text\), \/\/ eski düşünme/.test(ai), 'model geçmişinde eski düşünme izleri gönderilmez');
-  const tx = rd('src/i18n/uiTextAi.ts');
+  const tx = rd('src/i18n/uiTextAi.ts') + rd('src/i18n/uiTextAiRest.ts');
   ok(['aiThinkDone', 'aiThinkBusy'].every((k) => { const i = tx.indexOf(`  ${k}: {`); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); }), 'metinler 8 dilde');
   console.log(fails ? `\n${fails} test başarısız` : '\nthink-trace testleri geçti');
 })();

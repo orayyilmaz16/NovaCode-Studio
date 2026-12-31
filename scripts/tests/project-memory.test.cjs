@@ -41,7 +41,7 @@ finally { try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* *
 const ai = fs.readFileSync(path.join(root, 'electron/ai/ai.cjs'), 'utf8');
 ok(/projMem\.loadUserMemory\(\)/.test(ai) && /memSeen: new Set\(\)/.test(ai) && /projMem\.folderMemory\(root, u\.input\.path, run\.memSeen\)/.test(ai), 'ai.cjs: genel hafıza sistem istemine, klasör hafızası araç sonucuna bağlı');
 ok(ai.indexOf('projMem.folderMemory(') < ai.indexOf('injection.scanInjection(out)'), 'klasör hafızası enjeksiyon taramasından önce eklenir (taranır)');
-const tx = fs.readFileSync(path.join(root, 'src/i18n/uiTextAi.ts'), 'utf8');
+const tx = (fs.readFileSync(path.join(root, 'src/i18n/uiTextAi.ts'), 'utf8') + fs.readFileSync(path.join(root, 'src/i18n/uiTextAiRest.ts'), 'utf8'));
 const i = tx.indexOf('  aiMemLayers: {'); const b = i < 0 ? '' : tx.slice(i, tx.indexOf('\n  },', i));
 ok(['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)), 'metin 8 dilde');
 console.log(fails ? `\n${fails} test başarısız` : '\nproject-memory testleri geçti');

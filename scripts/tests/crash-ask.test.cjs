@@ -35,7 +35,7 @@ const P = require(path.join(root, 'electron/ai/ai-prompts.cjs'));
   ok(/analyzeCrash\(await api\.text\(\)\)/.test(sp) && /data-crash-analyze/.test(sp) && /data-crash-result/.test(sp) && !/dangerouslySetInnerHTML/.test(rd('src/services/crashAsk.ts')), 'ayarlar: analiz düğmesi, düz metin sonuç');
   const h = rd('electron/ai/ai.cjs');
   ok(/hasOwnProperty\.call\(CODE_ASK, r\.kind\)/.test(h) && /scrubSecrets\(String\(r\.context/.test(h), 'ai:explain: tür beyaz listesi ve ana süreçte sır temizliği');
-  const tx = rd('src/i18n/uiTextAi.ts');
+  const tx = rd('src/i18n/uiTextAi.ts') + rd('src/i18n/uiTextAiRest.ts');
   ok(['aboutCrashAnalyze', 'aboutCrashBusy', 'aboutCrashPrivacy'].every((k) => { const i = tx.indexOf(`  ${k}: {`); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); }), 'metinler 8 dilde');
   console.log(fails ? `\n${fails} test başarısız` : '\ncrash-ask testleri geçti');
 })();
