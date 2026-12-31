@@ -37,3 +37,16 @@ export function useWindowLayout() {
 
   return { vw, windowed };
 }
+
+/**
+ * Pencere genişliğinden türeyen kabuk yerleşimi (App.tsx'ten taşındı, G1, 31.12.2026; davranış aynı).
+ * Sürekli genişlik CSS'te (vw her pikselde değil 16 px adımlarla gelir); sbW yalnız eşik hesabı için sayısal karşılığı.
+ */
+export function shellLayout(vw: number, windowed: boolean, sidebarWidth: number) {
+  const compactMenu = vw < 1340 || windowed; // dar pencerede menü başlıkları tek "Menü" düğmesine toplanır
+  // Telefon/dar tablet: kenar çubuğu editörü ezmez, üstüne biner (sağ paneller gibi); dışına dokunmak veya dosya seçmek kapatır
+  const compactLeft = vw < 760;
+  const sbCss = compactLeft ? `max(200px, min(${sidebarWidth}px, 320px, calc(100vw - 96px)))` : `min(${sidebarWidth}px, max(180px, 34vw))`;
+  const sbW = compactLeft ? Math.max(200, Math.min(sidebarWidth, 320, vw - 96)) : Math.min(sidebarWidth, Math.max(180, Math.round(vw * 0.34)));
+  return { compactMenu, compactLeft, sbCss, sbW };
+}

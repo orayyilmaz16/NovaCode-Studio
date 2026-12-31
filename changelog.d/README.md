@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261231-162015-kabuk-yerlesim-son-klasorler-d444|improve · Kabuk düzeni]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

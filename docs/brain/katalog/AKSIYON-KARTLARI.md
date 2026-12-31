@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Her aksiyon için amaç ve izlenen kod, test, ayrıntı sayıları
-kaynak-ozeti: 1e274fd8ecb9
+kaynak-ozeti: 55f9f62e7705
 ---
 # Aksiyon kimlik kartları
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `1e274fd8ecb9`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `55f9f62e7705`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 47 aksiyon. İzlenen kod yolu (`watches`) ve koruyan test (`enforcedBy`) sayıları; ayrıntı sayısı `parent` ile. Ajan önce bu tabloya bakıp tek notu açar.
 
@@ -54,7 +54,7 @@ kaynak-ozeti: 1e274fd8ecb9
 | [[actions/terminal|terminal]] | Entegre terminal: gerçek PTY (xterm.js) ve klasik boru terminali, çoklu oturum, panel davranışı | 29 | 17 | 4 |
 | [[actions/testing|testing]] | Değişikliği doğrulamak: tip, derleme, birim ve entegrasyon testleri, uygulamayı çalıştırma | 4 | 6 | 2 |
 | [[actions/text-buffer|text-buffer]] | Özel metin tamponu (piece table) ve ajanın edit_lines aracı | 14 | 6 | 0 |
-| [[actions/ui-design|ui-design]] | Arayüz, tema, logo ve animasyon değişiklikleri | 81 | 10 | 8 |
+| [[actions/ui-design|ui-design]] | Arayüz, tema, logo ve animasyon değişiklikleri | 82 | 10 | 8 |
 | [[actions/updates|updates]] | Uygulama güncelleme sistemi: denetle, indir (yüzde), yeniden başlat ve kur; sürüm notları; yayın hattı | 12 | 6 | 9 |
 | [[actions/versioning|versioning]] | SemVer sürümleme otomasyonu: patch/minor/major kararı, sürüm notları, sürüm geçmişi, etiket ve GitHub Release | 3 | 6 | 4 |
 | [[actions/wiki|wiki]] | GitHub Wiki içeriği: kaynak docs/wiki/ klasöründe (TR + EN), wiki deposuna yayınlama ve güncel tutma | 2 | 2 | 0 |

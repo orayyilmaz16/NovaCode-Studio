@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 31.12.2026: G1 dilim 3: shellLayout + useRecentFolders (App.tsx 1149 satır, render ve smoke geçti). Açık: G1 menü/komut kayıtları ve kalan sekme durumu; G2–G5, F3. <!-- alan: ui-design -->
 - 31.12.2026: G1 dilim 2: useLastCommit (App.tsx 1164 satır, render bütçesi ve smoke geçti). Açık: G1 yerleşim ve menü/komut kayıtları, kalan sekme durumu; G2–G5, F3. <!-- alan: ui-design -->
 - 31.12.2026: Dalga 6 öncesi tarama: bayat durum notu düzeltildi; C15 incelendi (nodeCliInspect kapatılamaz, file: ayrıcalığı paketli denemeye bağlandı). Açık: C15 fuse paketli denemesi, I11 ajan penceresi gezintisi. <!-- alan: security-kvkk -->
 - 31.12.2026: Dalga 6 dilim 1: App.tsx ayar okumaları useAppSettings kancasına (1199→1179 satır, render bütçesi içinde, smoke geçti); F4/F5 yanlış pozitif kapatıldı. Açık: G1 devam (oturum/sekme, yerleşim, menü kayıtları), G2–G5, F3. <!-- alan: ui-design -->
@@ -164,5 +165,4 @@ Kurallar:
 - 31.12.2026: Dalga 3 dilim 2: C3 (yol adlı 6 IPC incelendi), C4 (trust-coverage), C5 (kurulum betiği tabanı), C6 (pre-push gizli kapı), C8 (egress onay testi), I1 (ajan komut sınıflandırıcı açığı kapandı). Açık: ajan penceresi arayüz gezintisi (I11) yapılmadı. <!-- alan: security-kvkk -->
 - 31.12.2026: Dalga 3 dilim 1: C1 (indirme doğrulama wiki), C7 (Electron denetim tablosu), C14 (CSP img-src daraltıldı, main-csp testi). Açık: ana pencerede eklenti simgeleri ve GitHub avatarı gerçek uygulamada gözle denenmedi; smoke:ui koşulmadı. <!-- alan: security-kvkk -->
 - 31.12.2026: Proje yol haritası Dalga 1 yapıldı: A1, A2, A4, A5, A6, C2, E3, E10, O1, R2 (bugun komutu, .editorconfig, engines, SUPPORT/CODE_OF_CONDUCT, ci-cd kutuları eşlendi). Açık: yok (sıradaki Dalga 2 kurucu kararları). <!-- alan: obsidian -->
-- 31.12.2026: Proje ve depo geneli yol haritası yazıldı (docs/brain/PROJE-YOL-HARITASI.md, biçim testi eklendi). Açık: maddeler sırayla uygulanacak; kurucu kararı gerektirenler B bölümünde. <!-- alan: obsidian -->
 <!-- durum:end -->
