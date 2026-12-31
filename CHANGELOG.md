@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.19 - 31.12.2026
+<!-- level: patch -->
+### Türkçe
+#### Düzeltmeler
+- **Bağımlılık güvenliği:** derleme aracı zincirindeki `glob` paketi için yayımlanan orta düzey uyarılar giderildi (sürüm 15.0.20'ye sabitlendi); uygulama davranışı değişmedi.
+
+### English
+#### Fixes
+- **Dependency security:** fixed the moderate advisories for the `glob` package in the build tooling chain (pinned to 15.0.20); app behavior is unchanged.
+
 ## 1.44.18 - 30.12.2026
 <!-- level: patch -->
 ### Türkçe

@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20261231-034326-glob-audit-uyarisi-98e5|fix · Bağımlılık güvenliği]] → [[testing]] · [[versioning]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
