@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.31 | 31.12.2026 | patch | 1 improved: Main process structure | [v1.44.31](../../release-notes/v1.44.31.md) |
 | v1.44.30 | 31.12.2026 | patch | 1 improved: Semantic index | [v1.44.30](../../release-notes/v1.44.30.md) |
 | v1.44.29 | 31.12.2026 | patch | 1 improved: Shell structure | [v1.44.29](../../release-notes/v1.44.29.md) |
 | v1.44.28 | 31.12.2026 | patch | 1 improved: Shell structure | [v1.44.28](../../release-notes/v1.44.28.md) |

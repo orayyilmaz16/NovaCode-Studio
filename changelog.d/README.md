@@ -24,7 +24,6 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 ## Parçalar (otomatik)
 
 - [[20261231-181241-kapanis-akisi-modulu-bb57|improve · Kapanış akışı]] → [[docs/brain/actions/audit|audit]] · [[performance]] · [[explorer]]
-- [[20261231-175756-kabuk-ipc-modulu-d96c|improve · Ana süreç yapısı]] → [[explorer]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
