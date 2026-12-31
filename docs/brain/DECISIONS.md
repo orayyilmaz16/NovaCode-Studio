@@ -15,10 +15,10 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[monitoring]] (2): [[DECISIONS#30.12.2026 — İş akışı iyileştirme B2/B3 yapılmadı, D1 yalnız izleme|30.12.2026 — İş akışı iyileştirme: B2/B3 yapılm…]] · [[DECISIONS#30.12.2026 — harden-runner (izleme kipi) ve Trivy imaj taraması eklendi|30.12.2026 — harden-runner (izleme kipi) ve Tri…]]
 - [[brain-maintenance]] (1): [[DECISIONS#30.12.2026 — Kasa ve beyin iyileştirme akışı (kurucu onayı)|30.12.2026 — Kasa ve beyin iyileştirme akışı (k…]]
 - [[ci-cd]] (1): [[DECISIONS#29.12.2026 — CI/CD güvenlik sertleştirmesi zizmor, Scorecard, npm audit signatures (yeni araçlar)|29.12.2026 — CI/CD güvenlik sertleştirmesi: ziz…]]
-- [[collab-invite]] (1): [[DECISIONS#26.12.2026 — Eşzamanlama sunucusunda oda başına belge boyutu sınırı|26.12.2026 — Eşzamanlama sunucusunda oda başına…]]
 - [[debugging]] (1): [[DECISIONS#27.12.2026 — Python hata ayıklama genişlemesi, komut etkilerinin geri alınması, yorum sayısı sınırı|27.12.2026 — Python hata ayıklama genişlemesi, …]]
 - [[doc-sync]] (1): [[DECISIONS#31.12.2026 — Katalog belgeleri (Dalga 6)|31.12.2026 — Katalog belgeleri (Dalga 6)]]
 - [[explorer]] (1): [[DECISIONS#30.12.2026 — Proje beyni not gezgini (F4) ve Base "bu hafta" görünümü (D2), kurucu onayı|30.12.2026 — Proje beyni not gezgini (F4) ve Ba…]]
+- [[git-github]] (1): [[DECISIONS#30.12.2026 — main korumasına imzalı commit zorunluluğu (`required_signatures`) ve ertelenen CI/CD işlerinin kapanışı|30.12.2026 — main korumasına imzalı commit zoru…]]
 <!-- vault:topics:end -->
 
 ### 25.12.2026 — Terminalde "# istek" komut önerisi varsayılan kapalı
@@ -45,6 +45,9 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Karar:** son 30 açılışın/kapanışın ms değerleri yerelde `perf-history.json`a yazılır (rıza gerektirmez: kişisel veri yok, ağa çıkmaz); `npm run perf:report` özetler. Vite `server.warmup` ve `optimizeDeps.include` ölçümde yarar sağlamadığı için eklenmedi. Tailwind taraması `src` + `index.html` ile sınırlandı.
 - **Gerekçe:** ölçmeden hızlandırma tahmindir; dev açılışında asıl yavaşlık Tailwind'in depo geneli taramasıydı (−%12).
 - **Geri dönüş:** `perf-history.json`u silmek yeter; `style.css` ilk satırı eski `@import "tailwindcss";` haline alınabilir.
+
+## 31.12.2026 — Proje beyni iyileştirmeleri (Dalga 7)
+`npm run beyin -- <aksiyon>` okuma planını tek komutla basar; `NEREDE.md` sık soruların dizinidir (referansları testle denetlenir); BRAIN.md başında "İlk 5 dakika" bölümü var. Denetimler bilgi/çıta düzeyinde: bağlam bütçesi, tutarsız sayı, yazım (ISO tarih, e-posta, anahtar kalıbı). `durum:add` `Açık:` için doğrulama koşulu yoksa uyarır, zorunlu kılmaz. Ertelenenler (P5 STATE küçültme, P6 LOG özeti, P7 karar etiketi, P9 bekçi PR'ı) mevcut hook ve iş akışlarını etkilediği için ayrı kararla yapılacak.
 
 ## 31.12.2026 — Katalog belgeleri (Dalga 6)
 `docs/brain/katalog/` altında 8 belge `scripts/katalog.mjs` ile koddan üretilir (iş akışı, betik, test, ortam adı, lisans, i18n kapsamı, analitik olayı, aksiyon kartı). Elle yazılmaz; ön yazıdaki `kaynak-ozeti` girdilerin SHA-256 özetidir, güncel değilse `brain:check` hata verir (D12). Ortam değişkeni ve iş akışı gizli anahtarı için yalnız AD yazılır, değer yoktur; analitik rıza kapısı koddan doğrulanır. Lisans belgesi hukuki görüş değildir. Geri alma: klasörü sil, `brain.mjs` ve `brain:check` içindeki katalog çağrılarını kaldır.
@@ -160,13 +163,8 @@ Kurucu "hepsi kontrollü, risksiz" dedi. Bot-PR hatlarının (7 iş akışı) or
 - **Neden:** `PERF-BIGFILE` bulgusu; okunabilirlik ve değişiklik çakışması. Zorunlu `App.tsx` bölmesi riskli olduğundan dilim dilim sürer.
 - **Geri dönüş:** parça dosyalarını geri içe gömmek yeterli (dışa aktarımlar aynı).
 
-## 26.12.2026 — Eşzamanlama sunucusunda oda başına belge boyutu sınırı
-- **Karar:** `NOVA_SYNC_MAX_DOC_BYTES` (varsayılan 64 MB toplam güncelleme); aşan bağlantı 1009 ile kapatılır.
-- **Neden:** ileti başına 5 MB sınırı vardı ama oda toplamı sınırsızdı; tek katılımcı belleği (DoS) şişirebilirdi. Veri yalnız bellekte olduğundan tek koruma budur.
-- **Geri dönüş:** ortam değişkeniyle yükseltilir; meşru kullanımda (tuş vuruşu başına ~onlarca bayt) sınıra ulaşılmaz.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (210) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (211) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

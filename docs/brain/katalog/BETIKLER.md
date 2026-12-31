@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: npm betikleri ve scripts/ dosyalarının amacı ve sahibi aksiyon
-kaynak-ozeti: 042c19bc232a
+kaynak-ozeti: a9af5205cc2a
 ---
 # Betikler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `042c19bc232a`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `a9af5205cc2a`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-## npm betikleri (72)
+## npm betikleri (74)
 | Komut | Çalıştırır |
 |---|---|
 | `npm run a11y:audit` | `node scripts/a11y-audit.cjs` |
@@ -17,6 +17,7 @@ kaynak-ozeti: 042c19bc232a
 | `npm run audit` | `node scripts/audit-scan.mjs` |
 | `npm run audit:check` | `node scripts/audit-scan.mjs --check` |
 | `npm run beta:release` | `node scripts/beta-release.mjs` |
+| `npm run beyin` | `node scripts/beyin.mjs` |
 | `npm run boot:check` | `node scripts/boot-check.cjs` |
 | `npm run brain` | `node scripts/brain.mjs` |
 | `npm run brain:check` | `node scripts/brain.mjs --check` |
@@ -45,6 +46,7 @@ kaynak-ozeti: 042c19bc232a
 | `npm run kasa:bekci` | `node scripts/kasa-bekci.mjs` |
 | `npm run kasa:sema` | `node scripts/kasa-sema.mjs` |
 | `npm run kasa:sema-ekle` | `node scripts/kasa-sema-ekle.mjs` |
+| `npm run kasa:stil` | `node scripts/kasa-stil.mjs` |
 | `npm run katalog` | `node scripts/katalog.mjs` |
 | `npm run katalog:check` | `node scripts/katalog.mjs --check` |
 | `npm run links:check` | `node scripts/check-links.mjs` |
@@ -83,7 +85,7 @@ kaynak-ozeti: 042c19bc232a
 | `npm run version:check` | `node scripts/check-version.mjs` |
 | `npm run watch:owner` | `node scripts/watch-owner-check.mjs` |
 
-## scripts/ dosyaları (91)
+## scripts/ dosyaları (93)
 | Dosya | Amaç (ilk yorum satırı) | Sahibi aksiyon (`watches`) |
 |---|---|---|
 | `scripts/a11y-audit.cjs` | Erişilebilirlik denetimi: GERÇEK Electron'u (derlenmiş dist/, ayrı profil, geçici klasör) 8 dilde açar, ana ekranları gezer ve | [[actions/qa-automation|qa-automation]] |
@@ -96,6 +98,7 @@ kaynak-ozeti: 042c19bc232a
 | `scripts/autopilot-lib.mjs` | Otopilot yardımcıları (sprint takvimi, kalite kapıları, issue planı, proje durumu). | [[actions/qa-agile|qa-agile]] |
 | `scripts/backfill-overlay.mjs` | Backfill helper: puts the current mac/linux electron-builder config onto an old tag's package.json | — |
 | `scripts/beta-release.mjs` | Beta (ön sürüm) yayınını baştan sona otomatik yapar: taze `beta/otomatik-<zaman>` dalı (origin/main'den, birleştirme çakışması yok) | [[actions/versioning|versioning]] |
+| `scripts/beyin.mjs` | Bir iş alanı için okunacak her şeyi sırayla basar (KASA-YOL-HARITASI P4): aksiyon amacı, önce oku/bitince yaz, izlenen kod, koruyan testler, | [[actions/obsidian|obsidian]] |
 | `scripts/boot-check.cjs` | Paketli uygulama açılış denetimi: gerçek ana süreci (sahte electron yok) ayrı, geçici bir profille gizli pencerede açar ve | — |
 | `scripts/boot-profile.cjs` | Açılış CPU profili (renderer): gerçek ana süreç + derlenmiş arayüz, YALITILMIŞ geçici profil, 127.0.0.1 statik sunucu. Sayfa yüklenirken V8  | [[actions/performance|performance]] |
 | `scripts/brain.mjs` | Proje beyni: docs/brain/STATE.md dosyasını koddan üretir ve beynin tutarlılığını denetler. | [[actions/brain-maintenance|brain-maintenance]] |
@@ -131,6 +134,7 @@ kaynak-ozeti: 042c19bc232a
 | `scripts/kasa-sema-ekle.mjs` | Toplu ön yazı ekleme (F3). VARSAYILAN DENEME: hangi notlara dokunulacağını listeler, dosya yazmaz. | [[actions/obsidian|obsidian]] |
 | `scripts/kasa-sema.mjs` | Kasa ön yazı şeması (KASA-YOL-HARITASI F1, F2, F3). Saf doğrulama + toplu ekleme aracı (varsayılan DENEME: dosya yazmaz). | [[actions/obsidian|obsidian]] |
 | `scripts/kasa-split.mjs` | Kasa bekçisinin bölme taslağını UYGULAR (dosya yazar): aksiyon notundaki büyük `##` bölümlerini docs/brain/details/ altına taşır, ana nota k | [[actions/obsidian|obsidian]] |
+| `scripts/kasa-stil.mjs` | Kasa yazım ve tutarlılık denetimleri (KASA-YOL-HARITASI P3, P8, P11): salt okunur, bilgi/çıta amaçlı; dosya yazmaz, ağa çıkmaz. | [[actions/obsidian|obsidian]] |
 | `scripts/katalog.mjs` | Üretilen katalog belgeleri (KASA-YOL-HARITASI Dalga 6): docs/brain/katalog/*.md. KODDAN üretilir, elle yazılmaz; değer/anahtar/e-posta içerm | [[actions/obsidian|obsidian]] |
 | `scripts/lib/a11y-rules.cjs` | Erişilebilirlik denetiminin saf mantığı (scripts/a11y-audit.cjs kullanır; Electron/DOM gerekmez, scripts/tests/a11y-audit.test.cjs sınar). | [[actions/qa-automation|qa-automation]] |
 | `scripts/live-check.cjs` | Canlı özellik denetimi: GERÇEK Electron'u ayrı profil ve geçici çalışma klasörüyle, ekran dışı pencerede açar (NOVA_HEADLESS=1) ve CDP ile | — |

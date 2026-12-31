@@ -41,7 +41,7 @@ purpose: Performans: 29.12.2026 ölçümleri ve bulguları (çizim gerilemesi, y
 <!-- vault:links:end -->
 
 ## Editör paketi: kullanılmayan `public/vs/language/` kaldırıldı (29.12.2026)
-- **Bulgu:** `public/vs` (2026-11-03'te commit'lenen çevrimdışı Monaco kopyası) iki ayrı dil hizmeti işçisi taşıyordu: çalışan `vs/assets/*.worker-*.js` (kendi içinde tam, `vs/<ad>.worker-*.js` sarmalayıcı ile yüklenir) ve AMD biçimli `vs/language/{typescript,css,html,json}/` (≈7,8 MB; `ts.worker.js` tek başına 6,6 MB). Çalışma anında sunucu günlüğü: `language/` altından **hiçbir istek yok**.
+- **Bulgu:** `public/vs` (03.11.2026'da commit'lenen çevrimdışı Monaco kopyası) iki ayrı dil hizmeti işçisi taşıyordu: çalışan `vs/assets/*.worker-*.js` (kendi içinde tam, `vs/<ad>.worker-*.js` sarmalayıcı ile yüklenir) ve AMD biçimli `vs/language/{typescript,css,html,json}/` (≈7,8 MB; `ts.worker.js` tek başına 6,6 MB). Çalışma anında sunucu günlüğü: `language/` altından **hiçbir istek yok**.
 - **Doğrulama (aynı betik, önce/sonra):** TS/CSS/JSON model işaretleri (dil hizmeti işçisi çalışmadan çıkmaz) ve konsol hataları. Önce: TS 2, CSS 1 (`Unknown property`), JSON 1, hata yok. `language/` silinince: birebir aynı. Hem Chrome'da (web derlemesi) hem **gerçek paketlenmiş Electron'da** (`--remote-debugging-port`, yalıtılmış profil) doğrulandı. Tam test 338/338.
 - **Sonuç:** `dist` 42 → 34 MB, açılmış kurulum 368 → 360 MB; kurulum paketindeki çıkarma süresi ≈ −%2 (≈0,1 sn), indirme küçülür. Kazanç küçük; risk de ölçümle sıfıra yakın.
 - **Not:** Monaco sürümü yükseltilir/kopya yenilenirse `language/` geri gelebilir; yeniden ekleniyorsa aynı "sunucu isteği" denemesiyle gerekliliği doğrula.

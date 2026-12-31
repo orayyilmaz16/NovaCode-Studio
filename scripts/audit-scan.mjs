@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { dirHygiene, GRAPH_BUDGET, graphBudget, health, healthScore, HEALTH, linkTriangle, verifyDue } from "./vault.mjs";
 import { checkSchema } from "./kasa-sema.mjs";
+import { contextBudget, numberDrift, styleFindings } from "./kasa-stil.mjs";
 import { dueForReview, ACCEPT_REVIEW_DAYS } from "./vault-lib.mjs";
 import { join } from "node:path";
 
@@ -252,6 +253,9 @@ const lt = linkTriangle();
 const gb = graphBudget();
 const vd = verifyDue();
 const sc = checkSchema();
+const cb = contextBudget();
+const nd = numberDrift();
+const sf = styleFindings();
 // Kasa ölçümü (KASA-YOL-HARITASI O5): sayılar koddan sayılır, notlara elle yazılmaz; önce/sonra karşılaştırması için
 const cntFiles = (dir, re) => { try { return readdirSync(join(ROOT, dir)).filter((f) => re.test(f)).length; } catch { return 0; } };
 let colorGroups = 0; try { colorGroups = (JSON.parse(readFileSync(join(ROOT, ".obsidian", "graph.json"), "utf8")).colorGroups || []).length; } catch { /* graph.json yok */ }
@@ -268,6 +272,9 @@ const vaultHealth = [
   `- Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): ${vh.links.lonely.length ? vh.links.lonely.join(", ") : "yok"}${(vh.links.reasoned || []).length ? ` · gerekçeli ayrık: ${vh.links.reasoned.length}` : ""}`,
   `- Kasa ölçümü: ${measure.actions} aksiyon, ${measure.details} ayrıntı, ${measure.canvas} tuval, ${measure.bases} Base dosyası, ${measure.colorGroups} grafik renk grubu, ${measure.tests} test dosyası`,
   `- Doğrulama tarihi (>180 gün, \`verified\` ya da eski işaretle; "içerik hâlâ doğru mu?"): ${vd.length ? vd.slice(0, 8).map((x) => `\`${x.f.split("/").pop().replace(/\.md$/, "")}\` (${x.d})`).join(", ") : "yok"}`,
+  `- Bağlam bütçesi (bilgi): sabit okuma ${cb.baseKb} KB (BRAIN + ONBOARDING), ortanca aksiyon ${cb.medianKb} KB, tipik işe başlangıç ≈ ${cb.medianTokens} jeton; en büyükler: ${cb.biggest.join(", ")}`,
+  `- Tutarsız sayı (canlı belgelerde "N aksiyon/tuval/iş akışı" ≠ gerçek): ${nd.length ? nd.slice(0, 6).map((x) => `\`${x.f}\` "${x.says}" (gerçek ${x.actual})`).join(", ") : "yok"}`,
+  `- Yazım denetimi (el yazısı notlar): ISO tarih ${sf.iso.length}, e-posta ${sf.mail.length}, anahtar kalıbı ${sf.secret.length}${sf.iso.length ? ` (${sf.iso.slice(0, 3).map((x) => `${x.f.split("/").pop()} ${x.v}`).join(", ")})` : ""}`,
   `- Ön yazı şeması: ${sc.checked} not, ${sc.withStatus} notta \`status\`, ${sc.errors.length} hata`,
   `- Grafik bütçesi: ${gb.notes}/${GRAPH_BUDGET.notes} not; en çok bağlı 10 notun kenar payı %${gb.hubShare} (uyarı eşiği %${GRAPH_BUDGET.hubShare}); en büyük merkezler: ${gb.hubs.join(", ")}${gb.notes >= GRAPH_BUDGET.notes || gb.hubShare >= GRAPH_BUDGET.hubShare ? " → grafikte arşiv klasörlerini (decisions, eski details) süz" : ""}`,
   `- Bağlantı üçgeni (aksiyon → ayrıntı → test → karar; bilgi): kararda anılmayan ${lt.noDecision.length}/${lt.total}${lt.noDecision.length ? ` (${lt.noDecision.slice(0, 8).join(", ")}${lt.noDecision.length > 8 ? ", …" : ""})` : ""}, ayrıntısı olmayan ${lt.noDetail.length}/${lt.total}, testsiz ${lt.noTest.length}/${lt.total}`,

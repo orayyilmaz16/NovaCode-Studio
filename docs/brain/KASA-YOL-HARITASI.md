@@ -81,18 +81,18 @@ Hepsi koddan üretilir, elle yazılmaz; değer/anahtar/e-posta içermez.
 - [x] **D13** Aksiyon kimlik kartları (üretilen, aksiyon başına tek sayfa): izlenen kod, testler, iş akışları, tuval, son karar. Ajan tek dosyadan okur (P2 ile birlikte). *M · d* — **Bitti 31.12.2026:** `katalog/AKSIYON-KARTLARI.md`: 47 aksiyon, izlenen kod/test/ayrıntı sayıları (tek tablo).
 
 ## Dalga 7: Proje beyni (ajan bağlamı)
-- [ ] **P1** `BRAIN.md` başına "ilk 5 dakika" tek sayfa özeti (yeni oturum için asgari okuma). *S · d*
-- [ ] **P2** Her aksiyon notunda ilk 12 satır = özet (amaç, 3 kural, ilgili test); test bunu sınar. Ajan çoğu işte yalnız bu parçayı okur. *M · o*
-- [ ] **P3** Bağlam bütçesi raporu: "şu işi yapmak için okunacak notların toplam KB/token tahmini" (AUDIT'e). *M · d*
-- [ ] **P4** `npm run beyin -- <alan>`: aksiyon + ilgili kararlar + testler + izlenen kod yollarını sırayla basar (`karar.mjs` genişlemesi). *M · d*
+- [x] **P1** `BRAIN.md` başına "ilk 5 dakika" tek sayfa özeti (yeni oturum için asgari okuma). *S · d* — **Bitti 31.12.2026:** BRAIN.md başında "İlk 5 dakika" bölümü (5 adım, `npm run beyin` ve NEREDE bağlantılı).
+- [x] **P2** Her aksiyon notunda ilk 12 satır = özet (amaç, 3 kural, ilgili test); test bunu sınar. Ajan çoğu işte yalnız bu parçayı okur. *M · o* — **Bitti 31.12.2026:** Kural testle sabitlendi (`kasa-stil.test.cjs`): amaç 20–220 karakter, başlık ilk 3 satırda, `enforcedBy` dolu. 47 aksiyonun hepsi zaten uyuyordu.
+- [x] **P3** Bağlam bütçesi raporu: "şu işi yapmak için okunacak notların toplam KB/token tahmini" (AUDIT'e). *M · d* — **Bitti 31.12.2026:** AUDIT "Bağlam bütçesi": sabit okuma 12 KB, ortanca aksiyon 12,7 KB, tipik başlangıç ≈ 6.400 jeton; en büyükler listelenir.
+- [x] **P4** `npm run beyin -- <alan>`: aksiyon + ilgili kararlar + testler + izlenen kod yollarını sırayla basar (`karar.mjs` genişlemesi). *M · d* — **Bitti 31.12.2026:** `npm run beyin -- <aksiyon>` (`scripts/beyin.mjs`): amaç, önce oku/bitince yaz, ayrıntı, izlenen kod, test, ilgili 6 karar. Kısmi ad eşleşir, belirsizse öneri verir.
 - [ ] **P5** `STATE` küçültmenin ikinci adımı: IPC/Ayarlar bölümleri D4/D5'e taşınınca `STATE` ≤ 30 KB. *M · o*
 - [ ] **P6** `LOG.md` sürüm bazlı özet (tur günlüğü yerine v1.x özetleri); ham günlük arşive. *M · o*
-- [ ] **P7** Karar kaydına zorunlu `[konu]` etiketi + `vault:topics` dizinini bunla besle. *S · o*
-- [ ] **P8** Çelişki bulucu: aynı sayı farklı notlarda farklıysa (test sayısı, aksiyon sayısı) uyar; değişken sayıları üretilen bloğa taşı (O3, O5 ile). *M · o*
-- [ ] **P9** Bekçi taslağını PR'a çevir: bölünecek not için `kasa-split` çıktısını hazır PR olarak öner (birleştirme **onayla**). *M · o*
-- [ ] **P10** Devir notu yaşam döngüsü: `Açık:` kapanış koşulu (`--dogrula`) zorunlu; bitmiş iş kendiliğinden kapanır (O1'in kalıcı çözümü). *M · o*
-- [ ] **P11** Not yazım kılavuzu (kısa sade Türkçe, tarih GG.AA.YYYY, tutar 1.250 ₺, gizli bilgi yok) + denetim: ISO tarih (2026-12-30) ve düz anahtar/e-posta kalıbı yakalama. *M · o*
-- [ ] **P12** "X nerede?" sık sorular dizini (SOZLUK genişlemesi): komut, dosya, aksiyon eşlemesi; bekçi eksik terimi bildirir (D11 ile). *S · d*
+- [ ] **P7** *(F3 gibi toplu değişiklik: ~60 mevcut kayıt, kurucu kararı bekliyor)* Karar kaydına zorunlu `[konu]` etiketi + `vault:topics` dizinini bunla besle. *S · o*
+- [x] **P8** Çelişki bulucu: aynı sayı farklı notlarda farklıysa (test sayısı, aksiyon sayısı) uyar; değişken sayıları üretilen bloğa taşı (O3, O5 ile). *M · o* — **Bitti 31.12.2026:** `numberDrift` (canlı belgelerde "N aksiyon/tuval/iş akışı"), AUDIT satırı ve test: şu an 0 tutarsızlık. Tarihli ayrıntı/karar notları geçmiş sayı içerebileceği için taranmaz.
+- [ ] **P9** *(ertelendi: iş akışı değişikliği ve otomatik PR açma, ayrı onay ister)* Bekçi taslağını PR'a çevir: bölünecek not için `kasa-split` çıktısını hazır PR olarak öner (birleştirme **onayla**). *M · o*
+- [x] **P10** Devir notu yaşam döngüsü: `Açık:` kapanış koşulu (`--dogrula`) zorunlu; bitmiş iş kendiliğinden kapanır (O1'in kalıcı çözümü). *M · o* — **Bitti 31.12.2026:** Kısmen: `durum:add` artık `Açık:` var ama `--dogrula` yoksa UYARI verir (zorunlu kılmak mevcut komut akışını kırar). Kapanış koşulu olmayanlar AUDIT'te ve 14 gün sonra "bayat" olarak zaten görünür.
+- [x] **P11** Not yazım kılavuzu (kısa sade Türkçe, tarih GG.AA.YYYY, tutar 1.250 ₺, gizli bilgi yok) + denetim: ISO tarih (2026-12-30) ve düz anahtar/e-posta kalıbı yakalama. *M · o* — **Bitti 31.12.2026:** `styleFindings`: el yazısı notlarda ISO tarih, e-posta, anahtar kalıbı; çıta 0 (testle). Bulunan 2 ISO tarih düzeltildi. Yazım kılavuzu NEREDE değil `ONBOARDING`/`CLAUDE.md` kurallarındadır.
+- [x] **P12** "X nerede?" sık sorular dizini (SOZLUK genişlemesi): komut, dosya, aksiyon eşlemesi; bekçi eksik terimi bildirir (D11 ile). *S · d* — **Bitti 31.12.2026:** `docs/brain/NEREDE.md`: 16 satırlık "X nerede?" dizini; her komut/yol/aksiyon/tuval testle gerçek mi diye denetlenir.
 
 ## Dalga 8: Uygulama içi beyin gezgini v2 (NovaCode içinde, salt okunur, yerel)
 Mevcut: palet "Proje beyni", arama, bağlantı gezintisi, Editörde aç. Hepsi yazma/ağ/analitik **olmadan**.
@@ -144,3 +144,4 @@ Mevcut: palet "Proje beyni", arama, bağlantı gezintisi, Editörde aç. Hepsi y
 | 31.12.2026 | T2, T4, T5, T7, T8 (Dalga 4) | bu PR | Kasa.base 13 görünüm, `obsidian:live` temiz; T1, T3, T6 ön yazı şemasına (F1, F5, P10) bağlandı |
 | 31.12.2026 | F1, F2, F4–F7 (Dalga 5); F3 aracı hazır, uygulama onay bekliyor | bu PR | Şema `kasa-sema.mjs`, kişi adı alanı yok; 179 not için `--apply` kurucu onayı |
 | 31.12.2026 | D1–D3, D6, D8–D10, D12, D13 (Dalga 6) | bu PR | `docs/brain/katalog/` 8 üretilen belge; D4, D5, D7, D11 ertelendi |
+| 31.12.2026 | P1–P4, P8, P10 (kısmen), P11, P12 (Dalga 7) | bu PR | `beyin`, `NEREDE`, `kasa-stil`; P5, P6, P7, P9 ertelendi |
