@@ -6,7 +6,7 @@ type: harita
 
 > `scripts/vault.mjs` üretir (aksiyon ön yazısındaki `watches` ve `enforcedBy`'dan); **elle düzenleme**. Bir kod dosyasını ya da klasörü değiştirince hangi aksiyon notunu (ve hangi testi) gözden geçireceğini söyler. Bağlam: [[MAP]].
 
-660 izlenen yol, 46 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
+661 izlenen yol, 46 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
 
 | Kod yolu | Aksiyon | Denetleyen test |
 |---|---|---|
@@ -649,6 +649,7 @@ type: harita
 | `src/services/usePanelActions.ts` | [[performance]] | `editor-dispose.test.cjs`, `memory-soak.test.cjs`, `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs`, `pty-release.test.cjs` |
 | `src/services/usePanelSizes.ts` | [[performance]] | `editor-dispose.test.cjs`, `memory-soak.test.cjs`, `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs`, `pty-release.test.cjs` |
 | `src/services/usePanelState.ts` | [[performance]] · [[ui-design]] | `editor-dispose.test.cjs`, `memory-soak.test.cjs`, `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs`, `pty-release.test.cjs`, `named-layouts.test.cjs`, `test-announce.test.cjs`, `confirm-dialog.test.cjs`, `radio-nav.test.cjs`, `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
+| `src/services/useRecentFolders.ts` | [[ui-design]] | `named-layouts.test.cjs`, `test-announce.test.cjs`, `confirm-dialog.test.cjs`, `radio-nav.test.cjs`, `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/services/useResizableWidth.ts` | [[ui-design]] | `named-layouts.test.cjs`, `test-announce.test.cjs`, `confirm-dialog.test.cjs`, `radio-nav.test.cjs`, `sidebar-responsive.test.cjs`, `stored-number.test.cjs`, `layout-menu.test.cjs`, `location-picker.test.cjs`, `palettes.test.cjs`, `help-a11y.test.cjs` |
 | `src/services/useRowWindow.ts` | [[git-github]] | `commit-split.test.cjs`, `conflict-ai.test.cjs`, `code-review.test.cjs`, `ai-pr.test.cjs`, `git-rebase.test.cjs`, `git-rebase-ui.test.cjs`, `github-pr.test.cjs`, `git-worktree.test.cjs`, `git-worktree-ui.test.cjs`, `git.test.cjs`, `git-branchops.test.cjs`, `git-commitall.test.cjs`, `git-hunks.test.cjs`, `git-numstat.test.cjs`, `git-primary.test.cjs`, `git-ui-actions.test.cjs`, `github.test.cjs`, `blame.test.cjs`, `git-compare.test.cjs`, `commit-type.test.cjs`, `git-scope.test.cjs`, `git-lines.test.cjs`, `git-local-ui.test.cjs`, `git-whole.test.cjs`, `git-conflicts.test.cjs`, `git-gutter.test.cjs`, `git-paging.test.cjs`, `git-history.test.cjs`, `git-history-ui.test.cjs` |
 | `src/services/userSnippets.ts` | [[text-buffer]] | `history-source.test.cjs`, `snippet-from-selection.test.cjs`, `snippets-io.test.cjs`, `textbuffer.test.cjs`, `history.test.cjs`, `snippets.test.cjs` |

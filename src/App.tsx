@@ -10,7 +10,8 @@ import { getCollabRoomId } from './services/collabRoom';
 import { loadSettings } from './services/settings';
 import { useGithubAuth } from './services/useGithubAuth';
 import { useConsoleLogs } from './services/useConsoleLogs';
-import { useWindowLayout } from './services/useWindowLayout';
+import { useWindowLayout, shellLayout } from './services/useWindowLayout';
+import { useRecentFolders } from './services/useRecentFolders';
 import { useBackgroundUpdates } from './services/useBackgroundUpdates';
 import { useFullscreenState, useDensityAttribute, useZenShortcuts, useLocalhostUrl, useEscClose } from './services/useShellListeners';
 import { PREVIEW_URL_EVENT } from './services/ports';
@@ -59,7 +60,7 @@ import { type UnsavedChoice } from './components/AppDialogs';
 import { track } from './services/analytics';
 import { useEvent } from './services/useEvent';
 import { useFocusTrap } from './services/useFocusTrap';
-import { forgetRecentFolder, getRecentFolders } from './services/recentFolders';
+import { forgetRecentFolder } from './services/recentFolders';
 import { pushRecent } from './services/recentFiles';
 import { createShortcutHandler } from './services/shortcutHandler';
 import { recordHabit, type HabitAction } from './services/habits'; // akıllı karşılama: cihaz içi alışkanlık sayacı (yalnız özellik kimliği)
@@ -165,12 +166,7 @@ export function App() {
   const { sidebarWidth, setSidebarWidth, terminalHeight, setTerminalHeight, previewWidth, setPreviewWidth, aiWidth, setAiWidth } = usePanelSizes(); // src/services/usePanelSizes.ts
   // Pencere genişliği ve pencereli görünüm: useWindowLayout (src/services/useWindowLayout.ts)
   const { vw, windowed } = useWindowLayout();
-  const compactMenu = vw < 1340 || windowed; // dar pencerede menü başlıkları tek "Menü" düğmesine toplanır
-  // Telefon/dar tablet: kenar çubuğu editörü ezmez, üstüne biner (sağ paneller gibi); dışına dokunmak veya dosya seçmek kapatır
-  const compactLeft = vw < 760;
-  // Sürekli genişlik CSS'te (vw her pikselde değil 16 px adımlarla gelir); sbW yalnız eşik hesabı için sayısal karşılığı
-  const sbCss = compactLeft ? `max(200px, min(${sidebarWidth}px, 320px, calc(100vw - 96px)))` : `min(${sidebarWidth}px, max(180px, 34vw))`;
-  const sbW = compactLeft ? Math.max(200, Math.min(sidebarWidth, 320, vw - 96)) : Math.min(sidebarWidth, Math.max(180, Math.round(vw * 0.34)));
+  const { compactMenu, compactLeft, sbCss, sbW } = shellLayout(vw, windowed, sidebarWidth);
 
   // Ortak düzenleme (kendi sunucun, açık kaynak Yjs). Ayarlar tarayıcıda saklanır.
   // Ayarlar (gerçek zamanlı, tek kaynak: SettingsContext). Her ayar kendi aboneliğiyle okunur (P-13): yalnız çizimde kullanılanlar
@@ -193,18 +189,7 @@ export function App() {
   const [isFullScreen, setIsFullScreen] = useState(() => !!document.fullscreenElement);
   const zenSnap = useRef<ZenSnap | null>(null);
 
-  // Son açılan klasörler (yalnız yerelde, ana süreçte tutulur): tek paylaşılan çağrı (P-21)
-  const [recentFolders, setRecentFolders] = useState<{ path: string; name: string }[]>([]);
-  const [recentLoaded, setRecentLoaded] = useState(false);
-  const loadRecent = (force = false) => {
-    void getRecentFolders(force).then((l) => { setRecentFolders(l); setRecentLoaded(true); });
-  };
-  useEffect(() => {
-    loadRecent();
-    const fallback = window.setTimeout(() => setRecentLoaded(true), 3000);
-    return () => window.clearTimeout(fallback);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const { recentFolders, recentLoaded, loadRecent } = useRecentFolders(); // src/services/useRecentFolders.ts
   const collabUrlValid = /^(wss:\/\/|ws:\/\/(localhost|127\.0\.0\.1)[:/])/.test(collabUrl.trim());
 
   // Terminal Logları + iframe konsol iletileri: useConsoleLogs (src/services/useConsoleLogs.ts)
