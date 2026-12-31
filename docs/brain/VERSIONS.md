@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.22 | 31.12.2026 | patch | 1 new: Project brain browser | [v1.44.22](../../release-notes/v1.44.22.md) |
 | v1.44.21 | 31.12.2026 | patch | 1 improved: Privacy page | [v1.44.21](../../release-notes/v1.44.21.md) |
 | v1.44.20 | 31.12.2026 | patch | 1 new: Project brain browser | [v1.44.20](../../release-notes/v1.44.20.md) |
 | v1.44.19 | 31.12.2026 | patch | 1 fix: Dependency security | [v1.44.19](../../release-notes/v1.44.19.md) |

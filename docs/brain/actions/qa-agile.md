@@ -177,6 +177,6 @@ PR şablonunun "QA / Test" bölümü bu aksiyona bağlıdır: [[.github/pull_req
 - **İzlediği kod:** `scripts/autopilot-lib.mjs`, `scripts/project-sync.mjs`, `.github/pull_request_template.md` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[autopilot]] (test ×1) · [[ci-cd]] (test ×1)
 - **İlgili kararlar (tahmini):** [[karar-2026-12#22.12.2026 — güvenlik Denetim kabul listesi 16 kayıt kurucu onayına geçti|22.12.2026 — [güvenlik  Denetim kabul listesi: 16 kayıt…]] · [[karar-2026-12#18.12.2026 — kvkk Kabul listesi son kullanma, şablon güncelliği, bilinçli yapılmayanlar|18.12.2026 — [kvkk  Kabul listesi son kullanma, şablon …]] · [[karar-2026-12#06.12.2026 — arayüz Otomatik arayüz duman testi (smoke ui)|06.12.2026 — [arayüz  Otomatik arayüz duman testi (smok…]] · [[karar-2026-11#29.11.2026 (S-20 giderildi, S-27 kabul)|29.11.2026 (S-20 giderildi, S-27 kabul)]] · [[karar-2026-11#28.11.2026 ( 169 App ayar seçicisine geçti; kabul kriteri henüz tam değil)|28.11.2026 (#169: App ayar seçicisine geçti; kabul krit…]]
-- **Son sürümler (tahmini):** [[v1.44.20]] · [[v1.44.18]] · [[v1.44.11]]
+- **Son sürümler (tahmini):** [[v1.44.22]] · [[v1.44.20]] · [[v1.44.18]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
