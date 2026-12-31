@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: ac84b3c34104
+kaynak-ozeti: 9f9d58357a88
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `ac84b3c34104`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `9f9d58357a88`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-381 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+385 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -20,8 +20,9 @@ kaynak-ozeti: ac84b3c34104
 | `agent-ctr-extras.test.cjs` | G4 "sırada" durumu, G75 yol eşlemesi, G14 katı ağ yok. Çalıştırma: node scripts/tests/agent-ctr-extras.test.cjs | [[actions/devcontainer|devcontainer]] |
 | `agent-debug.test.cjs` | Hata ayıklayıcıyla ajan (G50): gerçek Node sürecine bağlanan SALT OKUNUR oturum — yığın/değişken/izleme, yan etki reddi, gizli ad maskesi, o | [[actions/debugging|debugging]] |
 | `agent-delegate.test.cjs` | Alt görev devri (G27): ana ajan delegate_tasks ile böler; plan onayı, eşzamanlılık, derinlik 1, özet dönüşü (gerçek ai:run döngüsü, sahte mo | [[actions/agent-board|agent-board]] |
+| `agent-egress-consent.test.cjs` | Ajanın dışarı veri götüren iki kapısı (PROJE-YOL-HARITASI C8): MCP araç çağrısı ve .http istemcisi. Onay sırası kaynakta sabitlenir. | [[actions/security-kvkk|security-kvkk]] |
 | `agent-flow.test.cjs` | Ajan akışı: araç sonucu önbelleği, doğrulama komutu bulma, tek adım kipi, doğrulama kapısı, tekrar sınırı, danış kipi (gerçek ai:run döngüsü | [[actions/ai-assistant|ai-assistant]] |
-| `agent-guard.test.cjs` | Ajan güvenlik katmanı: komut risk sınıflandırıcı, kısıtlama profilleri (danış kipi), gizli bilgi bekçisi, tekrar eden hata sınırı, eylem gün | [[actions/ai-assistant|ai-assistant]] |
+| `agent-guard.test.cjs` | Ajan güvenlik katmanı: komut risk sınıflandırıcı, kısıtlama profilleri (danış kipi), gizli bilgi bekçisi, tekrar eden hata sınırı, eylem gün | [[actions/ai-assistant|ai-assistant]], [[actions/security-kvkk|security-kvkk]] |
 | `agent-kanban.test.cjs` | Ajan görev panosu (G30): sütunlara ayırma (src/services/agentKanban.ts), pano bileşeni bağlantısı, 8 dil. Çalıştırma: node scripts/tests/age | [[actions/agent-board|agent-board]] |
 | `agent-nonet.test.cjs` | Ağ yok kipi (G14): ortam değişkenleri gerçek komutta görünür, ağ komutu onaya düşer ve uyarı taşır, kapsayıcıya -e olarak gider, dürüst sını | [[actions/devcontainer|devcontainer]] |
 | `agent-plan.test.cjs` | Ajan planı onayı (/plan) ve test üretme (/tests): src/services/agentPlan.ts + AIAssistant/PlanApproval bağlantıları. | [[actions/ai-assistant|ai-assistant]] |
@@ -190,6 +191,7 @@ kaynak-ozeti: ac84b3c34104
 | `i18n.test.cjs` | i18n eksiksizlik testi (T-03): 6 uiText sözlüğünde 8 dil dolu mu, şüpheli aynı metinler, kullanılmayan anahtarlar (uyarı), AI rıza/güven kar | [[actions/i18n|i18n]] |
 | `injection-scan.test.cjs` | Prompt-enjeksiyon uyarısı (G15): electron/ai/injection-scan.cjs + ai.cjs döngü bağlantısı. Çalıştırma: node scripts/tests/injection-scan.tes | [[actions/ai-assistant|ai-assistant]] |
 | `inline-edit.test.cjs` | Satır içi düzenleme (G31): src/services/inlineEdit.ts, ai-prompts 'code-edit', EditorArea/InlineEditCard bağlantıları. Çalıştırma: node scri | [[actions/ai-assistant|ai-assistant]] |
+| `install-scripts.test.cjs` | Tedarik zinciri (PROJE-YOL-HARITASI C5): kurulum betiği taşıyan paketler scripts/install-scripts-baseline.json'da NEDENİYLE kayıtlı olmalı. | [[actions/security-kvkk|security-kvkk]] |
 | `ipc-contract.test.cjs` | IPC kanal sözleşmesi testi (statik metin taraması, modül çalıştırılmaz). | [[actions/security-kvkk|security-kvkk]] |
 | `ipc-guard.test.cjs` | IPC gönderen doğrulaması testi (electron/security/ipc-guard.cjs): ana çerçeve kabul, alt çerçeve/başka pencere/yabancı adres ret. | [[actions/security-kvkk|security-kvkk]] |
 | `ipc-input-report.test.cjs` | ipc-input-report.mjs sınıflandırıcısı (saf): argüman, doğrulama işareti ve yol doğrulayıcısı tespiti. | [[actions/security-kvkk|security-kvkk]] |
@@ -256,6 +258,7 @@ kaynak-ozeti: ac84b3c34104
 | `port-preview.test.cjs` | Port → uygulama içi önizleme (src/services/ports.ts, PortsPanel, App, Preview): olay, yerel adres süzgeci, arayüz bağlantıları. | [[actions/terminal|terminal]] |
 | `ports.test.cjs` | Bağlantı noktaları (Ports) testi: çıktı ayrıştırıcıları, saf yardımcılar, gerçek dinleyen port ve sonlandırma kuralları. | [[actions/terminal|terminal]] |
 | `pr-summary.test.cjs` | pr-summary.mjs: fark ayrıştırma ve kural tabanlı analiz (saf; ağ, API anahtarı ve LLM yok). | [[actions/autopilot|autopilot]] |
+| `pre-push-secrets.test.cjs` | pre-push gizli bilgi kapısı (PROJE-YOL-HARITASI C6): eklenen satırlarda anahtar varsa bulgu verir; değer yazılmaz; testler ve silinen satırl | [[actions/security-kvkk|security-kvkk]] |
 | `pre-push.test.cjs` | Push öncesi Obsidian kancası: yalnız tuvalleri etkileyen değişiklikte tetiklenir, varsayılan KAPALI, kırpılma dışındaki hata push'u engellem | [[actions/obsidian|obsidian]] |
 | `preload.test.cjs` | Preload testleri (electron-preload.cjs): dinamik yükleme ile köprü yüzeyini denetler (ipc-contract.test.cjs kanal | [[actions/security-kvkk|security-kvkk]] |
 | `press-guard.test.cjs` | Basma animasyonu koruması: `motion-press` (:active → scale 0.97) yalnız tek başına basılan öğelerde olmalı. | [[actions/motion|motion]] |
@@ -371,6 +374,7 @@ kaynak-ozeti: ac84b3c34104
 | `topdocs.test.cjs` | Üst belge senkronu testi (scripts/top-docs.mjs): blok üretimi, idempotentlik, satır sonu koruma, LICENSE dokunulmazlığı, tutarlılık denetimi | [[actions/brain-maintenance|brain-maintenance]] |
 | `tree-visibility.test.cjs` | Ağaç görünürlüğü testi (electron-main.cjs: fs:readDir, scanDirectory): node_modules/.git/.venv/dist ve .gitignore eşleşmeleri GÖRÜNÜR ama `i | [[actions/explorer|explorer]] |
 | `triage.test.cjs` | Bulgu önceliklendirme testi (scripts/triage.mjs): puanlama, eğilim (yeni/kalıcı/kötüleşti/giderildi), kaynak eşleme, gizlilik. | [[actions/autopilot|autopilot]], [[actions/qa-automation|qa-automation]] |
+| `trust-coverage.test.cjs` | Çalışma klasörü güveni kapsamı (PROJE-YOL-HARITASI C4): proje kodu çalıştıran her modül güven denetimi yapar ve bir test güveni sınar. | [[actions/security-kvkk|security-kvkk]] |
 | `trust-dialog.test.cjs` | Klasör güveni arayüzü testi (src/components/TrustDialog.tsx + src/services/trustService.ts). | [[actions/security-kvkk|security-kvkk]] |
 | `trust.test.cjs` | Çalışma klasörü güveni testleri: kalıcı depo, git komut sınıflandırması, kısıtlı mod argümanları. | [[actions/security-kvkk|security-kvkk]] |
 | `try-actions.test.cjs` | "Denemek için tıkla" bağlantıları (src/services/tryActions.ts): yalnız sabit eylem listesi; Markdown/App/WhatsNew bağlantıları. | [[actions/updates|updates]] |

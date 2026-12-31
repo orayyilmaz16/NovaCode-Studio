@@ -62,10 +62,12 @@ function main() {
   const noCheckAll = withArgs.filter((r) => r.validated === false);
   const reviewed = loadReviewed();
   const { pending: noCheck, stale } = pending(noCheckAll, rows, reviewed);
-  const pathNo = withArgs.filter((r) => r.pathChecked === false);
+  const known = new Set(Object.keys(reviewed).filter((k) => !k.startsWith("_")));
+  const pathNoAll = withArgs.filter((r) => r.pathChecked === false);
+  const pathNo = pathNoAll.filter((r) => !known.has(r.channel));
   if (process.argv.includes("--json")) { console.log(JSON.stringify({ toplam: rows.length, argumanli: withArgs.length, doğrulamasız: noCheck, yolDoğrulamasız: pathNo }, null, 2)); return; }
   console.log(`İnceleme: ${noCheckAll.length - noCheck.length} işleyici elle incelenmiş (scripts/ipc-reviewed.json)${stale.length ? `, bayat kayıt: ${stale.join(", ")}` : ""}`);
-  console.log(`IPC işleyici: ${rows.length}; argüman alan: ${withArgs.length}; gövdede hiç doğrulama işareti olmayan: ${noCheck.length}; yol adlı argüman alıp yol doğrulayıcısı görünmeyen: ${pathNo.length}`);
+  console.log(`IPC işleyici: ${rows.length}; argüman alan: ${withArgs.length}; gövdede hiç doğrulama işareti olmayan: ${noCheck.length}; yol adlı argüman alıp yol doğrulayıcısı görünmeyen ve incelenmemiş: ${pathNo.length} (toplam ${pathNoAll.length})`);
   // --perf: çalışma zamanı kullanımı (yalnız kanal adı + sayılar). perf-ipc.json yalnız en çok kullanılan 15'i içerir; tam liste için NOVA_PERF_IPC_FILE ile birden çok koşu birleştirilebilir.
   const pi = process.argv.indexOf("--perf");
   let seen = null;

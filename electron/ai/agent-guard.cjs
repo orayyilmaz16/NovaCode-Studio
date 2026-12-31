@@ -34,7 +34,10 @@ const GIT_DESTRUCT = /^(?:reset\b.*--hard|clean\b|push\b.*(?:--force|--force-wit
 const ENV_ASSIGN = /^[A-Za-z_][A-Za-z0-9_]*=\S*$/;
 
 /** Komutu bölümlere ayırır (; && || | ve satır sonu). Tırnak içi ayrımı bilerek basit: belirsizlik daha yüksek risk sayılır. */
-function segments(cmd) { return String(cmd).split(/\r?\n|;|&&|\|\||\|/).map((s) => s.trim()).filter(Boolean); }
+// Bölümleme: ; && || | satır sonu ve TEK & (arka plan: `ls & rm x` iki komuttur; `2>&1`, `>&2`, `&>` bölünmez). Grup işaretleri ( { baştan atılır: `(rm -rf x` ve `{ rm x; }` gerçek komutu gizlemesin.
+function segments(cmd) {
+  return String(cmd).split(/\r?\n|;|&&|\|\||\||(?<![<>&])&(?![>&])/).map((s) => s.trim().replace(/^[({!\s]+/, '').replace(/[)}\s]+$/, '')).filter(Boolean);
+}
 
 function classifySegment(seg) {
   const reasons = [];

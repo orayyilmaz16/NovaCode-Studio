@@ -1,0 +1,7 @@
+{
+  "_not": "package-lock.json içinde kurulum betiği (hasInstallScript) taşıyan paketler, 31.12.2026. Yeni paket buraya NEDENİYLE eklenmeden test geçmez (tedarik zinciri: kurulum betiği = kurulumda kod çalışır). CI'da npm ci --ignore-scripts kullanılır.",
+  "cpu-features": "ssh2'nin isteğe bağlı yerel hızlandırması; derleme başarısız olursa kurulumu bozmaz",
+  "electron-winstaller": "electron-builder Windows kurulum paketi yardımcısı (yalnız geliştirme)",
+  "fsevents": "macOS dosya izleyici yerel eklentisi (isteğe bağlı, yalnız macOS)",
+  "ssh2": "uzak geliştirme (SSH/SFTP) kütüphanesi; isteğe bağlı yerel eklentileri derler"
+}

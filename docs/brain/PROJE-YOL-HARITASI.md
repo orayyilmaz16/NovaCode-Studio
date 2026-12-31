@@ -50,12 +50,12 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 ## C. Güvenlik ve KVKK
 - [x] **C1** (P1) S-04 kapanana kadar **imzasız dağıtımın riskini belgele**: kurulum sayfasında SHA-256/sağlama toplamı doğrulama adımı, `latest.yml` SHA-512 güveni, SLSA provenans nasıl doğrulanır (wiki TR+EN). *S · d* — **Bitti 31.12.2026:** wiki Kurulum/Installation: `gh attestation verify` ve latest.yml SHA-512 karşılaştırma adımları (TR+EN).
 - [x] **C2** (P1) AUDIT `SEC-HTTP` (`update-helper.cjs:50` şifresiz `http://`): yerel döngü adresi mi, gerçek dış istek mi doğrula; dış ise https'e çevir, değilse yoruma gerekçeyi ve izin listesini yaz. *S · o* — **Bitti 31.12.2026:** update-helper.cjs:50 gerçek ağ isteği değil, XAML ad alanı kimliği (schemas.microsoft.com); audit-scan SEC-HTTP bu ad alanını dışlar, güvenlik bulgusu 0.
-- [ ] **C3** (P1) **IPC kapısını genişlet:** `ipc-reviewed.json` dışında kalan işleyici var mı ölç; yeni kanal eklenince test zorlaması zaten var, mevcut 352 kanalın girdi doğrulaması (yol/boyut/tür) örneklem denetimi. *M · o*
-- [ ] **C4** (P1) **Çalışma klasörü güveni testi:** güvenilmeyen klasörde `git` yapılandırması (`core.fsmonitor`, `core.sshCommand`), hata ayıklayıcı ve LSP betiklerinin çalışmadığını gösteren uçtan uca senaryo testi (S-07, S-13 düzeltmelerinin gerilemesini yakalar). *M · o*
-- [ ] **C5** (P2) **Bağımlılık tedarik zinciri:** `npm audit signatures` kapıda; ek olarak lockfile'da yeni paketin sahibi/yaşı kuralı (çok yeni paket uyarısı) ve `postinstall` betiği taşıyan paket envanteri. *M · o*
-- [ ] **C6** (P2) **Gizli bilgi taraması yerelde:** push öncesi hızlı gitleaks benzeri yerel tarama (`.githooks/pre-push` var; kapsamı ölç) ve `docs:secrets` kapsamını CI ile karşılaştır. *S · o*
+- [x] **C3** (P1) **IPC kapısını genişlet:** `ipc-reviewed.json` dışında kalan işleyici var mı ölç; yeni kanal eklenince test zorlaması zaten var, mevcut 352 kanalın girdi doğrulaması (yol/boyut/tür) örneklem denetimi. *M · o* — **Bitti 31.12.2026:** ipc:girdi raporu: 343 işleyici, doğrulamasız 0; yol adlı 6 işleyici tek tek okundu (hepsi doğrulayıcıdan ya da onay penceresinden geçiyor), ipc-reviewed.json'a nedenleriyle yazıldı; rapor ve test artık yol adlı kategoriyi de zorluyor.
+- [x] **C4** (P1) **Çalışma klasörü güveni testi:** güvenilmeyen klasörde `git` yapılandırması (`core.fsmonitor`, `core.sshCommand`), hata ayıklayıcı ve LSP betiklerinin çalışmadığını gösteren uçtan uca senaryo testi (S-07, S-13 düzeltmelerinin gerilemesini yakalar). *M · o* — **Bitti 31.12.2026:** trust-coverage.test.cjs: 7 modül (hata ayıklayıcı, LSP, test çalıştırıcı, not defteri çekirdeği, MCP, ajan komutu, git) güven denetimi yapıyor ve güveni sınayan testi var.
+- [x] **C5** (P2) **Bağımlılık tedarik zinciri:** `npm audit signatures` kapıda; ek olarak lockfile'da yeni paketin sahibi/yaşı kuralı (çok yeni paket uyarısı) ve `postinstall` betiği taşıyan paket envanteri. *M · o* — **Bitti 31.12.2026:** install-scripts-baseline.json + install-scripts.test.cjs: kurulum betiği taşıyan 4 paket (cpu-features, electron-winstaller, fsevents, ssh2) nedenleriyle kayıtlı, yenisi testi kırar; CI npm ci --ignore-scripts. "Çok yeni paket" uyarısı ağ gerektirdiği için yapılmadı.
+- [x] **C6** (P2) **Gizli bilgi taraması yerelde:** push öncesi hızlı gitleaks benzeri yerel tarama (`.githooks/pre-push` var; kapsamı ölç) ve `docs:secrets` kapsamını CI ile karşılaştır. *S · o* — **Bitti 31.12.2026:** pre-push artık her zaman, yerelde ve ağsız, itilecek satırlarda anahtar/token/özel anahtar arar (doc-secrets kuralları, değer yazılmaz, test dosyaları ve gizli-izin atlanır); docs:secrets CI'da zaten bilgi amaçlı koşuyor, sert kapı yapılmadı.
 - [x] **C7** (P2) **Electron güvenlik denetim listesi** (resmî kontrol listesi) madde madde: fuses, CSP, `webSecurity`, izin istekleri (`setPermissionRequestHandler`), `will-navigate`, webview kullanımı; sonucu tabloya yaz, boşlukları madde yap. *M · d* — **Bitti 31.12.2026:** koddaki gerçek ayarlarla tablo: details/electron-guvenlik-denetimi.md; boşluklar C14 ve C15 olarak açıldı.
-- [ ] **C8** (P2) **Yapay zekâ veri akışı yeniden denetimi:** sağlayıcı yerel (Ollama) olduğundan veri çıkmıyor; MCP sunucularına giden araç girdisi ve `.http` istemcisi kullanıcı eylemiyle. KVKK tablosunda bu iki çıkış kapısının açık rıza metni ve "göndermeden önce göster" davranışı testle sabitlensin. *M · y*
+- [x] **C8** (P2) **Yapay zekâ veri akışı yeniden denetimi:** sağlayıcı yerel (Ollama) olduğundan veri çıkmıyor; MCP sunucularına giden araç girdisi ve `.http` istemcisi kullanıcı eylemiyle. KVKK tablosunda bu iki çıkış kapısının açık rıza metni ve "göndermeden önce göster" davranışı testle sabitlensin. *M · y* — **Bitti 31.12.2026:** agent-egress-consent.test.cjs: MCP salt okunur olmayan araç çağrıdan önce onay ister, kapatılan araç çağrılmaz, .http yalnız kullanıcı eylemiyle ve ağ korumasıyla gider; ilk gönderim rızası ve veri akışı özeti zaten data-flow-summary testinde.
 - [ ] **C9** (P2) **S-27 kalan boşluk:** dikte ikilisi ilk kullanımda güven. Kullanıcı kendi kurulumunu seçtiğinde imza/özet gösterimi ve "tanımlı sürüm" listesi. *M · o*
 - [ ] **C10** (P2) **S-18 yeniden değerlendirme:** OAuth `repo` kapsamı yerine GitHub App (ince ayarlı izinler) kullanıcı hesabı akışı; ürün kararı, kurucu ile. *L · y*
 - [ ] **C11** (P3) **Güvenlik duyuruları:** `SECURITY.md` yanıt sürelerini ölç (ilk yanıt/çözüm hedefi), özel güvenlik danışmanlığı (GHSA) şablonu ve CVE süreci notu. *S · d*
@@ -125,7 +125,7 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 - [ ] **H10** (P3) **Karşılama ve ilk açılış:** akıllı karşılama sayacı yerel; ilk açılış sihirbazı (dil, tema, klasör aç, yapay zekâ kurulumu), sıfır ağ. *M · d*
 
 ## I. Ürün: yapay zekâ ve ajan
-- [ ] **I1** (P1) **Ajan penceresi elle gezilmedi:** ayrı BrowserWindow arayüzü ve "model komutu bozarsa komut denetimleri atlanır" açığı (açık iş): bozuk/yarım komut çıktısında **güvenli varsayılan = reddet** testi, pencere için smoke. *M · o*
+- [x] **I1** (P1) **Ajan penceresi elle gezilmedi:** ayrı BrowserWindow arayüzü ve "model komutu bozarsa komut denetimleri atlanır" açığı (açık iş): bozuk/yarım komut çıktısında **güvenli varsayılan = reddet** testi, pencere için smoke. *M · o* — **Bitti 31.12.2026:** agent-guard sınıflandırıcısında gerçek açık bulundu ve kapatıldı: tek &, ( { ! grup işaretleri komutu gizliyordu (`ls & rm -rf x` "read" çıkıyordu); testler eklendi. Ajan penceresinin arayüz gezintisi I11'e taşındı.
 - [ ] **I2** (P1) **Kısmi uygulanan 7. iş yükü maddeleri tamamlansın:** G1 görev panosu, G2 geri alma, G4 arka plan kuyruğu, G9 ders çıkarma, G14 ağsız ajan kafesi, G18 yerel anlamsal dizin, G19 sembol grafiği bağlamı, G21 bağlam seçici, G22 proje hafızası, G25 yerel belge kütüphanesi; her biri için "kısmi"nin neresi eksik tablosu, sonra sırayla. [[details/is-yuku-7-tur|Kaynak]]. *L · o*
 - [ ] **I3** (P2) **Model yönetimi:** Ollama model seçimi var; model önerisi (donanıma göre), indirme ilerleme/iptal, disk kullanımı gösterimi, model silme. *M · o*
 - [ ] **I4** (P2) **Dikte ve ses:** yerel Whisper; mikrofon izni akışı, dil seçimi, gürültü, kesinti ve yeniden başlatma testleri. *M · o*
@@ -135,6 +135,7 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 - [ ] **I8** (P3) **Çok ajan orkestrasyonu:** worktree/konteyner kafesi var; ajanlar arası çakışma (aynı dosya) çözümü, birleştirme önerisi. *L · o*
 - [ ] **I9** (P3) **Ajan geçmişi:** varsayılan kapalı; açıkken 30 gün saklama, kullanıcı "tümünü sil" ve dışa aktarma. KVKK silme/erişim hakkı akışı testli. *S · y*
 - [ ] **I10** (P3) **Uzak model seçeneği:** yerel dışına çıkan her sağlayıcı ayrı karar (ürün çizgisi: yerel öncelikli; kayıtlı karar için DECISIONS taranmalı). Eklenecekse KVKK maddesi, açık rıza, anahtar saklama, maliyet; kurucu kararı olmadan yapılmaz. *L · y*
+- [ ] **I11** (P2) **Ajan penceresi arayüz gezintisi:** ayrı BrowserWindow (`agent-window.cjs`) gerçek Electron'da DOM ile gezilsin (açılış, görev başlatma, onay, kapanış); `e2e-live` içine ajan penceresi senaryosu. *M · o*
 
 ## J. Ürün: Git, GitHub ve kaynak denetimi
 - [ ] **J1** (P1) **GitHub girişi gerçek denemesi:** cihaz akışı, token yenileme/iptal, özel depo, çıkışta silme; "denendi" kaydı ve eksik senaryolar test. *M · o*
@@ -214,7 +215,7 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 ## Dalga sırası (öneri)
 1. **Dalga 1: Temizlik ve görünürlük (1–2 gün):** A1, A2, A4, A5, A6, R2, O1, C2, E3, E10.
 2. **Dalga 2: Kurucu kararları (paralel, kurucunun hızına bağlı):** B1, B2, B5, B7 (sonra B3, B6).
-3. **Dalga 3: Güvenlik ve güven:** C1, C3, C4, C5, C6, C7, C8, I1.
+3. **Dalga 3: Güvenlik ve güven:** C1, C3, C4, C5, C6, C7, C8, I1 (bitti; I11 ayrı).
 4. **Dalga 4: Gerçek dünya doğrulaması:** A3 deneme planı → D1, D2, D4, J1, K1, D7.
 5. **Dalga 5: Kalite zemini:** E1, E2, E4, E5, E6, E7, F1, F2.
 6. **Dalga 6: Teknik borç:** G1 (App.tsx), G4, G5, F3, F4, F5, G2, G3.
@@ -238,5 +239,6 @@ B1 imzalama yolu (SignPath ya da ücretli), B2 GitHub App, B3 macOS desteği dü
 | Tarih | Ne | Not |
 |---|---|---|
 | 31.12.2026 | Dalga 1 yapıldı: A1, A2, A4, A5, A6, C2, E3, E10, O1, R2 | PR bu belgeyle birlikte |
+| 31.12.2026 | Dalga 3, 2. dilim: C3, C4, C5, C6, C8, I1 | I11 yeni açık madde (pencere gezintisi) |
 | 31.12.2026 | Dalga 3, 1. dilim: C1, C7, C14 | CSP daraltma, Electron denetim tablosu, indirme doğrulama rehberi |
 | 31.12.2026 | Belge oluşturuldu | Repo, BACKLOG, AUDIT, ACIK-ISLER ve ci-cd kaydından türetildi; hiçbir madde henüz uygulanmadı |

@@ -96,13 +96,13 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 
 | Grup | Dosya | Satır | En büyük 3 |
 |---|---|---|---|
-| Ana süreç ve preload | 107 | 20958 | `git.cjs` 1023, `ai.cjs` 974, `fs-ipc.cjs` 747 |
+| Ana süreç ve preload | 107 | 20961 | `git.cjs` 1023, `ai.cjs` 974, `fs-ipc.cjs` 747 |
 | Arayüz kabuğu | 3 | 2395 | `App.tsx` 1199, `types.ts` 1146, `main.tsx` 50 |
 | Bileşenler | 192 | 30221 | `SettingsPage.tsx` 1196, `FileTree.tsx` 1153, `GitPanel.tsx` 1118 |
 | Servisler | 271 | 21292 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 370 |
 | i18n | 51 | 12906 | `uiTextAi.ts` 1181, `uiTextTheme.ts` 1150, `uiText.ts` 1075 |
-| Betikler | 97 | 15039 | `e2e-live.cjs` 2615, `vault.mjs` 1602, `health-monitor.mjs` 679 |
-| Testler | 383 | 31783 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
+| Betikler | 97 | 15079 | `e2e-live.cjs` 2615, `vault.mjs` 1602, `health-monitor.mjs` 679 |
+| Testler | 387 | 31884 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
 | Sunucu | 2 | 587 | `sync-server.mjs` 451, `analytics-server.mjs` 136 |
 
 ## IPC kanalları
