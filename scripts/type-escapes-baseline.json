@@ -1,0 +1,6 @@
+{
+  "_not": "src/ altındaki tip kaçışı sayıları, 31.12.2026. Sayı tabanı AŞARSA type-escapes.test.cjs kırılır; azalınca tabanı düşür (yalnız aşağı gider). tsc strict zaten açık.",
+  "any": 37,
+  "asUnknownAs": 23,
+  "tsIgnore": 0
+}

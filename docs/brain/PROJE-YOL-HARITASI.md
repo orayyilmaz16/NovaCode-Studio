@@ -77,21 +77,24 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 - [ ] **D10** (P3) **Taşınabilir (portable) sürüm** talebi var mı? Kullanıcı geri bildirimiyle doğrula, yoksa yapma. *S · d*
 
 ## E. Kalite, test ve kodlama standardı
-- [ ] **E1** (P1) **Tip güvenliği kapısı:** `tsc --noEmit` CI'da var; strict dışı kaçışları (`any`, `@ts-ignore`, `as unknown as`) say, yeni eklenenler için hijyen testi (taban + artış engeli). *M · o*
+- [x] **E1** (P1) **Tip güvenliği kapısı:** `tsc --noEmit` CI'da var; strict dışı kaçışları (`any`, `@ts-ignore`, `as unknown as`) say, yeni eklenenler için hijyen testi (taban + artış engeli). *M · o* — **Bitti 31.12.2026:** type-escapes.test.cjs + type-escapes-baseline.json: src/ altında any 37, as unknown as 23, @ts-ignore 0 tabanı; aşılırsa test kırılır, azalınca taban düşürülür.
 - [ ] **E2** (P1) **Lint ekle:** ESLint (flat config) yalnız hata sınıfı kurallarla (`no-unused-vars`, `react-hooks/*`, `no-floating-promises` benzeri); mevcut kodu bir kerede düzeltmeye zorlama, taban dosyasıyla yeni ihlali engelle. Yeni bağımlılık nedeni: tip bilgili kural. *M · o*
+  - *31.12.2026 durum: bekliyor, kurucu kararı.* tsc strict + noUnused* zaten açık; ESLint typescript-eslint ile onlarca yeni dev bağımlılık ve lockfile büyümesi getirir (CLAUDE.md kural 6). Seçenek: yalnız `eslint` + `eslint-plugin-react-hooks` (3-4 paket).
 - [x] **E3** (P2) **Biçim kuralı:** `.editorconfig` (satır sonu LF/CRLF karmaşası var, git uyarıları bunu gösteriyor) + `.gitattributes` ile tek satır sonu politikası. Prettier'ı zorunlu yapma (büyük fark), yalnız yeni dosyalarda isteğe bağlı. *S · o* — **Bitti 31.12.2026:** .gitattributes zaten LF politikasını taşıyordu; eksik .editorconfig eklendi (LF, UTF-8, md sonunda boşluk serbest, cmd/bat/ps1 CRLF).
 - [ ] **E4** (P2) **Kapsam raporu:** `c8` ile test kapsamı (ana süreç modülleri) üret, CI'da bilgi olarak göster; eşik koyma, yalnız en düşük 10 dosyayı listele. Uygulama içi `CoverageGaps` özelliğiyle karıştırma. *M · d*
-- [ ] **E5** (P2) **Kararsız test avı:** son haftalarda `vault`, `syncserver-docsize`, `shell-integration` yük altında düştü, tek başına geçti. Kök nedeni bul: zaman aşımı mı, port yarışı mı; `ci-trend` verisiyle sıralı liste, her biri için kalıcı düzeltme. *M · o*
-- [ ] **E6** (P2) **Test süresi bütçesi:** tam koşu ≈ 3–4 dk; en yavaş 5 test (vault, kasa-araclar, kasa-bekci, json-index, audit) için hızlandırma (git çağrılarını önbellekle, tekrarlı `health` hesaplarını paylaş). *M · o*
-- [ ] **E7** (P2) **Uçtan uca (e2e) kapsam:** `e2e-live` ve `smoke:ui` var; 8 dil × 3 pencere boyutu matrisi (C2 notunda ertelenmişti) için yalnız gece koşusu. *M · o*
+  - *31.12.2026 durum: bekliyor, kurucu kararı.* `c8` yeni dev bağımlılık (testler alt süreç olarak koşuyor, `NODE_V8_COVERAGE` ile toplanır). Bağımlılık eklemeden yapılabilir ama V8 kapsam JSON'unu kendimiz işlemek gerekir.
+- [x] **E5** (P2) **Kararsız test avı:** son haftalarda `vault`, `syncserver-docsize`, `shell-integration` yük altında düştü, tek başına geçti. Kök nedeni bul: zaman aşımı mı, port yarışı mı; `ci-trend` verisiyle sıralı liste, her biri için kalıcı düzeltme. *M · o* — **Bitti 31.12.2026:** CI'daki tek kararsız test (#881 syncserver-github) kapalı; yerel yük flake'inin kök nedeni vault testindeki 30 sn süre bütçesiydi (33 sn ölçüldü), 90 sn'ye çıkarıldı (#989). Başka kararsız test CI'da görülmedi.
+- [x] **E6** (P2) **Test süresi bütçesi:** tam koşu ≈ 3–4 dk; en yavaş 5 test (vault, kasa-araclar, kasa-bekci, json-index, audit) için hızlandırma (git çağrılarını önbellekle, tekrarlı `health` hesaplarını paylaş). *M · o* — **Bitti 31.12.2026:** kasa sağlık hesabı (health) ≈ 10 sn → ≈ 5,8 sn: git log yol süzgeçsiz tek geçişe ve HEAD başına süreç içi önbelleğe alındı (lastCommit, sonuç aynı); vault/kasa-araclar/audit/obsidian/kasa-bekci/vault-hook testleri geçiyor.
+- [x] **E7** (P2) **Uçtan uca (e2e) kapsam:** `e2e-live` ve `smoke:ui` var; 8 dil × 3 pencere boyutu matrisi (C2 notunda ertelenmişti) için yalnız gece koşusu. *M · o* — **Bitti 31.12.2026:** zaten var: qa-sweep.yml gece koşusu `npm run smoke:matrix` (8 dil × 3 boyut) çalıştırıyor; açık iş bayattı.
 - [ ] **E8** (P2) **Mutasyon/özellik tabanlı test:** `fuzz-parsers` var; yol doğrulama, git ref doğrulama, URL ayrıştırma için özellik tabanlı (property) testler. *M · d*
 - [ ] **E9** (P3) **Görsel gerileme:** önemli ekranlar (karşılama, ayarlar, git paneli) için ekran görüntüsü karşılaştırma (yerel, CI dışı); 8 dilde taşma ölçümü. *L · d*
 - [x] **E10** (P3) **Node/Electron sürüm matrisi:** `engines` alanı yok; desteklenen Node sürümü (geliştirme için) yazılsın ve CI'da denensin. *S · d* — **Bitti 31.12.2026:** package.json engines: node >=24 (CI ile aynı).
 - [ ] **E11** (P3) **Bağımlılık envanteri sadeleştirme:** kullanılmayan bağımlılık taraması (`depcheck` benzeri) ve çift sürümlü paketler. *S · d*
 
 ## F. Performans ve bellek
-- [ ] **F1** (P1) **Render gerilemesi uyarıları sessiz:** `perf:render` CI'da `continue-on-error`, aşım sessiz geçiyor. PR yorumu zaten var (C5); aşımı görünür kıl (iş özeti + etiket), 2 hafta veriyle sonra zorunlu yapıp yapmamaya karar ver. *S · o*
+- [x] **F1** (P1) **Render gerilemesi uyarıları sessiz:** `perf:render` CI'da `continue-on-error`, aşım sessiz geçiyor. PR yorumu zaten var (C5); aşımı görünür kıl (iş özeti + etiket), 2 hafta veriyle sonra zorunlu yapıp yapmamaya karar ver. *S · o* — **Bitti 31.12.2026:** zaten kapı: ci-cd.yml `cizim` işi `render-bench --check` ile kırar (continue-on-error yok) ve PR'a tek yorum yazar; açık iş bayattı.
 - [ ] **F2** (P1) **Açılış süresi kapısı:** sürüm başına `startup-olcum.json` toplanıyor; ≥ 20 sürümlük veri birikince p50/p95 tabanı ve %20 aşımda uyarı. Veri yetersizse "ölç" kalır. *M · o*
+  - *31.12.2026 durum: veri bekliyor.* `acilis-olcumu-*` artifact sayısı 2 (toplama 30.12.2026'da başladı); kapı için ≥ 20 sürüm gerekir.
 - [ ] **F3** (P2) **Ana süreçte senkron fs/süreç çağrıları (AUDIT PERF-SYNC-FS):** `ai-tools.cjs` 9, `ai.cjs` 6, `checkpoints.cjs` 6, `electron-main.cjs` 3 vb. IPC işleyicisinde olay döngüsünü bloklayanları sırala; büyük dosya/uzun süreç yollarını async yap, küçük ve sık olmayanları bırak (ölç, kazanç yoksa dokunma). *L · o*
 - [ ] **F4** (P2) **`localStorage` yazımı sık yolda:** `AgentWorktreePanel` ve `SearchPanel` debounce. *S · d*
 - [ ] **F5** (P2) **Döngüde dinamik RegExp:** `Markdown.tsx`, `conflictAi.ts`, `symbolSearch.ts`; önbellekli derleme. Gerçek etki küçükse yalnız yorumla kapat. *S · d*
@@ -239,6 +242,7 @@ B1 imzalama yolu (SignPath ya da ücretli), B2 GitHub App, B3 macOS desteği dü
 | Tarih | Ne | Not |
 |---|---|---|
 | 31.12.2026 | Dalga 1 yapıldı: A1, A2, A4, A5, A6, C2, E3, E10, O1, R2 | PR bu belgeyle birlikte |
+| 31.12.2026 | Dalga 5: E1, E5, E6, E7, F1 | E2, E4 kurucu kararı (bağımlılık), F2 veri bekliyor |
 | 31.12.2026 | Dalga 4, 1. dilim: A3 deneme planı, D2, D4 | D1, D7, J1, K1 kurucunun gerçek makine denemesini bekliyor |
 | 31.12.2026 | Dalga 3, 2. dilim: C3, C4, C5, C6, C8, I1 | I11 yeni açık madde (pencere gezintisi) |
 | 31.12.2026 | Dalga 3, 1. dilim: C1, C7, C14 | CSP daraltma, Electron denetim tablosu, indirme doğrulama rehberi |

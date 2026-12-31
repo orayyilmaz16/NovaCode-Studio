@@ -1492,14 +1492,40 @@ export function neighbourActions(actions, { common = 6, limit = 4 } = {}) {
   return res;
 }
 
-/** Yollar için en yeni commit zamanı (sn): tek `git log`; git yoksa boş Map. */
+/** Süreç içi önbellek: kök + HEAD başına tüm dosyaların son commit zamanı (health bunu birkaç kez ister; her git log ≈ 2 sn). */
+const HISTORY = new Map();
+function fileHistory(root) {
+  let head = "";
+  try { head = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return null; }
+  const key = root + "|" + head;
+  if (HISTORY.has(key)) return HISTORY.get(key);
+  // Yol süzgeci (`-- yollar`) git'te yüzlerce yol için her commit'te ağaç eşlemesi yapar (≈ 4 sn); süzgeçsiz tek geçiş daha hızlı ve sonuç aynı.
+  const out = execFileSync("git", ["-c", "core.quotepath=off", "log", "--format=#%ct", "--name-only"], { cwd: root, encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] });
+  const all = new Map();
+  let t = 0;
+  for (const line of out.split(/\r?\n/)) { if (line.startsWith("#")) t = Number(line.slice(1)); else if (line && !all.has(line)) all.set(line, t); }
+  HISTORY.set(key, all);
+  return all;
+}
+
+/** Yollar için en yeni commit zamanı (sn): tek `git log` (HEAD başına önbellekli); git yoksa boş Map. */
 export function lastCommit(root, spec) {
   const ts = new Map();
   if (!spec.length) return ts;
   try {
-    const out = execFileSync("git", ["-c", "core.quotepath=off", "log", "--format=#%ct", "--name-only", "--", ...spec], { cwd: root, encoding: "utf8", maxBuffer: 1 << 27, stdio: ["ignore", "pipe", "ignore"] });
-    let t = 0;
-    for (const line of out.split(/\r?\n/)) { if (line.startsWith("#")) t = Number(line.slice(1)); else if (line && !ts.has(line)) ts.set(line, t); }
+    const all = fileHistory(root);
+    if (!all) return ts;
+    const want = new Set(spec.map((w) => w.replace(/\\/g, "/").replace(/\/$/, "")));
+    for (const [file, t] of all) {
+      // dosyanın kendisi ya da üst klasörlerinden biri istenen yollar arasında mı
+      let p = file;
+      for (;;) {
+        if (want.has(p)) { ts.set(file, t); break; }
+        const k = p.lastIndexOf("/");
+        if (k < 0) break;
+        p = p.slice(0, k);
+      }
+    }
   } catch { /* git yok */ }
   return ts;
 }

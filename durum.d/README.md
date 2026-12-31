@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261231-143715-proje-dalga-5-40f3|31.12.2026 · proje-dalga-5]] → [[docs/brain/actions/audit|audit]]
 - [[20261231-135828-proje-dalga-4-10ca|31.12.2026 · proje-dalga-4]] → [[updates]]
 - [[20261231-103837-proje-dalga-3b-0174|31.12.2026 · proje-dalga-3b]] → [[security-kvkk]]
 - [[20261231-100646-proje-dalga-3a-c126|31.12.2026 · proje-dalga-3a]] → [[security-kvkk]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261230-182114-is-akisi-dilim-3-ab54|30.12.2026 · is-akisi-dilim-3]] → [[ci-cd]]
 - [[20261230-180544-is-akisi-dilim-2-6d5a|30.12.2026 · is-akisi-dilim-2]] → [[ci-cd]]
 - [[20261230-175620-is-akisi-dilim-1-d929|30.12.2026 · is-akisi-dilim-1]] → [[ci-cd]]
-- [[20261230-154607-performans-turu-30-12-4d2c|30.12.2026 · performans-turu-30-12]] → [[performance]]
 - [[20261229-133219-ci-hizlandirma-mac-bol-cee4|29.12.2026 · ci-hizlandirma-mac-bol]] → [[ci-cd]]
 - [[20261229-132604-ci-hizlandirma-dengeleme-5a9a|29.12.2026 · ci-hizlandirma-dengeleme]] → [[ci-cd]]
 - [[20261229-130325-ci-hizlandirma-3b-94ec|29.12.2026 · ci-hizlandirma-3b]] → [[ci-cd]]
@@ -48,7 +48,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261229-101213-editor-paketi-kucuk-c252|29.12.2026 · editor-paketi-kucuk]] → [[performance]]
 - [[20261229-095327-bellek-sizinti-denetimi-de48|29.12.2026 · bellek-sizinti-denetimi]] → [[performance]]
 - [[20261229-093958-kod-imzalama-arastirma-c2d5|29.12.2026 · kod-imzalama-arastirma]] → [[ci-cd]]
-- [[20261229-071720-render-gerileme-886b|29.12.2026 · render-gerileme]] → [[performance]]
 - [[20261229-060939-kurulum-suresi-ayrinti-0bff|29.12.2026 · kurulum-suresi-ayrinti]] → [[updates]]
 - [[20261228-192926-kurulum-suresi-olcum-fd48|28.12.2026 · kurulum-suresi-olcum]] → [[updates]]
 - [[20261228-174205-beta-betik-duzeltme-a80e|28.12.2026 · beta-betik-duzeltme]] → [[versioning]]

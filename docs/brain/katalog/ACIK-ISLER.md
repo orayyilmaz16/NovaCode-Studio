@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Devir notlarındaki açık işler: tarih, alan, metin, otomatik doğrulama var mı
-kaynak-ozeti: 7b571daca274
+kaynak-ozeti: 18db8dab3b16
 ---
 # Açık işler
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `7b571daca274`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `18db8dab3b16`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 39 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
 
@@ -33,7 +33,6 @@ kaynak-ozeti: 7b571daca274
 | 28.12.2026 | beta-betik-duzeltme | versioning | betik tam akışıyla henüz bir kez uçtan uca bitmedi. | yok |
 | 28.12.2026 | kurulum-suresi-olcum | updates | kullanıcı makinesinde yeni installMs (önceki 32,5 sn) ölçülecek. | yok |
 | 29.12.2026 | kurulum-suresi-ayrinti | updates | kullanıcı makinesinde installerMs ölçülecek. | yok |
-| 29.12.2026 | render-gerileme | performance | perf:render CI'da continue-on-error, aşım sessiz geçiyor; ileride bilgilendirme olarak PR yorumu ya da zorunlu yapılabilir. | yok |
 | 29.12.2026 | kod-imzalama-arastirma | ci-cd | kurucu kararı: SignPath Foundation başvurusu (MFA'lı hesap) ya da ücretli sertifika; onaydan sonra ci-cd.yml imza adımı ve blockmap sırası. | yok |
 | 29.12.2026 | bellek-sizinti-denetimi | performance | bellek senaryosuna dosya açma/terminal/AI paneli döngüsü eklenebilir. | yok |
 | 29.12.2026 | editor-paketi-kucuk | performance | Monaco yükseltmesinde language/ geri gelirse aynı sunucu-isteği denemesiyle doğrula. | yok |
@@ -50,3 +49,4 @@ kaynak-ozeti: 7b571daca274
 | 31.12.2026 | proje-dalga-3a | security-kvkk | ana pencerede eklenti simgeleri ve GitHub avatarı gerçek uygulamada gözle denenmedi; smoke:ui koşulmadı. | yok |
 | 31.12.2026 | proje-dalga-3b | security-kvkk | ajan penceresi arayüz gezintisi (I11) yapılmadı. | yok |
 | 31.12.2026 | proje-dalga-4 | updates | D1, D7, J1, K1 kurucunun gerçek makine denemesini bekliyor (docs/brain/details/gercek-makine-deneme-plani.md); D7 geri alma tatbikatı beta ç… | yok |
+| 31.12.2026 | proje-dalga-5 | audit | E2 (ESLint) ve E4 (kapsam) yeni dev bağımlılık kararı bekliyor; F2 açılış kapısı için ≥ 20 sürümlük veri birikmeli. | yok |
