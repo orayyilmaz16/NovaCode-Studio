@@ -7,14 +7,14 @@ Son tarama: 31.12.2026 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 | Alan | Bulgu |
 |---|---|
 | Güvenlik | kritik 0 · yüksek 0 · orta 0 · düşük 0 |
-| Performans | kritik 0 · yüksek 0 · orta 1 · düşük 155 |
+| Performans | kritik 0 · yüksek 0 · orta 0 · düşük 155 |
 | Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 36 |
 
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
 - Yeni/artan: yok
-- Giderilen: yok
+- Giderilen: `PERF-BIGFILE src/App.tsx`
 
 ## Güvenlik
 | Önem | Kural | Konum | Sorun |
@@ -24,7 +24,6 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Performans
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| orta | PERF-BIGFILE | `src/App.tsx:1` | 1200 satır: bölünmeli / memo ile ayrıştırılmalı |
 | düşük | PERF-DYN-RE | `src/components/Markdown.tsx:31` | Döngüde dinamik RegExp üretimi olabilir |
 | düşük | PERF-DYN-RE | `src/services/conflictAi.ts:26` | Döngüde dinamik RegExp üretimi olabilir |
 | düşük | PERF-DYN-RE | `src/services/symbolSearch.ts:11` | Döngüde dinamik RegExp üretimi olabilir |
@@ -128,11 +127,11 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): yok · gerekçeli ayrık: 6
 - Kasa ölçümü: 47 aksiyon, 141 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 388 test dosyası
 - Doğrulama tarihi (>180 gün, `verified` ya da eski işaretle; "içerik hâlâ doğru mu?"): yok
-- Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.7 KB, tipik işe başlangıç ≈ 6394 jeton; en büyükler: ai-assistant 16.8 KB (+ayrıntı 139 KB), ui-design 16.1 KB (+ayrıntı 42 KB), audit 15.7 KB (+ayrıntı 0 KB)
+- Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.7 KB, tipik işe başlangıç ≈ 6389 jeton; en büyükler: ai-assistant 16.8 KB (+ayrıntı 139 KB), ui-design 16.3 KB (+ayrıntı 42 KB), audit 15.7 KB (+ayrıntı 0 KB)
 - Tutarsız sayı (canlı belgelerde "N aksiyon/tuval/iş akışı" ≠ gerçek): yok
 - Yazım denetimi (el yazısı notlar): ISO tarih 0, e-posta 0, anahtar kalıbı 0
 - Ön yazı şeması: 215 not, 190 notta `status`, 0 hata
-- Grafik bütçesi: 478/600 not; en çok bağlı 10 notun kenar payı %35 (uyarı eşiği %45); en büyük merkezler: MAP.md (464), SURUM-HARITASI.md (190), VERSIONS.md (152), actions/security-kvkk.md (102)
+- Grafik bütçesi: 479/600 not; en çok bağlı 10 notun kenar payı %35 (uyarı eşiği %45); en büyük merkezler: MAP.md (465), SURUM-HARITASI.md (190), VERSIONS.md (152), actions/security-kvkk.md (102)
 - Bağlantı üçgeni (aksiyon → ayrıntı → test → karar; bilgi): kararda anılmayan 5/47 (collab-invite, http-client, preview, sync-deploy, wiki), ayrıntısı olmayan 24/47, testsiz 0/47
 - Dizin hijyeni (hiçbir notun bağlamadığı tuval/Base/ek: yok; yalnız .gitkeep taşıyan klasör: `docs/brain/ekler`)
 - Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/388
@@ -140,5 +139,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/App.tsx` 1200, `src/components/SettingsPage.tsx` 1197, `src/i18n/uiTextAi.ts` 1182, `src/components/FileTree.tsx` 1154, `src/i18n/uiTextTheme.ts` 1151, `src/types.ts` 1147
-- Üretim paketi (dist varsa): toplam JS 11499 KB; en büyük: xterm-BXnN4agy.js 322 KB, index-TchKG1k4.js 313 KB, babel-CzenBvJ4.js 312 KB, babel-BChUdTLU.js 311 KB
+- En büyük kaynak dosyalar: `src/components/SettingsPage.tsx` 1197, `src/i18n/uiTextAi.ts` 1182, `src/App.tsx` 1180, `src/components/FileTree.tsx` 1154, `src/i18n/uiTextTheme.ts` 1151, `src/types.ts` 1147
+- Üretim paketi (dist varsa): toplam JS 11534 KB; en büyük: xterm-BXnN4agy.js 322 KB, index-CT4q3L5s.js 315 KB, babel-CzenBvJ4.js 312 KB, babel-BChUdTLU.js 311 KB

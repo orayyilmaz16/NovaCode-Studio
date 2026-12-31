@@ -94,8 +94,8 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 - [ ] **F2** (P1) **Açılış süresi kapısı:** sürüm başına `startup-olcum.json` toplanıyor; ≥ 20 sürümlük veri birikince p50/p95 tabanı ve %20 aşımda uyarı. Veri yetersizse "ölç" kalır. *M · o*
   - *31.12.2026 durum: veri bekliyor.* `acilis-olcumu-*` artifact sayısı 2 (toplama 30.12.2026'da başladı); kapı için ≥ 20 sürüm gerekir.
 - [ ] **F3** (P2) **Ana süreçte senkron fs/süreç çağrıları (AUDIT PERF-SYNC-FS):** `ai-tools.cjs` 9, `ai.cjs` 6, `checkpoints.cjs` 6, `electron-main.cjs` 3 vb. IPC işleyicisinde olay döngüsünü bloklayanları sırala; büyük dosya/uzun süreç yollarını async yap, küçük ve sık olmayanları bırak (ölç, kazanç yoksa dokunma). *L · o*
-- [ ] **F4** (P2) **`localStorage` yazımı sık yolda:** `AgentWorktreePanel` ve `SearchPanel` debounce. *S · d*
-- [ ] **F5** (P2) **Döngüde dinamik RegExp:** `Markdown.tsx`, `conflictAi.ts`, `symbolSearch.ts`; önbellekli derleme. Gerçek etki küçükse yalnız yorumla kapat. *S · d*
+- [x] **F4** (P2) **`localStorage` yazımı sık yolda:** `AgentWorktreePanel` ve `SearchPanel` debounce. *S · d* — **Bitti 31.12.2026:** iki yer de kullanıcı eylemiyle (düğme/mod seçimi) yazıyor, sık tetiklenen yol değil; AUDIT PERF-LS-WRITE yanlış pozitif, debounce gerekmedi.
+- [x] **F5** (P2) **Döngüde dinamik RegExp:** `Markdown.tsx`, `conflictAi.ts`, `symbolSearch.ts`; önbellekli derleme. Gerçek etki küçükse yalnız yorumla kapat. *S · d* — **Bitti 31.12.2026:** Markdown.tsx ve conflictAi.ts düzenli ifadeleri girdiye/bayrağa bağlı (g bayraklı paylaşılan regex özyinelemede bozulur) ya da küçük; yalnız symbolSearch.ts sabit ifadesi modül düzeyine alındı.
 - [ ] **F6** (P2) **Bellek sızıntı senaryosu genişlet:** terminal ve AI paneli döngüsü eklendi (40 döngüde +562 KB); dosya açma/kapama, git paneli, uzak (SSH) oturum, önizleme için ek döngü. *M · d*
 - [ ] **F7** (P2) **Büyük klasör ve büyük dosya:** gezgin sanallaştırması var; 100 bin dosyalık depoda arama, git durumu ve dosya izleyici maliyeti için ölçüm ve tavan. *M · o*
 - [ ] **F8** (P3) **Monaco paketini küçült:** dil paketleri (`language/`) geri gelirse sunucu-isteği denemesiyle doğrula; kullanılmayan dil/özellik ayıklama. *M · o*
@@ -104,6 +104,7 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 
 ## G. Teknik borç ve mimari
 - [ ] **G1** (P1) **`App.tsx` (1199 satır) bölme:** kabuk durumunu (sekmeler, oturum, paneller) özel kancalara (`useTabs`, `useSession`, `useWorkspace`) ayır; davranış değişmez, her adım ayrı PR, her adımda `perf:render` karşılaştır. AUDIT PERF-BIGFILE tek orta bulgusu bu. *L · o*
+  - *31.12.2026 ilerleme (1. dilim):* 23 ayar okuması `useAppSettings` kancasına taşındı: App.tsx 1199 → 1179 satır (AUDIT 1200 eşiğinin altı), çizim bütçesi içinde, davranış aynı. Sıradaki dilimler: oturum/sekme durumu, yerleşim, menü/komut kayıtları.
 - [ ] **G2** (P2) **Diğer büyük bileşenler:** `SettingsPage` 1196, `FileTree` 1153, `GitPanel` 1118, `AIAssistant` 1111, `EditorArea` 1062: bölüm bölüm alt bileşene; kural olarak yeni dosya 800 satırı geçerse hijyen testi uyarsın (taban). *L · o*
 - [ ] **G3** (P2) **Ana süreç modülleri:** `electron-main.cjs` kökte ve büyük; IPC kaydını konu klasörlerine taşımanın bir sonraki adımı (kayıt tablosu), `electron-layout` testi korusun. *L · o*
 - [ ] **G4** (P2) **Durum yönetimi:** çok sayıda `useState` ve `localStorage` anahtarı (`nova.*`) dağınık; tek yerde anahtar kaydı (ad, tür, varsayılan, KVKK notu) ve okuma/yazma yardımcısı; `AYARLAR` kataloğuna bağla. *M · o*
@@ -240,6 +241,7 @@ B1 imzalama yolu (SignPath ya da ücretli), B2 GitHub App, B3 macOS desteği dü
 | Tarih | Ne | Not |
 |---|---|---|
 | 31.12.2026 | Dalga 1 yapıldı: A1, A2, A4, A5, A6, C2, E3, E10, O1, R2 | PR bu belgeyle birlikte |
+| 31.12.2026 | Dalga 6, 1. dilim: G1 (useAppSettings), F4, F5 | G1 sürüyor (L) |
 | 31.12.2026 | E2 (Biome) ve E4 (kendi kapsam betiği) | Kurucu onayıyla; c8 ve ESLint gerekçeyle elendi, DECISIONS kaydı var |
 | 31.12.2026 | Dalga 5: E1, E5, E6, E7, F1 | E2, E4 kurucu kararı (bağımlılık), F2 veri bekliyor |
 | 31.12.2026 | Dalga 4, 1. dilim: A3 deneme planı, D2, D4 | D1, D7, J1, K1 kurucunun gerçek makine denemesini bekliyor |

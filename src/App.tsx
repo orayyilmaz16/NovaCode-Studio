@@ -3,6 +3,7 @@ import { buildGitDecor } from './services/gitScope';
 import { useTrust } from './services/trustService';
 import { useExtSandbox } from './services/useExtSandbox';
 import { useSettingValue, useSettingsActions, useSettingsEffect, useSettingsGetter } from './services/SettingsContext';
+import { useAppSettings } from './services/useAppSettings';
 import { useCollabToken } from './services/useCollabToken';
 import { getCollabRoomId } from './services/collabRoom';
 import { loadSettings } from './services/settings';
@@ -198,35 +199,14 @@ export function App() {
   const [localUrl, setLocalUrl] = useState<string | null>(null); // terminalde yakalanan yerel sunucu adresi (önizleme için)
   const autoPreviewed = useRef<Set<string>>(new Set());
   const { token: collabToken } = useCollabToken();
-  // Çizimde kullanılan ayarlar (her biri ayrı abonelik; bu ayarlardan biri değişince yalnız App yeniden çizilir)
-  const collabEnabled = useSettingValue('collabEnabled') === true;
-  const extSandboxOn = useSettingValue('extSandbox') === true; // yerel eklenti çalışma ortamı (varsayılan KAPALI)
-  const collabUrl = String(useSettingValue('collabUrl'));
-  const sidebarRight = useSettingValue('sidebarPosition') === 'right';
-  const tabSize = Number(useSettingValue('tabSize')) || 2;
-  const activityBarSetting = useSettingValue('activityBarVisible') !== false;
-  const statusBarSetting = useSettingValue('statusBarVisible') !== false;
-  const menuBarSetting = useSettingValue('menuBarVisible') !== false;
-  const centeredLayout = useSettingValue('centeredLayout') === true;
-  const quickInputCenter = useSettingValue('quickInputPosition') === 'center';
-  const layoutDensity = useSettingValue('layoutDensity') === 'compact' ? 'compact' : 'default';
+  // Çizimde kullanılan ayarlar (her biri ayrı abonelik; bu ayarlardan biri değişince yalnız App yeniden çizilir): src/services/useAppSettings.ts
+  const { collabEnabled, extSandboxOn, collabUrl, sidebarRight, tabSize, activityBarSetting, statusBarSetting, menuBarSetting, centeredLayout, quickInputCenter, layoutDensity, aiButtonVisible, treeDensity, treeIndentGuides, showOpenEditors, welcomeOnStartup, terminalShowBranch, localHistoryOn, showGitDecorations, editorThemeSetting, extThemeSetting, analyticsEnabled, updateAutoDownload } = useAppSettings();
   const activityBarVisible = activityBarSetting && !zen;
   const statusBarVisible = statusBarSetting && !zen;
   const menuBarVisible = menuBarSetting && !zen;
-  const aiButtonVisible = useSettingValue('aiButtonVisible') !== false;  const [layoutOpen, setLayoutOpen] = useState(false);
+  const [layoutOpen, setLayoutOpen] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(() => !!document.fullscreenElement);
   const zenSnap = useRef<ZenSnap | null>(null);
-  const treeDensity = useSettingValue('treeDensity');
-  const treeIndentGuides = useSettingValue('treeIndentGuides') !== false;
-  const showOpenEditors = useSettingValue('showOpenEditors') !== false;
-  const welcomeOnStartup = useSettingValue('welcomeOnStartup') === true;
-  const terminalShowBranch = useSettingValue('terminalShowBranch') !== false;
-  const localHistoryOn = useSettingValue('localHistory') !== false;
-  const showGitDecorations = useSettingValue('showGitDecorations') !== false;
-  const editorThemeSetting = useSettingValue('editorTheme');
-  const extThemeSetting = useSettingValue('extTheme');
-  const analyticsEnabled = useSettingValue('analyticsEnabled') === true;
-  const updateAutoDownload = useSettingValue('updateAutoDownload') === true;
 
   // Son açılan klasörler (yalnız yerelde, ana süreçte tutulur): tek paylaşılan çağrı (P-21)
   const [recentFolders, setRecentFolders] = useState<{ path: string; name: string }[]>([]);

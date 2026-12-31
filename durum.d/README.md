@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261231-151225-proje-dalga-6a-f437|31.12.2026 · proje-dalga-6a]] → [[ui-design]]
 - [[20261231-145525-proje-e2-e4-80df|31.12.2026 · proje-e2-e4]] → [[docs/brain/actions/audit|audit]]
 - [[20261231-143715-proje-dalga-5-40f3|31.12.2026 · proje-dalga-5]] → [[docs/brain/actions/audit|audit]]
 - [[20261231-135828-proje-dalga-4-10ca|31.12.2026 · proje-dalga-4]] → [[updates]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261227-164422-ssh-sftp-mesaj-efc5|27.12.2026 · ssh-sftp-mesaj]] → [[remote-ssh]]
 - [[20261227-162839-ssh-ajan-hata-9a7c|27.12.2026 · ssh-ajan-hata]] → [[remote-ssh]]
 - [[20261227-161702-ssh-gercek-deneme-5015|27.12.2026 · ssh-gercek-deneme]] → [[remote-ssh]]
-- [[20261227-082701-is-yuku-7-dilim-89-f82b|27.12.2026 · is-yuku-7-dilim-89]] → [[qa-automation]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
