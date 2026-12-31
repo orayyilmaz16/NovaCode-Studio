@@ -3,7 +3,7 @@
 > Bu dosya `scripts/brain.mjs` tarafından koddan üretilir; **elle düzenleme**. Yenilemek için `npm run brain`. Bkz. [[BRAIN]].
 
 ## Sürümler
-- Uygulama: **1.44.22**
+- Uygulama: **1.44.23**
 - Electron ^45.8.3 · React ^19.3.1 · Vite ^8.4.5 · TypeScript ~7.1.2 · Tailwind ^4.3.5
 - Monaco: `@monaco-editor/react` ^4.7.0, `monaco-editor` ^0.58.0
 - GitHub OAuth Client ID tanımlı: evet
@@ -102,7 +102,7 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | Servisler | 271 | 21292 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 370 |
 | i18n | 51 | 12906 | `uiTextAi.ts` 1181, `uiTextTheme.ts` 1150, `uiText.ts` 1075 |
 | Betikler | 97 | 15039 | `e2e-live.cjs` 2615, `vault.mjs` 1602, `health-monitor.mjs` 679 |
-| Testler | 383 | 31782 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
+| Testler | 383 | 31783 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
 | Sunucu | 2 | 587 | `sync-server.mjs` 451, `analytics-server.mjs` 136 |
 
 ## IPC kanalları

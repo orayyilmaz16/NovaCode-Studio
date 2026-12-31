@@ -1,7 +1,7 @@
 {
   "name": "novacode-studio",
   "productName": "NovaCode Studio",
-  "version": "1.44.22",
+  "version": "1.44.23",
   "novaGithubClientId": "Ov23libmIBCtfaaE8qON",
   "description": "Profesyonel Masaüstü ve Web Destekli Kod Editörü",
   "license": "MIT",
@@ -10,7 +10,9 @@
     "email": "orayyilmaz16@gmail.com"
   },
   "main": "electron-main.cjs",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "vite",
     "obsidian:check": "node scripts/obsidian-check.mjs",
