@@ -14,7 +14,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 
 ## Önceki taramaya göre
 - Yeni/artan: yok
-- Giderilen: `PERF-LS-WRITE src/components/AgentWorktreePanel.tsx`
+- Giderilen: yok
 
 ## Güvenlik
 | Önem | Kural | Konum | Sorun |
@@ -131,7 +131,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Tutarsız sayı (canlı belgelerde "N aksiyon/tuval/iş akışı" ≠ gerçek): yok
 - Yazım denetimi (el yazısı notlar): ISO tarih 0, e-posta 0, anahtar kalıbı 0
 - Ön yazı şeması: 215 not, 190 notta `status`, 0 hata
-- Grafik bütçesi: 486/600 not; en çok bağlı 10 notun kenar payı %35 (uyarı eşiği %45); en büyük merkezler: MAP.md (465), SURUM-HARITASI.md (197), VERSIONS.md (159), actions/security-kvkk.md (105)
+- Grafik bütçesi: 486/600 not; en çok bağlı 10 notun kenar payı %35 (uyarı eşiği %45); en büyük merkezler: MAP.md (465), SURUM-HARITASI.md (198), VERSIONS.md (160), actions/security-kvkk.md (105)
 - Bağlantı üçgeni (aksiyon → ayrıntı → test → karar; bilgi): kararda anılmayan 5/47 (collab-invite, http-client, preview, sync-deploy, wiki), ayrıntısı olmayan 24/47, testsiz 0/47
 - Dizin hijyeni (hiçbir notun bağlamadığı tuval/Base/ek: yok; yalnız .gitkeep taşıyan klasör: `docs/brain/ekler`)
 - Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/391
