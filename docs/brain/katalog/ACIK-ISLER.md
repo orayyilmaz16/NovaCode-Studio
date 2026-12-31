@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Devir notlarındaki açık işler: tarih, alan, metin, otomatik doğrulama var mı
-kaynak-ozeti: 6432800e51a8
+kaynak-ozeti: ead7d5172cf7
 ---
 # Açık işler
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `6432800e51a8`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `ead7d5172cf7`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-46 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
+47 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
 
 | Tarih | Not | Alan | Açık iş | Doğrulama |
 |---|---|---|---|---|
@@ -57,3 +57,4 @@ kaynak-ozeti: 6432800e51a8
 | 31.12.2026 | kasa-dalga-8 | obsidian | E4, E5, E7 ertelendi, E8 kurucu onayı bekliyor; sıradaki Dalga 9 (wiki). | yok |
 | 31.12.2026 | kasa-dalga-9-10 | obsidian | W1, W2, S1–S5 ertelendi; tüm dalgalar tamam, kalanlar KASA-YOL-HARITASI'nda. | yok |
 | 31.12.2026 | kasa-dalga-11 | obsidian | T1, T6, P6, P9, W1, W2, S3–S5, G8, C4, C6, C8, C9, E4, E5, E7 yapılmadı; D7 hukuki onay bekliyor. | yok |
+| 31.12.2026 | proje-yol-haritasi | obsidian | maddeler sırayla uygulanacak; kurucu kararı gerektirenler B bölümünde. | yok |

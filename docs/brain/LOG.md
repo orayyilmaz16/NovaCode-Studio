@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 31.12.2026 12:21 · auto/is-yuku-7-dilim-207
+<!-- sig:c2NyaXB0cy90ZXN0cy9wcm9qZS15b2wtaGFyaXRh -->
+- Alan: [[actions/testing|testing]]
+- Kod (1): `scripts/tests/proje-yol-haritasi.test.cjs`
+- Belge (6): `docs/brain/DECISIONS.md`, `docs/brain/NEREDE.md`, `docs/brain/actions/obsidian.md`, `durum.d/20261230-094356-ek-iyilestirme-kararlar-97ba.md`, `docs/brain/PROJE-YOL-HARITASI.md`, `durum.d/20261231-092043-proje-yol-haritasi-9535.md`
+- Durum: ✓ belgelendi
+
 ## 29.12.2026 08:54 · main
 <!-- sig:fCxBR0VOVC5tZCxkb2NzL2JyYWluL2FjdGlvbnMv -->
 - Alan: —
@@ -275,10 +282,3 @@
 - Kod (4): `.github/workflows/security.yml`, `scripts/audit-scan.mjs`, `scripts/perf-baseline.json`, `scripts/tests/session-restore.test.cjs`
 - Belge (21): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/ci-cd.md`, `docs/brain/actions/git-github.md` … (+13)
 - Durum: ✓ belgelendi
-
-## 15.12.2026 16:36 · auto/20261215-133333
-<!-- sig:fCxBR0VOVC5tZCxkb2NzL2JyYWluL01BUC5tZCxk -->
-- Alan: —
-- Kod (0): —
-- Belge (6): `AGENT.md`, `docs/brain/MAP.md`, `docs/brain/actions/performance.md`, `durum.d/20261210-000008-eski-08-aaaa.md`, `durum.d/README.md`, `durum.d/20261215-133601-performans-denemesi-3ade.md`
-- Durum: ✓ yalnız belge değişti

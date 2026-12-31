@@ -1,0 +1,26 @@
+// docs/brain/PROJE-YOL-HARITASI.md biçimi: kimlikler tekil, harf gruplarında kesintisiz, her madde efor/risk taşır, dalga sırası gerçek maddelere işaret eder.
+const fs = require('fs');
+const path = require('path');
+const root = path.join(__dirname, '..', '..');
+let fails = 0;
+const ok = (c, m) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m); };
+const t = fs.readFileSync(path.join(root, 'docs', 'brain', 'PROJE-YOL-HARITASI.md'), 'utf8').replace(/\r\n/g, '\n');
+const items = [...t.matchAll(/^- \[( |x)\] \*\*([A-Z]\d+)\*\* (.+)$/gm)];
+const ids = items.map((m) => m[2]);
+ok(items.length >= 100, `${items.length} madde var (≥ 100)`);
+ok(new Set(ids).size === ids.length, 'madde kimlikleri tekil ' + ids.filter((x, i) => ids.indexOf(x) !== i).join(', '));
+const noMeta = items.filter((m) => !/\*[SML] · [doy]\*( — \*\*Bitti \d\d\.\d\d\.\d{4}:\*\* .+)?\s*$/.test(m[3])).map((m) => m[2]);
+ok(noMeta.length === 0, 'her maddenin sonunda efor ve risk etiketi var ' + noMeta.join(', '));
+const doneNoNote = items.filter((m) => m[1] === 'x' && !/— \*\*Bitti /.test(m[3])).map((m) => m[2]);
+ok(doneNoNote.length === 0, 'işaretli her maddede "Bitti" tarihi var ' + doneNoNote.join(', '));
+const byLetter = {};
+for (const m of items) (byLetter[m[2][0]] ||= []).push(Number(m[2].slice(1)));
+ok(Object.values(byLetter).every((a) => a.every((n, i) => n === i + 1)), 'her harf grubunda numaralar 1\'den kesintisiz artar');
+const waveBlock = (t.split('## Dalga sırası (öneri)')[1] || '').split('\n## ')[0];
+const waveRefs = [...waveBlock.matchAll(/\b([A-R]\d+)\b/g)].map((m) => m[1]);
+ok(waveRefs.length > 50 && waveRefs.every((r) => ids.includes(r)), 'dalga sırasındaki her gönderme gerçek madde ' + waveRefs.filter((r) => !ids.includes(r)).join(', '));
+ok(/^## Günlük\n\| Tarih \| Ne \| Not \|/m.test(t), 'günlük tablosu var');
+ok(/## Kurucu kararı gerektirenler/.test(t) && /## Bilerek yapılmayacaklar/.test(t), 'kurucu kararı ve yapılmayacaklar bölümleri var');
+ok(!/\[\[(bağlantı|links)\]\]/.test(t), 'yer tutucu bağlantı yok');
+ok(Buffer.byteLength(t) < 48 * 1024, `boyut bütçesi: ${(Buffer.byteLength(t) / 1024).toFixed(1)} KB < 48 KB`);
+process.exit(fails ? 1 : 0);

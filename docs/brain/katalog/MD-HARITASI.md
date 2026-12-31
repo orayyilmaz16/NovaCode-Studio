@@ -228,6 +228,7 @@ purpose: Her md dosyası için ad, yol ve amaç
 | `Gelen-kutusu` | `docs/brain/notlar/Gelen-kutusu.md` | Gelen kutusu |
 | `ONBOARDING` | `docs/brain/ONBOARDING.md` | Yeni katkıcı rehberi |
 | `PANO` | `docs/brain/PANO.md` | Kasa panosu |
+| `PROJE-YOL-HARITASI` | `docs/brain/PROJE-YOL-HARITASI.md` | NovaCode Studio proje ve depo için genel iş akışı listesi: güvenlik, sürüm, kalite, performans, ürün, topluluk ve kurucu işleri; kimlikli, öncelikli, sırayla uygulanır |
 | `PROJECT` | `docs/brain/PROJECT.md` | Proje: NovaCode Studio |
 | `CHARTERS` | `docs/brain/qa/CHARTERS.md` | Keşif test oturumları (charter) |
 | `QA` | `docs/brain/qa/QA.md` | QA altyapısı |
