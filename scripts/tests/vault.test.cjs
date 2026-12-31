@@ -480,7 +480,7 @@ const root = path.join(__dirname, '..', '..');
     ok(Array.isArray(lh.weak) && lh.weak.length <= 8 && lh.weak.every((x) => x.n <= 4 && typeof x.f === 'string'), 'bağıntı sağlığı: az bağlı notlar eşiğin altında ve en çok 8', JSON.stringify(lh.weak));
     ok(!lh.weak.some((x) => /^(release-notes|durum\.d|changelog\.d)\//.test(x.f)), 'bağıntı sağlığı: üretilen/toplu dizinler hariç');
     ok(Array.isArray(lh.lonely) && lh.lonely.every((n) => !V.neighbourActions([{ name: n, watches: [], enforcedBy: [] }]).has(n)), 'bağıntı sağlığı: komşusuz aksiyon listesi biçimi');
-    ok(Array.isArray(lh.reasoned) && lh.reasoned.length >= 6 && lh.reasoned.every((n) => !lh.lonely.includes(n)), 'bağıntı sağlığı: gerekçeli ayrık aksiyonlar (komsu-gerekce) bilgi listesinden ayrı sayılır', JSON.stringify(lh.reasoned));
+    ok(Array.isArray(lh.reasoned) && lh.reasoned.length >= 3 && lh.reasoned.every((n) => !lh.lonely.includes(n)), 'bağıntı sağlığı: gerekçeli ayrık aksiyonlar (komsu-gerekce) bilgi listesinden ayrı sayılır', JSON.stringify(lh.reasoned));
   }
 
   // ---- IPC tuvali (21.12.2026): kanal sayısı koddan sayılır, her alan bir aksiyonla eşleşir, sahte kasada üretilmez

@@ -98,7 +98,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 ## HD. Hata ayıklama ve test
 - [ ] **HD1** (P2) **Koşullu ve günlük (logpoint) kesme noktaları:** koşul, vuruş sayısı, günlük mesajı. *M · o* · KVKK: yok
 - [ ] **HD2** (P2) **İzleme (watch) ve değişken görünümü iyileştirmesi:** büyük nesne sayfalama, ifade geçmişi. *M · d* · KVKK: yok
-- [ ] **HD3** (P1) **Test sonucu bağlantıları:** başarısız testten tek tıkla koda git, tekrar çalıştır, yalnız başarısızları çalıştır. *S · d* · KVKK: yok
+- [x] **HD3** (P1) **Test sonucu bağlantıları:** başarısız testten tek tıkla koda git, tekrar çalıştır, yalnız başarısızları çalıştır. *S · d* — **Bitti 01.01.2027:** yalnız başarısızları çalıştır düğmesi (komutu ana süreç kurar, adlar temizlenir); koda git zaten vardı · KVKK: yok
 - [ ] **HD4** (P2) **Test gezgini:** test ağacı, dosya/dizin bazlı koşu, süre ve geçmiş eğilimi (yerel). *L · o* · KVKK: yok
 - [ ] **HD5** (P3) **Kapsam görünümü (editörde):** satır kapsam boyaması (V8/lcov dosyasından, yerel). *M · d* · KVKK: yok
 - [ ] **HD6** (P3) **Python/Go/Java için hata ayıklama bağdaştırıcıları:** dil bazlı DAP (Node dışı); önce tek dil seç. *L · y* · KVKK: yok

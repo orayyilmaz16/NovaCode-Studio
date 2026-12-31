@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Her aksiyon için amaç ve izlenen kod, test, ayrıntı sayıları
-kaynak-ozeti: 5a5c04356329
+kaynak-ozeti: 1b89beb771a0
 ---
 # Aksiyon kimlik kartları
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `5a5c04356329`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `1b89beb771a0`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 47 aksiyon. İzlenen kod yolu (`watches`) ve koruyan test (`enforcedBy`) sayıları; ayrıntı sayısı `parent` ile. Ajan önce bu tabloya bakıp tek notu açar.
 
@@ -52,7 +52,7 @@ kaynak-ozeti: 5a5c04356329
 | [[actions/sync-deploy|sync-deploy]] | Senkron sunucusunu (Yjs) TLS/wss ile kendi sunucuna kurma paketi: Docker + Caddy, alan adsız sslip.io, token, sağlık izl | 4 | 5 | 0 |
 | [[actions/templates|templates]] | Başlangıç şablonları: seçilen üst klasörün altında yeni proje klasörü oluşturup açar | 4 | 3 | 0 |
 | [[actions/terminal|terminal]] | Entegre terminal: gerçek PTY (xterm.js) ve klasik boru terminali, çoklu oturum, panel davranışı | 29 | 17 | 4 |
-| [[actions/testing|testing]] | Değişikliği doğrulamak: tip, derleme, birim ve entegrasyon testleri, uygulamayı çalıştırma | 4 | 6 | 2 |
+| [[actions/testing|testing]] | Değişikliği doğrulamak: tip, derleme, birim ve entegrasyon testleri, uygulamayı çalıştırma | 5 | 7 | 2 |
 | [[actions/text-buffer|text-buffer]] | Özel metin tamponu (piece table) ve ajanın edit_lines aracı | 14 | 6 | 0 |
 | [[actions/ui-design|ui-design]] | Arayüz, tema, logo ve animasyon değişiklikleri | 83 | 10 | 8 |
 | [[actions/updates|updates]] | Uygulama güncelleme sistemi: denetle, indir (yüzde), yeniden başlat ve kur; sürüm notları; yayın hattı | 12 | 6 | 9 |

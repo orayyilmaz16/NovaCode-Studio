@@ -69,6 +69,7 @@ export const TestPanel: React.FC<Props> = ({ root, clearKey, onOpenFolder }) => 
   const crashed = !!summary?.crashed && !cancelled;
   const ok = !!summary && !cancelled && !crashed && failed === 0;
   const failNames = summary ? (summary.failures.length ? summary.failures : tests.filter((x) => x.status === 'fail').map((x) => x.name)) : tests.filter((x) => x.status === 'fail').map((x) => x.name);
+  const failedRunner = summary && summary.runner !== 'generic' ? summary.runner : null; // HD3: çalıştırıcı bilinmiyorsa düğme yok
   useEffect(() => { if (summary && failNames.length === 0) { setFixBlocked(false); fixLimiter.reset(); } }, [summary, failNames.length]); // testler geçince deneme sayacı sıfırlanır
 
   if (!root) {
@@ -133,6 +134,9 @@ export const TestPanel: React.FC<Props> = ({ root, clearKey, onOpenFolder }) => 
         ) : run.label ? (
           <button onClick={() => void startTestRun(run.label, run.command)} className={chip(false)}><RotateCw size={12} />{t('pnlTestRerun')}</button>
         ) : null}
+        {!running && summary && failNames.length > 0 && failedRunner && (
+          <button onClick={() => void startTestRun(run.label, run.command, { runner: failedRunner, names: failNames })} title={t('pnlTestRerunFailedTip')} className={chip(false)}><RotateCw size={12} className="text-rose-300" />{t('pnlTestRerunFailed')}</button>
+        )}
         <button onClick={() => setTestWatch(!run.watch)} aria-pressed={run.watch} title={t('pnlTestWatch')} className={chip(run.watch)}>
           <Eye size={12} /><span className="hidden sm:inline">{t('pnlTestWatch')}</span>
         </button>

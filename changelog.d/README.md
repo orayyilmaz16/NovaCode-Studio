@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261231-223528-testleri-basarisiz-yeniden-1460|feat · Test paneli]] → [[preview]] · [[testing]] · [[terminal]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

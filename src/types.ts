@@ -746,7 +746,7 @@ export interface ElectronBridge {
   };
   /** Test paneli çalıştırıcısı: görev ADI yollanır (komut değil); çıktı canlı akar. */
   testrun?: {
-    start: (label: string) => Promise<{ success: boolean; runId?: string; label?: string; error?: 'no-folder' | 'untrusted' | 'busy' | 'not-found' | 'bad-cwd' | 'spawn-failed' }>;
+    start: (label: string, filter?: { runner: 'jest' | 'vitest' | 'node' | 'pytest'; names: string[] }) => Promise<{ success: boolean; runId?: string; label?: string; error?: 'bad-filter' | 'no-folder' | 'untrusted' | 'busy' | 'not-found' | 'bad-cwd' | 'spawn-failed' }>;
     cancel: () => Promise<{ success: boolean }>;
     onEvent: (cb: (ev: TestRunEvent) => void) => () => void;
   };

@@ -4,8 +4,8 @@ purpose: Değişikliği doğrulamak: tip, derleme, birim ve entegrasyon testleri
 komsu-gerekce: "Test altyapısı (koşucu, kapsam boşlukları) kendi dosyalarını izler; özellik aksiyonlarıyla ortak dosya paylaşmaz."
 reads: [CLAUDE, AGENT, STATE]
 writes: [AGENT]
-watches: [src/services/coverageGaps.ts, src/components/CoverageGaps.tsx, src/services/testFix.ts, scripts/run-tests.mjs]
-enforcedBy: [scripts/tests/coverage-gaps.test.cjs, scripts/tests/test-fix.test.cjs, scripts/tests/run-tests.test.cjs, scripts/tests/testrun.test.cjs, scripts/tests/testparse.test.cjs, scripts/tests/boot-check.test.cjs]
+watches: [electron/dev/testrun-filter.cjs, src/services/coverageGaps.ts, src/components/CoverageGaps.tsx, src/services/testFix.ts, scripts/run-tests.mjs]
+enforcedBy: [scripts/tests/testrun-filter.test.cjs, scripts/tests/coverage-gaps.test.cjs, scripts/tests/test-fix.test.cjs, scripts/tests/run-tests.test.cjs, scripts/tests/testrun.test.cjs, scripts/tests/testparse.test.cjs, scripts/tests/boot-check.test.cjs]
 triggers: ["test", "doğrula", "build", "tsc"]
 type: aksiyon
 status: güncel
@@ -60,6 +60,9 @@ Eski tarihli bölümler [[docs/brain/details/testing-gecmis|testing-gecmis]] not
 ## Test kurtarma döngüsü (G48, 25.12.2026)
 Test sekmesindeki **Yapay zekâ ile düzelt** artık: (1) **deneme sınırı** (`testFix.ts`): aynı başarısız test kümesi 3 denemede düzelmediyse uyarı çıkar, düğmeye tekrar basmak sayacı sıfırlayıp zorlar; küme değişince (ilerleme) ya da testler geçince sayaç sıfırlanır; (2) çıktıdan **ilgili test dosyalarını** (en çok 5) istemde "önce bunları oku" diye verir; (3) **aynı testi yeniden çalıştırma komutunu** istemde belirtir. Ajan kipi, onay ve izin kuralları aynen geçerli; veri yalnız yerel modele gider. Test: `test-fix.test.cjs`.
 
+## Yalnız başarısızları çalıştır (HD3, 01.01.2027)
+Test panelinde başarısız test varken ve çalıştırıcı biliniyorsa (jest, vitest, node, pytest) "Yalnız başarısızları çalıştır" düğmesi çıkar. Renderer komut GÖNDERMEZ: `testrun:start(label, { runner, names })` yollar, komutu ana süreç `electron/dev/testrun-filter.cjs` ile kurar (jest/vitest `-t "ad1|ad2"`, node `--test-name-pattern`, pytest `--lf`; npm betiğinde `--` eklenir). Test adları çıktıdan gelen güvenilmez veridir: yalnız harf, rakam, boşluk, `_ . -` kalır, gerisi `.` olur (kabuk metakarakteri giremez); en çok 20 ad × 120 karakter. Geçersiz süzgeç `bad-filter` ile reddedilir, sessizce tüm testler koşmaz. Güven (untrusted) kapısı ve görev adı doğrulaması değişmedi. Test: `testrun-filter.test.cjs` (15 denetim).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
@@ -67,8 +70,10 @@ Test sekmesindeki **Yapay zekâ ile düzelt** artık: (1) **deneme sınırı** (
 - **Yazar:** [[AGENT]]
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
 - **Ayrıntı notları:** [[elle-test-rehberi]] · [[testing-gecmis]]
-- **Denetleyen testler:** `coverage-gaps.test.cjs`, `test-fix.test.cjs`, `run-tests.test.cjs`, `testrun.test.cjs`, `testparse.test.cjs`, `boot-check.test.cjs`
-- **İzlediği kod:** `src/services/coverageGaps.ts`, `src/components/CoverageGaps.tsx`, `src/services/testFix.ts`, `scripts/run-tests.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `testrun-filter.test.cjs`, `coverage-gaps.test.cjs`, `test-fix.test.cjs`, `run-tests.test.cjs`, `testrun.test.cjs`, `testparse.test.cjs`, `boot-check.test.cjs`
+- **İzlediği kod:** `electron/dev/testrun-filter.cjs`, `src/services/coverageGaps.ts`, `src/components/CoverageGaps.tsx`, `src/services/testFix.ts`, `scripts/run-tests.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Komşu aksiyonlar:** [[debugging]] (kod ×1)
+- **Son devir notları:** [[20261231-223528-hd3-basarisiz-8513|31.12.2026 · hd3-basarisiz]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#31.12.2026 — test Yerel depo anahtar kaydı (G4, 1. dilim)|31.12.2026 — [test  Yerel depo anahtar kaydı (G4, 1. di…]] · [[DECISIONS#31.12.2026 — test Lint için Biome, kapsam için kendi V8 betiği (E2/E4; kurucu onayı)|31.12.2026 — [test  Lint için Biome, kapsam için kendi …]] · [[karar-2026-12#26.12.2026 — ai Çoklu klasör çalışma alanı (G69) kök kümesi + yol doğrulaması genişlemesi, ağaç/LSP/ajan kapsam dışı (kurucu talimatıyla not gösterilmeden uygulandı)|26.12.2026 — [ai  Çoklu klasör çalışma alanı (G69): kök…]] · [[karar-2026-12#24.12.2026 — eklenti Eklenti imzası yerel doğrulama çekirdeği + yerel TOFU + `nova-ext` aracı; mağaza ertelendi, geliştirici modu kalır (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — [eklenti  Eklenti imzası: yerel doğrulama …]] · [[karar-2026-12#24.12.2026 — test Görüntüleyiciler beşinci tur 64 MB akışlı JSON, SQLite sütun süzme (parametreli LIKE), görsel yan yana/üst üste karşılaştırma, CSV dosyaya aktarma, "bu dosyada" rozeti, gerçek Electron e2e (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — [test  Görüntüleyiciler beşinci tur: 64 MB…]]
 - **Son sürümler (tahmini):** [[v1.44.16]] · [[v1.44.8]] · [[v1.42.1]]
 - **Harita:** [[MAP]]

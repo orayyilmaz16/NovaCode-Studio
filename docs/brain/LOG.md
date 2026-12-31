@@ -3,6 +3,13 @@
 `scripts/doc-sync.mjs` her Claude turu sonunda yazar; **elle düzenleme**. Yeniden üretilen [[STATE]] gibi koddan türer, ama yalnız son 40 tur tutulur.
 İstem metni kaydedilmez (KVKK/gizli bilgi); yalnız dosya yolları, alanlar ve belge durumu. Kural: [[doc-sync]]. Neden/karar için [[DECISIONS]], kullanıcı notu için [[CHANGELOG]].
 
+## 01.01.2027 01:44 · auto/is-yuku-7-dilim-234
+<!-- sig:ZWxlY3Ryb24tcHJlbG9hZC5janMsZWxlY3Ryb24v -->
+- Alan: [[actions/security-kvkk|security-kvkk]], [[actions/debugging|debugging]], [[actions/testing|testing]], [[actions/ui-design|ui-design]], [[actions/i18n|i18n]]
+- Kod (9): `electron-preload.cjs`, `electron/dev/testrun-filter.cjs`, `electron/dev/testrun.cjs`, `scripts/tests/testrun-filter.test.cjs`, `scripts/tests/vault.test.cjs`, `src/components/TestPanel.tsx`, `src/i18n/uiTextDev.ts`, `src/services/testRunStore.ts`, `src/types.ts`
+- Belge (11): `AGENT.md`, `changelog.d/20261231-223528-testleri-basarisiz-yeniden-1460.md`, `changelog.d/README.md`, `docs/brain/OZELLIK-IYILESTIRME-LISTESI.md`, `docs/brain/actions/debugging.md`, `docs/brain/actions/testing.md`, `docs/wiki/Terminal-and-Run.md`, `docs/wiki/Terminal-ve-Calistirma.md` … (+3)
+- Durum: ⚠ eksik belge: kodun sahibi aksiyon notu güncellenmedi: docs/brain/actions/security-kvkk.md, docs/brain/actions/ui-design.md, docs/brain/actions/i18n.md; README.md
+
 ## 31.12.2026 12:21 · auto/is-yuku-7-dilim-207
 <!-- sig:c2NyaXB0cy90ZXN0cy9wcm9qZS15b2wtaGFyaXRh -->
 - Alan: [[actions/testing|testing]]
@@ -274,11 +281,4 @@
 - Alan: [[actions/audit|audit]], [[actions/ui-design|ui-design]]
 - Kod (2): `scripts/audit-scan.mjs`, `src/App.tsx`
 - Belge (13): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/ci-cd.md`, `docs/brain/actions/extensions.md`, `docs/brain/decisions/karar-2026-12.md` … (+5)
-- Durum: ✓ belgelendi
-
-## 16.12.2026 14:50 · auto/20261216-114146
-<!-- sig:LmdpdGh1Yi93b3JrZmxvd3Mvc2VjdXJpdHkueW1s -->
-- Alan: [[actions/ci-cd|ci-cd]], [[actions/audit|audit]], [[actions/ui-design|ui-design]], [[actions/testing|testing]]
-- Kod (4): `.github/workflows/security.yml`, `scripts/audit-scan.mjs`, `scripts/perf-baseline.json`, `scripts/tests/session-restore.test.cjs`
-- Belge (21): `AGENT.md`, `changelog.d/README.md`, `docs/brain/DECISIONS.md`, `docs/brain/MAP.md`, `docs/brain/actions/ai-assistant.md`, `docs/brain/actions/audit.md`, `docs/brain/actions/ci-cd.md`, `docs/brain/actions/git-github.md` … (+13)
 - Durum: ✓ belgelendi
