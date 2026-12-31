@@ -65,6 +65,15 @@ export const BRAIN_TEXT = {
   brLocalLists: {
     tr: "Son açılanlar ve sabitlenenler yalnız bu bilgisayarda, tarayıcı ayarında tutulur.", en: "Recent and pinned lists are kept only on this computer, in local settings.", de: "Zuletzt geöffnete und angeheftete Listen bleiben nur auf diesem Computer in den lokalen Einstellungen.", ru: "Списки недавних и закреплённых хранятся только на этом компьютере, в локальных настройках.", ar: "تُحفظ قوائم الأحدث والمثبتة على هذا الجهاز فقط ضمن الإعدادات المحلية.", es: "Las listas de recientes y fijadas se guardan solo en este equipo, en la configuración local.", fr: "Les listes des récents et des épinglés restent uniquement sur cet ordinateur, dans les réglages locaux.", az: "Son açılanlar və sabitlənənlər siyahısı yalnız bu kompüterdə, yerli ayarlarda saxlanılır.",
   },
+  brFileNotes: {
+    tr: "Açık dosya için notlar", en: "Notes for the open file", de: "Notizen zur geöffneten Datei", ru: "Заметки для открытого файла", ar: "ملاحظات للملف المفتوح", es: "Notas del archivo abierto", fr: "Notes du fichier ouvert", az: "Açıq fayl üçün qeydlər",
+  },
+  brGraph: {
+    tr: "Bağlantı grafiği (bu not ve komşuları)", en: "Link graph (this note and its neighbours)", de: "Linkgraph (diese Notiz und Nachbarn)", ru: "Граф связей (эта заметка и соседи)", ar: "مخطط الروابط (هذه الملاحظة وجيرانها)", es: "Grafo de enlaces (esta nota y vecinas)", fr: "Graphe des liens (cette note et ses voisines)", az: "Keçid qrafiki (bu qeyd və qonşuları)",
+  },
+  brGraphMore: {
+    tr: "daha fazla komşu gösterilmedi", en: "more neighbours not shown", de: "weitere Nachbarn nicht angezeigt", ru: "остальные соседи не показаны", ar: "لم يتم عرض المزيد من الجيران", es: "más vecinas sin mostrar", fr: "autres voisines non affichées", az: "digər qonşular göstərilmədi",
+  },
   brClose: {
     tr: "Kapat", en: "Close", de: "Schließen", ru: "Закрыть", ar: "إغلاق", es: "Cerrar", fr: "Fermer", az: "Bağla",
   },

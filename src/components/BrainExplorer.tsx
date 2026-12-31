@@ -3,7 +3,8 @@ import { t } from '../i18n/uiText';
 import '../i18n/uiTextBrain';
 import type { FileItem } from '../types';
 import { useFocusTrap } from '../services/useFocusTrap';
-import { BODY_INDEX_LIMIT, buildIndex, extractHeadings, findBacklinks, parseWikilinks, pushRecent, resolveTarget, sanitizeStored, searchFullText, stripFrontmatter, togglePin, wikiToText, type BrainNote } from '../services/brainNotes';
+import { BODY_INDEX_LIMIT, buildIndex, extractHeadings, findBacklinks, notesForFile, parseWikilinks, pushRecent, relativeTo, resolveTarget, sanitizeStored, searchFullText, stripFrontmatter, togglePin, windowRows, wikiToText, type BrainNote } from '../services/brainNotes';
+import { BrainMiniGraph } from './BrainMiniGraph';
 import { Markdown } from './Markdown';
 
 // Proje beyni not gezgini: docs/brain altındaki notları (kasa) uygulama içinde SALT OKUNUR gezer. Yalnız yerel dosya okur (readDirectory/readFile IPC, çalışma klasörü
@@ -13,8 +14,9 @@ const MAX_BYTES = 256 * 1024;
 const STORE_RECENT = 'nova.brain.recent';
 const STORE_PINNED = 'nova.brain.pinned';
 const BATCH = 12;
+const ROW_H = 28; // E7: liste satır yüksekliği (sabit; sanallaştırma buna dayanır)
 
-export const BrainExplorer: React.FC<{ rootPath: string | null; onOpenFile: (path: string) => void; onClose: () => void }> = ({ rootPath, onOpenFile, onClose }) => {
+export const BrainExplorer: React.FC<{ rootPath: string | null; activePath?: string | null; onOpenFile: (path: string) => void; onClose: () => void }> = ({ rootPath, activePath, onOpenFile, onClose }) => {
   const ref = useRef<HTMLDivElement>(null);
   useFocusTrap(ref, true, onClose);
   const [index, setIndex] = useState<BrainNote[] | null>(null);
@@ -27,6 +29,7 @@ export const BrainExplorer: React.FC<{ rootPath: string | null; onOpenFile: (pat
   const [reading, setReading] = useState(false);
   const [recent, setRecent] = useState<string[]>([]);
   const [pinned, setPinned] = useState<string[]>([]);
+  const [scroll, setScroll] = useState({ top: 0, h: 400 });
 
   useEffect(() => {
     let live = true;
@@ -66,7 +69,8 @@ export const BrainExplorer: React.FC<{ rootPath: string | null; onOpenFile: (pat
     setRaw(map);
     setReading(false);
   }, [raw, reading, index]);
-  useEffect(() => { if (query.trim().length >= 3 || current) void loadAll(); }, [query, current, loadAll]);
+  const activeRel = useMemo(() => relativeTo(rootPath, activePath), [rootPath, activePath]);
+  useEffect(() => { if (query.trim().length >= 3 || current || activeRel) void loadAll(); }, [query, current, activeRel, loadAll]);
   useEffect(() => {
     if (index && index.length && !stack.length) { const home = resolveTarget('BRAIN', index); if (home) open(home, true); }
   }, [index, stack.length, open]);
@@ -91,6 +95,8 @@ export const BrainExplorer: React.FC<{ rootPath: string | null; onOpenFile: (pat
   const backlinks = useMemo(() => (current && index && raw ? findBacklinks(current, index, raw).slice(0, 30) : []), [current, index, raw]);
   const toc = useMemo(() => (body && typeof body === 'object' ? extractHeadings(body.text) : []), [body]);
   const byPath = useMemo(() => new Map((index ?? []).map((n) => [n.path, n])), [index]);
+  // E5: açık editör dosyasını izleyen aksiyon notları (aksiyon ön yazısındaki `watches`)
+  const fileNotes = useMemo(() => (activeRel && index && raw ? notesForFile(activeRel, index, raw).slice(0, 6) : []), [activeRel, index, raw]);
   const isPinned = !!current && pinned.includes(current.path);
   const quick = (paths: string[]) => paths.map((p) => byPath.get(p)).filter((n): n is BrainNote => !!n);
   const links = useMemo(() => (body && typeof body === 'object' && index ? body.links.map((l) => ({ ...l, note: resolveTarget(l.target, index) })).filter((l) => l.note).slice(0, 40) : []), [body, index]);
@@ -111,6 +117,12 @@ export const BrainExplorer: React.FC<{ rootPath: string | null; onOpenFile: (pat
             <div className="flex w-[260px] shrink-0 flex-col">
               <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('brSearch')} aria-label={t('brFullText')} className="mb-2 h-8 rounded border border-nv-border bg-zinc-900 px-2 text-[13px] text-zinc-100 outline-none" />
               {reading && query.trim().length >= 3 && <p role="status" className="mb-1 px-1 text-[11.5px] text-zinc-500">{t('brIndexing')}</p>}
+              {!query.trim() && fileNotes.length > 0 && (
+                <div className="mb-2 border-b border-nv-border pb-2">
+                  <h3 className="px-2 text-[11px] font-medium uppercase text-zinc-500">{t('brFileNotes')}</h3>
+                  {fileNotes.map((n) => <button key={n.path} className="motion-fade block w-full truncate rounded px-2 py-0.5 text-left text-[12px] text-zinc-300 hover:bg-zinc-800/50" title={n.rel} onClick={() => open(n)}>{n.name}</button>)}
+                </div>
+              )}
               {!query.trim() && (pinned.length > 0 || recent.length > 0) && (
                 <div className="mb-2 border-b border-nv-border pb-2">
                   {[['brPinned', quick(pinned)], ['brRecent', quick(recent).filter((n) => !pinned.includes(n.path)).slice(0, 5)]].map(([k, list]) => (list as BrainNote[]).length > 0 && (
@@ -122,13 +134,23 @@ export const BrainExplorer: React.FC<{ rootPath: string | null; onOpenFile: (pat
                   <p className="px-2 text-[10.5px] text-zinc-600">{t('brLocalLists')}</p>
                 </div>
               )}
-              <ul className="min-h-0 flex-1 overflow-y-auto">
+              <ul className="min-h-0 flex-1 overflow-y-auto" onScroll={(e) => setScroll({ top: e.currentTarget.scrollTop, h: e.currentTarget.clientHeight })} ref={(el) => { if (el && el.clientHeight && el.clientHeight !== scroll.h) setScroll((s) => ({ ...s, h: el.clientHeight })); }}>
                 {shown.length === 0 && index && <li className="px-2 py-1.5 text-[12px] text-zinc-500">{t('brNone')}</li>}
-                {shown.slice(0, 400).map((n) => (
-                  <li key={n.path}>
-                    <button aria-current={current?.path === n.path ? 'true' : undefined} className={`motion-fade w-full truncate rounded px-2 py-1 text-left text-[12.5px] ${current?.path === n.path ? 'bg-zinc-800 text-zinc-100' : 'text-zinc-300 hover:bg-zinc-800/50'}`} title={n.rel} onClick={() => setStack([n])}>{n.rel}</button>
-                  </li>
-                ))}
+                {(() => {
+                  // E7: yalnız görünen satırlar çizilir (sabit yükseklik, üst/alt boşluk öğeleri); 400 not sınırı kalktı
+                  const w = windowRows(shown.length, scroll.top, scroll.h, ROW_H);
+                  return (
+                    <>
+                      {w.start > 0 && <li aria-hidden style={{ height: w.start * ROW_H }} />}
+                      {shown.slice(w.start, w.end).map((n) => (
+                        <li key={n.path} style={{ height: ROW_H }}>
+                          <button aria-current={current?.path === n.path ? 'true' : undefined} className={`motion-fade h-full w-full truncate rounded px-2 text-left text-[12.5px] ${current?.path === n.path ? 'bg-zinc-800 text-zinc-100' : 'text-zinc-300 hover:bg-zinc-800/50'}`} title={n.rel} onClick={() => setStack([n])}>{n.rel}</button>
+                        </li>
+                      ))}
+                      {w.end < shown.length && <li aria-hidden style={{ height: (shown.length - w.end) * ROW_H }} />}
+                    </>
+                  );
+                })()}
               </ul>
             </div>
             <div className="min-w-0 flex-1 overflow-y-auto pr-1">
@@ -145,6 +167,7 @@ export const BrainExplorer: React.FC<{ rootPath: string | null; onOpenFile: (pat
                     </nav>
                   )}
                   <Markdown source={body.text} />
+                  {current && index && raw && <BrainMiniGraph center={current} index={index} raw={raw} byPath={byPath} onOpen={(n) => open(n)} />}
                   {backlinks.length > 0 && (
                     <div className="mt-4 border-t border-nv-border pt-3">
                       <h3 className="mb-1 text-[12px] font-medium text-zinc-400">{t('brBacklinks')} ({backlinks.length})</h3>
