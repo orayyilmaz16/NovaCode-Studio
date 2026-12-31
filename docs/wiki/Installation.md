@@ -13,6 +13,13 @@ None of the packages are signed.
 - **Windows:** SmartScreen may warn.
 - **macOS:** asks for an "open anyway" confirmation on first launch. Unsigned macOS has no auto-update; download new versions manually.
 
+## Verify what you downloaded
+Packages are unsigned, so you can check yourself that the file came from this repository unchanged (needs the GitHub CLI):
+1. Download the file from the Release page.
+2. Run `gh attestation verify <file> -R orayyilmaz16/NovaCode-Studio`. Success means the file was built by this repository's workflow (SLSA build provenance).
+3. Also compare `sha512sum <file>` (on Windows `certutil -hashfile <file> SHA512`) with the `sha512` value in the Release's `latest.yml` (it is stored base64-encoded, so convert the hex output to base64 first).
+The in-app updater verifies the same `latest.yml` digest automatically.
+
 ## Updates
 Updates come from GitHub Releases. Update check on launch is on, auto-download is off, and installing needs your approval: "Download and update" installs silently in the background without the installer wizard and reopens the editor on the new version (unsaved changes come back as drafts). On the first launch after an update, a quiet "What's new" badge appears in the status bar (no window is forced open; Help → What's new opens it too); turn it off in Settings → About. You can also pick the Stable or Beta update channel there. The **Versions** tab in the update window lets you switch to any version, including rolling back to an older one (pre-releases are listed on the Beta channel); your files and settings are not deleted, but an older version may not recognise newer settings.
 

@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Devir notlarındaki açık işler: tarih, alan, metin, otomatik doğrulama var mı
-kaynak-ozeti: a5740837a395
+kaynak-ozeti: 10b0252f1d53
 ---
 # Açık işler
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `a5740837a395`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `10b0252f1d53`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-36 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
+37 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
 
 | Tarih | Not | Alan | Açık iş | Doğrulama |
 |---|---|---|---|---|
@@ -47,3 +47,4 @@ kaynak-ozeti: a5740837a395
 | 30.12.2026 | is-akisi-dilim-4 | ci-cd | B2 bot-PR composite, B3 ci-cd.yml bölme, D1 engelleme yayma, F1 geçici hata yeniden deneme. | yok |
 | 30.12.2026 | is-akisi-dilim-5 | ci-cd | panel verisiyle D1 engelleme (kurucu paneli), F1–F4. | yok |
 | 31.12.2026 | proje-yol-haritasi | obsidian | maddeler sırayla uygulanacak; kurucu kararı gerektirenler B bölümünde. | yok |
+| 31.12.2026 | proje-dalga-3a | security-kvkk | ana pencerede eklenti simgeleri ve GitHub avatarı gerçek uygulamada gözle denenmedi; smoke:ui koşulmadı. | yok |

@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 31.12.2026: Dalga 3 dilim 1: C1 (indirme doğrulama wiki), C7 (Electron denetim tablosu), C14 (CSP img-src daraltıldı, main-csp testi). Açık: ana pencerede eklenti simgeleri ve GitHub avatarı gerçek uygulamada gözle denenmedi; smoke:ui koşulmadı. <!-- alan: security-kvkk -->
 - 31.12.2026: Proje yol haritası Dalga 1 yapıldı: A1, A2, A4, A5, A6, C2, E3, E10, O1, R2 (bugun komutu, .editorconfig, engines, SUPPORT/CODE_OF_CONDUCT, ci-cd kutuları eşlendi). Açık: yok (sıradaki Dalga 2 kurucu kararları). <!-- alan: obsidian -->
 - 31.12.2026: Proje ve depo geneli yol haritası yazıldı (docs/brain/PROJE-YOL-HARITASI.md, biçim testi eklendi). Açık: maddeler sırayla uygulanacak; kurucu kararı gerektirenler B bölümünde. <!-- alan: obsidian -->
 - 31.12.2026: Yol haritasının kalanı kapatıldı: gezgin v3 (E4, E5, E7), C4, C6, C8, T1, T6, S5 ve diğerleri; C9, G8, P6, W1, W2 gerekçeyle yapılmayacak/yapılamadı olarak işaretlendi. S3 (ilk gün denemesi) bir insanın yapacağı iş. Açık: yok (KASA-YOL-HARITASI'nda kapandı; D7 hukuk onayı PROJE-YOL-HARITASI B5'te). <!-- alan: obsidian -->
@@ -164,5 +165,4 @@ Kurallar:
 - 31.12.2026: Kasa yol haritası Dalga 7 (proje beyni): beyin komutu, NEREDE dizini, İlk 5 dakika, kasa-stil denetimleri, durum:add uyarısı. Açık: yok (KASA-YOL-HARITASI'nda kapandı; D7 hukuk onayı PROJE-YOL-HARITASI B5'te). <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 6 (katalog): docs/brain/katalog 8 üretilen belge (iş akışı, betik, test, ortam, lisans, i18n, analitik, aksiyon kartı), kaynak özeti ve brain:check. Açık: yok (KASA-YOL-HARITASI'nda kapandı; D7 hukuk onayı PROJE-YOL-HARITASI B5'te). <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 5 (ön yazı şeması): kasa-sema.mjs (kişi adı alanı yasak), types.json, verifyDue, bayat renk grubu, şablonlar. Açık: yok (KASA-YOL-HARITASI'nda kapandı; D7 hukuk onayı PROJE-YOL-HARITASI B5'te). <!-- alan: obsidian -->
-- 31.12.2026: Kasa yol haritası Dalga 4 (tablolar): Kasa.base 13 görünüm (kararlar, boyut bütçesi), PANO tablo amaç satırları, base-views testi, obsidian:live temiz. Açık: yok (KASA-YOL-HARITASI'nda kapandı; D7 hukuk onayı PROJE-YOL-HARITASI B5'te). <!-- alan: obsidian -->
 <!-- durum:end -->

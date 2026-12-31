@@ -13,6 +13,13 @@ Paketlerin hiçbiri imzalı değildir.
 - **Windows:** SmartScreen uyarısı çıkabilir.
 - **macOS:** ilk açılışta "yine de aç" onayı ister. İmzasız macOS'ta otomatik güncelleme yoktur; yeni sürümü elle indirirsin.
 
+## İndirdiğin dosyayı doğrula
+Paketler imzasız olduğu için dosyanın bu depodan, değiştirilmeden çıktığını kendin doğrulayabilirsin (GitHub CLI gerekir):
+1. Release sayfasından dosyayı indir.
+2. `gh attestation verify <dosya> -R orayyilmaz16/NovaCode-Studio` komutunu çalıştır. Başarılıysa dosya, bu deponun iş akışında üretilmiş (SLSA yapı kanıtı) demektir.
+3. Ek olarak `sha512sum <dosya>` ya da Windows'ta `certutil -hashfile <dosya> SHA512` çıktısını Release'teki `latest.yml` içindeki `sha512` değeriyle karşılaştır (o değer base64 yazılır, onaltılık çıktıyı base64'e çevirerek karşılaştır).
+Uygulama içi güncelleme de aynı `latest.yml` özetini kendiliğinden doğrular.
+
 ## Güncelleme
 Güncellemeler GitHub Releases üzerinden gelir. Açılışta denetim açık, otomatik indirme kapalıdır; "İndir ve güncelle"ye basınca sihirbaz açılmadan arka planda kurulur ve editör yeni sürümle yeniden açılır (kaydedilmemiş değişiklikler taslak olarak geri gelir). Güncellemeden sonraki ilk açılışta durum çubuğunda sessiz bir "Yenilikler" rozeti çıkar (pencere zorla açılmaz; Yardım → Yenilikler ile de açılır); Ayarlar → Hakkında'dan kapatılabilir. Aynı yerden Kararlı ya da Beta güncelleme kanalını seçersin. Güncelleme penceresindeki **Sürümler** sekmesinden istediğin bir sürüme geçebilir, eski bir sürüme de dönebilirsin (Beta kanalında ön sürümler de listelenir); dosyaların ve ayarların silinmez, ama eski sürüm yeni ayarları tanımayabilir.
 
