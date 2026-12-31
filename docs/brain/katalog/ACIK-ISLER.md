@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Devir notlarındaki açık işler: tarih, alan, metin, otomatik doğrulama var mı
-kaynak-ozeti: 668c334ad43c
+kaynak-ozeti: 6178c19b6120
 ---
 # Açık işler
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `668c334ad43c`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `6178c19b6120`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-40 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
+41 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
 
 | Tarih | Not | Alan | Açık iş | Doğrulama |
 |---|---|---|---|---|
@@ -51,3 +51,4 @@ kaynak-ozeti: 668c334ad43c
 | 31.12.2026 | proje-dalga-6-hazirlik | security-kvkk | C15 fuse paketli denemesi, I11 ajan penceresi gezintisi. | yok |
 | 31.12.2026 | proje-dalga-6b | ui-design | G1 yerleşim ve menü/komut kayıtları, kalan sekme durumu; G2–G5, F3. | yok |
 | 31.12.2026 | proje-dalga-6c | ui-design | G1 menü/komut kayıtları ve kalan sekme durumu; G2–G5, F3. | yok |
+| 31.12.2026 | proje-dalga-6d | ui-design | G1 kalan sekme durumu ve olay işleyicileri; G2–G5, F3. | yok |
