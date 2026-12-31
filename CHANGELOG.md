@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.33 - 31.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Yerel depo:** tercih okuma/yazma için ortak, hata vermeyen yardımcı eklendi; ajan panellerinde kullanıldı (davranış aynı).
+
+### English
+#### Improvements
+- **Local storage:** added a shared, never-throwing helper for reading/writing preferences; used in the agent panels (same behavior).
+
 ## 1.44.32 - 31.12.2026
 <!-- level: patch -->
 ### Türkçe
