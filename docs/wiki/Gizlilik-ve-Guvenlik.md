@@ -16,7 +16,8 @@ Ayrıntılı bildirim: depodaki `PRIVACY.md`.
 | Adres | Neden |
 |---|---|
 | `github.com`, `api.github.com` | giriş, PR, güncelleme |
-| `open-vsx.org` | eklenti mağazası |
+| `open-vsx.org`, `openvsx.eclipsecontent.org` | eklenti mağazası ve indirme ağı |
+| `electronjs.org` | Hakkında'daki Electron sürüm bilgisi |
 | Senin girdiğin `wss://` adresi | ortak düzenleme |
 | Senin girdiğin SSH adresi | uzak çalışma alanı |
 | Senin tanımladığın MCP sunucuları | araç çağrıları |

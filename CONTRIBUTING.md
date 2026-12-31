@@ -33,6 +33,12 @@ npm run brain:check   # belge ve bağlantı tutarlılığı
 - Kullanıcıya görünen değişiklikte sürüm notu parçası ekle: `npm run changelog:add -- --tag fix --slug kisa-ad --tr "**Başlık:** metin" --en "**Title:** text"`.
 - Kod değiştiyse ilgili aksiyon notunu (`docs/brain/actions/`) ve gerekirse `DECISIONS.md` kaydını güncelle. `STATE.md`, `LOG.md`, `AUDIT.md`, `MAP.md` ve `<!-- … -->` bloklarına elle yazma; `npm run brain` üretir.
 
+### Yeni aksiyon ya da üretilen belge eklemek
+1. **Aksiyon:** `docs/brain/actions/<ad>.md` aç. Ön yazıda `purpose` (20–220 karakter), `reads`, `writes`, `watches` (izlenen kod), `enforcedBy` (koruyan test), `type: aksiyon`; ilk 3 satırda `# Aksiyon: …` başlığı. Büyürse `kasa-split` ile ayrıntıya böl (≈ 16 KB üstü).
+2. **Test:** yeni test `scripts/tests/<ad>.test.cjs`; bir aksiyonun `enforcedBy` listesine ekle, yoksa `brain:check` hata verir. İzlenen yeni kod da `watches`'a girer.
+3. **Üretilen belge:** üreteç betiği yaz (`scripts/`), çıktıyı şu listelere ekle: `vault-hook.mjs` (GENERATED), `doc-sync.mjs` (isGenerated), `vault.mjs` (health ve linkHealth), `kasa-bekci.mjs`, `sync-main.mjs` (strategyFor) ve `sync-main.test.cjs`. Yeni ön yazı anahtarı için `PROPERTY_TYPES`'a ekle.
+4. **Denetle:** `npm run brain`, `npm run docs:sync`, `npm run brain:check`. Okuma planı için `npm run beyin -- <aksiyon>`; sık sorular `docs/brain/NEREDE.md`.
+
 ### Güvenlik açığı
 Açığı herkese açık issue ile bildirme; [SECURITY.md](SECURITY.md) içindeki adımları izle.
 
@@ -68,6 +74,12 @@ npm run brain:check
 ### Docs
 - For user-visible changes add a release-note fragment: `npm run changelog:add -- --tag fix --slug short-name --tr "**Başlık:** metin" --en "**Title:** text"`.
 - If code changed, update the matching action note (`docs/brain/actions/`) and `DECISIONS.md` when a decision was made. Do not hand-edit generated files (`STATE.md`, `LOG.md`, `AUDIT.md`, `MAP.md`, `<!-- … -->` blocks); `npm run brain` generates them.
+
+### Adding an action or a generated document
+1. **Action:** create `docs/brain/actions/<name>.md`. Front matter needs `purpose` (20–220 characters), `reads`, `writes`, `watches` (watched code), `enforcedBy` (guarding tests) and `type: aksiyon`; put the `# Aksiyon: …` heading in the first 3 lines. If it grows past about 16 KB, split it into details with `kasa-split`.
+2. **Test:** add `scripts/tests/<name>.test.cjs` and list it in some action's `enforcedBy`, otherwise `brain:check` fails. New watched code goes into `watches`.
+3. **Generated document:** write a generator script (`scripts/`) and register its output in: `vault-hook.mjs` (GENERATED), `doc-sync.mjs` (isGenerated), `vault.mjs` (health and linkHealth), `kasa-bekci.mjs`, `sync-main.mjs` (strategyFor) and `sync-main.test.cjs`. A new front-matter key must be added to `PROPERTY_TYPES`.
+4. **Check:** `npm run brain`, `npm run docs:sync`, `npm run brain:check`. For a reading plan use `npm run beyin -- <action>`; common questions are answered in `docs/brain/NEREDE.md`.
 
 ### Reporting a vulnerability
 Do not open a public issue; follow [SECURITY.md](SECURITY.md).

@@ -16,7 +16,8 @@ Full notice: `PRIVACY.md` in the repository.
 | Address | Why |
 |---|---|
 | `github.com`, `api.github.com` | sign-in, PRs, updates |
-| `open-vsx.org` | extension store |
+| `open-vsx.org`, `openvsx.eclipsecontent.org` | extension store and its download network |
+| `electronjs.org` | Electron version info shown in About |
 | The `wss://` address you enter | collaborative editing |
 | The SSH address you enter | remote workspace |
 | MCP servers you define | tool calls |

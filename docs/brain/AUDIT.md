@@ -126,16 +126,16 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 0 not): yok
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): yok · gerekçeli ayrık: 6
-- Kasa ölçümü: 47 aksiyon, 132 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 377 test dosyası
+- Kasa ölçümü: 47 aksiyon, 132 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 378 test dosyası
 - Doğrulama tarihi (>180 gün, `verified` ya da eski işaretle; "içerik hâlâ doğru mu?"): yok
-- Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.7 KB, tipik işe başlangıç ≈ 6393 jeton; en büyükler: ai-assistant 16.7 KB (+ayrıntı 138 KB), ui-design 16.1 KB (+ayrıntı 42 KB), performance 16.1 KB (+ayrıntı 49 KB)
+- Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.7 KB, tipik işe başlangıç ≈ 6400 jeton; en büyükler: ai-assistant 16.7 KB (+ayrıntı 138 KB), ui-design 16.1 KB (+ayrıntı 42 KB), performance 16.1 KB (+ayrıntı 49 KB)
 - Tutarsız sayı (canlı belgelerde "N aksiyon/tuval/iş akışı" ≠ gerçek): yok
 - Yazım denetimi (el yazısı notlar): ISO tarih 0, e-posta 0, anahtar kalıbı 0
-- Ön yazı şeması: 199 not, 3 notta `status`, 0 hata
-- Grafik bütçesi: 455/600 not; en çok bağlı 10 notun kenar payı %38 (uyarı eşiği %45); en büyük merkezler: MAP.md (430), STATE.md (255), SURUM-HARITASI.md (186), VERSIONS.md (148)
+- Ön yazı şeması: 200 not, 3 notta `status`, 0 hata
+- Grafik bütçesi: 457/600 not; en çok bağlı 10 notun kenar payı %38 (uyarı eşiği %45); en büyük merkezler: MAP.md (431), STATE.md (256), SURUM-HARITASI.md (186), VERSIONS.md (148)
 - Bağlantı üçgeni (aksiyon → ayrıntı → test → karar; bilgi): kararda anılmayan 5/47 (collab-invite, http-client, preview, sync-deploy, wiki), ayrıntısı olmayan 24/47, testsiz 0/47
 - Dizin hijyeni (hiçbir notun bağlamadığı tuval/Base/ek: yok; yalnız .gitkeep taşıyan klasör: `docs/brain/ekler`)
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/377
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/378
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 

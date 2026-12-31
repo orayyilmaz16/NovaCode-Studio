@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 31.12.2026: Kasa yol haritası Dalga 9–10: W3–W6 ve S6 yapıldı (GUVENLIK-ESLEME kataloğu, belge-tutarlilik testi, katkı rehberi, wiki adres düzeltmesi). Açık: W1, W2, S1–S5 ertelendi; tüm dalgalar tamam, kalanlar KASA-YOL-HARITASI'nda. <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 8 (beyin gezgini v2): E1, E2, E3, E9, E6 kısmen. Açık: E4, E5, E7 ertelendi, E8 kurucu onayı bekliyor; sıradaki Dalga 9 (wiki). <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 7 (proje beyni): beyin komutu, NEREDE dizini, İlk 5 dakika, kasa-stil denetimleri, durum:add uyarısı. Açık: P5, P6, P7, P9 ertelendi (ayrı karar); sıradaki Dalga 8. <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 6 (katalog): docs/brain/katalog 8 üretilen belge (iş akışı, betik, test, ortam, lisans, i18n, analitik, aksiyon kartı), kaynak özeti ve brain:check. Açık: D4, D5, D7, D11 ertelendi; sıradaki Dalga 7. <!-- alan: obsidian -->
@@ -164,5 +165,4 @@ Kurallar:
 - 31.12.2026: Kasa yol haritası Dalga 2 (grafik): süzgeç kitaplığı +4, hub'sız görünüm, göreve göre odak tablosu, karar arşivi ay süzgeçleri, renk kontrast testi (harita grubu beyazdan gök mavisine), AUDIT grafik bütçesi ve bağlantı üçgeni. Açık: G2 etiket sözlüğü (F1 ile) ve G8 bu hafta tuvali (ertelendi); sıradaki Dalga 3. <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 1 (O1–O7) bitti: 6 not bölündü, komsu-gerekce, dirHygiene, AUDIT ölçüm satırı. Sıradaki: Dalga 2 (G1, G3, G2). Açık: yol haritasındaki Dalga 2–10. <!-- alan: obsidian -->
 - 31.12.2026: glob@14 ailesinde yeni moderate uyarı (GHSA-c2rc, ph72, w4g8; yalnız derleme aracı zinciri): override glob@^14 → 15.0.20, npm audit 0, asar paketleme denendi. Açık: yok. <!-- alan: ci-cd -->
-- 31.12.2026: Kasa yol haritası yazıldı: docs/brain/KASA-YOL-HARITASI.md, 10 dalga, 87 kimlikli madde (O, G, C, T, F, D, P, E, W, S). Sıradaki: O1, O2, O6, O7, G1. Açık: yol haritasındaki maddeler sırayla. <!-- alan: obsidian -->
 <!-- durum:end -->

@@ -102,6 +102,28 @@ function analitik(root) {
   return ["ANALITIK.md", wrap("Analitik olay sözlüğü", "Gönderilebilecek anonim olay adları ve rıza kapısı", t, body)];
 }
 
+/** W4: SECURITY.md (TR) "Otomatik korumalar" maddeleri ↔ anılan kod yolları ↔ onları anan testler. */
+function guvenlik(root) {
+  const sec = rd(root, "SECURITY.md");
+  const start = sec.indexOf("### Otomatik korumalar");
+  const end = sec.indexOf("\n## English");
+  const block = start >= 0 ? sec.slice(start, end > start ? end : undefined) : "";
+  const items = block.split("\n").filter((l) => /^- /.test(l)).map((l) => l.slice(2));
+  const tests = ls(root, "scripts/tests", /\.test\.cjs$/).map((f) => [f, rd(root, `scripts/tests/${f}`)]);
+  let covered = 0;
+  const rows = items.map((it, i) => {
+    const paths = [...new Set([...it.matchAll(/`((?:electron|src|scripts|server|\.github)\/[\w./-]+?\.(?:cjs|mjs|ts|tsx|yml))`/g)].map((m) => m[1]))].filter((p) => existsSync(join(root, p)));
+    const chans = [...new Set([...it.matchAll(/`([a-z]+:[A-Za-z]+)(?:\/[A-Za-z]+)?`/g)].map((m) => m[1]))];
+    const keys = [...paths.map((p) => p.split("/").pop()), ...chans];
+    const owners = keys.length ? tests.filter(([, body]) => keys.some((k) => body.includes(k))).map(([f]) => f) : [];
+    if (owners.length) covered++;
+    const text = it.replace(/`/g, "").slice(0, 100) + (it.length > 100 ? "…" : "");
+    return `| ${i + 1} | ${esc(text)} | ${[...paths.map((p) => `\`${p}\``), ...chans.map((c) => `\`${c}\``)].join("<br>") || "—"} | ${owners.slice(0, 4).map((x) => `\`${x}\``).join("<br>") || "—"} |`;
+  });
+  const body = `SECURITY.md "Otomatik korumalar" bölümünde ${items.length} madde var; ${covered} maddede anılan koda bağlı en az bir test bulundu (test metninde dosya adı ya da IPC kanalı geçer). \`—\` kod yolu anılmayan ya da testi dosya adıyla anmayan maddedir; bunlar eksik demek değildir, eşleme sezgiseldir.\n\n| # | Koruma (özet) | Kod | Testler |\n|---|---|---|---|\n${rows.join("\n")}`;
+  return ["GUVENLIK-ESLEME.md", wrap("Güvenlik koruma eşlemesi", "SECURITY.md korumaları, anılan kod yolları ve onları anan testler", JSON.stringify([items, rows]), body)];
+}
+
 /** D13: aksiyon kimlik kartları (tek tablo). */
 function kartlar(root) {
   const acts = actionsOf(root);
@@ -114,7 +136,7 @@ function kartlar(root) {
 
 export function generate(root = ROOT) {
   // Lisans belgesi kurulu node_modules ister; yoksa (ör. bağımlılıksız ortam) üretilmez ve bayat sayılmaz
-  const parts = [workflows(root), betikler(root), testler(root), ortam(root), i18n(root), analitik(root), kartlar(root)];
+  const parts = [workflows(root), betikler(root), testler(root), ortam(root), i18n(root), analitik(root), kartlar(root), guvenlik(root)];
   if (existsSync(join(root, "node_modules", ".package-lock.json")) || existsSync(join(root, "node_modules", "vite"))) parts.push(lisans(root));
   return new Map(parts.map(([f, t]) => [`${KATALOG_DIR}/${f}`, t]));
 }

@@ -169,6 +169,9 @@ npm run electron:build:linux   # Linux AppImage + .deb (Linux makinesinde)
 | `npm test` | Tüm testler (gerçek git ve geçici depolar, sahte Ollama dahil) |
 | `npm run vault` / `npm run vault:check` | Obsidian bağlantı sistemi: kasa haritası (`docs/brain/MAP.md`), aksiyon bağlantı blokları, durum/sürüm notu dizinleri, wiki TR↔EN geçişi, grafik renkleri (not türüne göre), kasa tuvali (`MAP.canvas`), karar günlüğü aylık arşivi ve Bases tabloları/şablonlar üretilir; denetim tüm notların tek, bağlı bir grafikte olduğunu doğrular (`brain` ve `brain:check` ikisini de çalıştırır) |
 | `npm run taslak` / `npm run taslak:onayla` | Devir/karar notu taslağı: değişen dosya yollarından (içerik yok) git dışı taslak üretir; `<…>` alanları doldurulmadan onaylanmaz, onayda `durum.d` notu ve karar günlüğü kaydı yazılır |
+| `npm run beyin -- <aksiyon>` | Bir alan için okuma planı: aksiyon, ayrıntı notları, izlenen kod, koruyan testler, ilgili kararlar |
+| `npm run katalog` / `npm run katalog:check` | Koddan üretilen kataloglar (`docs/brain/katalog/`): iş akışları, betikler, testler, ortam, lisans, i18n, analitik, güvenlik eşlemesi |
+| `npm run kasa:stil` | Kasa yazım ve tutarlılık denetimi (ISO tarih, e-posta, anahtar kalıbı, sayı sapması, bağlam bütçesi) |
 | `npm run kasa:bekci` | Haftalık kasa raporu (bayat belge, boyut bütçesi + bölme taslağı, karar yaşlanması, gizli bilgi şüphesi, dış istek envanteri); hiçbir dosyayı değiştirmez, CI'da haftalık tek issue açar |
 | `npm run docs:secrets` | Belgelerde API anahtarı/IP/e-posta/UUID taraması (değer raporlanmaz); `--strict` bulguda çıkış 1 |
 | `npm run egress:check` | Koddaki dış konakları KVKK envanteriyle karşılaştırır; listede olmayan konak hata |
