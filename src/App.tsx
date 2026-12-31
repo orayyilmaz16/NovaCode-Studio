@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useMemo, useCallback, useSyncExtern
 import { buildGitDecor } from './services/gitScope';
 import { useTrust } from './services/trustService';
 import { useExtSandbox } from './services/useExtSandbox';
-import { useSettingValue, useSettingsActions, useSettingsEffect, useSettingsGetter } from './services/SettingsContext';
+import { useSettingsActions, useSettingsEffect, useSettingsGetter } from './services/SettingsContext';
 import { useAppSettings } from './services/useAppSettings';
 import { useLastCommit } from './services/useLastCommit';
 import { useCollabToken } from './services/useCollabToken';
@@ -59,6 +59,7 @@ import './i18n/uiTextComp'; // oturum, onay ve günlük metinleri (açılışta 
 import { type UnsavedChoice } from './components/AppDialogs';
 import { track } from './services/analytics';
 import { useEvent } from './services/useEvent';
+import { useAgentWindowBridge } from './services/useAgentWindowBridge';
 import { useFocusTrap } from './services/useFocusTrap';
 import { forgetRecentFolder } from './services/recentFolders';
 import { pushRecent } from './services/recentFiles';
@@ -78,7 +79,7 @@ import { AppOverlays } from './components/AppOverlays';
 import { AppEditorColumn } from './components/AppEditorColumn';
 import { AppSidebar } from './components/AppSidebar';
 import { AppRightPanels } from './components/AppRightPanels';
-import { runSandboxed, useFormatSettings, useAgentWindowEffects, useDiffTabRefresh } from './services/useAppEffects';
+import { runSandboxed, useFormatSettings, useDiffTabRefresh } from './services/useAppEffects';
 
 const useDebugStatus = () => useSyncExternalStore(subscribeDebug, () => getDebugState().status, () => getDebugState().status);
 // Ayar anahtar grupları (P-13): modül düzeyinde sabit; useSettingsEffect bu dizilere göre yeniden kurulur.
@@ -716,36 +717,8 @@ export function App() {
   const projectName = currentRootPath ? currentRootName : '';
   // Yapay zekâ paneli: üst çubuktaki simgeyle (ve Ctrl+Shift+L) açılıp kapanır; panel sağda yerleşik kalır
   const aiOpen = !showLanding && showRightPanel === 'ai';
-  // Ayrı Ajanlar penceresi (Electron): görev çubuğunda kendi öğesi. Açıkken sohbet orada akar; ana pencerede yan panel/yüzen pencere açılmaz.
-  const [agentWinOpen, setAgentWinOpen] = useState(false);
-  // Agent Window düğmesi klasör açık olmasa da görünür (yalnız ayardan kapatılabilir)
-  const agentWinButton = useSettingValue('agentWinButton') !== false;
-  const agentWinPrewarm = useSettingValue('agentWinPrewarm') !== false;
-  const agentWinOnTop = useSettingValue('agentWinAlwaysOnTop') === true;
-  const agentButtonVisible = aiButtonVisible && agentWinButton;
-  useAgentWindowEffects(agentWinPrewarm, agentWinOnTop, setAgentWinOpen);
-  // Ajan penceresinde uzak klasör açıldı: ana süreçteki etkin bağlantıdan çalışma alanı ana pencerede de kurulur
-  const adoptRemoteFromAgent = useEvent(async () => {
-    const api = window.electronAPI;
-    try {
-      const st = await api?.ssh?.status();
-      const act = st?.active;
-      if (!api || !act?.root) return;
-      const host = st?.hosts?.find((h: { id: string }) => h.id === act.hostId);
-      const tree = await api.readDirectory(act.root);
-      applyWorkspace({ rootPath: act.root, rootName: act.root.split('/').filter(Boolean).pop() ?? '/', trusted: true, remote: { hostId: act.hostId, name: host?.name ?? '' }, tree });
-    } catch { /* bağlantı arada düştüyse çalışma alanı değişmez */ }
-  });
-  const onAgentRequest = useEvent((kind: string, data?: unknown) => {
-    if (kind === 'open-file' && typeof data === 'string') void openFileAt(data);
-    else if (kind === 'open-settings') openSettingsAt('ai');
-    else if (kind === 'open-mcp') pickSidebarForce('mcp');
-    else if (kind === 'open-remote') { setShowLanding(false); setShowRemote(true); }
-    else if (kind === 'remote-opened') void adoptRemoteFromAgent();
-    else if (kind === 'workspace-opened' && data && typeof data === 'object') { setShowLanding(false); applyWorkspace(data as Parameters<typeof applyWorkspace>[0]); }
-    else if (kind === 'dock') { setShowLanding(false); setShowSettings(false); setShowRightPanel('ai'); }
-  });
-  useEffect(() => window.electronAPI?.agentWin?.onRequest(onAgentRequest), [onAgentRequest]);
+  // Ayrı Ajanlar penceresi (Electron): src/services/useAgentWindowBridge.ts (işlemler olay anında okunur: pickSidebarForce aşağıda tanımlı)
+  const { agentWinOpen, agentButtonVisible } = useAgentWindowBridge(aiButtonVisible, () => ({ applyWorkspace, openFileAt, openSettingsAt, pickSidebarForce, setShowLanding, setShowRemote, setShowSettings, setShowRightPanel }));
   const { toggleAgent, toggleAI, toggleFullScreen, toggleZen, zenToggleRef, zenActiveRef, pickSidebar, pickSidebarForce } = usePanelActions({
     agentOpen, setAgentOpen, agentWinOpen, aiOpen, showRightPanel, setShowRightPanel, setShowLanding, setShowSettings,
     zen, setZen, zenSnap, sidebarVisible, setSidebarVisible, showBottomTerminal, setShowBottomTerminal, activeSidebarTab, setActiveSidebarTab, refreshGitStatus,
