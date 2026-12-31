@@ -1,5 +1,5 @@
 {
-  "_inceleme": "18.12.2026",
+  "_inceleme": "31.12.2026",
   "_not": "Elle incelenmiş IPC işleyicileri (18.12.2026): gövdede işaret yok ama doğrulama yardımcı işlevde ya da girdi tehlikesiz. Yeni işaretsiz işleyici bu listeye NEDENİYLE eklenmeden testi geçemez.",
   "ai:complete": "gövdede id uzunluk/boşluk denetimi; istek içeriği completeCode içinde sınırlanır",
   "ai:completeWarm": "model adı pickModel ile izinli listeden seçilir; adres sabit loopback",
@@ -28,5 +28,9 @@
   "search:cancel": "String(id) ile harita araması; yoksa etkisiz",
   "git:worktreeAdd": "24.12.2026: depo yolu guard (isValidPath); dir `wt.validNewDir` (mutlak, `..`/`.git`/NUL/uzunluk), dal `branchOk` (check-ref-format, `-` ile başlayamaz), create boolean zorunlu, dolu klasör reddedilir; yol git'e `--` sonrası verilir",
   "git:worktreeRemove": "24.12.2026: depo yolu guard; dir yalnız `git worktree list` çıktısında bulunan yola eşleşirse (`wt.removable`) kullanılır, ana/kilitli ağaç reddedilir, --force yok, yol `--` sonrası",
-  "ai:modelContext": "25.12.2026: model adı MODEL_RE ile doğrulanır (yalnız harf/rakam/._:/@-, en çok 100), taban adres isLoopback ile yerele sabit, 4 sn zaman aşımı"
+  "ai:modelContext": "25.12.2026: model adı MODEL_RE ile doğrulanır (yalnız harf/rakam/._:/@-, en çok 100), taban adres isLoopback ile yerele sabit, 4 sn zaman aşımı",
+  "ssh:transferDrop": "31.12.2026: dizi, ≤ MAX_DROP öğe; her yol dize, ≤ 4096, mutlak, NUL ve UNC yok; hedef uploadDest ile uzak köke bağlanır; yüklemeden önce kullanıcı onay penceresi (dialog) açılır",
+  "extsb:search": "31.12.2026: dir eklenti adı NAME_RE ile doğrulanır (yol ayırıcı kabul etmez), sorgu ≤ 400 karakter; arama yalnız eklenti klasöründe",
+  "workspace:recent-forget": "31.12.2026: yol dosya sistemine dokunmaz; yalnız son klasörler listesinden dize eşitliğiyle çıkarır (dize, ≤ 4096) ya da null ile listeyi boşaltır",
+  "viewer:copyPath": "31.12.2026: gönderen ana pencere (fromMain) ve isJsonPath; dosyaya dokunmaz, yalnız yolu panoya yazar"
 }

@@ -1,0 +1,22 @@
+// Ajanın dışarı veri götüren iki kapısı (PROJE-YOL-HARITASI C8): MCP araç çağrısı ve .http istemcisi. Onay sırası kaynakta sabitlenir.
+const fs = require('fs');
+const path = require('path');
+const root = path.join(__dirname, '..', '..');
+let fails = 0;
+const ok = (c, m) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m); };
+const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+const mcp = read('electron/mcp/mcp.cjs');
+const start = mcp.indexOf('async callFromAgent(');
+const body = mcp.slice(start, mcp.indexOf('saveUserConfig(', start));
+const iReadOnly = body.indexOf('if (!readOnly)');
+const iApprove = body.indexOf('await approve(');
+const iReject = body.indexOf('Kullanıcı reddetti');
+const iCall = body.indexOf('.callTool(');
+ok(iReadOnly > 0 && iApprove > iReadOnly && iReject > iApprove && iCall > iReject, 'MCP: salt okunur olmayan araç, çağrıdan ÖNCE kullanıcı onayı ister; red çağrıyı durdurur');
+ok(/isBlocked\(/.test(body) && body.indexOf('isBlocked(') < iCall, 'MCP: kapatılan araç çağrılmaz');
+ok(/destructive:\s*!!\(tdef && \(tdef\.destructive \|\| tdef\.unannotated\)\)/.test(body), 'MCP: yıkıcı ya da işaretsiz araç yıkıcı sayılır (oturum izni sunulmaz)');
+ok(/ctx\.mcp\.callFromAgent\(name, input, \{ approve/.test(read('electron/ai/ai-tools.cjs')), 'ajan araç döngüsü MCP çağrısına onay işlevini geçirir');
+const http = read('electron/dev/http-client.cjs');
+ok(/ipcMain\.handle\('http:send', \(_e, req\) => send\(req, guard\)\)/.test(http), '.http istemcisi: istek yalnız kullanıcı eylemiyle gelen IPC üzerinden gönderilir, ağ koruması (guard) geçirilir');
+ok(!/setInterval|setTimeout\([^)]*send\(/.test(http), '.http istemcisi kendiliğinden/zamanlayıcıyla istek atmaz');
+process.exit(fails ? 1 : 0);

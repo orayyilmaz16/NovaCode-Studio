@@ -111,6 +111,16 @@ const fakeKey = '-'.repeat(5) + 'BEGIN PRIVATE' + ' KEY' + '-'.repeat(5) + '\nMI
   const keys = ['aiRisk_write', 'aiRisk_network', 'aiRisk_destructive', 'aiRisk_privileged', 'aiRisk_secret', 'optProfFull', 'optProfReadonly', 'optProfFolder', 'optProfTests', 'set_aiAgentProfile', 'setDesc_aiAgentProfile', 'set_aiAgentProfileDir', 'setDesc_aiAgentProfileDir', 'set_aiAgentMaxRepeat', 'setDesc_aiAgentMaxRepeat', 'alTitle', 'alEmpty', 'alExport', 'alCols'];
   ok(keys.every((k) => { const i = tx.indexOf(`  ${k}: {`); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); }), 'metinler 8 dilde');
   ok(/ActionLog runId/.test(fs.readFileSync(path.join(ROOT, 'src/components/AIAssistant.tsx'), 'utf8')) && /data-risk/.test(fs.readFileSync(path.join(ROOT, 'src/components/AIAssistant.tsx'), 'utf8')), 'arayüz: risk etiketi ve eylem günlüğü bağlı');
+  // Bozuk/gizlenmiş komutlar (PROJE-YOL-HARITASI I1): tek &, grup işaretleri ve eksik tırnak gerçek komutu "read" gibi göstermemeli
+  const lvl = (c) => G.classifyCommand(c).level;
+  ok(lvl('ls & rm -rf x') === 'destructive', 'tek & ile arka plana atılan ikinci komut sınıflanır');
+  ok(lvl('(rm -rf x') === 'destructive' && lvl('{ rm -rf x; }') === 'destructive' && lvl('! rm -rf x') === 'destructive', 'grup/olumsuzlama işareti komutu gizlemez');
+  ok(lvl('ls\u0000; rm -rf x') === 'destructive' && lvl('echo "abc; rm -rf /') === 'destructive', 'NUL ve kapanmayan tırnak komutu gizlemez');
+  ok(lvl('npm test 2>&1') !== 'destructive' && lvl('npm test &> out.txt') !== 'destructive', '2>&1 ve &> yönlendirmesi bölünmez');
+  ok(lvl('\u0000') !== 'read' && ['read'].includes(lvl('')), 'NUL tek başına salt okunur sayılmaz');
+  const TL = require(path.join(ROOT, 'electron/ai/ai-tools.cjs'));
+  const weird = ['ls & rm x', '(npm test)', 'npm test\nrm x', 'echo "unterminated', 'npm run build\u0000', 'npm test; ', '$(npm test)'];
+  ok(weird.every((c) => !TL.isSafeCommand(c)), 'bozuk/birleşik komut hiçbir zaman "güvenli komut" (onaysız) sayılmaz');
   fs.rmSync(root, { recursive: true, force: true });
   console.log(fails ? `\n${fails} test başarısız` : '\nagent-guard testleri geçti');
 })();

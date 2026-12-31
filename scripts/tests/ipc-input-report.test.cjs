@@ -33,6 +33,8 @@ const path = require('node:path');
   const reviewed = JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'ipc-reviewed.json'), 'utf8'));
   const res = pending(real.filter((x) => x.args.length && x.validated === false), real, reviewed);
   ok(res.pending.length === 0, 'gerçek depo: incelenmemiş doğrulamasız IPC işleyici yok -> ' + res.pending.map((x) => x.channel).join(','));
+  const pathOpen = real.filter((x) => x.args.length && x.pathChecked === false && !Object.prototype.hasOwnProperty.call(reviewed, x.channel));
+  ok(pathOpen.length === 0, 'gerçek depo: yol adlı argüman alıp doğrulayıcısı görünmeyen her işleyici elle incelenmiş -> ' + pathOpen.map((x) => x.channel).join(','));
   ok(res.stale.length === 0, 'ipc-reviewed.json bayat kanal içermiyor -> ' + res.stale.join(','));
   ok(Object.entries(reviewed).filter(([k]) => !k.startsWith('_')).every(([, v]) => typeof v === 'string' && v.length >= 12), 'her incelenmiş kayıtta açıklayıcı neden var');
   console.log(`ipc-input-report: ${n} denetim geçti`);

@@ -5,7 +5,7 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 <!-- vault:topics:start -->
 **Konular (tahmini, aksiyon tetikleyicilerine göre):**
 
-- [[obsidian]] (10): [[DECISIONS#31.12.2026 — kasa Beyin gezgini v2 (Dalga 8)|31.12.2026 — [kasa  Beyin gezgini v2 (Dalga 8)]] · [[DECISIONS#31.12.2026 — kasa Yol haritasının kalanı kapatıldı (Dalga 12)|31.12.2026 — [kasa  Yol haritasının kalanı kapa…]] · [[DECISIONS#31.12.2026 — kasa Kurucu kararları uygulandı ve ertelenenler tamamlandı (Dalga 11)|31.12.2026 — [kasa  Kurucu kararları uygulandı …]] …(+7)
+- [[obsidian]] (11): [[DECISIONS#31.12.2026 — kasa Proje ve depo geneli yol haritası eklendi (kurucu isteği)|31.12.2026 — [kasa  Proje ve depo geneli yol ha…]] · [[DECISIONS#31.12.2026 — kasa Beyin gezgini v2 (Dalga 8)|31.12.2026 — [kasa  Beyin gezgini v2 (Dalga 8)]] · [[DECISIONS#31.12.2026 — kasa Yol haritasının kalanı kapatıldı (Dalga 12)|31.12.2026 — [kasa  Yol haritasının kalanı kapa…]] …(+8)
 - [[security-kvkk]] (6): [[DECISIONS#31.12.2026 — kvkk Üst belge tutarlılığı (Dalga 9–10)|31.12.2026 — [kvkk  Üst belge tutarlılığı (Dalg…]] · [[DECISIONS#31.12.2026 — ci Yeni üretilen tuvaller iş akışı, bot PR, karar zaman çizelgesi, dış istek (Dalga 3)|31.12.2026 — [ci  Yeni üretilen tuvaller: iş ak…]] · [[DECISIONS#30.12.2026 — kvkk Açılış hızı kovaları (RUM) mevcut rızalı analitiğe eklendi|30.12.2026 — [kvkk  Açılış hızı kovaları (RUM) …]] …(+3)
 - [[docs/brain/actions/audit|audit]] (5): [[DECISIONS#30.12.2026 — performans Performans turu ölçülmüş işler yapıldı, kazancı küçük olanlar yapılmadı|30.12.2026 — [performans  Performans turu: ölçü…]] · [[DECISIONS#30.12.2026 — güvenlik harden-runner (izleme kipi) ve Trivy imaj taraması eklendi|30.12.2026 — [güvenlik  harden-runner (izleme k…]] · [[DECISIONS#29.12.2026 — güvenlik CI/CD güvenlik sertleştirmesi zizmor, Scorecard, npm audit signatures (yeni araçlar)|29.12.2026 — [güvenlik  CI/CD güvenlik sertleşt…]] …(+2)
 - [[performance]] (5): [[DECISIONS#30.12.2026 — kasa Kasa ve beyin iyileştirme akışı (kurucu onayı)|30.12.2026 — [kasa  Kasa ve beyin iyileştirme a…]] · [[DECISIONS#30.12.2026 — ci main korumasına imzalı commit zorunluluğu (`required_signatures`) ve ertelenen CI/CD işlerinin kapanışı|30.12.2026 — [ci  main korumasına imzalı commit…]] · [[DECISIONS#30.12.2026 — performans Performans turu ölçülmüş işler yapıldı, kazancı küçük olanlar yapılmadı|30.12.2026 — [performans  Performans turu: ölçü…]] …(+2)
@@ -21,7 +21,10 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[i18n]] (1): [[DECISIONS#29.12.2026 — git `public/vs/language/` (kullanılmayan AMD dil hizmetleri) kaldırıldı|29.12.2026 — [git  `public/vs/language/` (kulla…]]
 <!-- vault:topics:end -->
 
-### 31.12.2026 — [kasa] Proje ve depo geneli yol haritası eklendi (kurucu isteği)
+### 31.12.2026 — [güvenlik] Dalga 3: push öncesi gizli bilgi kapısı her zaman açık, CSP görsel konakları daraltıldı
+`pre-push` artık itilecek satırlarda anahtar/token/özel anahtar bulursa push'u durdurur (yerel, ağsız, değer yazılmaz; test dosyaları ve `gizli-izin` işaretli satırlar atlanır); gitleaks CI'da ayrıca sürer. Ana pencere CSP `img-src` düz `https:` yerine yalnız `open-vsx.org` ve `avatars.githubusercontent.com`. Ajan komut sınıflandırıcısı tek `&`, grup işaretleri ve `!` ile gizlenen komutu artık gerçek riskiyle gösterir. Kurulum betiği taşıyan paketler `scripts/install-scripts-baseline.json`'da nedenleriyle kayıtlı, yenisi testi kırar. Etki: kişisel veri işlenmez, yurt dışı aktarım yok.
+
+## 31.12.2026 — [kasa] Proje ve depo geneli yol haritası eklendi (kurucu isteği)
 Belge: `PROJE-YOL-HARITASI.md` (18 bölüm, kimlikli maddeler, efor/risk, 10 dalga, kurucu kararı ve "yapılmayacaklar" listesi). Kaynak: BACKLOG, AUDIT, ACIK-ISLER, CI/CD kaydı, depo ölçümleri; kanıtsız rakam yazılmadı. Hiçbir madde uygulanmadı; her biri ayrı PR ile sırayla yapılır. Kurucu kararı gerektirenler (imzalama, GitHub App, hukuk onayı, analitik sunucusu, proje e-postası vb.) ayrı bölümde.
 
 ## 31.12.2026 — [kvkk] Üst belge tutarlılığı (Dalga 9–10)
@@ -129,13 +132,8 @@ Kurucu "hepsi kontrollü, risksiz" dedi. Bot-PR hatlarının (7 iş akışı) or
 - **Neden:** Beta.3 denemesinde rozet çıktı ama kurucu pencereyi beklediği için fark etmedi.
 - **Sonuç:** Aynı bekleyen kayıt için tekrar açılmaz; geri dönüşte ve ayar kapalıyken açılmaz.
 
-## 28.12.2026 — [genel] Kurulum aralığı penceresi: ayrı yardımcı süreç (Windows PowerShell/WPF, Linux zenity, macOS yok)
-- **Karar:** kurulum sırasında editör kapalıyken (10-20 sn) görünür ilerleme için editör kapanırken ayrı bir süreç küçük pencere açar (kurucu seçimi). Windows'ta PowerShell + WPF; betik dosya değil stdin'den sabit metin olarak verilir.
-- **Neden:** editörün kendisi kapalıyken çizemez; kurulum dizinindeki hiçbir şey kullanılamaz (üzerine yazılır). Alternatifler: Windows kurulum penceresi (yüzde gerçek ama tema uymaz), boşluğu bırakmak. Yüzde bilerek TAHMİN (kurulum yüzde bildirmez) ve pencerede "tahmini" yazar. Riskler ve kapatma: PowerShell/AV engeli olursa pencere açılmaz, kurulum etkilenmez; girdi doğrulama, base64, kabuksuz başlatma, zaman aşımları; `NOVA_NO_UPDATE_HELPER=1` ile kapatılır. KVKK: ağ yok, kişisel veri yok; yalnız yerel süre ölçümü.
-- **Sonuç / geri dönüş:** `update-helper.cjs` ve `startHelper`/`killHelper` çağrıları kaldırılırsa kurulum eskisi gibi sessizdir. macOS'ta uygulanmadı (gerekmiyor).
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (216) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (217) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

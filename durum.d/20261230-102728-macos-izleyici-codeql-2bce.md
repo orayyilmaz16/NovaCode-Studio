@@ -1,1 +1,0 @@
-- 30.12.2026: macOS gece testi (ext-sandbox-host) kirigi: FSEvents bos 'extensions' olayi, darwin'de atlandi (yerelde denenemedi, kanit gece kosusu). CodeQL js/bad-code-sanitization (memory-soak-desktop) duzeltildi. <!-- alan: extensions -->
