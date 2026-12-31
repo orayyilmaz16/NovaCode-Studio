@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.21 - 31.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Gizlilik sayfası:** uygulamanın bağlandığı adresler listesine Electron sürüm bilgisi ve Open VSX indirme ağı eklendi; liste artık kodun dış istek envanteriyle testle eşleniyor.
+
+### English
+#### Improvements
+- **Privacy page:** the list of addresses the app connects to now includes the Electron version info and the Open VSX download network; it is now tested against the code's outbound-request inventory.
+
 ## 1.44.20 - 31.12.2026
 <!-- level: patch -->
 ### Türkçe
