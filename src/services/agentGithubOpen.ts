@@ -1,11 +1,12 @@
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextAgentWin';
+import { readJson, writeJson } from './localStore';
 
 const PATHS_KEY = 'nova.agentWin.gh.paths';
 const ERR: Record<string, TextKey> = { exists: 'agentWinGhErrExists', 'clone-failed': 'agentWinGhErrClone' };
 
-const loadPaths = (): Record<string, string> => { try { const o = JSON.parse(localStorage.getItem(PATHS_KEY) || '{}'); return o && typeof o === 'object' ? o : {}; } catch { return {}; } };
-const savePaths = (v: Record<string, string>) => { try { localStorage.setItem(PATHS_KEY, JSON.stringify(v)); } catch { /* depolama kapalı */ } };
+const loadPaths = (): Record<string, string> => { const o = readJson<unknown>(PATHS_KEY, {}); return o && typeof o === 'object' ? (o as Record<string, string>) : {}; };
+const savePaths = (v: Record<string, string>) => { writeJson(PATHS_KEY, v); };
 
 /**
  * GitHub deposunu Agent Window'da klasör olarak açar: daha önce klonlanmış klasör (son klasörlerdeyse) doğrudan açılır,

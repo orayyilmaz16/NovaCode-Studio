@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Devir notlarındaki açık işler: tarih, alan, metin, otomatik doğrulama var mı
-kaynak-ozeti: c2bcecb6ca85
+kaynak-ozeti: 48a83a896d9c
 ---
 # Açık işler
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `c2bcecb6ca85`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `48a83a896d9c`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 40 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
 
@@ -50,4 +50,4 @@ kaynak-ozeti: c2bcecb6ca85
 | 31.12.2026 | proje-dalga-6-hazirlik | security-kvkk | C15 fuse paketli denemesi, I11 ajan penceresi gezintisi. | yok |
 | 31.12.2026 | proje-dalga-6d | ui-design | G1 kalan sekme durumu (openFiles/handleCloseTab) ve olay işleyicileri. | yok |
 | 31.12.2026 | proje-g3b | monitoring | G3 kalan kayıtlar (modül modül, mainWindow/workspaceRoot kapanışlarına bağlı). | yok |
-| 31.12.2026 | proje-g4c | security-kvkk | G4 JSON/liste çağrıları (~45) ve AYARLAR bağlama; G1 sekme durumu; G2; G3 kalan. | yok |
+| 31.12.2026 | proje-g4d | security-kvkk | G4 okuma tarafı ve ~35 çağrı, AYARLAR bağlama; G1 sekme durumu; G2; G3 kalan. | yok |

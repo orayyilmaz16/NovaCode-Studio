@@ -3,6 +3,7 @@
 import { getUiLang } from '../i18n/uiText';
 import { loadSettings } from './settings';
 import { stripAnsi, type TestSummary } from './testParse';
+import { writeJson } from './localStore';
 
 export const MAX_CONTEXT = 6000;
 const baseName = (p: string) => p.split(/[\\/]/).pop() ?? p;
@@ -104,7 +105,7 @@ export function loadWatches(): string[] {
 }
 
 export function saveWatches(list: string[]) {
-  try { window.localStorage.setItem(WATCH_KEY, JSON.stringify(list.slice(0, MAX_WATCHES))); } catch { /* depolama kapalı */ }
+  writeJson(WATCH_KEY, list.slice(0, MAX_WATCHES));
 }
 
 export interface WatchValue { value?: string; error?: string }

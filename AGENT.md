@@ -155,7 +155,8 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
-- 31.12.2026: G4 dilim 3: 11 bayrak çağrısı localStore'a taşındı; eski G1/G3/G4 devir notlarındaki yinelenen açık işler tek nota indirildi. Açık: G4 JSON/liste çağrıları (~45) ve AYARLAR bağlama; G1 sekme durumu; G2; G3 kalan. <!-- alan: security-kvkk -->
+- 31.12.2026: G4 dilim 4: 8 JSON yazma çağrısı writeJson/removeKey'e taşındı; yardımcı genel localStorage'a da düşer. Açık: G4 okuma tarafı ve ~35 çağrı, AYARLAR bağlama; G1 sekme durumu; G2; G3 kalan. <!-- alan: security-kvkk -->
+- 31.12.2026: G4 dilim 3: 11 bayrak çağrısı localStore'a taşındı; eski G1/G3/G4 devir notlarındaki yinelenen açık işler tek nota indirildi. Açık: yok (sonraki devir notunda: proje-g4d). <!-- alan: security-kvkk -->
 - 31.12.2026: G4 dilim 2: localStore.ts yardımcısı + test, iki ajan panelinde kullanıldı. Açık: yok (sonraki devir notunda: proje-g4c). <!-- alan: security-kvkk -->
 - 31.12.2026: G3 dilim 2: kapanış akışı electron/app/close-flow.cjs'e taşındı (main 528 satır), 18 denetimli birim test, açılış denendi. Açık: G3 kalan kayıtlar (modül modül, mainWindow/workspaceRoot kapanışlarına bağlı). <!-- alan: monitoring -->
 - 31.12.2026: G3 dilim 1: crashlog ve win IPC kanalları electron/app/shell-ipc.cjs'e taşındı (main 569 satır), açılış denendi. Açık: yok (sonraki devir notunda sürüyor: proje-g1, proje-g3b, proje-g4b). <!-- alan: monitoring -->
@@ -164,5 +165,4 @@ Kurallar:
 - 31.12.2026: G4 dilim 1: yerel depo anahtar kaydı (83 anahtar) + test. Açık: yok (sonraki devir notunda sürüyor: proje-g1, proje-g3b, proje-g4b). <!-- alan: security-kvkk -->
 - 31.12.2026: G1 dilim 4: useAgentWindowBridge (App.tsx 1122 satır, render/smoke geçti). Menü/komut kayıtları zaten appMenus.ts'te. Açık: G1 kalan sekme durumu (openFiles/handleCloseTab) ve olay işleyicileri. <!-- alan: ui-design -->
 - 31.12.2026: G1 dilim 3: shellLayout + useRecentFolders (App.tsx 1149 satır, render ve smoke geçti). Açık: yok (sonraki devir notunda sürüyor: proje-g1, proje-g3b, proje-g4b). <!-- alan: ui-design -->
-- 31.12.2026: G1 dilim 2: useLastCommit (App.tsx 1164 satır, render bütçesi ve smoke geçti). Açık: yok (sonraki devir notunda sürüyor: proje-g1, proje-g3b, proje-g4b). <!-- alan: ui-design -->
 <!-- durum:end -->

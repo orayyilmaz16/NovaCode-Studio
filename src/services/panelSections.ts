@@ -1,6 +1,7 @@
 // Açılır/kapanır panel bölümlerinin durumu: yerelde saklanır (sonraki açılışta aynı kalır), React dışından da değiştirilebilir.
 // Hata ayıklama paneli kullanır; yalnız açık/kapalı bilgisi tutulur, içerik tutulmaz.
 import { useSyncExternalStore } from 'react';
+import { writeJson } from './localStore';
 
 const KEY = 'nova.debug.sections';
 
@@ -19,7 +20,7 @@ let map: Record<string, boolean> | null = null;
 const listeners = new Set<() => void>();
 const get = () => (map ??= read());
 const emit = () => { listeners.forEach((l) => l()); };
-const persist = () => { try { window.localStorage.setItem(KEY, JSON.stringify(get())); } catch { /* depolama kapalı */ } };
+const persist = () => { writeJson(KEY, get()); };
 const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
 
 /** Bölüm açık mı (kayıt yoksa varsayılan). */

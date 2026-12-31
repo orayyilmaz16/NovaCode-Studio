@@ -4,6 +4,7 @@
 // Gizli değer izi olan metin kaydedilmez. Test: context-sets.test.cjs
 import { hasSecret } from './secretScan';
 import { slugName } from './promptLibrary';
+import { writeJson } from './localStore';
 
 export interface CtxSet { name: string; text: string; savedAt: number }
 export const CTX_KEY = 'nova.ctx.sets';
@@ -40,5 +41,5 @@ export function loadSets(): CtxSet[] {
   } catch { return []; }
 }
 export function storeSets(list: readonly CtxSet[]): void {
-  try { window.localStorage.setItem(CTX_KEY, JSON.stringify(list)); } catch { /* dolu/yasak depolama */ }
+  writeJson(CTX_KEY, list);
 }
