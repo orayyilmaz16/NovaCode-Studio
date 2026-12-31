@@ -160,5 +160,5 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | `.github/workflows/windows-tests.yml` | Windows ve macOS testleri (gece) | `testler` (Testler (${{ matrix.label }})), `bildir` (Issue aç / güncelle / kapat) |
 
 ## Md haritası
-245 md dosyası; tam tablo (ad, yol, amaç): [[MD-HARITASI]] (`docs/brain/katalog/MD-HARITASI.md`). Gezinme için [[MAP]].
+247 md dosyası; tam tablo (ad, yol, amaç): [[MD-HARITASI]] (`docs/brain/katalog/MD-HARITASI.md`). Gezinme için [[MAP]].
 

@@ -23,6 +23,6 @@ Ayarlar → Güncelleme kanalı → Beta seçenlere `vX.Y.Z-beta.N` ön sürüml
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[versioning]]
-- **Kardeş notlar:** [[versioning-beta-kanali-gercek-istemcide-ayar-okunmu]] · [[versioning-bulut-etiket]] · [[versioning-otomatik-yayin-onay-sorulmaz-28-12-2026]]
+- **Kardeş notlar:** [[marka-taramasi]] · [[versioning-beta-kanali-gercek-istemcide-ayar-okunmu]] · [[versioning-bulut-etiket]] · [[versioning-otomatik-yayin-onay-sorulmaz-28-12-2026]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

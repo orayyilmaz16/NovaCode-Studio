@@ -132,6 +132,7 @@ purpose: Her md dosyası için ad, yol ve amaç
 | `git-gecmis-arama-stash-bisect` | `docs/brain/details/git-gecmis-arama-stash-bisect.md` | Geçmiş süzgeci/araması, 300+ satır sanallaştırma, iki sürüm farkı, stash yönetimi ve bisect rehberi ayrıntıları |
 | `git-gecmis-dallar` | `docs/brain/details/git-gecmis-dallar.md` | Durum çubuğu commit geçmişi, commit ağacı, yayınlama/merge/revert/cherry-pick ve GitHub giriş kodu ayrıntıları |
 | `git-yerel-sahneleme-gecmis` | `docs/brain/details/git-yerel-sahneleme-gecmis.md` | Dal karşılaştırma, commit türü, yerel Git oturumsuz, satır sahneleme, geçmiş süzgeci/stash/bisect ayrıntıları (git-github notundan taşındı) |
+| `github-app-oauth-degerlendirme` | `docs/brain/details/github-app-oauth-degerlendirme.md` | OAuth `repo` kapsamı (S-18) yerine GitHub App kullanıcı akışı değerlendirmesi (PROJE-YOL-HARITASI C10); öneri ve karar koşulları |
 | `gorev-gecmisi` | `docs/brain/details/gorev-gecmisi.md` | Görev çalıştırıcı geçmişi: son çalıştırılan görevler, tek tıkla yeniden çalıştır (7. iş yükü G74) |
 | `ilk-gun-denemesi` | `docs/brain/details/ilk-gun-denemesi.md` | Yeni katılımcı denemesi kontrol listesi: ONBOARDING "ilk gün" yolunu bir kişiye 30 dakikada uygulat, takıldığı yeri not et |
 | `is-yuku-6-tur` | `docs/brain/details/is-yuku-6-tur.md` | 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, efor, risk ve KVKK etkisiyle; bakım/performans işleri sonda ayrı |
@@ -142,6 +143,7 @@ purpose: Her md dosyası için ad, yol ve amaç
 | `kod-imzalama-arastirma` | `docs/brain/details/kod-imzalama-arastirma.md` | Windows kod imzalama: bugünkü durum, ücretsiz açık kaynak imza programı (SignPath Foundation) uygunluğu, kurucunun yapacakları, riskler (29.12.2026 araştırma) |
 | `kod-inceleme` | `docs/brain/details/kod-inceleme.md` | Yapay zekâ kod inceleme modu (Git paneli, 7. iş yükü G37): veri akışı, uydurma yorum süzgeci, sınırlar |
 | `kvkk-veri-envanteri-taslak` | `docs/brain/details/kvkk-veri-envanteri-taslak.md` | KVKK veri envanteri TASLAĞI: veri → modül → amaç → önerilen hukuki sebep → saklama → yurt dışı; hukuk onayı bekleyen sorular |
+| `marka-taramasi` | `docs/brain/details/marka-taramasi.md` | NovaCode Studio" adı için ön marka/ad çakışması taraması (PROJE-YOL-HARITASI B9); hukuki görüş değildir, resmî kayıt taraması kurucuda |
 | `mcp-baglayicilar` | `docs/brain/details/mcp-baglayicilar.md` | Bağlayıcılar (eklentiler) sayfası, katalog, plugin içe aktarma ayrıntıları |
 | `mcp-gecmis` | `docs/brain/details/mcp-gecmis.md` | Hızlı kenar çubuğu ile 04.12.2026 boşluk kapatma turları ve dayanıklılık eklemeleri |
 | `mcp-protokol` | `docs/brain/details/mcp-protokol.md` | Kaynaklar/istemler, OAuth 2.1, sampling, NovaCode'u MCP sunucusu olarak açma, yazma araçları ve ağ koruması ayrıntıları |

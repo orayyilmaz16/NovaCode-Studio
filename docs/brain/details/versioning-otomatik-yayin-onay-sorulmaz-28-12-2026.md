@@ -14,6 +14,6 @@ status: güncel
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[versioning]]
-- **Kardeş notlar:** [[versioning-beta-kanali-23-12-2026]] · [[versioning-beta-kanali-gercek-istemcide-ayar-okunmu]] · [[versioning-bulut-etiket]]
+- **Kardeş notlar:** [[marka-taramasi]] · [[versioning-beta-kanali-23-12-2026]] · [[versioning-beta-kanali-gercek-istemcide-ayar-okunmu]] · [[versioning-bulut-etiket]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

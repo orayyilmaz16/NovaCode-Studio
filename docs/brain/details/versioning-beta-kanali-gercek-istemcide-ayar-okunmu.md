@@ -17,6 +17,6 @@ Kararlı `v1.43.1` (düzeltmeli) kurulduktan sonra kanal Beta yapıldı; `v1.43.
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[versioning]]
-- **Kardeş notlar:** [[versioning-beta-kanali-23-12-2026]] · [[versioning-bulut-etiket]] · [[versioning-otomatik-yayin-onay-sorulmaz-28-12-2026]]
+- **Kardeş notlar:** [[marka-taramasi]] · [[versioning-beta-kanali-23-12-2026]] · [[versioning-bulut-etiket]] · [[versioning-otomatik-yayin-onay-sorulmaz-28-12-2026]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
