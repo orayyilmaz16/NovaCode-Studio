@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.38 - 31.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **.editorconfig desteği:** kaydederken satır sonu boşluklarını kırpma ve son satır sonu ekleme, projedeki .editorconfig dosyasına uyar (varsa ayarın önüne geçer).
+
+### English
+#### Improvements
+- **.editorconfig support:** trimming trailing whitespace and adding a final newline on save now follow the project's .editorconfig (it overrides the setting when present).
+
 ## 1.44.37 - 31.12.2026
 <!-- level: patch -->
 ### Türkçe
