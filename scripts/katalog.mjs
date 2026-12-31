@@ -102,6 +102,26 @@ function analitik(root) {
   return ["ANALITIK.md", wrap("Analitik olay sözlüğü", "Gönderilebilecek anonim olay adları ve rıza kapısı", t, body)];
 }
 
+/** T1: açık işler tablosu: `durum.d` devir notlarındaki `Açık: …` cümleleri (ön yazı yerine üretilen görünüm). "Doğrulama" sütunu `<!-- doğrula: … -->` koşulu var mı. Tarih dosya adından (yaş hesabı yok: belge sabit kalsın). */
+function acikIsler(root) {
+  const files = ls(root, "durum.d", /^\d{8}-.+\.md$/);
+  const rows = [];
+  for (const f of files) {
+    const raw = rd(root, `durum.d/${f}`);
+    const area = (/<!--\s*alan:\s*([^>]*?)\s*-->/.exec(raw) || [, ""])[1];
+    const hasCheck = /<!--\s*doğrula:/u.test(raw);
+    let stripped = raw;
+    for (let prev = ""; prev !== stripped;) { prev = stripped; stripped = stripped.replace(/<!--[\s\S]*?-->/g, ""); } // kalıp kalmayana dek (CodeQL: çok karakterli temizleme)
+    const body = stripped.replace(/\s+/g, " ").trim();
+    const m = /A[çÇ]ık(?:\s+i[şŞ](?:ler)?)?\s*:\s*(.+)$/u.exec(body);
+    if (!m || /^(yok|—|-)\b/i.test(m[1].trim())) continue;
+    const d = `${f.slice(6, 8)}.${f.slice(4, 6)}.${f.slice(0, 4)}`;
+    rows.push(`| ${d} | ${esc(f.replace(/^\d{8}-\d{6}-/, "").replace(/(-[0-9a-f]{4})?\.md$/, ""))} | ${esc(area || "—")} | ${esc(m[1].slice(0, 140))}${m[1].length > 140 ? "…" : ""} | ${hasCheck ? "var" : "yok"} |`);
+  }
+  const body = `${rows.length} devir notunda açık iş var (${rows.filter((r) => r.endsWith("| var |")).length} tanesinde otomatik doğrulama koşulu). Kaynak \`durum.d/\`; kapanış: \`npm run durum:dogrula -- --kapat\`. Yeni nota \`--dogrula\` ekle.\n\n| Tarih | Not | Alan | Açık iş | Doğrulama |\n|---|---|---|---|---|\n${rows.join("\n")}`;
+  return ["ACIK-ISLER.md", wrap("Açık işler", "Devir notlarındaki açık işler: tarih, alan, metin, otomatik doğrulama var mı", JSON.stringify(rows), body)];
+}
+
 /** T3: wiki TR↔EN çiftleri: iki sayfa da var mı, boyut ve başlık sayısı farkı (çeviri kayması sezgisi). */
 function wikiEsleri(root) {
   const pairs = WIKI_PAIRS;
@@ -151,7 +171,7 @@ function kartlar(root) {
 
 export function generate(root = ROOT) {
   // Lisans belgesi kurulu node_modules ister; yoksa (ör. bağımlılıksız ortam) üretilmez ve bayat sayılmaz
-  const parts = [workflows(root), betikler(root), testler(root), ortam(root), i18n(root), analitik(root), kartlar(root), guvenlik(root), wikiEsleri(root)];
+  const parts = [workflows(root), betikler(root), testler(root), ortam(root), i18n(root), analitik(root), kartlar(root), guvenlik(root), wikiEsleri(root), acikIsler(root)];
   if (existsSync(join(root, "node_modules", ".package-lock.json")) || existsSync(join(root, "node_modules", "vite"))) parts.push(lisans(root));
   return new Map(parts.map(([f, t]) => [`${KATALOG_DIR}/${f}`, t]));
 }

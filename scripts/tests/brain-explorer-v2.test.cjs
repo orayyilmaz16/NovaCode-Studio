@@ -28,9 +28,24 @@ const ok = (c, m) => { if (!c) { fails++; process.exitCode = 1; } console.log(c 
     ok(B.pushRecent(['a', 'b'], 'b').join() === 'b,a' && B.pushRecent(['1', '2', '3'], '4', 3).join() === '4,1,2', 'E3: son açılanlar tekrarsız ve sınırlı');
     ok(B.togglePin(['a'], 'a').length === 0 && B.togglePin(['a'], 'b').join() === 'b,a', 'E3: sabitle/kaldır');
     ok(B.sanitizeStored('{bozuk', idx).length === 0 && B.sanitizeStored('{"a":1}', idx).length === 0 && B.sanitizeStored('["/p/MAP.md","/x/yok.md",5]', idx).join() === '/p/MAP.md', 'E3: bozuk/yabancı yerel veri güvenle ayıklanır (dizinde olmayan yol atılır)');
+    // E5
+    const araw = new Map([['/p/actions/ci-cd.md', '---\nwatches: [.github/workflows/, scripts/run-tests.mjs]\n---\n# x'], ['/p/actions/testing.md', '---\nwatches: [scripts/run-tests.mjs]\n---\n']]);
+    ok(B.notesForFile('scripts/run-tests.mjs', idx, araw).map((n) => n.name).sort().join() === 'ci-cd,testing' && B.notesForFile('.github/workflows/ci.yml', idx, araw).map((n) => n.name).join() === 'ci-cd' && B.notesForFile('src/x.ts', idx, araw).length === 0, 'E5: dosyayı izleyen aksiyonlar (tam yol ve klasör öneki)');
+    ok(B.relativeTo('C:\\Proje\\app', 'C:\\Proje\\app\\src\\a.ts') === 'src/a.ts' && B.relativeTo('C:\\Proje\\app', 'C:\\Baska\\a.ts') === null && B.relativeTo(null, 'x') === null, 'E5: yol çalışma klasörüne göre göreli; dışındaki null');
+    // E7
+    const w = B.windowRows(1000, 2800, 400, 28, 8);
+    ok(w.start === 92 && w.end === 123 && B.windowRows(5, 0, 400, 28).end === 5 && B.windowRows(0, 0, 400, 28).end === 0 && B.windowRows(1000, 999999, 400, 28).end === 1000, 'E7: sanallaştırma penceresi yalnız görünen satırları (+ taşma) verir');
+    // E4
+    const mg = B.miniGraph(idx.find((n) => n.name === 'testing'), idx, raw, 40, 220);
+    ok(mg.nodes[0].kind === 'self' && mg.nodes.length === 3 && mg.edges.length === 2 && mg.nodes.every((n) => n.x >= 0 && n.x <= 220 && n.y >= 0 && n.y <= 220), 'E4: derinlik 1 grafik (merkez + gelen komşular, sınır içinde)');
+    const big = B.miniGraph(idx.find((n) => n.name === 'testing'), idx, raw, 2, 220);
+    ok(big.nodes.length === 2 && big.omitted === 1, 'E4: düğüm sınırı aşılınca kalan sayılır');
   } finally { await vite.close(); }
   const src = rd('src/components/BrainExplorer.tsx');
   ok(/nova\.brain\.recent/.test(src) && /nova\.brain\.pinned/.test(src) && !/fetch\(|XMLHttpRequest|WebSocket|sendBeacon/.test(src), 'E3: son/sabit yalnız yerel ayarda; ağ çağrısı yok');
+  const mg2 = rd('src/components/BrainMiniGraph.tsx');
+  ok(!/fetch\(|dangerouslySetInnerHTML|innerHTML/.test(mg2) && /role=\{n\.kind === 'self'/.test(mg2) && /onKeyDown/.test(mg2) && /dir="ltr"/.test(mg2), 'E4/E6: grafik SVG, ağ/HTML yok, klavye ile açılır, RTL düzende yerleşim bozulmaz');
+  ok(/windowRows\(/.test(src) && /activePath/.test(src) && /ROW_H/.test(src) && !/slice\(0, 400\)/.test(src), 'E5/E7: gezgin sanallaştırma ve açık dosya notlarını kullanır');
   ok(/<nav aria-label=\{t\('brContents'\)\}/.test(src) && /aria-pressed=\{isPinned\}/.test(src) && /aria-current=/.test(src) && /paddingInlineStart/.test(src), 'E6: içindekiler nav etiketi, sabitle aria-pressed, aria-current, RTL uyumlu girinti');
   process.exit(fails ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

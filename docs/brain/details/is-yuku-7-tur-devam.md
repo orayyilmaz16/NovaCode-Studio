@@ -66,6 +66,6 @@ Sohbet deneyimi, Git/işbirliği ve ölçüm/kalite maddeleri (G37, G40–G49, G
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[brain-maintenance]]
-- **Kardeş notlar:** [[is-yuku-6-tur]] · [[is-yuku-7-tur]]
+- **Kardeş notlar:** [[ilk-gun-denemesi]] · [[is-yuku-6-tur]] · [[is-yuku-7-tur]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

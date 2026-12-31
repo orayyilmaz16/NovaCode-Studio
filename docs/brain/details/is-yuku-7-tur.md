@@ -51,6 +51,6 @@ Taşınan bölümler: [[is-yuku-7-tur-devam]].
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[brain-maintenance]]
-- **Kardeş notlar:** [[is-yuku-6-tur]] · [[is-yuku-7-tur-devam]]
+- **Kardeş notlar:** [[ilk-gun-denemesi]] · [[is-yuku-6-tur]] · [[is-yuku-7-tur-devam]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

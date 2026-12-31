@@ -23,21 +23,21 @@
 		{
 			"id": "kat-1",
 			"type": "group",
-			"label": "2026-12 · 228 karar",
+			"label": "2026-12 · 229 karar",
 			"x": 456,
 			"y": -64,
 			"width": 468,
-			"height": 512,
+			"height": 541,
 			"color": "4"
 		},
 		{
 			"id": "ay-2026-12",
 			"type": "text",
-			"text": "## 2026-12\n\n- 31.12 [kvkk] Üst belge tutarlılığı (Dalga 9–10)\n- 31.12 [kasa] Beyin gezgini v2 (Dalga 8)\n- 31.12 [kasa] Kurucu kararları uygulandı ve ertelenenler tamamlandı (Dalga 11)\n- 31.12 [kasa] Proje beyni iyileştirmeleri (Dalga 7)\n- 31.12 [kasa] Katalog belgeleri (Dalga 6)\n- 31.12 [kasa] Kasa ön yazı şeması (Dalga 5)\n\nTümü: [[DECISIONS]]",
+			"text": "## 2026-12\n\n- 31.12 [kvkk] Üst belge tutarlılığı (Dalga 9–10)\n- 31.12 [kasa] Beyin gezgini v2 (Dalga 8)\n- 31.12 [kasa] Yol haritasının kalanı kapatıldı (Dalga 12)\n- 31.12 [kasa] Kurucu kararları uygulandı ve ertelenenler tamamlandı (Dalga 11)\n- 31.12 [kasa] Proje beyni iyileştirmeleri (Dalga 7)\n- 31.12 [kasa] Katalog belgeleri (Dalga 6)\n\nTümü: [[DECISIONS]]",
 			"x": 480,
 			"y": 0,
 			"width": 420,
-			"height": 424,
+			"height": 453,
 			"color": "4"
 		},
 		{

@@ -171,3 +171,16 @@ views:
     sort:
       - property: file.size
         direction: DESC
+  - type: table
+    name: Doğrulama tarihi olanlar (en eski değişen önce)
+    filters:
+      and:
+        - verified != null
+    order:
+      - file.name
+      - type
+      - verified
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: ASC

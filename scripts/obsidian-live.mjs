@@ -2,7 +2,7 @@
 // Gerçek Obsidian ile tuval doğrulaması (yerel; CI'da koşmaz). Kasanın GEÇİCİ kopyasını ayrı profille ikinci bir Obsidian'da açar,
 // her .canvas'ı çizdirir, kutulardaki gerçek içerik yüksekliğini ölçer (kırpılma / fazla boşluk) ve ekran görüntüsü alır.
 // Senin açık Obsidian'ına, kasana ve ayarlarına dokunmaz; yalnız kendi başlattığı süreci kapatır. Ağ ve yapay zekâ yok.
-// Kullanım: node scripts/obsidian-live.mjs [--out <klasör>] [--keep] [--tol <px>]    (npm run obsidian:live)
+// Kullanım: node scripts/obsidian-live.mjs [--out <klasör> | --surum] [--keep] [--tol <px>]    (npm run obsidian:live)
 // Çıkış 1: kırpılan kutu var. Obsidian bulunamazsa 0 ile atlar (yerel araç). Kural: docs/brain/actions/obsidian.md
 import { execFileSync, spawn } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -11,7 +11,10 @@ import { join, dirname } from "node:path";
 import WebSocket from "ws";
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const OUT = arg("--out", join(tmpdir(), "nova-obsidian-live"));
+// C8: `--surum` ekran görüntülerini depo içindeki yerel arşive (.kasa-ekran/v<sürüm>/, .gitignore'da) yazar; repoya girmez, sürüm başına tazelenir
+const ROOT_DIR = join(dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
+const VERSION = (() => { try { return JSON.parse(readFileSync(join(ROOT_DIR, "package.json"), "utf8")).version; } catch { return "yerel"; } })();
+const OUT = process.argv.includes("--surum") ? join(ROOT_DIR, ".kasa-ekran", `v${VERSION}`) : arg("--out", join(tmpdir(), "nova-obsidian-live"));
 const TOL = Number(arg("--tol", "6"));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

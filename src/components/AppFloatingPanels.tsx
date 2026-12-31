@@ -138,7 +138,7 @@ export function AppFloatingPanels({ agentOpen, showLanding, setAgentOpen, setSho
       )}
       {devDlg === 'brain' && (
         <LazyPanel>
-          <BrainExplorer rootPath={currentRootPath ?? null} onOpenFile={(p) => void openFileAt(p)} onClose={() => setDevDlg(null)} />
+          <BrainExplorer rootPath={currentRootPath ?? null} activePath={activeFile && !activeFile.diff ? activeFile.path ?? null : null} onOpenFile={(p) => void openFileAt(p)} onClose={() => setDevDlg(null)} />
         </LazyPanel>
       )}
       {devDlg === 'snippets' && (

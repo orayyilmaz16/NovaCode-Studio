@@ -3,7 +3,7 @@
 // Tarayıcıların (CodeQL, Semgrep, OSV) görmediklerine bakar: sabitlenmemiş action, genişleyen workflow izni, yeni bağımlılık, yeni IPC kanalı,
 // testsiz kod değişikliği, çok büyük PR. Hiçbir veri dışarı çıkmaz (yalnız `gh pr diff` çıktısı yerelde okunur); LLM yok.
 //   node scripts/pr-summary.mjs <fark-dosyası> <çıktı.md>
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 
@@ -31,7 +31,23 @@ export function parseDiff(raw) {
 }
 
 /** Saf analiz: [{ level: "uyarı"|"bilgi", title, detail, where? }]. */
-export function analyze(raw) {
+/** S5: değişen kod yollarını izleyen aksiyon notları (ön yazı `watches`; klasör yolu `/` ile biter). Saf kısım `actionsFor`; dosya okuma yalnız kök verilince. */
+export function actionsFor(paths, watchMap) {
+  const out = new Map();
+  for (const [name, ws] of watchMap) { const hit = paths.filter((p) => ws.some((w) => w === p || (w.endsWith("/") && p.startsWith(w)))); if (hit.length) out.set(name, hit.length); }
+  return [...out].sort((a, b) => b[1] - a[1]);
+}
+export function readWatchMap(root = ".") {
+  const dir = `${root}/docs/brain/actions`;
+  const map = new Map();
+  if (!existsSync(dir)) return map;
+  for (const f of readdirSync(dir).filter((x) => x.endsWith(".md"))) {
+    const m = /^watches:\s*\[(.*)\]\s*$/m.exec(readFileSync(`${dir}/${f}`, "utf8").replace(/\r\n/g, "\n").slice(0, 4000));
+    if (m) map.set(f.replace(/\.md$/, ""), m[1].split(",").map((s) => s.trim()).filter(Boolean));
+  }
+  return map;
+}
+export function analyze(raw, watchMap = readWatchMap()) {
   const files = parseDiff(raw);
   const out = [];
   const add = (level, title, detail, where) => out.push({ level, title, detail, where });
@@ -67,6 +83,10 @@ export function analyze(raw) {
   if (code.length >= 3 && !tests.length) add("bilgi", "Kod değişti ama hiçbir test değişmedi", `${code.length} kod dosyası değişti, \`scripts/tests/\` altında değişiklik yok: davranış değiştiyse test ekle/güncelle (\`npm run test:changed\` ilgili testleri gösterir)`);
   const real = files.filter((f) => !GENERATED.test(f.path));
   if (real.length > 40) add("bilgi", `Büyük PR (${real.length} dosya)`, "İncelemesi zor olur; mümkünse bölünmeye uygun mu bak");
+  // S5 (bilgi): değişen koda göre güncellenmesi gereken aksiyon notları
+  const codePaths = files.map((f) => f.path).filter((p) => CODE.test(p) && !TEST.test(p));
+  const acts = actionsFor(codePaths, watchMap).slice(0, 6);
+  if (acts.length) add("bilgi", "Güncellenmesi gereken notlar (tahmini)", `Değişen kodu izleyen aksiyonlar: ${acts.map(([n, c]) => `\`docs/brain/actions/${n}.md\` (${c} dosya)`).join(", ")}. Davranış değiştiyse notu, karar varsa \`DECISIONS.md\`'yi güncelle.`, "");
   return out;
 }
 

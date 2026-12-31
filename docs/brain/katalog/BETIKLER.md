@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: npm betikleri ve scripts/ dosyalarının amacı ve sahibi aksiyon
-kaynak-ozeti: 82257a9a84ae
+kaynak-ozeti: 618fbba3db24
 ---
 # Betikler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `82257a9a84ae`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `618fbba3db24`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 ## npm betikleri (78)
 | Komut | Çalıştırır |
@@ -154,11 +154,11 @@ kaynak-ozeti: 82257a9a84ae
 | `scripts/nova-ext.mjs` | nova-ext: eklenti imzalama aracı (ÇEVRİMDIŞI, yerel). Ağ isteği yapmaz, hiçbir şey göndermez. | [[actions/extensions|extensions]] |
 | `scripts/obsidian-check.mjs` | Obsidian kasası denetimi: depo kökü kasa olarak açılır (.obsidian/). [ [wikilink] ] bağlantıları Obsidian kurallarıyla çözülür | — |
 | `scripts/obsidian-lib.mjs` | Obsidian "Excluded files" (.obsidian/app.json → userIgnoreFilters) eşleştirici. Obsidian kuralı: "/.../bayrak" biçimi düzenli ifade, | — |
-| `scripts/obsidian-live.mjs` | Gerçek Obsidian ile tuval doğrulaması (yerel; CI'da koşmaz). Kasanın GEÇİCİ kopyasını ayrı profille ikinci bir Obsidian'da açar, | [[actions/obsidian|obsidian]] |
+| `scripts/obsidian-live.mjs` | Gerçek Obsidian ile tuval doğrulaması (yerel; CI'da koşmaz). Kasanın GEÇİCİ kopyasını ayrı profille ikinci bir Obsidian'da açar, | [[actions/obsidian|obsidian]], [[actions/obsidian|obsidian]] |
 | `scripts/open-items.mjs` | Açık iş doğrulayıcı: durum.d/ devir notlarındaki `Açık: …` maddeleri, nota gömülü koşullarla kendiliğinden doğrulanır. | — |
 | `scripts/perf-bench.cjs` | Performans ölçümü. Kural: docs/brain/actions/performance.md | — |
 | `scripts/perf-report.cjs` | Açılış geçmişi özeti: son açılışların ve kapanışların süre dağılımı (yerel `perf-history.json`; yalnız ms, kişisel veri yok). | [[actions/performance|performance]] |
-| `scripts/pr-summary.mjs` | PR özeti (anahtarsız, ücretsiz, ağsız): PR farkını KURALLARLA inceler, projeye özgü riskleri PR yorumuna yazar. ENGELLEMEZ (çıkış hep 0). | — |
+| `scripts/pr-summary.mjs` | PR özeti (anahtarsız, ücretsiz, ağsız): PR farkını KURALLARLA inceler, projeye özgü riskleri PR yorumuna yazar. ENGELLEMEZ (çıkış hep 0). | [[actions/obsidian|obsidian]] |
 | `scripts/pre-push.mjs` | Push öncesi isteğe bağlı gerçek Obsidian denetimi. KAPALI gelir: yalnız `NOVA_PREPUSH_LIVE=1` iken çalışır (her push'u ~30 sn | [[actions/obsidian|obsidian]] |
 | `scripts/project-sync.mjs` | Proje senkronizasyonu: issue/PR olaylarını GitHub Projects (#2) kartlarına ve Status alanına yansıtır. | [[actions/qa-agile|qa-agile]] |
 | `scripts/qa-sweep.mjs` | Kalite taraması (zamanlanmış): kapıları çalıştırır ve sonucu GitHub'a yansıtır. | — |

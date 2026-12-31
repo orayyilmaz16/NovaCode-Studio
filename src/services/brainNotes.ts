@@ -128,3 +128,56 @@ export function sanitizeStored(raw: string | null, index: BrainNote[]): string[]
     return v.filter((p): p is string => typeof p === 'string' && known.has(p)).slice(0, 12);
   } catch { return []; }
 }
+
+/** E5: aksiyon notlarının `watches` ön yazısından, verilen dosyayı (çalışma klasörüne göre göreli, `/` ayraçlı) izleyen aksiyonlar. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar. */
+export function notesForFile(relPath: string, index: BrainNote[], raw: Map<string, string>): BrainNote[] {
+  const f = relPath.replace(/\\/g, '/').replace(/^\.?\/+/, '');
+  if (!f) return [];
+  const out: BrainNote[] = [];
+  for (const n of index) {
+    if (!n.rel.startsWith('actions/')) continue;
+    const text = raw.get(n.path);
+    const m = text ? /^watches:\s*\[(.*)\]\s*$/m.exec(text.replace(/\r\n/g, '\n').slice(0, 4000)) : null;
+    if (!m) continue;
+    const ws = m[1].split(',').map((s) => s.trim()).filter(Boolean);
+    if (ws.some((w) => w === f || (w.endsWith('/') && f.startsWith(w)))) out.push(n);
+  }
+  return out;
+}
+
+/** Yolu çalışma klasörüne göre göreli yapar; klasör dışındaysa null (başka projenin dosyası için not aranmaz). */
+export function relativeTo(root: string | null, p: string | null | undefined): string | null {
+  if (!root || !p) return null;
+  const r = root.replace(/\\/g, '/').replace(/\/+$/, '');
+  const f = p.replace(/\\/g, '/');
+  return f.toLowerCase().startsWith(r.toLowerCase() + '/') ? f.slice(r.length + 1) : null;
+}
+
+/** E7: sabit satır yüksekliğiyle sanallaştırma penceresi: görünen satır aralığı [start, end). */
+export function windowRows(total: number, scrollTop: number, viewport: number, rowH: number, overscan = 8): { start: number; end: number } {
+  if (total <= 0 || rowH <= 0) return { start: 0, end: 0 };
+  const start = Math.min(total, Math.max(0, Math.floor(scrollTop / rowH) - overscan));
+  const end = Math.min(total, Math.ceil((scrollTop + viewport) / rowH) + overscan);
+  return { start, end: Math.max(start, end) };
+}
+
+export interface MiniNode { path: string; label: string; x: number; y: number; kind: 'self' | 'out' | 'in' | 'both' }
+export interface MiniGraph { nodes: MiniNode[]; edges: { from: string; to: string }[]; omitted: number }
+/** E4: derinlik 1 bağlantı grafiği (giden + gelen), en çok `max` düğüm; yarıçaplı yerleşim (merkez + halka). SVG çizimi için saf veri. */
+export function miniGraph(center: BrainNote, index: BrainNote[], raw: Map<string, string>, max = 40, size = 220): MiniGraph {
+  const out = new Map<string, BrainNote>();
+  for (const l of parseWikilinks(stripFrontmatter(raw.get(center.path) ?? ''))) { const n = resolveTarget(l.target, index); if (n && n.path !== center.path) out.set(n.path, n); }
+  const inn = new Map<string, BrainNote>();
+  for (const n of findBacklinks(center, index, raw)) inn.set(n.path, n);
+  const all = [...new Set([...out.keys(), ...inn.keys()])];
+  const picked = all.slice(0, Math.max(0, max - 1));
+  const c = size / 2, r = size / 2 - 22;
+  const nodes: MiniNode[] = [{ path: center.path, label: center.name, x: c, y: c, kind: 'self' }];
+  picked.forEach((p, i) => {
+    const a = (2 * Math.PI * i) / Math.max(1, picked.length) - Math.PI / 2;
+    const note = out.get(p) ?? inn.get(p)!;
+    nodes.push({ path: p, label: note.name, x: Math.round(c + r * Math.cos(a)), y: Math.round(c + r * Math.sin(a)), kind: out.has(p) && inn.has(p) ? 'both' : out.has(p) ? 'out' : 'in' });
+  });
+  const edges = picked.flatMap((p) => [...(out.has(p) ? [{ from: center.path, to: p }] : []), ...(inn.has(p) ? [{ from: p, to: center.path }] : [])]);
+  return { nodes, edges, omitted: Math.max(0, all.length - picked.length) };
+}

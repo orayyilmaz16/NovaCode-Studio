@@ -257,6 +257,7 @@ ${[
   VIEW("Bu hafta değişenler (son 7 gün)", 'file.mtime > now() - "7d"', ["file.name", "type", "file.folder", "file.mtime"], "file.mtime", "DESC"),
   VIEW("Kararlar (güncel + arşiv, yeniden eskiye)", 'file.inFolder("docs/brain/decisions") || file.basename == "DECISIONS"', ["file.name", "month", "file.size", "file.mtime"], "file.mtime", "DESC"),
   VIEW("Boyut bütçesi (14 KB üstü aksiyon ve ayrıntı)", '(file.inFolder("docs/brain/actions") || file.inFolder("docs/brain/details")) && file.size > 14000', ["file.name", "parent", "file.size", "file.mtime"], "file.size", "DESC"),
+  VIEW("Doğrulama tarihi olanlar (en eski değişen önce)", 'verified != null', ["file.name", "type", "verified", "file.mtime"], "file.mtime", "ASC"),
 ].join("")}`;
 /** Obsidian Özellikler (Properties) türleri: ön yazı alanları panelde doğru türle (liste/metin/etiket) görünür. Kasadaki her ön yazı anahtarı burada tanımlı olmalı (vault.test.cjs denetler). */
 export const PROPERTY_TYPES = { action: "text", purpose: "text", "komsu-gerekce": "text", "kaynak-ozeti": "text", status: "text", risk: "text", kvkk: "text", area: "text", verified: "text", type: "text", parent: "text", month: "text", reads: "multitext", writes: "multitext", watches: "multitext", enforcedBy: "multitext", triggers: "multitext", tags: "tags" };
@@ -889,12 +890,22 @@ function buildFlowCanvas({ wl, has }) {
       { id: "pr", title: "PR ve CI", body: `\`auto/\` dalı → PR → CI yeşilse auto-merge. Yeşil olmadan "yayında" denmez. ${A("ci-cd")}` },
       { id: "yayin", title: "Sürüm", body: `PR içinde hazırlanır; birleşince etiket ve GitHub Release (tr+en). ${A("release")}` },
     ] },
+    { title: "5 · Ajan araç zinciri", color: "5", items: [
+      { id: "arac", title: "Araç çağrısı", body: `Ajan dosya okur/düzenler, komut önerir; araçlar ana süreçte, yalnız güvenilen klasörde. ${A("ai-assistant")}` },
+      { id: "onay", title: "Kullanıcı onayı", body: `Düzenleme ve komut onay ister (satır satır kabul, otomatik onay yalnız ayarla). ${A("agent-board")}` },
+      { id: "ipcdog", title: "IPC doğrulama", body: `Her kanal yolu, boyutu ve türü ana süreçte doğrular; renderer'a Node yok. ${A("security-kvkk")}` },
+      { id: "guvkapi", title: "Güvenlik kapısı", body: `Yeni IPC işleyicisi \`ipc-reviewed.json\` ve testle kapıdan geçer; sır tarama ve yol sınırı. ${A("testing")}` },
+    ] },
   ];
   const { nodes, gid } = layoutColumns(cols);
   const edges = [
     edgeOf("g1-2", gid(0), "right", gid(1), "left", "işe başla"),
     edgeOf("g2-3", gid(1), "right", gid(2), "left", "yaz"),
     edgeOf("g3-4", gid(2), "right", gid(3), "left", "gönder"),
+    edgeOf("g4-5", gid(3), "right", gid(4), "left", "ajan çalışırsa"),
+    edgeOf("arac-onay", "arac", "bottom", "onay", "top", ""),
+    edgeOf("onay-ipc", "onay", "bottom", "ipcdog", "top", "onaylanınca"),
+    edgeOf("ipc-guv", "ipcdog", "bottom", "guvkapi", "top", ""),
     edgeOf("istem-oku", "istem", "bottom", "oku", "top", ""),
     edgeOf("kod-test", "kod", "bottom", "test", "top", "değişince"),
     edgeOf("belge-surum", "belge", "bottom", "surumnotu", "top", ""),

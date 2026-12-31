@@ -130,6 +130,7 @@ purpose: Her md dosyası için ad, yol ve amaç
 | `git-gecmis-dallar` | `docs/brain/details/git-gecmis-dallar.md` | Durum çubuğu commit geçmişi, commit ağacı, yayınlama/merge/revert/cherry-pick ve GitHub giriş kodu ayrıntıları |
 | `git-yerel-sahneleme-gecmis` | `docs/brain/details/git-yerel-sahneleme-gecmis.md` | Dal karşılaştırma, commit türü, yerel Git oturumsuz, satır sahneleme, geçmiş süzgeci/stash/bisect ayrıntıları (git-github notundan taşındı) |
 | `gorev-gecmisi` | `docs/brain/details/gorev-gecmisi.md` | Görev çalıştırıcı geçmişi: son çalıştırılan görevler, tek tıkla yeniden çalıştır (7. iş yükü G74) |
+| `ilk-gun-denemesi` | `docs/brain/details/ilk-gun-denemesi.md` | Yeni katılımcı denemesi kontrol listesi: ONBOARDING "ilk gün" yolunu bir kişiye 30 dakikada uygulat, takıldığı yeri not et |
 | `is-yuku-6-tur` | `docs/brain/details/is-yuku-6-tur.md` | 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, efor, risk ve KVKK etkisiyle; bakım/performans işleri sonda ayrı |
 | `is-yuku-7-tur-devam` | `docs/brain/details/is-yuku-7-tur-devam.md` | 7. toplu iş yükünün ikinci yarısı: editörde yapay zekâ ve tüm IDE için ek özellik adayları |
 | `is-yuku-7-tur-sohbet-git-olcum` | `docs/brain/details/is-yuku-7-tur-sohbet-git-olcum.md` | 7. iş yükü listesi: 6. (sohbet), 8. (Git/işbirliği) ve 12. (ölçüm/kalite) bölümler (is-yuku-7-tur notundan taşındı) |
@@ -205,6 +206,7 @@ purpose: Her md dosyası için ad, yol ve amaç
 | `yapisal-arama` | `docs/brain/details/yapisal-arama.md` | Yapısal arama/değiştirme (G64): örnekle desen (AST), üst-değişkenler, prettier ayrıştırıcıları, önizleme/uygulama güvenliği, sınırlar |
 | `DOCKER` | `docs/brain/DOCKER.md` | Docker (otomatik üretilir) |
 | `KASA-YOL-HARITASI` | `docs/brain/KASA-YOL-HARITASI.md` | Kasa, grafik ve proje beyni yol haritası |
+| `ACIK-ISLER` | `docs/brain/katalog/ACIK-ISLER.md` | Devir notlarındaki açık işler: tarih, alan, metin, otomatik doğrulama var mı |
 | `AKSIYON-KARTLARI` | `docs/brain/katalog/AKSIYON-KARTLARI.md` | Her aksiyon için amaç ve izlenen kod, test, ayrıntı sayıları |
 | `ANALITIK` | `docs/brain/katalog/ANALITIK.md` | Gönderilebilecek anonim olay adları ve rıza kapısı |
 | `AYARLAR` | `docs/brain/katalog/AYARLAR.md` | Ayar anahtarı, tür, varsayılan, aralık ve kategori; settingsSchema.json'dan |
