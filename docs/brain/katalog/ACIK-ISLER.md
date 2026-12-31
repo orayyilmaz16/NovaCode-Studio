@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Devir notlarındaki açık işler: tarih, alan, metin, otomatik doğrulama var mı
-kaynak-ozeti: 38c2a3326823
+kaynak-ozeti: afcdbb82c0c5
 ---
 # Açık işler
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `38c2a3326823`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `afcdbb82c0c5`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-42 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
+43 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
 
 | Tarih | Not | Alan | Açık iş | Doğrulama |
 |---|---|---|---|---|
@@ -53,3 +53,4 @@ kaynak-ozeti: 38c2a3326823
 | 31.12.2026 | proje-g4d | security-kvkk | G4 okuma tarafı ve ~35 çağrı, AYARLAR bağlama; G1 sekme durumu; G2; G3 kalan. | yok |
 | 31.12.2026 | proje-dalga-2 | versioning | B2 (kurucu 5 adım), C10 (karar), B9 (resmî tarama), B5, B6 (kurucu işleri). | yok |
 | 31.12.2026 | closeflow-e2e | qa-automation | I11 ajan penceresi gezintisi (Ollama gerekir). | yok |
+| 31.12.2026 | editorconfig | editor-tools | ED3 indent/eol kapsamı. | yok |

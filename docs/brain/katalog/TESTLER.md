@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: c5714e6f43b7
+kaynak-ozeti: 940b7a8196a2
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `c5714e6f43b7`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `940b7a8196a2`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-392 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+393 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -132,6 +132,7 @@ kaynak-ozeti: c5714e6f43b7
 | `editor-explorer.test.cjs` | Editör + gezgin üçüncü tur: gezgin tür süzgeci, sekme grupları, "Kaydedilmedi" işaretinin geri alınca kalkması, girinti çevirme geri alma, | [[actions/editor-tools|editor-tools]], [[actions/explorer|explorer]], [[actions/search-palette|search-palette]] |
 | `editor-menus.test.cjs` | Editör: sekme bağlam menüsü (toplu kapatma, yol kopyalama), girinti göstergesi menüsü ve satır/metin dönüştürme komutları. | [[actions/editor-tools|editor-tools]] |
 | `editor-nav4.test.cjs` | Editör + gezgin dördüncü tur: değişen dosya gezintisi (izlenmeyen klasör, alt klasör öneki), sekme grubu klasör kapsamı + "mevcut sekmeleri  | [[actions/editor-tools|editor-tools]] |
+| `editorconfig.test.cjs` | src/services/editorConfig.ts: .editorconfig ayrıştırma, glob eşleme ve öncelik (ED3). | [[actions/editor-tools|editor-tools]] |
 | `egress.test.cjs` | Dış istek (KVKK) envanteri bekçisi (scripts/egress-scan.mjs): koddaki https konakları docs/brain/details/security-dis-istekler.md ile eşleşm | [[actions/security-kvkk|security-kvkk]] |
 | `electron-hardening.test.cjs` | Electron sertleştirme denetimi (statik, modül çalıştırılmaz): güvenlik ayarları gevşetilirse CI kırmızı olur. | [[actions/security-kvkk|security-kvkk]] |
 | `electron-layout.test.cjs` | Electron dosya düzeni testi: giriş dosyaları (main, preload) kökte, modüller electron/<konu>/ altında; paketleme listesi hepsini kapsar. | [[actions/brain-maintenance|brain-maintenance]] |

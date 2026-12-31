@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261231-214507-editorconfig-kaydet-3673|improve · .editorconfig desteği]] → [[editor-tools]] · [[qa-agile]] · [[settings]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
