@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.32 - 31.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Kapanış akışı:** kaydedilmemiş değişiklik denetimi ayrı bir modüle taşındı ve testlendi (davranış aynı).
+
+### English
+#### Improvements
+- **Close flow:** the unsaved-changes close check moved into its own tested module (same behavior).
+
 ## 1.44.31 - 31.12.2026
 <!-- level: patch -->
 ### Türkçe
