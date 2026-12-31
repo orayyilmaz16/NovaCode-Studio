@@ -13,6 +13,11 @@ type: rehber
 4. İşin alanına ait aksiyon notu (`docs/brain/actions/`): kural, izlenen kod (`watches`), koruyan test (`enforcedBy`).
 5. [[DECISIONS]]: neden böyle? Bir dosya için `npm run karar -- --yol <dosya>`, bir konu için `npm run karar -- "metin"`.
 
+### Grafikte yönelmek (3 satır)
+- Bir notu açıp sağ üstten **yerel grafik**i aç, derinlik 1 (doğrudan komşular), gerekirse 2; tüm grafik yerine önce bunu kullan.
+- Tüm grafikte [[MAP]] içindeki **Grafik görünümleri** ve **Göreve göre odak** listesinden uygun süzgeci süzgeç kutusuna yapıştır; kalabalıksa "Hub'sız sade grafik"i dene.
+- Renkler türe göre sabit (aksiyon mavi-mor, karar sarı, rehber yeşil, harita gök mavisi); kayboldu hissedersen [[MAP]]'a dön, her not oradan erişilebilir.
+
 ## 1. Kur ve çalıştır
 1. Depoyu klonla, `npm install`.
 2. Web: `npm run dev`. Masaüstü: `npm run electron:dev`.

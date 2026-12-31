@@ -23,16 +23,16 @@ type: rehber
 - [x] **O7** Dizin hijyeni raporu: boş klasör (`notlar/taslaklar`), sahipsiz `.base`/`.canvas`, hiçbir yerden bağlanmayan ek dosyalar. *S · d* — **Bitti 31.12.2026:** `dirHygiene` + AUDIT "Dizin hijyeni" satırı + `dir-hygiene.test.cjs`.
 
 ## Dalga 2: Grafik görünümü
-- [ ] **G1** Grafik süzgeç kitaplığı: `MAP.md` "Grafik görünümleri" listesine yeni arama dizileri ekle: Güvenlik/KVKK, CI ve iş akışı, Test, Sürüm, Karar, Açık işler, Bayat, Yetim. Üreteç `GRAPH_VIEWS`. *S · d*
-- [ ] **G2** Etiket standardı: ön yazı `tags` için kapalı sözlük (güvenlik, kvkk, performans, ci, arayüz, ai, git, eklenti, sürüm); `graph.json` renk gruplarına etiket sorguları; `showTags` açma kararı (gürültü ölçülür). *M · o*
-- [ ] **G3** Hub gürültüsü: `STATE` "Md haritası" ve benzeri 400+ bağlantılı notlar grafiği saç yumağına çeviriyor. Önce ölç (en çok bağlı 10 not), sonra o bağlantıları düz metne çevirip grafiğin **tek parça** kaldığını `brain:check` ile doğrula. *M · o*
-- [ ] **G4** Yerel grafik rehberi: bir not açıkken derinlik 1–2 yerel grafik kullanımı; ONBOARDING'e "ilk gün" yanına 3 satır. *S · d*
-- [ ] **G5** Renk erişilebilirliği: 15 grup için kontrast ve renk körlüğü denetimi (üreteç testi: komşu gruplar yeterince ayrışmalı); `nova-kasa.css` ile uyum. *S · d*
-- [ ] **G6** Grafik başarım bütçesi: not sayısı 600'ü geçince arşiv klasörlerini (`decisions/`, `details/` eski) `userIgnoreFilters`'a önerir; `obsidian:live` grafik açılış süresini ölçüp eşiğe bağlar. *M · o*
-- [ ] **G7** Bağlantı kalitesi: aksiyon → ayrıntı → test → karar üçgeninde eksik kenarı bulan rapor (az bağlı not sayısı bütçesi zaten 24/14). *M · d*
-- [ ] **G8** "Bu hafta" tuvali: son 7 günde değişen notların üretilen tuvali (Base görünümünün görsel eşi), tuval kutu sınırı ≤ 60. *M · d*
-- [ ] **G9** Grafik zamanlı görünüm: karar arşivi için ay bazlı alt grafik süzgeçleri (`karar-2026-12` …). *S · d*
-- [ ] **G10** Görev tabanlı odak setleri: sürüm çıkarma, yeni özellik, hata ayıklama, güvenlik incelemesi için hangi grafik süzgeci/tuval açılır (tek tablo, `MAP`'e bağlı). *S · d*
+- [x] **G1** Grafik süzgeç kitaplığı: `MAP.md` "Grafik görünümleri" listesine yeni arama dizileri ekle: Güvenlik/KVKK, CI ve iş akışı, Test, Sürüm, Karar, Açık işler, Bayat, Yetim. Üreteç `GRAPH_VIEWS`. *S · d* — **Bitti 31.12.2026:** 4 yeni süzgeç (CI ve iş akışı, Test ve kapsam, Açık işler, Sürüm ve yayın); Bayat ve Yetim süzgeç değil, MAP'te Bakım tablosu ve "Yetim" ayarı olarak anlatıldı.
+- [ ] **G2** *(F1 ile birlikte yapılacak: etiketler 430 nota yazılır, toplu ön yazı kararı gerekir)* Etiket standardı: ön yazı `tags` için kapalı sözlük (güvenlik, kvkk, performans, ci, arayüz, ai, git, eklenti, sürüm); `graph.json` renk gruplarına etiket sorguları; `showTags` açma kararı (gürültü ölçülür). *M · o*
+- [x] **G3** Hub gürültüsü: `STATE` "Md haritası" ve benzeri 400+ bağlantılı notlar grafiği saç yumağına çeviriyor. Önce ölç (en çok bağlı 10 not), sonra o bağlantıları düz metne çevirip grafiğin **tek parça** kaldığını `brain:check` ile doğrula. *M · o* — **Bitti 31.12.2026:** Ölçüldü: MAP (413 bağ), STATE (246), SURUM-HARITASI (186), VERSIONS (148); ilk 10 merkez kenarların %38'i. Bağlantı KALDIRILMADI (tek parça garantisi); onun yerine "Hub'sız sade grafik" süzgeci eklendi. Bağlantı kaldırma ayrı kurucu kararı.
+- [x] **G4** Yerel grafik rehberi: bir not açıkken derinlik 1–2 yerel grafik kullanımı; ONBOARDING'e "ilk gün" yanına 3 satır. *S · d* — **Bitti 31.12.2026:** ONBOARDING'e "Grafikte yönelmek" 3 satır.
+- [x] **G5** Renk erişilebilirliği: 15 grup için kontrast ve renk körlüğü denetimi (üreteç testi: komşu gruplar yeterince ayrışmalı); `nova-kasa.css` ile uyum. *S · d* — **Bitti 31.12.2026:** `graph-views.test.cjs`: koyu temada ≥ 3:1, açık temada ≥ 1,3, çift ayrışma ≥ 40. Bulgu: harita grubu beyazdı (açık temada kontrast 1,0); gök mavisi yapıldı. Açık temada ayrinti, rehber, karar, sablonlar soluk kalıyor (≥ 1,5); koyu tema birincil.
+- [x] **G6** Grafik başarım bütçesi: not sayısı 600'ü geçince arşiv klasörlerini (`decisions/`, `details/` eski) `userIgnoreFilters`'a önerir; `obsidian:live` grafik açılış süresini ölçüp eşiğe bağlar. *M · o* — **Bitti 31.12.2026:** AUDIT "Grafik bütçesi" satırı (445/600 not, hub payı %38/%45) + test.
+- [x] **G7** Bağlantı kalitesi: aksiyon → ayrıntı → test → karar üçgeninde eksik kenarı bulan rapor (az bağlı not sayısı bütçesi zaten 24/14). *M · d* — **Bitti 31.12.2026:** AUDIT "Bağlantı üçgeni" satırı: kararda anılmayan 4/47, ayrıntısı olmayan 24/47, testsiz 0/47.
+- [ ] **G8** *(ertelendi: tuval içeriği git tarihine bağlı olur, her PR'da değişen üretilmiş dosya = gürültü; Base görünümü D2 aynı işi görüyor)* "Bu hafta" tuvali: son 7 günde değişen notların üretilen tuvali (Base görünümünün görsel eşi), tuval kutu sınırı ≤ 60. *M · d*
+- [x] **G9** Grafik zamanlı görünüm: karar arşivi için ay bazlı alt grafik süzgeçleri (`karar-2026-12` …). *S · d* — **Bitti 31.12.2026:** Her karar arşivi ayı için MAP'te `file:karar-YYYY-AA` satırı (arşiv eklenince kendiliğinden)
+- [x] **G10** Görev tabanlı odak setleri: sürüm çıkarma, yeni özellik, hata ayıklama, güvenlik incelemesi için hangi grafik süzgeci/tuval açılır (tek tablo, `MAP`'e bağlı). *S · d* — **Bitti 31.12.2026:** MAP "Göreve göre odak" tablosu (6 görev); `FOCUS_SETS`, süzgeç, tuval ve tablo adları testle sınanır.
 
 ## Dalga 3: Tuvaller
 - [ ] **C1** KVKK veri akışı tuvali (üretilen): veri → modül → 3. parti/aktarım → saklama; kaynak: `egress-scan` envanteri + analitik ayarı. İnsan hukuk onayı notu zorunlu. *L · o*
@@ -138,4 +138,5 @@ Mevcut: palet "Proje beyni", arama, bağlantı gezintisi, Editörde aç. Hepsi y
 | Tarih | Madde | PR | Not |
 |---|---|---|---|
 | 31.12.2026 | (liste oluşturuldu) | #964 | Başlangıç ölçümü yukarıda |
-| 31.12.2026 | O1–O7 (Dalga 1) | bu PR | 6 not bölündü, `komsu-gerekce`, `dirHygiene`, AUDIT ölçüm satırı |
+| 31.12.2026 | O1–O7 (Dalga 1) | #968 | 6 not bölündü, `komsu-gerekce`, `dirHygiene`, AUDIT ölçüm satırı |
+| 31.12.2026 | G1, G3 (ölçüm + hub'sız süzgeç), G4–G7, G9, G10 (Dalga 2) | bu PR | G2 (etiket sözlüğü) ve G8 (bu hafta tuvali) sonraki dilime kaldı |
