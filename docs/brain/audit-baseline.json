@@ -17,11 +17,6 @@
    "sev": "düşük"
   },
   {
-   "k": "PERF-LS-WRITE|src/components/AgentWorktreePanel.tsx",
-   "n": 2,
-   "sev": "düşük"
-  },
-  {
    "k": "PERF-LS-WRITE|src/components/SearchPanel.tsx",
    "n": 1,
    "sev": "düşük"

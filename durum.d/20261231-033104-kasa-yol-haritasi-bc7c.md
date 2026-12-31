@@ -1,1 +1,0 @@
-- 31.12.2026: Kasa yol haritası yazıldı: docs/brain/KASA-YOL-HARITASI.md, 10 dalga, 87 kimlikli madde (O, G, C, T, F, D, P, E, W, S). Sıradaki: O1, O2, O6, O7, G1. Açık: yok (KASA-YOL-HARITASI'nda kapandı; D7 hukuk onayı PROJE-YOL-HARITASI B5'te). <!-- alan: obsidian -->

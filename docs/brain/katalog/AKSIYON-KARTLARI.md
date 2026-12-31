@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Her aksiyon için amaç ve izlenen kod, test, ayrıntı sayıları
-kaynak-ozeti: 81bbbf1905a3
+kaynak-ozeti: abd265c08d31
 ---
 # Aksiyon kimlik kartları
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `81bbbf1905a3`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `abd265c08d31`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 47 aksiyon. İzlenen kod yolu (`watches`) ve koruyan test (`enforcedBy`) sayıları; ayrıntı sayısı `parent` ile. Ajan önce bu tabloya bakıp tek notu açar.
 
@@ -43,7 +43,7 @@ kaynak-ozeti: 81bbbf1905a3
 | [[actions/release|release]] | Değişiklikleri commitle, sürümü belirle, push et, CI'yı izle | 1 | 2 | 0 |
 | [[actions/remote-ssh|remote-ssh]] | Uzak çalışma alanı (VS Code Remote-SSH benzeri): SSH ile sunucuya bağlan, uzak klasörü Gezgin'de aç/düzenle/kaydet (SFTP | 15 | 8 | 2 |
 | [[actions/search-palette|search-palette]] | Komut paleti (Ctrl+P / >), proje araması, satıra git | 21 | 19 | 6 |
-| [[actions/security-kvkk|security-kvkk]] | IPC, dosya sistemi, token ve kişisel veriye dokunan her değişikliğin güvenlik ve KVKK kapısı | 15 | 26 | 7 |
+| [[actions/security-kvkk|security-kvkk]] | IPC, dosya sistemi, token ve kişisel veriye dokunan her değişikliğin güvenlik ve KVKK kapısı | 16 | 27 | 7 |
 | [[actions/settings|settings]] | Ayarlar sistemi: yeni ayar eklemek, tema/yazı tipi/editör davranışları, kalıcılık ve gizli değerler | 17 | 12 | 2 |
 | [[actions/shortcuts|shortcuts]] | Klavye kısayolları hızlı başvurusu (Ctrl+F1), "Başlarken" listesi, ekran okuyucu duyuruları ve yüksek kontrast | 11 | 4 | 0 |
 | [[actions/smart-welcome|smart-welcome]] | Karşılama sayfasında cihaz içi alışkanlık modeline dayalı öneri ve bilgi kartları (frecency, Markov, gün saati); KVKK uy | 5 | 2 | 0 |

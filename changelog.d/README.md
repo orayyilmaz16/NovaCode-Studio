@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20261231-182318-yerel-depo-yardimcisi-18bd|improve · Yerel depo]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[terminal]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

@@ -3,6 +3,7 @@ import { t } from '../i18n/uiText';
 import '../i18n/uiTextAiPreview';
 import { useConfirm } from './ConfirmDialog';
 import { DEVCONTAINER_PATH, devImageTag, readDevContainer } from '../services/devContainer';
+import { readFlag, writeFlag } from '../services/localStore';
 
 // Geliştirme kapsayıcısı + ajan (G75): Ayarlar > Yapay zekâ. Başlatma tam docker komutu gösterilip onaylanır (ana süreç `confirmed` + güvenilir klasör ister).
 // "Ağı kapat" kapsayıcıyı --network none ile başlatır (G14 ağsız kafes). Ana süreç yolu kendisi bilir; arayüz yol göndermez.
@@ -18,10 +19,10 @@ export const AgentContainerPanel: React.FC = () => {
   const [st, setSt] = useState<St | null>(null);
   const [noNet, setNoNet] = useState(false);
   const [msg, setMsg] = useState('');
-  const [cage, setCage] = useState(() => { try { return localStorage.getItem(AGENT_NONET_KEY) === '1'; } catch { return false; } });
+  const [cage, setCage] = useState(() => readFlag(AGENT_NONET_KEY));
   const load = useCallback(() => { void api?.ai?.ctrStatus?.().then((s) => setSt(s)).catch(() => {}); }, [api]);
   useEffect(() => { load(); }, [load]);
-  const [strict, setStrict] = useState(() => { try { return localStorage.getItem(AGENT_NONET_STRICT_KEY) === '1'; } catch { return false; } });
+  const [strict, setStrict] = useState(() => readFlag(AGENT_NONET_STRICT_KEY));
   if (!api?.ai?.ctrStatus) return null;
   const start = async () => {
     setMsg('');
@@ -37,8 +38,8 @@ export const AgentContainerPanel: React.FC = () => {
     setMsg(r.ok ? '' : r.error === 'no-docker' ? t('ctNoDocker') : t('ctErr').replace('{e}', r.error || '?'));
     load();
   };
-  const toggleStrict = (v: boolean) => { setStrict(v); try { localStorage.setItem(AGENT_NONET_STRICT_KEY, v ? '1' : '0'); } catch { /* yazılamadı */ } };
-  const toggleCage = (v: boolean) => { setCage(v); try { localStorage.setItem(AGENT_NONET_KEY, v ? '1' : '0'); } catch { /* yazılamadı */ } };
+  const toggleStrict = (v: boolean) => { setStrict(v); writeFlag(AGENT_NONET_STRICT_KEY, v); };
+  const toggleCage = (v: boolean) => { setCage(v); writeFlag(AGENT_NONET_KEY, v); };
   const stop = async () => { await api.ai!.ctrStop!(); load(); };
   return (
     <section className="mt-6 rounded-lg border border-nv-border bg-nv-side/40 px-4 py-3" aria-labelledby="ct-title" data-agent-container>
