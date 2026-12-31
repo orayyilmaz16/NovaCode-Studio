@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.27 - 31.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Kabuk düzeni:** durum çubuğundaki son commit özeti ayrı bir kancaya taşındı (davranış aynı).
+
+### English
+#### Improvements
+- **Shell structure:** the status bar's last-commit summary moved into its own hook (same behavior).
+
 ## 1.44.26 - 31.12.2026
 <!-- level: patch -->
 ### Türkçe
