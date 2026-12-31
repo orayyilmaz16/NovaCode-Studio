@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAiPreview';
 import { useConfirm } from './ConfirmDialog';
+import { readFlag, writeFlag, readString, writeString } from '../services/localStore';
 
 // Paralel ajan oturumları (G26): Ayarlar > Yapay zekâ. Anahtar (yerel) ajan görevlerini ayrı git çalışma ağacında çalıştırır; liste: farkı gör, birleştir, geri al, at.
 // Birleştir/geri al/at açık onay ister (ana süreç `confirmed === true` doğrular).
@@ -15,16 +16,16 @@ const ERRKEY: Record<string, string> = { 'merge-conflict': 'wtConflict', 'main-d
 export const AgentWorktreePanel: React.FC = () => {
   const api = window.electronAPI?.ai;
   const { confirm, dialog } = useConfirm();
-  const [on, setOn] = useState(() => { try { return localStorage.getItem(AGENT_WORKTREE_KEY) === '1'; } catch { return false; } });
-  const [dg, setDg] = useState(() => { try { const n = Number(localStorage.getItem(AGENT_DELEGATE_KEY)); return n >= 1 && n <= 4 ? Math.round(n) : 0; } catch { return 0; } });
+  const [on, setOn] = useState(() => readFlag(AGENT_WORKTREE_KEY));
+  const [dg, setDg] = useState(() => { const n = Number(readString(AGENT_DELEGATE_KEY, '')); return n >= 1 && n <= 4 ? Math.round(n) : 0; });
   const [items, setItems] = useState<Item[]>([]);
   const [diff, setDiff] = useState<{ id: string; text: string } | null>(null);
   const [msg, setMsg] = useState('');
   const load = useCallback(() => { void api?.wtList?.().then((l) => setItems(Array.isArray(l) ? l : [])).catch(() => {}); }, [api]);
   useEffect(() => { load(); const id = window.setInterval(load, 4000); return () => window.clearInterval(id); }, [load]);
   if (!api?.wtList) return null;
-  const toggle = (v: boolean) => { setOn(v); try { localStorage.setItem(AGENT_WORKTREE_KEY, v ? '1' : '0'); } catch { /* yazılamadı */ } };
-  const setDelegate = (n: number) => { setDg(n); try { localStorage.setItem(AGENT_DELEGATE_KEY, String(n)); } catch { /* yazılamadı */ } };
+  const toggle = (v: boolean) => { setOn(v); writeFlag(AGENT_WORKTREE_KEY, v); };
+  const setDelegate = (n: number) => { setDg(n); writeString(AGENT_DELEGATE_KEY, String(n)); };
   const show = async (id: string) => { const r = await api.wtPreview!(id); setDiff({ id, text: r.ok ? `${r.stat ?? ''}\n${r.diff ?? ''}` : t('wtFailedAct') }); };
   const act = async (id: string, action: 'merge' | 'undo' | 'discard') => {
     if (!(await confirm(t(action === 'merge' ? 'wtConfirmMerge' : action === 'undo' ? 'wtConfirmUndo' : 'wtConfirmDiscard')))) return;

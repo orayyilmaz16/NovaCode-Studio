@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 31.12.2026: G4 dilim 2: localStore.ts yardımcısı + test, iki ajan panelinde kullanıldı. Açık: G4 kalan ~58 localStorage çağrısı dokunuldukça taşınır, AYARLAR kataloğuna bağlama; G1; G2; G3 kalan. <!-- alan: security-kvkk -->
 - 31.12.2026: G3 dilim 2: kapanış akışı electron/app/close-flow.cjs'e taşındı (main 528 satır), 18 denetimli birim test, açılış denendi. Açık: G3 kalan kayıtlar; G1 sekme durumu; G2; G4 yardımcı. <!-- alan: monitoring -->
 - 31.12.2026: G3 dilim 1: crashlog ve win IPC kanalları electron/app/shell-ipc.cjs'e taşındı (main 569 satır), açılış denendi. Açık: G3 kalan kayıtlar modül modül; G1 sekme durumu; G2; G4 yardımcı. <!-- alan: monitoring -->
 - 31.12.2026: F3: 221 senkron fs çağrısı tarandı, sınırsız döngüdeki tek yol semindex.build async yapıldı; kalanlar tek dosya/boyut sınırlı. Açık: yok. <!-- alan: ai-assistant -->
@@ -164,5 +165,4 @@ Kurallar:
 - 31.12.2026: G1 dilim 3: shellLayout + useRecentFolders (App.tsx 1149 satır, render ve smoke geçti). Açık: G1 menü/komut kayıtları ve kalan sekme durumu; G2–G5, F3. <!-- alan: ui-design -->
 - 31.12.2026: G1 dilim 2: useLastCommit (App.tsx 1164 satır, render bütçesi ve smoke geçti). Açık: G1 yerleşim ve menü/komut kayıtları, kalan sekme durumu; G2–G5, F3. <!-- alan: ui-design -->
 - 31.12.2026: Dalga 6 öncesi tarama: bayat durum notu düzeltildi; C15 incelendi (nodeCliInspect kapatılamaz, file: ayrıcalığı paketli denemeye bağlandı). Açık: C15 fuse paketli denemesi, I11 ajan penceresi gezintisi. <!-- alan: security-kvkk -->
-- 31.12.2026: Dalga 6 dilim 1: App.tsx ayar okumaları useAppSettings kancasına (1199→1179 satır, render bütçesi içinde, smoke geçti); F4/F5 yanlış pozitif kapatıldı. Açık: G1 devam (oturum/sekme, yerleşim, menü kayıtları), G2–G5, F3. <!-- alan: ui-design -->
 <!-- durum:end -->

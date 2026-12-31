@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 799b5518ec7a
+kaynak-ozeti: 59a9f0b84877
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `799b5518ec7a`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `59a9f0b84877`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-390 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+391 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -215,6 +215,7 @@ kaynak-ozeti: 799b5518ec7a
 | `library.test.cjs` | Referans kitaplık (G25): electron/ai/library.cjs (gerçek geçici klasör), IPC güvenliği, @library bağlantısı, 8 dil. Çalıştırma: node scripts | [[actions/ai-assistant|ai-assistant]] |
 | `line-why.test.cjs` | Commit geçmişi soru-cevap (G56): src/services/lineWhy.ts + istem + kart/menü bağlantıları. Çalıştırma: node scripts/tests/line-why.test.cjs | [[actions/ai-assistant|ai-assistant]] |
 | `lint.test.cjs` | Biome lint kapısı (PROJE-YOL-HARITASI E2): hata düzeyi kural 0; React kural uyarıları scripts/lint-baseline.json tabanını aşmaz. | [[actions/audit|audit]] |
+| `local-store.test.cjs` | src/services/localStore.ts: istisnasız okuma/yazma (G4). Node'un yerel .ts desteğiyle doğrudan içe aktarılır. | [[actions/security-kvkk|security-kvkk]] |
 | `location-picker.test.cjs` | Konum sekmesi (Bu bilgisayar / klasör) sözleşme testi: 8 dil, ana süreç yetki kontrolleri, preload köprüsü, App/AgentApp bağlantısı, erişile | [[actions/ui-design|ui-design]] |
 | `lsp-rename.test.cjs` | Çalışma alanı yeniden adlandırma önizlemesi: electron/dev/lsp-edit.cjs (WorkspaceEdit süzgeci) + src/services/lspRename.ts (uygulama/önizlem | [[actions/editor-tools|editor-tools]] |
 | `lsp.test.cjs` | Dil sunucusu köprüsü testleri: güvenlik (proje içi program çalıştırılmaz), doğrulama ve (PATH'te pyright varsa) gerçek bir sunucuyla | [[actions/lsp|lsp]] |
