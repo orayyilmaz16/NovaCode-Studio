@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 31.12.2026: Proje ve depo geneli yol haritası yazıldı (docs/brain/PROJE-YOL-HARITASI.md, biçim testi eklendi). Açık: maddeler sırayla uygulanacak; kurucu kararı gerektirenler B bölümünde. <!-- alan: obsidian -->
 - 31.12.2026: Yol haritasının kalanı kapatıldı: gezgin v3 (E4, E5, E7), C4, C6, C8, T1, T6, S5 ve diğerleri; C9, G8, P6, W1, W2 gerekçeyle yapılmayacak/yapılamadı olarak işaretlendi. S3 (ilk gün denemesi) bir insanın yapacağı iş. Açık: yok. <!-- alan: obsidian -->
 - 31.12.2026: Kurucu kararları (F3, G3, P7, E8 CLI, D7 taslak, S2, açık tema renkleri) ve ertelenenlerin çoğu (P5, D4, D5, G2, T3, S1, D11) uygulandı; kasa skoru 100. Açık: T1, T6, P6, P9, W1, W2, S3–S5, G8, C4, C6, C8, C9, E4, E5, E7 yapılmadı; D7 hukuki onay bekliyor. <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 9–10: W3–W6 ve S6 yapıldı (GUVENLIK-ESLEME kataloğu, belge-tutarlilik testi, katkı rehberi, wiki adres düzeltmesi). Açık: W1, W2, S1–S5 ertelendi; tüm dalgalar tamam, kalanlar KASA-YOL-HARITASI'nda. <!-- alan: obsidian -->
@@ -164,5 +165,4 @@ Kurallar:
 - 31.12.2026: Kasa yol haritası Dalga 5 (ön yazı şeması): kasa-sema.mjs (kişi adı alanı yasak), types.json, verifyDue, bayat renk grubu, şablonlar. Açık: F3 toplu ekleme (179 nota status) kurucu onayı bekliyor; sıradaki Dalga 6. <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 4 (tablolar): Kasa.base 13 görünüm (kararlar, boyut bütçesi), PANO tablo amaç satırları, base-views testi, obsidian:live temiz. Açık: T1, T3, T6 ön yazı şemasına bağlı; sıradaki Dalga 5. <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 3 (tuvaller): ISAKISI, BOT, KARAR, VERI.canvas (koddan üretilir), tuval bütçesi testi, obsidian:live temiz. Açık: C4, C6 (ok kesişimi), C8, C9 ertelendi; sıradaki Dalga 4 (tablolar). <!-- alan: obsidian -->
-- 31.12.2026: Kasa yol haritası Dalga 2 (grafik): süzgeç kitaplığı +4, hub'sız görünüm, göreve göre odak tablosu, karar arşivi ay süzgeçleri, renk kontrast testi (harita grubu beyazdan gök mavisine), AUDIT grafik bütçesi ve bağlantı üçgeni. Açık: G2 etiket sözlüğü (F1 ile) ve G8 bu hafta tuvali (ertelendi); sıradaki Dalga 3. <!-- alan: obsidian -->
 <!-- durum:end -->

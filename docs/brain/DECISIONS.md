@@ -21,30 +21,8 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - [[i18n]] (1): [[DECISIONS#29.12.2026 — git `public/vs/language/` (kullanılmayan AMD dil hizmetleri) kaldırıldı|29.12.2026 — [git  `public/vs/language/` (kulla…]]
 <!-- vault:topics:end -->
 
-### 25.12.2026 — Terminalde "# istek" komut önerisi varsayılan kapalı
-- **Karar:** `termNlCommand` ayarı kapalı gelir. Açılınca yazılan istek yalnız yerel Ollama'ya gider; öneri komut satırına yazılır, asla otomatik çalıştırılmaz ve risk etiketi (agent-guard) gösterilir.
-- **Gerekçe:** kullanıcının metni modele gideceği için açık eylem ve ayar şart (KVKK: amaç sınırlı, saklama yok, yurt dışı aktarım yok); komutun çalıştırılması her zaman kullanıcının Enter'ına bağlı.
-- **Geri dönüş:** ayarı kapatmak yeter; kod `electron/ai/ai-shell.cjs` ve `src/services/terminalNl.ts` ayrı modüllerdir, silinebilir.
-
-### 25.12.2026 — Parquet önizleme için `hyparquet` doğrudan bağımlılık
-- **Karar:** Parquet önizlemesi (F23) için `hyparquet@^1` (MIT, ücretsiz, açık kaynak, sıfır bağımlılık) doğrudan bağımlılık yapıldı.
-- **Gerekçe:** Parquet ikili sütunlu biçimdir; elle ayrıştırmak güvensiz ve kırılgan, mevcut hiçbir paket okumuyor. Yalnız `.parquet` açılınca tembel parça olarak yüklenir (ana pakete girmez, bütçe içinde). Dosya cihazdan çıkmaz (KVKK etkisi yok). Elenenler: DuckDB-WASM (çok ağır), ana süreçte Python (kurulum gerektirir).
-- **Sınır / geri dönüş:** yerleşik kodekler (snappy, gzip) var; zstd/lz4/brotli desteklenmez, şema gösterilip satırlar için ileti çıkar. `ParquetView` ve paket kaldırılabilir.
-
-### 24.12.2026 — OpenAPI önizleme için `js-yaml` doğrudan bağımlılık
-- **Karar:** YAML OpenAPI belgelerini okumak için `js-yaml` (MIT, ücretsiz, açık kaynak) doğrudan bağımlılık yapıldı (+ `@types/js-yaml` dev). Zaten kilit dosyasında dolaylı (electron-builder) vardı; yeni paket indirilmedi, yalnız sürüm sabitlendi. Yalnız `JSON_SCHEMA` ile ve OpenAPI görünümü açılınca tembel yüklenir.
-- **Gerekçe:** güvenli bir YAML ayrıştırıcıyı elle yazmak riskliydi; mevcut çözüm (var olan paket) yeni tedarik zinciri yüzeyi eklemiyor. Ağ/ücret yok.
-- **Geri dönüş:** `OpenApiView`'da JSON dışı belgeler reddedilir, paket kaldırılabilir.
-
-### 24.12.2026 — 6. iş yükü: özellikler tek tek doğrulanıp yalnız gerçek boşluklar yapılır
-- **Karar:** listedeki maddeler yazılmadan önce kodda aranır; var olanlar (sohbet Markdown dışa aktarma, zen kipi, SQLite geçmişi/dışa aktarma, Başlarken listesi) yeniden yazılmaz, eksik yanları tamamlanır. Dışa aktarılan sohbet metni sır maskelemeden geçer.
-- **Gerekçe:** iş yükü listesinde "sırlar maskeli" yazılan dışa aktarmada maskeleme aslında yoktu; yinelenen kod yerine boşluk kapatıldı.
-- **Geri dönüş:** `sessionToMarkdown` içindeki `maskSecrets` çağrısı kaldırılabilir.
-
-### 24.12.2026 — Açılış geçmişi her zaman açık (yalnız yerel ms); dev hızlandırması ölçüme dayalı
-- **Karar:** son 30 açılışın/kapanışın ms değerleri yerelde `perf-history.json`a yazılır (rıza gerektirmez: kişisel veri yok, ağa çıkmaz); `npm run perf:report` özetler. Vite `server.warmup` ve `optimizeDeps.include` ölçümde yarar sağlamadığı için eklenmedi. Tailwind taraması `src` + `index.html` ile sınırlandı.
-- **Gerekçe:** ölçmeden hızlandırma tahmindir; dev açılışında asıl yavaşlık Tailwind'in depo geneli taramasıydı (−%12).
-- **Geri dönüş:** `perf-history.json`u silmek yeter; `style.css` ilk satırı eski `@import "tailwindcss";` haline alınabilir.
+### 31.12.2026 — [kasa] Proje ve depo geneli yol haritası eklendi (kurucu isteği)
+Belge: `PROJE-YOL-HARITASI.md` (18 bölüm, kimlikli maddeler, efor/risk, 10 dalga, kurucu kararı ve "yapılmayacaklar" listesi). Kaynak: BACKLOG, AUDIT, ACIK-ISLER, CI/CD kaydı, depo ölçümleri; kanıtsız rakam yazılmadı. Hiçbir madde uygulanmadı; her biri ayrı PR ile sırayla yapılır. Kurucu kararı gerektirenler (imzalama, GitHub App, hukuk onayı, analitik sunucusu, proje e-postası vb.) ayrı bölümde.
 
 ## 31.12.2026 — [kvkk] Üst belge tutarlılığı (Dalga 9–10)
 README komutları, wiki gizlilik sayfaları (dış adres envanteri ile) ve SECURITY.md koruma maddeleri testle birbirine bağlandı; güvenlik eşlemesi `katalog/GUVENLIK-ESLEME.md` olarak üretilir (sezgisel, kapı değil). Test wiki'de iki eksik adres buldu ve eklendi. Ekran görüntüsü üretimi (W1), "neler yeni" eşlemesi (W2), kasa skoru zaman serisi (S1), yıllık arşiv (S2) ve PR özetinde not önerisi (S5) bilerek ertelendi.
@@ -159,5 +137,5 @@ Kurucu "hepsi kontrollü, risksiz" dedi. Bot-PR hatlarının (7 iş akışı) or
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (215) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (216) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->

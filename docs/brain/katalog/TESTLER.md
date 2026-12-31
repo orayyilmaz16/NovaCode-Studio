@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 3dccf06b3179
+kaynak-ozeti: 88335c91e939
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `3dccf06b3179`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `88335c91e939`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-379 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+380 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -263,6 +263,7 @@ kaynak-ozeti: 3dccf06b3179
 | `preview-url.test.cjs` | Önizleme adres doğrulayıcıları (src/services/previewUrl.ts): bilinen durumlar + tohumlu fuzz (değişmezler). Vite SSR ile gerçek .ts çalışır. | [[actions/preview|preview]] |
 | `problem-ask.test.cjs` | Sorunlar paneli "yapay zekâ ile açıkla/düzelt" (src/services/problemAsk.ts, ProblemsPanel.tsx). | [[actions/ai-assistant|ai-assistant]] |
 | `product-support.test.cjs` | Ürün/bakım testi: "Sorun bildir" taslak adresi (veri sızıntısı yok, şablonla uyum), "Yenilikler" sessiz rozet mantığı, menü/palet kablolamas | [[actions/updates|updates]] |
+| `proje-yol-haritasi.test.cjs` | docs/brain/PROJE-YOL-HARITASI.md biçimi: kimlikler tekil, harf gruplarında kesintisiz, her madde efor/risk taşır, dalga sırası gerçek maddel | [[actions/obsidian|obsidian]] |
 | `project-instructions.test.cjs` | Proje yönerge dosyası (NOVA.md > .nova/instructions.md > AGENTS.md): seçim önceliği, sembolik bağ reddi, kırpma, arayüz özeti (içerik dönmez | [[actions/ai-assistant|ai-assistant]] |
 | `project-memory.test.cjs` | Çok katmanlı proje hafızası (G22): electron/ai/project-memory.cjs + ai.cjs kancaları. Çalıştırma: node scripts/tests/project-memory.test.cjs | [[actions/ai-assistant|ai-assistant]] |
 | `prompt-history.test.cjs` | İstem sürümleme (G78): src/services/promptHistory.ts + PromptLibrary bağlantıları. Çalıştırma: node scripts/tests/prompt-history.test.cjs | [[actions/ai-assistant|ai-assistant]] |
