@@ -54,6 +54,7 @@ Güncel kurulum dosyaları: **[Releases / En son sürüm](https://github.com/ora
 - **GitHub:** hesabını uygulama içinden bağla (cihaz kodu akışı), PR aç, depoyu yayınla, açık PR ve Actions durumunu gör. Git işlemleri GitHub bağlıyken açılır.
 
 ### Editör ve gezgin
+- **Proje uyumu ve güvenli akış:** kaydederken `.editorconfig` (satır sonu boşluğu, son satır sonu) uygulanır; ana dala doğrudan push onay ister; test panelinde "Yalnız başarısızları çalıştır" vardır.
 - **Gezgin süzgeci ve sekme grupları:** gezginde tür süzgeci (`ext:ts`, `.md`) ve "yalnız değişen dosyalar", sonraki/önceki değişen dosya komutları; sekme grupları (yalnız yollar, cihazda), sekme menüsünden "Diskle karşılaştır", girinti menüsü ve satır/metin dönüştürme komutları (sırala, yinelenenleri sil, harf biçimi). Hepsi cihaz içidir.
 - **Monaco** (VS Code motoru): sözdizimi renklendirme, IntelliSense, bölünmüş editör, Sorunlar paneli, kayıtta biçimlendirme (varsayılan kapalı), kullanıcı snippet'leri, klavye kısayolu düzenleyici, zaman çizelgesi, test paneli.
 - **Akıllı arama:** Tam / Akıllı / AI modları; terim genişletme (Türkçe→İngilizce, eş anlamlılar), ilgi sırası (idf, kapsam, yakınlık, sık açılan dosyalar), terimleri tek dokunuşla aç/kapa, son aramalar. AI modu yalnız yerel Ollama kullanır ve yalnız arama metnini gönderir; kod ve dosya yolları bilgisayarından çıkmaz.

@@ -85,6 +85,9 @@ Eski tarihli bölümler [[docs/brain/details/ui-design-gecmis|ui-design-gecmis]]
 ### Test koşusu duyuruları (24.12.2026)
 Test paneli koşusu ekran okuyucuya duyurulur (`testAnnounce.ts` + `testRunStore.ts`): başlama (izleme modunda susar), **geçti (n test)**, **kırıldı (f / n)** ve **çöktü (kod)** acil (assertive), **durduruldu** nazik. Yalnız sayı ve görev etiketi (60 karakter) okunur; test çıktısı/hata metni duyuruya girmez, hiçbir yere gönderilmez. Kayıt (`anSaved`) ve terminalde başarısız komut (`tsFailAnnounce`) duyuruları zaten vardı. Test: `test-announce.test.cjs`.
 
+## Yeni onay ve düğmeler (01.01.2027)
+Ana dala push onayı (`scmPushDefaultAsk`), test panelinde "Yalnız başarısızları çalıştır" (mevcut `chip` stili, tek vurgu), sekme menüsünde "Gezginde göster". Yeni gölge/degrade yok.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
