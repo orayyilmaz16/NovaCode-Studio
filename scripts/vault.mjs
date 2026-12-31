@@ -97,6 +97,7 @@ export const GRAPH_MANAGED = {
   hideUnresolved: false,
   showTags: false,
   colorGroups: [
+    { query: "[status:bayat]", color: C("64748b") }, // bayat işaretli notlar (F6): soluk kurşun, her türün önünde
     { query: "[type:harita]", color: C("0ea5e9") }, // harita (merkez); beyaz açık temada görünmezdi (kontrast 1.0), gök mavisi iki temada da seçilir
     { query: "[type:aksiyon]", color: C("6362ff") }, // aksiyonlar
     { query: "[type:ayrinti]", color: C("93c5fd") }, // aksiyon ayrıntı notları
@@ -258,7 +259,7 @@ ${[
   VIEW("Boyut bütçesi (14 KB üstü aksiyon ve ayrıntı)", '(file.inFolder("docs/brain/actions") || file.inFolder("docs/brain/details")) && file.size > 14000', ["file.name", "parent", "file.size", "file.mtime"], "file.size", "DESC"),
 ].join("")}`;
 /** Obsidian Özellikler (Properties) türleri: ön yazı alanları panelde doğru türle (liste/metin/etiket) görünür. Kasadaki her ön yazı anahtarı burada tanımlı olmalı (vault.test.cjs denetler). */
-export const PROPERTY_TYPES = { action: "text", purpose: "text", "komsu-gerekce": "text", type: "text", parent: "text", month: "text", reads: "multitext", writes: "multitext", watches: "multitext", enforcedBy: "multitext", triggers: "multitext", tags: "tags" };
+export const PROPERTY_TYPES = { action: "text", purpose: "text", "komsu-gerekce": "text", status: "text", risk: "text", kvkk: "text", area: "text", verified: "text", type: "text", parent: "text", month: "text", reads: "multitext", writes: "multitext", watches: "multitext", enforcedBy: "multitext", triggers: "multitext", tags: "tags" };
 export const TYPES_FILE = ".obsidian/types.json";
 export const SEED_FILES = {
   [TYPES_FILE]: JSON.stringify({ types: PROPERTY_TYPES }, null, 2) + "\n",
@@ -1314,9 +1315,16 @@ export const HEALTH = { splitKb: 20, warnKb: 16, decisionsKb: 40, anyKb: 60, sta
 /** Notta `<!-- doğrulandı: GG.AA.YYYY -->` varsa o günün UTC saniyesi; yoksa 0. */
 export function verifiedAt(root, f) {
   try {
-    const m = /<!--\s*doğrulandı:\s*(\d{2})\.(\d{2})\.(\d{4})\s*-->/u.exec(readFileSync(join(root, f), "utf8"));
+    const text = readFileSync(join(root, f), "utf8");
+    // Ön yazıdaki `verified: GG.AA.YYYY` (F1) ya da eski `<!-- doğrulandı: GG.AA.YYYY -->` işareti; ikisi varsa yenisi sayılır
+    const m = /<!--\s*doğrulandı:\s*(\d{2})\.(\d{2})\.(\d{4})\s*-->/u.exec(text) || /^verified:\s*["']?(\d{2})\.(\d{2})\.(\d{4})["']?\s*$/mu.exec(text.slice(0, 2000));
     return m ? Date.UTC(+m[3], +m[2] - 1, +m[1]) / 1000 : 0;
   } catch { return 0; }
+}
+
+/** F5: doğrulama tarihi (ön yazı `verified` ya da eski işaret) taşıyan ama \`days\` günden eski aksiyon/ayrıntı/wiki notları. İşareti olmayan not bayatlıkta git tarihine göre sayılır, burada görünmez. */
+export function verifyDue(root = ROOT, files = listNotes(root), now = new Date(), days = 180) {
+  return files.filter((f) => /^docs\/(brain\/(actions|details)|wiki)\//.test(f)).map((f) => ({ f, t: verifiedAt(root, f) })).filter((x) => x.t && (now / 1000 - x.t) / 86400 > days).map((x) => ({ f: x.f, d: new Date(x.t * 1000).toISOString().slice(0, 10) })).sort((a, b) => a.d.localeCompare(b.d));
 }
 
 export function health(root = ROOT, files = listNotes(root), now = new Date()) {

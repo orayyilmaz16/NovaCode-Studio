@@ -45,6 +45,8 @@
     "beta:release": "node scripts/beta-release.mjs",
     "brain": "node scripts/brain.mjs",
     "karar": "node scripts/karar.mjs",
+    "kasa:sema": "node scripts/kasa-sema.mjs",
+    "kasa:sema-ekle": "node scripts/kasa-sema-ekle.mjs",
     "brain:check": "node scripts/brain.mjs --check",
     "links:check": "node scripts/check-links.mjs",
     "kasa:bekci": "node scripts/kasa-bekci.mjs",

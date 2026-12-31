@@ -6,7 +6,8 @@
 // Ağa çıkmaz, yapay zekâ çağrısı yok; saniyeler sürer. Değer/sır yazdırmaz, yalnız dosya:satır.
 // Derin (elle/ajan) bulgular docs/brain/BACKLOG.md içinde tutulur. Kural: docs/brain/actions/audit.md
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
-import { dirHygiene, GRAPH_BUDGET, graphBudget, health, healthScore, HEALTH, linkTriangle } from "./vault.mjs";
+import { dirHygiene, GRAPH_BUDGET, graphBudget, health, healthScore, HEALTH, linkTriangle, verifyDue } from "./vault.mjs";
+import { checkSchema } from "./kasa-sema.mjs";
 import { dueForReview, ACCEPT_REVIEW_DAYS } from "./vault-lib.mjs";
 import { join } from "node:path";
 
@@ -249,6 +250,8 @@ const vs = healthScore(vh);
 const dh = dirHygiene();
 const lt = linkTriangle();
 const gb = graphBudget();
+const vd = verifyDue();
+const sc = checkSchema();
 // Kasa ölçümü (KASA-YOL-HARITASI O5): sayılar koddan sayılır, notlara elle yazılmaz; önce/sonra karşılaştırması için
 const cntFiles = (dir, re) => { try { return readdirSync(join(ROOT, dir)).filter((f) => re.test(f)).length; } catch { return 0; } };
 let colorGroups = 0; try { colorGroups = (JSON.parse(readFileSync(join(ROOT, ".obsidian", "graph.json"), "utf8")).colorGroups || []).length; } catch { /* graph.json yok */ }
@@ -264,6 +267,8 @@ const vaultHealth = [
   `- Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; ${vh.links.weakTotal} not): ${vh.links.weak.length ? vh.links.weak.map((x) => `\`${x.f}\` (${x.n})`).join(", ") : "yok"}`,
   `- Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): ${vh.links.lonely.length ? vh.links.lonely.join(", ") : "yok"}${(vh.links.reasoned || []).length ? ` · gerekçeli ayrık: ${vh.links.reasoned.length}` : ""}`,
   `- Kasa ölçümü: ${measure.actions} aksiyon, ${measure.details} ayrıntı, ${measure.canvas} tuval, ${measure.bases} Base dosyası, ${measure.colorGroups} grafik renk grubu, ${measure.tests} test dosyası`,
+  `- Doğrulama tarihi (>180 gün, \`verified\` ya da eski işaretle; "içerik hâlâ doğru mu?"): ${vd.length ? vd.slice(0, 8).map((x) => `\`${x.f.split("/").pop().replace(/\.md$/, "")}\` (${x.d})`).join(", ") : "yok"}`,
+  `- Ön yazı şeması: ${sc.checked} not, ${sc.withStatus} notta \`status\`, ${sc.errors.length} hata`,
   `- Grafik bütçesi: ${gb.notes}/${GRAPH_BUDGET.notes} not; en çok bağlı 10 notun kenar payı %${gb.hubShare} (uyarı eşiği %${GRAPH_BUDGET.hubShare}); en büyük merkezler: ${gb.hubs.join(", ")}${gb.notes >= GRAPH_BUDGET.notes || gb.hubShare >= GRAPH_BUDGET.hubShare ? " → grafikte arşiv klasörlerini (decisions, eski details) süz" : ""}`,
   `- Bağlantı üçgeni (aksiyon → ayrıntı → test → karar; bilgi): kararda anılmayan ${lt.noDecision.length}/${lt.total}${lt.noDecision.length ? ` (${lt.noDecision.slice(0, 8).join(", ")}${lt.noDecision.length > 8 ? ", …" : ""})` : ""}, ayrıntısı olmayan ${lt.noDetail.length}/${lt.total}, testsiz ${lt.noTest.length}/${lt.total}`,
   `- Dizin hijyeni (hiçbir notun bağlamadığı tuval/Base/ek: ${dh.orphans.length ? dh.orphans.map((f) => `\`${f}\``).join(", ") : "yok"}; yalnız .gitkeep taşıyan klasör: ${dh.keepOnly.length ? dh.keepOnly.map((f) => `\`${f}\``).join(", ") : "yok"})`,

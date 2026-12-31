@@ -312,7 +312,7 @@ const root = path.join(__dirname, '..', '..');
   const pg = V.plan({ root: tmp2, files: ['a.md'], read: (f) => fs.readFileSync(path.join(tmp2, f), 'utf8') });
   const gj = JSON.parse(pg.writes.get('.obsidian/graph.json'));
   ok(gj.scale === 0.5 && gj.repelStrength === 3 && gj.search === '' && gj.colorGroups.length === V.GRAPH_MANAGED.colorGroups.length, 'graph.json: renk grupları/filtre yönetilir, yakınlaştırma ve kuvvetler korunur');
-  ok(gj.colorGroups[0].query === '[type:harita]' && gj.colorGroups.findIndex((c) => c.query === '[type:aksiyon]') < gj.colorGroups.findIndex((c) => c.query === 'path:docs/brain'), 'renk grubu sırası: özel önce (ilk eşleşen kazanır), türe göre');
+  ok(gj.colorGroups[0].query === '[status:bayat]' && gj.colorGroups[1].query === '[type:harita]' && gj.colorGroups.findIndex((c) => c.query === '[type:aksiyon]') < gj.colorGroups.findIndex((c) => c.query === 'path:docs/brain'), 'renk grubu sırası: özel önce (ilk eşleşen kazanır), türe göre');
   ok(!V.problems(pg).some((e) => /graph\.json/.test(e)), 'grafik ayarı farkı hata değil uyarı (Obsidian açıkken geri yazabilir)');
   ok(!pg.writes.has(V.GRAPH_SEED_FILE), 'damga güncelse tohum yeniden yazılmaz');
   { // okunabilirlik tohumu: damga yokken BİR kez uygulanır, kullanıcı değerlerini ezer; sonra korunur; sürüm artınca yeniden

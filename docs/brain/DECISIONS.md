@@ -7,18 +7,18 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 
 - [[docs/brain/actions/audit|audit]] (5): [[DECISIONS#30.12.2026 — Performans turu ölçülmüş işler yapıldı, kazancı küçük olanlar yapılmadı|30.12.2026 — Performans turu: ölçülmüş işler ya…]] · [[DECISIONS#30.12.2026 — harden-runner (izleme kipi) ve Trivy imaj taraması eklendi|30.12.2026 — harden-runner (izleme kipi) ve Tri…]] · [[DECISIONS#29.12.2026 — CI/CD güvenlik sertleştirmesi zizmor, Scorecard, npm audit signatures (yeni araçlar)|29.12.2026 — CI/CD güvenlik sertleştirmesi: ziz…]] …(+2)
 - [[versioning]] (5): [[DECISIONS#29.12.2026 — auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi|29.12.2026 — auto-release changelog.d'yi de izl…]] · [[DECISIONS#28.12.2026 — Beta ve kararlı sürümler onay sorulmadan otomatik çıkar|28.12.2026 — Beta ve kararlı sürümler onay soru…]] · [[DECISIONS#28.12.2026 — Sürümler listesi yalnız kendi kanalının sürümlerini gösterir|28.12.2026 — Sürümler listesi yalnız kendi kana…]] …(+2)
+- [[obsidian]] (4): [[DECISIONS#31.12.2026 — Kasa ön yazı şeması (Dalga 5)|31.12.2026 — Kasa ön yazı şeması (Dalga 5)]] · [[DECISIONS#31.12.2026 — Kasa yol haritası uygulanıyor (kurucu "hepsini uygula, sırayla aşamalı")|31.12.2026 — Kasa yol haritası uygulanıyor (kur…]] · [[DECISIONS#30.12.2026 — Kasa iyileştirme C4/C5/B2/C2 yeniden yazılmadı|30.12.2026 — Kasa iyileştirme: C4/C5/B2/C2 yeni…]] …(+1)
 - [[performance]] (4): [[DECISIONS#30.12.2026 — Kasa ve beyin iyileştirme akışı (kurucu onayı)|30.12.2026 — Kasa ve beyin iyileştirme akışı (k…]] · [[DECISIONS#30.12.2026 — main korumasına imzalı commit zorunluluğu (`required_signatures`) ve ertelenen CI/CD işlerinin kapanışı|30.12.2026 — main korumasına imzalı commit zoru…]] · [[DECISIONS#30.12.2026 — Performans turu ölçülmüş işler yapıldı, kazancı küçük olanlar yapılmadı|30.12.2026 — Performans turu: ölçülmüş işler ya…]] …(+1)
-- [[obsidian]] (3): [[DECISIONS#31.12.2026 — Kasa yol haritası uygulanıyor (kurucu "hepsini uygula, sırayla aşamalı")|31.12.2026 — Kasa yol haritası uygulanıyor (kur…]] · [[DECISIONS#30.12.2026 — Kasa iyileştirme C4/C5/B2/C2 yeniden yazılmadı|30.12.2026 — Kasa iyileştirme: C4/C5/B2/C2 yeni…]] · [[DECISIONS#30.12.2026 — Kasa ve beyin iyileştirme akışı (kurucu onayı)|30.12.2026 — Kasa ve beyin iyileştirme akışı (k…]]
 - [[security-kvkk]] (3): [[DECISIONS#31.12.2026 — Yeni üretilen tuvaller iş akışı, bot PR, karar zaman çizelgesi, dış istek (Dalga 3)|31.12.2026 — Yeni üretilen tuvaller: iş akışı, …]] · [[DECISIONS#30.12.2026 — Güvenlik fuzz'ı, bot PR'ı CI'ı ve harden-runner engelleme denemesi (kurucu onayı)|30.12.2026 — Güvenlik fuzz'ı, bot PR'ı CI'ı ve …]] · [[DECISIONS#29.12.2026 — CI/CD güvenlik sertleştirmesi zizmor, Scorecard, npm audit signatures (yeni araçlar)|29.12.2026 — CI/CD güvenlik sertleştirmesi: ziz…]]
 - [[updates]] (3): [[DECISIONS#28.12.2026 — Güncelleme sonrası yeniden açılış arayüz paketleri devDependencies, yalnız 7 locale|28.12.2026 — Güncelleme sonrası yeniden açılış:…]] · [[DECISIONS#28.12.2026 — Yenilikler penceresi güncellemeden sonra kendiliğinden açılır|28.12.2026 — Yenilikler penceresi güncellemeden…]] · [[DECISIONS#28.12.2026 — Sürüm seçici eski/belirli sürüme geçiş sürümün kendi Release klasöründen|28.12.2026 — Sürüm seçici: eski/belirli sürüme …]]
 - [[autopilot]] (2): [[DECISIONS#31.12.2026 — Yeni üretilen tuvaller iş akışı, bot PR, karar zaman çizelgesi, dış istek (Dalga 3)|31.12.2026 — Yeni üretilen tuvaller: iş akışı, …]] · [[DECISIONS#30.12.2026 — Güvenlik fuzz'ı, bot PR'ı CI'ı ve harden-runner engelleme denemesi (kurucu onayı)|30.12.2026 — Güvenlik fuzz'ı, bot PR'ı CI'ı ve …]]
-- [[debugging]] (2): [[DECISIONS#27.12.2026 — Python hata ayıklama genişlemesi, komut etkilerinin geri alınması, yorum sayısı sınırı|27.12.2026 — Python hata ayıklama genişlemesi, …]] · [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]]
 - [[monitoring]] (2): [[DECISIONS#30.12.2026 — İş akışı iyileştirme B2/B3 yapılmadı, D1 yalnız izleme|30.12.2026 — İş akışı iyileştirme: B2/B3 yapılm…]] · [[DECISIONS#30.12.2026 — harden-runner (izleme kipi) ve Trivy imaj taraması eklendi|30.12.2026 — harden-runner (izleme kipi) ve Tri…]]
-- [[docs/brain/actions/ai-assistant|ai-assistant]] (1): [[DECISIONS#26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — Python ajan hata ayıklaması (G50) …]]
 - [[brain-maintenance]] (1): [[DECISIONS#30.12.2026 — Kasa ve beyin iyileştirme akışı (kurucu onayı)|30.12.2026 — Kasa ve beyin iyileştirme akışı (k…]]
 - [[ci-cd]] (1): [[DECISIONS#29.12.2026 — CI/CD güvenlik sertleştirmesi zizmor, Scorecard, npm audit signatures (yeni araçlar)|29.12.2026 — CI/CD güvenlik sertleştirmesi: ziz…]]
 - [[collab-invite]] (1): [[DECISIONS#26.12.2026 — Eşzamanlama sunucusunda oda başına belge boyutu sınırı|26.12.2026 — Eşzamanlama sunucusunda oda başına…]]
+- [[debugging]] (1): [[DECISIONS#27.12.2026 — Python hata ayıklama genişlemesi, komut etkilerinin geri alınması, yorum sayısı sınırı|27.12.2026 — Python hata ayıklama genişlemesi, …]]
 - [[explorer]] (1): [[DECISIONS#30.12.2026 — Proje beyni not gezgini (F4) ve Base "bu hafta" görünümü (D2), kurucu onayı|30.12.2026 — Proje beyni not gezgini (F4) ve Ba…]]
+- [[git-github]] (1): [[DECISIONS#30.12.2026 — main korumasına imzalı commit zorunluluğu (`required_signatures`) ve ertelenen CI/CD işlerinin kapanışı|30.12.2026 — main korumasına imzalı commit zoru…]]
 <!-- vault:topics:end -->
 
 ### 25.12.2026 — Terminalde "# istek" komut önerisi varsayılan kapalı
@@ -45,6 +45,9 @@ Yeni karar en üste, tarihli (GG.AA.YYYY). Her kayıt: karar, neden, sonuç. Kar
 - **Karar:** son 30 açılışın/kapanışın ms değerleri yerelde `perf-history.json`a yazılır (rıza gerektirmez: kişisel veri yok, ağa çıkmaz); `npm run perf:report` özetler. Vite `server.warmup` ve `optimizeDeps.include` ölçümde yarar sağlamadığı için eklenmedi. Tailwind taraması `src` + `index.html` ile sınırlandı.
 - **Gerekçe:** ölçmeden hızlandırma tahmindir; dev açılışında asıl yavaşlık Tailwind'in depo geneli taramasıydı (−%12).
 - **Geri dönüş:** `perf-history.json`u silmek yeter; `style.css` ilk satırı eski `@import "tailwindcss";` haline alınabilir.
+
+## 31.12.2026 — Kasa ön yazı şeması (Dalga 5)
+Alanlar isteğe bağlı: `status` (taslak, güncel, bayat, arşiv), `risk`, `kvkk`, `verified` (GG.AA.YYYY), `area`. KVKK gereği kişi adı taşıyabilecek alanlar (owner, author, sahip, yazar, inceleyen …) şemada YASAK ve testle sınanır; rol ya da alan yazılır. Toplu ekleme aracı (`npm run kasa:sema-ekle`) varsayılan olarak yazmaz; `--apply` 179 nota dokunacağı için kurucu onayı olmadan çalıştırılmadı. Geri alma: tek PR, `git revert`.
 
 ## 31.12.2026 — Yeni üretilen tuvaller: iş akışı, bot PR, karar zaman çizelgesi, dış istek (Dalga 3)
 Hepsi koddan üretilir (`workflowInfo`, `decisionMonths`, `egressInventory`), elle yazılmaz. İş akışı tuvalinde gizli anahtarın yalnız ADI görünür, değeri hiçbir yerde yok; testte anahtar/IP kalıbı taraması var. `VERI.canvas` dış istek konaklarının teknik envanteridir ve hukuki değerlendirme DEĞİLDİR (hukuki sebep, saklama, yurt dışı aktarım `security-kvkk` tablosunda ve kurucu onayında; tuval bunu üstünde yazar). Gerçek Obsidian ölçümü (`obsidian:live`) BOT ve VERI'de kırpılma buldu; kutu yüksekliği tahmini `grow` ile %20 artırıldı.
@@ -164,12 +167,8 @@ Kurucu "hepsi kontrollü, risksiz" dedi. Bot-PR hatlarının (7 iş akışı) or
 - **Neden:** yorum/sohbet kimlik + içerik verisidir; saklamayı ortadan kaldırmak (geçicilik) ve aktarımı rızaya bağlamak riski en aza indirir. Varsayılan "yurt dışı" kabul edilir (beyan yoksa kapalı).
 - **Geri dönüş:** rıza geri alınınca özellik anında kapanır (yazma yok, gelen gösterilmez, yerel sohbet durumu silinir).
 
-## 26.12.2026 — Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)
-- **Karar:** Python için debugpy/DAP yerine stdlib sarmalayıcı (yeni bağımlılık yok); model katmanı yalnız yerel Ollama ve açık ayarla, yanıt doğrulanmadan gösterilmez.
-- **Neden:** debugpy kullanıcıya `pip install` yükler ve geniş yetenek (ifade yürütme) getirir; sarmalayıcı salt okunur sözleşmeyi (`__repr__`/property çalıştırmama, ifade kısıtı) korur. Model çıktısı güvenilmez girdidir: yalnız satırda birebir bulunan kısa parça kabul edilir.
-
 <!-- vault:archive:start -->
 ## Arşiv (otomatik)
 
-En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (208) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
+En yeni 30 kayıt burada, eskiler aylık arşivde: [[karar-2026-12|Aralık 2026]] (209) · [[karar-2026-11|Kasım 2026]] (79). Yeni kaydı en üste yaz; taşıma `npm run brain` ile kendiliğinden olur.
 <!-- vault:archive:end -->
