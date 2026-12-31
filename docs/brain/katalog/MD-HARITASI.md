@@ -232,6 +232,7 @@ purpose: Her md dosyası için ad, yol ve amaç
 | `NEREDE` | `docs/brain/NEREDE.md` | Sık sorulan "X nerede, nasıl yapılır?" sorularının kısa cevap dizini: komut, dosya ve ilgili aksiyon |
 | `Gelen-kutusu` | `docs/brain/notlar/Gelen-kutusu.md` | Gelen kutusu |
 | `ONBOARDING` | `docs/brain/ONBOARDING.md` | Yeni katkıcı rehberi |
+| `OZELLIK-IYILESTIRME-LISTESI` | `docs/brain/OZELLIK-IYILESTIRME-LISTESI.md` | NovaCode Studio için yeni özellik ve geliştirme/iyileştirme fikirleri, 22 kategoride kimlikli, öncelikli, eforlu ve KVKK etiketli liste; PROJE-YOL-HARITASI'nın ürün tarafını genişletir |
 | `PANO` | `docs/brain/PANO.md` | Kasa panosu |
 | `PROJE-YOL-HARITASI` | `docs/brain/PROJE-YOL-HARITASI.md` | NovaCode Studio proje ve depo için genel iş akışı listesi: güvenlik, sürüm, kalite, performans, ürün, topluluk ve kurucu işleri; kimlikli, öncelikli, sırayla uygulanır |
 | `PROJECT` | `docs/brain/PROJECT.md` | Proje: NovaCode Studio |
