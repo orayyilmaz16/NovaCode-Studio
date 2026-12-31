@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ai-assistant
 purpose: AI satır içi kod tamamlamanın (hayalet metin) davranışı, ayarları ve ayrıntıları
+status: güncel
 ---
 # AI asistanı: kod tamamlama (hayalet metin)
 

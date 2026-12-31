@@ -2,6 +2,7 @@
 type: ayrinti
 parent: editor-tools
 purpose: Editör + gezgin dördüncü tur (24.12.2026): değişen dosya gezintisi, sekme grubu kapsamı, süzgeç dışlama, son değişenler, kısayollar, snippet uyarısı, büyük dosya görünümü
+status: güncel
 ---
 # Editör + gezgin dördüncü tur (24.12.2026)
 

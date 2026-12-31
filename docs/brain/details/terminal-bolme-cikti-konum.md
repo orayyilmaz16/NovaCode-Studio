@@ -2,6 +2,7 @@
 type: ayrinti
 parent: terminal
 purpose: Terminalde yan yana bölme, satır araması, çıktıyı dosyaya kaydetme, komut çıktısı ve hücre bazlı konumlar (terminal notundan taşındı)
+status: güncel
 ---
 # Terminal: bölme, arama, çıktı kaydı ve konumlar
 

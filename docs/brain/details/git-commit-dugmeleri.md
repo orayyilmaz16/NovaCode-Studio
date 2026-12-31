@@ -2,6 +2,7 @@
 type: ayrinti
 parent: git-github
 purpose: Commit kutusundaki yapay zekâ düğmesi, akıllı ana düğme ve biçim farkı sayımı ayrıntıları
+status: güncel
 ---
 # Git ve GitHub: commit düğmeleri ve biçim farkı
 

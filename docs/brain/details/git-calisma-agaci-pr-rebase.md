@@ -2,6 +2,7 @@
 type: ayrinti
 parent: git-github
 purpose: Git çalışma ağaçları (worktree), salt okunur pull request paneli ve etkileşimli rebase ayrıntıları (git-github notundan taşındı)
+status: güncel
 ---
 # Git: çalışma ağaçları, PR paneli ve etkileşimli rebase
 

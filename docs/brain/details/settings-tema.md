@@ -2,6 +2,7 @@
 type: ayrinti
 parent: settings
 purpose: Renk temaları (palet ekleme), yazı tipleri, tema/görünüm ayarı ayrıntıları
+status: güncel
 ---
 # Ayarlar: renk temaları, yazı tipleri ve görünüm
 

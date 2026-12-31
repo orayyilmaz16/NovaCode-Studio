@@ -2,6 +2,7 @@
 type: ayrinti
 parent: updates
 purpose: Sorun bildir ve sessiz Yenilikler rozeti (24.12.2026) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Sorun bildir ve sessiz Yenilikler rozeti (24.12.2026)
 

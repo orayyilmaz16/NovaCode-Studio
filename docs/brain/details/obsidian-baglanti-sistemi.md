@@ -2,6 +2,7 @@
 type: ayrinti
 parent: obsidian
 purpose: Bağlantı sistemi ayrıntısı: üretilen bloklar, eşleşme kuralları, bağlam bağlantıları, dış bağlantı denetimi, kod ve sürüm haritaları
+status: güncel
 ---
 # Obsidian: bağlantı sistemi ayrıntısı
 
@@ -73,6 +74,6 @@ Eşleşme kaynağı aksiyon `triggers`'ıdır; yanlış eşleşme görürsen `tr
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[obsidian]]
-- **Kardeş notlar:** [[obsidian-bekci]] · [[obsidian-gecmis]] · [[obsidian-gorunum-ve-dogrulama]] · [[obsidian-guncel-akis-degisiklikten-kasaya-27-12-2]] · [[obsidian-kasa-ve-beyin-iyilestirme-akisi-30-12-20]]
+- **Kardeş notlar:** [[kasa-skor-serisi]] · [[obsidian-bekci]] · [[obsidian-gecmis]] · [[obsidian-gorunum-ve-dogrulama]] · [[obsidian-guncel-akis-degisiklikten-kasaya-27-12-2]] · [[obsidian-kasa-ve-beyin-iyilestirme-akisi-30-12-20]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

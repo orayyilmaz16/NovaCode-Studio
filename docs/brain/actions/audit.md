@@ -7,6 +7,7 @@ watches: [scripts/audit-scan.mjs, scripts/release-verify.mjs]
 enforcedBy: [scripts/tests/syncserver-docsize.test.cjs, scripts/tests/sbom.test.cjs, scripts/tests/audit.test.cjs, scripts/tests/obsidian.test.cjs, scripts/tests/session-restore.test.cjs, scripts/tests/accept-review.test.cjs, scripts/tests/release-verify.test.cjs]
 triggers: ["denetim", "tara", "zaafiyet", "güvenlik açığı", "performans", "bugfix", "audit"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Sürekli denetim
 
@@ -60,7 +61,7 @@ Yeni bildirim (GHSA-rwwr-mcmf-whxp) `plist` 3.x için yama sunmadı; bağımlıl
 - **Denetleyen testler:** `syncserver-docsize.test.cjs`, `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`, `release-verify.test.cjs`
 - **İzlediği kod:** `scripts/audit-scan.mjs`, `scripts/release-verify.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[obsidian]] (test ×1) · [[wiki]] (test ×1)
-- **İlgili kararlar (tahmini):** [[DECISIONS#30.12.2026 — Performans turu ölçülmüş işler yapıldı, kazancı küçük olanlar yapılmadı|30.12.2026 — Performans turu: ölçülmüş işler yapıldı, k…]] · [[DECISIONS#30.12.2026 — harden-runner (izleme kipi) ve Trivy imaj taraması eklendi|30.12.2026 — harden-runner (izleme kipi) ve Trivy imaj …]] · [[DECISIONS#29.12.2026 — CI/CD güvenlik sertleştirmesi zizmor, Scorecard, npm audit signatures (yeni araçlar)|29.12.2026 — CI/CD güvenlik sertleştirmesi: zizmor, Sco…]] · [[DECISIONS#29.12.2026 — Bellek denetimi kapısı eklendi; ana süreç paketleme ve arama iş parçacığı ölçümle elendi|29.12.2026 — Bellek denetimi kapısı eklendi; ana süreç …]] · [[DECISIONS#29.12.2026 — auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi|29.12.2026 — auto-release changelog.d'yi de izler; perf…]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#30.12.2026 — performans Performans turu ölçülmüş işler yapıldı, kazancı küçük olanlar yapılmadı|30.12.2026 — [performans  Performans turu: ölçülmüş işl…]] · [[DECISIONS#30.12.2026 — güvenlik harden-runner (izleme kipi) ve Trivy imaj taraması eklendi|30.12.2026 — [güvenlik  harden-runner (izleme kipi) ve …]] · [[DECISIONS#29.12.2026 — güvenlik CI/CD güvenlik sertleştirmesi zizmor, Scorecard, npm audit signatures (yeni araçlar)|29.12.2026 — [güvenlik  CI/CD güvenlik sertleştirmesi: …]] · [[DECISIONS#29.12.2026 — performans Bellek denetimi kapısı eklendi; ana süreç paketleme ve arama iş parçacığı ölçümle elendi|29.12.2026 — [performans  Bellek denetimi kapısı eklend…]] · [[DECISIONS#29.12.2026 — sürüm auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi|29.12.2026 — [sürüm  auto-release changelog.d'yi de izl…]]
 - **Son sürümler (tahmini):** [[v1.37.1]] · [[v1.37.0]] · [[v1.33.1]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

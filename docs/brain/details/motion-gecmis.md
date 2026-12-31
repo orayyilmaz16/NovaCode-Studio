@@ -2,6 +2,7 @@
 type: ayrinti
 parent: motion
 purpose: Hareket aksiyonunun tarihli düzeltmeleri: etkinlik çubuğu, kenar çubuğu, sekme, alt panel, ayarlar geçişleri
+status: güncel
 ---
 # Hareket: geçmiş düzeltmeler
 

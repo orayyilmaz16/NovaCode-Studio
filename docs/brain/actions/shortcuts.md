@@ -7,6 +7,7 @@ writes: [CHANGELOG, DECISIONS, AGENT]
 enforcedBy: [scripts/tests/ai-live.test.cjs, scripts/tests/keybinding-presets.test.cjs, scripts/tests/help-a11y.test.cjs, scripts/tests/keybindings.test.cjs]
 triggers: ["kısayol", "hızlı başvuru", "başlarken", "ekran okuyucu", "aria-live", "yüksek kontrast", "forced-colors", "shortcut sheet", "getting started"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Kısayol hızlı başvurusu, Başlarken, ekran okuyucu ve yüksek kontrast
 
@@ -58,7 +59,7 @@ Kısayol düzenleyicisine **Ön ayar** seçici eklendi: Varsayılan (VS Code), J
 - **Denetleyen testler:** `ai-live.test.cjs`, `keybinding-presets.test.cjs`, `help-a11y.test.cjs`, `keybindings.test.cjs`
 - **İzlediği kod:** `src/services/aiLive.ts`, `src/services/shortcutSheet.ts`, `src/components/ShortcutSheet.tsx`, `src/services/gettingStarted.ts`, `src/components/GettingStarted.tsx`, `src/services/announcer.ts`, `src/components/HelpLayer.tsx`, `src/services/keybindings.ts`, `src/services/shortcutHandler.ts`, `src/components/KeybindingsEditor.tsx`, `src/i18n/uiTextHelp.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[settings]] (kod ×2, test ×1) · [[smart-welcome]] (kod ×2, test ×1) · [[ui-design]] (kod ×2, test ×1) · [[i18n]] (kod ×1)
-- **İlgili kararlar (tahmini):** [[karar-2026-12#23.12.2026 — Yardım ve erişilebilirlik kısayol hızlı başvurusu, Başlarken listesi, ekran okuyucu duyuruları, yüksek kontrast|23.12.2026 — Yardım ve erişilebilirlik: kısayol hızlı b…]]
+- **İlgili kararlar (tahmini):** [[karar-2026-12#23.12.2026 — arayüz Yardım ve erişilebilirlik kısayol hızlı başvurusu, Başlarken listesi, ekran okuyucu duyuruları, yüksek kontrast|23.12.2026 — [arayüz  Yardım ve erişilebilirlik: kısayo…]]
 - **Son sürümler (tahmini):** [[v1.36.0]] · [[v1.24.0]] · [[v1.5.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

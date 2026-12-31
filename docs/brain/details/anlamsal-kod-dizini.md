@@ -2,6 +2,7 @@
 type: ayrinti
 parent: search-palette
 purpose: Yerel anlamsal kod dizini (G18): Ollama gömme, .nova-cache, @code anması, artımlı güncelleme, KVKK ve sınırlar
+status: güncel
 ---
 # Yerel anlamsal kod dizini (G18)
 

@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ci-cd
 purpose: Electron, Chromium ve Node.js hep güncel (25.11.2026) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Electron, Chromium ve Node.js hep güncel (25.11.2026)
 

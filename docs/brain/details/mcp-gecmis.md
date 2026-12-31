@@ -2,6 +2,7 @@
 type: ayrinti
 parent: mcp
 purpose: Hızlı kenar çubuğu ile 04.12.2026 boşluk kapatma turları ve dayanıklılık eklemeleri
+status: güncel
 ---
 # MCP: kenar çubuğu ve kapatılan boşluklar
 

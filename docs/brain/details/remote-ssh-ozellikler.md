@@ -2,6 +2,7 @@
 type: ayrinti
 parent: remote-ssh
 purpose: Uzak çalışma alanı özellik ayrıntıları: uzak klasörde arama (21.12.2026), uzakta kopyala ve özellikler (23.12.2026), klasör aktarımı/sürdürme/ağ dönüşü/uzak görsel/CI akış testi (24.12.2026)
+status: güncel
 ---
 # Uzak çalışma alanı: özellik ayrıntıları
 

@@ -7,6 +7,7 @@ watches: [scripts/release.mjs, scripts/release-draft.mjs, scripts/beta-release.m
 enforcedBy: [scripts/tests/release-draft.test.cjs, scripts/tests/release.test.cjs, scripts/tests/changelog-fragments.test.cjs, scripts/tests/release-beta.test.cjs, scripts/tests/update-channel.test.cjs, scripts/tests/release-notes-tr-en.test.cjs]
 triggers: ["sürüm", "versiyon", "major", "minor", "patch", "bugfix", "etiket", "tag", "release", "changelog"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Sürümleme
 
@@ -107,7 +108,7 @@ v1.36.0-beta.1 etiketi CI kalitesinde kırıldı (vault beta notunu yetim saydı
 - **İzlediği kod:** `scripts/release.mjs`, `scripts/release-draft.mjs`, `scripts/beta-release.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[release]] (kod ×1, test ×2) · [[updates]] (test ×1)
 - **Açık işler:** [[20261228-174205-beta-betik-duzeltme-a80e|28.12.2026 · beta-betik-duzeltme]]: betik tam akışıyla henüz bir kez uçtan uca bitmedi. · [[20261228-073201-beta-istemcide-dogrulandi-b05f|28.12.2026 · beta-istemcide-dogrulandi]]: kararlı kanalın betayı görmediği denenmedi; beta/ssh-duzeltmeleri ve beta/guncelleme-dene… · [[20261228-053129-beta-kanali-ayar-hatasi-ca7e|28.12.2026 · beta-kanali-ayar-hatasi]]: 1.43.0 ve v1.43.1-beta.1 bu hatayı taşıyor; beta güncellemenin gerçek istemcide denenmesi… · [[20261228-052029-beta-1-43-1-yayinda-70d9|28.12.2026 · beta-1-43-1-yayinda]]: Beta kanalından güncellemenin gerçek istemcide (Ayarlar → Güncelle) denenmesi; kararlı ka…
-- **İlgili kararlar (tahmini):** [[DECISIONS#29.12.2026 — auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi|29.12.2026 — auto-release changelog.d'yi de izler; perf…]] · [[DECISIONS#28.12.2026 — Beta ve kararlı sürümler onay sorulmadan otomatik çıkar|28.12.2026 — Beta ve kararlı sürümler onay sorulmadan o…]] · [[DECISIONS#28.12.2026 — Sürümler listesi yalnız kendi kanalının sürümlerini gösterir|28.12.2026 — Sürümler listesi yalnız kendi kanalının sü…]] · [[DECISIONS#28.12.2026 — Beta kanalı kararlı sürüm önermez|28.12.2026 — Beta kanalı kararlı sürüm önermez]] · [[DECISIONS#28.12.2026 — Sürüm seçici eski/belirli sürüme geçiş sürümün kendi Release klasöründen|28.12.2026 — Sürüm seçici: eski/belirli sürüme geçiş sü…]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#29.12.2026 — sürüm auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi|29.12.2026 — [sürüm  auto-release changelog.d'yi de izl…]] · [[DECISIONS#28.12.2026 — sürüm Beta ve kararlı sürümler onay sorulmadan otomatik çıkar|28.12.2026 — [sürüm  Beta ve kararlı sürümler onay soru…]] · [[DECISIONS#28.12.2026 — sürüm Sürümler listesi yalnız kendi kanalının sürümlerini gösterir|28.12.2026 — [sürüm  Sürümler listesi yalnız kendi kana…]] · [[DECISIONS#28.12.2026 — sürüm Beta kanalı kararlı sürüm önermez|28.12.2026 — [sürüm  Beta kanalı kararlı sürüm önermez]] · [[DECISIONS#28.12.2026 — sürüm Sürüm seçici eski/belirli sürüme geçiş sürümün kendi Release klasöründen|28.12.2026 — [sürüm  Sürüm seçici: eski/belirli sürüme …]]
 - **Son sürümler (tahmini):** [[v1.44.5]] · [[v1.44.2]] · [[v1.44.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

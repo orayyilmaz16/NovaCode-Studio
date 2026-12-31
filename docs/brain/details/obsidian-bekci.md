@@ -2,6 +2,7 @@
 type: ayrinti
 parent: obsidian
 purpose: Haftalık kasa bekçisi: bayat belge, boyut bütçesi + bölme taslağı, karar yaşlanması, belge gizli bilgi taraması, dış istek envanteri
+status: güncel
 ---
 # Kasa bekçisi (otonom bakım)
 
@@ -24,6 +25,6 @@ purpose: Haftalık kasa bekçisi: bayat belge, boyut bütçesi + bölme taslağ�
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[obsidian]]
-- **Kardeş notlar:** [[obsidian-baglanti-sistemi]] · [[obsidian-gecmis]] · [[obsidian-gorunum-ve-dogrulama]] · [[obsidian-guncel-akis-degisiklikten-kasaya-27-12-2]] · [[obsidian-kasa-ve-beyin-iyilestirme-akisi-30-12-20]]
+- **Kardeş notlar:** [[kasa-skor-serisi]] · [[obsidian-baglanti-sistemi]] · [[obsidian-gecmis]] · [[obsidian-gorunum-ve-dogrulama]] · [[obsidian-guncel-akis-degisiklikten-kasaya-27-12-2]] · [[obsidian-kasa-ve-beyin-iyilestirme-akisi-30-12-20]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

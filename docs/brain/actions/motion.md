@@ -7,6 +7,7 @@ watches: [src/style.css]
 enforcedBy: [scripts/tests/press-guard.test.cjs]
 triggers: ["animasyon", "geçiş", "hover", "gecikme", "efekt", "hareket", "transition"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Hareket ve etkileşim
 
@@ -96,7 +97,7 @@ Yer imi kenar işareti (`.nova-bookmark`) animasyonsuz, geçişsiz düz bir işa
 - **Denetleyen testler:** `press-guard.test.cjs`
 - **İzlediği kod:** `src/style.css` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[performance]] (kod ×1)
-- **İlgili kararlar (tahmini):** [[karar-2026-12#27.12.2026 — App.tsx bölmesi sunumsal bloklar bileşene, bağımsız efektler kancaya|27.12.2026 — App.tsx bölmesi: sunumsal bloklar bileşene…]] · [[karar-2026-12#08.12.2026 — Agent Window geçişleri ve duyarlılık|08.12.2026 — Agent Window geçişleri ve duyarlılık]] · [[karar-2026-12#04.12.2026 — Biçimlendirmede en küçük düzenleme, imleç ve kaydırma sabit; Ayarlar animasyonsuz|04.12.2026 — Biçimlendirmede en küçük düzenleme, imleç …]] · [[karar-2026-12#04.12.2026 — Prettier TypeScript eklentisi için gecikmeli parça bütçesi|04.12.2026 — Prettier TypeScript eklentisi için gecikme…]] · [[karar-2026-12#04.12.2026 — Ayarlarda kategori/çip geçişleri yumuşatıldı|04.12.2026 — Ayarlarda kategori/çip geçişleri yumuşatıl…]]
+- **İlgili kararlar (tahmini):** [[karar-2026-12#27.12.2026 — git App.tsx bölmesi sunumsal bloklar bileşene, bağımsız efektler kancaya|27.12.2026 — [git  App.tsx bölmesi: sunumsal bloklar bi…]] · [[karar-2026-12#08.12.2026 — genel Agent Window geçişleri ve duyarlılık|08.12.2026 — [genel  Agent Window geçişleri ve duyarlıl…]] · [[karar-2026-12#04.12.2026 — arayüz Biçimlendirmede en küçük düzenleme, imleç ve kaydırma sabit; Ayarlar animasyonsuz|04.12.2026 — [arayüz  Biçimlendirmede en küçük düzenlem…]] · [[karar-2026-12#04.12.2026 — performans Prettier TypeScript eklentisi için gecikmeli parça bütçesi|04.12.2026 — [performans  Prettier TypeScript eklentisi…]] · [[karar-2026-12#04.12.2026 — arayüz Ayarlarda kategori/çip geçişleri yumuşatıldı|04.12.2026 — [arayüz  Ayarlarda kategori/çip geçişleri …]]
 - **Son sürümler (tahmini):** [[v1.21.0]] · [[v1.20.0]] · [[v1.19.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

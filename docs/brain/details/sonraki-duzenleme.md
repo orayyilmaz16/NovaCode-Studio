@@ -2,6 +2,7 @@
 type: ayrinti
 parent: editor-tools
 purpose: Sonraki düzenleme tahmini (G32): satır içi net değişiklikten örüntü, aday bulma, Tab/Esc akışı, kalite eşikleri, gizlilik
+status: güncel
 ---
 # Sonraki düzenleme tahmini (G32)
 

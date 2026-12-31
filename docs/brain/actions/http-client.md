@@ -7,6 +7,7 @@ watches: [electron/dev/http-client.cjs, src/services/httpClient.ts, src/services
 enforcedBy: [scripts/tests/http-client.test.cjs]
 triggers: ["http", "rest", "istek gönder", "REST client", "mermaid", "diyagram"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: REST istemcisi (.http) ve Mermaid
 
@@ -36,7 +37,7 @@ type: aksiyon
 - **Denetleyen testler:** `http-client.test.cjs`
 - **İzlediği kod:** `electron/dev/http-client.cjs`, `src/services/httpClient.ts`, `src/services/httpFile.ts`, `src/components/MermaidBlock.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[debugging]] (kod ×1)
-- **İlgili kararlar (tahmini):** [[karar-2026-12#17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmesi 2. dilim|17.12.2026 — .http istemcisi ve Mermaid; App.tsx bölmes…]]
+- **İlgili kararlar (tahmini):** [[karar-2026-12#17.12.2026 — güvenlik .http istemcisi ve Mermaid; App.tsx bölmesi 2. dilim|17.12.2026 — [güvenlik  .http istemcisi ve Mermaid; App…]]
 - **Son sürümler (tahmini):** [[v1.28.0]] · [[v1.25.1]] · [[v1.15.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

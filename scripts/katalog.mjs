@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { frontmatter } from "./vault-lib.mjs";
-import { workflowInfo } from "./vault.mjs";
+import { WIKI_PAIRS, workflowInfo } from "./vault.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const KATALOG_DIR = "docs/brain/katalog";
@@ -102,6 +102,21 @@ function analitik(root) {
   return ["ANALITIK.md", wrap("Analitik olay sözlüğü", "Gönderilebilecek anonim olay adları ve rıza kapısı", t, body)];
 }
 
+/** T3: wiki TR↔EN çiftleri: iki sayfa da var mı, boyut ve başlık sayısı farkı (çeviri kayması sezgisi). */
+function wikiEsleri(root) {
+  const pairs = WIKI_PAIRS;
+  const info = (n) => { const t = rd(root, `docs/wiki/${n}.md`); return { ok: !!t, bytes: Buffer.byteLength(t), heads: (t.match(/^#{1,3} /gm) || []).length, lines: t ? t.split("\n").length : 0 }; };
+  let skewed = 0;
+  const rows = pairs.map(([tr, en]) => {
+    const a = info(tr), b = info(en);
+    const warn = !a.ok || !b.ok ? "eksik" : Math.abs(a.heads - b.heads) > 2 ? "başlık farkı" : "";
+    if (warn) skewed++;
+    return `| ${esc(tr)} | ${esc(en)} | ${a.ok ? a.lines : "—"} / ${b.ok ? b.lines : "—"} | ${a.heads} / ${b.heads} | ${warn || "—"} |`;
+  });
+  const body = `${pairs.length} sayfa çifti; ${skewed} çiftte uyarı. Satır ve başlık sayıları TR / EN sırasıyla. "başlık farkı": başlık sayıları 2'den fazla ayrışıyor, çeviri güncel olmayabilir (sezgisel).\n\n| TR sayfa | EN sayfa | Satır | Başlık | Uyarı |\n|---|---|---|---|---|\n${rows.join("\n")}`;
+  return ["WIKI-ESLERI.md", wrap("Wiki TR↔EN eşleri", "Wiki sayfa çiftleri: var mı, boyut ve başlık sayısı farkı", JSON.stringify(pairs.map(([a, b]) => [a, b, info(a), info(b)])), body)];
+}
+
 /** W4: SECURITY.md (TR) "Otomatik korumalar" maddeleri ↔ anılan kod yolları ↔ onları anan testler. */
 function guvenlik(root) {
   const sec = rd(root, "SECURITY.md");
@@ -136,7 +151,7 @@ function kartlar(root) {
 
 export function generate(root = ROOT) {
   // Lisans belgesi kurulu node_modules ister; yoksa (ör. bağımlılıksız ortam) üretilmez ve bayat sayılmaz
-  const parts = [workflows(root), betikler(root), testler(root), ortam(root), i18n(root), analitik(root), kartlar(root), guvenlik(root)];
+  const parts = [workflows(root), betikler(root), testler(root), ortam(root), i18n(root), analitik(root), kartlar(root), guvenlik(root), wikiEsleri(root)];
   if (existsSync(join(root, "node_modules", ".package-lock.json")) || existsSync(join(root, "node_modules", "vite"))) parts.push(lisans(root));
   return new Map(parts.map(([f, t]) => [`${KATALOG_DIR}/${f}`, t]));
 }

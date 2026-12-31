@@ -2,6 +2,7 @@
 type: ayrinti
 parent: qa-automation
 purpose: Erişilebilirlik denetimi `npm run a11y:audit` ve e2e `features` (24.12.2026) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Erişilebilirlik denetimi `npm run a11y:audit` ve e2e `features` (24.12.2026)
 

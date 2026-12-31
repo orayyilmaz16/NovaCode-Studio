@@ -2,6 +2,7 @@
 type: ayrinti
 parent: remote-ssh
 purpose: Uzak pencere, ajan penceresi, port tüneli, profil ve SFTP tur ayrıntıları
+status: güncel
 ---
 # Uzak/SSH: tur ayrıntıları
 

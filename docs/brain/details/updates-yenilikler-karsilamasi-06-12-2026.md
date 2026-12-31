@@ -2,6 +2,7 @@
 type: ayrinti
 parent: updates
 purpose: Yenilikler karşılaması (06.12.2026) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Yenilikler karşılaması (06.12.2026)
 

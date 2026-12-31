@@ -2,6 +2,7 @@
 type: ayrinti
 parent: search-palette
 purpose: Çalışma alanı geneli sembol arama (Ctrl+T / palette #): sınıf, işlev, tür tanımlarını ada göre bulur (7. iş yükü G63)
+status: güncel
 ---
 # Çalışma alanı sembol arama
 

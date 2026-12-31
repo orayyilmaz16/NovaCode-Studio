@@ -2,6 +2,7 @@
 type: ayrinti
 parent: data-viewers
 purpose: Beşinci tur (24.12.2026): akışlı JSON, görsel karşılaştırma, CSV dosyaya aktarma, "kim nerede" (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Beşinci tur (24.12.2026): akışlı JSON, görsel karşılaştırma, CSV dosyaya aktarma, "kim nerede"
 

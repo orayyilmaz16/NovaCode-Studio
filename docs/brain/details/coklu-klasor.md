@@ -2,6 +2,7 @@
 type: ayrinti
 parent: security-kvkk
 purpose: Çoklu klasör çalışma alanı (G69): ek kök kuralları, yol doğrulamasının kök kümesine genişlemesi, güven, .nova-workspace.json, sınırlar
+status: güncel
 ---
 # Çoklu klasör çalışma alanı (G69)
 
@@ -18,6 +19,6 @@ Ana klasörün yanına **ek kökler** (Ayarlar > Güven > "Çalışma alanı kla
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[security-kvkk]]
-- **Kardeş notlar:** [[security-denetim-gecmisi]] · [[security-dis-istekler]] · [[security-eklenti-mcp-turlar]] · [[security-ipc-kanallari]]
+- **Kardeş notlar:** [[kvkk-veri-envanteri-taslak]] · [[security-denetim-gecmisi]] · [[security-dis-istekler]] · [[security-eklenti-mcp-turlar]] · [[security-ipc-kanallari]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

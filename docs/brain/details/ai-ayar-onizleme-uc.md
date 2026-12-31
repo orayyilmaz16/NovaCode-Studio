@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ai-assistant
 purpose: AI/ayar/önizleme üçüncü tur: oturumlar arası arama, komut yöneticisi, çalışma alanı ayarı, Ollama yöneticisi, satır satır kabul, tema yuvaları, onay penceresi, dipnot ve tablo sıralama
+status: güncel
 ---
 # AI / ayar / önizleme: üçüncü tur ayrıntıları (24.12.2026)
 

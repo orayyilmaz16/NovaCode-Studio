@@ -2,6 +2,7 @@
 type: ayrinti
 parent: security-kvkk
 purpose: Yeni IPC kanallarının güvenlik gerekçeleri (22–23.12.2026): fs:copyItem, fs:statItem, git:blameLine/fileLog/stashFiles, fs:importFiles, fs:zipItems/unzip, sohbet bağlamı gizli dosya koruması
+status: güncel
 ---
 # Güvenlik: yeni IPC kanalları
 
@@ -38,6 +39,6 @@ Yerel eklenti çalışma ortamı kanalları (`electron/workspace/ext-sandbox.cjs
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[security-kvkk]]
-- **Kardeş notlar:** [[coklu-klasor]] · [[security-denetim-gecmisi]] · [[security-dis-istekler]] · [[security-eklenti-mcp-turlar]]
+- **Kardeş notlar:** [[coklu-klasor]] · [[kvkk-veri-envanteri-taslak]] · [[security-denetim-gecmisi]] · [[security-dis-istekler]] · [[security-eklenti-mcp-turlar]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -32,21 +32,21 @@
       "query": "[type:ayrinti]",
       "color": {
         "a": 1,
-        "rgb": 9684477
+        "rgb": 3900150
       }
     },
     {
       "query": "[type:rehber]",
       "color": {
         "a": 1,
-        "rgb": 3462041
+        "rgb": 366185
       }
     },
     {
       "query": "[type:karar] OR file:DECISIONS",
       "color": {
         "a": 1,
-        "rgb": 16436245
+        "rgb": 14251782
       }
     },
     {
@@ -74,7 +74,7 @@
       "query": "path:docs/brain/sablonlar",
       "color": {
         "a": 1,
-        "rgb": 10741301
+        "rgb": 6660877
       }
     },
     {

@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ci-cd
 purpose: Windows kod imzalama: bugünkü durum, ücretsiz açık kaynak imza programı (SignPath Foundation) uygunluğu, kurucunun yapacakları, riskler (29.12.2026 araştırma)
+status: güncel
 ---
 # Kod imzalama araştırması (29.12.2026)
 

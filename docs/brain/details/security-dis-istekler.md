@@ -2,6 +2,7 @@
 type: ayrinti
 parent: security-kvkk
 purpose: Kodda geçen dış konakların (hostname) makine okunur izin listesi; yeni dış adres bu listeye yazılmadan CI geçmez
+status: güncel
 ---
 # Dış istek konak envanteri (makine okunur)
 
@@ -56,6 +57,6 @@ example.com | örnek | Arayüzde örnek adres metni
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[security-kvkk]]
-- **Kardeş notlar:** [[coklu-klasor]] · [[security-denetim-gecmisi]] · [[security-eklenti-mcp-turlar]] · [[security-ipc-kanallari]]
+- **Kardeş notlar:** [[coklu-klasor]] · [[kvkk-veri-envanteri-taslak]] · [[security-denetim-gecmisi]] · [[security-eklenti-mcp-turlar]] · [[security-ipc-kanallari]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

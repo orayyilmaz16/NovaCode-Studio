@@ -8,6 +8,7 @@ watches: [src/services/analytics.ts, server/analytics-deploy/, electron/app/anal
 enforcedBy: [scripts/tests/analytics.test.cjs]
 triggers: ["analitik", "analytics", "kullanım istatistiği", "telemetri", "metrik", "sayaç"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Anonim kullanım analitiği
 
@@ -80,7 +81,7 @@ Veri sorumlusu: NovaCode Studio. **İşlenen veri:** uygulama sürümü, işleti
 - **Kullanıcı belgesi:** [[Gizlilik-ve-Guvenlik]] · [[Privacy-and-Security]]
 - **Denetleyen testler:** `analytics.test.cjs`
 - **İzlediği kod:** `src/services/analytics.ts`, `server/analytics-deploy/`, `electron/app/analytics.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **İlgili kararlar (tahmini):** [[karar-2026-11#27.11.2026 (anonim analitik)|27.11.2026 (anonim analitik)]] · [[karar-2026-11#27.11.2026 — Senkron sunucusu metrik ve hata izleme (`/metrics`, `status.sh`)|27.11.2026 — Senkron sunucusu metrik ve hata izleme (`/…]]
+- **İlgili kararlar (tahmini):** [[karar-2026-11#27.11.2026 (anonim analitik)|27.11.2026 (anonim analitik)]] · [[karar-2026-11#27.11.2026 — kvkk Senkron sunucusu metrik ve hata izleme (`/metrics`, `status.sh`)|27.11.2026 — [kvkk  Senkron sunucusu metrik ve hata izl…]]
 - **Son sürümler (tahmini):** [[v1.9.4]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

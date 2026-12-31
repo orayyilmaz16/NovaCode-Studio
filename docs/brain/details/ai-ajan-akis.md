@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ai-assistant
 purpose: Ajan akışı (7. iş yükü, 2. dilim): araç sonucu önbelleği, tek adım kipi, doğrulama kapısı, oturum izinleri
+status: güncel
 ---
 # AI asistanı: ajan akışı
 

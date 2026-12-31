@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ci-cd
 purpose: CI/CD aksiyonunun tarihli geçmişi: denetim düzeltmeleri, PR #66 incelemesi, masaüstü derleme güvenilirliği
+status: güncel
 ---
 # CI/CD: geçmiş düzeltmeler ve tarihli ayrıntılar
 

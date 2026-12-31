@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ai-assistant
 purpose: 7. iş yükü listesi: 6. (sohbet), 8. (Git/işbirliği) ve 12. (ölçüm/kalite) bölümler (is-yuku-7-tur notundan taşındı)
+status: güncel
 ---
 # 7. iş yükü: sohbet, Git ve ölçüm bölümleri
 

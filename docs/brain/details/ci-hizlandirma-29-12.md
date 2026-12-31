@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ci-cd
 purpose: 29.12.2026 CI hızlandırma planı ve 18 maddelik CI/CD iş listesinin uygulama kayıtları (ölçümler, denenip geri alınanlar, açık işler)
+status: güncel
 ---
 # CI hızlandırma ve iş listesi kayıtları (29.12.2026)
 

@@ -2,6 +2,7 @@
 type: ayrinti
 parent: obsidian
 purpose: Kasa ve beyin iyileştirme akışı (30.12.2026, 1. dilim) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Kasa ve beyin iyileştirme akışı (30.12.2026, 1. dilim)
 
@@ -20,6 +21,6 @@ purpose: Kasa ve beyin iyileştirme akışı (30.12.2026, 1. dilim) (ana nottan 
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[obsidian]]
-- **Kardeş notlar:** [[obsidian-baglanti-sistemi]] · [[obsidian-bekci]] · [[obsidian-gecmis]] · [[obsidian-gorunum-ve-dogrulama]] · [[obsidian-guncel-akis-degisiklikten-kasaya-27-12-2]]
+- **Kardeş notlar:** [[kasa-skor-serisi]] · [[obsidian-baglanti-sistemi]] · [[obsidian-bekci]] · [[obsidian-gecmis]] · [[obsidian-gorunum-ve-dogrulama]] · [[obsidian-guncel-akis-degisiklikten-kasaya-27-12-2]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -2,6 +2,7 @@
 type: ayrinti
 parent: search-palette
 purpose: Görev çalıştırıcı geçmişi: son çalıştırılan görevler, tek tıkla yeniden çalıştır (7. iş yükü G74)
+status: güncel
 ---
 # Görev çalıştırıcı geçmişi
 

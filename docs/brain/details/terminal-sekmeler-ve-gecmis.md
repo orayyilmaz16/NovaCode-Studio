@@ -2,6 +2,7 @@
 type: ayrinti
 parent: terminal
 purpose: Alt panel sekmeleri, Test sekmesi, başlatma hatası, bağlantı noktaları, sekme çubuğu düzeni, Agent Window menüsü
+status: güncel
 ---
 # Terminal: sekmeler, Test sekmesi ve geçmiş
 

@@ -2,6 +2,7 @@
 type: ayrinti
 parent: editor-tools
 purpose: Sekme grupları, "Kaydedilmedi" ve girinti geri alma (23.12.2026, üçüncü tur) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Sekme grupları, "Kaydedilmedi" ve girinti geri alma (23.12.2026, üçüncü tur)
 

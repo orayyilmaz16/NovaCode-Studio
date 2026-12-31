@@ -2,6 +2,7 @@
 type: ayrinti
 parent: security-kvkk
 purpose: 17.11 denetim düzeltmeleri (iki dalga), bağımlılık override'ları ve Graphify GitHub App süreci
+status: güncel
 ---
 # Güvenlik: denetim düzeltmeleri geçmişi
 
@@ -36,6 +37,6 @@ Graphify, repoya kurulu bir **GitHub App'i** (`graphify-labs[bot]`); uygulamanı
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[security-kvkk]]
-- **Kardeş notlar:** [[coklu-klasor]] · [[security-dis-istekler]] · [[security-eklenti-mcp-turlar]] · [[security-ipc-kanallari]]
+- **Kardeş notlar:** [[coklu-klasor]] · [[kvkk-veri-envanteri-taslak]] · [[security-dis-istekler]] · [[security-eklenti-mcp-turlar]] · [[security-ipc-kanallari]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

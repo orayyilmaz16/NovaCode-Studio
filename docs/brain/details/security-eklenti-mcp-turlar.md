@@ -2,6 +2,7 @@
 type: ayrinti
 parent: security-kvkk
 purpose: Kod çalıştıran yerel eklenti, MCP, çökme günlüğü ve dış bağlantı doğrulaması ayrıntıları
+status: güncel
 ---
 # Güvenlik: eklenti, MCP ve dış bağlantı tur ayrıntıları
 
@@ -36,6 +37,6 @@ Ayrıntı: [[eklenti-api-tasarimi]].
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[security-kvkk]]
-- **Kardeş notlar:** [[coklu-klasor]] · [[security-denetim-gecmisi]] · [[security-dis-istekler]] · [[security-ipc-kanallari]]
+- **Kardeş notlar:** [[coklu-klasor]] · [[kvkk-veri-envanteri-taslak]] · [[security-denetim-gecmisi]] · [[security-dis-istekler]] · [[security-ipc-kanallari]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

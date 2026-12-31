@@ -2,6 +2,7 @@
 type: ayrinti
 parent: explorer
 purpose: Gezgin özellik listesi ve davranış ayrıntıları
+status: güncel
 ---
 # Gezgin: özellik ayrıntıları
 

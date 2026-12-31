@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ai-assistant
 purpose: AI asistanı: tek sağlayıcı, tek model kararının gerekçesi ve sonuçları
+status: güncel
 ---
 # AI asistanı
 

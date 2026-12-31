@@ -2,6 +2,7 @@
 type: ayrinti
 parent: qa-automation
 purpose: Erişilebilirlik denetimi (axe-core, 30.12.2026) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Erişilebilirlik denetimi (axe-core, 30.12.2026)
 

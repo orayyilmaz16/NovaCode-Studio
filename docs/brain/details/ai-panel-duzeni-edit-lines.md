@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ai-assistant
 purpose: edit_lines aracı ve yapay zekâ paneli düzeni ayrıntıları (ai-assistant notundan taşındı)
+status: güncel
 ---
 # Yapay zekâ: edit_lines aracı ve panel düzeni
 

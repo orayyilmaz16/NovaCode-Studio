@@ -2,6 +2,7 @@
 type: ayrinti
 parent: performance
 purpose: Masaüstü terminal bellek denemesi ve PTY sızıntısı (30.12.2026) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Masaüstü terminal bellek denemesi ve PTY sızıntısı (30.12.2026)
 

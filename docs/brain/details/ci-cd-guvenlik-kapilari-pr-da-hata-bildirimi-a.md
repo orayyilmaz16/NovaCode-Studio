@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ci-cd
 purpose: Güvenlik kapıları PR'da, hata bildirimi, açılış ölçümü (16.12.2026) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Güvenlik kapıları PR'da, hata bildirimi, açılış ölçümü (16.12.2026)
 

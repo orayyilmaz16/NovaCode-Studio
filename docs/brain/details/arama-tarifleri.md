@@ -2,6 +2,7 @@
 type: ayrinti
 parent: search-palette
 purpose: Toplu yeniden düzenleme tarifleri (G35): .nova/recipes, yerleşik tarifler, arama paneli önizleme akışı, ajana devir, güvenlik
+status: güncel
 ---
 # Toplu yeniden düzenleme tarifleri (G35)
 

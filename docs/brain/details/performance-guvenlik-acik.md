@@ -2,6 +2,7 @@
 type: ayrinti
 parent: performance
 purpose: Performans güvenlik sertleştirme ve açık/sonraki işler
+status: güncel
 ---
 # Performans: güvenlik sertleştirme ve açık işler
 

@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ai-assistant
 purpose: Ayrı Ajanlar penceresi (Agent Window): düzen, sağ panel sekmeleri, konum, ortam menüsü, özelleştirmeler ve canlı eklenti bağlantıları
+status: güncel
 ---
 # AI asistanı: Ajanlar penceresi
 

@@ -2,6 +2,7 @@
 type: ayrinti
 parent: extensions
 purpose: Dosya izleme, sağlık ölçümü ve işlem yalıtımı (23.12.2026, ikinci tur) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Dosya izleme, sağlık ölçümü ve işlem yalıtımı (23.12.2026, ikinci tur)
 
@@ -17,6 +18,6 @@ purpose: Dosya izleme, sağlık ölçümü ve işlem yalıtımı (23.12.2026, ik
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[extensions]]
-- **Kardeş notlar:** [[eklenti-ajan-araclari]] · [[eklenti-api-tasarimi]] · [[eklenti-imza-magaza-tasarimi]] · [[eklenti-imza-uygulama]] · [[extensions-eklenti-sablon-turleri-24-12-2026]]
+- **Kardeş notlar:** [[eklenti-ajan-araclari]] · [[eklenti-api-tasarimi-ikinci-tur]] · [[eklenti-api-tasarimi]] · [[eklenti-imza-magaza-tasarimi]] · [[eklenti-imza-uygulama]] · [[extensions-calisirken-kod-degisimi-algisi-23-12-202]] · [[extensions-eklenti-sablon-turleri-24-12-2026]] · [[extensions-yerel-eklenti-calisma-ortami-23-12-2026-]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

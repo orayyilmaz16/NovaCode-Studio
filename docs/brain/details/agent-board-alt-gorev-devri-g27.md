@@ -2,6 +2,7 @@
 type: ayrinti
 parent: agent-board
 purpose: Alt görev devri (G27) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Alt görev devri (G27)
 

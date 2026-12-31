@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 31.12.2026: Kurucu kararları (F3, G3, P7, E8 CLI, D7 taslak, S2, açık tema renkleri) ve ertelenenlerin çoğu (P5, D4, D5, G2, T3, S1, D11) uygulandı; kasa skoru 100. Açık: T1, T6, P6, P9, W1, W2, S3–S5, G8, C4, C6, C8, C9, E4, E5, E7 yapılmadı; D7 hukuki onay bekliyor. <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 9–10: W3–W6 ve S6 yapıldı (GUVENLIK-ESLEME kataloğu, belge-tutarlilik testi, katkı rehberi, wiki adres düzeltmesi). Açık: W1, W2, S1–S5 ertelendi; tüm dalgalar tamam, kalanlar KASA-YOL-HARITASI'nda. <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 8 (beyin gezgini v2): E1, E2, E3, E9, E6 kısmen. Açık: E4, E5, E7 ertelendi, E8 kurucu onayı bekliyor; sıradaki Dalga 9 (wiki). <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 7 (proje beyni): beyin komutu, NEREDE dizini, İlk 5 dakika, kasa-stil denetimleri, durum:add uyarısı. Açık: P5, P6, P7, P9 ertelendi (ayrı karar); sıradaki Dalga 8. <!-- alan: obsidian -->
@@ -164,5 +165,4 @@ Kurallar:
 - 31.12.2026: Kasa yol haritası Dalga 3 (tuvaller): ISAKISI, BOT, KARAR, VERI.canvas (koddan üretilir), tuval bütçesi testi, obsidian:live temiz. Açık: C4, C6 (ok kesişimi), C8, C9 ertelendi; sıradaki Dalga 4 (tablolar). <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 2 (grafik): süzgeç kitaplığı +4, hub'sız görünüm, göreve göre odak tablosu, karar arşivi ay süzgeçleri, renk kontrast testi (harita grubu beyazdan gök mavisine), AUDIT grafik bütçesi ve bağlantı üçgeni. Açık: G2 etiket sözlüğü (F1 ile) ve G8 bu hafta tuvali (ertelendi); sıradaki Dalga 3. <!-- alan: obsidian -->
 - 31.12.2026: Kasa yol haritası Dalga 1 (O1–O7) bitti: 6 not bölündü, komsu-gerekce, dirHygiene, AUDIT ölçüm satırı. Sıradaki: Dalga 2 (G1, G3, G2). Açık: yol haritasındaki Dalga 2–10. <!-- alan: obsidian -->
-- 31.12.2026: glob@14 ailesinde yeni moderate uyarı (GHSA-c2rc, ph72, w4g8; yalnız derleme aracı zinciri): override glob@^14 → 15.0.20, npm audit 0, asar paketleme denendi. Açık: yok. <!-- alan: ci-cd -->
 <!-- durum:end -->

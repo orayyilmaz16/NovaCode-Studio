@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ai-assistant
 purpose: Sohbette arama (Ctrl+F), parametreli şablon, iletiden şablon ve şablonu .nova/commands'a yazma ayrıntıları
+status: güncel
 ---
 # AI asistanı: sohbette arama ve şablon ikinci tur
 

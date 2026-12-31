@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ui-design
 purpose: Menü çubuğu, başlık çubuğu, üst çubuk bölgeleri, sekme çubuğu ve etkinlik çubuğu tasarım ayrıntıları
+status: güncel
 ---
 # Arayüz: menü, başlık, sekme ve etkinlik çubukları
 

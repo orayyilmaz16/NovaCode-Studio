@@ -2,6 +2,7 @@
 type: ayrinti
 parent: obsidian
 purpose: Güncel akış: değişiklikten kasaya (27.12.2026, v1.43 hazırlığı) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Güncel akış: değişiklikten kasaya (27.12.2026, v1.43 hazırlığı)
 
@@ -19,6 +20,6 @@ Son turun (v1.43.0 adayı) kasadaki izleri: ortak düzenlemede sohbet/yorum ([[c
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[obsidian]]
-- **Kardeş notlar:** [[obsidian-baglanti-sistemi]] · [[obsidian-bekci]] · [[obsidian-gecmis]] · [[obsidian-gorunum-ve-dogrulama]] · [[obsidian-kasa-ve-beyin-iyilestirme-akisi-30-12-20]]
+- **Kardeş notlar:** [[kasa-skor-serisi]] · [[obsidian-baglanti-sistemi]] · [[obsidian-bekci]] · [[obsidian-gecmis]] · [[obsidian-gorunum-ve-dogrulama]] · [[obsidian-kasa-ve-beyin-iyilestirme-akisi-30-12-20]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

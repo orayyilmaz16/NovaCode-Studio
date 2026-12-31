@@ -2,6 +2,7 @@
 type: ayrinti
 parent: terminal
 purpose: Panel davranışı, çıktıda arama, bölme ve dışa aktarma tur ayrıntıları
+status: güncel
 ---
 # Terminal: tur ayrıntıları
 

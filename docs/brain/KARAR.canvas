@@ -13,7 +13,7 @@
 		{
 			"id": "ay-2026-11",
 			"type": "text",
-			"text": "## 2026-11\n\n- 29.11 P-13: ayar okuyan bileşenler seçiciye geçti\n- 29.11 PRIVACY.md eklendi (SignPath başvurusu için)\n- 28.11 Git gösterimi tek mavi işaret ve sıkı commit görünümü\n- 27.11 Sürüm düzeyi: küçük = patch, büyük toplu = minor\n- 27.11 Sürekli sağlık, güvenlik ve performans izleme\n- 27.11 Etiket tamamlayıcı (`release-finalize.yml`); bot PR onayı otomatikleştirilmedi\n\nTümü: [[karar-2026-11]]",
+			"text": "## 2026-11\n\n- 29.11 [ci] P-13: ayar okuyan bileşenler seçiciye geçti\n- 29.11 [kvkk] PRIVACY.md eklendi (SignPath başvurusu için)\n- 28.11 [git] Git gösterimi tek mavi işaret ve sıkı commit görünümü\n- 27.11 [sürüm] Sürüm düzeyi: küçük = patch, büyük toplu = minor\n- 27.11 [güvenlik] Sürekli sağlık, güvenlik ve performans izleme\n- 27.11 [ci] Etiket tamamlayıcı (`release-finalize.yml`); bot PR onayı otomatikleşt…\n\nTümü: [[karar-2026-11]]",
 			"x": 0,
 			"y": 0,
 			"width": 420,
@@ -23,21 +23,21 @@
 		{
 			"id": "kat-1",
 			"type": "group",
-			"label": "2026-12 · 227 karar",
+			"label": "2026-12 · 228 karar",
 			"x": 456,
 			"y": -64,
 			"width": 468,
-			"height": 455,
+			"height": 512,
 			"color": "4"
 		},
 		{
 			"id": "ay-2026-12",
 			"type": "text",
-			"text": "## 2026-12\n\n- 31.12 Üst belge tutarlılığı (Dalga 9–10)\n- 31.12 Beyin gezgini v2 (Dalga 8)\n- 31.12 Proje beyni iyileştirmeleri (Dalga 7)\n- 31.12 Katalog belgeleri (Dalga 6)\n- 31.12 Kasa ön yazı şeması (Dalga 5)\n- 31.12 Yeni üretilen tuvaller: iş akışı, bot PR, karar zaman çizelgesi, dış istek …\n\nTümü: [[DECISIONS]]",
+			"text": "## 2026-12\n\n- 31.12 [kvkk] Üst belge tutarlılığı (Dalga 9–10)\n- 31.12 [kasa] Beyin gezgini v2 (Dalga 8)\n- 31.12 [kasa] Kurucu kararları uygulandı ve ertelenenler tamamlandı (Dalga 11)\n- 31.12 [kasa] Proje beyni iyileştirmeleri (Dalga 7)\n- 31.12 [kasa] Katalog belgeleri (Dalga 6)\n- 31.12 [kasa] Kasa ön yazı şeması (Dalga 5)\n\nTümü: [[DECISIONS]]",
 			"x": 480,
 			"y": 0,
 			"width": 420,
-			"height": 367,
+			"height": 424,
 			"color": "4"
 		},
 		{

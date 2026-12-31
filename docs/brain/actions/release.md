@@ -7,6 +7,7 @@ watches: [scripts/release.mjs]
 enforcedBy: [scripts/tests/release.test.cjs, scripts/tests/release-beta.test.cjs]
 triggers: ["sürüm yükselt", "commitle", "push et", "release hazırla"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Sürüm ve yayın
 
@@ -48,7 +49,7 @@ Secret tanımsızken `CSC_LINK` boş string olarak gelir ve electron-builder (ma
 - **Denetleyen testler:** `release.test.cjs`, `release-beta.test.cjs`
 - **İzlediği kod:** `scripts/release.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[versioning]] (kod ×1, test ×2)
-- **İlgili kararlar (tahmini):** [[DECISIONS#28.12.2026 — Sürüm seçici eski/belirli sürüme geçiş sürümün kendi Release klasöründen|28.12.2026 — Sürüm seçici: eski/belirli sürüme geçiş sü…]] · [[karar-2026-12#04.12.2026 — Release hattı hızlandırma (kurucu isteği)|04.12.2026 — Release hattı hızlandırma (kurucu isteği)]] · [[karar-2026-11#29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)|29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)]] · [[karar-2026-11#27.11.2026 — Bütçe, paket bölme, auto-release idempotansı, senkron metriği izleyiciye bağlandı|27.11.2026 — Bütçe, paket bölme, auto-release idempotan…]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#28.12.2026 — sürüm Sürüm seçici eski/belirli sürüme geçiş sürümün kendi Release klasöründen|28.12.2026 — [sürüm  Sürüm seçici: eski/belirli sürüme …]] · [[karar-2026-12#04.12.2026 — ci Release hattı hızlandırma (kurucu isteği)|04.12.2026 — [ci  Release hattı hızlandırma (kurucu ist…]] · [[karar-2026-11#29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)|29.11.2026 (sürüm PR'ı için RELEASE_TOKEN)]] · [[karar-2026-11#27.11.2026 — sürüm Bütçe, paket bölme, auto-release idempotansı, senkron metriği izleyiciye bağlandı|27.11.2026 — [sürüm  Bütçe, paket bölme, auto-release i…]]
 - **Son sürümler (tahmini):** [[v1.44.5]] · [[v1.33.2]] · [[v1.33.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

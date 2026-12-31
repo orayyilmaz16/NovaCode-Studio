@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ai-assistant
 purpose: Ajan güvenlik katmanı (7. iş yükü, 1. dilim): komut risk etiketi, kısıtlama profilleri / danış kipi, gizli bilgi bekçisi, tekrar eden hata sınırı, eylem günlüğü
+status: güncel
 ---
 # AI asistanı: ajan güvenlik katmanı
 

@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ui-design
 purpose: Telefon, tablet ve masaüstü kırılımları, duyarlı kenar çubuğu ve duyarlılık kuralları
+status: güncel
 ---
 # Arayüz: duyarlı düzen
 

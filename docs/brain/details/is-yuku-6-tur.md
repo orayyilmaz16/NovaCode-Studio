@@ -2,6 +2,7 @@
 type: ayrinti
 parent: brain-maintenance
 purpose: 6. toplu iş yükü (24.12.2026): yeni özellik adayları; öncelik, efor, risk ve KVKK etkisiyle; bakım/performans işleri sonda ayrı
+status: güncel
 ---
 # 6. toplu iş yükü: yeni özellikler (24.12.2026)
 
@@ -77,6 +78,6 @@ Performans/izlenebilirlik (Ayarlar'da açılış grafiği, uzun görev sayacı),
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[brain-maintenance]]
-- **Kardeş notlar:** [[is-yuku-7-tur]]
+- **Kardeş notlar:** [[is-yuku-7-tur-devam]] · [[is-yuku-7-tur]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -7,6 +7,7 @@ watches: [src/services/settings.ts, src/components/SettingsPage.tsx, src/compone
 enforcedBy: [scripts/tests/theme-edit.test.cjs, scripts/tests/settings-migrate.test.cjs, scripts/tests/settings-search.test.cjs, scripts/tests/settings-selectors.test.cjs, scripts/tests/formatter.test.cjs, scripts/tests/keybindings.test.cjs, scripts/tests/services.test.cjs, scripts/tests/settings-modified.test.cjs, scripts/tests/theme-io.test.cjs, scripts/tests/settings-diff.test.cjs, scripts/tests/workspace-settings.test.cjs, scripts/tests/theme-slots.test.cjs]
 triggers: ["ayar", "tema", "light", "dark", "yazı tipi", "font", "ayarlar sayfası"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Ayarlar
 
@@ -29,7 +30,7 @@ Ayarlar **gerçek zamanlıdır**: değiştiği an arayüze, editöre ve terminal
 | Gizli değer | `src/services/useCollabToken.ts` + `electron/security/secrets.cjs` | Ortak düzenleme token'ı yalnız ana süreçte şifreli saklanır |
 | Dil | `src/i18n/uiText.ts` (`setUiLang`) | Dil ayarı render sırasında uygulanır |
 
-Ayar listesinin güncel hali: [[STATE]] → **Ayarlar** tablosu (şemadan üretilir).
+Ayar listesinin güncel hali: [[AYARLAR]] (STATE'te özeti) (şemadan üretilir).
 
 ## Yeni ayar eklemek (adım adım)
 1. `settingsSchema.json` içine satır ekle: `id`, `category`, `type` (`toggle|select|slider|text|accent`), `default`; `slider` için `min/max/step/unit`, `select` için `options` (`labelKey` veya düz `label`). Koşullu görünüm: `showWhen: { id, equals }`.
@@ -95,7 +96,7 @@ Ayarlar > Görünüm > "Temayı düzenle": etkin temadan başlar; 4 yüzey (edit
 - **Denetleyen testler:** `theme-edit.test.cjs`, `settings-migrate.test.cjs`, `settings-search.test.cjs`, `settings-selectors.test.cjs`, `formatter.test.cjs`, `keybindings.test.cjs`, `services.test.cjs`, `settings-modified.test.cjs`, `theme-io.test.cjs`, `settings-diff.test.cjs`, `workspace-settings.test.cjs`, `theme-slots.test.cjs`
 - **İzlediği kod:** `src/services/settings.ts`, `src/components/SettingsPage.tsx`, `src/components/KeybindingsEditor.tsx`, `src/services/editorTheme.ts`, `src/services/keybindings.ts`, `src/services/SettingsContext.tsx`, `src/services/settingsNav.ts`, `src/services/settingsSearch.ts`, `src/services/palettes.ts`, `src/services/settingsModified.ts`, `src/components/ThemeIo.tsx`, `src/services/themeIo.ts`, `src/services/settingsDiff.ts`, `src/components/WorkspaceSettingsIo.tsx`, `src/services/workspaceSettings.ts`, `electron/workspace/workspace-settings.cjs`, `src/components/ThemeGallery.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[docs/brain/actions/shortcuts|shortcuts]] (kod ×2, test ×1) · [[collab-invite]] (kod ×1)
-- **İlgili kararlar (tahmini):** [[karar-2026-12#24.12.2026 — AI/ayar/önizleme üçüncü tur satır satır kabul, Ollama yöneticisi, çalışma alanı ayarı, tema yuvaları, uygulama içi onay (yeni bağımlılık yok)|24.12.2026 — AI/ayar/önizleme üçüncü tur: satır satır k…]] · [[karar-2026-12#23.12.2026 — Yapay zekâ/ayarlar/önizleme ikinci tur sohbette arama, parametreli şablon, iletiden şablon, şablonu klasöre yaz, tema dışa/içe aktarma, ayar farkı, Markdown tablo/görev/kopyala, önizleme→editör kaydırma (veri cihazdan çıkmaz)|23.12.2026 — Yapay zekâ/ayarlar/önizleme ikinci tur: so…]] · [[karar-2026-12#23.12.2026 — Editör/gezgin/terminal ikinci tur diskle karşılaştır, yalnız değişen dosyalar, terminal çıktısını kaydet (yeni bağımlılık/IPC/ayar yok, veri cihazdan çıkmaz)|23.12.2026 — Editör/gezgin/terminal ikinci tur: diskle …]] · [[karar-2026-12#23.12.2026 — Yerel eklenti çalışma ortamı uygulandı `nova-ext ` protokolü + sandbox iframe + Worker, ayar varsayılan KAPALI|23.12.2026 — Yerel eklenti çalışma ortamı uygulandı: `n…]] · [[karar-2026-12#20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — Gerçek Obsidian ile tuval doğrulaması, tem…]]
+- **İlgili kararlar (tahmini):** [[karar-2026-12#24.12.2026 — ai AI/ayar/önizleme üçüncü tur satır satır kabul, Ollama yöneticisi, çalışma alanı ayarı, tema yuvaları, uygulama içi onay (yeni bağımlılık yok)|24.12.2026 — [ai  AI/ayar/önizleme üçüncü tur: satır sa…]] · [[karar-2026-12#23.12.2026 — ai Yapay zekâ/ayarlar/önizleme ikinci tur sohbette arama, parametreli şablon, iletiden şablon, şablonu klasöre yaz, tema dışa/içe aktarma, ayar farkı, Markdown tablo/görev/kopyala, önizleme→editör kaydırma (veri cihazdan çıkmaz)|23.12.2026 — [ai  Yapay zekâ/ayarlar/önizleme ikinci tu…]] · [[karar-2026-12#23.12.2026 — genel Editör/gezgin/terminal ikinci tur diskle karşılaştır, yalnız değişen dosyalar, terminal çıktısını kaydet (yeni bağımlılık/IPC/ayar yok, veri cihazdan çıkmaz)|23.12.2026 — [genel  Editör/gezgin/terminal ikinci tur:…]] · [[karar-2026-12#20.12.2026 — kasa Gerçek Obsidian ile tuval doğrulaması, tema tuvalleri|20.12.2026 — [kasa  Gerçek Obsidian ile tuval doğrulama…]] · [[karar-2026-12#04.12.2026 — arayüz Biçimlendirmede en küçük düzenleme, imleç ve kaydırma sabit; Ayarlar animasyonsuz|04.12.2026 — [arayüz  Biçimlendirmede en küçük düzenlem…]]
 - **Son sürümler (tahmini):** [[v1.44.15]] · [[v1.19.13]] · [[v1.13.8]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

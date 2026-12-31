@@ -218,7 +218,9 @@ function mdMap() {
     const lower = name.toLowerCase();
     const clash = (allMdNames.get(lower) ?? 0) > 1;
     // Kökteki dosyanın yol niteliği ad ile aynı kalır (belirsizliği gidermez): düz markdown bağlantısı
-    const cell = !clash ? `[[${name}]]` : p.includes("/") ? `[[${p.replace(/\.md$/, "").replace(/^docs\//, "")}|${name}]]` : `[${name}](${p})`;
+    // G3 (kurucu kararı 31.12.2026): STATE md haritası düz metin; 230 kenarlı hub grafiği saç yumağına çeviriyordu. Gezinme MAP/BRAIN üzerinden
+    const cell = `\`${name}\``;
+    void clash;
     rows.push(`| ${cell} | \`${p}\` | ${fm?.purpose ?? heading} |`);
   }
   return `| Ad | Yol | Amaç |\n|---|---|---|\n${rows.join("\n")}\n`;
@@ -273,21 +275,34 @@ function buildState() {
     fileTable("Sunucu", listFiles("server", /\.mjs$/)),
     "",
     "## IPC kanalları",
-    ipcSection(),
+    `${handles.size} kanal; tam liste: [[IPC-REFERANS]] (\`docs/brain/katalog/IPC-REFERANS.md\`, bu betikle üretilir). Görsel harita: [[IPC.canvas]].\n`,
     "## i18n",
     `- ${i18nKeys} anahtar; her biri ${LANGS.length} dilde (${LANGS.join(", ")}) dolu olmalı. Denetim: \`npm run brain:check\`.`,
     "",
     "## Ayarlar",
-    settingsSection(),
+    `${schema.settings.length} ayar, ${schema.categories.length} kategori; tam tablo: [[AYARLAR]] (\`docs/brain/katalog/AYARLAR.md\`). Tek kaynak: \`src/services/settingsSchema.json\`. Ekleme kuralı: [[settings]].\n`,
     "## Depo bilgileri (GitHub About)",
     repoMetaSection(),
     "## GitHub Actions",
     workflows(),
     "## Md haritası",
-    mdMap()
+    `${mdIndex.size} md dosyası; tam tablo (ad, yol, amaç): [[MD-HARITASI]] (\`docs/brain/katalog/MD-HARITASI.md\`). Gezinme için [[MAP]].\n`
   ].join("\n").replace(/\n{3,}/g, "\n\n") + "\n";
 }
 
+// P5 (kurucu onayı 31.12.2026): uzun bölümler katalog belgelerine taşındı; STATE yalnız özet ve işaretçi tutar (≤ 30 KB hedefi)
+const KATALOG_EXTRA = {
+  "IPC-REFERANS.md": ["IPC kanalları (tam liste)", "Ana süreçte kayıtlı IPC kanalları, konuya göre gruplu", () => ipcSection()],
+  "AYARLAR.md": ["Ayarlar (tam tablo)", "Ayar anahtarı, tür, varsayılan, aralık ve kategori; settingsSchema.json'dan", () => settingsSection()],
+  "MD-HARITASI.md": ["Md haritası (tam tablo)", "Her md dosyası için ad, yol ve amaç", () => mdMap()],
+};
+function extraDocs() {
+  const out = new Map();
+  for (const [f, [title, purpose, body]] of Object.entries(KATALOG_EXTRA)) {
+    out.set(`docs/brain/katalog/${f}`, `---\ntype: katalog\npurpose: ${purpose}\n---\n# ${title}\n\n> Üretilir (\`npm run brain\`), **elle düzenleme**. Özet: [[STATE]]. Giriş: [[MAP]].\n\n${body()}`);
+  }
+  return out;
+}
 const state = buildState();
 const current = existsSync(STATE_FILE) ? readFileSync(STATE_FILE, "utf8").replace(/\r\n/g, "\n") : "";
 
@@ -336,6 +351,10 @@ function check() {
     if (errors.length === before) errors.push(`top-docs lint beklenmedik şekilde çöktü (çıkış ${e.status ?? "?"}): ${String(e.stderr || e.message).trim().split(String.fromCharCode(10))[0]}`); // sessiz geçmesin
   }
   if (current !== state) warnings.push("STATE.md güncel değil (npm run brain ile yenile)");
+  for (const [f, text] of extraDocs()) {
+    const cur = existsSync(join(ROOT, f)) ? readFileSync(join(ROOT, f), "utf8").replace(/\r\n/g, "\n") : "";
+    if (cur !== text) errors.push(`${f} güncel değil (npm run brain ile yenile)`);
+  }
   // Katalog belgeleri güncel mi (D12)
   try {
     execFileSync(process.execPath, [join(ROOT, "scripts", "katalog.mjs"), "--check"], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -370,6 +389,10 @@ if (args.has("--check")) {
     say("STATE.md güncellendi.");
   } else {
     say("STATE.md zaten güncel.");
+  }
+  for (const [f, text] of extraDocs()) {
+    const cur = existsSync(join(ROOT, f)) ? readFileSync(join(ROOT, f), "utf8").replace(/\r\n/g, "\n") : "";
+    if (cur !== text) { mkdirSync(join(ROOT, "docs/brain/katalog"), { recursive: true }); writeFileSync(join(ROOT, f), text); say(`${f} güncellendi.`); }
   }
   for (const e of errors) say(`uyarı (yapı): ${e}`); // üretim modunda sert hata verme: hook'u engellemesin
   // Docker belgesi (docs/brain/DOCKER.md) Dockerfile/compose'tan üretilir; hata hook'u engellemez

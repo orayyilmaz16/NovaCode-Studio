@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ci-cd
 purpose: Otomasyon (2026-11) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Otomasyon (2026-11)
 

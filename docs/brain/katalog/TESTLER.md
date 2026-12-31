@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: beeafa1b9bd9
+kaynak-ozeti: 3dccf06b3179
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `beeafa1b9bd9`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `3dccf06b3179`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-378 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+379 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -197,6 +197,7 @@ kaynak-ozeti: beeafa1b9bd9
 | `json-stream-goto.test.cjs` | Akışlı JSON "yola git" (src/services/jsonStream.ts parseJumpPath/findChild) ve JsonStreamView bağlantıları. | [[actions/data-viewers|data-viewers]] |
 | `json-stream-search.test.cjs` | Akışlı JSON anahtar/değer araması (src/services/jsonStream.ts matchesQuery/searchStream) ve görünüm bağlantısı. | [[actions/data-viewers|data-viewers]] |
 | `karar.test.cjs` | scripts/karar.mjs: karar günlüğü arama ve yol eşleme (saf işlevler) + gerçek günlükte duman testi. | [[actions/obsidian|obsidian]] |
+| `kasa-araclar.test.cjs` | Kasa araçları (Dalga 11): iskele sihirbazı (E8), yıllık arşiv (S2), karar etiketi (P7), STATE'ten taşınan katalog belgeleri (P5/D4/D5), KVKK | [[actions/obsidian|obsidian]] |
 | `kasa-bekci.test.cjs` | Kasa bekçisi (scripts/kasa-bekci.mjs + .github/workflows/kasa-bekci.yml): karar yaşlanması, bölme taslağı, rapor, iş akışı. | [[actions/obsidian|obsidian]] |
 | `kasa-sema.test.cjs` | Kasa ön yazı şeması (scripts/kasa-sema.mjs, F1–F7): değer doğrulama, yasak kişi alanları, toplu ekleme (deneme), doğrulama tarihi, gerçek ka | [[actions/obsidian|obsidian]] |
 | `kasa-split.test.cjs` | scripts/kasa-split.mjs applySplit: bölüm gövdesi aynen taşınır, ana notta başlık + işaretçi kalır, ayrıntı notu parent ön yazısı alır. | [[actions/obsidian|obsidian]] |

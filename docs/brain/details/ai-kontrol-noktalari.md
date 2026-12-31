@@ -2,6 +2,7 @@
 type: ayrinti
 parent: agent-board
 purpose: Ajan kontrol noktaları (G2): yazmadan önce eski içerik, "bu adımdan öncesine dön", kullanıcı değişikliği koruması, sınırlar
+status: güncel
 ---
 # Ajan kontrol noktaları (G2)
 

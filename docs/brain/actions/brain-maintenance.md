@@ -7,6 +7,7 @@ watches: [scripts/brain.mjs, scripts/vault.mjs, scripts/vault-lib.mjs]
 enforcedBy: [scripts/tests/topdocs.test.cjs, scripts/tests/electron-layout.test.cjs]
 triggers: ["beyin", "md güncelle", "bağlam", "dokümantasyon"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Beyin bakımı
 
@@ -42,11 +43,11 @@ Baştaki alanlar: `action`, `purpose`, `reads`, `writes`, `triggers`. Gövde: ö
 
 - **Okur:** [[BRAIN]] · [[AGENT]] · [[STATE]]
 - **Yazar:** [[BRAIN]] · [[STATE]] · [[DECISIONS]] · [[AGENT]]
-- **Ayrıntı notları:** [[is-yuku-6-tur]] · [[is-yuku-7-tur]]
+- **Ayrıntı notları:** [[is-yuku-6-tur]] · [[is-yuku-7-tur-devam]] · [[is-yuku-7-tur]]
 - **Denetleyen testler:** `topdocs.test.cjs`, `electron-layout.test.cjs`
 - **İzlediği kod:** `scripts/brain.mjs`, `scripts/vault.mjs`, `scripts/vault-lib.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[obsidian]] (kod ×2)
-- **İlgili kararlar (tahmini):** [[DECISIONS#31.12.2026 — Beyin gezgini v2 (Dalga 8)|31.12.2026 — Beyin gezgini v2 (Dalga 8)]] · [[DECISIONS#30.12.2026 — Kasa ve beyin iyileştirme akışı (kurucu onayı)|30.12.2026 — Kasa ve beyin iyileştirme akışı (kurucu on…]] · [[karar-2026-12#26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — Alt ajanlara sınırlı ana bağlam (G27)]] · [[karar-2026-12#23.12.2026 — Editör sekme bağlam menüsü, girinti menüsü, satır/metin komutları (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Editör: sekme bağlam menüsü, girinti menüs…]] · [[karar-2026-12#23.12.2026 — Sohbet bağlamında gizli dosya koruması|23.12.2026 — Sohbet bağlamında gizli dosya koruması]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#31.12.2026 — kasa Beyin gezgini v2 (Dalga 8)|31.12.2026 — [kasa  Beyin gezgini v2 (Dalga 8)]] · [[DECISIONS#30.12.2026 — kasa Kasa ve beyin iyileştirme akışı (kurucu onayı)|30.12.2026 — [kasa  Kasa ve beyin iyileştirme akışı (ku…]] · [[karar-2026-12#26.12.2026 — ai Alt ajanlara sınırlı ana bağlam (G27)|26.12.2026 — [ai  Alt ajanlara sınırlı ana bağlam (G27)]] · [[karar-2026-12#23.12.2026 — genel Editör sekme bağlam menüsü, girinti menüsü, satır/metin komutları (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — [genel  Editör: sekme bağlam menüsü, girin…]] · [[karar-2026-12#23.12.2026 — ai Sohbet bağlamında gizli dosya koruması|23.12.2026 — [ai  Sohbet bağlamında gizli dosya koruması]]
 - **Son sürümler (tahmini):** [[v1.42.0]] · [[v1.17.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

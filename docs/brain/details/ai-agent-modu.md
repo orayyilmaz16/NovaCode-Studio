@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ai-assistant
 purpose: Ajan modu: klasör kilidi, otonomi, derleme döngüsü ayrıntıları
+status: güncel
 ---
 # AI asistanı: ajan modu ayrıntısı
 

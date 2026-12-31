@@ -2,6 +2,7 @@
 type: ayrinti
 parent: extensions
 purpose: Eklenti şablon türleri (24.12.2026) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Eklenti şablon türleri (24.12.2026)
 
@@ -19,6 +20,6 @@ Paletteki "Eklenti durumu" bildirimi her çalışan eklenti için yanıt süresi
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[extensions]]
-- **Kardeş notlar:** [[eklenti-ajan-araclari]] · [[eklenti-api-tasarimi]] · [[eklenti-imza-magaza-tasarimi]] · [[eklenti-imza-uygulama]] · [[extensions-dosya-izleme-saglik-olcumu-ve-islem-yali]]
+- **Kardeş notlar:** [[eklenti-ajan-araclari]] · [[eklenti-api-tasarimi-ikinci-tur]] · [[eklenti-api-tasarimi]] · [[eklenti-imza-magaza-tasarimi]] · [[eklenti-imza-uygulama]] · [[extensions-calisirken-kod-degisimi-algisi-23-12-202]] · [[extensions-dosya-izleme-saglik-olcumu-ve-islem-yali]] · [[extensions-yerel-eklenti-calisma-ortami-23-12-2026-]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

@@ -2,6 +2,7 @@
 type: ayrinti
 parent: editor-tools
 purpose: Gezinti izi menüsü (24.12.2026) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Gezinti izi menüsü (24.12.2026)
 

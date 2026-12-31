@@ -2,6 +2,7 @@
 type: ayrinti
 parent: testing
 purpose: Otomatik testin göremediği şeyler için adım adım elle deneme rehberi (gerçek pencere, gerçek SSH, Release); her madde "ne görmeliyim" ile biter
+status: güncel
 ---
 # Elle test rehberi
 

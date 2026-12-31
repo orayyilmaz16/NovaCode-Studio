@@ -2,6 +2,7 @@
 type: ayrinti
 parent: explorer
 purpose: Gezgin geçmiş bölümleri (17.11–22.12.2026): denetim düzeltmeleri, Akıllı Gezgin, dosya işlemleri kancaları, Kopyala/Kes/Yapıştır, Geri al
+status: güncel
 ---
 # Gezgin: geçmiş ayrıntılar
 

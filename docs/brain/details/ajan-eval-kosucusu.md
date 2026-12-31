@@ -2,6 +2,7 @@
 type: ayrinti
 parent: agent-board
 purpose: Ajan değerlendirme (eval) koşucusu: .nova/evals tanımları, doğrulama kontrolleri, güvenlik sınırları (G76)
+status: güncel
 ---
 # Ajan değerlendirme koşucusu (G76)
 

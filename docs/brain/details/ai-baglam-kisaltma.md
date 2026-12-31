@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ai-assistant
 purpose: İsteğe bağlı otomatik bağlam kısaltma (aiCtxBudget) ayrıntıları
+status: güncel
 ---
 # AI asistanı: otomatik bağlam kısaltma
 

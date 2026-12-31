@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ai-assistant
 purpose: Editörde seçili kodu doğal dille değiştirme, fark önizleme, kabul/ret (7. iş yükü G31)
+status: güncel
 ---
 # AI asistanı: satır içi düzenleme (Ctrl+K Ctrl+I)
 

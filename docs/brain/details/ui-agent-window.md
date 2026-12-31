@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ui-design
 purpose: Ajanlar penceresinin (Agent Window) görsel düzeni ve sol şerit tasarımı
+status: güncel
 ---
 # Arayüz: Ajanlar penceresi
 

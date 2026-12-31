@@ -6,6 +6,7 @@ writes: [DECISIONS, AGENT]
 enforcedBy: [scripts/tests/crashlog.test.cjs]
 triggers: ["izleme", "monitor", "sağlık", "health", "servis çalışıyor mu", "performans metrik", "zaafiyet takibi"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Sağlık ve güvenlik izleme
 
@@ -72,7 +73,7 @@ Yetki: `GITHUB_TOKEN` yalnız code scanning'i okur (`security-events: read`). De
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
 - **Denetleyen testler:** `crashlog.test.cjs`
 - **Komşu aksiyonlar:** [[qa-automation]] (test ×1)
-- **İlgili kararlar (tahmini):** [[DECISIONS#30.12.2026 — İş akışı iyileştirme B2/B3 yapılmadı, D1 yalnız izleme|30.12.2026 — İş akışı iyileştirme: B2/B3 yapılmadı, D1 …]] · [[DECISIONS#30.12.2026 — harden-runner (izleme kipi) ve Trivy imaj taraması eklendi|30.12.2026 — harden-runner (izleme kipi) ve Trivy imaj …]] · [[karar-2026-12#23.12.2026 — Eklenti dosya izleme, sağlık ölçümü ve işlem yalıtımı; gerçek OpenSSH e2e (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Eklenti dosya izleme, sağlık ölçümü ve işl…]] · [[karar-2026-12#02.12.2026 — İzleme GitHub alert'lerini de okur|02.12.2026 — İzleme GitHub alert'lerini de okur]] · [[karar-2026-11#27.11.2026 (izleme kapsamı ayrıntılı değil, kimliksiz)|27.11.2026 (izleme kapsamı: ayrıntılı değil, kimliksiz)]]
+- **İlgili kararlar (tahmini):** [[DECISIONS#30.12.2026 — ci İş akışı iyileştirme B2/B3 yapılmadı, D1 yalnız izleme|30.12.2026 — [ci  İş akışı iyileştirme: B2/B3 yapılmadı…]] · [[DECISIONS#30.12.2026 — güvenlik harden-runner (izleme kipi) ve Trivy imaj taraması eklendi|30.12.2026 — [güvenlik  harden-runner (izleme kipi) ve …]] · [[karar-2026-12#23.12.2026 — test Eklenti dosya izleme, sağlık ölçümü ve işlem yalıtımı; gerçek OpenSSH e2e (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — [test  Eklenti dosya izleme, sağlık ölçümü…]] · [[karar-2026-12#02.12.2026 — git İzleme GitHub alert'lerini de okur|02.12.2026 — [git  İzleme GitHub alert'lerini de okur]] · [[karar-2026-11#27.11.2026 (izleme kapsamı ayrıntılı değil, kimliksiz)|27.11.2026 (izleme kapsamı: ayrıntılı değil, kimliksiz)]]
 - **Son sürümler (tahmini):** [[v1.44.14]] · [[v1.34.0]] · [[v1.18.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

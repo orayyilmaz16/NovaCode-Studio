@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ai-assistant
 purpose: AI sağlayıcıları ve modeller, Ollama kurulumu, / ve @ seçici, commit mesajı üretimi ve denetim düzeltmeleri ayrıntıları
+status: güncel
 ---
 # AI asistanı: sağlayıcılar, kurulum ve seçici
 

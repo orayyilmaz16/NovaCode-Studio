@@ -7,6 +7,7 @@ watches: [electron/workspace/template-pack.cjs, electron/workspace/templates.cjs
 enforcedBy: [scripts/tests/template-pack.test.cjs, scripts/tests/templates.test.cjs, scripts/tests/template-fresh.test.cjs]
 triggers: ["şablon", "template", "yeni proje", "new project", "başlangıç"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Başlangıç şablonları
 
@@ -39,7 +40,7 @@ Veri yalnız yerel dosya sistemine yazılır; hiçbir şey gönderilmez ve anali
 - **Denetleyen testler:** `template-pack.test.cjs`, `templates.test.cjs`, `template-fresh.test.cjs`
 - **İzlediği kod:** `electron/workspace/template-pack.cjs`, `electron/workspace/templates.cjs`, `src/components/NewProjectDialog.tsx`, `src/i18n/uiTextTemplates.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[i18n]] (kod ×1)
-- **İlgili kararlar (tahmini):** [[karar-2026-12#24.12.2026 — Eklenti API ikinci tur bellek eşiği ayarı, "yavaş" yok-say, şablon (nova-ext init), workspace.search (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Eklenti API ikinci tur: bellek eşiği ayarı…]] · [[karar-2026-12#23.12.2026 — Yapay zekâ/ayarlar/önizleme ikinci tur sohbette arama, parametreli şablon, iletiden şablon, şablonu klasöre yaz, tema dışa/içe aktarma, ayar farkı, Markdown tablo/görev/kopyala, önizleme→editör kaydırma (veri cihazdan çıkmaz)|23.12.2026 — Yapay zekâ/ayarlar/önizleme ikinci tur: so…]] · [[karar-2026-12#23.12.2026 — Yapay zekâ/ayarlar/önizleme kayıtlı istem şablonları, Ayarlar "Değiştirilenler", Markdown içindekiler + eşzamanlı kaydırma (veri cihazdan çıkmaz)|23.12.2026 — Yapay zekâ/ayarlar/önizleme: kayıtlı istem…]] · [[karar-2026-12#23.12.2026 — Git/terminal dal karşılaştırma, commit türü/şablonu, terminalde arama (veri cihazdan çıkmaz)|23.12.2026 — Git/terminal: dal karşılaştırma, commit tü…]] · [[karar-2026-12#18.12.2026 — Kabul listesi son kullanma, şablon güncelliği, bilinçli yapılmayanlar|18.12.2026 — Kabul listesi son kullanma, şablon güncell…]]
+- **İlgili kararlar (tahmini):** [[karar-2026-12#23.12.2026 — ai Yapay zekâ/ayarlar/önizleme ikinci tur sohbette arama, parametreli şablon, iletiden şablon, şablonu klasöre yaz, tema dışa/içe aktarma, ayar farkı, Markdown tablo/görev/kopyala, önizleme→editör kaydırma (veri cihazdan çıkmaz)|23.12.2026 — [ai  Yapay zekâ/ayarlar/önizleme ikinci tu…]] · [[karar-2026-12#23.12.2026 — ai Yapay zekâ/ayarlar/önizleme kayıtlı istem şablonları, Ayarlar "Değiştirilenler", Markdown içindekiler + eşzamanlı kaydırma (veri cihazdan çıkmaz)|23.12.2026 — [ai  Yapay zekâ/ayarlar/önizleme: kayıtlı …]] · [[karar-2026-12#23.12.2026 — git Git/terminal dal karşılaştırma, commit türü/şablonu, terminalde arama (veri cihazdan çıkmaz)|23.12.2026 — [git  Git/terminal: dal karşılaştırma, com…]] · [[karar-2026-12#18.12.2026 — kvkk Kabul listesi son kullanma, şablon güncelliği, bilinçli yapılmayanlar|18.12.2026 — [kvkk  Kabul listesi son kullanma, şablon …]] · [[karar-2026-12#18.12.2026 — ci React ve Flask şablonları; Monaco ayıklanmaz|18.12.2026 — [ci  React ve Flask şablonları; Monaco ayı…]]
 - **Son sürümler (tahmini):** [[v1.40.0]] · [[v1.34.0]] · [[v1.30.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
