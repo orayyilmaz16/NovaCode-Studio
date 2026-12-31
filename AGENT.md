@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 31.12.2026: Dalga 2 kurucu kararları işlendi: B1 imzasız, B3 macOS deneysel, B4 kişisel hesap, B7/A7 GitHub kanalları + noreply, B8 yok, I10 yok, J4 yalnız GitHub, O5 ROADMAP.md yayında. Açık: B2 GitHub App, B5 hukuk onayı, B6 analitik sunucusu, B9 marka taraması, C10 OAuth kapsamı (kurucu işi). <!-- alan: versioning -->
 - 31.12.2026: G4 dilim 4: 8 JSON yazma çağrısı writeJson/removeKey'e taşındı; yardımcı genel localStorage'a da düşer. Açık: G4 okuma tarafı ve ~35 çağrı, AYARLAR bağlama; G1 sekme durumu; G2; G3 kalan. <!-- alan: security-kvkk -->
 - 31.12.2026: G4 dilim 3: 11 bayrak çağrısı localStore'a taşındı; eski G1/G3/G4 devir notlarındaki yinelenen açık işler tek nota indirildi. Açık: yok (sonraki devir notunda: proje-g4d). <!-- alan: security-kvkk -->
 - 31.12.2026: G4 dilim 2: localStore.ts yardımcısı + test, iki ajan panelinde kullanıldı. Açık: yok (sonraki devir notunda: proje-g4c). <!-- alan: security-kvkk -->
@@ -164,5 +165,4 @@ Kurallar:
 - 31.12.2026: G5: uiTextTheme ve uiTextAi ikiye bölündü (uiTextThemeOpts, uiTextAiRest); anahtar ve çeviri aynı, i18n/i18n-split testleri geçti. uiText.ts çekirdek olduğu için bölünmedi. Açık: yok. <!-- alan: i18n -->
 - 31.12.2026: G4 dilim 1: yerel depo anahtar kaydı (83 anahtar) + test. Açık: yok (sonraki devir notunda sürüyor: proje-g1, proje-g3b, proje-g4b). <!-- alan: security-kvkk -->
 - 31.12.2026: G1 dilim 4: useAgentWindowBridge (App.tsx 1122 satır, render/smoke geçti). Menü/komut kayıtları zaten appMenus.ts'te. Açık: G1 kalan sekme durumu (openFiles/handleCloseTab) ve olay işleyicileri. <!-- alan: ui-design -->
-- 31.12.2026: G1 dilim 3: shellLayout + useRecentFolders (App.tsx 1149 satır, render ve smoke geçti). Açık: yok (sonraki devir notunda sürüyor: proje-g1, proje-g3b, proje-g4b). <!-- alan: ui-design -->
 <!-- durum:end -->
