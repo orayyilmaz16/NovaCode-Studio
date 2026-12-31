@@ -100,8 +100,8 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 |---|---|---|---|
 | Ana süreç ve preload | 109 | 21013 | `git.cjs` 1023, `ai.cjs` 974, `fs-ipc.cjs` 747 |
 | Arayüz kabuğu | 3 | 2318 | `types.ts` 1146, `App.tsx` 1122, `main.tsx` 50 |
-| Bileşenler | 192 | 30222 | `SettingsPage.tsx` 1196, `FileTree.tsx` 1153, `GitPanel.tsx` 1118 |
-| Servisler | 276 | 21479 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 370 |
+| Bileşenler | 192 | 30227 | `SettingsPage.tsx` 1196, `FileTree.tsx` 1153, `GitPanel.tsx` 1118 |
+| Servisler | 276 | 21481 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 370 |
 | i18n | 53 | 12932 | `uiText.ts` 1075, `uiTextAgentWin.ts` 902, `uiTextAiPreview.ts` 830 |
 | Betikler | 98 | 15192 | `e2e-live.cjs` 2615, `vault.mjs` 1628, `health-monitor.mjs` 679 |
 | Testler | 393 | 32064 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |

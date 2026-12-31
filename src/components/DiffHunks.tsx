@@ -10,6 +10,7 @@ import { useConfirm } from './ConfirmDialog';
 import { applyHunksRequest, applyLinesRequest } from '../services/diffHunksActions';
 import { addRange, buildPickMap, pruneKeys, toSelection, toggleKey, type PickTarget } from '../services/diffLinePick';
 import { attachDiffGutter, type GutterController } from '../services/diffGutter';
+import { readFlag, writeFlag } from '../services/localStore';
 
 /**
  * Fark sekmesinin altındaki "Değişiklik blokları" çubuğu: dosyanın tamamını değil, yalnız seçilen bloğu sahneler
@@ -34,7 +35,7 @@ interface Props {
 }
 
 const STORE_KEY = 'nova.git.hunksOpen';
-const readOpen = () => { try { return localStorage.getItem(STORE_KEY) !== '0'; } catch { return true; } };
+const readOpen = () => readFlag(STORE_KEY, true);
 const PAGE = 100;
 
 function rangeLabel(h: GitHunk): string {
@@ -286,7 +287,7 @@ export const DiffHunks: React.FC<Props> = ({ repo, path, staged, original, modif
   const toggle = () => {
     const v = !open;
     setOpen(v);
-    try { localStorage.setItem(STORE_KEY, v ? '1' : '0'); } catch { /* depolama kapalı */ }
+    writeFlag(STORE_KEY, v);
   };
 
   const apply = async (indices: number[], who: number | 'all') => {

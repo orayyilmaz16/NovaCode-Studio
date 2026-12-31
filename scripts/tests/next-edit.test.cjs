@@ -60,7 +60,7 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
     ok(ii > 0 && ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((x) => new RegExp(`\\b${x}:`).test(txt.slice(ii, txt.indexOf('\n  },', ii)))), 'neModel 8 dilde');
   } finally { await vite.close(); }
   const mon = rd('src/services/nextEditMonaco.ts');
-  ok(/getItem\(NEXT_EDIT_KEY\) === '1'/.test(mon) && /if \(!enabled\(\)/.test(mon), 'varsayılan kapalı; her hesapta ayar denetlenir');
+  ok(/readFlag\(NEXT_EDIT_KEY\)/.test(mon) && /if \(!enabled\(\)/.test(mon), 'varsayılan kapalı; her hesapta ayar denetlenir');
   ok(/e\.isUndoing \|\| e\.isRedoing/.test(mon) && /if \(cur !== c\.oldFrag\) return clear\(\)/.test(mon), 'geri alma/yineleme tetiklemez; belge değiştiyse uygulanmaz');
   ok(/!suggestWidgetVisible && !inlineSuggestionVisible && !inSnippetMode/.test(mon), 'Tab yalnız öneri/snippet yokken devralınır');
   ok(!/fetch|electronAPI|ipc/i.test(mon + rd('src/services/nextEdit.ts')), 'ağ/IPC/model çağrısı yok (veri cihazdan çıkmaz)');

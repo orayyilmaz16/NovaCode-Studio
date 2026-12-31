@@ -155,14 +155,14 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
-- 31.12.2026: G4 dilim 2: localStore.ts yardımcısı + test, iki ajan panelinde kullanıldı. Açık: G4 kalan ~58 localStorage çağrısı dokunuldukça taşınır, AYARLAR kataloğuna bağlama; G1; G2; G3 kalan. <!-- alan: security-kvkk -->
-- 31.12.2026: G3 dilim 2: kapanış akışı electron/app/close-flow.cjs'e taşındı (main 528 satır), 18 denetimli birim test, açılış denendi. Açık: G3 kalan kayıtlar; G1 sekme durumu; G2; G4 yardımcı. <!-- alan: monitoring -->
-- 31.12.2026: G3 dilim 1: crashlog ve win IPC kanalları electron/app/shell-ipc.cjs'e taşındı (main 569 satır), açılış denendi. Açık: G3 kalan kayıtlar modül modül; G1 sekme durumu; G2; G4 yardımcı. <!-- alan: monitoring -->
+- 31.12.2026: G4 dilim 3: 11 bayrak çağrısı localStore'a taşındı; eski G1/G3/G4 devir notlarındaki yinelenen açık işler tek nota indirildi. Açık: G4 JSON/liste çağrıları (~45) ve AYARLAR bağlama; G1 sekme durumu; G2; G3 kalan. <!-- alan: security-kvkk -->
+- 31.12.2026: G4 dilim 2: localStore.ts yardımcısı + test, iki ajan panelinde kullanıldı. Açık: yok (sonraki devir notunda: proje-g4c). <!-- alan: security-kvkk -->
+- 31.12.2026: G3 dilim 2: kapanış akışı electron/app/close-flow.cjs'e taşındı (main 528 satır), 18 denetimli birim test, açılış denendi. Açık: G3 kalan kayıtlar (modül modül, mainWindow/workspaceRoot kapanışlarına bağlı). <!-- alan: monitoring -->
+- 31.12.2026: G3 dilim 1: crashlog ve win IPC kanalları electron/app/shell-ipc.cjs'e taşındı (main 569 satır), açılış denendi. Açık: yok (sonraki devir notunda sürüyor: proje-g1, proje-g3b, proje-g4b). <!-- alan: monitoring -->
 - 31.12.2026: F3: 221 senkron fs çağrısı tarandı, sınırsız döngüdeki tek yol semindex.build async yapıldı; kalanlar tek dosya/boyut sınırlı. Açık: yok. <!-- alan: ai-assistant -->
 - 31.12.2026: G5: uiTextTheme ve uiTextAi ikiye bölündü (uiTextThemeOpts, uiTextAiRest); anahtar ve çeviri aynı, i18n/i18n-split testleri geçti. uiText.ts çekirdek olduğu için bölünmedi. Açık: yok. <!-- alan: i18n -->
-- 31.12.2026: G4 dilim 1: yerel depo anahtar kaydı (83 anahtar) + test. Açık: G4 okuma/yazma yardımcısı ve AYARLAR kataloğuna bağlama; G1 kalan sekme durumu; G2, G3, G5, F3. <!-- alan: security-kvkk -->
-- 31.12.2026: G1 dilim 4: useAgentWindowBridge (App.tsx 1122 satır, render/smoke geçti). Menü/komut kayıtları zaten appMenus.ts'te. Açık: G1 kalan sekme durumu ve olay işleyicileri; G2–G5, F3. <!-- alan: ui-design -->
-- 31.12.2026: G1 dilim 3: shellLayout + useRecentFolders (App.tsx 1149 satır, render ve smoke geçti). Açık: G1 menü/komut kayıtları ve kalan sekme durumu; G2–G5, F3. <!-- alan: ui-design -->
-- 31.12.2026: G1 dilim 2: useLastCommit (App.tsx 1164 satır, render bütçesi ve smoke geçti). Açık: G1 yerleşim ve menü/komut kayıtları, kalan sekme durumu; G2–G5, F3. <!-- alan: ui-design -->
-- 31.12.2026: Dalga 6 öncesi tarama: bayat durum notu düzeltildi; C15 incelendi (nodeCliInspect kapatılamaz, file: ayrıcalığı paketli denemeye bağlandı). Açık: C15 fuse paketli denemesi, I11 ajan penceresi gezintisi. <!-- alan: security-kvkk -->
+- 31.12.2026: G4 dilim 1: yerel depo anahtar kaydı (83 anahtar) + test. Açık: yok (sonraki devir notunda sürüyor: proje-g1, proje-g3b, proje-g4b). <!-- alan: security-kvkk -->
+- 31.12.2026: G1 dilim 4: useAgentWindowBridge (App.tsx 1122 satır, render/smoke geçti). Menü/komut kayıtları zaten appMenus.ts'te. Açık: G1 kalan sekme durumu (openFiles/handleCloseTab) ve olay işleyicileri. <!-- alan: ui-design -->
+- 31.12.2026: G1 dilim 3: shellLayout + useRecentFolders (App.tsx 1149 satır, render ve smoke geçti). Açık: yok (sonraki devir notunda sürüyor: proje-g1, proje-g3b, proje-g4b). <!-- alan: ui-design -->
+- 31.12.2026: G1 dilim 2: useLastCommit (App.tsx 1164 satır, render bütçesi ve smoke geçti). Açık: yok (sonraki devir notunda sürüyor: proje-g1, proje-g3b, proje-g4b). <!-- alan: ui-design -->
 <!-- durum:end -->

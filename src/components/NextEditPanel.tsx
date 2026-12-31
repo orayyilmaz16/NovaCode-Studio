@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAiPreview';
 import { NEXT_EDIT_KEY, NEXT_EDIT_MODEL_KEY } from '../services/nextEditMonaco';
+import { readFlag, writeFlag } from '../services/localStore';
 
 // Sonraki düzenleme tahmini (G32) anahtarı: Ayarlar > Yapay zekâ. Varsayılan kapalı; model yok, veri cihazdan çıkmaz.
 export const NextEditPanel: React.FC = () => {
-  const [on, setOn] = useState(() => { try { return localStorage.getItem(NEXT_EDIT_KEY) === '1'; } catch { return false; } });
-  const toggle = (v: boolean) => { setOn(v); try { localStorage.setItem(NEXT_EDIT_KEY, v ? '1' : '0'); } catch { /* yazılamadı */ } };
-  const [mdl, setMdl] = useState(() => { try { return localStorage.getItem(NEXT_EDIT_MODEL_KEY) === '1'; } catch { return false; } });
-  const toggleModel = (v: boolean) => { setMdl(v); try { localStorage.setItem(NEXT_EDIT_MODEL_KEY, v ? '1' : '0'); } catch { /* yazılamadı */ } };
+  const [on, setOn] = useState(() => readFlag(NEXT_EDIT_KEY));
+  const toggle = (v: boolean) => { setOn(v); writeFlag(NEXT_EDIT_KEY, v); };
+  const [mdl, setMdl] = useState(() => readFlag(NEXT_EDIT_MODEL_KEY));
+  const toggleModel = (v: boolean) => { setMdl(v); writeFlag(NEXT_EDIT_MODEL_KEY, v); };
   return (
     <section className="mt-6 rounded-lg border border-nv-border bg-nv-side/40 px-4 py-3" aria-labelledby="ne-title" data-next-edit>
       <h3 id="ne-title" className="text-[13px] text-zinc-100">{t('neTitle')}</h3>

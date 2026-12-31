@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20261231-193314-yerel-depo-bayraklar-e32a|improve · Yerel depo]] → [[explorer]] · [[terminal]]
 - [[20261231-182318-yerel-depo-yardimcisi-18bd|improve · Yerel depo]] → [[docs/brain/actions/ai-assistant|ai-assistant]] · [[terminal]]
 
 Bağlam: [[MAP]]

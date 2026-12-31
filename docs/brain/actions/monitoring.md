@@ -75,7 +75,8 @@ Yetki: `GITHUB_TOKEN` yalnız code scanning'i okur (`security-events: read`). De
 - **Denetleyen testler:** `crashlog.test.cjs`, `close-flow.test.cjs`
 - **İzlediği kod:** `electron/app/shell-ipc.cjs`, `electron/app/close-flow.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[qa-automation]] (test ×1)
-- **Açık işler:** [[20261231-181241-proje-g3b-857d|31.12.2026 · proje-g3b]]: G3 kalan kayıtlar; G1 sekme durumu; G4 yardımcı. · [[20261231-175756-proje-g3-831c|31.12.2026 · proje-g3]]: G3 kalan kayıtlar modül modül
+- **Açık işler:** [[20261231-181241-proje-g3b-857d|31.12.2026 · proje-g3b]]: G3 kalan kayıtlar (modül modül, mainWindow/workspaceRoot kapanışlarına bağlı).
+- **Son devir notları:** [[20261231-175756-proje-g3-831c|31.12.2026 · proje-g3]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#30.12.2026 — ci İş akışı iyileştirme B2/B3 yapılmadı, D1 yalnız izleme|30.12.2026 — [ci  İş akışı iyileştirme: B2/B3 yapılmadı…]] · [[DECISIONS#30.12.2026 — güvenlik harden-runner (izleme kipi) ve Trivy imaj taraması eklendi|30.12.2026 — [güvenlik  harden-runner (izleme kipi) ve …]] · [[karar-2026-12#23.12.2026 — test Eklenti dosya izleme, sağlık ölçümü ve işlem yalıtımı; gerçek OpenSSH e2e (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — [test  Eklenti dosya izleme, sağlık ölçümü…]] · [[karar-2026-12#02.12.2026 — git İzleme GitHub alert'lerini de okur|02.12.2026 — [git  İzleme GitHub alert'lerini de okur]] · [[karar-2026-11#27.11.2026 (izleme kapsamı ayrıntılı değil, kimliksiz)|27.11.2026 (izleme kapsamı: ayrıntılı değil, kimliksiz)]]
 - **Son sürümler (tahmini):** [[v1.44.14]] · [[v1.34.0]] · [[v1.18.0]]
 - **Harita:** [[MAP]]

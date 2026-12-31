@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextAiPreview';
 import { useConfirm } from './ConfirmDialog';
+import { readFlag, writeFlag } from '../services/localStore';
 
 // Yerel anlamsal kod dizini (G18): Ayarlar > Yapay zekâ. Kurma açık onay ister (içerik yalnız yerel Ollama'ya gider); dizin yalnızca vektör olarak .nova-cache içinde.
 type St = { ready: boolean; files: number; chunks: number; model: string; truncated: boolean; building: boolean; done: number; total: number; error: string };
@@ -13,8 +14,8 @@ export const SemIndexPanel: React.FC = () => {
   const api = window.electronAPI?.ai;
   const { confirm, dialog } = useConfirm();
   const [st, setSt] = useState<St | null>(null);
-  const [auto, setAuto] = useState(() => { try { return localStorage.getItem(SEM_AUTO_KEY) === '1'; } catch { return false; } });
-  const toggleAuto = (v: boolean) => { setAuto(v); try { localStorage.setItem(SEM_AUTO_KEY, v ? '1' : '0'); } catch { /* yazılamadı */ } };
+  const [auto, setAuto] = useState(() => readFlag(SEM_AUTO_KEY));
+  const toggleAuto = (v: boolean) => { setAuto(v); writeFlag(SEM_AUTO_KEY, v); };
   const load = useCallback(async () => { try { setSt((await api?.semStatus?.()) as St ?? null); } catch { setSt(null); } }, [api]);
   useEffect(() => { void load(); }, [load]);
   useEffect(() => { if (!st?.building) return; const id = window.setInterval(() => void load(), 1000); return () => window.clearInterval(id); }, [st?.building, load]);

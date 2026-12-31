@@ -2,6 +2,7 @@
 // Başlık tespiti Markdown.tsx çiziciyle aynı kuralı izler (kod çiti dışında `#{1,6} `); her başlığa çizilme sırasıyla `index` verilir
 // (çizici `data-md-h="<index>"` yazar). Her blok `data-md-line` (1 tabanlı kaynak satırı) taşır. Veri yalnız kullanıcının dosyasıdır; ağa gitmez.
 // Test: scripts/tests/md-outline.test.cjs.
+import { writeFlag } from './localStore';
 
 export interface MdHeading { index: number; level: number; text: string; line: number }
 
@@ -105,5 +106,5 @@ export function readMdSync(): boolean {
   try { return typeof localStorage === 'undefined' || localStorage.getItem(SYNC_KEY) !== '0'; } catch { return true; }
 }
 export function writeMdSync(on: boolean): void {
-  try { localStorage.setItem(SYNC_KEY, on ? '1' : '0'); } catch { /* depolama kapalı */ }
+  writeFlag(SYNC_KEY, on);
 }

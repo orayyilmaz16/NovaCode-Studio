@@ -1,8 +1,9 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
+import { writeFlag } from '../services/localStore';
 
 const read = (key: string, fallback: boolean) => { try { const v = localStorage.getItem(key); return v === null ? fallback : v === '1'; } catch { return fallback; } };
-const write = (key: string, v: boolean) => { try { localStorage.setItem(key, v ? '1' : '0'); } catch { /* depolama kapalı */ } };
+const write = (key: string, v: boolean) => { writeFlag(key, v); };
 
 interface Props {
   title: string;
