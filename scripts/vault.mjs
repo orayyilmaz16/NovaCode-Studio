@@ -100,13 +100,13 @@ export const GRAPH_MANAGED = {
     { query: "[status:bayat]", color: C("64748b") }, // bayat işaretli notlar (F6): soluk kurşun, her türün önünde
     { query: "[type:harita]", color: C("0ea5e9") }, // harita (merkez); beyaz açık temada görünmezdi (kontrast 1.0), gök mavisi iki temada da seçilir
     { query: "[type:aksiyon]", color: C("6362ff") }, // aksiyonlar
-    { query: "[type:ayrinti]", color: C("93c5fd") }, // aksiyon ayrıntı notları
-    { query: "[type:rehber]", color: C("34d399") }, // rehber notlar (mimari, sözlük)
-    { query: "[type:karar] OR file:DECISIONS", color: C("facc15") }, // karar günlüğü ve arşivi
+    { query: "[type:ayrinti]", color: C("3b82f6") }, // aksiyon ayrıntı notları (orta ton: açık ve koyu temada kontrast >= 3)
+    { query: "[type:rehber]", color: C("059669") }, // rehber notlar (mimari, sözlük)
+    { query: "[type:karar] OR file:DECISIONS", color: C("d97706") }, // karar günlüğü ve arşivi
     { query: "path:docs/brain/qa", color: C("ec4899") }, // kalite
     { query: "path:docs/brain/notlar", color: C("c084fc") }, // elle yazılan notlar (gelen kutusu, taslaklar)
     { query: "path:server OR path:.claude OR path:.github", color: C("94a3b8") }, // altyapı: sunucu, beceri, şablonlar
-    { query: "path:docs/brain/sablonlar", color: C("a3e635") }, // şablonlar (kopyalanıp doldurulur)
+    { query: "path:docs/brain/sablonlar", color: C("65a30d") }, // şablonlar (kopyalanıp doldurulur)
     { query: "path:docs/brain", color: C("ffb347") }, // beyin (karar, proje, durum, sürümler)
     { query: "path:docs/wiki", color: C("14b8a6") }, // kullanıcı belgeleri
     { query: "path:release-notes", color: C("707070") }, // sürüm notları

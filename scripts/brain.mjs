@@ -218,7 +218,9 @@ function mdMap() {
     const lower = name.toLowerCase();
     const clash = (allMdNames.get(lower) ?? 0) > 1;
     // Kökteki dosyanın yol niteliği ad ile aynı kalır (belirsizliği gidermez): düz markdown bağlantısı
-    const cell = !clash ? `[[${name}]]` : p.includes("/") ? `[[${p.replace(/\.md$/, "").replace(/^docs\//, "")}|${name}]]` : `[${name}](${p})`;
+    // G3 (kurucu kararı 31.12.2026): STATE md haritası düz metin; 230 kenarlı hub grafiği saç yumağına çeviriyordu. Gezinme MAP/BRAIN üzerinden
+    const cell = `\`${name}\``;
+    void clash;
     rows.push(`| ${cell} | \`${p}\` | ${fm?.purpose ?? heading} |`);
   }
   return `| Ad | Yol | Amaç |\n|---|---|---|\n${rows.join("\n")}\n`;
