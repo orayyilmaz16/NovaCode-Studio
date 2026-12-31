@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.26 - 31.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Kabuk düzeni:** ana pencerenin ayar okumaları ayrı bir kancaya taşındı (davranış aynı, `App.tsx` küçüldü).
+
+### English
+#### Improvements
+- **Shell structure:** the main window's setting reads moved into a separate hook (same behavior, smaller `App.tsx`).
+
 ## 1.44.25 - 31.12.2026
 <!-- level: patch -->
 ### Türkçe
