@@ -22,7 +22,7 @@ type: harita
 - **Wiki çerçevesi:** [[_Sidebar]] · [[_Footer]]
 
 ## Sürüm ve devir
-- **Sürümler:** [[VERSIONS]] · [[v1.44.34]] · [[v1.44.33]] · [[v1.44.32]] (tümü VERSIONS içinde, 154 sürüm)
+- **Sürümler:** [[VERSIONS]] · [[v1.44.35]] · [[v1.44.34]] · [[v1.44.33]] (tümü VERSIONS içinde, 155 sürüm)
 - **Yayımlanmamış sürüm notları:** [[changelog.d/README|changelog.d]] · [[CHANGELOG]]
 - **Devir notları:** [[durum.d/README|durum.d]] · [[AGENT]]
 
