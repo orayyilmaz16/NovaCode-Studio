@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **393** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **25**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **394** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **25**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -433,7 +433,7 @@
 		{
 			"id": "t-source-control",
 			"type": "text",
-			"text": "## source-control (5 test)\n\n[[source-control]]\n\n`source-control` · `git` · `git-branchops` · `git-hunks` · `git-ui-actions`",
+			"text": "## source-control (6 test)\n\n[[source-control]]\n\n`push-guard` · `source-control` · `git` · `git-branchops` · `git-hunks` · `git-ui-actions`",
 			"x": 1560,
 			"y": 872,
 			"width": 440,

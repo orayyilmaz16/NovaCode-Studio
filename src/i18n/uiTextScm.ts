@@ -290,6 +290,9 @@ export const SCM_TEXT = {
   scmTagPushAsk: {
     tr: "Etiket oluşturuldu. Uzak depoya da gönderilsin mi?", en: "Tag created. Push it to the remote too?", de: "Tag erstellt. Auch zum Remote pushen?", ru: "Тег создан. Отправить его и на удалённый репозиторий?", ar: "تم إنشاء الوسم. هل ترسله إلى المستودع البعيد أيضاً؟", es: "Etiqueta creada. ¿Enviarla también al remoto?", fr: "Tag créé. L’envoyer aussi au dépôt distant ?", az: "Teq yaradıldı. Uzaq depoya da göndərilsin?",
   },
+  scmPushDefaultAsk: {
+    tr: "“{b}” ana dalına doğrudan gönderilecek ({n} commit). Devam edilsin mi?", en: "You are pushing directly to the main branch “{b}” ({n} commits). Continue?", de: "Du pushst direkt auf den Hauptbranch „{b}“ ({n} Commits). Fortfahren?", ru: "Вы отправляете изменения прямо в основную ветку «{b}» ({n} коммитов). Продолжить?", ar: "ستدفع مباشرةً إلى الفرع الرئيسي «{b}» ({n} من الالتزامات). هل تتابع؟", es: "Vas a hacer push directamente a la rama principal «{b}» ({n} commits). ¿Continuar?", fr: "Vous poussez directement sur la branche principale « {b} » ({n} commits). Continuer ?", az: "“{b}” əsas budağına birbaşa göndərəcəksən ({n} commit). Davam edilsin?",
+  },
   scmDeleteBranch: {
     tr: "Dal sil…", en: "Delete branch…", de: "Branch löschen…", ru: "Удалить ветку…", ar: "حذف فرع…", es: "Eliminar rama…", fr: "Supprimer une branche…", az: "Budağı sil…",
   },

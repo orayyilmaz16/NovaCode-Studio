@@ -113,3 +113,5 @@ Yerel değişiklik ve kurulu yerel model varken Git panelinde "Değişiklikleri 
 
 ## Ajanın değişikliklerini incele
 Ajan bir turda dosya değiştirdiyse Git panelindeki kod inceleme bölümünde "Ajanın değişikliklerini incele" çıkar. Yalnız ajanın dokunduğu dosyaları aynı salt okunur yerel model incelemesiyle gözden geçirir; bulguyu "Düzelt" ile ajana geri verebilirsin. Kendiliğinden başlamaz.
+
+- **Ana dala push onayı:** ana dala (main/master ya da deponun varsayılan dalı) doğrudan gönderirken kaç commit gideceğini gösteren bir onay çıkar; diğer dallarda sormaz.

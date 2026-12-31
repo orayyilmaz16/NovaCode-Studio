@@ -113,3 +113,5 @@ With 3 or more changed files and a local model, the Git panel offers "Suggest co
 
 ## Review the agent's changes
 After an agent run changed files, the code review panel in the Git panel shows "Review the agent's changes". It reviews only the files the agent touched, with the same read-only local model review; you can hand a finding back to the agent with "Fix". Nothing starts automatically.
+
+- **Push confirmation on the main branch:** pushing directly to the main branch (main/master or the repo's default) shows how many commits will go and asks first; other branches push without asking.
