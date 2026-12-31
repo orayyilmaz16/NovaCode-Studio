@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ai-assistant
 purpose: Sohbet özellikleri ayrıntıları: dışa/içe aktarma, düşünme izi, sesli okuma, yer imleri, dallar, özet, bağlam seçici, proje hafızası (ai-ajan-akis notundan taşındı)
+status: güncel
 ---
 # AI asistanı: sohbet özellikleri
 

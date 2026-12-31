@@ -2,6 +2,7 @@
 type: ayrinti
 parent: performance
 purpose: Performans turu (30.12.2026) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Performans turu (30.12.2026)
 

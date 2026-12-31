@@ -8,6 +8,7 @@ watches: [scripts/sync-main.mjs]
 enforcedBy: [scripts/tests/sync-main.test.cjs]
 triggers: ["çakışma", "conflict", "merge", "birleştir", "rebase", "PR çakışıyor", "CONFLICTING"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Birleştirme çakışmaları
 

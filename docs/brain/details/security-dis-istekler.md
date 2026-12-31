@@ -2,6 +2,7 @@
 type: ayrinti
 parent: security-kvkk
 purpose: Kodda geçen dış konakların (hostname) makine okunur izin listesi; yeni dış adres bu listeye yazılmadan CI geçmez
+status: güncel
 ---
 # Dış istek konak envanteri (makine okunur)
 

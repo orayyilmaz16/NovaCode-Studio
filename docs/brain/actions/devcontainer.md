@@ -7,6 +7,7 @@ watches: [electron/ai/agent-container.cjs, src/components/AgentContainerPanel.ts
 enforcedBy: [scripts/tests/agent-ctr-extras.test.cjs, scripts/tests/agent-container-kill.test.cjs, scripts/tests/agent-nonet.test.cjs, scripts/tests/agent-container.test.cjs, scripts/tests/devcontainer.test.cjs]
 triggers: ["devcontainer", "dev container", "kapsayıcı", "docker", "container"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Dev Container
 

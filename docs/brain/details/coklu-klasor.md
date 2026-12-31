@@ -2,6 +2,7 @@
 type: ayrinti
 parent: security-kvkk
 purpose: Çoklu klasör çalışma alanı (G69): ek kök kuralları, yol doğrulamasının kök kümesine genişlemesi, güven, .nova-workspace.json, sınırlar
+status: güncel
 ---
 # Çoklu klasör çalışma alanı (G69)
 

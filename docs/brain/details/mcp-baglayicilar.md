@@ -2,6 +2,7 @@
 type: ayrinti
 parent: mcp
 purpose: Bağlayıcılar (eklentiler) sayfası, katalog, plugin içe aktarma ayrıntıları
+status: güncel
 ---
 # MCP: bağlayıcılar sayfası ve plugin içe aktarma
 

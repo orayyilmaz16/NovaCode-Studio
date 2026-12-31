@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ai-assistant
 purpose: Yapay zekâ yan özellikleri: dikte, özel komutlar, sohbet bağlamı şeffaflığı ve gizli dosya koruması
+status: güncel
 ---
 # Yapay zekâ: dikte, özel komutlar, bağlam şeffaflığı
 

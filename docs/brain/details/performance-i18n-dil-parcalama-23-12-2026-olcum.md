@@ -2,6 +2,7 @@
 type: ayrinti
 parent: performance
 purpose: i18n dil parçalama (23.12.2026, ölçüm) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # i18n dil parçalama (23.12.2026, ölçüm)
 

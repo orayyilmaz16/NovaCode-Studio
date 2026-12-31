@@ -7,6 +7,7 @@ watches: [electron/security/roots.cjs, electron/workspace/roots-ipc.cjs, src/com
 enforcedBy: [scripts/tests/fuzz-security.test.cjs, scripts/tests/workspace-roots.test.cjs, scripts/tests/ext-sandbox.test.cjs, scripts/tests/ext-sandbox-host.test.cjs, scripts/tests/data-flow-summary.test.cjs, scripts/tests/external-url.test.cjs, scripts/tests/electron-hardening.test.cjs, scripts/tests/ipc-guard.test.cjs, scripts/tests/ipc-contract.test.cjs, scripts/tests/netguard.test.cjs, scripts/tests/paths.test.cjs, scripts/tests/secrets.test.cjs, scripts/tests/trust.test.cjs, scripts/tests/trust-dialog.test.cjs, scripts/tests/preload.test.cjs, scripts/tests/electron-misc.test.cjs, scripts/tests/egress.test.cjs, scripts/tests/doc-secrets.test.cjs, scripts/tests/ipc-input-report.test.cjs]
 triggers: ["ipc", "güvenlik", "kvkk", "token", "kişisel veri", "3. parti"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Güvenlik ve KVKK kapısı
 

@@ -7,6 +7,7 @@ watches: [src/services/lineDiff.ts, src/services/problems.ts, src/components/Dif
 enforcedBy: [scripts/tests/source-control.test.cjs, scripts/tests/git.test.cjs, scripts/tests/git-branchops.test.cjs, scripts/tests/git-hunks.test.cjs, scripts/tests/git-ui-actions.test.cjs]
 triggers: ["fark", "diff", "dal seçici", "branch", "merge", "birleştir", "stash", "etiket", "tag", "sorunlar", "hata sayacı", "problems"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Kaynak denetimi ve Sorunlar
 

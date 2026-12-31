@@ -2,6 +2,7 @@
 type: ayrinti
 parent: versioning
 purpose: Otomatik yayın: onay sorulmaz (28.12.2026) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Otomatik yayın: onay sorulmaz (28.12.2026)
 

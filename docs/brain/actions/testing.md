@@ -8,6 +8,7 @@ watches: [src/services/coverageGaps.ts, src/components/CoverageGaps.tsx, src/ser
 enforcedBy: [scripts/tests/coverage-gaps.test.cjs, scripts/tests/test-fix.test.cjs, scripts/tests/run-tests.test.cjs, scripts/tests/testrun.test.cjs, scripts/tests/testparse.test.cjs, scripts/tests/boot-check.test.cjs]
 triggers: ["test", "doğrula", "build", "tsc"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Doğrulama
 

@@ -7,6 +7,7 @@ watches: [electron/ai/cmd-effects.cjs, electron/ai/agent-worktree.cjs, src/compo
 enforcedBy: [scripts/tests/cmd-effects.test.cjs, scripts/tests/checkpoints-persist.test.cjs, scripts/tests/agent-worktree-sweep.test.cjs, scripts/tests/agent-delegate.test.cjs, scripts/tests/agent-worktree.test.cjs, scripts/tests/run-writer-lock.test.cjs, scripts/tests/checkpoints.test.cjs, scripts/tests/evals.test.cjs, scripts/tests/agent-kanban.test.cjs, scripts/tests/agent-steps.test.cjs, scripts/tests/agent-timeline.test.cjs, scripts/tests/history-filter.test.cjs, scripts/tests/agent-board.test.cjs, scripts/tests/run-history.test.cjs]
 triggers: ["pano", "board", "çoklu ajan", "multi agent", "çakışma", "eşzamanlı"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Çoklu ajan panosu
 

@@ -7,6 +7,7 @@ watches: [src/services/settings.ts, src/components/SettingsPage.tsx, src/compone
 enforcedBy: [scripts/tests/theme-edit.test.cjs, scripts/tests/settings-migrate.test.cjs, scripts/tests/settings-search.test.cjs, scripts/tests/settings-selectors.test.cjs, scripts/tests/formatter.test.cjs, scripts/tests/keybindings.test.cjs, scripts/tests/services.test.cjs, scripts/tests/settings-modified.test.cjs, scripts/tests/theme-io.test.cjs, scripts/tests/settings-diff.test.cjs, scripts/tests/workspace-settings.test.cjs, scripts/tests/theme-slots.test.cjs]
 triggers: ["ayar", "tema", "light", "dark", "yazı tipi", "font", "ayarlar sayfası"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Ayarlar
 

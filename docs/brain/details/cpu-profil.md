@@ -2,6 +2,7 @@
 type: ayrinti
 parent: data-viewers
 purpose: CPU profil yorumlayıcı: .cpuprofile dosyasından en pahalı işlevler ve kural tabanlı öneriler (7. iş yükü G53)
+status: güncel
 ---
 # CPU profil yorumlayıcı
 

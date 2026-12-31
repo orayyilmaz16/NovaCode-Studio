@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ci-cd
 purpose: CI/CD, hızlı dağıtım, performans, ölçeklenebilirlik ve güvenlik için sıradaki iş listesi (öncelik, boyut, doğrulama ve risk ile; 29.12.2026)
+status: güncel
 ---
 # CI/CD yol haritası (29.12.2026)
 

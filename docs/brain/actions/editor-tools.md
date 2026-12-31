@@ -7,6 +7,7 @@ watches: [src/services/nextEdit.ts, src/services/nextEditMonaco.ts, src/componen
 enforcedBy: [scripts/tests/next-edit.test.cjs, scripts/tests/env-mask.test.cjs, scripts/tests/lsp-rename.test.cjs, scripts/tests/breadcrumb-menu.test.cjs, scripts/tests/scroll-sync.test.cjs, scripts/tests/bookmarks.test.cjs, scripts/tests/pinned-tabs.test.cjs, scripts/tests/editor-menus.test.cjs, scripts/tests/workflow-tools.test.cjs, scripts/tests/editor-explorer.test.cjs, scripts/tests/editor-nav4.test.cjs]
 triggers: ["yer imi", "bookmark", "satır sonu", "CRLF", "LF", "EOL"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Editör yardımcıları
 

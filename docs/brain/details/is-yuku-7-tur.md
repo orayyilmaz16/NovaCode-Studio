@@ -2,6 +2,7 @@
 type: ayrinti
 parent: brain-maintenance
 purpose: 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı özellik adayları + tüm IDE için ek özellikler; öncelik, efor, risk ve KVKK etkisiyle
+status: güncel
 ---
 # 7. toplu iş yükü: yapay zekâ, ajan ve tüm IDE (25.12.2026)
 

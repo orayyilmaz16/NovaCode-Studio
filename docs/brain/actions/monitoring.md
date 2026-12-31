@@ -6,6 +6,7 @@ writes: [DECISIONS, AGENT]
 enforcedBy: [scripts/tests/crashlog.test.cjs]
 triggers: ["izleme", "monitor", "sağlık", "health", "servis çalışıyor mu", "performans metrik", "zaafiyet takibi"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Sağlık ve güvenlik izleme
 

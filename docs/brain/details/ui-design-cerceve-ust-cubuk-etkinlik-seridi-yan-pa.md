@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ui-design
 purpose: Çerçeve (üst çubuk, etkinlik şeridi, yan panel, editör, sağ paneller, alt çubuk) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Çerçeve (üst çubuk, etkinlik şeridi, yan panel, editör, sağ paneller, alt çubuk)
 

@@ -2,6 +2,7 @@
 type: ayrinti
 parent: security-kvkk
 purpose: Yeni IPC kanallarının güvenlik gerekçeleri (22–23.12.2026): fs:copyItem, fs:statItem, git:blameLine/fileLog/stashFiles, fs:importFiles, fs:zipItems/unzip, sohbet bağlamı gizli dosya koruması
+status: güncel
 ---
 # Güvenlik: yeni IPC kanalları
 

@@ -2,6 +2,7 @@
 type: ayrinti
 parent: testing
 purpose: Test geçmiş bölümleri (eski tarihli kararlar ve ölçümler)
+status: güncel
 ---
 # testing: geçmiş ayrıntılar
 

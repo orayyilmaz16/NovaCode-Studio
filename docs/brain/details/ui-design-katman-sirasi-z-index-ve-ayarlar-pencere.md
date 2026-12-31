@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ui-design
 purpose: Katman sırası (z-index) ve Ayarlar penceresi (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Katman sırası (z-index) ve Ayarlar penceresi
 

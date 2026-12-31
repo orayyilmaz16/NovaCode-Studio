@@ -2,6 +2,7 @@
 type: ayrinti
 parent: extensions
 purpose: Eklenti şablon türleri (24.12.2026) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Eklenti şablon türleri (24.12.2026)
 

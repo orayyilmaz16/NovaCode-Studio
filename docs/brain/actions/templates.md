@@ -7,6 +7,7 @@ watches: [electron/workspace/template-pack.cjs, electron/workspace/templates.cjs
 enforcedBy: [scripts/tests/template-pack.test.cjs, scripts/tests/templates.test.cjs, scripts/tests/template-fresh.test.cjs]
 triggers: ["şablon", "template", "yeni proje", "new project", "başlangıç"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Başlangıç şablonları
 

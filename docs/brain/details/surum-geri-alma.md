@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ci-cd
 purpose: Kötü çıkan sürümde geri alma kılavuzu: neyi güvenle yapabilirsin, neyi onay istiyor, ileriye düzeltme (29.12.2026)
+status: güncel
 ---
 # Sürüm geri alma kılavuzu (29.12.2026)
 

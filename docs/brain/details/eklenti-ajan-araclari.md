@@ -2,6 +2,7 @@
 type: ayrinti
 parent: extensions
 purpose: Eklenti ajan aracı kaydı (G61): agent.tool izni, contributes.tools, işçi API'si, onay/çıktı/profil kuralları, KVKK
+status: güncel
 ---
 # Eklenti ajan araçları (G61)
 

@@ -7,6 +7,7 @@ writes: [CHANGELOG, DECISIONS, AGENT]
 enforcedBy: [scripts/tests/ai-live.test.cjs, scripts/tests/keybinding-presets.test.cjs, scripts/tests/help-a11y.test.cjs, scripts/tests/keybindings.test.cjs]
 triggers: ["kısayol", "hızlı başvuru", "başlarken", "ekran okuyucu", "aria-live", "yüksek kontrast", "forced-colors", "shortcut sheet", "getting started"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Kısayol hızlı başvurusu, Başlarken, ekran okuyucu ve yüksek kontrast
 

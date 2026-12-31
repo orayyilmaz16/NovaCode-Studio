@@ -2,6 +2,7 @@
 type: ayrinti
 parent: search-palette
 purpose: Yapısal arama/değiştirme (G64): örnekle desen (AST), üst-değişkenler, prettier ayrıştırıcıları, önizleme/uygulama güvenliği, sınırlar
+status: güncel
 ---
 # Yapısal arama/değiştirme (G64)
 

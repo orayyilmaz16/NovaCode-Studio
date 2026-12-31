@@ -7,6 +7,7 @@ watches: [scripts/release.mjs]
 enforcedBy: [scripts/tests/release.test.cjs, scripts/tests/release-beta.test.cjs]
 triggers: ["sürüm yükselt", "commitle", "push et", "release hazırla"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Sürüm ve yayın
 

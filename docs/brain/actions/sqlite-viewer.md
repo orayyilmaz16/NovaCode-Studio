@@ -7,6 +7,7 @@ watches: [electron/workspace/sqlite.cjs, src/components/DbView.tsx, src/services
 enforcedBy: [scripts/tests/sqlite-viewer.test.cjs, scripts/tests/db-history.test.cjs, scripts/tests/viewers.test.cjs, scripts/tests/viewers-extra.test.cjs]
 triggers: ["sqlite", "veritabanı", "database", ".db", "sql", "tablo"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: SQLite görüntüleyici
 

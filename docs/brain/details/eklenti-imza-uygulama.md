@@ -2,6 +2,7 @@
 type: ayrinti
 parent: extensions
 purpose: Eklenti imzası uygulaması (24.12.2026): doğrulama çekirdeği, yerel TOFU, yerel değişiklik tespiti, nova-ext aracı, KVKK ve test kapsamı
+status: güncel
 ---
 # Eklenti imzası uygulaması
 

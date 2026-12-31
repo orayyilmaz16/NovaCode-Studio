@@ -7,6 +7,7 @@ watches: [scripts/brain.mjs, scripts/vault.mjs, scripts/vault-lib.mjs]
 enforcedBy: [scripts/tests/topdocs.test.cjs, scripts/tests/electron-layout.test.cjs]
 triggers: ["beyin", "md güncelle", "bağlam", "dokümantasyon"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Beyin bakımı
 

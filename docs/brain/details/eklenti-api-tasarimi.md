@@ -2,6 +2,7 @@
 type: ayrinti
 parent: extensions
 purpose: Kod çalıştıran yerel eklenti API'sinin güvenli tasarımı ve uygulaması (23.12.2026): tehdit modeli, KVKK, izin modeli, yalıtım ortamı (nova-ext: + sandbox iframe + Worker), sınırlar, kapatma anahtarı (varsayılan kapalı); gerçek Electron doğrulaması e2e-live extsandbox
+status: güncel
 ---
 # Eklenti API tasarımı (kod çalıştıran eklentiler)
 

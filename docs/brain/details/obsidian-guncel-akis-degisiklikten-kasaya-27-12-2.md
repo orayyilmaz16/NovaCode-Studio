@@ -2,6 +2,7 @@
 type: ayrinti
 parent: obsidian
 purpose: Güncel akış: değişiklikten kasaya (27.12.2026, v1.43 hazırlığı) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Güncel akış: değişiklikten kasaya (27.12.2026, v1.43 hazırlığı)
 

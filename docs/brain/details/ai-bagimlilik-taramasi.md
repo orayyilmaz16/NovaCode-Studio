@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ai-assistant
 purpose: Bağımlılık güvenlik taraması yorumu (G52): onaylı npm audit, yerel model planı, ajana tıklayınca devir, KVKK etkisi
+status: güncel
 ---
 # Bağımlılık güvenlik taraması yorumu (G52)
 

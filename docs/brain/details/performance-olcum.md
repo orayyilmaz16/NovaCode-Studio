@@ -2,6 +2,7 @@
 type: ayrinti
 parent: performance
 purpose: Ölçüm (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Ölçüm
 

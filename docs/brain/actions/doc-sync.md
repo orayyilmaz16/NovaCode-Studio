@@ -8,6 +8,7 @@ watches: [scripts/doc-sync.mjs, scripts/draft-notes.mjs, scripts/error-loop.mjs,
 enforcedBy: [scripts/tests/docsync.test.cjs, scripts/tests/open-items.test.cjs, scripts/tests/error-loop.test.cjs, scripts/tests/setup-signing.test.cjs]
 triggers: ["belgele", "dökümante", "beyne kaydet", "md güncelle", "otomasyon", "kural"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Belge otomasyonu
 

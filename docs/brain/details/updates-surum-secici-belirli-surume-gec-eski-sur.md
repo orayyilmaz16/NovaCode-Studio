@@ -2,6 +2,7 @@
 type: ayrinti
 parent: updates
 purpose: Sürüm seçici: belirli sürüme geç, eski sürüme dön (28.12.2026) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Sürüm seçici: belirli sürüme geç, eski sürüme dön (28.12.2026)
 

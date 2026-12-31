@@ -7,6 +7,7 @@ watches: [scripts/kasa-stil.mjs, scripts/beyin.mjs, scripts/katalog.mjs, scripts
 enforcedBy: [scripts/tests/belge-tutarlilik.test.cjs, scripts/tests/brain-explorer-v2.test.cjs, scripts/tests/kasa-stil.test.cjs, scripts/tests/katalog.test.cjs, scripts/tests/kasa-sema.test.cjs, scripts/tests/base-views.test.cjs, scripts/tests/canvas-budget.test.cjs, scripts/tests/graph-views.test.cjs, scripts/tests/dir-hygiene.test.cjs, scripts/tests/kasa-yol-haritasi.test.cjs, scripts/tests/brain-notes.test.cjs, scripts/tests/brain-explorer.test.cjs, scripts/tests/doc-audit.test.cjs, scripts/tests/karar.test.cjs, scripts/tests/backlog-stats.test.cjs, scripts/tests/brain-budget.test.cjs, scripts/tests/obsidian.test.cjs, scripts/tests/vault.test.cjs, scripts/tests/draft-notes.test.cjs, scripts/tests/vault-hook.test.cjs, scripts/tests/check-links.test.cjs, scripts/tests/kasa-bekci.test.cjs, scripts/tests/watch-coverage.test.cjs, scripts/tests/canvas.test.cjs, scripts/tests/not-dogrula.test.cjs, scripts/tests/pre-push.test.cjs, scripts/tests/kasa-split.test.cjs]
 triggers: ["obsidian", "kasa", "vault", "grafik görünümü", "geri bağlantı", "wikilink"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Obsidian kasası
 

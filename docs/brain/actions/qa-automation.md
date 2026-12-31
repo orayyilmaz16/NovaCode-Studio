@@ -7,6 +7,7 @@ watches: [scripts/e2e-live.cjs, scripts/a11y-audit.cjs, scripts/lib/a11y-rules.c
 enforcedBy: [scripts/tests/e2e-live.test.cjs, scripts/tests/a11y-audit.test.cjs, scripts/tests/triage.test.cjs, scripts/tests/crashlog.test.cjs, scripts/tests/a11y-smoke.test.cjs]
 triggers: ["smoke", "duman testi", "arayüz çökmesi", "ui testi", "qa otomasyonu", "konsol hatası", "açılış süresi", "ErrorBoundary"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: QA otomasyonu (arayüz ve çökme)
 

@@ -2,6 +2,7 @@
 type: ayrinti
 parent: settings
 purpose: Prettier biçimlendirme, gelişmiş ayar araması, kategori içi bölmeler ve seçici erişim ayrıntıları
+status: güncel
 ---
 # Ayarlar: biçimlendirme, arama ve bölmeler
 

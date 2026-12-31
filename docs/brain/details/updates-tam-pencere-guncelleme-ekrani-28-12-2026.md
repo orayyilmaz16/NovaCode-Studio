@@ -2,6 +2,7 @@
 type: ayrinti
 parent: updates
 purpose: Tam pencere güncelleme ekranı (28.12.2026) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Tam pencere güncelleme ekranı (28.12.2026)
 

@@ -7,6 +7,7 @@ watches: [src/services/snippetFromSelection.ts, src/services/useSnippetDraft.ts,
 enforcedBy: [scripts/tests/history-source.test.cjs, scripts/tests/snippet-from-selection.test.cjs, scripts/tests/snippets-io.test.cjs, scripts/tests/textbuffer.test.cjs, scripts/tests/history.test.cjs, scripts/tests/snippets.test.cjs]
 triggers: ["text buffer", "piece table", "edit_lines", "satır düzenleme"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Metin tamponu
 

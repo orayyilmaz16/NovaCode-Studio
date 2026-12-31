@@ -7,6 +7,7 @@ watches: [electron/mcp/mcp-ide-server.cjs, src/components/IdeMcpPanel.tsx, elect
 enforcedBy: [scripts/tests/mcp-ide-server.test.cjs, scripts/tests/mcp-tool-policy.test.cjs, scripts/tests/mcp.test.cjs, scripts/tests/mcp-diagnose.test.cjs, scripts/tests/mcp-host.test.cjs, scripts/tests/mcp-linked.test.cjs, scripts/tests/mcp-market.test.cjs, scripts/tests/mcp-oauth.test.cjs, scripts/tests/mcp-session-allow.test.cjs, scripts/tests/mcp-sidebar.test.cjs, scripts/tests/mcp-template.test.cjs, scripts/tests/mcp-transport.test.cjs, scripts/tests/mcp-undo.test.cjs, scripts/tests/token-guides.test.cjs, scripts/tests/connectors.test.cjs]
 triggers: ["mcp", "model context protocol", "mcp sunucu", "araç sunucusu", "mcp.json"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: MCP istemcisi (04.12.2026)
 

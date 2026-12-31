@@ -7,6 +7,7 @@ watches: [electron/dev/py-inspect.cjs, electron/dev/, src/services/debugStore.ts
 enforcedBy: [scripts/tests/py-inspect.test.cjs, scripts/tests/agent-debug.test.cjs, scripts/tests/debug.test.cjs, scripts/tests/debug-ai.test.cjs]
 triggers: ["debug", "hata ayıklama", "kesme noktası", "breakpoint", "F5", "inspector"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Hata ayıklama
 

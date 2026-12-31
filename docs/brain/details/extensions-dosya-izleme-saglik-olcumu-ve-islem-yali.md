@@ -2,6 +2,7 @@
 type: ayrinti
 parent: extensions
 purpose: Dosya izleme, sağlık ölçümü ve işlem yalıtımı (23.12.2026, ikinci tur) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Dosya izleme, sağlık ölçümü ve işlem yalıtımı (23.12.2026, ikinci tur)
 

@@ -7,6 +7,7 @@ watches: [src/style.css]
 enforcedBy: [scripts/tests/press-guard.test.cjs]
 triggers: ["animasyon", "geçiş", "hover", "gecikme", "efekt", "hareket", "transition"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Hareket ve etkileşim
 

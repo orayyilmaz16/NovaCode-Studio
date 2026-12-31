@@ -2,6 +2,7 @@
 type: ayrinti
 parent: mcp
 purpose: Kaynaklar/istemler, OAuth 2.1, sampling, NovaCode'u MCP sunucusu olarak açma, yazma araçları ve ağ koruması ayrıntıları
+status: güncel
 ---
 # MCP: protokol özellikleri
 

@@ -2,6 +2,7 @@
 type: ayrinti
 parent: qa-automation
 purpose: e2e:live gerçek Electron senaryolarının tur tur ayrıntıları
+status: güncel
 ---
 # QA: e2e senaryo ayrıntıları
 

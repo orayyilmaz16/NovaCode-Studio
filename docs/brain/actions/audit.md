@@ -7,6 +7,7 @@ watches: [scripts/audit-scan.mjs, scripts/release-verify.mjs]
 enforcedBy: [scripts/tests/syncserver-docsize.test.cjs, scripts/tests/sbom.test.cjs, scripts/tests/audit.test.cjs, scripts/tests/obsidian.test.cjs, scripts/tests/session-restore.test.cjs, scripts/tests/accept-review.test.cjs, scripts/tests/release-verify.test.cjs]
 triggers: ["denetim", "tara", "zaafiyet", "güvenlik açığı", "performans", "bugfix", "audit"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Sürekli denetim
 

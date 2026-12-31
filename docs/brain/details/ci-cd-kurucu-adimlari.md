@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ci-cd
 purpose: CI/CD yol haritasında yalnız kurucunun hesabıyla yapılabilen işler: tam adımlar, neden, etkisi (30.12.2026)
+status: güncel
 ---
 # Kurucu adımları (CI/CD)
 

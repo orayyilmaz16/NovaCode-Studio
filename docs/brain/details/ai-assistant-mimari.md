@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ai-assistant
 purpose: Mimari (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Mimari
 

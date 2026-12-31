@@ -2,6 +2,7 @@
 type: ayrinti
 parent: updates
 purpose: Güncelleme sistemi: gerçek makine bulguları, düzeltmeler ve süre ölçümleri (28–29.12.2026)
+status: güncel
 ---
 # Güncelleme: gerçek makine bulguları ve ölçümler
 

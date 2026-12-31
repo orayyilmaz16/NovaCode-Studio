@@ -2,6 +2,7 @@
 type: ayrinti
 parent: obsidian
 purpose: Kasa ve beyin iyileştirme akışı (30.12.2026, 1. dilim) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Kasa ve beyin iyileştirme akışı (30.12.2026, 1. dilim)
 

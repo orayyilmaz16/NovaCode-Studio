@@ -7,6 +7,7 @@ watches: [electron/dev/http-client.cjs, src/services/httpClient.ts, src/services
 enforcedBy: [scripts/tests/http-client.test.cjs]
 triggers: ["http", "rest", "istek gönder", "REST client", "mermaid", "diyagram"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: REST istemcisi (.http) ve Mermaid
 

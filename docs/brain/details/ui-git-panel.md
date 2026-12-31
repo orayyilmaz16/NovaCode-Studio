@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ui-design
 purpose: Git paneli, commit satırı, git grafı, fark renkleri ve durum çubuğu menülerinin tasarım ayrıntıları
+status: güncel
 ---
 # Arayüz: Git paneli ve durum çubuğu
 

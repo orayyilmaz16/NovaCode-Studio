@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ui-design
 purpose: Arayüz tasarımı geçmiş bölümleri (eski tarihli kararlar)
+status: güncel
 ---
 # ui-design: geçmiş ayrıntılar
 

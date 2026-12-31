@@ -2,6 +2,7 @@
 type: ayrinti
 parent: versioning
 purpose: Beta kanalı gerçek istemcide: ayar okunmuyordu (28.12.2026) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Beta kanalı gerçek istemcide: ayar okunmuyordu (28.12.2026)
 

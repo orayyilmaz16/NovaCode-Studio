@@ -7,6 +7,7 @@ watches: [electron/ai/ai-shell.cjs, src/services/terminalNl.ts, src/services/cas
 enforcedBy: [scripts/tests/terminal-nl.test.cjs, scripts/tests/terminal-errors.test.cjs, scripts/tests/cast-player.test.cjs, scripts/tests/terminal-record.test.cjs, scripts/tests/block-rerun.test.cjs, scripts/tests/port-preview.test.cjs, scripts/tests/term.test.cjs, scripts/tests/terminal-menu.test.cjs, scripts/tests/pty.test.cjs, scripts/tests/ports.test.cjs, scripts/tests/commit-type.test.cjs, scripts/tests/terminal-wrap-split.test.cjs, scripts/tests/workflow-tools.test.cjs, scripts/tests/terminal-blocks.test.cjs, scripts/tests/terminal-layout.test.cjs, scripts/tests/terminal-osc.test.cjs, scripts/tests/shell-integration.test.cjs]
 triggers: ["terminal", "powershell", "cmd", "istem", "ansi", "panel"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Terminal
 

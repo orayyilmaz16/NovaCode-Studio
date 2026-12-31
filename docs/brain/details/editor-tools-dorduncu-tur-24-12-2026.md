@@ -2,6 +2,7 @@
 type: ayrinti
 parent: editor-tools
 purpose: Dördüncü tur (24.12.2026) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Dördüncü tur (24.12.2026)
 

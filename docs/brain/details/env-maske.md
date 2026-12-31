@@ -2,6 +2,7 @@
 type: ayrinti
 parent: editor-tools
 purpose: .env dosyalarında değerleri editörde maskeleme (7. iş yükü G73): kapsam, güvenlik sınırı, açık işler
+status: güncel
 ---
 # .env değer maskesi
 

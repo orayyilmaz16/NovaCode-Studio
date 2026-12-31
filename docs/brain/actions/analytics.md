@@ -8,6 +8,7 @@ watches: [src/services/analytics.ts, server/analytics-deploy/, electron/app/anal
 enforcedBy: [scripts/tests/analytics.test.cjs]
 triggers: ["analitik", "analytics", "kullanım istatistiği", "telemetri", "metrik", "sayaç"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Anonim kullanım analitiği
 

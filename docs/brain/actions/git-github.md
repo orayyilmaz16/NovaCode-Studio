@@ -7,6 +7,7 @@ watches: [src/components/GitPanelParts.tsx, src/services/commitSplit.ts, src/com
 enforcedBy: [scripts/tests/commit-split.test.cjs, scripts/tests/conflict-ai.test.cjs, scripts/tests/code-review.test.cjs, scripts/tests/ai-pr.test.cjs, scripts/tests/git-rebase.test.cjs, scripts/tests/git-rebase-ui.test.cjs, scripts/tests/github-pr.test.cjs, scripts/tests/git-worktree.test.cjs, scripts/tests/git-worktree-ui.test.cjs, scripts/tests/git.test.cjs, scripts/tests/git-branchops.test.cjs, scripts/tests/git-commitall.test.cjs, scripts/tests/git-hunks.test.cjs, scripts/tests/git-numstat.test.cjs, scripts/tests/git-primary.test.cjs, scripts/tests/git-ui-actions.test.cjs, scripts/tests/github.test.cjs, scripts/tests/blame.test.cjs, scripts/tests/git-compare.test.cjs, scripts/tests/commit-type.test.cjs, scripts/tests/git-scope.test.cjs, scripts/tests/git-lines.test.cjs, scripts/tests/git-local-ui.test.cjs, scripts/tests/git-whole.test.cjs, scripts/tests/git-conflicts.test.cjs, scripts/tests/git-gutter.test.cjs, scripts/tests/git-paging.test.cjs, scripts/tests/git-history.test.cjs, scripts/tests/git-history-ui.test.cjs]
 triggers: ["git", "github", "commit", "pull", "push", "pr", "sync", "fetch"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Git ve GitHub
 

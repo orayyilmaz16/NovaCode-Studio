@@ -2,6 +2,7 @@
 type: ayrinti
 parent: git-github
 purpose: Blok sahneleme, akıllı commit, yapay zekâ commit mesajı ve ana düğme ayrıntıları
+status: güncel
 ---
 # Git ve GitHub: commit ve sahneleme akışı
 

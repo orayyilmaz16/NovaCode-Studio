@@ -2,6 +2,7 @@
 type: ayrinti
 parent: performance
 purpose: Performans turu 30.12.2026: paketli açılış taban ölçümü, renderer açılış profili, Monaco komut sızıntısı, kapanış, arama gecikmesi, çok sekme, IPC yükü, kurulum boyutu
+status: güncel
 ---
 # Performans turu: 30.12.2026
 

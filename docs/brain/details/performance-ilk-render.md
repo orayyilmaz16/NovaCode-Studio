@@ -2,6 +2,7 @@
 type: ayrinti
 parent: performance
 purpose: Açılış paketi (ilk render) ölçümü: hangi modüller ilk yüklemeye giriyor, tembelleştirilenler ve ölçülen kazanç (24.12.2026)
+status: güncel
 ---
 # Performans: açılış paketi (ilk render) ölçümü
 

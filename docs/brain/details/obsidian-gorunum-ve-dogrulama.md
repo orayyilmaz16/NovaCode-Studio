@@ -2,6 +2,7 @@
 type: ayrinti
 parent: obsidian
 purpose: Kasa görünümü ve doğrulama ayrıntıları: tuvaller, Bases, pano, rapor merkezi, sağlık skoru, canlı Obsidian denetimi
+status: güncel
 ---
 # Obsidian kasası: görünüm ve doğrulama ayrıntıları
 

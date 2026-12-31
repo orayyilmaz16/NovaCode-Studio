@@ -7,6 +7,7 @@ watches: [.github/actions/kur-node/action.yml, scripts/tests/workflow-hygiene.te
 enforcedBy: [scripts/tests/workflow-hygiene.test.cjs, scripts/tests/repo-meta.test.cjs, scripts/tests/deps.test.cjs, scripts/tests/ci-timing.test.cjs, scripts/tests/merge-weights.test.cjs, scripts/tests/changelog-gate.test.cjs, scripts/tests/ci-trend.test.cjs, scripts/tests/size-report.test.cjs, scripts/tests/shard-budget.test.cjs, scripts/tests/ci-report.test.cjs, scripts/tests/render-diff.test.cjs, scripts/tests/rollback-hint.test.cjs, scripts/tests/release-environment.test.cjs, scripts/tests/rollout-yml.test.cjs, scripts/tests/release-environment.test.cjs]
 triggers: ["ci", "actions", "workflow", "audit", "pipeline", "deploy"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: CI/CD
 

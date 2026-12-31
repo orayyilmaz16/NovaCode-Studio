@@ -8,6 +8,7 @@ watches: [src/services/lspClient.ts, src/services/lspStore.ts, src/components/Ho
 enforcedBy: [scripts/tests/lsp.test.cjs]
 triggers: ["lsp", "dil sunucusu", "language server", "pyright", "rust-analyzer", "gopls", "clangd"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Dil sunucuları (LSP)
 

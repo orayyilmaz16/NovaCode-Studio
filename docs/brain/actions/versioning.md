@@ -7,6 +7,7 @@ watches: [scripts/release.mjs, scripts/release-draft.mjs, scripts/beta-release.m
 enforcedBy: [scripts/tests/release-draft.test.cjs, scripts/tests/release.test.cjs, scripts/tests/changelog-fragments.test.cjs, scripts/tests/release-beta.test.cjs, scripts/tests/update-channel.test.cjs, scripts/tests/release-notes-tr-en.test.cjs]
 triggers: ["sürüm", "versiyon", "major", "minor", "patch", "bugfix", "etiket", "tag", "release", "changelog"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Sürümleme
 

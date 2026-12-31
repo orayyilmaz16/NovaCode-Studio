@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ai-assistant
 purpose: Sohbet listesi, adlandırma, kategoriler, kişiselleştirme, akıllı başlık, geçmiş, takılma bekçisi ve AI arama ayrıntıları
+status: güncel
 ---
 # AI asistanı: sohbet yönetimi
 

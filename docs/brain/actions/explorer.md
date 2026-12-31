@@ -7,6 +7,7 @@ watches: [src/components/fileTreeParts.tsx, src/services/recentFolders.ts, src/s
 enforcedBy: [scripts/tests/recent-forget.test.cjs, scripts/tests/file-tree-utils.test.cjs, scripts/tests/explorer-smart.test.cjs, scripts/tests/tree-visibility.test.cjs, scripts/tests/fs-handlers.test.cjs, scripts/tests/file-ops.test.cjs, scripts/tests/panel-layout.test.cjs, scripts/tests/file-undo.test.cjs, scripts/tests/bulk-rename.test.cjs, scripts/tests/zip.test.cjs, scripts/tests/workflow-tools.test.cjs, scripts/tests/editor-explorer.test.cjs]
 triggers: ["gezgin", "explorer", "dosya ağacı", "filtre", "sürükle", "taşı", "sırala", "gizli dosya", "klasör sıkıştır", "simge stili"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Gezgin
 

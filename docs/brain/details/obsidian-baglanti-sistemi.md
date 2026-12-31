@@ -2,6 +2,7 @@
 type: ayrinti
 parent: obsidian
 purpose: Bağlantı sistemi ayrıntısı: üretilen bloklar, eşleşme kuralları, bağlam bağlantıları, dış bağlantı denetimi, kod ve sürüm haritaları
+status: güncel
 ---
 # Obsidian: bağlantı sistemi ayrıntısı
 

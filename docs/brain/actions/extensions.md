@@ -7,6 +7,7 @@ watches: [electron/ai/ext-agent-tools.cjs, src/services/extensionsService.ts, el
 enforcedBy: [scripts/tests/ext-agent-tools.test.cjs, scripts/tests/ext-health-summary.test.cjs, scripts/tests/ext-search-modes.test.cjs, scripts/tests/extensions.test.cjs, scripts/tests/ext-sandbox.test.cjs, scripts/tests/ext-sandbox-host.test.cjs, scripts/tests/ext-signature.test.cjs, scripts/tests/ext-api-tuning.test.cjs]
 triggers: ["eklenti", "extension", "marketplace", "mağaza", "vsix", "open vsx", "tema yükle"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Eklenti mağazası
 

@@ -2,6 +2,7 @@
 type: ayrinti
 parent: security-kvkk
 purpose: 17.11 denetim düzeltmeleri (iki dalga), bağımlılık override'ları ve Graphify GitHub App süreci
+status: güncel
 ---
 # Güvenlik: denetim düzeltmeleri geçmişi
 

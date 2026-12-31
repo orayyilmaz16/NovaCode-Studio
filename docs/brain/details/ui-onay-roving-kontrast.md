@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ui-design
 purpose: Ortak onay köprüsü (window.confirm kalmadı), role=radio roving tabindex, kontrast turu ve açık tema AA düzeltmesi
+status: güncel
 ---
 # Arayüz: onay köprüsü, roving tabindex, kontrast (24.12.2026)
 

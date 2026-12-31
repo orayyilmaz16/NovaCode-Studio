@@ -2,6 +2,7 @@
 type: ayrinti
 parent: qa-automation
 purpose: e2e `E2E_ONLY=viewers` (24.12.2026) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # e2e `E2E_ONLY=viewers` (24.12.2026)
 

@@ -7,6 +7,7 @@ watches: [src/services/bootMark.tsx, src/services/editorDispose.ts, scripts/boot
 enforcedBy: [scripts/tests/editor-dispose.test.cjs, scripts/tests/memory-soak.test.cjs, scripts/tests/i18n-split.test.cjs, scripts/tests/app-helpers.test.cjs, scripts/tests/perf.test.cjs, scripts/tests/render-bench.test.cjs, scripts/tests/panel-sizes.test.cjs, scripts/tests/app-size.test.cjs, scripts/tests/shortcut-handler.test.cjs, scripts/tests/virtual-tree.test.cjs, scripts/tests/pty-release.test.cjs]
 triggers: ["performans", "açılış süresi", "kapanış", "yavaş", "hız", "bench", "fuses", "ipc guard", "osv", "semgrep"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Performans ölçümü ve sertleştirme
 

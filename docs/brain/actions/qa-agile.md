@@ -7,6 +7,7 @@ watches: [scripts/autopilot-lib.mjs, scripts/project-sync.mjs, .github/pull_requ
 enforcedBy: [scripts/tests/autopilot.test.cjs, scripts/tests/repo-meta.test.cjs]
 triggers: ["qa", "test planı", "sprint", "issue", "project", "duman testi", "kabul", "regresyon", "keşif"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: QA ve çevik süreç
 

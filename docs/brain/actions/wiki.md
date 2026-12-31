@@ -7,6 +7,7 @@ watches: [docs/wiki/, .github/workflows/wiki-sync.yml]
 enforcedBy: [scripts/tests/wiki.test.cjs, scripts/tests/obsidian.test.cjs]
 triggers: ["wiki", "kullanım kılavuzu", "rehber", "yardım sayfası", "dokümantasyon sitesi"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: GitHub Wiki
 

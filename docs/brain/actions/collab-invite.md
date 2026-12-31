@@ -7,6 +7,7 @@ watches: [src/services/collabTalk.ts, src/components/CollabTalkPanel.tsx, src/se
 enforcedBy: [scripts/tests/collab-talk.test.cjs, scripts/tests/collab-invite.test.cjs, scripts/tests/collab-peers.test.cjs, scripts/tests/viewers-extra.test.cjs]
 triggers: ["davet", "invite", "ortak düzenleme", "oda", "collab", "paylaşım"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Ortak çalışma daveti
 

@@ -2,6 +2,7 @@
 type: ayrinti
 parent: performance
 purpose: Performans: 29.12.2026 ölçümleri ve bulguları (çizim gerilemesi, yazma senaryosu, çizim ve bellek kapıları, elenen denemeler)
+status: güncel
 ---
 # Performans: 29.12.2026 ölçümleri
 

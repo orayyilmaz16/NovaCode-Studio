@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ai-assistant
 purpose: Özelleştirmeler penceresi, konum sekmesi, ortam menüsü ve sadeleştirme ayrıntıları
+status: güncel
 ---
 # AI asistanı: Ajanlar penceresi özelleştirme
 

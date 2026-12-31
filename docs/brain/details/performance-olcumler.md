@@ -2,6 +2,7 @@
 type: ayrinti
 parent: performance
 purpose: Performans aksiyonunun tarihli ölçüm kayıtları: komut paleti memo denemesi, Monaco ayıklama kararı, ölçüm tekrarı
+status: güncel
 ---
 # Performans: tarihli ölçümler (Aralık 2026)
 

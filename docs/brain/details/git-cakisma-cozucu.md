@@ -2,6 +2,7 @@
 type: ayrinti
 parent: git-github
 purpose: Çakışma çözücü, fark editörü kenar çubuğu satır seçimi, büyük blok sayfalama, yürütme biti ve ortak onay penceresi (GIT-2 turu, 24.12.2026)
+status: güncel
 ---
 # Git: çakışma çözücü ve satır seçimi (24.12.2026)
 

@@ -2,6 +2,7 @@
 type: ayrinti
 parent: git-github
 purpose: Durum çubuğu commit geçmişi, commit ağacı, yayınlama/merge/revert/cherry-pick ve GitHub giriş kodu ayrıntıları
+status: güncel
 ---
 # Git ve GitHub: geçmiş, dallar ve giriş
 

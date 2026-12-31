@@ -2,6 +2,7 @@
 type: ayrinti
 parent: updates
 purpose: Güncelleme: denetim düzeltmeleri ve bağımlılık otopilotu ayrıntıları
+status: güncel
 ---
 # Güncelleme
 

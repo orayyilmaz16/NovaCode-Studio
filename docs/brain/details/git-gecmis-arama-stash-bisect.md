@@ -2,6 +2,7 @@
 type: ayrinti
 parent: git-github
 purpose: Geçmiş süzgeci/araması, 300+ satır sanallaştırma, iki sürüm farkı, stash yönetimi ve bisect rehberi ayrıntıları
+status: güncel
 ---
 # Git: geçmiş arama, stash ve bisect
 

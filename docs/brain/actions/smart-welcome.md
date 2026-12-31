@@ -7,6 +7,7 @@ writes: [DECISIONS, AGENT]
 enforcedBy: [scripts/tests/smart-welcome.test.cjs, scripts/tests/help-a11y.test.cjs]
 triggers: ["karşılama", "akıllı karşılama", "öneri", "alışkanlık", "tahmin", "info card", "habits", "smart welcome"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Akıllı karşılama
 

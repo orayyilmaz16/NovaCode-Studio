@@ -2,6 +2,7 @@
 type: ayrinti
 parent: search-palette
 purpose: Arama sekmesi yeniden tasarım, Akıllı/AI arama ve denetim düzeltmeleri ayrıntıları
+status: güncel
 ---
 # Arama/palette: akıllı arama ve denetim geçmişi
 

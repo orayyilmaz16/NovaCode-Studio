@@ -7,6 +7,7 @@ watches: [scripts/auto-commit.mjs, scripts/auto-commit-lib.mjs]
 enforcedBy: [scripts/tests/autopilot.test.cjs, scripts/tests/autocommit.test.cjs, scripts/tests/autocommit-subject.test.cjs, scripts/tests/autofix.test.cjs, scripts/tests/triage.test.cjs, scripts/tests/pr-summary.test.cjs]
 triggers: ["otomasyon", "autopilot", "workflow", "sprint", "kalite taraması", "qa-sweep", "bot", "proje senkron", "auto-fix"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Otopilot (sprint, proje ve kalite otomasyonu)
 

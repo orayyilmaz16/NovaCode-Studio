@@ -7,6 +7,7 @@ watches: [electron/dev/notebook-kernel.cjs, src/services/notebook.ts, src/compon
 enforcedBy: [scripts/tests/notebook.test.cjs, scripts/tests/viewers.test.cjs]
 triggers: ["notebook", "ipynb", "jupyter", "hücre", "çekirdek", "kernel"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Notebook (.ipynb)
 

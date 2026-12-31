@@ -2,6 +2,7 @@
 type: ayrinti
 parent: extensions
 purpose: Eklenti imzası ve mağaza doğrulaması güvenlik tasarım notu (24.12.2026): tehdit modeli, imza biçimi, anahtar yönetimi, kurucu kararları; adım 1-3 uygulandı, mağaza (adım 4) ertelendi
+status: güncel
 ---
 # Eklenti imzası ve mağaza doğrulaması: tasarım notu
 

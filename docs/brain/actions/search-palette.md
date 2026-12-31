@@ -7,6 +7,7 @@ watches: [electron/workspace/struct-search.cjs, src/components/StructuralSearch.
 enforcedBy: [scripts/tests/struct-search.test.cjs, scripts/tests/semindex.test.cjs, scripts/tests/recipes.test.cjs, scripts/tests/symbol-refs.test.cjs, scripts/tests/ai-palette.test.cjs, scripts/tests/symbol-search.test.cjs, scripts/tests/task-history.test.cjs, scripts/tests/todo-board.test.cjs, scripts/tests/search-scope.test.cjs, scripts/tests/quick-open-query.test.cjs, scripts/tests/recent-commands.test.cjs, scripts/tests/todo-search.test.cjs, scripts/tests/search-panel.test.cjs, scripts/tests/search-redos.test.cjs, scripts/tests/search-smart.test.cjs, scripts/tests/replace.test.cjs, scripts/tests/recent-files.test.cjs, scripts/tests/tasks.test.cjs, scripts/tests/editor-explorer.test.cjs]
 triggers: ["palet", "komut paleti", "ara", "arama", "ctrl+p", "satıra git", "hızlı aç"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Arama ve komut paleti
 

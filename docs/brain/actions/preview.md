@@ -7,6 +7,7 @@ watches: [src/services/previewAssets.ts, src/services/previewUrl.ts, src/service
 enforcedBy: [scripts/tests/preview-assets.test.cjs, scripts/tests/preview-url.test.cjs, scripts/tests/diagram-export.test.cjs, scripts/tests/md-export.test.cjs, scripts/tests/preview-csp.test.cjs, scripts/tests/md-outline.test.cjs, scripts/tests/md-blocks.test.cjs]
 triggers: ["önizleme", "preview", "localhost", "F5", "çalıştır", "iframe", "sandbox"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Önizleme ve Çalıştır
 

@@ -2,6 +2,7 @@
 type: ayrinti
 parent: git-github
 purpose: Yapay zekâ kod inceleme modu (Git paneli, 7. iş yükü G37): veri akışı, uydurma yorum süzgeci, sınırlar
+status: güncel
 ---
 # Yapay zekâ kod inceleme
 

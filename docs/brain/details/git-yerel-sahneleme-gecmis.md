@@ -2,6 +2,7 @@
 type: ayrinti
 parent: git-github
 purpose: Dal karşılaştırma, commit türü, yerel Git oturumsuz, satır sahneleme, geçmiş süzgeci/stash/bisect ayrıntıları (git-github notundan taşındı)
+status: güncel
 ---
 # Git: dal karşılaştırma, satır sahneleme ve geçmiş süzgeci
 

@@ -2,6 +2,7 @@
 type: ayrinti
 parent: performance
 purpose: Açılış geçmişi, require/kaynak izleme ve dev açılışı (24.12.2026) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Açılış geçmişi, require/kaynak izleme ve dev açılışı (24.12.2026)
 

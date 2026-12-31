@@ -2,6 +2,7 @@
 type: ayrinti
 parent: obsidian
 purpose: Haftalık kasa bekçisi: bayat belge, boyut bütçesi + bölme taslağı, karar yaşlanması, belge gizli bilgi taraması, dış istek envanteri
+status: güncel
 ---
 # Kasa bekçisi (otonom bakım)
 

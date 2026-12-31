@@ -7,6 +7,7 @@ watches: [src/services/cpuProfile.ts, src/components/CpuProfileView.tsx, src/ser
 enforcedBy: [scripts/tests/cpu-profile.test.cjs, scripts/tests/json-stream-search.test.cjs, scripts/tests/parquet-view.test.cjs, scripts/tests/json-stream-goto.test.cjs, scripts/tests/openapi-spec.test.cjs, scripts/tests/viewers.test.cjs, scripts/tests/viewer-tools.test.cjs, scripts/tests/viewers-extra.test.cjs, scripts/tests/json-index.test.cjs, scripts/tests/fuzz-parsers.test.cjs]
 triggers: ["csv", "tsv", "ızgara", "json ağacı", "görsel görüntüleyici", "resim", "png", "svg", "görüntüleyici"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Veri ve görsel görüntüleyiciler (23.12.2026)
 

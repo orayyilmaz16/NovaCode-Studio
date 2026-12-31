@@ -2,6 +2,7 @@
 type: ayrinti
 parent: performance
 purpose: Performans geçmiş bölümleri (eski tarihli kararlar ve ölçümler)
+status: güncel
 ---
 # performance: geçmiş ayrıntılar
 

@@ -2,6 +2,7 @@
 type: ayrinti
 parent: editor-tools
 purpose: Diskle karşılaştır (23.12.2026, ikinci tur) (ana nottan taşındı, 30.12.2026)
+status: güncel
 ---
 # Diskle karşılaştır (23.12.2026, ikinci tur)
 

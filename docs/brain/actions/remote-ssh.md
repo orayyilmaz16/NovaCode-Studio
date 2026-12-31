@@ -7,6 +7,7 @@ watches: [scripts/ssh-live.cjs, electron/remote/, electron/workspace/wsl.cjs, sr
 enforcedBy: [scripts/tests/ssh-search.test.cjs, scripts/tests/ssh.test.cjs, scripts/tests/ssh-sftp.test.cjs, scripts/tests/ssh-tunnel.test.cjs, scripts/tests/ssh-transfer.test.cjs, scripts/tests/ssh-reconnect.test.cjs, scripts/tests/ssh-flow.test.cjs, scripts/tests/ssh-xfer-ui.test.cjs]
 triggers: ["ssh", "uzak", "remote", "sftp", "sunucuya bağlan", "uzak klasör"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Uzak çalışma alanı (SSH)
 

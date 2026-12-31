@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ai-assistant
 purpose: Sohbette @ ile bağlam anmaları (7. iş yükü G20): @diff, @errors, @selection, @klasör/
+status: güncel
 ---
 # AI asistanı: @-bağlam anmaları
 

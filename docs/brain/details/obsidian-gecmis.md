@@ -2,6 +2,7 @@
 type: ayrinti
 parent: obsidian
 purpose: Obsidian kasası tarihli bölümleri: kod tuvali, kapsam kapısı, tuval ve Bases doğrulaması, gerçek Obsidian doğrulaması, tema tuvalleri, src kapsamı
+status: güncel
 ---
 # Obsidian kasası: tuval, kapsam ve doğrulama geçmişi
 

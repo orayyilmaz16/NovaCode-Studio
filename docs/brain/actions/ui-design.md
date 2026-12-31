@@ -7,6 +7,7 @@ writes: [CHANGELOG, DECISIONS]
 enforcedBy: [scripts/tests/named-layouts.test.cjs, scripts/tests/test-announce.test.cjs, scripts/tests/confirm-dialog.test.cjs, scripts/tests/radio-nav.test.cjs, scripts/tests/sidebar-responsive.test.cjs, scripts/tests/stored-number.test.cjs, scripts/tests/layout-menu.test.cjs, scripts/tests/location-picker.test.cjs, scripts/tests/palettes.test.cjs, scripts/tests/help-a11y.test.cjs]
 triggers: ["tasarım", "tema", "logo", "renk", "animasyon", "arayüz"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Arayüz ve tasarım
 

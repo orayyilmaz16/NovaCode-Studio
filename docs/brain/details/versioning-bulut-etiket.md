@@ -2,6 +2,7 @@
 type: ayrinti
 parent: versioning
 purpose: Bulutta sürüm hazırlığı, etiket tamamlama, token ve PR şablonu ayrıntıları
+status: güncel
 ---
 # Sürümleme: bulut hazırlığı ve etiket tamamlama
 

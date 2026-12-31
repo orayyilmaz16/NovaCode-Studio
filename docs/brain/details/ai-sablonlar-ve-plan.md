@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ai-assistant
 purpose: Şablonlar, sohbette arama, komut yöneticisi, proje hafızası ve plan onayı ayrıntıları (ai-assistant'tan taşındı)
+status: güncel
 ---
 # AI asistanı: şablonlar, arama ve plan onayı
 

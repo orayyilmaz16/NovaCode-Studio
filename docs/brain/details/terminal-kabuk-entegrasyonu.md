@@ -2,6 +2,7 @@
 type: ayrinti
 parent: terminal
 purpose: Kabuk entegrasyonu (OSC 133), hatayı yapay zekâya sor, renkli HTML kopyası, bölme düzeni saklama, Alt+Ok, Enter sezgisi düzeltmeleri (24.12.2026)
+status: güncel
 ---
 # Terminal: kabuk entegrasyonu, hatayı yapay zekâya sor, renkli kopya (24.12.2026)
 

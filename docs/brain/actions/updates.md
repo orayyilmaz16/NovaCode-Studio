@@ -7,6 +7,7 @@ watches: [src/services/tryActions.ts, electron/app/update.cjs, electron/app/upda
 enforcedBy: [scripts/tests/try-actions.test.cjs, scripts/tests/update.test.cjs, scripts/tests/update-channel.test.cjs, scripts/tests/update-helper.test.cjs, scripts/tests/whats-new.test.cjs, scripts/tests/product-support.test.cjs]
 triggers: ["güncelleme", "update", "electron-updater", "latest.yml", "sürüm notları", "yeniden başlat", "release"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Güncelleme sistemi
 

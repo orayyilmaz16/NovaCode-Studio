@@ -2,6 +2,7 @@
 type: ayrinti
 parent: security-kvkk
 purpose: Kod çalıştıran yerel eklenti, MCP, çökme günlüğü ve dış bağlantı doğrulaması ayrıntıları
+status: güncel
 ---
 # Güvenlik: eklenti, MCP ve dış bağlantı tur ayrıntıları
 

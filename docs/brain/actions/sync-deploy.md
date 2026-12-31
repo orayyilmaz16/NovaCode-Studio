@@ -8,6 +8,7 @@ watches: [server/sync-server.mjs, scripts/sync-load.mjs, server/deploy/package.j
 enforcedBy: [scripts/tests/sync.test.cjs, scripts/tests/syncserver.test.cjs, scripts/tests/syncserver-github.test.cjs, scripts/tests/sync-load.test.cjs, scripts/tests/docker-deps-sync.test.cjs]
 triggers: ["senkron sunucusu", "sync server", "wss", "tls", "alan adı", "domain", "ortak düzenleme", "işbirliği sunucusu"]
 type: aksiyon
+status: güncel
 ---
 # Aksiyon: Senkron sunucusu dağıtımı
 

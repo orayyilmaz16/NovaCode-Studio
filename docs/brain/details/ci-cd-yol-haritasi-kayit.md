@@ -2,6 +2,7 @@
 type: ayrinti
 parent: ci-cd
 purpose: CI/CD yol haritası madde madde ilerleme kaydı (29-30.12.2026): ne yapıldı, ölçüm, gerekçe
+status: güncel
 ---
 # CI/CD yol haritası: ilerleme kaydı
 
