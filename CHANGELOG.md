@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.40 - 31.12.2026
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Güvenli push:** ana dala (main/master ya da deponun varsayılan dalı) doğrudan göndermeden önce onay sorulur; diğer dallar etkilenmez.
+
+### English
+#### Improvements
+- **Safer push:** pushing directly to the main branch (main/master or the repo's default) now asks for confirmation first; other branches are unaffected.
+
 ## 1.44.39 - 31.12.2026
 <!-- level: patch -->
 ### Türkçe
