@@ -87,6 +87,9 @@ Ayrıntı: [[details/qa-automation-e2e-e2e-only-viewers-24-12-2026|e2e `E2E_ONLY
 ## e2e-live notu (27.12.2026)
 Ayrıntı: [[details/qa-automation-e2e-live-notu-27-12-2026|e2e-live notu (27.12.2026)]] (taşındı 30.12.2026).
 
+## e2e `E2E_ONLY=closeflow`: pencere kapanış akışı (01.01.2027)
+Gerçek Electron'da `electron/app/close-flow.cjs` + `shell-ipc.cjs` (G3) ve App.tsx `onCloseRequest`/`askUnsaved` (G1) taşımalarının davranışını sınar: dosyayı düzenle (kaydetme) → `windowControls.close()` → "kaydedilmemiş değişiklik" kutusu → **İptal** (pencere açık, dosya değişmez) → yeniden kapat (kapanış durumu sıfırlanmış mı) → **Kaydet** (diske yazılır, ana süreç çıkar). Yalıtılmış `userData`, yalnız `127.0.0.1`. Çalıştırma: `npm run build && E2E_ONLY=closeflow npm run e2e:live` (CI'da çalışmaz). 17 denetim ilk koşuda geçti; tam `e2e:live` da yeşil (317 denetim). Not: tam koşu bu makinede 280 sn'yi aşabilir, zaman aşımı koyarken payı geniş tut.
+
 ## Erişilebilirlik denetimi (axe-core, 30.12.2026)
 Ayrıntı: [[details/qa-automation-erisilebilirlik-denetimi-axe-core-30-12-|Erişilebilirlik denetimi (axe-core, 30.12.2026)]] (taşındı 30.12.2026).
 
@@ -99,6 +102,7 @@ Ayrıntı: [[details/qa-automation-erisilebilirlik-denetimi-axe-core-30-12-|Eri�
 - **Denetleyen testler:** `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs`, `a11y-smoke.test.cjs`
 - **İzlediği kod:** `scripts/e2e-live.cjs`, `scripts/a11y-audit.cjs`, `scripts/lib/a11y-rules.cjs`, `scripts/triage.mjs`, `electron/app/crashlog.cjs`, `scripts/smoke-ui.cjs`, `src/components/ResizeHandle.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[autopilot]] (test ×1) · [[monitoring]] (test ×1) · [[ui-design]] (kod ×1)
+- **Açık işler:** [[20261231-213523-closeflow-e2e-1bd5|31.12.2026 · closeflow-e2e]]: I11 ajan penceresi gezintisi (Ollama gerekir).
 - **İlgili kararlar (tahmini):** [[karar-2026-12#06.12.2026 — arayüz Otomatik arayüz duman testi (smoke ui)|06.12.2026 — [arayüz  Otomatik arayüz duman testi (smok…]]
 - **Son sürümler (tahmini):** [[v1.19.2]]
 - **Harita:** [[MAP]]

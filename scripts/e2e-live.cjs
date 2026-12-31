@@ -115,7 +115,7 @@ async function launch(recent = [], seed = {}, pre = []) {
   const key = async (k, mods = 0, code = k) => { for (const type of ['rawKeyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, modifiers: mods, key: k, code, windowsVirtualKeyCode: k.length === 1 ? k.toUpperCase().charCodeAt(0) : 13 }); };
   ws.on('message', (m) => { const d = JSON.parse(m); if (d.method === 'Runtime.consoleAPICalled' && process.env.E2E_DEBUG) console.log('  [konsol]', d.params.args.map((x) => x.value ?? x.description).join(' ').slice(0, 300)); });
   await send('Page.enable'); await send('Runtime.enable'); await send('DOM.enable');
-  return { send, ev, call, click, clickContaining, key, profile, ctxs, close: async () => { try { ws.close(); } catch { /* kapalı */ } await close(); } };
+  return { send, ev, call, click, clickContaining, key, profile, ctxs, port, close: async () => { try { ws.close(); } catch { /* kapalı */ } await close(); } };
 }
 
 async function markdownExport() {
@@ -2605,11 +2605,58 @@ async function agentReal() {
   } finally { await app.close(); try { fs.rmSync(wsDir, { recursive: true, force: true }); } catch { /* */ } }
 }
 
+// ---- 01.01.2027: pencere kapanış akışı (kaydedilmemiş değişiklik), GERÇEK Electron (E2E_ONLY=closeflow) ----
+// Kapsam: electron/app/close-flow.cjs + shell-ipc.cjs (G3) ve App.tsx onCloseRequest/askUnsaved (G1) taşımalarının gerçek pencerede davranışı.
+// Senaryo: düzenle (kaydetme) → kapat → iletişim kutusu → "İptal" pencere açık kalır, dosya değişmez → yeniden kapat → "Kaydet" diske yazar ve uygulama çıkar.
+async function closeFlow() {
+  console.log('\n== Pencere kapanış akışı (kaydedilmemiş değişiklik) ==');
+  const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-e2e-close-'));
+  const file = path.join(wsDir, 'kapanis.md');
+  fs.writeFileSync(file, 'ilk satir\n');
+  const app = await launch([wsDir]);
+  try {
+    await sleep(4000);
+    await app.click(path.basename(wsDir)); await sleep(2500);
+    ok(await dismissTrust(app), 'güven penceresi kısıtlı modla kapatıldı');
+    ok(await waitFor(() => app.ev(`document.body.innerText.includes('kapanis.md')`), 10000), 'dosya gezginde görünür');
+    ok(await app.clickContaining('kapanis.md'), 'dosya açıldı (tıklama)');
+    ok(await waitFor(() => app.ev(`!!document.querySelector('.monaco-editor .view-lines')`), 12000), 'editör (Monaco) açıldı');
+    await waitFor(() => app.ev(`document.querySelector('.monaco-editor .view-lines').innerText.includes('ilk satir')`), 8000);
+    const ed = await app.ev(`(()=>{const e=document.querySelector('.monaco-editor .view-lines');if(!e)return null;const r=e.getBoundingClientRect();return {x:Math.round(r.x+40),y:Math.round(r.y+8)}})()`);
+    ok(!!ed, 'editör satır alanı bulundu');
+    if (ed) for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await app.send('Input.dispatchMouseEvent', { type, x: ed.x, y: ed.y, button: 'left', clickCount: 1 });
+    await sleep(400);
+    await app.key('End', 2, 'End'); await sleep(300);
+    await app.send('Input.insertText', { text: ' KAPANIS' }); await sleep(700);
+    ok(!/KAPANIS/.test(fs.readFileSync(file, 'utf8')), 'düzenleme henüz diskte değil (kaydedilmedi)');
+    const dlg = () => app.ev(`(() => { const d = [...document.querySelectorAll('[role=dialog],[role=alertdialog]')].find((x) => /kaydedilmemiş/i.test(x.innerText)); return d ? d.innerText : ''; })()`);
+    ok(!(await dlg()), 'kapatma istenmeden iletişim kutusu yok');
+
+    // 1) kapat → kutu çıkar → İptal: pencere açık, dosya değişmedi
+    await app.call(`function () { return window.electronAPI.windowControls.close(); }`);
+    ok(await waitFor(async () => !!(await dlg()), 10000), 'kapat denince "kaydedilmemiş değişiklik" kutusu çıktı');
+    ok(/kapanis\.md/.test(await dlg()), 'kutu dosya adını gösteriyor');
+    ok(await clickSel(app, '[role=dialog] button, [role=alertdialog] button', 'İptal'), '"İptal" tıklandı');
+    ok(await waitFor(async () => !(await dlg()), 6000), 'İptal sonrası kutu kapandı');
+    await sleep(800);
+    ok(await app.ev(`!!document.querySelector('.monaco-editor')`), 'İptal sonrası pencere ve editör açık kaldı');
+    ok(!/KAPANIS/.test(fs.readFileSync(file, 'utf8')), 'İptal dosyayı değiştirmedi');
+
+    // 2) yeniden kapat → "Kaydet": diske yazılır ve uygulama çıkar
+    await app.call(`function () { return window.electronAPI.windowControls.close(); }`);
+    ok(await waitFor(async () => !!(await dlg()), 10000), 'ikinci kapatmada kutu yine çıktı (kapanış durumu sıfırlanmış)');
+    ok(await clickSel(app, '[role=dialog] button, [role=alertdialog] button', 'Kaydet'), '"Kaydet" tıklandı');
+    ok(await waitFor(() => /KAPANIS/.test(fs.readFileSync(file, 'utf8')) && /ilk satir/.test(fs.readFileSync(file, 'utf8')), 8000), 'Kaydet düzenlemeyi diske yazdı, özgün içerik korundu');
+    const gone = await waitFor(async () => { try { await fetch(`http://127.0.0.1:${app.port}/json/list`); return false; } catch { return true; } }, 15000);
+    ok(gone, 'Kaydet sonrası uygulama kapandı (ana süreç çıktı)');
+  } finally { await app.close(); rmTmp(wsDir); }
+}
+
 (async () => {
   if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('dist/ yok: önce npm run build'); process.exit(1); }
   const srv = await serveDist().catch(() => { console.error(`127.0.0.1:${PORT} dolu (geliştirme sunucusu açık olabilir); E2E_PORT=<boş port> ile yeniden dene`); process.exit(1); });
   const only = process.env.E2E_ONLY; // 'md' | 'search' | 'snippets' | 'explorer' | 'extsandbox' | 'bigtree' | 'newui' | 'git' | 'exthealth' | 'ssh' | 'features' | 'support' | 'viewers' | 'git3' | 'git2': yalnız o bölümü çalıştırır
-  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'kbpreset') await kbPreset(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'exthealth') await extHealth(); if (only === 'ssh') await sshRemote(); if (!only || only === 'newui') await newUi(); if (!only || only === 'git') await gitLocal(); if (only === 'features') await features(); if (only === 'termx') await termX(); if (only === 'support') await supportFlows(); if (only === 'agentreal') await agentReal(); if (only === 'extapi') await extApi(); if (only === 'viewers') await viewers(); if (only === 'git3') await gitConflicts(); if (only === 'git2') await gitHistoryE2E(); }
+  try { if (!only || only === 'md') await markdownExport(); if (!only || only === 'search') await searchAndSave(); if (!only || only === 'snippets') await snippets(); if (!only || only === 'kbpreset') await kbPreset(); if (!only || only === 'explorer') await explorerClipboard(); if (only === 'bigtree') await bigTree(); if (!only || only === 'extsandbox') await extSandbox(); if (!only || only === 'exthealth') await extHealth(); if (only === 'ssh') await sshRemote(); if (!only || only === 'newui') await newUi(); if (!only || only === 'git') await gitLocal(); if (only === 'features') await features(); if (only === 'termx') await termX(); if (only === 'support') await supportFlows(); if (only === 'agentreal') await agentReal(); if (only === 'closeflow') await closeFlow(); if (only === 'extapi') await extApi(); if (only === 'viewers') await viewers(); if (only === 'git3') await gitConflicts(); if (only === 'git2') await gitHistoryE2E(); }
   finally { srv.close(); }
   console.log(fails ? `\n${fails} denetim BAŞARISIZ` : '\nUçtan uca denetimlerin hepsi geçti');
 })().catch((e) => { console.error('HATA', e.message); process.exit(1); });
