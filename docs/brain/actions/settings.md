@@ -30,7 +30,7 @@ Ayarlar **gerçek zamanlıdır**: değiştiği an arayüze, editöre ve terminal
 | Gizli değer | `src/services/useCollabToken.ts` + `electron/security/secrets.cjs` | Ortak düzenleme token'ı yalnız ana süreçte şifreli saklanır |
 | Dil | `src/i18n/uiText.ts` (`setUiLang`) | Dil ayarı render sırasında uygulanır |
 
-Ayar listesinin güncel hali: [[STATE]] → **Ayarlar** tablosu (şemadan üretilir).
+Ayar listesinin güncel hali: [[AYARLAR]] (STATE'te özeti) (şemadan üretilir).
 
 ## Yeni ayar eklemek (adım adım)
 1. `settingsSchema.json` içine satır ekle: `id`, `category`, `type` (`toggle|select|slider|text|accent`), `default`; `slider` için `min/max/step/unit`, `select` için `options` (`labelKey` veya düz `label`). Koşullu görünüm: `showWhen: { id, equals }`.
