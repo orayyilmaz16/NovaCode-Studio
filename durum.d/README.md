@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20261231-171700-proje-g4-5faa|31.12.2026 · proje-g4]] → [[security-kvkk]]
 - [[20261231-165856-proje-dalga-6d-69b1|31.12.2026 · proje-dalga-6d]] → [[ui-design]]
 - [[20261231-162015-proje-dalga-6c-055f|31.12.2026 · proje-dalga-6c]] → [[ui-design]]
 - [[20261231-160836-proje-dalga-6b-f390|31.12.2026 · proje-dalga-6b]] → [[ui-design]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261230-193743-kasa-dilim-5-9c06|30.12.2026 · kasa-dilim-5]] → [[obsidian]]
 - [[20261230-193054-kasa-dilim-4-82fa|30.12.2026 · kasa-dilim-4]] → [[obsidian]]
 - [[20261230-192151-kasa-dilim-3-1f7c|30.12.2026 · kasa-dilim-3]] → [[obsidian]]
-- [[20261230-190541-kasa-dilim-2-9f08|30.12.2026 · kasa-dilim-2]] → [[obsidian]]
 - [[20261230-183803-is-akisi-dilim-5-ffcf|30.12.2026 · is-akisi-dilim-5]] → [[ci-cd]]
 - [[20261230-182817-is-akisi-dilim-4-49b4|30.12.2026 · is-akisi-dilim-4]] → [[ci-cd]]
 - [[20261230-182114-is-akisi-dilim-3-ab54|30.12.2026 · is-akisi-dilim-3]] → [[ci-cd]]

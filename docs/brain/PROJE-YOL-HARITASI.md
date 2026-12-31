@@ -112,6 +112,7 @@ Bu belge tek yerde **ne kaldı** sorusunu cevaplar. Her madde repodan ölçülen
 - [ ] **G2** (P2) **Diğer büyük bileşenler:** `SettingsPage` 1196, `FileTree` 1153, `GitPanel` 1118, `AIAssistant` 1111, `EditorArea` 1062: bölüm bölüm alt bileşene; kural olarak yeni dosya 800 satırı geçerse hijyen testi uyarsın (taban). *L · o*
 - [ ] **G3** (P2) **Ana süreç modülleri:** `electron-main.cjs` kökte ve büyük; IPC kaydını konu klasörlerine taşımanın bir sonraki adımı (kayıt tablosu), `electron-layout` testi korusun. *L · o*
 - [ ] **G4** (P2) **Durum yönetimi:** çok sayıda `useState` ve `localStorage` anahtarı (`nova.*`) dağınık; tek yerde anahtar kaydı (ad, tür, varsayılan, KVKK notu) ve okuma/yazma yardımcısı; `AYARLAR` kataloğuna bağla. *M · o*
+  - *31.12.2026 ilerleme (1. dilim):* `scripts/storage-keys.json` anahtar kaydı (83 anahtar: 51 tercih, 32 içerik; KVKK notu üstte) + `storage-keys.test.cjs` (kayıtsız/bayat anahtar kırar). Kalan: okuma/yazma yardımcısı ve `AYARLAR` kataloğuna bağlama (anahtar taşımalı, davranış riski; ayrı dilim).
 - [ ] **G5** (P2) **i18n sözlüklerini bölme:** `uiTextAi` 1181, `uiTextTheme` 1150, `uiText` 1075 satır; konu dosyalarına böl, `i18n-split` testi eşiği zaten var. *M · d*
 - [ ] **G6** (P3) **Ölü kod ve kopya:** `find_dead_code` / `find_semantic_duplicates` ile aday listesi; yalnız kesin olanları sil (testli). *M · o*
 - [ ] **G7** (P3) **Hata sınıfları ve günlük:** ana süreçte `console.*` yerine tek günlükçü (kişisel veri maskeli, yerel dosya, boyut sınırı); çökme günlüğüyle birleşir. *M · o*

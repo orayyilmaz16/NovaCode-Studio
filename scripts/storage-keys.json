@@ -1,0 +1,337 @@
+{
+ "_not": {
+  "tr": "Yerel depo (localStorage) anahtar kaydı, 31.12.2026. Her `nova.*` anahtarı burada sınıflanır; yeni anahtar eklenince storage-keys.test.cjs kırılır. tur: tercih = yalnız arayüz tercihi/boyut (kişisel veri değil); icerik = kullanıcı içeriği, dosya yolu, ad veya geçmiş içerebilir (kişisel veri sayılabilir). Hepsi yalnız cihazda kalır, ağa gönderilmez, saklama kullanıcı silene/verileri temizleyene kadar; yurt dışı aktarım yok. Hukuki sebep: hizmetin sunulması için zorunlu işlev (çerez/yerel depo, KVKK m.5/2-c/f)."
+ },
+ "nova.agentBoard.view": {
+  "tur": "tercih",
+  "dosya": "components/AgentBoardPane.tsx"
+ },
+ "nova.agentDelegate": {
+  "tur": "tercih",
+  "dosya": "components/AgentWorktreePanel.tsx"
+ },
+ "nova.agentNoNet": {
+  "tur": "tercih",
+  "dosya": "components/AgentContainerPanel.tsx"
+ },
+ "nova.agentNoNetStrict": {
+  "tur": "tercih",
+  "dosya": "components/AgentContainerPanel.tsx"
+ },
+ "nova.agentWin.auto": {
+  "tur": "icerik",
+  "dosya": "services/agentAutomations.ts"
+ },
+ "nova.agentWin.autoLog": {
+  "tur": "icerik",
+  "dosya": "services/agentAutomations.ts"
+ },
+ "nova.agentWin.chatsOpen": {
+  "tur": "tercih",
+  "dosya": "components/AgentWindow.tsx"
+ },
+ "nova.agentWin.doneOpen": {
+  "tur": "tercih",
+  "dosya": "components/AgentWindow.tsx"
+ },
+ "nova.agentWin.gh.paths": {
+  "tur": "icerik",
+  "dosya": "services/agentGithubOpen.ts"
+ },
+ "nova.agentWin.left": {
+  "tur": "tercih",
+  "dosya": "components/AgentWindow.tsx"
+ },
+ "nova.agentWin.mcpOpen": {
+  "tur": "tercih",
+  "dosya": "components/AgentWindow.tsx"
+ },
+ "nova.agentWin.moreOpen": {
+  "tur": "tercih",
+  "dosya": "components/AgentWindow.tsx"
+ },
+ "nova.agentWin.repo": {
+  "tur": "icerik",
+  "dosya": "components/AgentWindow.tsx"
+ },
+ "nova.agentWin.right": {
+  "tur": "tercih",
+  "dosya": "components/AgentWindow.tsx"
+ },
+ "nova.agentWin.sideW": {
+  "tur": "tercih",
+  "dosya": "components/AgentWindow.tsx"
+ },
+ "nova.agentWin.tips": {
+  "tur": "tercih",
+  "dosya": "components/AgentWindow.tsx"
+ },
+ "nova.agentWin.viewerW": {
+  "tur": "tercih",
+  "dosya": "components/AgentWindow.tsx"
+ },
+ "nova.agentWorktree": {
+  "tur": "tercih",
+  "dosya": "components/AgentWorktreePanel.tsx"
+ },
+ "nova.ai.groupBy": {
+  "tur": "tercih",
+  "dosya": "components/ChatSessions.tsx"
+ },
+ "nova.ai.prompts.history.v1": {
+  "tur": "icerik",
+  "dosya": "services/promptHistory.ts"
+ },
+ "nova.ai.prompts.v1": {
+  "tur": "icerik",
+  "dosya": "services/promptLibrary.ts"
+ },
+ "nova.ai.sessions.v1": {
+  "tur": "icerik",
+  "dosya": "services/aiClient.ts"
+ },
+ "nova.ai.sortBy": {
+  "tur": "tercih",
+  "dosya": "components/ChatSessions.tsx"
+ },
+ "nova.aiWidth": {
+  "tur": "tercih",
+  "dosya": "services/usePanelSizes.ts"
+ },
+ "nova.aw.term": {
+  "tur": "tercih",
+  "dosya": "components/AgentWindow.tsx"
+ },
+ "nova.aw.term.shell": {
+  "tur": "tercih",
+  "dosya": "services/agentTerminals.ts"
+ },
+ "nova.aw.term.side": {
+  "tur": "tercih",
+  "dosya": "components/AgentWindow.tsx"
+ },
+ "nova.aw.view.wrap": {
+  "tur": "tercih",
+  "dosya": "components/AgentFileView.tsx"
+ },
+ "nova.bookmarks": {
+  "tur": "icerik",
+  "dosya": "services/bookmarks.ts"
+ },
+ "nova.brain.pinned": {
+  "tur": "icerik",
+  "dosya": "components/BrainExplorer.tsx"
+ },
+ "nova.brain.recent": {
+  "tur": "icerik",
+  "dosya": "components/BrainExplorer.tsx"
+ },
+ "nova.chat.prefs": {
+  "tur": "tercih",
+  "dosya": "services/chatPrefs.ts"
+ },
+ "nova.collab.consent.": {
+  "tur": "icerik",
+  "dosya": "services/collabTalk.ts"
+ },
+ "nova.collab.enabled": {
+  "tur": "tercih",
+  "dosya": "services/settings.ts"
+ },
+ "nova.collab.peerPrefs": {
+  "tur": "icerik",
+  "dosya": "services/collabPeers.ts"
+ },
+ "nova.collab.region.": {
+  "tur": "icerik",
+  "dosya": "services/collabTalk.ts"
+ },
+ "nova.collab.rooms": {
+  "tur": "icerik",
+  "dosya": "services/collabRoom.ts"
+ },
+ "nova.collab.token": {
+  "tur": "tercih",
+  "dosya": "services/useCollabToken.ts"
+ },
+ "nova.collab.url": {
+  "tur": "tercih",
+  "dosya": "services/settings.ts"
+ },
+ "nova.ctx.sets": {
+  "tur": "icerik",
+  "dosya": "services/contextSets.ts"
+ },
+ "nova.debug.bps.v1": {
+  "tur": "icerik",
+  "dosya": "services/debugStore.ts"
+ },
+ "nova.debug.sections": {
+  "tur": "tercih",
+  "dosya": "services/panelSections.ts"
+ },
+ "nova.debug.watches": {
+  "tur": "icerik",
+  "dosya": "services/debugAi.ts"
+ },
+ "nova.explorer.history.v1": {
+  "tur": "icerik",
+  "dosya": "services/explorerSmart.ts"
+ },
+ "nova.gettingStarted.v1": {
+  "tur": "tercih",
+  "dosya": "services/gettingStarted.ts"
+ },
+ "nova.git.account": {
+  "tur": "icerik",
+  "dosya": "components/GithubAccount.tsx"
+ },
+ "nova.git.heights.v2": {
+  "tur": "tercih",
+  "dosya": "components/ResizableBody.tsx"
+ },
+ "nova.git.histAll": {
+  "tur": "tercih",
+  "dosya": "components/CommitHistoryMenu.tsx"
+ },
+ "nova.git.hunksOpen": {
+  "tur": "tercih",
+  "dosya": "components/DiffHunks.tsx"
+ },
+ "nova.git.sections": {
+  "tur": "tercih",
+  "dosya": "components/GitPanel.tsx"
+ },
+ "nova.habits.v1": {
+  "tur": "icerik",
+  "dosya": "services/habits.ts"
+ },
+ "nova.keybindings.v1": {
+  "tur": "tercih",
+  "dosya": "services/keybindings.ts"
+ },
+ "nova.lastSeenVersion": {
+  "tur": "tercih",
+  "dosya": "services/whatsNew.ts"
+ },
+ "nova.layouts.v1": {
+  "tur": "tercih",
+  "dosya": "services/namedLayouts.ts"
+ },
+ "nova.market.repos": {
+  "tur": "icerik",
+  "dosya": "components/ConnectorsWindow.tsx"
+ },
+ "nova.nextEdit": {
+  "tur": "tercih",
+  "dosya": "services/nextEditMonaco.ts"
+ },
+ "nova.nextEditModel": {
+  "tur": "tercih",
+  "dosya": "services/nextEditMonaco.ts"
+ },
+ "nova.pinnedTabs": {
+  "tur": "icerik",
+  "dosya": "services/pinnedTabs.ts"
+ },
+ "nova.preview.mdSync": {
+  "tur": "tercih",
+  "dosya": "services/mdOutline.ts"
+ },
+ "nova.previewWidth": {
+  "tur": "tercih",
+  "dosya": "services/usePanelSizes.ts"
+ },
+ "nova.recentCommands": {
+  "tur": "icerik",
+  "dosya": "services/recentCommands.ts"
+ },
+ "nova.recentFiles": {
+  "tur": "icerik",
+  "dosya": "services/recentFiles.ts"
+ },
+ "nova.scrollSync": {
+  "tur": "tercih",
+  "dosya": "services/scrollSync.ts"
+ },
+ "nova.search.history.v1": {
+  "tur": "icerik",
+  "dosya": "components/SearchPanel.tsx"
+ },
+ "nova.search.mode.v1": {
+  "tur": "tercih",
+  "dosya": "components/SearchPanel.tsx"
+ },
+ "nova.semAuto": {
+  "tur": "tercih",
+  "dosya": "components/AIAssistant.tsx"
+ },
+ "nova.session.v1": {
+  "tur": "icerik",
+  "dosya": "services/session.ts"
+ },
+ "nova.settings.category": {
+  "tur": "tercih",
+  "dosya": "components/SettingsPage.tsx"
+ },
+ "nova.settings.v1": {
+  "tur": "tercih",
+  "dosya": "services/settings.ts"
+ },
+ "nova.sidebar.sections.v1": {
+  "tur": "tercih",
+  "dosya": "components/SidebarSection.tsx"
+ },
+ "nova.sidebarWidth": {
+  "tur": "tercih",
+  "dosya": "services/usePanelSizes.ts"
+ },
+ "nova.split.ratio": {
+  "tur": "tercih",
+  "dosya": "App.tsx"
+ },
+ "nova.tabSets.v1": {
+  "tur": "icerik",
+  "dosya": "services/tabSets.ts"
+ },
+ "nova.task.history": {
+  "tur": "icerik",
+  "dosya": "services/taskHistory.ts"
+ },
+ "nova.termLayouts.v1": {
+  "tur": "icerik",
+  "dosya": "services/terminalLayout.ts"
+ },
+ "nova.termSplit.v1": {
+  "tur": "tercih",
+  "dosya": "services/terminalLayout.ts"
+ },
+ "nova.terminalHeight": {
+  "tur": "tercih",
+  "dosya": "services/usePanelSizes.ts"
+ },
+ "nova.theme.custom.v1": {
+  "tur": "icerik",
+  "dosya": "services/palettes.ts"
+ },
+ "nova.theme.names.v1": {
+  "tur": "icerik",
+  "dosya": "services/palettes.ts"
+ },
+ "nova.trust.restricted": {
+  "tur": "tercih",
+  "dosya": "services/trustService.ts"
+ },
+ "nova.usage.stats.v1": {
+  "tur": "icerik",
+  "dosya": "services/usageStats.ts"
+ },
+ "nova.welcome": {
+  "tur": "tercih",
+  "dosya": "services/settings.ts"
+ },
+ "nova.whatsNewPending": {
+  "tur": "tercih",
+  "dosya": "services/whatsNew.ts"
+ }
+}
