@@ -96,15 +96,15 @@ Hepsi koddan üretilir, elle yazılmaz; değer/anahtar/e-posta içermez.
 
 ## Dalga 8: Uygulama içi beyin gezgini v2 (NovaCode içinde, salt okunur, yerel)
 Mevcut: palet "Proje beyni", arama, bağlantı gezintisi, Editörde aç. Hepsi yazma/ağ/analitik **olmadan**.
-- [ ] **E1** Tam metin arama (bellek içi, not başına 256 KB sınırı, ilk açılışta tembel dizin). *M · d*
-- [ ] **E2** Geri bağlantılar paneli (bu notu kimler anıyor). *M · d*
-- [ ] **E3** Son açılanlar ve sabitlenenler (yalnız yerel ayar; KVKK: sunucuya gitmez). *S · d*
-- [ ] **E4** Mini bağlantı grafiği (SVG, derinlik 1, ≤ 40 düğüm; canvas/HTML yok). *L · o*
-- [ ] **E5** "Bu dosya için notlar": açık editör dosyasına göre `KOD-HARITASI` eşlemesi (bağlam menüsü + palet). *M · d*
-- [ ] **E6** Klavye gezinmesi ve erişilebilirlik denetimi (axe), RTL (Arapça) düzen kontrolü, 8 dil metin taşması. *M · d*
-- [ ] **E7** 400 not üstü için liste sanallaştırma + ilk açılış süre bütçesi (`perf` testi). *M · o*
+- [x] **E1** Tam metin arama (bellek içi, not başına 256 KB sınırı, ilk açılışta tembel dizin). *M · d* — **Bitti 31.12.2026:** Gezgin: ad/yol + gövde araması; notlar ilk aramada ya da ilk not açılışında tembel okunur (12'şerli gruplar, not başına 256 KB, yalnız bellek). Küçük harfli dizin bir kez kurulur.
+- [x] **E2** Geri bağlantılar paneli (bu notu kimler anıyor). *M · d* — **Bitti 31.12.2026:** Notun altında "Bu notu anan notlar" (en çok 30; gömme ve kendine bağlantı sayılmaz).
+- [x] **E3** Son açılanlar ve sabitlenenler (yalnız yerel ayar; KVKK: sunucuya gitmez). *S · d* — **Bitti 31.12.2026:** Üstte "Sabitlenenler" ve "Son açılanlar" (yalnız not yolu, `localStorage` `nova.brain.*`; sunucuya gitmez, ekranda belirtilir; bozuk veri ayıklanır).
+- [ ] **E4** *(ertelendi: SVG grafik ayrı dilim)* Mini bağlantı grafiği (SVG, derinlik 1, ≤ 40 düğüm; canvas/HTML yok). *L · o*
+- [ ] **E5** *(ertelendi: açık dosya bilgisi için App/palet bağlantısı gerekir)* "Bu dosya için notlar": açık editör dosyasına göre `KOD-HARITASI` eşlemesi (bağlam menüsü + palet). *M · d*
+- [x] **E6** Klavye gezinmesi ve erişilebilirlik denetimi (axe), RTL (Arapça) düzen kontrolü, 8 dil metin taşması. *M · d* — **Bitti 31.12.2026:** Kısmen: içindekiler `nav` etiketi, sabitle `aria-pressed`, liste `aria-current`, RTL için `paddingInlineStart`; arama kutusu etiketi güncellendi. axe taraması ve 8 dilde taşma ölçümü yapılmadı.
+- [ ] **E7** *(ertelendi: 226 notta liste hızlı; 400 üstünde gerekirse)* 400 not üstü için liste sanallaştırma + ilk açılış süre bütçesi (`perf` testi). *M · o*
 - [ ] **E8** "Beyin iskeleti kur" sihirbazı (yeni projeye `docs/brain` oluşturur): **yazma içerir, ayrı onay ister**. *L · y*
-- [ ] **E9** Gezgin not görünümü: uzun notlarda başlık anahatı (içindekiler), tablo ve görev listesi çizim kontrolü. *M · d*
+- [x] **E9** Gezgin not görünümü: uzun notlarda başlık anahatı (içindekiler), tablo ve görev listesi çizim kontrolü. *M · d* — **Bitti 31.12.2026:** Not başında başlık anahattı (3+ başlıkta, 3 düzey, kod bloğu atlanır). Tablo/görev listesi çizimi mevcut Markdown bileşenine bağlı, ayrıca ölçülmedi.
 
 ## Dalga 9: Kullanıcı belgeleri ve wiki
 - [ ] **W1** Wiki ekran görüntüleri: e2e ile üret (yerel), sürüm başına tazele. *L · d*
@@ -145,3 +145,4 @@ Mevcut: palet "Proje beyni", arama, bağlantı gezintisi, Editörde aç. Hepsi y
 | 31.12.2026 | F1, F2, F4–F7 (Dalga 5); F3 aracı hazır, uygulama onay bekliyor | bu PR | Şema `kasa-sema.mjs`, kişi adı alanı yok; 179 not için `--apply` kurucu onayı |
 | 31.12.2026 | D1–D3, D6, D8–D10, D12, D13 (Dalga 6) | bu PR | `docs/brain/katalog/` 8 üretilen belge; D4, D5, D7, D11 ertelendi |
 | 31.12.2026 | P1–P4, P8, P10 (kısmen), P11, P12 (Dalga 7) | bu PR | `beyin`, `NEREDE`, `kasa-stil`; P5, P6, P7, P9 ertelendi |
+| 31.12.2026 | E1, E2, E3, E6 (kısmen), E9 (Dalga 8) | bu PR | gezgin v2; E4, E5, E7 ertelendi, E8 kurucu onayı |

@@ -23,21 +23,21 @@
 		{
 			"id": "kat-1",
 			"type": "group",
-			"label": "2026-12 · 225 karar",
+			"label": "2026-12 · 226 karar",
 			"x": 456,
 			"y": -64,
 			"width": 468,
-			"height": 512,
+			"height": 484,
 			"color": "4"
 		},
 		{
 			"id": "ay-2026-12",
 			"type": "text",
-			"text": "## 2026-12\n\n- 31.12 Proje beyni iyileştirmeleri (Dalga 7)\n- 31.12 Katalog belgeleri (Dalga 6)\n- 31.12 Kasa ön yazı şeması (Dalga 5)\n- 31.12 Yeni üretilen tuvaller: iş akışı, bot PR, karar zaman çizelgesi, dış istek …\n- 31.12 Kasa yol haritası uygulanıyor (kurucu: \"hepsini uygula, sırayla aşamalı\")\n- 30.12 Proje beyni not gezgini (F4) ve Base \"bu hafta\" görünümü (D2), kurucu onayı\n\nTümü: [[DECISIONS]]",
+			"text": "## 2026-12\n\n- 31.12 Beyin gezgini v2 (Dalga 8)\n- 31.12 Proje beyni iyileştirmeleri (Dalga 7)\n- 31.12 Katalog belgeleri (Dalga 6)\n- 31.12 Kasa ön yazı şeması (Dalga 5)\n- 31.12 Yeni üretilen tuvaller: iş akışı, bot PR, karar zaman çizelgesi, dış istek …\n- 31.12 Kasa yol haritası uygulanıyor (kurucu: \"hepsini uygula, sırayla aşamalı\")\n\nTümü: [[DECISIONS]]",
 			"x": 480,
 			"y": 0,
 			"width": 420,
-			"height": 424,
+			"height": 396,
 			"color": "4"
 		},
 		{

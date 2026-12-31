@@ -171,4 +171,4 @@ Komut paletinde `>` yazıp "Düzen" ara: Odak (her şey kapalı), İnceleme (Git
 `.env` dosyalarında `=` sonrasındaki değer gri çubukla kapanır. Bu oturum için görmek istersen komut paletinden ".env gizli değerlerini göster/gizle" çalıştır. Bu yalnız görsel korumadır: seçip kopyalamak değeri yine verir. `.env` dosyaları yapay zekâya hiç gönderilmez.
 
 ## Proje beyni (not gezgini)
-Proje klasöründe `docs/brain` varsa komut paletinde "Proje beyni" yaz: notları uygulama içinde **salt okunur** gezersin (arama, çift köşeli bağlantıyla geçiş, "Editörde aç"). Notlar yalnız bu bilgisayarda okunur, hiçbir yere gönderilmez; yazma, silme ya da komut çalıştırma yoktur.
+Proje klasöründe `docs/brain` varsa komut paletinde "Proje beyni" yaz: notları uygulama içinde **salt okunur** gezersin (not içinde tam metin arama, çift köşeli bağlantıyla geçiş, "bu notu anan notlar", içindekiler, sabitleme ve son açılanlar, "Editörde aç"). Notlar yalnız bu bilgisayarda okunur, hiçbir yere gönderilmez (sabitlenen ve son açılan listeleri yalnız bu bilgisayarın yerel ayarında tutulur); yazma, silme ya da komut çalıştırma yoktur.
