@@ -43,7 +43,7 @@
 		{
 			"id": "surum",
 			"type": "text",
-			"text": "## Sürüm ve devir\n\n[[changelog.d/README|changelog.d]] · [[CHANGELOG]] · [[VERSIONS]]\n\n**Son sürümler:** [[v1.44.28]] · [[v1.44.27]] · [[v1.44.26]]\n\n**Devir:** [[durum.d/README|durum.d]] · [[AGENT]]",
+			"text": "## Sürüm ve devir\n\n[[changelog.d/README|changelog.d]] · [[CHANGELOG]] · [[VERSIONS]]\n\n**Son sürümler:** [[v1.44.29]] · [[v1.44.28]] · [[v1.44.27]]\n\n**Devir:** [[durum.d/README|durum.d]] · [[AGENT]]",
 			"x": 0,
 			"y": 604,
 			"width": 460,
