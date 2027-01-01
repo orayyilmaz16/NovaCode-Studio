@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.58 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Git kancaları:** Git panelinde depodaki kancalar salt okunur listelenir; güvenilmeyen klasörde çalışmadıkları belirtilir.
+
+### English
+#### New features
+- **Git hooks:** the Git panel lists repository hooks read-only and notes that they do not run in untrusted folders.
+
 ## 1.44.57 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe
