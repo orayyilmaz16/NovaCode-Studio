@@ -24,7 +24,6 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 ## Parçalar (otomatik)
 
 - [[20270101-200729-hex-gorunumu-e5a9|feat · Hex görünümü]] → [[search-palette]]
-- [[20270101-195550-tek-dosya-stash-75bb|improve · Git]] → [[git-github]] · [[source-control]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
