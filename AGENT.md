@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 01.01.2027: ED5 denetlendi: satır kısayolları zaten kısayol sayfasında; ipucu kartı yapılmadı. P3'te kalan büyük adaylar GZ6 (kayıtlı aramalar) ve GR10 (regex/renk aracı); kurucu yönü bekleniyor. <!-- alan: editor-tools -->
 - 01.01.2027: PF6 bitti (power-saver.test 5 denetim; pilde gerçek cihazda denenmedi); GV6 zaten vardı. P3 devam: GZ6, GR10, ED5. <!-- alan: settings -->
 - 01.01.2027: KS7 bitti: durum çubuğu öğeleri ayarları (statusbar-items.test 4 denetim). P3 devam: GZ6, PF6, GV6, GR10, ED5. <!-- alan: settings -->
 - 01.01.2027: GV9 bitti: güvenlik tanı raporu (security-report.test 6 denetim); gerçek Electron'da elle denenmedi. P3 devam: GZ6, KS7, PF6, GV6, GR10, ED5. <!-- alan: security-kvkk -->
@@ -164,5 +165,4 @@ Kurallar:
 - 01.01.2027: OR1 tasarım notu yazıldı (details/ortak-oturum-guvenlik-tasarimi); Açık: OR1 için kurucu kararları (davet üretimi, varsayılan rol/süre, belirteç geçişi) bekleniyor, kod yazılmadı. <!-- alan: collab-invite -->
 - 01.01.2027: TR3 bitti: görevlere env alanı (tasks.test 4 denetim); gerçek terminalde elle denenmedi. Kalan P2: OR1 ortak oturum güvenliği. <!-- alan: terminal -->
 - 01.01.2027: GT1 kısmen bitti: silinen dal geri getirme ipucu (karşılaştırma/silme zaten vardı). Kalan P2: TR3 çalıştırma yapılandırmaları, OR1 ortak oturum güvenliği. <!-- alan: source-control -->
-- 01.01.2027: EK1 bitti: yüklü kartta güven satırı (trustSummary). Kalan P2: GT1 dal paneli, TR3 çalıştırma yapılandırmaları, OR1 ortak oturum güvenliği. <!-- alan: extensions -->
 <!-- durum:end -->

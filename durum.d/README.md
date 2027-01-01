@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20270101-131332-ed5-denetim-14d2|01.01.2027 · ed5-denetim]] → [[editor-tools]]
 - [[20270101-123307-pf6-guc-tasarrufu-bc50|01.01.2027 · pf6-guc-tasarrufu]] → [[settings]]
 - [[20270101-122009-ks7-durum-ogeleri-d1d7|01.01.2027 · ks7-durum-ogeleri]] → [[settings]]
 - [[20270101-120846-gv9-tani-raporu-f6d3|01.01.2027 · gv9-tani-raporu]] → [[security-kvkk]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261231-193314-proje-g4c-bfe8|31.12.2026 · proje-g4c]] → [[security-kvkk]]
 - [[20261231-182318-proje-g4b-a8aa|31.12.2026 · proje-g4b]] → [[security-kvkk]]
 - [[20261231-181241-proje-g3b-857d|31.12.2026 · proje-g3b]] → [[monitoring]]
-- [[20261231-175756-proje-g3-831c|31.12.2026 · proje-g3]] → [[monitoring]]
 - [[20261231-165856-proje-dalga-6d-69b1|31.12.2026 · proje-dalga-6d]] → [[ui-design]]
 - [[20261231-153152-proje-dalga-6-hazirlik-3508|31.12.2026 · proje-dalga-6-hazirlik]] → [[security-kvkk]]
 - [[20261231-145525-proje-e2-e4-80df|31.12.2026 · proje-e2-e4]] → [[docs/brain/actions/audit|audit]]
