@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.60 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Pull request:** PR ayrıntısında değişen dosyalar ve +/- sayıları listelenir (salt okunur).
+
+### English
+#### Improvements
+- **Pull requests:** PR details now list changed files with +/- counts (read-only).
+
 ## 1.44.59 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe
