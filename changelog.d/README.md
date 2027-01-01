@@ -24,7 +24,6 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 ## Parçalar (otomatik)
 
 - [[20270101-194515-disk-kullanimi-fd67|improve · Disk kullanımı]] → [[settings]]
-- [[20270101-193635-katlama-komutlari-89eb|improve · Katlama]] → [[search-palette]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

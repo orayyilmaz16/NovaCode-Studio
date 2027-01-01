@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.62 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Katlama:** komut paletine tümünü katla/aç, yorum bloklarını katla ve seviye 1-3 komutları eklendi.
+
+### English
+#### Improvements
+- **Folding:** the command palette gained fold/unfold all, fold block comments and fold level 1-3.
+
 ## 1.44.61 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe
