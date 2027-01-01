@@ -225,6 +225,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   openLink: (url) => ipcRenderer.invoke('app:openLink', url),
   revealInFolder: (target) => ipcRenderer.invoke('app:reveal', target),
   memoryUsage: () => ipcRenderer.invoke('app:memory'),
+  netActivity: () => ipcRenderer.invoke('privacy:net'),
+  netActivityClear: () => ipcRenderer.invoke('privacy:netClear'),
   // Yerel çökme günlüğü (yalnız bu cihazda): arayüz hatasını bildirir; sayı/metin/silme Ayarlar → Hakkında içindir
   crashlog: {
     report: (kind, info) => ipcRenderer.send('crashlog:report', String(kind), info && typeof info === 'object' ? { name: String(info.name || ''), message: String(info.message || ''), stack: String(info.stack || '') } : String(info || '')),

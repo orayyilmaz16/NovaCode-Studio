@@ -141,6 +141,7 @@ function createWindow() {
     autoHideMenuBar: true,
   });
 
+  try { require('./electron/security/net-log.cjs').attach(mainWindow.webContents.session, netLog); } catch { /* gözlemci yoksa uygulama yine çalışır */ } // GV1: yalnız ana bilgisayar sayacı
   // Yalnız uygulamanın kendi sayfasına: tam ekran (F11 / Düzen menüsü) ve dikte için mikrofon; diğer tüm izinler reddedilir.
   mainWindow.webContents.session.setPermissionRequestHandler((wc, permission, cb, details) => {
     if (permission === 'fullscreen') { cb(wc === mainWindow.webContents); return; }
@@ -246,6 +247,8 @@ function createWindow() {
 // ----------------------------------------------------
 // Özel pencere düğmeleri: yalnız ana pencerenin kendi sayfasından gelen çağrılar kabul edilir.
 const fromMain = (e) => mainWindow && !mainWindow.isDestroyed() && e.sender === mainWindow.webContents;
+const netLog = require('./electron/security/net-log.cjs').createNetLog();
+require('./electron/security/net-log.cjs').register({ ipcMain, fromMain, log: netLog }); // privacy:net (GV1)
 
 // Yerel çökme günlüğü (QA): yalnız bu cihazda, ağa gitmez, kişisel veri yazılmaz; Ayarlar → Hakkında'dan görülür/silinir.
 // Ayrıntı ve KVKK: docs/brain/actions/qa-automation.md

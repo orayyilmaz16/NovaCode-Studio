@@ -73,3 +73,5 @@ In a shared editing room you can send short messages (shown at your cursor) and 
 - **My local data:** Settings > About shows a summary of the local entries on this device (values are never shown), lets you export them (preferences only by default) and delete them (content / everything). It all stays on this device.
 
 - **Memory usage:** Settings > About shows memory use by process type and warns above 1,500 MB.
+
+- **Network activity:** Settings > About shows which hosts the app window contacted this session and how often (no paths or content; background requests are out of scope).

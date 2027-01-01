@@ -13,7 +13,7 @@
 		{
 			"id": "preload",
 			"type": "text",
-			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **359** kanal kaydı, 10 kod alanında.",
+			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **361** kanal kaydı, 10 kod alanında.",
 			"x": 0,
 			"y": 0,
 			"width": 420,
@@ -113,7 +113,7 @@
 		{
 			"id": "ipc-8",
 			"type": "text",
-			"text": "## electron/security (8 kanal)\n\nÖnekler: `trust` 5 · `secrets` 3\n\nİzleyen aksiyonlar: [[security-kvkk]]",
+			"text": "## electron/security (10 kanal)\n\nÖnekler: `trust` 5 · `secrets` 3 · `privacy` 2\n\nİzleyen aksiyonlar: [[security-kvkk]]",
 			"x": 660,
 			"y": 1624,
 			"width": 420,

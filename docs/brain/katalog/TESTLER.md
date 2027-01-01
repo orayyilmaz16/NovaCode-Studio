@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 0b29ef787169
+kaynak-ozeti: d8f2fb67a969
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `0b29ef787169`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `d8f2fb67a969`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-400 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+401 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -247,6 +247,7 @@ kaynak-ozeti: 0b29ef787169
 | `model-compare.test.cjs` | Yanıt karşılaştırma (G42): src/services/modelCompare.ts, 'compare' istemi, panel bağlantısı, 8 dil. Çalıştırma: node scripts/tests/model-com | [[actions/ai-assistant|ai-assistant]] |
 | `model-route.test.cjs` | Model yönlendirme (G29): açıklama/özet için ayrı model ayarı; yalnız kurulu ve güvenli adlı model kullanılır, aksi halde otomatik seçim. | [[actions/ai-assistant|ai-assistant]] |
 | `named-layouts.test.cjs` | Adlandırılmış düzenler (G67): src/services/namedLayouts.ts saf mantığı + usePanelState/palet bağlantıları + 8 dil. | [[actions/ui-design|ui-design]] |
+| `net-log.test.cjs` | electron/security/net-log.cjs: gizlilik panosu ağ sayacı (GV1). Yalnız ana bilgisayar adı; kapsam sınırı arayüzde yazılı. | [[actions/security-kvkk|security-kvkk]] |
 | `netguard.test.cjs` | Ağ koruması testleri: özel/yerel adres sınıflandırma (IPv4/IPv6/gömülü), alan adı çözümleme + pinleme (DNS rebinding), | [[actions/security-kvkk|security-kvkk]] |
 | `next-edit.test.cjs` | Sonraki düzenleme tahmini (G32): örüntü çıkarma, aday bulma, gürültü eşiği, Monaco bağlantısı, ayar, 8 dil. Çalıştırma: node scripts/tests/n | [[actions/editor-tools|editor-tools]] |
 | `not-dogrula.test.cjs` | "doğrulandı" işareti: yazım biçimi, tekrar çalıştırma, vault bloğunu bozmama, bekçinin bayatlık sayacına etkisi, sahip kontrolü saf işlevler | [[actions/obsidian|obsidian]] |
