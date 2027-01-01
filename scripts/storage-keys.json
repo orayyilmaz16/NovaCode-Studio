@@ -166,6 +166,10 @@
   "tur": "icerik",
   "dosya": "services/debugStore.ts"
  },
+ "nova.debug.conds.v1": {
+  "tur": "icerik",
+  "dosya": "services/debugStore.ts"
+ },
  "nova.debug.sections": {
   "tur": "tercih",
   "dosya": "services/panelSections.ts"

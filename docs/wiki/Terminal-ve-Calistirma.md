@@ -56,3 +56,5 @@ Görevi Çalıştır penceresi, listenin üstünde son çalıştırdığın gör
 Test sekmesinde "Kapsam boşluklarını bul" `coverage/lcov.info` (ya da istanbul `coverage-final.json`) dosyasını okur ve en çok kapsanmayan satır ve dal içeren dosyaları listeler. "Test öner" ajanı tam bu satırlar için başlatır. Rapor cihazından çıkmaz.
 
 - **Yalnız başarısızları çalıştır:** Test panelinde başarısız test varsa (jest, vitest, node test, pytest) tek düğmeyle yalnız onlar yeniden koşar.
+
+- **Koşullu kesme noktası ve günlük noktası:** hata ayıklama panelinde kesme noktası satırındaki kalem düğmesiyle koşul (`i > 3`) ya da günlük noktası (`log: i={i}`) gir; günlük noktası durmadan konsola yazar.

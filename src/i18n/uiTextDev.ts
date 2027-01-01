@@ -65,6 +65,12 @@ export const DEV_TEXT = {
   dbgEvalPlaceholder: {
     tr: "İfade değerlendir…", en: "Evaluate expression…", de: "Ausdruck auswerten…", ru: "Вычислить выражение…", ar: "تقييم تعبير…", es: "Evaluar expresión…", fr: "Évaluer une expression…", az: "İfadəni qiymətləndir…",
   },
+  dbgCondEdit: {
+    tr: "Koşul veya günlük noktası", en: "Condition or logpoint", de: "Bedingung oder Logpoint", ru: "Условие или logpoint", ar: "شرط أو نقطة تسجيل", es: "Condición o logpoint", fr: "Condition ou logpoint", az: "Şərt və ya logpoint",
+  },
+  dbgCondPlaceholder: {
+    tr: "Koşul (ör. i > 3) ya da log: mesaj {x}", en: "Condition (e.g. i > 3) or log: message {x}", de: "Bedingung (z. B. i > 3) oder log: Nachricht {x}", ru: "Условие (напр. i > 3) или log: сообщение {x}", ar: "شرط (مثل i > 3) أو log: رسالة {x}", es: "Condición (p. ej. i > 3) o log: mensaje {x}", fr: "Condition (ex. i > 3) ou log : message {x}", az: "Şərt (məs. i > 3) və ya log: mesaj {x}",
+  },
   dbgToggleBp: {
     tr: "Kesme noktası ekle/kaldır (F9)", en: "Toggle breakpoint (F9)", de: "Haltepunkt umschalten (F9)", ru: "Переключить точку останова (F9)", ar: "تبديل نقطة التوقف (F9)", es: "Alternar punto de interrupción (F9)", fr: "Basculer le point d’arrêt (F9)", az: "Dayanma nöqtəsini dəyiş (F9)",
   },

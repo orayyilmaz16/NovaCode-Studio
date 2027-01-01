@@ -56,3 +56,5 @@ The Run Task window lists your recently run tasks (with how many times and when)
 In the Test tab, "Find coverage gaps" reads `coverage/lcov.info` (or istanbul's `coverage-final.json`) and lists the files with the most uncovered lines and branches. "Suggest tests" starts the agent on exactly those lines. The report stays on your device.
 
 - **Run failed only:** when tests fail in the Test panel (jest, vitest, node test, pytest), one button re-runs just those.
+
+- **Conditional breakpoints and logpoints:** use the pencil button on a breakpoint row in the debug panel to enter a condition (`i > 3`) or a logpoint (`log: i={i}`); a logpoint prints without pausing.

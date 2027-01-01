@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowDownToLine, ArrowUpFromLine, Bug, ChevronRight, ChevronsDownUp, ChevronsUpDown, Pause, Play, Plus, Square, StepForward, X } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpFromLine, Bug, ChevronRight, ChevronsDownUp, ChevronsUpDown, Pause, Pencil, Play, Plus, Square, StepForward, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextDev'; // hata ayıklama metinleri (gecikmeli yüklenen ek sözlük)
 import {
   clearBreakpoints, evalExpr, isDebuggable, pauseDebug, resumeDebug, selectFrame, startDebug, stepInto, stepOut, stepOver, stopDebug,
-  toggleBreakpoint, useDebug
+  setBreakpointCondition, toggleBreakpoint, useDebug
 } from '../services/debugStore';
 import { addWatch, buildDebugContext, hasDebugSignal, loadWatches, saveWatches, toWatchValue, type WatchValue } from '../services/debugAi';
 import { setAllSections, toggleSection, useAllSectionsOpen, useSectionOpen } from '../services/panelSections';
@@ -114,6 +114,8 @@ export const DebugPanel: React.FC<Props> = ({ rootPath, activeFile, onOpenFile }
   const canStart = !!rootPath && !!activeFile?.path && isDebuggable(activeFile.name);
   const live = s.status !== 'idle';
   const bpFiles = Object.entries(s.breakpoints);
+  const [bpEdit, setBpEdit] = useState<{ file: string; line: number } | null>(null);
+  const [bpDraft, setBpDraft] = useState('');
   const bpCount = bpFiles.reduce((n, [, l]) => n + l.length, 0);
   // Node'un iç çerçeveleri (dosyası olmayan) gürültü yapar: kullanıcı kodu varsa yalnız onlar gösterilir
   const userFrames = s.frames.filter((f) => f.file);
@@ -260,15 +262,37 @@ export const DebugPanel: React.FC<Props> = ({ rootPath, activeFile, onOpenFile }
           action={bpCount > 0 ? <button className="text-[10.5px] text-zinc-500 hover:text-rose-300 transition-colors duration-(--dur-fast)" onClick={clearBreakpoints}>{t('dbgRemoveAll')}</button> : undefined}
         >
           {bpCount === 0 && <p className="px-4 py-1 text-[11.5px] text-zinc-500 leading-snug">{t('dbgNoBreakpoints')}</p>}
-          {bpFiles.map(([file, lines]) => lines.map((l) => (
-            <div key={`${file}:${l}`} className="group flex items-center gap-2 h-6 px-3 text-[12px] hover:bg-nv-hover">
-              <span className="size-2.5 rounded-full bg-[#e51400] shrink-0" />
-              <button className="flex-1 min-w-0 flex items-baseline gap-2 text-start" onClick={() => onOpenFile(file, l)} title={file}>
-                <span className="truncate">{baseName(file)}</span><span className="text-zinc-500 text-[11px]">:{l}</span>
-              </button>
-              <button className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 text-zinc-500 hover:text-zinc-100" onClick={() => toggleBreakpoint(file, l)} aria-label={t('dbgToggleBp')}><X size={12} /></button>
-            </div>
-          )))}
+          {bpFiles.map(([file, lines]) => lines.map((l) => {
+            const cond = s.conditions[file]?.[l];
+            const isEdit = bpEdit?.file === file && bpEdit.line === l;
+            return (
+              <div key={`${file}:${l}`}>
+                <div className="group flex items-center gap-2 h-6 px-3 text-[12px] hover:bg-nv-hover">
+                  <span className={`size-2.5 shrink-0 ${cond ? (cond.startsWith('log:') ? 'rotate-45 rounded-[2px] bg-sky-400' : 'rounded-[2px] bg-amber-400') : 'rounded-full bg-[#e51400]'}`} />
+                  <button className="flex-1 min-w-0 flex items-baseline gap-2 text-start" onClick={() => onOpenFile(file, l)} title={cond ? `${file}\n${cond}` : file}>
+                    <span className="truncate">{baseName(file)}</span><span className="text-zinc-500 text-[11px]">:{l}</span>
+                    {cond && <span className="truncate text-[11px] text-zinc-500 font-mono">{cond}</span>}
+                  </button>
+                  <button className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 text-zinc-500 hover:text-zinc-100" onClick={() => { setBpEdit(isEdit ? null : { file, line: l }); setBpDraft(cond ?? ''); }} aria-label={t('dbgCondEdit')} title={t('dbgCondEdit')}><Pencil size={12} /></button>
+                  <button className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 text-zinc-500 hover:text-zinc-100" onClick={() => toggleBreakpoint(file, l)} aria-label={t('dbgToggleBp')}><X size={12} /></button>
+                </div>
+                {isEdit && (
+                  <div className="px-3 pb-1.5">
+                    <input
+                      autoFocus
+                      value={bpDraft}
+                      onChange={(e) => setBpDraft(e.target.value)}
+                      onKeyDown={(e) => { if (e.key === 'Enter') { setBreakpointCondition(file, l, bpDraft); setBpEdit(null); } else if (e.key === 'Escape') setBpEdit(null); }}
+                      placeholder={t('dbgCondPlaceholder')}
+                      aria-label={t('dbgCondEdit')}
+                      maxLength={500}
+                      className="w-full h-7 px-2 rounded bg-nv-input border border-nv-border text-[11.5px] font-mono text-zinc-100 outline-none focus:border-indigo-400/60"
+                    />
+                  </div>
+                )}
+              </div>
+            );
+          }))}
         </Section>
 
         <Section id="console" title={t('dbgConsole')}>

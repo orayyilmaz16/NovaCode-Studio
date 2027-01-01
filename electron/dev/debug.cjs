@@ -18,6 +18,8 @@ const trust = require('../security/trust.cjs');
 let api = { getWindow: () => null, getRoot: () => '' };
 let sess = null; // { child, ws, nextId, pending, scripts, frames, bpIds, exited }
 const bps = new Map(); // dosya (mutlak yol) -> satırlar (1 tabanlı)
+const conds = new Map(); // dosya -> Map(satır -> koşul/günlük metni) (HD1)
+const { toCondition } = require('./debug-bp.cjs');
 const MAX_BP = 500;
 
 let agentRun = null; // ajan oturumu (G50) sürerken olaylar arayüze gitmez, burada toplanır: { paused, output, exited }
@@ -88,7 +90,8 @@ async function applyBreakpoints(file) {
   const regex = scriptUrlRegex(file);
   for (const line of bps.get(file) || []) {
     try {
-      const r = await cdp('Debugger.setBreakpointByUrl', { lineNumber: line - 1, urlRegex: regex });
+      const condition = toCondition((conds.get(file) || new Map()).get(line));
+      const r = await cdp('Debugger.setBreakpointByUrl', { lineNumber: line - 1, urlRegex: regex, ...(condition ? { condition } : {}) });
       sess.bpIds.get(file).push(r.breakpointId);
       sess.bpFile.set(r.breakpointId, file);
       out.push({ line, verified: Array.isArray(r.locations) && r.locations.length > 0 });
@@ -209,6 +212,10 @@ function register({ getWindow, getRoot }) {
     if (!file) return { success: false, error: 'invalid-file' };
     const lines = [...new Set((Array.isArray(req.lines) ? req.lines : []).filter((n) => int(n, 1, 1000000)))].sort((a, b) => a - b).slice(0, MAX_BP);
     if (lines.length) bps.set(file, lines); else bps.delete(file);
+    // Koşul/günlük metinleri (HD1): yalnız geçerli satırlar için, düz nesne {satır: metin}; sınırlar debug-bp.cjs'de
+    const cm = new Map();
+    if (req.conds && typeof req.conds === 'object') for (const [k, v] of Object.entries(req.conds)) { const ln = Number(k); if (lines.includes(ln) && typeof v === 'string' && v.trim()) cm.set(ln, v.slice(0, 500)); }
+    if (cm.size) conds.set(file, cm); else conds.delete(file);
     return { success: true, breakpoints: sess ? await applyBreakpoints(file) : lines.map((line) => ({ line, verified: false })) };
   }));
   const simple = (method) => guard(async () => { await cdp(method); return { success: true }; });

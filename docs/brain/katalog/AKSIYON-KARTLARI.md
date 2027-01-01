@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Her aksiyon için amaç ve izlenen kod, test, ayrıntı sayıları
-kaynak-ozeti: bd71590f68b1
+kaynak-ozeti: 94fe40647a04
 ---
 # Aksiyon kimlik kartları
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `bd71590f68b1`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `94fe40647a04`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 47 aksiyon. İzlenen kod yolu (`watches`) ve koruyan test (`enforcedBy`) sayıları; ayrıntı sayısı `parent` ile. Ajan önce bu tabloya bakıp tek notu açar.
 
@@ -20,7 +20,7 @@ kaynak-ozeti: bd71590f68b1
 | [[actions/ci-cd|ci-cd]] | GitHub Actions, audit, bundle bütçesi ve yayın hattı (sıradaki işler: details/ci-cd-yol-haritasi) | 16 | 15 | 13 |
 | [[actions/collab-invite|collab-invite]] | Ortak çalışma daveti: oda kimliği + sunucu adresi tek satırda paylaşılır, belirteç davete girmez | 11 | 4 | 0 |
 | [[actions/data-viewers|data-viewers]] | CSV/TSV ızgara, JSON ağaç ve görsel görüntüleyici (salt okunur); metin dosyasında araç çubuğundan geçiş, ikili görselde  | 26 | 10 | 2 |
-| [[actions/debugging|debugging]] | Hata ayıklayıcı (Node/JavaScript): kesme noktası, adım adım, değişkenler, çağrı yığını | 7 | 4 | 0 |
+| [[actions/debugging|debugging]] | Hata ayıklayıcı (Node/JavaScript): kesme noktası, adım adım, değişkenler, çağrı yığını | 8 | 5 | 0 |
 | [[actions/devcontainer|devcontainer]] | Dev Container desteği: yapılandırma üretme ve terminali güvenli kapsayıcıda açma (Docker) | 5 | 5 | 0 |
 | [[actions/doc-sync|doc-sync]] | Her istem ve değişiklikte proje beyninin otomatik güncel tutulması (hatırlatma, denetim, değişiklik günlüğü) | 5 | 4 | 0 |
 | [[actions/editor-tools|editor-tools]] | Editör yardımcıları: yer imleri (Ctrl+Alt+K/L/J), satır sonu (LF/CRLF), sekme bağlam menüsü, girinti menüsü, satır/metin | 38 | 12 | 7 |
