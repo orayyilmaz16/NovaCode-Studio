@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 01.01.2027: GR7 hex görünümü bitti (hex-view.test 9 denetim); ekranda elle denenmedi. PDF yok. <!-- alan: data-viewers -->
 - 01.01.2027: GT4 bitti (git-stash-partial.test 11 denetim, gerçek git); arayüzde elle denenmedi. <!-- alan: source-control -->
 - 01.01.2027: PF5 bitti (disk-usage.test 6 denetim); ekranda elle denenmedi. <!-- alan: monitoring -->
 - 01.01.2027: ED2 palet komutları bitti (fold-commands.test 4 denetim); AJ3, AJ7, GR1, GR2, GV5 denetimde vardı. Katlama durumunu hatırlama yok. <!-- alan: editor-tools -->
@@ -164,5 +165,4 @@ Kurallar:
 - 01.01.2027: OR8 zaten vardı (token korumalı /metrics); yeni kod yok. P3 A ve B grupları bitti; C grubu talep gelince, kalanlar kurucu kararı bekliyor. <!-- alan: sync-deploy -->
 - 01.01.2027: GR9 bitti (log-language.test 8 denetim; editörde elle denenmedi). B grubunda kalan: OR8 eşitleme sunucusu sağlık sayfası. <!-- alan: editor-tools -->
 - 01.01.2027: GT8 bitti (git-hooks-list.test 4 denetim, gerçek git); arayüzde elle denenmedi. B grubunda kalan: GR9, OR8. <!-- alan: source-control -->
-- 01.01.2027: PR9 bitti (recent-pins.test 7 denetim; arayüzde elle denenmedi); GD7 zaten vardı (maskeli çökme günlüğü), NOVA_LOG gereksiz. B grubunda kalan: GT8, GR9, OR8. <!-- alan: smart-welcome -->
 <!-- durum:end -->

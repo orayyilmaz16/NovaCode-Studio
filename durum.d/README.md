@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20270101-200729-gr7-hex-09e1|01.01.2027 · gr7-hex]] → [[data-viewers]]
 - [[20270101-195551-gt4-stash-0a01|01.01.2027 · gt4-stash]] → [[source-control]]
 - [[20270101-194515-pf5-disk-ac24|01.01.2027 · pf5-disk]] → [[monitoring]]
 - [[20270101-193636-ed2-katlama-1bcc|01.01.2027 · ed2-katlama]] → [[editor-tools]]

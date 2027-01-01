@@ -12,6 +12,7 @@ const trustModule = require('../security/trust.cjs');
 const { SECRET_FILE } = require('../security/secret-files.cjs');
 const zip = require('./zip.cjs');
 const { readChunk } = require('./chunk-read.cjs');
+const { readBytes } = require('./bytes-read.cjs');
 
 /**
  * @param {object} ctx
@@ -457,6 +458,16 @@ function create(ctx) {
     } catch (err) {
       return { success: false, error: 'read-failed' };
     }
+  });
+
+  // Hex görünümü (GR7): salt okunur ham bayt penceresi; yol kuralları readChunk ile aynı (çalışma alanı ya da onaylı dosya), uzak dosya yok
+  ipcMain.handle('fs:readBytes', async (_event, filePath, offset, length) => {
+    try {
+      if (typeof filePath !== 'string' || !filePath || filePath.includes('\0')) return { success: false, error: 'invalid' };
+      if (ctx.getSsh().isRemote(filePath)) return { success: false, error: 'remote' };
+      if (!(withinWorkspace(filePath) || (isValidPath(filePath) && approvedFiles.has(approvalKey(filePath))))) return { success: false, error: 'outside' };
+      return await readBytes(filePath, offset, length);
+    } catch { return { success: false, error: 'read-failed' }; }
   });
 
   // Atomik yazma: aynı klasörde geçici dosyaya yaz, sonra rename (çökmede dosya kesilmez, ana süreç bloklanmaz).

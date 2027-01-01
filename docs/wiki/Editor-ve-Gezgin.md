@@ -198,3 +198,5 @@ Proje klasöründe `docs/brain` varsa komut paletinde "Proje beyni" yaz: notlar�
 - **Ek diller:** `.toml`, `.zig` ve `.kdl` dosyaları renklendirilir.
 
 - **Katlama:** komut paletinden tümünü katla/aç, yorum bloklarını katla ve seviye 1-3 komutları kullanılabilir.
+
+- **Hex görünümü:** komut paletinden "Hex görünümü" etkin dosyanın ham baytlarını salt okunur gösterir.

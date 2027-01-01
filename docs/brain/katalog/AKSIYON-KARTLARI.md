@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Her aksiyon için amaç ve izlenen kod, test, ayrıntı sayıları
-kaynak-ozeti: 87fc4ac41357
+kaynak-ozeti: 095c37e806fb
 ---
 # Aksiyon kimlik kartları
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `87fc4ac41357`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `095c37e806fb`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 47 aksiyon. İzlenen kod yolu (`watches`) ve koruyan test (`enforcedBy`) sayıları; ayrıntı sayısı `parent` ile. Ajan önce bu tabloya bakıp tek notu açar.
 
@@ -19,7 +19,7 @@ kaynak-ozeti: 87fc4ac41357
 | [[actions/brain-maintenance|brain-maintenance]] | Proje beynini (docs/brain) güncel ve tutarlı tutmak | 3 | 2 | 5 |
 | [[actions/ci-cd|ci-cd]] | GitHub Actions, audit, bundle bütçesi ve yayın hattı (sıradaki işler: details/ci-cd-yol-haritasi) | 16 | 15 | 13 |
 | [[actions/collab-invite|collab-invite]] | Ortak çalışma daveti: oda kimliği + sunucu adresi tek satırda paylaşılır, belirteç davete girmez | 11 | 4 | 1 |
-| [[actions/data-viewers|data-viewers]] | CSV/TSV ızgara, JSON ağaç ve görsel görüntüleyici (salt okunur); metin dosyasında araç çubuğundan geçiş, ikili görselde  | 26 | 10 | 2 |
+| [[actions/data-viewers|data-viewers]] | CSV/TSV ızgara, JSON ağaç ve görsel görüntüleyici (salt okunur); metin dosyasında araç çubuğundan geçiş, ikili görselde  | 29 | 11 | 2 |
 | [[actions/debugging|debugging]] | Hata ayıklayıcı (Node/JavaScript): kesme noktası, adım adım, değişkenler, çağrı yığını | 8 | 5 | 0 |
 | [[actions/devcontainer|devcontainer]] | Dev Container desteği: yapılandırma üretme ve terminali güvenli kapsayıcıda açma (Docker) | 5 | 5 | 0 |
 | [[actions/doc-sync|doc-sync]] | Her istem ve değişiklikte proje beyninin otomatik güncel tutulması (hatırlatma, denetim, değişiklik günlüğü) | 5 | 4 | 0 |
