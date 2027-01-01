@@ -23,8 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20270101-075539-ayar-arama-esanlam-8daf|improve · Ayar araması]] → [[settings]] · [[i18n]] · [[search-palette]]
-- [[20270101-073745-npm-run-doctor-ada0|docs · Geliştirici aracı]] → [[docs/brain/actions/audit|audit]] · [[explorer]] · [[git-github]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
