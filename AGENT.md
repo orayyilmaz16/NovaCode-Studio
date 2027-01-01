@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 01.01.2027: OR1 tasarım notu yazıldı (details/ortak-oturum-guvenlik-tasarimi); Açık: OR1 için kurucu kararları (davet üretimi, varsayılan rol/süre, belirteç geçişi) bekleniyor, kod yazılmadı. <!-- alan: collab-invite -->
 - 01.01.2027: TR3 bitti: görevlere env alanı (tasks.test 4 denetim); gerçek terminalde elle denenmedi. Kalan P2: OR1 ortak oturum güvenliği. <!-- alan: terminal -->
 - 01.01.2027: GT1 kısmen bitti: silinen dal geri getirme ipucu (karşılaştırma/silme zaten vardı). Kalan P2: TR3 çalıştırma yapılandırmaları, OR1 ortak oturum güvenliği. <!-- alan: source-control -->
 - 01.01.2027: EK1 bitti: yüklü kartta güven satırı (trustSummary). Kalan P2: GT1 dal paneli, TR3 çalıştırma yapılandırmaları, OR1 ortak oturum güvenliği. <!-- alan: extensions -->
@@ -164,5 +165,4 @@ Kurallar:
 - 01.01.2027: KS1 bitti: ayar araması eşanlamlıları (16 grup). Sıradaki P2: AJ5, PF2, GV3, EK1, GZ1/GZ4 denetimi. <!-- alan: settings -->
 - 01.01.2027: GD2 bitti: `npm run doctor`. P2 denetimi: ED1, ER3, TP1 zaten vardı. Sıradaki P2 eksikler: AJ5 ajan süre/belirteç göstergesi, PF2 bellek göstergesi, KS1 ayar eşanlamlıları, GV3 gizli bilgi tarayıcısı, EK1 eklenti güven özeti. <!-- alan: audit -->
 - 01.01.2027: P1 turu bitti: ED3, ED6, GT7, HD3, GV2 yapıldı; GZ5, YZ2, YZ6, TR2, DL2, ER2, BS1, BS3, KS3, GT3 kodda zaten vardı (listede işaretli). Açık: GV1 gizlilik panosu (ağ isteği ana bilgisayar günlüğü, kapsam sınırı açık yazılmalı); DL2b biçimlendirici seçimi; sıradaki P2 maddeleri. <!-- alan: audit -->
-- 01.01.2027: GV2 bitti: Yerel verilerim paneli (localData.ts, 9 denetim). Denetim: YZ2, YZ6, BS3, ER2 kodda zaten vardı; kalan gerçekten eksik P1: GZ5 (değiştir önizlemesi), DL2, BS1, GV1, TR2. <!-- alan: security-kvkk -->
 <!-- durum:end -->
