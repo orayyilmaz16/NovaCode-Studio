@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20270101-120846-guvenlik-tani-raporu-ca0b|feat · Güvenlik tanı raporu]] → [[security-kvkk]] · [[settings]] · [[versioning]]
 - [[20270101-114812-metin-araclari-9336|feat · Metin araçları]]
 
 Bağlam: [[MAP]]

@@ -98,6 +98,24 @@ export const DEV_TEXT = {
   netClear: {
     tr: "Kaydı temizle", en: "Clear record", de: "Aufzeichnung löschen", ru: "Очистить запись", ar: "مسح السجل", es: "Borrar registro", fr: "Effacer le relevé", az: "Qeydi təmizlə",
   },
+  secRepTitle: {
+    tr: "Güvenlik tanı raporu", en: "Security diagnostics report", de: "Sicherheitsdiagnose", ru: "Отчёт диагностики безопасности", ar: "تقرير تشخيص الأمان", es: "Informe de diagnóstico de seguridad", fr: "Rapport de diagnostic de sécurité", az: "Təhlükəsizlik diaqnostika hesabatı",
+  },
+  secRepDesc: {
+    tr: "Sürümler, pencere güvenlik ayarları (contextIsolation, sandbox…), içerik güvenlik ilkesi (CSP) özeti ve güvenilen klasör sayısı. Yol, klasör adı ve kişisel veri içermez; yalnız bu cihazda üretilir, destek için kopyalayabilirsin.", en: "Versions, window security settings (contextIsolation, sandbox…), a content security policy (CSP) summary and the number of trusted folders. It contains no paths, folder names or personal data; it is produced on this device only and you can copy it for support.", de: "Versionen, Fenster-Sicherheitseinstellungen (contextIsolation, sandbox …), CSP-Zusammenfassung und Anzahl vertrauenswürdiger Ordner. Enthält keine Pfade, Ordnernamen oder personenbezogenen Daten; wird nur auf diesem Gerät erzeugt und kann für den Support kopiert werden.", ru: "Версии, настройки безопасности окна (contextIsolation, sandbox…), сводка политики CSP и число доверенных папок. Без путей, имён папок и личных данных; создаётся только на этом устройстве, можно скопировать для поддержки.", ar: "الإصدارات وإعدادات أمان النافذة (contextIsolation وsandbox…) وملخص سياسة أمان المحتوى (CSP) وعدد المجلدات الموثوقة. لا تحتوي على مسارات أو أسماء مجلدات أو بيانات شخصية؛ تُنشأ على هذا الجهاز فقط ويمكنك نسخها للدعم.", es: "Versiones, ajustes de seguridad de la ventana (contextIsolation, sandbox…), resumen de la política CSP y número de carpetas de confianza. No incluye rutas, nombres de carpetas ni datos personales; se genera solo en este dispositivo y puedes copiarlo para soporte.", fr: "Versions, réglages de sécurité de la fenêtre (contextIsolation, sandbox…), résumé de la politique CSP et nombre de dossiers approuvés. Aucun chemin, nom de dossier ni donnée personnelle ; généré uniquement sur cet appareil, copiable pour le support.", az: "Versiyalar, pəncərə təhlükəsizlik ayarları (contextIsolation, sandbox…), CSP xülasəsi və etibarlı qovluqların sayı. Yol, qovluq adı və şəxsi məlumat yoxdur; yalnız bu cihazda yaradılır, dəstək üçün kopyalaya bilərsən.",
+  },
+  secRepMake: {
+    tr: "Rapor oluştur", en: "Generate report", de: "Bericht erstellen", ru: "Создать отчёт", ar: "إنشاء التقرير", es: "Generar informe", fr: "Générer le rapport", az: "Hesabat yarat",
+  },
+  secRepCopy: {
+    tr: "Kopyala", en: "Copy", de: "Kopieren", ru: "Копировать", ar: "نسخ", es: "Copiar", fr: "Copier", az: "Kopyala",
+  },
+  secRepCopied: {
+    tr: "Kopyalandı.", en: "Copied.", de: "Kopiert.", ru: "Скопировано.", ar: "تم النسخ.", es: "Copiado.", fr: "Copié.", az: "Kopyalandı.",
+  },
+  secRepFail: {
+    tr: "Rapor oluşturulamadı ya da kopyalanamadı.", en: "The report could not be generated or copied.", de: "Der Bericht konnte nicht erstellt oder kopiert werden.", ru: "Не удалось создать или скопировать отчёт.", ar: "تعذّر إنشاء التقرير أو نسخه.", es: "No se pudo generar o copiar el informe.", fr: "Impossible de générer ou copier le rapport.", az: "Hesabat yaradıla və ya kopyalana bilmədi.",
+  },
   dbgToggleBp: {
     tr: "Kesme noktası ekle/kaldır (F9)", en: "Toggle breakpoint (F9)", de: "Haltepunkt umschalten (F9)", ru: "Переключить точку останова (F9)", ar: "تبديل نقطة التوقف (F9)", es: "Alternar punto de interrupción (F9)", fr: "Basculer le point d’arrêt (F9)", az: "Dayanma nöqtəsini dəyiş (F9)",
   },

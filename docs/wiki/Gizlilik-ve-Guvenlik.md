@@ -75,3 +75,5 @@ Ortak düzenleme odasında kısa mesaj (imlecinde görünür) gönderebilir, sat
 - **Bellek kullanımı:** Ayarlar > Hakkında süreç türüne göre bellek kullanımını gösterir; 1.500 MB üstünde uyarır.
 
 - **Ağ etkinliği:** Ayarlar > Hakkında, uygulama penceresinin bu oturumda hangi ana bilgisayarlara kaç istek gönderdiğini gösterir (yol ve içerik yok; arka plan istekleri kapsam dışı).
+
+- **Güvenlik tanı raporu:** Ayarlar > Hakkında > Rapor oluştur; sürümleri, pencere güvenlik ayarlarını ve CSP özetini kopyalanabilir metin olarak verir (yol ve kişisel veri yok).

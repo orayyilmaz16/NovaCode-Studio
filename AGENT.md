@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 01.01.2027: GV9 bitti: güvenlik tanı raporu (security-report.test 6 denetim); gerçek Electron'da elle denenmedi. P3 devam: GZ6, KS7, PF6, GV6, GR10, ED5. <!-- alan: security-kvkk -->
 - 01.01.2027: ED9 bitti: URL/JSON/Base64 seçim araçları (text-tools.test 8 denetim). P3 denetimi sürüyor: zaten olanlar dışında GZ6, KS7, PF6, GV6, GV9, GR10, ED5 eksik görünüyor. <!-- alan: editor-tools -->
 - 01.01.2027: DL2b bitti: Biome/Black seçimi (format-ext.cjs, 10 denetim); gerçek biome/black kurulu makinede elle denenmedi. Sıradaki: P3 maddeleri. <!-- alan: editor-tools -->
 - 01.01.2027: GV1 bitti: ağ etkinliği kartı (net-log.cjs, 11 denetim); gerçek Electron'da elle denenmedi (webRequest gözlemcisi). Sıradaki: DL2b biçimlendirici seçimi, sonra P3. <!-- alan: security-kvkk -->
@@ -164,5 +165,4 @@ Kurallar:
 - 01.01.2027: EK1 bitti: yüklü kartta güven satırı (trustSummary). Kalan P2: GT1 dal paneli, TR3 çalıştırma yapılandırmaları, OR1 ortak oturum güvenliği. <!-- alan: extensions -->
 - 01.01.2027: PF2 bitti: bellek kartı (memory-metrics.cjs, 6 denetim); gerçek Electron'da elle denenmedi. Kalan P2: EK1, GT1, TR3, OR1. <!-- alan: monitoring -->
 - 01.01.2027: HD1 bitti: koşullu kesme noktası ve günlük noktası (debug-bp.cjs, 13 denetim); gerçek Node hata ayıklamada elle denenmedi. Kalan P2 adayları: PF2, EK1, GT1, TR3, OR1, PR2 denetimi (PR2 zaten var). <!-- alan: debugging -->
-- 01.01.2027: GV3 bitti: commit öncesi gizli bilgi taraması (secret-scan.cjs, 14 denetim; IPC git:secretScan). AJ5 zaten vardı. Sıradaki P2: PF2 bellek göstergesi, EK1 eklenti güven özeti, GZ1/GZ4/GT1/GT4 denetimi. <!-- alan: security-kvkk -->
 <!-- durum:end -->
