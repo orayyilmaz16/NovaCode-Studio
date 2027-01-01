@@ -24,7 +24,6 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 ## Parçalar (otomatik)
 
 - [[20270101-161828-log-renklendirme-c301|improve · Günlük dosyaları]] → [[ui-design]]
-- [[20270101-160737-git-kancalari-3be7|feat · Git kancaları]] → [[git-github]] · [[terminal]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
