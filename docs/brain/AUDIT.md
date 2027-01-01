@@ -13,7 +13,7 @@ Son tarama: 01.01.2027 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: `SEC-HTTP` electron/security/net-log.cjs
+- Yeni/artan: yok
 - Giderilen: yok
 
 ## Güvenlik
