@@ -27,3 +27,6 @@ Seçili metin için bağlam menüsü/komut paleti: URL kodla/çöz, JSON kaçı�
 - **Kardeş notlar:** [[editor-nav-4-tur]] · [[editor-tools-diskle-karsilastir-23-12-2026-ikinci-tur]] · [[editor-tools-dorduncu-tur-24-12-2026]] · [[editor-tools-gezinti-izi-menusu-24-12-2026]] · [[editor-tools-sekme-gruplari-kaydedilmedi-ve-girinti-g]] · [[env-maske]] · [[sonraki-duzenleme]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
+
+## Katlama komutları (ED2, 01.01.2027)
+Komut paletine: tümünü katla/aç, yorum bloklarını katla, seviye 1-3'e katla. Hepsi Monaco'nun yerleşik eylemleridir (`editor.foldAll`, `unfoldAll`, `foldAllBlockComments`, `foldLevelN`); test kimliklerin paketteki Monaco'da gerçekten var olduğunu denetler. Kapsam dışı: katlama durumunu dosya başına hatırlama (ayrı, yerel depolama kararı). Test: `fold-commands.test.cjs`.

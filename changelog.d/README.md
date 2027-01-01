@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20270101-193635-katlama-komutlari-89eb|improve · Katlama]] → [[search-palette]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

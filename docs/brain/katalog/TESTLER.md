@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 56a72c11391c
+kaynak-ozeti: bcda4999b883
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `56a72c11391c`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `bcda4999b883`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-412 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+413 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -158,6 +158,7 @@ kaynak-ozeti: 56a72c11391c
 | `file-ops.test.cjs` | Gezgin dosya oluşturma/silme (src/services/fileOps.ts): yol kurma, sekme eşleme, hata yolları, çöp kutusu → kalıcı silme onayı. | [[actions/explorer|explorer]] |
 | `file-tree-utils.test.cjs` | Dosya ağacı yardımcıları (src/services/fileTreeUtils.ts, App.tsx'ten taşındı): bulma, düzleştirme, derinlik koruması, App bağı. | [[actions/explorer|explorer]] |
 | `file-undo.test.cjs` | Gezgin geri alma (src/services/fileUndo.ts): yığın sınırı, ters işlem planı, kaynak bağları, 8 dilli metinler. | [[actions/explorer|explorer]] |
+| `fold-commands.test.cjs` | Katlama komutları (ED2): palet girdileri Monaco'nun gerçekte tanımladığı eylem kimliklerine bağlı olmalı. | [[actions/editor-tools|editor-tools]] |
 | `format-ext.test.cjs` | electron/dev/format-ext.cjs: harici biçimlendirici (DL2b) güvenlik sınırları. | [[actions/editor-tools|editor-tools]] |
 | `formatter.test.cjs` | Prettier biçimlendirici servisi testi (saf modül, Vite SSR yükleyicisiyle). Çalıştırma: node scripts/tests/formatter.test.cjs | [[actions/settings|settings]] |
 | `from-comment.test.cjs` | Yorumdan kod üretme (G33): inlineEdit hazır talimatı + yorum satırı tespiti + editör eylemi. Çalıştırma: node scripts/tests/from-comment.tes | [[actions/ai-assistant|ai-assistant]] |

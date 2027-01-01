@@ -207,6 +207,11 @@ export function buildPaletteCommands(c: MenuContext): PaletteCommand[] {
   { id: 'find', label: t('cmdFind'), shortcut: 'Ctrl+F', run: () => runEditorAction('actions.find') },
   { id: 'replace', label: t('cmdReplace'), shortcut: 'Ctrl+H', run: () => runEditorAction('editor.action.startFindReplace') },
   { id: 'format', label: t('cmdFormat'), run: () => runEditorAction('editor.action.formatDocument') },
+  // Katlama (ED2): Monaco'nun yerleşik eylemleri; durum editörde kalır (katlama düzeni dosyaya yazılmaz)
+  { id: 'foldAll', label: t('cmdFoldAll'), run: () => runEditorAction('editor.foldAll') },
+  { id: 'unfoldAll', label: t('cmdUnfoldAll'), run: () => runEditorAction('editor.unfoldAll') },
+  { id: 'foldComments', label: t('cmdFoldComments'), run: () => runEditorAction('editor.foldAllBlockComments') },
+  ...[1, 2, 3].map((n) => ({ id: `foldLevel${n}`, label: t('cmdFoldLevel').replace('{n}', String(n)), run: () => runEditorAction(`editor.foldLevel${n}`) })),
   { id: 'newFile', label: t('newFile'), shortcut: 'Ctrl+N', run: L.handleNewUntitled },
   { id: 'openFolder', label: t('openFolder'), shortcut: 'Ctrl+O', run: () => void L.handleOpenFolderDialog() },
   { id: 'newProject', label: t('tplMenu'), run: openNewProject },

@@ -23,7 +23,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 
 ## ED. Editör çekirdeği
 - [x] **ED1** (P2) **Yapışkan kaydırma (sticky scroll) ayarları:** başlık/işlev satırlarının üstte sabit kalması için açma/kapama, satır sayısı ve tema. *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: yapışkan kaydırma ayarı (settingsSchema) · KVKK: yok
-- [ ] **ED2** (P2) **Dosyada akıllı katlama:** "tümünü katla/aç", seviye ile katlama, yorum bloklarını katlama, katlama durumunu dosya başına hatırlama (yalnız yerelde). *M · d* · KVKK: yok (yol bilgisi yerelde)
+- [x] **ED2** (P2) **Dosyada akıllı katlama:** "tümünü katla/aç", seviye ile katlama, yorum bloklarını katlama, katlama durumunu dosya başına hatırlama (yalnız yerelde). *M · d* · KVKK: yok (yol bilgisi yerelde) — **Bitti 01.01.2027:** palet komutları eklendi (tümünü katla/aç, yorumlar, seviye 1-3); katlama durumunu hatırlama yapılmadı
 - [x] **ED3** (P1) **Kaydederken eylemler:** satır sonu boşlukları, son satır sonu, import sıralama gibi seçilebilir kaydet eylemleri; proje `.editorconfig` ile uyumlu. *S · d* — **Bitti 01.01.2027:** .editorconfig (trim/son satır sonu) kaydetmede ayarın önüne geçer; indent/eol sonraki dilim · KVKK: yok
 - [ ] **ED4** (P3) **Çok imleç komutları:** sütun seçimi, "bir sonraki eşleşmeyi ekle" göstergesi, imleç geçmişi (geri/ileri). *M · d* · KVKK: yok
 - [x] **ED5** (P3) **Satır/blok kopyala-taşı kısayolları ve görsel ipuçları** için ilk kullanım ipuçları ("biliyor muydun" kartı, kapatılabilir). *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: satır taşı/kopyala/yorum kısayolları kısayol sayfasında; ilk kullanım ipucu kartı bilerek yapılmadı (kesici olur) · KVKK: yok
@@ -61,11 +61,11 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 ## AJ. Ajan ve otomasyon
 - [ ] **AJ1** (P2) **Ajan oturum kaydı ve yeniden oynatma:** hangi araç hangi dosyayı değiştirdi zaman çizelgesi, adım adım geri alma (kontrol noktaları üzerinde). *M · o* · KVKK: yerel, kullanıcı içeriği içerir
 - [ ] **AJ2** (P2) **Görev şablonları:** sık işler için parametreli ajan görevi ("bağımlılık güncelle ve test et"), onay kapılarıyla. *M · o* · KVKK: yok
-- [ ] **AJ3** (P2) **Ajan izin profilleri:** "salt oku", "dosya yaz", "komut çalıştır" gibi hazır profiller, proje başına hatırlama. *M · y* · KVKK: yok (güvenlik: varsayılan en kısıtlı)
+- [x] **AJ3** (P2) **Ajan izin profilleri:** "salt oku", "dosya yaz", "komut çalıştır" gibi hazır profiller, proje başına hatırlama. *M · y* · KVKK: yok (güvenlik: varsayılan en kısıtlı) — **Bitti 01.01.2027:** büyük ölçüde vardı: izin profilleri (tam/salt oku/klasör/test) ve otonomi varsayılanı "sor"; proje başına hatırlama yok
 - [ ] **AJ4** (P3) **Zamanlanmış/olay tetikli görevler:** kaydetmede, commit'te yerel kancalar (kullanıcı tanımlı, onaylı). *L · y* · KVKK: yok
 - [x] **AJ5** (P2) **Ajan maliyet/süre göstergesi:** belirteç ve süre sayacı, durdurma eşiği. *S · d* — **Bitti 01.01.2027:** denetimde büyük ölçüde vardı: mesaj başına ve oturum toplam belirteç, koşu süresi (usageStats); durdurma eşiği yok · KVKK: yok
 - [ ] **AJ6** (P3) **Alt ajan paralelliği için kaynak sınırı:** eşzamanlı görev sayısı, bellek uyarısı (delegasyon ayarıyla bağlı). *M · o* · KVKK: yok
-- [ ] **AJ7** (P2) **Onay penceresi iyileştirmesi:** komutun etkisini sade dille açıklama (cmd-effects), "bu oturumda hep izin ver" yerine dar kapsamlı izin. *M · o* · KVKK: yok
+- [x] **AJ7** (P2) **Onay penceresi iyileştirmesi:** komutun etkisini sade dille açıklama (cmd-effects), "bu oturumda hep izin ver" yerine dar kapsamlı izin. *M · o* · KVKK: yok — **Bitti 01.01.2027:** denetimde zaten vardı: komut etkisi açıklaması (cmd-effects) ve kademeli otonomi; dar kapsamlı izin denetlenmedi
 - [ ] **AJ8** (P2) **Ajan görev planı editörü:** planı adımlar olarak düzenleme, sırayı/öncelik değiştirme, adım atlama. *L · o* · KVKK: yok
 - [x] **AJ9** (P3) **Ajan çalışma ağacı (worktree) bakımı:** eski çalışma ağaçlarını listele/temizle, disk kullanımı. *S · d* · KVKK: yok — **Bitti 01.01.2027:** denetimde zaten vardı: ajan çalışma ağacı paneli (listele/kaldır)
 - [ ] **AJ10** (P3) **Ajan davranış testleri (değerlendirme seti):** sabit görev kümesiyle yerel modellerin başarı ölçümü (kendi makinesinde; sonuç paylaşılmaz). *L · o* · KVKK: yok
@@ -149,8 +149,8 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **EK9** (P3) **Temalar ve simge paketleri için Open VSX arama süzgeçleri:** yalnız tema, yalnız dil, derecelendirme. *S · d* · KVKK: arama sorgusu Open VSX'e gider (istek anında, anonim)
 
 ## GR. Görüntüleyiciler, not defteri ve veri araçları
-- [ ] **GR1** (P2) **CSV/TSV görüntüleyici:** sıralama, süzme, sütun gizleme, büyük dosyada sanallaştırma. *M · d* · KVKK: yerel dosya
-- [ ] **GR2** (P2) **JSON/YAML ağaç görünümü:** ara, büyük dosyada akış, yol kopyala (JSONPath). *M · d* · KVKK: yerel
+- [x] **GR1** (P2) **CSV/TSV görüntüleyici:** sıralama, süzme, sütun gizleme, büyük dosyada sanallaştırma. *M · d* · KVKK: yerel dosya — **Bitti 01.01.2027:** denetimde zaten vardı: CSV görüntüleyici (CsvView)
+- [x] **GR2** (P2) **JSON/YAML ağaç görünümü:** ara, büyük dosyada akış, yol kopyala (JSONPath). *M · d* · KVKK: yerel — **Bitti 01.01.2027:** denetimde zaten vardı: JSON ağaç ve akış görünümü (JsonTreeView, JsonStreamView)
 - [ ] **GR3** (P3) **SQLite iyileştirmesi:** sorgu geçmişi, şema diyagramı, sonucu CSV'ye aktar (salt okuma varsayılan). *M · o* · KVKK: veri tabanı yerel dosya
 - [ ] **GR4** (P3) **Not defteri (Jupyter benzeri):** hücre çıktısı grafiği, değişken denetçisi, kernel yeniden başlatma, `.ipynb` dışa aktar. *L · o* · KVKK: yerel çekirdek
 - [ ] **GR5** (P3) **Markdown geliştirmeleri:** içindekiler, tablo düzenleyici, görsel yapıştır (çalışma alanına kaydet), Mermaid önizleme. *M · d* · KVKK: yok
@@ -193,7 +193,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [x] **GV2** (P1) **Verilerimi dışa aktar ve sil:** yerel depo anahtarlarını (tercih/içerik) listeleme, dışa aktarma ve "hepsini temizle" (kayıt: scripts/storage-keys.json). *M · d* — **Bitti 01.01.2027:** Ayarlar > Hakkında > Yerel verilerim (özet, dışa aktar, içeriği/hepsini sil) · KVKK: KVKK m.11 hakları için yerel karşılık; silme kalıcı
 - [x] **GV3** (P2) **Gizli bilgi tarayıcısı (çalışma alanı):** commit öncesi gizli anahtar kalıbı uyarısı (yerel, kural listesi). *M · d* — **Bitti 01.01.2027:** commit öncesi tarama ve onay (yalnız dosya/satır/kural, değer yok); çalışma alanının tamamı değil, eklenen satırlar · KVKK: yerel
 - [ ] **GV4** (P2) **Çalışma alanı güveni iyileştirmesi:** klasör bazlı güven kaydı yönetimi, güveni geri alma, güvensiz modda neyin kapalı olduğunu özetleme. *M · o* · KVKK: yok
-- [ ] **GV5** (P2) **Bağımlılık güvenlik uyarıları:** `npm audit`/OSV sonucu gösterimi (yalnız kullanıcı isteğiyle ağ). *M · o* · KVKK: paket adları OSV'ye gider; istek anında bilgi
+- [x] **GV5** (P2) **Bağımlılık güvenlik uyarıları:** `npm audit`/OSV sonucu gösterimi (yalnız kullanıcı isteğiyle ağ). *M · o* · KVKK: paket adları OSV'ye gider; istek anında bilgi — **Bitti 01.01.2027:** denetimde zaten vardı: bağımlılık denetimi (depAudit)
 - [x] **GV6** (P3) **Dosya izinleri görünümü ve ikili dosya uyarıları** (çalıştırılabilir dosya açarken). *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: ikili dosya metin olarak açılmaz (uyarı günlüğü), dosyalar hiç çalıştırılmaz; izin görünümü yok · KVKK: yok
 - [ ] **GV7** (P3) **Yerel şifreli kasa:** API anahtarları gibi gizlileri `safeStorage` ile tek yerde tutma arayüzü (anahtar listesi, kullanım yeri, silme). *M · o* · KVKK: gizli yerelde şifreli, dışarı gitmez
 - [ ] **GV8** (P2) **Aydınlatma ve rıza ekranları tek yerde:** analitik, ortak düzenleme, MCP uzak sunucu, dikte rızalarını listeleme ve geri alma (B5 sonrası). *M · o* · KVKK: rıza kayıtları yerelde; metinler hukuk onayından sonra
