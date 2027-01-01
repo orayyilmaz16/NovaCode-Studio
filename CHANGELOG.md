@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.46 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Bellek göstergesi:** Ayarlar > Hakkında uygulamanın bellek kullanımını süreç türüne göre gösterir, yüksekse uyarır.
+
+### English
+#### New features
+- **Memory indicator:** Settings > About shows the app's memory use by process type and warns when it is high.
+
 ## 1.44.45 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe
