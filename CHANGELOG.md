@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.55 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Kayıtlı aramalar:** arama panelinde sorgu, seçenekler ve kapsam adla kaydedilip tek tıkla uygulanır.
+
+### English
+#### New features
+- **Saved searches:** the search panel can save a query with its options and scope under a name and re-apply it in one click.
+
 ## 1.44.54 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe
