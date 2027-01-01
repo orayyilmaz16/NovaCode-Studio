@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.52 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Güvenlik tanı raporu:** Ayarlar > Hakkında'dan sürümler, pencere güvenlik ayarları ve CSP özeti kopyalanabilir rapor olarak alınır; yol ve kişisel veri yok.
+
+### English
+#### New features
+- **Security diagnostics report:** Settings > About produces a copyable report of versions, window security settings and a CSP summary; no paths or personal data.
+
 ## 1.44.51 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe

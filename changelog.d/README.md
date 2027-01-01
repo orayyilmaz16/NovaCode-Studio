@@ -24,7 +24,6 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 ## Parçalar (otomatik)
 
 - [[20270101-122008-durum-cubugu-ogeleri-cdba|improve · Durum çubuğu]] → [[settings]] · [[editor-tools]] · [[git-github]]
-- [[20270101-120846-guvenlik-tani-raporu-ca0b|feat · Güvenlik tanı raporu]] → [[security-kvkk]] · [[settings]] · [[versioning]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
