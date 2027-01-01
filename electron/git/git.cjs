@@ -411,13 +411,33 @@ function register({ runGit, github, isValidPath }) {
 
   // ---- Commit öncesi gizli bilgi taraması (GV3): sahnelenmiş eklenen satırlar, yerel; yanıtta DEĞER yok (yalnız dosya/satır/kural) ----
   ipcMain.handle('git:secretScan', guard(async (repoPath, opts) => {
-    // opts.all: sahne boşken "hepsini commit et" yolu için izlenen dosyaların çalışma ağacı farkı (yeni, izlenmeyen dosyalar kapsam dışı)
-    const base = ['diff', '--no-color', '--no-ext-diff', '--no-textconv', '--unified=0'];
+    // opts.all: sahne boşken "hepsini commit et" yolu: izlenen dosyaların HEAD'e göre farkı + yeni (izlenmeyen) dosyalar (gizli dosya adları hariç, commitAll ile aynı kural)
     const all = typeof opts === 'object' && opts !== null && opts.all === true; // yalnız boolean bayrak kabul edilir
-    const r = await runGit(all ? [...base, 'HEAD'] : [...base, '--cached'], repoPath, { raw: true });
+    const scan = require('../security/secret-scan.cjs');
+    const base = ['diff', '--no-color', '--no-ext-diff', '--no-textconv', '--unified=0'];
+    let r = await runGit(all ? [...base, 'HEAD'] : [...base, '--cached'], repoPath, { raw: true });
+    if (!r.success && all) r = await runGit(base, repoPath, { raw: true }); // henüz commit yoksa yalnız çalışma ağacı
     if (!r.success) return bad('diff-failed');
-    const findings = require('../security/secret-scan.cjs').scanDiff(r.stdout);
-    return { success: true, findings };
+    let text = r.stdout;
+    if (all) {
+      const ls = await runGit(['ls-files', '--others', '--exclude-standard', '-z'], repoPath, { raw: true });
+      if (ls.success) {
+        const root = path.resolve(repoPath);
+        let budget = 2 * 1024 * 1024; // toplam okunacak en çok 2 MB, en çok 300 dosya
+        for (const rel of String(ls.stdout).split('\0').filter(Boolean).slice(0, 300)) {
+          if (SECRET_FILE.test(rel) || path.isAbsolute(rel) || rel.split(/[\\/]/).includes('..')) continue;
+          const full = path.resolve(root, rel);
+          if (!full.startsWith(root + path.sep)) continue;
+          try {
+            const st = fs.lstatSync(full);
+            if (!st.isFile() || st.size > 512 * 1024 || st.size > budget) continue; // sembolik bağ/büyük dosya atlanır
+            budget -= st.size;
+            text += scan.syntheticAddedDiff(rel.replace(/\\/g, '/'), fs.readFileSync(full, 'utf8'));
+          } catch { /* okunamayan dosya atlanır */ }
+        }
+      }
+    }
+    return { success: true, findings: scan.scanDiff(text) };
   }));
 
   // ---- Fark: bir dosyanın iki sürümü (arayüz Monaco DiffEditor'da gösterir) ----

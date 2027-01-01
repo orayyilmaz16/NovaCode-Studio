@@ -348,14 +348,26 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   const doCommit = async (e?: React.FormEvent, after: 'none' | 'push' | 'sync' = 'none') => {
     e?.preventDefault();
     if (!canCommit) return;
-    // Olası gizli bilgi taraması (GV3): yerel, yalnız dosya/satır/kural gösterilir (değer asla); kullanıcı yine de commit edebilir
-    try {
-      const sc = await api.gitSecretScan?.(repo, staged.length > 0 ? undefined : { all: true });
-      if (sc && sc.success && sc.findings.length > 0) {
-        const list = sc.findings.slice(0, 5).map((f) => `${f.file}:${f.line} (${f.rule})`).join('\n') + (sc.findings.length > 5 ? '\n…' : '');
-        if (!(await confirm(t('scmSecretWarn').replace('{n}', String(sc.findings.length)).replace('{list}', list), { danger: true }))) return;
-      }
-    } catch { /* tarama başarısızsa commit engellenmez */ }
+    // Olası gizli bilgi taraması (GV3): yerel, yalnız dosya/satır/kural gösterilir (değer asla); kullanıcı yine de commit edebilir.
+    // try/catch yalnız TARAMAYI sarar (tarama başarısızsa commit engellenmez); onay kutusu hatası commit'i sessizce geçirmez.
+    const scanOnce = async () => {
+      try {
+        const sc = await api.gitSecretScan?.(repo, staged.length > 0 ? undefined : { all: true });
+        return sc && sc.success ? sc.findings : [];
+      } catch { return []; }
+    };
+    const askSecrets = async (found: { file: string; line: number; rule: string }[]) => {
+      const list = found.slice(0, 5).map((f) => `${f.file}:${f.line} (${f.rule})`).join('\n') + (found.length > 5 ? '\n…' : '');
+      return confirm(t('scmSecretWarn').replace('{n}', String(found.length)).replace('{list}', list), { danger: true });
+    };
+    const sig = (f: { file: string; line: number; rule: string }[]) => f.map((x) => `${x.file}:${x.line}:${x.rule}`).join('|');
+    const found = await scanOnce();
+    if (found.length > 0) {
+      if (!(await askSecrets(found))) return;
+      // Onay sürerken sahne değişmiş olabilir: commit'ten hemen önce yeniden tara, fark varsa yeni listeyi tekrar sor
+      const again = await scanOnce();
+      if (sig(again) !== sig(found) && again.length > 0 && !(await askSecrets(again))) return;
+    }
     let ok = false;
     if (staged.length > 0) {
       ok = await run('commit', () => api.gitCommit(repo, message), t('gitCommitDone'));
