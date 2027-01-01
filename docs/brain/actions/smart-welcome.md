@@ -2,9 +2,9 @@
 action: smart-welcome
 purpose: Karşılama sayfasında cihaz içi alışkanlık modeline dayalı öneri ve bilgi kartları (frecency, Markov, gün saati); KVKK uyumlu, kapatılabilir
 reads: [BRAIN, security-kvkk, explorer, ui-design, motion]
-watches: [src/components/LandingPage.tsx, src/components/SmartWelcome.tsx, src/components/SplashScreen.tsx, src/components/GettingStarted.tsx, src/services/gettingStarted.ts]
+watches: [src/services/recentPins.ts, src/components/LandingPage.tsx, src/components/SmartWelcome.tsx, src/components/SplashScreen.tsx, src/components/GettingStarted.tsx, src/services/gettingStarted.ts]
 writes: [DECISIONS, AGENT]
-enforcedBy: [scripts/tests/smart-welcome.test.cjs, scripts/tests/help-a11y.test.cjs]
+enforcedBy: [scripts/tests/recent-pins.test.cjs, scripts/tests/smart-welcome.test.cjs, scripts/tests/help-a11y.test.cjs]
 triggers: ["karşılama", "akıllı karşılama", "öneri", "alışkanlık", "tahmin", "info card", "habits", "smart welcome"]
 type: aksiyon
 status: güncel
@@ -51,14 +51,18 @@ Ayarlar sayfasında ayrı anahtar (kontrol kartın içinde, tek tıkla), dosya a
 ## Başlarken listesi (23.12.2026)
 Karşılamada `SmartWelcome` üstünde 6 adımlık ilk kullanım listesi (`GettingStarted.tsx`, `gettingStarted.ts`, `nova.gettingStarted.v1`): ayrıntı, KVKK ve test [[docs/brain/actions/shortcuts|shortcuts]] notunda. Alışkanlık deposundan bağımsızdır; "Kapat" ve "Verileri sil" onu etkilemez, kendi "Rehberi gizle" düğmesi vardır. Karşılama ipuçları artık etkin kısayolu gösterir.
 
+## Son projeleri sabitleme (PR9, 01.01.2027)
+Karşılama ekranındaki "Son açılanlar" satırında iğne düğmesi: sabitlenen klasör listenin başında kalır (en çok 10, sabitleme sırasıyla). `nova.recent.pinned.v1` (içerik sınıfı: klasör yolu kullanıcı adı içerebilir; yalnız cihazda, ağa gitmez, "Yerel verilerim"den dışa aktarılır/silinir). Listede olmayan (silinmiş/unutulmuş) klasörün sabiti yok sayılır. Var olmayan yolları temizleme ve tek/toplu "listeden çıkar" zaten vardı (ana süreç `existsSync` ile doğrular). Kapsam dışı: git durumu rozeti, gruplama. Test: `recent-pins.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[BRAIN]] · [[security-kvkk]] · [[explorer]] · [[ui-design]] · [[motion]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
-- **Denetleyen testler:** `smart-welcome.test.cjs`, `help-a11y.test.cjs`
-- **İzlediği kod:** `src/components/LandingPage.tsx`, `src/components/SmartWelcome.tsx`, `src/components/SplashScreen.tsx`, `src/components/GettingStarted.tsx`, `src/services/gettingStarted.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `recent-pins.test.cjs`, `smart-welcome.test.cjs`, `help-a11y.test.cjs`
+- **İzlediği kod:** `src/services/recentPins.ts`, `src/components/LandingPage.tsx`, `src/components/SmartWelcome.tsx`, `src/components/SplashScreen.tsx`, `src/components/GettingStarted.tsx`, `src/services/gettingStarted.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[docs/brain/actions/shortcuts|shortcuts]] (kod ×2, test ×1) · [[ui-design]] (test ×1)
+- **Son devir notları:** [[20270101-155644-pr9-gd7-6b6d|01.01.2027 · pr9-gd7]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#26.12.2026 — ai Sonraki düzenleme tahmini (G32) model değil, deterministik örüntü tekrarı (yeni bağımlılık yok, veri cihazdan çıkmaz)|26.12.2026 — [ai  Sonraki düzenleme tahmini (G32): mode…]] · [[karar-2026-12#25.12.2026 — kvkk Terminalde " istek" komut önerisi varsayılan kapalı|25.12.2026 — [kvkk  Terminalde "# istek" komut önerisi …]] · [[karar-2026-12#08.12.2026 (Agent Window karşılama şema üstte, "Bu bilgisayar" sekmesi)|08.12.2026 (Agent Window karşılama: şema üstte, "Bu bil…]] · [[karar-2026-12#08.12.2026 (Agent Window karşılaması kaldırıldı)|08.12.2026 (Agent Window karşılaması kaldırıldı)]] · [[karar-2026-12#06.12.2026 — ai Akıllı karşılama (cihaz içi alışkanlık modeli)|06.12.2026 — [ai  Akıllı karşılama (cihaz içi alışkanlı…]]
 - **Son sürümler (tahmini):** [[v1.19.9]] · [[v1.19.6]]
 - **Harita:** [[MAP]]

@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Sözlük dosyası başına dil kapsamı
-kaynak-ozeti: c14408a28694
+kaynak-ozeti: 0da4050eec3e
 ---
 # i18n kapsama raporu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `c14408a28694`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `0da4050eec3e`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 53 sözlük dosyası, 8 dil (tr, en, de, ru, ar, es, fr, az). Sayı dil başına `dil: '…'` girdisidir; dillerden biri farklıysa **eksik** olabilir (kesin denetim `i18n.test.cjs`).
 
@@ -32,7 +32,7 @@ kaynak-ozeti: c14408a28694
 | `uiTextEdExplorer.ts` | 39 | 39 | 39 | 39 | 39 | 39 | 39 | 39 | evet |
 | `uiTextEdNav.ts` | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | evet |
 | `uiTextEditor.ts` | 51 | 51 | 51 | 51 | 51 | 51 | 51 | 51 | evet |
-| `uiTextExplorerNav.ts` | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | evet |
+| `uiTextExplorerNav.ts` | 14 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | evet |
 | `uiTextExtApi.ts` | 24 | 24 | 24 | 24 | 24 | 24 | 24 | 24 | evet |
 | `uiTextExtSandbox.ts` | 33 | 33 | 33 | 33 | 33 | 33 | 33 | 33 | evet |
 | `uiTextExtSig.ts` | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | evet |

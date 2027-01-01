@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20270101-155644-son-projeleri-sabitle-9d08|improve · Son projeler]] → [[qa-agile]] · [[smart-welcome]]
 - [[20270101-154612-yardim-wiki-d612|improve · Yardım menüsü]] → [[docs/brain/actions/shortcuts|shortcuts]] · [[ui-design]] · [[wiki]]
 
 Bağlam: [[MAP]]

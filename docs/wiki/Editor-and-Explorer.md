@@ -189,3 +189,5 @@ If the project folder has `docs/brain`, type "Project brain" in the command pale
 - **Power saving:** Settings > Appearance > Power saving; in Automatic mode animations are turned off while on battery.
 
 - **Saved searches:** use the bookmark button in the search panel to save a query with its options and scope under a name and re-apply it in one click.
+
+- **Pin recent projects:** use the pin next to a recent folder on the welcome screen to keep it at the top of the list.

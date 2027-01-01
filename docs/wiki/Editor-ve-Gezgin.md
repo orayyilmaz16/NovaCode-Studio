@@ -190,3 +190,5 @@ Proje klasöründe `docs/brain` varsa komut paletinde "Proje beyni" yaz: notlar�
 - **Güç tasarrufu:** Ayarlar > Görünüm > Güç tasarrufu; Otomatik seçiliyken pildeyken animasyonlar kapanır.
 
 - **Kayıtlı aramalar:** arama panelindeki yer imi düğmesiyle sorguyu, seçenekleri ve kapsamı adla kaydet; tek tıkla yeniden uygula.
+
+- **Son projeleri sabitle:** karşılama ekranında son açılan klasörün yanındaki iğneyle klasörü listenin başına sabitle.
