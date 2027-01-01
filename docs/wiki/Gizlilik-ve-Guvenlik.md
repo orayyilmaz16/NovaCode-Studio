@@ -73,3 +73,5 @@ Ortak düzenleme odasında kısa mesaj (imlecinde görünür) gönderebilir, sat
 - **Yerel verilerim:** Ayarlar > Hakkında bölümünde cihazdaki yerel kayıtların özeti (değerler gösterilmez), dışa aktarma (varsayılan yalnız tercihler) ve silme (içerik / hepsi) bulunur. Her şey yalnız bu cihazda kalır.
 
 - **Bellek kullanımı:** Ayarlar > Hakkında süreç türüne göre bellek kullanımını gösterir; 1.500 MB üstünde uyarır.
+
+- **Ağ etkinliği:** Ayarlar > Hakkında, uygulama penceresinin bu oturumda hangi ana bilgisayarlara kaç istek gönderdiğini gösterir (yol ve içerik yok; arka plan istekleri kapsam dışı).

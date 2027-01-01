@@ -48,6 +48,7 @@ import { ThemeGallery } from './ThemeGallery';
 import { WorkspaceSettingsIo } from './WorkspaceSettingsIo';
 import { LocalDataPanel } from './LocalDataPanel';
 import { MemoryPanel } from './MemoryPanel';
+import { NetActivityPanel } from './NetActivityPanel';
 import { OllamaManager } from './OllamaManager';
 import { LibraryPanel } from './LibraryPanel';
 import { EvalPanel } from './EvalPanel';
@@ -650,6 +651,7 @@ const About: React.FC = () => {
       </div>
       {msg && <p className={`text-[12px] ${msg.ok ? 'text-emerald-400' : 'text-rose-400'}`}>{msg.text}</p>}
       <WorkspaceSettingsIo />
+      <NetActivityPanel />
       <MemoryPanel />
       <LocalDataPanel />
       <CrashLog />

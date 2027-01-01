@@ -29,6 +29,7 @@ purpose: Ana süreçte kayıtlı IPC kanalları, konuya göre gruplu
 | nb | `nb:exportDoc`, `nb:exportPy`, `nb:restart`, `nb:run`, `nb:status`, `nb:stop` |
 | ports | `ports:kill`, `ports:list` |
 | preview | `preview:drop`, `preview:put` |
+| privacy | `privacy:net`, `privacy:netClear` |
 | pty | `pty:available`, `pty:profiles`, `pty:resize`, `pty:saveText`, `pty:start`, `pty:stop`, `pty:write` |
 | search | `search:cancel`, `search:files`, `search:recipes`, `search:replace`, `search:smart`, `search:structural`, `search:text` |
 | secrets | `secrets:get`, `secrets:has`, `secrets:set` |

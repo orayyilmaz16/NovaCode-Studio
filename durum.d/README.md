@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20270101-111809-gv1-ag-etkinligi-a8db|01.01.2027 · gv1-ag-etkinligi]] → [[security-kvkk]]
 - [[20270101-110222-or1-tasarim-1ebb|01.01.2027 · or1-tasarim]] → [[collab-invite]]
 - [[20270101-103909-tr3-gorev-env-3104|01.01.2027 · tr3-gorev-env]] → [[terminal]]
 - [[20270101-102157-gt1-dal-ipucu-1b5b|01.01.2027 · gt1-dal-ipucu]] → [[source-control]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261231-171700-proje-g4-5faa|31.12.2026 · proje-g4]] → [[security-kvkk]]
 - [[20261231-165856-proje-dalga-6d-69b1|31.12.2026 · proje-dalga-6d]] → [[ui-design]]
 - [[20261231-162015-proje-dalga-6c-055f|31.12.2026 · proje-dalga-6c]] → [[ui-design]]
-- [[20261231-160836-proje-dalga-6b-f390|31.12.2026 · proje-dalga-6b]] → [[ui-design]]
 - [[20261231-153152-proje-dalga-6-hazirlik-3508|31.12.2026 · proje-dalga-6-hazirlik]] → [[security-kvkk]]
 - [[20261231-145525-proje-e2-e4-80df|31.12.2026 · proje-e2-e4]] → [[docs/brain/actions/audit|audit]]
 - [[20261231-143715-proje-dalga-5-40f3|31.12.2026 · proje-dalga-5]] → [[docs/brain/actions/audit|audit]]

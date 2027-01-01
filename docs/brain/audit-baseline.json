@@ -350,6 +350,11 @@
    "k": "Q-TODO|src/services/todoSearch.ts",
    "n": 4,
    "sev": "düşük"
+  },
+  {
+   "k": "SEC-HTTP|electron/security/net-log.cjs",
+   "n": 1,
+   "sev": "düşük"
   }
  ]
 }

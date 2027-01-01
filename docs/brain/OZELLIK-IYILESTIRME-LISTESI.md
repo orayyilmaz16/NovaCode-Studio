@@ -189,7 +189,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **PF7** (P3) **Büyük dosya modu (H4 ile)** için eşik ayarı ve bilgi çubuğu. *M · d* · KVKK: yok
 
 ## GV. Güvenlik, gizlilik ve KVKK özellikleri
-- [ ] **GV1** (P1) **Gizlilik panosu:** uygulamanın hangi ağ adreslerine ne zaman gittiği (yalnız yerel kayıt, kullanıcı görür), bu oturumda giden istek sayısı. *M · d* · KVKK: yerel kayıt, içerik yok, oturumla sınırlı
+- [x] **GV1** (P1) **Gizlilik panosu:** uygulamanın hangi ağ adreslerine ne zaman gittiği (yalnız yerel kayıt, kullanıcı görür), bu oturumda giden istek sayısı. *M · d* — **Bitti 01.01.2027:** Ayarlar > Hakkında ağ etkinliği (yalnız pencere istekleri, ana bilgisayar adı; Node istekleri kapsam dışı, arayüzde yazılı) · KVKK: yerel kayıt, içerik yok, oturumla sınırlı
 - [x] **GV2** (P1) **Verilerimi dışa aktar ve sil:** yerel depo anahtarlarını (tercih/içerik) listeleme, dışa aktarma ve "hepsini temizle" (kayıt: scripts/storage-keys.json). *M · d* — **Bitti 01.01.2027:** Ayarlar > Hakkında > Yerel verilerim (özet, dışa aktar, içeriği/hepsini sil) · KVKK: KVKK m.11 hakları için yerel karşılık; silme kalıcı
 - [x] **GV3** (P2) **Gizli bilgi tarayıcısı (çalışma alanı):** commit öncesi gizli anahtar kalıbı uyarısı (yerel, kural listesi). *M · d* — **Bitti 01.01.2027:** commit öncesi tarama ve onay (yalnız dosya/satır/kural, değer yok); çalışma alanının tamamı değil, eklenen satırlar · KVKK: yerel
 - [ ] **GV4** (P2) **Çalışma alanı güveni iyileştirmesi:** klasör bazlı güven kaydı yönetimi, güveni geri alma, güvensiz modda neyin kapalı olduğunu özetleme. *M · o* · KVKK: yok

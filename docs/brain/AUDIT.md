@@ -6,7 +6,7 @@ Son tarama: 01.01.2027 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 ## Özet
 | Alan | Bulgu |
 |---|---|
-| Güvenlik | kritik 0 · yüksek 0 · orta 0 · düşük 0 |
+| Güvenlik | kritik 0 · yüksek 0 · orta 0 · düşük 1 |
 | Performans | kritik 0 · yüksek 0 · orta 1 · düşük 151 |
 | Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 38 |
 
@@ -19,17 +19,17 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Güvenlik
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| — | — | — | Bulgu yok |
+| düşük | SEC-HTTP | `electron/security/net-log.cjs:48` | Şifresiz http:// adresi |
 
 ## Performans
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| orta | PERF-BIGFILE | `src/components/SettingsPage.tsx:1` | 1201 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/components/SettingsPage.tsx:1` | 1203 satır: bölünmeli / memo ile ayrıştırılmalı |
 | düşük | PERF-DYN-RE | `src/components/Markdown.tsx:31` | Döngüde dinamik RegExp üretimi olabilir |
 | düşük | PERF-DYN-RE | `src/services/conflictAi.ts:26` | Döngüde dinamik RegExp üretimi olabilir |
 | düşük | PERF-DYN-RE | `src/services/symbolSearch.ts:11` | Döngüde dinamik RegExp üretimi olabilir |
 | düşük | PERF-LS-WRITE | `src/components/SearchPanel.tsx:155` | localStorage yazımı sık tetiklenen yolda (effect/işaretçi/giriş): debounce et |
-| düşük | PERF-SYNC-FS | `electron-main.cjs:114,116,458` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (3×) |
+| düşük | PERF-SYNC-FS | `electron-main.cjs:114,116,461` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (3×) |
 | düşük | PERF-SYNC-FS | `electron/ai/agent-container.cjs:52` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/ai/agent-worktree.cjs:18,19` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/ai/ai-prompts.cjs:26` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
@@ -126,19 +126,19 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 3 not): `ROADMAP.md` (2), `docs/brain/OZELLIK-IYILESTIRME-LISTESI.md` (3), `CODE_OF_CONDUCT.md` (4)
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): yok · gerekçeli ayrık: 5
-- Kasa ölçümü: 47 aksiyon, 144 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 400 test dosyası
+- Kasa ölçümü: 47 aksiyon, 144 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 401 test dosyası
 - Doğrulama tarihi (>180 gün, `verified` ya da eski işaretle; "içerik hâlâ doğru mu?"): yok
-- Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.7 KB, tipik işe başlangıç ≈ 6390 jeton; en büyükler: security-kvkk 17.8 KB (+ayrıntı 38 KB), ui-design 16.9 KB (+ayrıntı 42 KB), ai-assistant 16.8 KB (+ayrıntı 139 KB)
+- Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.7 KB, tipik işe başlangıç ≈ 6390 jeton; en büyükler: security-kvkk 18.9 KB (+ayrıntı 38 KB), ai-assistant 16.8 KB (+ayrıntı 139 KB), ui-design 16.8 KB (+ayrıntı 42 KB)
 - Tutarsız sayı (canlı belgelerde "N aksiyon/tuval/iş akışı" ≠ gerçek): yok
 - Yazım denetimi (el yazısı notlar): ISO tarih 0, e-posta 0, anahtar kalıbı 0
 - Ön yazı şeması: 219 not, 194 notta `status`, 0 hata
-- Grafik bütçesi: 506/600 not; en çok bağlı 10 notun kenar payı %36 (uyarı eşiği %45); en büyük merkezler: MAP.md (476), SURUM-HARITASI.md (214), VERSIONS.md (176), actions/security-kvkk.md (110)
+- Grafik bütçesi: 507/600 not; en çok bağlı 10 notun kenar payı %36 (uyarı eşiği %45); en büyük merkezler: MAP.md (476), SURUM-HARITASI.md (214), VERSIONS.md (176), actions/security-kvkk.md (110)
 - Bağlantı üçgeni (aksiyon → ayrıntı → test → karar; bilgi): kararda anılmayan 5/47 (collab-invite, http-client, preview, sync-deploy, wiki), ayrıntısı olmayan 23/47, testsiz 0/47
 - Dizin hijyeni (hiçbir notun bağlamadığı tuval/Base/ek: yok; yalnız .gitkeep taşıyan klasör: `docs/brain/ekler`)
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/400
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/401
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/components/SettingsPage.tsx` 1201, `src/components/FileTree.tsx` 1154, `src/types.ts` 1149, `src/components/GitPanel.tsx` 1146, `src/App.tsx` 1123, `src/components/AIAssistant.tsx` 1111
+- En büyük kaynak dosyalar: `src/components/SettingsPage.tsx` 1203, `src/components/FileTree.tsx` 1154, `src/types.ts` 1151, `src/components/GitPanel.tsx` 1146, `src/App.tsx` 1123, `src/components/AIAssistant.tsx` 1111
 - Üretim paketi (dist varsa): toplam JS 11540 KB; en büyük: xterm-BXnN4agy.js 322 KB, index-d8Wgr5uD.js 317 KB, babel-CzenBvJ4.js 312 KB, babel-BChUdTLU.js 311 KB
