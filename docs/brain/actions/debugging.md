@@ -63,7 +63,7 @@ Debug panelinde kesme noktası satırındaki kalem düğmesi bir metin kutusu a�
 - **Komşu aksiyonlar:** [[editor-tools]] (kod ×1) · [[http-client]] (kod ×1) · [[notebook]] (kod ×1) · [[testing]] (kod ×1)
 - **Son devir notları:** [[20270101-094410-hd1-kosullu-bp-182b|01.01.2027 · hd1-kosullu-bp]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#27.12.2026 — git Python hata ayıklama genişlemesi, komut etkilerinin geri alınması, yorum sayısı sınırı|27.12.2026 — [git  Python hata ayıklama genişlemesi, ko…]] · [[karar-2026-12#26.12.2026 — ai Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — [ai  Python ajan hata ayıklaması (G50) ve …]] · [[karar-2026-12#04.12.2026 — ai Hata ayıklama YZ açıklaması yalnız yerel model|04.12.2026 — [ai  Hata ayıklama YZ açıklaması yalnız ye…]] · [[karar-2026-11#12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)|12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)]]
-- **Son sürümler (tahmini):** [[v1.43.0]] · [[v1.18.0]] · [[v1.10.1]]
+- **Son sürümler (tahmini):** [[v1.44.45]] · [[v1.43.0]] · [[v1.18.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 
