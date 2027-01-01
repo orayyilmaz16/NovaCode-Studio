@@ -15,3 +15,5 @@ ba882de60da701ba6c44f6aa5c1e5ff3dbc06ebd:scripts/tests/draft-notes.test.cjs:gene
 5ee61e7f74c885f0b5d198f746a8cc53f1fe67f4:scripts/tests/terminal-blocks.test.cjs:generic-api-key:209
 68cd08a74af1d8ad269beb8ef6a1afb4f99ddc27:scripts/tests/error-loop.test.cjs:generic-api-key:33
 bd06aa896ea6cb6643405bf7567591ccc2d26c8f:scripts/tests/editor-nav4.test.cjs:generic-api-key:150
+# Sahte test verisi (secret-scan.test.cjs ilk sürümü; değer sonradan parçalandı, geçmiş taramada işaretli kalır)
+a7f31b8da63f0041b667d1ff47a4e900646c5203:scripts/tests/secret-scan.test.cjs:generic-api-key:17

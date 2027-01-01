@@ -14,7 +14,7 @@ ok(r.length === 1 && r[0].file === 'a.js' && r[0].line === 11 && r[0].rule === '
 ok(!JSON.stringify(r).includes(aws), 'sonuç gizli DEĞERİ içermez');
 ok(scanDiff(hdr('t.ts') + `+token = "${ghp}"\n`)[0].rule === 'github-token', 'GitHub token');
 ok(scanDiff(hdr('k.pem') + `+${pk}\n`)[0].rule === 'private-key', 'özel anahtar başlığı');
-ok(scanDiff(hdr('c.env') + '+API_KEY="abcdEFGH1234ijklMNOP5678"\n')[0].rule === 'generic-secret', 'genel atama (uzun değer)');
+ok(scanDiff(hdr('c.env') + '+API_KEY="' + 'abcdEFGH1234' + 'ijklMNOP5678' + '"\n')[0].rule === 'generic-secret', 'genel atama (uzun değer)');
 ok(scanDiff(hdr('c.env') + '+API_KEY="<YOUR_API_KEY_HERE>"\n+password = "${DB_PASSWORD_VALUE}"\n+token = "process.env.TOKEN_VALUE"\n').length === 0, 'yer tutucu/ortam değişkeni başvurusu bulgu değildir');
 ok(scanDiff(hdr('a.js') + `-const k = "${aws}";\n context\n`).length === 0, 'silinen ve bağlam satırları taranmaz');
 ok(scanDiff(hdr('package-lock.json') + `+"integrity": "${aws}"\n`).length === 0, 'kilit dosyaları/ikili türler atlanır');
