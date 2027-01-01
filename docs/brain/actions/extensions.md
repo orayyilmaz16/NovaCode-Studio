@@ -95,7 +95,7 @@ Eklenti ajan araçları (`agent.tool` izni, `nova.agent.registerTool`, her çağ
 - **Komşu aksiyonlar:** [[security-kvkk]] (kod ×4, test ×2) · [[i18n]] (kod ×3) · [[docs/brain/actions/ai-assistant|ai-assistant]] (kod ×1)
 - **Son devir notları:** [[20270101-101027-ek1-guven-ozeti-5fff|01.01.2027 · ek1-guven-ozeti]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#26.12.2026 — ai Eklenti ajan araçlarına şema katmanı (G61)|26.12.2026 — [ai  Eklenti ajan araçlarına şema katmanı …]] · [[karar-2026-12#26.12.2026 — ai Eklenti ajan araçları (G61) `agent.tool` izni, her çağrıda onay, yalnız düz metin (yeni bağımlılık yok, veri cihazdan çıkmaz)|26.12.2026 — [ai  Eklenti ajan araçları (G61): `agent.t…]] · [[karar-2026-12#24.12.2026 — eklenti Eklenti imzası yerel doğrulama çekirdeği + yerel TOFU + `nova-ext` aracı; mağaza ertelendi, geliştirici modu kalır (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — [eklenti  Eklenti imzası: yerel doğrulama …]] · [[karar-2026-12#24.12.2026 — performans Eklenti API ikinci tur bellek eşiği ayarı, "yavaş" yok-say, şablon (nova-ext init), workspace.search (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — [performans  Eklenti API ikinci tur: belle…]] · [[karar-2026-12#23.12.2026 — test Eklenti dosya izleme, sağlık ölçümü ve işlem yalıtımı; gerçek OpenSSH e2e (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — [test  Eklenti dosya izleme, sağlık ölçümü…]]
-- **Son sürümler (tahmini):** [[v1.44.14]] · [[v1.38.0]] · [[v1.37.0]]
+- **Son sürümler (tahmini):** [[v1.44.47]] · [[v1.44.14]] · [[v1.38.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 
