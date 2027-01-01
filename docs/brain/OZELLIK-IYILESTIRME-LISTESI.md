@@ -248,6 +248,14 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 
 ---
 
+## Kalan P3 için sıra önerisi (01.01.2027)
+P1 ve P2 bitti (OR1 hariç: tasarım notu var, kurucu kararı bekliyor). P3'ün geri kalanı gerçek kullanıcı geri bildirimi olmadan sıralanmamalı; körlemesine yapılırsa kullanılmayan kod birikir. Öneri:
+- **Önce küçük ve düşük riskli (A):** GD5 (ADR şablonu), ER7 (yeni dil ekleme rehberi), BS5 (yardım menüsünden belge kısayolu), GD7 (`NOVA_LOG` günlük düzeyi). Belge/geliştirici odaklı, kullanıcı arayüzünü şişirmez.
+- **Sonra kullanıcıya dokunan, tek ekranlık (B):** PR9 (son projeleri sabitle/temizle), GT8 (git kancaları görünümü), GR9 (günlük görüntüleyici), OR8 (eşitleme sunucusu sağlık sayfası).
+- **Talep gelince (C):** geri kalanı; özellikle L boyutlular (AJ4, AJ10, HD6, OR3, OR5, GD3, WB4) ve dış bağımlılık isteyenler (DG2-DG6, GR4, GR7).
+- **Kurucu kararı bekleyenler:** OR1 (4 karar), B2, B5, B6, B9, C10.
+- **Ölçüt:** bir madde ancak (1) gerçek bir kullanıcı sorunu/isteği varsa ya da (2) bir güvenlik/KVKK boşluğunu kapatıyorsa başlar; her biri kendi testi, 8 dil metni ve Durum notuyla gelir.
+
 ## Bilerek yapılmayacaklar (bu liste için)
 - Yerleşik bulut yapay zekâ sağlayıcısı, zorunlu telemetri, rızasız analitik (ürün çizgisi; KVKK yurt dışı aktarım yükü).
 - GitLab/Bitbucket desteği, sponsorluk/bağış altyapısı, kuruluşa taşıma (31.12.2026 kurucu kararları).
@@ -259,3 +267,4 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 |---|---|---|
 | 31.12.2026 | Belge oluşturuldu | 22 kategori, mevcut yol haritası ve README özelliklerinden türetilen fikirler; hiçbiri henüz uygulanmadı |
 | 01.01.2027 | P1 turu | Hızlı kazançların çoğu denetimde kodda zaten vardı; yeni yapılanlar ED3, ED6, GT7, HD3, GV2. Açık kalan P1: GV1 gizlilik panosu (tasarım: yalnız pencere ağ isteklerinin ana bilgisayar adı, Node istekleri kapsam dışı olduğu açıkça yazılmalı; yanıltıcı "tam kapsam" iddiası yok) |
+| 01.01.2027 | P2 + P3 ilk dilimi | Yapılanlar: HD1, PF2, EK1, GT1 (ipucu), TR3, GV1, DL2b, ED9, GV9, KS7, PF6, GZ6; OR1 için tasarım notu. Zaten vardı: GV6, ED5 ve P1/P2'deki çoğu denetim maddesi. P3 kalanı için sıra önerisi yukarıda |

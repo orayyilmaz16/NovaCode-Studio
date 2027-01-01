@@ -1,0 +1,1 @@
+- 01.01.2027: P3 için sıra önerisi listeye yazıldı: önce A (GD5, ER7, BS5, GD7), sonra B (PR9, GT8, GR9, OR8), gerisi talep gelince. Açık: kurucu kararları OR1 (4 karar), B2, B5, B6, B9, C10. <!-- alan: audit -->
