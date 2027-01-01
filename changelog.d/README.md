@@ -24,7 +24,6 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 ## Parçalar (otomatik)
 
 - [[20270101-195550-tek-dosya-stash-75bb|improve · Git]] → [[git-github]] · [[source-control]]
-- [[20270101-194515-disk-kullanimi-fd67|improve · Disk kullanımı]] → [[settings]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
