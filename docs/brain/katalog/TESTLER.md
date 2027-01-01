@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 529f5017492d
+kaynak-ozeti: df64d0f5a55a
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `529f5017492d`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `df64d0f5a55a`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-405 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+406 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -270,6 +270,7 @@ kaynak-ozeti: 529f5017492d
 | `plan-board.test.cjs` | Ajan görev panosu (G1): src/services/agentPlan.ts düzenleme/ilerleme mantığı + PlanApproval bağlantısı. Çalıştırma: node scripts/tests/plan- | [[actions/ai-assistant|ai-assistant]] |
 | `port-preview.test.cjs` | Port → uygulama içi önizleme (src/services/ports.ts, PortsPanel, App, Preview): olay, yerel adres süzgeci, arayüz bağlantıları. | [[actions/terminal|terminal]] |
 | `ports.test.cjs` | Bağlantı noktaları (Ports) testi: çıktı ayrıştırıcıları, saf yardımcılar, gerçek dinleyen port ve sonlandırma kuralları. | [[actions/terminal|terminal]] |
+| `power-saver.test.cjs` | Güç tasarrufu modu (PF6): pilde ya da elle açıkken animasyon/geçişler kapanır; yalnız ikili güç durumu okunur. | [[actions/settings|settings]] |
 | `pr-summary.test.cjs` | pr-summary.mjs: fark ayrıştırma ve kural tabanlı analiz (saf; ağ, API anahtarı ve LLM yok). | [[actions/autopilot|autopilot]] |
 | `pre-push-secrets.test.cjs` | pre-push gizli bilgi kapısı (PROJE-YOL-HARITASI C6): eklenen satırlarda anahtar varsa bulgu verir; değer yazılmaz; testler ve silinen satırl | [[actions/security-kvkk|security-kvkk]] |
 | `pre-push.test.cjs` | Push öncesi Obsidian kancası: yalnız tuvalleri etkileyen değişiklikte tetiklenir, varsayılan KAPALI, kırpılma dışındaki hata push'u engellem | [[actions/obsidian|obsidian]] |

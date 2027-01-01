@@ -28,6 +28,8 @@
     { "id": "sidebarPosition", "category": "appearance", "group": "grpLayout", "type": "select", "default": "left",
       "options": [{ "value": "left", "labelKey": "optLeft" }, { "value": "right", "labelKey": "optRight" }] },
     { "id": "activityBarVisible", "category": "appearance", "group": "grpLayout", "type": "toggle", "default": true },
+    { "id": "powerSaver", "category": "appearance", "group": "grpLayout", "type": "select", "default": "auto", "desc": true,
+      "options": [{ "value": "auto", "labelKey": "optAuto" }, { "value": "on", "labelKey": "optOn" }, { "value": "off", "labelKey": "optOff" }] },
     { "id": "statusBarVisible", "category": "appearance", "group": "grpLayout", "type": "toggle", "default": true },
     { "id": "stShowLastCommit", "category": "appearance", "group": "grpLayout", "type": "toggle", "default": true },
     { "id": "stShowIndent", "category": "appearance", "group": "grpLayout", "type": "toggle", "default": true },

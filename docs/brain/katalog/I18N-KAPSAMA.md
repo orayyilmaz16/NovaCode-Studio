@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Sözlük dosyası başına dil kapsamı
-kaynak-ozeti: 55a5717ea2cb
+kaynak-ozeti: ca8c096b8e3a
 ---
 # i18n kapsama raporu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `55a5717ea2cb`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `ca8c096b8e3a`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 53 sözlük dosyası, 8 dil (tr, en, de, ru, ar, es, fr, az). Sayı dil başına `dil: '…'` girdisidir; dillerden biri farklıysa **eksik** olabilir (kesin denetim `i18n.test.cjs`).
 
@@ -59,7 +59,7 @@ kaynak-ozeti: 55a5717ea2cb
 | `uiTextTerm.ts` | 37 | 37 | 37 | 37 | 37 | 37 | 37 | 37 | evet |
 | `uiTextTheme.ts` | 184 | 184 | 184 | 184 | 184 | 184 | 184 | 184 | evet |
 | `uiTextThemeMore.ts` | 120 | 120 | 120 | 120 | 120 | 120 | 120 | 120 | evet |
-| `uiTextThemeOpts.ts` | 202 | 202 | 202 | 202 | 202 | 202 | 202 | 202 | evet |
+| `uiTextThemeOpts.ts` | 204 | 204 | 204 | 204 | 204 | 204 | 204 | 204 | evet |
 | `uiTextViewExtra.ts` | 79 | 79 | 79 | 79 | 79 | 79 | 79 | 79 | evet |
 | `uiTextViewTools.ts` | 49 | 49 | 49 | 49 | 49 | 49 | 49 | 49 | evet |
 | `uiTextViewers.ts` | 60 | 60 | 60 | 60 | 60 | 60 | 60 | 60 | evet |

@@ -391,6 +391,12 @@ export const THEME_OPTS_TEXT = {
   set_activityBarVisible: {
     tr: "Etkinlik çubuğunu göster", en: "Show activity bar", de: "Aktivitätsleiste anzeigen", ru: "Показывать панель действий", ar: "إظهار شريط الأنشطة", es: "Mostrar barra de actividad", fr: "Afficher la barre d’activité", az: "Fəaliyyət panelini göstər",
   },
+  set_powerSaver: {
+    tr: "Güç tasarrufu (animasyonları kapat)", en: "Power saving (turn off animations)", de: "Energiesparen (Animationen aus)", ru: "Энергосбережение (отключить анимации)", ar: "توفير الطاقة (إيقاف الرسوم المتحركة)", es: "Ahorro de energía (sin animaciones)", fr: "Économie d'énergie (sans animations)", az: "Enerji qənaəti (animasiyalar söndürülür)",
+  },
+  setDesc_powerSaver: {
+    tr: "Otomatik: yalnız pildeyken animasyon ve geçişleri kapatır. Açık: her zaman kapatır. Kapalı: hiç dokunmaz. Yalnızca pilde mi olduğun bilgisi okunur, bu bilgi cihazdan çıkmaz.", en: "Automatic: turns animations and transitions off only on battery. On: always off. Off: never touched. Only whether you are on battery is read, and it never leaves the device.", de: "Automatisch: schaltet Animationen und Übergänge nur im Akkubetrieb aus. An: immer aus. Aus: unverändert. Gelesen wird nur, ob du im Akkubetrieb bist; das verlässt nie das Gerät.", ru: "Авто: отключает анимации и переходы только при работе от батареи. Вкл.: всегда отключены. Выкл.: не трогать. Читается только факт работы от батареи, он не покидает устройство.", ar: "تلقائي: يوقف الرسوم المتحركة والانتقالات عند العمل على البطارية فقط. تشغيل: دائمًا. إيقاف: بلا تغيير. يُقرأ فقط ما إذا كنت على البطارية ولا تغادر هذه المعلومة الجهاز.", es: "Automático: desactiva animaciones y transiciones solo con batería. Sí: siempre. No: sin cambios. Solo se lee si estás con batería y ese dato nunca sale del dispositivo.", fr: "Automatique : coupe animations et transitions uniquement sur batterie. Oui : toujours. Non : aucun changement. Seul l'état « sur batterie » est lu et il ne quitte jamais l'appareil.", az: "Avtomatik: animasiya və keçidləri yalnız batareyada söndürür. Açıq: həmişə. Qapalı: toxunulmur. Yalnız batareyada olub-olmadığın oxunur və cihazdan çıxmır.",
+  },
   set_statusBarVisible: {
     tr: "Durum çubuğunu göster", en: "Show status bar", de: "Statusleiste anzeigen", ru: "Показывать строку состояния", ar: "إظهار شريط الحالة", es: "Mostrar barra de estado", fr: "Afficher la barre d’état", az: "Status panelini göstər",
   },

@@ -79,7 +79,7 @@ import { AppOverlays } from './components/AppOverlays';
 import { AppEditorColumn } from './components/AppEditorColumn';
 import { AppSidebar } from './components/AppSidebar';
 import { AppRightPanels } from './components/AppRightPanels';
-import { runSandboxed, useFormatSettings, useDiffTabRefresh } from './services/useAppEffects';
+import { runSandboxed, useFormatSettings, useDiffTabRefresh, usePowerSaver } from './services/useAppEffects';
 
 const useDebugStatus = () => useSyncExternalStore(subscribeDebug, () => getDebugState().status, () => getDebugState().status);
 // Ayar anahtar grupları (P-13): modül düzeyinde sabit; useSettingsEffect bu dizilere göre yeniden kurulur.
@@ -896,6 +896,7 @@ export function App() {
 
   const openDocs = (path: string) => void window.electronAPI?.github.openExternal(`https://github.com/orayyilmaz16/NovaCode-Studio${path}`);
   useFormatSettings(getSettings);
+  usePowerSaver();
   // target: kategori kimliği (ör. 'files') ya da tek bir ayar kimliği (ör. 'formatOnSave'): ayar açılır, satıra kaydırılır ve vurgulanır
   const openSettingsAt = (target: string) => {
     requestSettingsTarget(target);

@@ -185,3 +185,5 @@ If the project folder has `docs/brain`, type "Project brain" in the command pale
 - **Text tools:** select text and use right-click or F1 to encode/decode URL, JSON escapes and Base64; invalid input leaves the text untouched.
 
 - **Status bar items:** hide the last commit, indentation, encoding, line author and line ending items individually in Settings > Appearance.
+
+- **Power saving:** Settings > Appearance > Power saving; in Automatic mode animations are turned off while on battery.

@@ -2,6 +2,7 @@
 import { useEffect } from 'react';
 import type { Dispatch, MutableRefObject, SetStateAction } from 'react';
 import { registerFormatSettings } from './editorBridge';
+import { useSettingValue } from './SettingsContext';
 import type { SettingsValues } from './settings';
 import type { FileItem, GitStatus } from '../types';
 
@@ -94,4 +95,19 @@ useEffect(() => {
   return () => { off = true; };
   // eslint-disable-next-line react-hooks/exhaustive-deps
 }, [gitStatus]);
+}
+
+/** Güç tasarrufu (PF6): 'on' her zaman, 'auto' pildeyken animasyon/geçişleri kapatır (html[data-power-save]). Yalnız ikili güç durumu okunur; veri gitmez. */
+export function usePowerSaver() {
+  const mode = String(useSettingValue('powerSaver') ?? 'auto');
+  useEffect(() => {
+    const root = document.documentElement;
+    const apply = (battery: boolean) => { if (mode === 'on' || (mode === 'auto' && battery)) root.setAttribute('data-power-save', '1'); else root.removeAttribute('data-power-save'); };
+    apply(false);
+    if (mode !== 'auto') return () => root.removeAttribute('data-power-save');
+    const api = window.electronAPI;
+    void api?.isOnBattery?.().then(apply).catch(() => undefined);
+    const off = api?.onBatteryChange?.(apply);
+    return () => { off?.(); root.removeAttribute('data-power-save'); };
+  }, [mode]);
 }

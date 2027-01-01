@@ -569,6 +569,12 @@ contextBridge.exposeInMainWorld('electronAPI', {
     return () => ipcRenderer.removeListener('term:cwd', listener);
   },
   // Kabuk oturumu hazır olunca (ilk çalışma klasörü işareti geldiğinde) bir kez gelir; `cd` için zamanlayıcı yerine bunu bekle
+  isOnBattery: () => ipcRenderer.invoke('app:onBattery'),
+  onBatteryChange: (callback) => {
+    const listener = (_event, on) => callback(on === true);
+    ipcRenderer.on('power:battery', listener);
+    return () => ipcRenderer.removeListener('power:battery', listener);
+  },
   onTermReady: (callback) => {
     const listener = (_event, data) => callback(data);
     ipcRenderer.on('term:ready', listener);

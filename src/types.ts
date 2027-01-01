@@ -592,6 +592,8 @@ export interface ElectronBridge {
   revealInFolder: (target: string) => Promise<{ success: boolean }>;
   formatExternal: (tool: string, ext: string, text: string) => Promise<{ ok: true; text: string } | { ok: false; error: string }>;
   securityInfo: () => Promise<import('./services/securityReport').SecurityInfo | null>;
+  isOnBattery: () => Promise<boolean>;
+  onBatteryChange: (callback: (onBattery: boolean) => void) => () => void;
   netActivity: () => Promise<{ total: number; since: number; capped: boolean; hosts: { host: string; count: number; last: number }[] } | null>;
   netActivityClear: () => Promise<boolean>;
   memoryUsage: () => Promise<{ items: { type: string; count: number; mb: number }[]; totalMb: number; high: boolean } | null>;

@@ -185,7 +185,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **PF3** (P3) **Arka plan işlerinin öncelik düşürmesi:** odak dışıyken dizinleme/izleyici sakinleştirme. *M · o* · KVKK: yok
 - [ ] **PF4** (P2) **Çökme sonrası kurtarma:** kaydedilmemiş sekme kopyası (yerel), "geri yükle" ekranı (H2 ile). *M · o* · KVKK: içerik yerelde geçici, geri yüklenince silinir
 - [ ] **PF5** (P3) **Disk kullanımı paneli:** önbellek, yerel geçmiş, ajan çalışma ağaçları boyutu ve temizleme. *S · d* · KVKK: yok
-- [ ] **PF6** (P3) **Güç tasarrufu modu (pilde):** animasyon ve yoklamayı azaltma. *S · d* · KVKK: yok
+- [x] **PF6** (P3) **Güç tasarrufu modu (pilde):** animasyon ve yoklamayı azaltma. *S · d* — **Bitti 01.01.2027:** animasyon/geçiş kapatma (auto/açık/kapalı); yoklamayı azaltma yok · KVKK: yok
 - [ ] **PF7** (P3) **Büyük dosya modu (H4 ile)** için eşik ayarı ve bilgi çubuğu. *M · d* · KVKK: yok
 
 ## GV. Güvenlik, gizlilik ve KVKK özellikleri
@@ -194,7 +194,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [x] **GV3** (P2) **Gizli bilgi tarayıcısı (çalışma alanı):** commit öncesi gizli anahtar kalıbı uyarısı (yerel, kural listesi). *M · d* — **Bitti 01.01.2027:** commit öncesi tarama ve onay (yalnız dosya/satır/kural, değer yok); çalışma alanının tamamı değil, eklenen satırlar · KVKK: yerel
 - [ ] **GV4** (P2) **Çalışma alanı güveni iyileştirmesi:** klasör bazlı güven kaydı yönetimi, güveni geri alma, güvensiz modda neyin kapalı olduğunu özetleme. *M · o* · KVKK: yok
 - [ ] **GV5** (P2) **Bağımlılık güvenlik uyarıları:** `npm audit`/OSV sonucu gösterimi (yalnız kullanıcı isteğiyle ağ). *M · o* · KVKK: paket adları OSV'ye gider; istek anında bilgi
-- [ ] **GV6** (P3) **Dosya izinleri görünümü ve ikili dosya uyarıları** (çalıştırılabilir dosya açarken). *S · d* · KVKK: yok
+- [x] **GV6** (P3) **Dosya izinleri görünümü ve ikili dosya uyarıları** (çalıştırılabilir dosya açarken). *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: ikili dosya metin olarak açılmaz (uyarı günlüğü), dosyalar hiç çalıştırılmaz; izin görünümü yok · KVKK: yok
 - [ ] **GV7** (P3) **Yerel şifreli kasa:** API anahtarları gibi gizlileri `safeStorage` ile tek yerde tutma arayüzü (anahtar listesi, kullanım yeri, silme). *M · o* · KVKK: gizli yerelde şifreli, dışarı gitmez
 - [ ] **GV8** (P2) **Aydınlatma ve rıza ekranları tek yerde:** analitik, ortak düzenleme, MCP uzak sunucu, dikte rızalarını listeleme ve geri alma (B5 sonrası). *M · o* · KVKK: rıza kayıtları yerelde; metinler hukuk onayından sonra
 - [x] **GV9** (P3) **Güvenlik tanı raporu:** CSP, fuse, güven ayarları özeti (kopyalanabilir, kişisel yol maskeli). *S · d* — **Bitti 01.01.2027:** Ayarlar > Hakkında raporu (gerçek pencere ayarları, CSP, güvenilen klasör sayısı); fuse durumu okunmaz · KVKK: yerel
