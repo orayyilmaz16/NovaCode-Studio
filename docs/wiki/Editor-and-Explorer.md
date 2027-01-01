@@ -195,3 +195,5 @@ If the project folder has `docs/brain`, type "Project brain" in the command pale
 - **Log files:** `.log` files are highlighted by timestamp, level (ERROR/WARN/INFO/DEBUG) and stack trace lines.
 
 - **More languages:** `.toml`, `.zig` and `.kdl` files are syntax highlighted.
+
+- **Folding:** the command palette offers fold/unfold all, fold block comments and fold level 1-3.

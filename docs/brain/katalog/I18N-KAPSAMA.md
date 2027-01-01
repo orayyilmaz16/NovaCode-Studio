@@ -1,17 +1,17 @@
 ---
 type: katalog
 purpose: Sözlük dosyası başına dil kapsamı
-kaynak-ozeti: aad99360a7b1
+kaynak-ozeti: 8daf8cbcd898
 ---
 # i18n kapsama raporu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `aad99360a7b1`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `8daf8cbcd898`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 53 sözlük dosyası, 8 dil (tr, en, de, ru, ar, es, fr, az). Sayı dil başına `dil: '…'` girdisidir; dillerden biri farklıysa **eksik** olabilir (kesin denetim `i18n.test.cjs`).
 
 | Dosya | tr | en | de | ru | ar | es | fr | az | Tutarlı |
 |---|---|---|---|---|---|---|---|---|---|
-| `uiText.ts` | 296 | 296 | 296 | 296 | 296 | 296 | 296 | 296 | evet |
+| `uiText.ts` | 300 | 300 | 300 | 300 | 300 | 300 | 300 | 300 | evet |
 | `uiTextAgentBoard.ts` | 32 | 32 | 32 | 32 | 32 | 32 | 32 | 32 | evet |
 | `uiTextAgentWin.ts` | 297 | 297 | 297 | 297 | 297 | 297 | 297 | 297 | evet |
 | `uiTextAi.ts` | 194 | 194 | 194 | 194 | 194 | 194 | 194 | 194 | evet |

@@ -360,6 +360,18 @@ export const UI_TEXT = {
   cmdReplace: {
     tr: "Dosyada değiştir", en: "Replace in file", de: "In Datei ersetzen", ru: "Заменить в файле", ar: "استبدال في الملف", es: "Reemplazar en el archivo", fr: "Remplacer dans le fichier", az: "Faylda əvəz et",
   },
+  cmdFoldAll: {
+    tr: "Tümünü katla", en: "Fold all", de: "Alle falten", ru: "Свернуть всё", ar: "طي الكل", es: "Plegar todo", fr: "Tout replier", az: "Hamısını yığ",
+  },
+  cmdUnfoldAll: {
+    tr: "Tümünü aç (katlamayı kaldır)", en: "Unfold all", de: "Alle auffalten", ru: "Развернуть всё", ar: "فتح الكل", es: "Desplegar todo", fr: "Tout déplier", az: "Hamısını aç",
+  },
+  cmdFoldComments: {
+    tr: "Yorum bloklarını katla", en: "Fold block comments", de: "Blockkommentare falten", ru: "Свернуть блочные комментарии", ar: "طي كتل التعليقات", es: "Plegar comentarios de bloque", fr: "Replier les commentaires de bloc", az: "Şərh bloklarını yığ",
+  },
+  cmdFoldLevel: {
+    tr: "Katla: seviye {n}", en: "Fold level {n}", de: "Ebene {n} falten", ru: "Свернуть уровень {n}", ar: "طي المستوى {n}", es: "Plegar nivel {n}", fr: "Replier le niveau {n}", az: "Səviyyə {n} yığ",
+  },
   cmdFormat: {
     tr: "Belgeyi biçimlendir", en: "Format document", de: "Dokument formatieren", ru: "Форматировать документ", ar: "تنسيق المستند", es: "Dar formato al documento", fr: "Formater le document", az: "Sənədi formatla",
   },
