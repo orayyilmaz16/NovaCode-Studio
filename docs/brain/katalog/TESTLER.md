@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 259c3aa154fa
+kaynak-ozeti: d2b21385b17b
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `259c3aa154fa`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `d2b21385b17b`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-403 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+404 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -319,6 +319,7 @@ kaynak-ozeti: 259c3aa154fa
 | `secret-mask.test.cjs` | Sır maskeleme (src/services/secretMask.ts) ve sohbet Markdown dışa aktarma (aiClient.sessionToMarkdown). | [[actions/ai-assistant|ai-assistant]] |
 | `secret-scan.test.cjs` | electron/security/secret-scan.cjs + commit öncesi uyarı (GV3). Sahte anahtarlar parça parça kurulur (depo taramalarında sahte bulgu çıkmasın | [[actions/ai-assistant|ai-assistant]], [[actions/security-kvkk|security-kvkk]] |
 | `secrets.test.cjs` | Gizli değer deposu testleri (electron/security/secrets.cjs: secrets:has / secrets:get / secrets:set). | [[actions/security-kvkk|security-kvkk]] |
+| `security-report.test.cjs` | src/services/securityReport.ts: güvenlik tanı raporu (GV9) — gerçek değerlerden üretilir, kişisel yol/ad içermez. | [[actions/security-kvkk|security-kvkk]] |
 | `semindex.test.cjs` | Yerel anlamsal kod dizini (G18): sahte yerel Ollama (/api/tags, /api/embed) ile kurma, artımlı güncelleme, sorgu, gizli dosya/kod metni önbe | [[actions/search-palette|search-palette]] |
 | `services.test.cjs` | Saf servis testleri (T-02): previewKind, lang, terminalText, recentFolders, session, collabRoom, problems.normPath, settings büyük dosya yar | [[actions/settings|settings]] |
 | `session-restore.test.cjs` | Oturum geri yükleme testi: useSessionPersistence (App.tsx'ten taşınan kanca) gerçek koduyla çalışır. | [[actions/audit|audit]] |

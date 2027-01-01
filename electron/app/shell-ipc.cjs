@@ -23,6 +23,21 @@ function register({ ipcMain, BrowserWindow, crashLog, fromMain, getMainWindow, g
     try { return require('./memory-metrics.cjs').summarize(require('electron').app.getAppMetrics()); } catch { return null; }
   });
 
+  // Güvenlik tanı raporu (GV9): gerçek çalışma zamanı değerleri; yol/klasör adı yok, yalnız güvenilen klasör sayısı
+  ipcMain.handle('app:securityInfo', (e) => {
+    if (!fromMain(e)) return null;
+    try {
+      const w = getMainWindow();
+      const p = w && !w.isDestroyed() ? w.webContents.getLastWebPreferences() : {};
+      const v = process.versions;
+      return {
+        app: require('electron').app.getVersion(), electron: v.electron || '', chrome: v.chrome || '', node: v.node || '', platform: process.platform, arch: process.arch,
+        prefs: { nodeIntegration: p.nodeIntegration, contextIsolation: p.contextIsolation, sandbox: p.sandbox, webSecurity: p.webSecurity },
+        trustedFolders: require('../security/trust.cjs').listStore().folders.length,
+      };
+    } catch { return null; }
+  });
+
   const senderWin = (e) => {
     const w = BrowserWindow.fromWebContents(e.sender);
     return w && !w.isDestroyed() && (w === getMainWindow() || w === getAgentWindow()) ? w : null;

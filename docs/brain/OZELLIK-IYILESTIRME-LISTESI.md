@@ -197,7 +197,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **GV6** (P3) **Dosya izinleri görünümü ve ikili dosya uyarıları** (çalıştırılabilir dosya açarken). *S · d* · KVKK: yok
 - [ ] **GV7** (P3) **Yerel şifreli kasa:** API anahtarları gibi gizlileri `safeStorage` ile tek yerde tutma arayüzü (anahtar listesi, kullanım yeri, silme). *M · o* · KVKK: gizli yerelde şifreli, dışarı gitmez
 - [ ] **GV8** (P2) **Aydınlatma ve rıza ekranları tek yerde:** analitik, ortak düzenleme, MCP uzak sunucu, dikte rızalarını listeleme ve geri alma (B5 sonrası). *M · o* · KVKK: rıza kayıtları yerelde; metinler hukuk onayından sonra
-- [ ] **GV9** (P3) **Güvenlik tanı raporu:** CSP, fuse, güven ayarları özeti (kopyalanabilir, kişisel yol maskeli). *S · d* · KVKK: yerel
+- [x] **GV9** (P3) **Güvenlik tanı raporu:** CSP, fuse, güven ayarları özeti (kopyalanabilir, kişisel yol maskeli). *S · d* — **Bitti 01.01.2027:** Ayarlar > Hakkında raporu (gerçek pencere ayarları, CSP, güvenilen klasör sayısı); fuse durumu okunmaz · KVKK: yerel
 
 ## DG. Güncelleme, dağıtım ve platformlar
 - [ ] **DG1** (P2) **Güncelleme geçmişi ve geri dönme:** önceki sürümü indirme bağlantısı, "bu sürümde ne değişti" kartı (var), geri alma rehberi. *M · o* · KVKK: yok
