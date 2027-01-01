@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.64 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Git:** değişiklikler listesinde tek bir dosyayı stash'e alabilirsin.
+
+### English
+#### Improvements
+- **Git:** you can stash a single file from the changes list.
+
 ## 1.44.63 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe
