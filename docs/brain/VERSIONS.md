@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.48 | 01.01.2027 | patch | 1 new: Task environment variables | [v1.44.48](../../release-notes/v1.44.48.md) |
 | v1.44.47 | 01.01.2027 | patch | 2 improved: Extension trust summary | [v1.44.47](../../release-notes/v1.44.47.md) |
 | v1.44.46 | 01.01.2027 | patch | 1 new: Memory indicator | [v1.44.46](../../release-notes/v1.44.46.md) |
 | v1.44.45 | 01.01.2027 | patch | 1 new: Debugging | [v1.44.45](../../release-notes/v1.44.45.md) |
