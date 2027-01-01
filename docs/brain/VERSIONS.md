@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.59 | 01.01.2027 | patch | 1 improved: Log files | [v1.44.59](../../release-notes/v1.44.59.md) |
 | v1.44.58 | 01.01.2027 | patch | 1 new: Git hooks | [v1.44.58](../../release-notes/v1.44.58.md) |
 | v1.44.57 | 01.01.2027 | patch | 1 improved: Recent projects | [v1.44.57](../../release-notes/v1.44.57.md) |
 | v1.44.56 | 01.01.2027 | patch | 1 improved: Help menu | [v1.44.56](../../release-notes/v1.44.56.md) |
