@@ -121,3 +121,5 @@ After an agent run changed files, the code review panel in the Git panel shows "
 - **Deleted branch restore hint:** deleting a branch shows its last commit id; create a new branch from that commit to restore it.
 
 - **Git hooks:** the Git hooks section in the Git panel lists the repository hooks read-only; contents are not shown or run.
+
+- **PR files:** the PR detail in the Git panel now also lists changed files with +/- counts (read-only).

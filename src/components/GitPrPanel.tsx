@@ -55,6 +55,11 @@ export const GitPrPanel: React.FC<{ repo: string; connected: boolean }> = ({ rep
                     <p className="text-[11px] text-zinc-500" dir="ltr">{t('scmPrFiles').replace('{f}', String(detail.changedFiles)).replace('{a}', String(detail.additions)).replace('{d}', String(detail.deletions))}</p>
                     <p className={`flex items-center gap-1 ${tone[detail.checks.state]}`}>{Icon(detail.checks.state)}<span>{t('scmPrChecks')}: {detail.checks.items.length}</span></p>
                     <ul className="text-[11px] text-zinc-400" dir="ltr">{detail.checks.items.map((c, i) => <li key={i} className="truncate">{c.conclusion === 'success' ? '✓' : c.conclusion && c.conclusion !== 'skipped' && c.conclusion !== 'neutral' ? '✗' : '…'} {c.name}</li>)}</ul>
+                    {detail.files && detail.files.length > 0 && (
+                      <ul className="text-[11px] text-zinc-400 max-h-32 overflow-auto" dir="ltr" aria-label={t('scmPrFileList')}>
+                        {detail.files.map((f) => <li key={f.name} className="flex gap-1.5"><span className="truncate flex-1" title={f.name}>{f.name}</span><span className="text-emerald-400 shrink-0">+{f.additions}</span><span className="text-rose-400 shrink-0">-{f.deletions}</span></li>)}
+                      </ul>
+                    )}
                     {detail.body && <p className="whitespace-pre-wrap wrap-break-word text-zinc-300 max-h-40 overflow-auto">{detail.body}</p>}
                     {detail.comments.length > 0 && <p className="text-[11px] uppercase tracking-wide text-zinc-500">{t('scmPrComments')}</p>}
                     {detail.comments.map((c, i) => <div key={i} className="text-zinc-300"><span className="text-zinc-500" dir="ltr">{c.author}: </span><span className="whitespace-pre-wrap wrap-break-word">{c.text}</span></div>)}
