@@ -99,20 +99,20 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 
 | Grup | Dosya | Satır | En büyük 3 |
 |---|---|---|---|
-| Ana süreç ve preload | 115 | 21440 | `git.cjs` 1076, `ai.cjs` 974, `fs-ipc.cjs` 747 |
-| Arayüz kabuğu | 3 | 2328 | `types.ts` 1155, `App.tsx` 1123, `main.tsx` 50 |
-| Bileşenler | 198 | 30575 | `SettingsPage.tsx` 1204, `FileTree.tsx` 1153, `GitPanel.tsx` 1150 |
+| Ana süreç ve preload | 116 | 21499 | `git.cjs` 1076, `ai.cjs` 974, `fs-ipc.cjs` 747 |
+| Arayüz kabuğu | 3 | 2329 | `types.ts` 1156, `App.tsx` 1123, `main.tsx` 50 |
+| Bileşenler | 199 | 30607 | `SettingsPage.tsx` 1206, `FileTree.tsx` 1153, `GitPanel.tsx` 1150 |
 | Servisler | 285 | 22032 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 374 |
-| i18n | 53 | 13148 | `uiText.ts` 1087, `uiTextAgentWin.ts` 902, `uiTextDev.ts` 853 |
+| i18n | 53 | 13175 | `uiText.ts` 1087, `uiTextAgentWin.ts` 902, `uiTextDev.ts` 880 |
 | Betikler | 99 | 15299 | `e2e-live.cjs` 2662, `vault.mjs` 1628, `health-monitor.mjs` 679 |
-| Testler | 415 | 32665 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
+| Testler | 416 | 32693 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
 | Sunucu | 2 | 587 | `sync-server.mjs` 451, `analytics-server.mjs` 136 |
 
 ## IPC kanalları
-360 kanal; tam liste: [[IPC-REFERANS]] (`docs/brain/katalog/IPC-REFERANS.md`, bu betikle üretilir). Görsel harita: [[IPC.canvas]].
+361 kanal; tam liste: [[IPC-REFERANS]] (`docs/brain/katalog/IPC-REFERANS.md`, bu betikle üretilir). Görsel harita: [[IPC.canvas]].
 
 ## i18n
-- 2053 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 2062 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 165 ayar, 13 kategori; tam tablo: [[AYARLAR]] (`docs/brain/katalog/AYARLAR.md`). Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

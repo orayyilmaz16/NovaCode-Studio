@@ -184,7 +184,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [x] **PF2** (P2) **Bellek kullanımı göstergesi:** pencere/ajan/dil sunucusu bazında, "çok bellek kullanan" uyarısı. *M · d* — **Bitti 01.01.2027:** Ayarlar > Hakkında bellek kartı (süreç türüne göre); eklenti/dil sunucusu ayrımı yok · KVKK: yok
 - [ ] **PF3** (P3) **Arka plan işlerinin öncelik düşürmesi:** odak dışıyken dizinleme/izleyici sakinleştirme. *M · o* · KVKK: yok
 - [x] **PF4** (P2) **Çökme sonrası kurtarma:** kaydedilmemiş sekme kopyası (yerel), "geri yükle" ekranı (H2 ile). *M · o* · KVKK: içerik yerelde geçici, geri yüklenince silinir — **Bitti 01.01.2027:** denetimde zaten vardı: kaydedilmemiş sekme taslakları yerelde saklanır ve açılışta geri yüklenir (session.ts)
-- [ ] **PF5** (P3) **Disk kullanımı paneli:** önbellek, yerel geçmiş, ajan çalışma ağaçları boyutu ve temizleme. *S · d* · KVKK: yok
+- [x] **PF5** (P3) **Disk kullanımı paneli:** önbellek, yerel geçmiş, ajan çalışma ağaçları boyutu ve temizleme. *S · d* · KVKK: yok — **Bitti 01.01.2027:** ölçüm paneli (salt okunur); silme yok, ajan çalışma ağaçları kapsam dışı
 - [x] **PF6** (P3) **Güç tasarrufu modu (pilde):** animasyon ve yoklamayı azaltma. *S · d* — **Bitti 01.01.2027:** animasyon/geçiş kapatma (auto/açık/kapalı); yoklamayı azaltma yok · KVKK: yok
 - [ ] **PF7** (P3) **Büyük dosya modu (H4 ile)** için eşik ayarı ve bilgi çubuğu. *M · d* · KVKK: yok
 
