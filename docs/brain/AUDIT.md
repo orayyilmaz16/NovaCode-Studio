@@ -7,13 +7,13 @@ Son tarama: 01.01.2027 · Kaynak: `npm run audit` (her Claude turunda ve CI'da h
 | Alan | Bulgu |
 |---|---|
 | Güvenlik | kritik 0 · yüksek 0 · orta 0 · düşük 0 |
-| Performans | kritik 0 · yüksek 0 · orta 0 · düşük 150 |
+| Performans | kritik 0 · yüksek 0 · orta 0 · düşük 151 |
 | Kalite | kritik 0 · yüksek 0 · orta 0 · düşük 38 |
 
 Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve ayrıntılı bulgular [[BACKLOG]] içinde doğrulanmış olarak tutulur. Bağımlılık açıkları `npm audit` ve CodeQL/gitleaks ile ayrıca taranır ([[ci-cd]]).
 
 ## Önceki taramaya göre
-- Yeni/artan: yok
+- Yeni/artan: `PERF-SYNC-FS` electron/git/git.cjs
 - Giderilen: yok
 
 ## Güvenlik
@@ -53,7 +53,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-SYNC-FS | `electron/dev/py-inspect.cjs:253,274` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/dev/testrun.cjs:39` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/git/git-conflicts.cjs:90,132,135…(+1)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (4×) |
-| düşük | PERF-SYNC-FS | `electron/git/git.cjs:446,449,516…(+6)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (9×) |
+| düşük | PERF-SYNC-FS | `electron/git/git.cjs:435,466,469…(+7)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (10×) |
 | düşük | PERF-SYNC-FS | `electron/git/github.cjs:29,42,58…(+1)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (4×) |
 | düşük | PERF-SYNC-FS | `electron/mcp/mcp-host.cjs:52,60` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/mcp/mcp-ide-server.cjs:34,38,41…(+1)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (4×) |
@@ -127,7 +127,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): yok · gerekçeli ayrık: 5
 - Kasa ölçümü: 47 aksiyon, 143 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 397 test dosyası
 - Doğrulama tarihi (>180 gün, `verified` ya da eski işaretle; "içerik hâlâ doğru mu?"): yok
-- Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.7 KB, tipik işe başlangıç ≈ 6394 jeton; en büyükler: security-kvkk 17.7 KB (+ayrıntı 38 KB), ui-design 16.9 KB (+ayrıntı 42 KB), ai-assistant 16.8 KB (+ayrıntı 139 KB)
+- Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.7 KB, tipik işe başlangıç ≈ 6394 jeton; en büyükler: security-kvkk 17.8 KB (+ayrıntı 38 KB), ui-design 16.9 KB (+ayrıntı 42 KB), ai-assistant 16.8 KB (+ayrıntı 139 KB)
 - Tutarsız sayı (canlı belgelerde "N aksiyon/tuval/iş akışı" ≠ gerçek): yok
 - Yazım denetimi (el yazısı notlar): ISO tarih 0, e-posta 0, anahtar kalıbı 0
 - Ön yazı şeması: 218 not, 193 notta `status`, 0 hata
@@ -139,5 +139,5 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/components/SettingsPage.tsx` 1199, `src/components/FileTree.tsx` 1154, `src/types.ts` 1148, `src/components/GitPanel.tsx` 1134, `src/App.tsx` 1123, `src/components/AIAssistant.tsx` 1111
+- En büyük kaynak dosyalar: `src/components/SettingsPage.tsx` 1199, `src/components/FileTree.tsx` 1154, `src/types.ts` 1148, `src/components/GitPanel.tsx` 1146, `src/App.tsx` 1123, `src/components/AIAssistant.tsx` 1111
 - Üretim paketi (dist varsa): toplam JS 11540 KB; en büyük: xterm-BXnN4agy.js 322 KB, index-d8Wgr5uD.js 317 KB, babel-CzenBvJ4.js 312 KB, babel-BChUdTLU.js 311 KB
