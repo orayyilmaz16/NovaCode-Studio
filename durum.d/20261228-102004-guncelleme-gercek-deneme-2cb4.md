@@ -1,1 +1,0 @@
-- 28.12.2026: Güncelleme ekranı ve sürüm seçici yalıtılmış gerçek Electron'da denendi (hata bulundu ve düzeltildi). Açık: paketli uygulamayla gerçek NSIS kurulumu ve kurulum aralığı penceresinin gerçek kurulumda davranışı kullanıcının beta güncellemesiyle denenecek; Linux/macOS elle denenmedi. <!-- alan: updates -->

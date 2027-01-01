@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Her aksiyon için amaç ve izlenen kod, test, ayrıntı sayıları
-kaynak-ozeti: 13af8c63eb13
+kaynak-ozeti: 28255eb95134
 ---
 # Aksiyon kimlik kartları
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `13af8c63eb13`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `28255eb95134`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 47 aksiyon. İzlenen kod yolu (`watches`) ve koruyan test (`enforcedBy`) sayıları; ayrıntı sayısı `parent` ile. Ajan önce bu tabloya bakıp tek notu açar.
 
@@ -42,7 +42,7 @@ kaynak-ozeti: 13af8c63eb13
 | [[actions/qa-automation|qa-automation]] | Otomatik arayüz/çökme kalite sistemi: duman testi ve dil/boyut matrisi (smoke:ui/matrix), yerel çökme günlüğü, bulgu önc | 7 | 5 | 6 |
 | [[actions/release|release]] | Değişiklikleri commitle, sürümü belirle, push et, CI'yı izle | 1 | 2 | 0 |
 | [[actions/remote-ssh|remote-ssh]] | Uzak çalışma alanı (VS Code Remote-SSH benzeri): SSH ile sunucuya bağlan, uzak klasörü Gezgin'de aç/düzenle/kaydet (SFTP | 15 | 8 | 2 |
-| [[actions/search-palette|search-palette]] | Komut paleti (Ctrl+P / >), proje araması, satıra git | 21 | 19 | 6 |
+| [[actions/search-palette|search-palette]] | Komut paleti (Ctrl+P / >), proje araması, satıra git | 23 | 20 | 6 |
 | [[actions/security-kvkk|security-kvkk]] | IPC, dosya sistemi, token ve kişisel veriye dokunan her değişikliğin güvenlik ve KVKK kapısı | 23 | 31 | 8 |
 | [[actions/settings|settings]] | Ayarlar sistemi: yeni ayar eklemek, tema/yazı tipi/editör davranışları, kalıcılık ve gizli değerler | 18 | 14 | 2 |
 | [[actions/shortcuts|shortcuts]] | Klavye kısayolları hızlı başvurusu (Ctrl+F1), "Başlarken" listesi, ekran okuyucu duyuruları ve yüksek kontrast | 11 | 4 | 0 |

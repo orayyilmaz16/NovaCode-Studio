@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: df64d0f5a55a
+kaynak-ozeti: 9871633a1118
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `df64d0f5a55a`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `9871633a1118`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-406 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+407 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -311,6 +311,7 @@ kaynak-ozeti: df64d0f5a55a
 | `run-history.test.cjs` | Ajan geçmişi: varsayılan KAPALI, açık rıza, 30 gün/100 kayıt, beyaz liste alanlar, kapatınca silme, bozuk dosya, bağlantılar. | [[actions/agent-board|agent-board]] |
 | `run-tests.test.cjs` | scripts/run-tests.mjs saf yardımcıları: argüman ayrıştırma, test seçimi, havuz, çıktı kısaltma. | [[actions/testing|testing]] |
 | `run-writer-lock.test.cjs` | Klasör yazma kilidi ve bitiş bildirimi (G4): run-board.claimWriter, bekleme/zaman aşımı kodu, bildirim koşulları ve içeriği. Çalıştırma: nod | [[actions/agent-board|agent-board]] |
+| `saved-searches.test.cjs` | src/services/savedSearches.ts: kayıtlı aramalar (GZ6). | [[actions/search-palette|search-palette]] |
 | `sbom.test.cjs` | SBOM betiği (21.12.2026): yalnız üretim bağımlılıkları, CycloneDX, çıktı git'e girmez, README'de anlatılır. | [[actions/audit|audit]] |
 | `scroll-sync.test.cjs` | Bölünmüş editörde kaydırma eşitleme (src/services/scrollSync.ts): oran eşleme, iki yönlü eşitleme, yankı yok, kapalıyken etkisiz. | [[actions/editor-tools|editor-tools]] |
 | `search-panel.test.cjs` | Arama paneli testleri: eşleşme kurucu (düz/regex/tam sözcük), geçersiz regex, ilk çizim (sunucu tarafı), son aramalar. Vite SSR ile gerçek . | [[actions/search-palette|search-palette]] |

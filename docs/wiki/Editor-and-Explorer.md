@@ -187,3 +187,5 @@ If the project folder has `docs/brain`, type "Project brain" in the command pale
 - **Status bar items:** hide the last commit, indentation, encoding, line author and line ending items individually in Settings > Appearance.
 
 - **Power saving:** Settings > Appearance > Power saving; in Automatic mode animations are turned off while on battery.
+
+- **Saved searches:** use the bookmark button in the search panel to save a query with its options and scope under a name and re-apply it in one click.

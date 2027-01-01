@@ -116,6 +116,21 @@ export const DEV_TEXT = {
   secRepFail: {
     tr: "Rapor oluşturulamadı ya da kopyalanamadı.", en: "The report could not be generated or copied.", de: "Der Bericht konnte nicht erstellt oder kopiert werden.", ru: "Не удалось создать или скопировать отчёт.", ar: "تعذّر إنشاء التقرير أو نسخه.", es: "No se pudo generar o copiar el informe.", fr: "Impossible de générer ou copier le rapport.", az: "Hesabat yaradıla və ya kopyalana bilmədi.",
   },
+  savedSrTitle: {
+    tr: "Kayıtlı aramalar", en: "Saved searches", de: "Gespeicherte Suchen", ru: "Сохранённые поиски", ar: "عمليات البحث المحفوظة", es: "Búsquedas guardadas", fr: "Recherches enregistrées", az: "Saxlanmış axtarışlar",
+  },
+  savedSrName: {
+    tr: "Ad ver ve kaydet", en: "Name it and save", de: "Benennen und speichern", ru: "Назовите и сохраните", ar: "سمِّه واحفظه", es: "Ponle nombre y guarda", fr: "Nomme et enregistre", az: "Ad ver və saxla",
+  },
+  savedSrSave: {
+    tr: "Kaydet", en: "Save", de: "Speichern", ru: "Сохранить", ar: "حفظ", es: "Guardar", fr: "Enregistrer", az: "Saxla",
+  },
+  savedSrEmpty: {
+    tr: "Kayıtlı arama yok. Geçerli sorguyu, seçenekleri ve kapsamı adla kaydedebilirsin; yalnız bu cihazda tutulur.", en: "No saved searches. You can save the current query, options and scope under a name; it is kept on this device only.", de: "Keine gespeicherten Suchen. Du kannst die aktuelle Suche samt Optionen und Bereich benennen und speichern; sie bleibt nur auf diesem Gerät.", ru: "Нет сохранённых поисков. Можно сохранить текущий запрос с параметрами и областью под именем; хранится только на этом устройстве.", ar: "لا توجد عمليات بحث محفوظة. يمكنك حفظ الاستعلام الحالي مع الخيارات والنطاق باسم؛ يُحفظ على هذا الجهاز فقط.", es: "No hay búsquedas guardadas. Puedes guardar la consulta actual con sus opciones y alcance con un nombre; solo se conserva en este dispositivo.", fr: "Aucune recherche enregistrée. Tu peux enregistrer la requête actuelle avec ses options et sa portée sous un nom ; elle reste sur cet appareil.", az: "Saxlanmış axtarış yoxdur. Cari sorğunu, seçimləri və əhatəni adla saxlaya bilərsən; yalnız bu cihazda qalır.",
+  },
+  savedSrDelete: {
+    tr: "Kaydı sil", en: "Delete saved search", de: "Gespeicherte Suche löschen", ru: "Удалить сохранённый поиск", ar: "حذف البحث المحفوظ", es: "Eliminar búsqueda guardada", fr: "Supprimer la recherche enregistrée", az: "Saxlanmış axtarışı sil",
+  },
   dbgToggleBp: {
     tr: "Kesme noktası ekle/kaldır (F9)", en: "Toggle breakpoint (F9)", de: "Haltepunkt umschalten (F9)", ru: "Переключить точку останова (F9)", ar: "تبديل نقطة التوقف (F9)", es: "Alternar punto de interrupción (F9)", fr: "Basculer le point d’arrêt (F9)", az: "Dayanma nöqtəsini dəyiş (F9)",
   },

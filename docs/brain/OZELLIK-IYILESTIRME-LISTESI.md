@@ -39,7 +39,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **GZ3** (P3) **Gezgin simgeleri ve dosya türü grupları:** tema uyumlu simge paketi seçimi, klasör rengi (kullanıcı tanımlı). *M · d* · KVKK: yok
 - [ ] **GZ4** (P2) **Dosya işlemleri:** çoklu seçimle taşı/kopyala/sil, sürükle bırak onayı, "geri al" (çöpe taşıma ile). *M · o* · KVKK: yok (silme/yol doğrulaması korunur)
 - [x] **GZ5** (P1) **Aramada sonuç gruplama ve önizleme:** dosyaya göre grupla, satır önizlemesi, bul-değiştir önizlemesi ile seçmeli uygulama. *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: aramada dosyaya göre gruplama, değiştir önizlemesi ve seçmeli uygulama (SearchPanel) · KVKK: yok
-- [ ] **GZ6** (P3) **Kayıtlı aramalar:** adlandırılmış sorgu + kalıp + kapsam; yalnız yerelde (içerik sınıfı depo anahtarı olarak kaydedilir). *S · d* · KVKK: arama metni yerelde saklanır, ağa gitmez
+- [x] **GZ6** (P3) **Kayıtlı aramalar:** adlandırılmış sorgu + kalıp + kapsam; yalnız yerelde (içerik sınıfı depo anahtarı olarak kaydedilir). *S · d* — **Bitti 01.01.2027:** arama panelinde yer imi menüsü (sorgu, bayraklar, kapsam) · KVKK: arama metni yerelde saklanır, ağa gitmez
 - [ ] **GZ7** (P3) **Gezgin "çalışma kümesi":** birlikte çalışılan dosyaları gruplayıp tek tıkla açma (bağlam setleriyle birleşir). *M · d* · KVKK: yol listesi yerelde
 - [ ] **GZ8** (P2) **Büyük depo performansı:** gezgin sanallaştırma ve tembel yükleme ölçümü, `.gitignore`/dışlama kalıplarının gezgine yansıması. *M · o* · KVKK: yok
 - [ ] **GZ9** (P3) **Sembol arama kapsamı:** çalışma alanı sembolleri için dil bazlı süzme ve tür simgeleri. *S · d* · KVKK: yok
