@@ -363,6 +363,42 @@ export const DEV_TEXT = {
   pnlTestRerunFailedBad: {
     tr: "Bu test çalıştırıcısı için başarısızlar süzülemedi; tüm testleri yeniden çalıştır.", en: "Failed tests can't be filtered for this test runner; run all tests again.", de: "Für diesen Test-Runner lassen sich Fehlschläge nicht filtern; führe alle Tests erneut aus.", ru: "Для этого тест-раннера нельзя отфильтровать упавшие; запустите все тесты заново.", ar: "لا يمكن تصفية الاختبارات الفاشلة لهذا المُشغّل؛ أعد تشغيل كل الاختبارات.", es: "No se pueden filtrar las pruebas fallidas para este ejecutor; ejecuta todas de nuevo.", fr: "Impossible de filtrer les échecs pour ce lanceur ; relancez tous les tests.", az: "Bu test icraçısı üçün uğursuzları süzmək olmur; bütün testləri yenidən işə sal.",
   },
+  ldTitle: {
+    tr: "Yerel verilerim", en: "My local data", de: "Meine lokalen Daten", ru: "Мои локальные данные", ar: "بياناتي المحلية", es: "Mis datos locales", fr: "Mes données locales", az: "Yerli məlumatlarım",
+  },
+  ldDesc: {
+    tr: "Uygulama tercihlerini ve geçmişini yalnız bu cihazda tutar; hiçbiri sunucuya gönderilmez. Buradan özetini görebilir, dışa aktarabilir ya da silebilirsin (KVKK m.11).", en: "The app keeps your preferences and history only on this device; none of it is sent to a server. Here you can see a summary, export it or delete it.", de: "Die App speichert Einstellungen und Verlauf nur auf diesem Gerät; nichts wird an einen Server gesendet. Hier kannst du eine Übersicht sehen, exportieren oder löschen.", ru: "Приложение хранит настройки и историю только на этом устройстве; ничего не отправляется на сервер. Здесь можно посмотреть сводку, экспортировать или удалить данные.", ar: "يحتفظ التطبيق بتفضيلاتك وسجلّك على هذا الجهاز فقط، ولا يُرسل شيء إلى خادم. يمكنك هنا عرض ملخص وتصديره أو حذفه.", es: "La app guarda tus preferencias y tu historial solo en este dispositivo; nada se envía a un servidor. Aquí puedes ver un resumen, exportarlo o borrarlo.", fr: "L’application conserve tes préférences et ton historique uniquement sur cet appareil ; rien n’est envoyé à un serveur. Ici tu peux voir un résumé, l’exporter ou le supprimer.", az: "Tətbiq tərcihlərini və tarixçəni yalnız bu cihazda saxlayır; heç biri serverə göndərilmir. Burada xülasəyə baxa, ixrac edə və ya silə bilərsən.",
+  },
+  ldCount: {
+    tr: "{n} kayıt · {kb} KB (tercih {p}, içerik {c})", en: "{n} entries · {kb} KB (preferences {p}, content {c})", de: "{n} Einträge · {kb} KB (Einstellungen {p}, Inhalt {c})", ru: "{n} записей · {kb} КБ (настройки {p}, содержимое {c})", ar: "{n} سجل · {kb} ك.ب (تفضيلات {p}، محتوى {c})", es: "{n} registros · {kb} KB (preferencias {p}, contenido {c})", fr: "{n} entrées · {kb} Ko (préférences {p}, contenu {c})", az: "{n} qeyd · {kb} KB (tərcih {p}, məzmun {c})",
+  },
+  ldWithContent: {
+    tr: "Dosya adı, yol ya da geçmiş içerebilen kayıtları da ekle", en: "Include entries that may contain file names, paths or history", de: "Einträge mit Dateinamen, Pfaden oder Verlauf einschließen", ru: "Включить записи с именами файлов, путями или историей", ar: "تضمين السجلات التي قد تحتوي على أسماء ملفات أو مسارات أو سجلّ", es: "Incluir registros que pueden contener nombres de archivo, rutas o historial", fr: "Inclure les entrées pouvant contenir des noms de fichiers, chemins ou historique", az: "Fayl adı, yol və ya tarixçə ola bilən qeydləri də daxil et",
+  },
+  ldExport: {
+    tr: "Dışa aktar", en: "Export", de: "Exportieren", ru: "Экспорт", ar: "تصدير", es: "Exportar", fr: "Exporter", az: "İxrac et",
+  },
+  ldClearContent: {
+    tr: "İçeriği sil", en: "Delete content", de: "Inhalt löschen", ru: "Удалить содержимое", ar: "حذف المحتوى", es: "Borrar contenido", fr: "Supprimer le contenu", az: "Məzmunu sil",
+  },
+  ldClearAll: {
+    tr: "Hepsini sil", en: "Delete all", de: "Alles löschen", ru: "Удалить всё", ar: "حذف الكل", es: "Borrar todo", fr: "Tout supprimer", az: "Hamısını sil",
+  },
+  ldConfirmContent: {
+    tr: "Geçmiş, son açılanlar ve benzeri içerik kayıtları bu cihazdan silinsin mi? Tercihlerin kalır. Geri alınamaz.", en: "Delete history, recent items and similar content entries from this device? Your preferences stay. This cannot be undone.", de: "Verlauf, zuletzt geöffnete Elemente und ähnliche Inhaltseinträge von diesem Gerät löschen? Einstellungen bleiben. Das lässt sich nicht rückgängig machen.", ru: "Удалить историю, недавние элементы и похожие записи с этого устройства? Настройки останутся. Это нельзя отменить.", ar: "حذف السجلّ والعناصر الأخيرة وسجلات المحتوى المشابهة من هذا الجهاز؟ تبقى تفضيلاتك. لا يمكن التراجع.", es: "¿Borrar de este dispositivo el historial, los elementos recientes y registros de contenido similares? Tus preferencias se conservan. No se puede deshacer.", fr: "Supprimer de cet appareil l’historique, les éléments récents et les entrées de contenu similaires ? Tes préférences restent. Irréversible.", az: "Tarixçə, son açılanlar və bu kimi məzmun qeydləri bu cihazdan silinsin? Tərcihlər qalır. Geri qaytarmaq olmaz.",
+  },
+  ldConfirmAll: {
+    tr: "Tercihler dahil bu cihazdaki tüm yerel kayıtlar silinsin ve uygulama yeniden yüklensin mi? Geri alınamaz.", en: "Delete all local entries on this device, including preferences, and reload the app? This cannot be undone.", de: "Alle lokalen Einträge auf diesem Gerät, einschließlich Einstellungen, löschen und die App neu laden? Das lässt sich nicht rückgängig machen.", ru: "Удалить все локальные записи на этом устройстве, включая настройки, и перезагрузить приложение? Это нельзя отменить.", ar: "حذف كل السجلات المحلية على هذا الجهاز بما فيها التفضيلات وإعادة تحميل التطبيق؟ لا يمكن التراجع.", es: "¿Borrar todos los registros locales de este dispositivo, incluidas las preferencias, y recargar la app? No se puede deshacer.", fr: "Supprimer toutes les entrées locales de cet appareil, préférences comprises, et recharger l’application ? Irréversible.", az: "Tərcihlər daxil bu cihazdakı bütün yerli qeydlər silinsin və tətbiq yenidən yüklənsin? Geri qaytarmaq olmaz.",
+  },
+  ldExported: {
+    tr: "{n} kayıt dışa aktarıldı.", en: "{n} entries exported.", de: "{n} Einträge exportiert.", ru: "Экспортировано записей: {n}.", ar: "تم تصدير {n} سجل.", es: "{n} registros exportados.", fr: "{n} entrées exportées.", az: "{n} qeyd ixrac edildi.",
+  },
+  ldCleared: {
+    tr: "{n} kayıt silindi.", en: "{n} entries deleted.", de: "{n} Einträge gelöscht.", ru: "Удалено записей: {n}.", ar: "تم حذف {n} سجل.", es: "{n} registros borrados.", fr: "{n} entrées supprimées.", az: "{n} qeyd silindi.",
+  },
+  ldFail: {
+    tr: "İşlem yapılamadı (yerel depolama kapalı olabilir).", en: "Couldn't complete the action (local storage may be disabled).", de: "Aktion nicht möglich (lokaler Speicher evtl. deaktiviert).", ru: "Не удалось выполнить действие (локальное хранилище может быть отключено).", ar: "تعذّر تنفيذ الإجراء (قد يكون التخزين المحلي معطّلاً).", es: "No se pudo completar la acción (el almacenamiento local puede estar desactivado).", fr: "Action impossible (le stockage local est peut-être désactivé).", az: "Əməliyyat alınmadı (yerli yaddaş söndürülmüş ola bilər).",
+  },
   pnlTestRerun: {
     tr: "Yeniden çalıştır", en: "Run again", de: "Erneut ausführen", ru: "Запустить снова", ar: "إعادة التشغيل", es: "Ejecutar de nuevo", fr: "Relancer", az: "Yenidən işə sal",
   },

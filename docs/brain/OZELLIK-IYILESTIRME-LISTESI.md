@@ -190,7 +190,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 
 ## GV. Güvenlik, gizlilik ve KVKK özellikleri
 - [ ] **GV1** (P1) **Gizlilik panosu:** uygulamanın hangi ağ adreslerine ne zaman gittiği (yalnız yerel kayıt, kullanıcı görür), bu oturumda giden istek sayısı. *M · d* · KVKK: yerel kayıt, içerik yok, oturumla sınırlı
-- [ ] **GV2** (P1) **Verilerimi dışa aktar ve sil:** yerel depo anahtarlarını (tercih/içerik) listeleme, dışa aktarma ve "hepsini temizle" (kayıt: scripts/storage-keys.json). *M · d* · KVKK: KVKK m.11 hakları için yerel karşılık; silme kalıcı
+- [x] **GV2** (P1) **Verilerimi dışa aktar ve sil:** yerel depo anahtarlarını (tercih/içerik) listeleme, dışa aktarma ve "hepsini temizle" (kayıt: scripts/storage-keys.json). *M · d* — **Bitti 01.01.2027:** Ayarlar > Hakkında > Yerel verilerim (özet, dışa aktar, içeriği/hepsini sil) · KVKK: KVKK m.11 hakları için yerel karşılık; silme kalıcı
 - [ ] **GV3** (P2) **Gizli bilgi tarayıcısı (çalışma alanı):** commit öncesi gizli anahtar kalıbı uyarısı (yerel, kural listesi). *M · d* · KVKK: yerel
 - [ ] **GV4** (P2) **Çalışma alanı güveni iyileştirmesi:** klasör bazlı güven kaydı yönetimi, güveni geri alma, güvensiz modda neyin kapalı olduğunu özetleme. *M · o* · KVKK: yok
 - [ ] **GV5** (P2) **Bağımlılık güvenlik uyarıları:** `npm audit`/OSV sonucu gösterimi (yalnız kullanıcı isteğiyle ağ). *M · o* · KVKK: paket adları OSV'ye gider; istek anında bilgi

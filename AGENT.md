@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 01.01.2027: GV2 bitti: Yerel verilerim paneli (localData.ts, 9 denetim). Denetim: YZ2, YZ6, BS3, ER2 kodda zaten vardı; kalan gerçekten eksik P1: GZ5 (değiştir önizlemesi), DL2, BS1, GV1, TR2. <!-- alan: security-kvkk -->
 - 01.01.2027: HD3/ED3/GT7 belge notları tamamlandı (security-kvkk, ui-design, i18n, README). <!-- alan: security-kvkk -->
 - 01.01.2027: HD3 bitti: Yalnız başarısızları çalıştır (testrun-filter.cjs, 15 denetim). Gerçek pencerede jest/vitest ile denenmedi; kalan P1: GV1, GV2, BS1, BS3, ER2, DL2, YZ2, YZ6, GZ5, TR2. <!-- alan: testing -->
 - 01.01.2027: GT7 bitti: ana dala push onayı (pushGuarded, 6 denetim). Denetim: KS3 ve GT3 zaten vardı. Kalan P1 gerçekten eksik olanlar: HD3 yalnız başarısızları çalıştır, GV1 gizlilik panosu, GV2 yerel veri dışa aktar/sil, BS1 tur. <!-- alan: source-control -->
@@ -164,5 +165,4 @@ Kurallar:
 - 31.12.2026: Yeni özellik ve iyileştirme listesi yazıldı: 22 kategori, 181 madde (docs/brain/OZELLIK-IYILESTIRME-LISTESI.md), test ile korunuyor. Hiçbiri uygulanmadı; seçim kullanıcı sinyali/ölçümle. Açık: yok (maddeler listede izlenir). <!-- alan: audit -->
 - 31.12.2026: Dalga 2 kurucu kararları işlendi: B1 imzasız, B3 macOS deneysel, B4 kişisel hesap, B7/A7 GitHub kanalları + noreply, B8 yok, I10 yok, J4 yalnız GitHub, O5 ROADMAP.md yayında. Açık: B2 (kurucu 5 adım), C10 (karar), B9 (resmî tarama), B5, B6 (kurucu işleri). <!-- alan: versioning -->
 - 31.12.2026: G4 dilim 4: 8 JSON yazma çağrısı writeJson/removeKey'e taşındı; yardımcı genel localStorage'a da düşer. Açık: G4 okuma tarafı ve ~35 çağrı, AYARLAR bağlama; G1 sekme durumu; G2; G3 kalan. <!-- alan: security-kvkk -->
-- 31.12.2026: G4 dilim 3: 11 bayrak çağrısı localStore'a taşındı; eski G1/G3/G4 devir notlarındaki yinelenen açık işler tek nota indirildi. Açık: yok (sonraki devir notunda: proje-g4d). <!-- alan: security-kvkk -->
 <!-- durum:end -->
