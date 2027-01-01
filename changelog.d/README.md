@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20270101-113330-bicimlendirici-secimi-1433|feat · Biçimlendirici seçimi]] → [[settings]]
 - [[20270101-111809-ag-etkinligi-fe4a|feat · Ağ etkinliği]] → [[settings]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[http-client]]
 
 Bağlam: [[MAP]]

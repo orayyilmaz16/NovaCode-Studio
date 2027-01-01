@@ -422,6 +422,7 @@ function registerDeferredModules() {
   require('./electron/terminal/ports.cjs').register(); // Bağlantı noktaları sekmesi (yerel dinleyen portlar)
   lspModule = require('./electron/dev/lsp.cjs');
   lspModule.register({ getWindow: () => mainWindow, getRoot: () => workspaceRoot });
+  require('./electron/dev/format-ext.cjs').register({ getRoot: () => workspaceRoot }); // format:external (DL2b)
   const { McpOAuth } = require('./electron/mcp/mcp-oauth.cjs');
   const oauth = new McpOAuth({ openUrl: async (u) => openExternalSafe(u), store: require('./electron/mcp/mcp-store.cjs').createStore({ app, safeStorage }) });
   mcpManager = require('./electron/mcp/mcp.cjs').register({ ipcMain, getWindow: aiWindow, getRoot: () => workspaceRoot, userDir: app.getPath('userData'), oauth, sample: (r) => aiModule.sampleOnce(r), sampleVision: () => aiModule.sampleVision() });

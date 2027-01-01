@@ -94,6 +94,8 @@
     { "id": "trimTrailingWhitespace", "category": "files", "group": "grpFilesSave", "type": "toggle", "default": false, "desc": true },
     { "id": "insertFinalNewline", "category": "files", "group": "grpFilesSave", "type": "toggle", "default": false },
     { "id": "formatOnSave", "category": "files", "group": "grpFilesFormat", "type": "toggle", "default": true, "desc": true },
+    { "id": "formatter", "category": "files", "group": "grpFilesFormat", "type": "select", "default": "prettier", "desc": true,
+      "options": [{ "value": "prettier", "label": "Prettier" }, { "value": "biome", "label": "Biome" }, { "value": "black", "label": "Black (Python)" }] },
     { "id": "formatProjectConfig", "category": "files", "group": "grpFilesFormat", "type": "toggle", "default": true, "desc": true },
     { "id": "formatPrintWidth", "category": "files", "group": "grpFilesFormat", "type": "slider", "default": 100, "min": 60, "max": 140, "step": 10, "desc": true },
     { "id": "formatSemi", "category": "files", "group": "grpFilesFormat", "type": "toggle", "default": true },

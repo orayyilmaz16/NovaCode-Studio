@@ -1,6 +1,6 @@
 // Etkin Monaco düzenleyicisine köprü: komut paleti, menüler ve yapay zekâ düzenleyiciye buradan ulaşır.
 // Düzenleyici EditorArea içinde kaydedilir; yoksa işlevler sessizce boş döner.
-import { changedLines, createFormattedMemo, formatDetailed, minimalEdit, prettierParserFor, type FormatResult } from './formatter';
+import { changedLines, createFormattedMemo, externalExt, formatDetailed, formatExternal, minimalEdit, prettierParserFor, type FormatResult } from './formatter';
 import { loadProjectConfig } from './formatConfig';
 import { setFormatState } from './formatStatus';
 import { LINE_TRANSFORMS, lineSpan, transformText, type TransformId } from './textTransforms';
@@ -288,6 +288,8 @@ function applyFormatted(model: FmtModel, before: string, res: FormatResult) {
 /** Biçimlendirme ayarları: App kaydeder (Ayarlar bağlamı bu modülden bağımsız kalır); proje ayar dosyası verilen alanları ezer. */
 export interface FormatSettings {
   printWidth?: number; semi?: boolean; singleQuote?: boolean; trailingComma?: 'all' | 'es5' | 'none'; useProjectConfig?: boolean;
+  /** 'prettier' (varsayılan, yerleşik) | 'biome' | 'black' (DL2b; PATH'teki araç, yalnız güvenilen klasör). */
+  formatter?: string;
 }
 let formatSettings: () => FormatSettings = () => ({});
 // Zaten biçimlendirilmiş (metin + ayar aynı) dosya bir daha biçimlendirilmez: gösterge "Zaten biçimli" der, Prettier çalışmaz
@@ -304,7 +306,7 @@ export async function formatActiveDocument(timeoutMs = 3000): Promise<string | n
   if (!editor) return null;
   try {
     const model = editor.getModel() as unknown as FmtModel | null;
-    if (model?.uri?.path && prettierParserFor(model.uri.path)) {
+    if (model?.uri?.path && (prettierParserFor(model.uri.path) || externalExt(formatSettings().formatter, model.uri.path))) {
       const before = model.getValue();
       const pos = editor.getPosition();
       const fs = formatSettings();
@@ -316,10 +318,12 @@ export async function formatActiveDocument(timeoutMs = 3000): Promise<string | n
       }
       setFormatState('busy');
       const res = await Promise.race([
-        formatDetailed(before, model.uri.path, {
+        (externalExt(fs.formatter, model.uri.path)
+          ? formatExternal(before, model.uri.path, fs.formatter as string, pos ? model.getOffsetAt(pos) : 0)
+          : formatDetailed(before, model.uri.path, {
           ...model.getOptions(), cursorOffset: pos ? model.getOffsetAt(pos) : 0,
           printWidth: fs.printWidth, semi: fs.semi, singleQuote: fs.singleQuote, trailingComma: fs.trailingComma, project
-        }),
+        })),
         new Promise<{ ok: false; reason: 'timeout' }>((r) => setTimeout(() => r({ ok: false, reason: 'timeout' }), timeoutMs))
       ]);
       if (!res.ok) { // hata ya da süre: dosyaya dokunma; nedeni (ve sözdizimi hatasının satırını) göstergeye bildir

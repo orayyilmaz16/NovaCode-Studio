@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 01.01.2027: DL2b bitti: Biome/Black seçimi (format-ext.cjs, 10 denetim); gerçek biome/black kurulu makinede elle denenmedi. Sıradaki: P3 maddeleri. <!-- alan: editor-tools -->
 - 01.01.2027: GV1 bitti: ağ etkinliği kartı (net-log.cjs, 11 denetim); gerçek Electron'da elle denenmedi (webRequest gözlemcisi). Sıradaki: DL2b biçimlendirici seçimi, sonra P3. <!-- alan: security-kvkk -->
 - 01.01.2027: OR1 tasarım notu yazıldı (details/ortak-oturum-guvenlik-tasarimi); Açık: OR1 için kurucu kararları (davet üretimi, varsayılan rol/süre, belirteç geçişi) bekleniyor, kod yazılmadı. <!-- alan: collab-invite -->
 - 01.01.2027: TR3 bitti: görevlere env alanı (tasks.test 4 denetim); gerçek terminalde elle denenmedi. Kalan P2: OR1 ortak oturum güvenliği. <!-- alan: terminal -->
@@ -164,5 +165,4 @@ Kurallar:
 - 01.01.2027: HD1 bitti: koşullu kesme noktası ve günlük noktası (debug-bp.cjs, 13 denetim); gerçek Node hata ayıklamada elle denenmedi. Kalan P2 adayları: PF2, EK1, GT1, TR3, OR1, PR2 denetimi (PR2 zaten var). <!-- alan: debugging -->
 - 01.01.2027: GV3 bitti: commit öncesi gizli bilgi taraması (secret-scan.cjs, 14 denetim; IPC git:secretScan). AJ5 zaten vardı. Sıradaki P2: PF2 bellek göstergesi, EK1 eklenti güven özeti, GZ1/GZ4/GT1/GT4 denetimi. <!-- alan: security-kvkk -->
 - 01.01.2027: KS1 bitti: ayar araması eşanlamlıları (16 grup). Sıradaki P2: AJ5, PF2, GV3, EK1, GZ1/GZ4 denetimi. <!-- alan: settings -->
-- 01.01.2027: GD2 bitti: `npm run doctor`. P2 denetimi: ED1, ER3, TP1 zaten vardı. Sıradaki P2 eksikler: AJ5 ajan süre/belirteç göstergesi, PF2 bellek göstergesi, KS1 ayar eşanlamlıları, GV3 gizli bilgi tarayıcısı, EK1 eklenti güven özeti. <!-- alan: audit -->
 <!-- durum:end -->

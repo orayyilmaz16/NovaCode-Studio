@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Koddaki process.env adları ve iş akışı değişkenleri (değer yok)
-kaynak-ozeti: f105ca0f7bdf
+kaynak-ozeti: 04301d63a454
 ---
 # Ortam değişkeni envanteri
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `f105ca0f7bdf`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `04301d63a454`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 Kod içinde `process.env` ile okunan adlar (103) ve iş akışı değişkenleri (`vars.*`, 2). **Değer yazılmaz.**
 
@@ -99,7 +99,7 @@ Kod içinde `process.env` ile okunan adlar (103) ve iş akışı değişkenleri 
 | `OBSIDIAN_PATH` | `scripts/obsidian-live.mjs` |
 | `OWN_VAR` | `scripts/tests/mcp-mock-server.cjs` |
 | `PARENT_SECRET` | `scripts/tests/mcp-mock-server.cjs` |
-| `PATH` | `electron/dev/lsp.cjs`, `electron/terminal/pty.cjs`, `scripts/tests/lsp.test.cjs` (+3) |
+| `PATH` | `electron/dev/format-ext.cjs`, `electron/dev/lsp.cjs`, `electron/terminal/pty.cjs` (+4) |
 | `PIP_NO_INDEX` | `scripts/tests/agent-nonet.test.cjs` |
 | `PORT` | `electron/workspace/templates.cjs`, `server/analytics-server.mjs`, `server/sync-server.mjs` |
 | `PROJECT_OWNER` | `scripts/project-sync.mjs` |

@@ -127,6 +127,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron/dev/format-ext.cjs",
+   "n": 1,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron/dev/lsp.cjs",
    "n": 1,
    "sev": "düşük"
