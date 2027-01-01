@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.53 | 01.01.2027 | patch | 1 improved: Status bar | [v1.44.53](../../release-notes/v1.44.53.md) |
 | v1.44.52 | 01.01.2027 | patch | 1 new: Security diagnostics report | [v1.44.52](../../release-notes/v1.44.52.md) |
 | v1.44.51 | 01.01.2027 | patch | 1 new: Text tools | [v1.44.51](../../release-notes/v1.44.51.md) |
 | v1.44.50 | 01.01.2027 | patch | 1 new: Formatter choice | [v1.44.50](../../release-notes/v1.44.50.md) |

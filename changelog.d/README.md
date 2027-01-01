@@ -24,7 +24,6 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 ## Parçalar (otomatik)
 
 - [[20270101-123307-guc-tasarrufu-08db|feat · Güç tasarrufu]] → [[motion]] · [[settings]] · [[ui-design]]
-- [[20270101-122008-durum-cubugu-ogeleri-cdba|improve · Durum çubuğu]] → [[settings]] · [[editor-tools]] · [[git-github]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
