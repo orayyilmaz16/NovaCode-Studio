@@ -125,7 +125,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **PR6** (P3) **Bağımlılık görünümü:** `package.json`/`requirements` bağımlılık listesi, güncel sürüm ipucu (yalnız kullanıcı isteğiyle ağa çıkar), zafiyet uyarısı. *M · o* · KVKK: paket adları registry'ye gider (rıza/istek ile)
 - [ ] **PR7** (P3) **Ortam kontrolü ("doktor"):** Node/Git/Python sürümleri, PATH, eksik araçlar için tek ekran özet ve kopyalanabilir tanı çıktısı (kişisel yol maskelenir). *S · d* · KVKK: çıktı yerelde, yollar maskelenir
 - [ ] **PR8** (P3) **Monorepo desteği:** çalışma alanı paketleri listesi, paket bazlı görev çalıştırma. *M · o* · KVKK: yok
-- [ ] **PR9** (P3) **Son projeler ekranı iyileştirmesi:** sabitle, grupla, git durumu rozeti, olmayan yolları temizle. *S · d* · KVKK: yol listesi yerelde, "unut" var
+- [x] **PR9** (P3) **Son projeler ekranı iyileştirmesi:** sabitle, grupla, git durumu rozeti, olmayan yolları temizle. *S · d* — **Bitti 01.01.2027:** sabitleme eklendi; yok olan yolları temizleme ve çıkarma zaten vardı; git rozeti/gruplama yok · KVKK: yol listesi yerelde, "unut" var
 
 ## OR. Ortak düzenleme ve uzak geliştirme
 - [ ] **OR1** (P2) **Ortak oturum güvenliği ekranı:** kim bağlı, izinler (salt oku/yaz), oturumu sonlandır, oda parolası/süresi. *M · o* · KVKK: katılımcı görünen adı geçici, sunucu kendi sunucun — *Tasarım notu yazıldı 01.01.2027 (`details/ortak-oturum-guvenlik-tasarimi`), kurucu kararı bekliyor*
@@ -232,7 +232,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **GD4** (P3) **Tip kaçışı ve lint tabanlarını azaltma kampanyası:** dosya dokunuldukça (E1, E2 tabanları). *M · d* · KVKK: yok
 - [x] **GD5** (P3) **Mimari karar kayıtları (ADR) şablonu ve dizin sayfası** (DECISIONS arşivi var; şablon yok). *S · d* — **Bitti 01.01.2027:** `details/karar-kaydi-sablonu` (biçim, ne zaman yazılır); dizin ve arşiv zaten otomatik · KVKK: yok
 - [ ] **GD6** (P3) **Modül bağımlılık grafiği denetimi:** `electron/` konu klasörleri arası yasak bağımlılık kuralları (test). *M · d* · KVKK: yok
-- [ ] **GD7** (P3) **Hata ayıklama kolaylığı:** ana süreç günlük düzeyi (`NOVA_LOG`), yerel günlük dışa aktarma (maskeli). *S · d* · KVKK: günlük yerelde, kişisel yol maskeli
+- [x] **GD7** (P3) **Hata ayıklama kolaylığı:** ana süreç günlük düzeyi (`NOVA_LOG`), yerel günlük dışa aktarma (maskeli). *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: maskeli yerel çökme günlüğü dışa aktarma (Ayarlar > Hakkında); ana süreçte yalnız 5 konsol çağrısı olduğu için `NOVA_LOG` düzeyi gereksiz bulundu · KVKK: günlük yerelde, kişisel yol maskeli
 
 ## YR. Gözlem ve yerel ölçüm
 - [ ] **YR1** (P3) **Yerel performans paneli:** açılış, tuş gecikmesi, bellek geçmişi grafiği (yalnız bu cihazda). *M · d* · KVKK: yerel, dışarı gitmez

@@ -1,11 +1,12 @@
 import React from 'react';
-import { FilePlus, FileCode2, FolderOpen, Folder, GitBranch, Sparkles, SquareTerminal, ChevronRight, Server, X } from 'lucide-react';
+import { FilePlus, FileCode2, FolderOpen, Folder, GitBranch, Pin, Sparkles, SquareTerminal, ChevronRight, Server, X } from 'lucide-react';
 import { Logo } from './Logo';
 import { SmartWelcome } from './SmartWelcome';
 import { GettingStarted } from './GettingStarted';
 import { formatCombo, getBindings } from '../services/keybindings';
 import type { HabitAction } from '../services/habits';
 import { t } from '../i18n/uiText';
+import { loadPins, orderRecent, storePins, togglePin } from '../services/recentPins';
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
 import '../i18n/uiTextRemote'; // uzak sunucu metinleri
 import '../i18n/uiTextExplorerNav'; // son klasör yönetimi metinleri
@@ -85,6 +86,7 @@ const LandingPageImpl: React.FC<LandingPageProps> = ({
   onToggleStartup,
   onSmartAction
 }) => {
+  const [pins, setPins] = React.useState<string[]>(() => loadPins()); // sabitlenen son projeler (PR9), yalnız yerel
   return (
     <div className="animate-fade-in bg-nv-editor flex-1 h-full w-full overflow-y-auto select-none">
       <div className="min-h-full max-w-[920px] mx-auto px-10 pt-12 pb-8 flex flex-col">
@@ -145,7 +147,7 @@ const LandingPageImpl: React.FC<LandingPageProps> = ({
               {recentFolders.length === 0 ? (
                 <p className="text-[13px] text-zinc-500">{t('welNoRecent')}</p>
               ) : (
-                recentFolders.map((f) => (
+                orderRecent(recentFolders, pins).map((f) => (
                   <div key={f.path} className="group flex items-center h-8 px-2 -mx-2 rounded-md hover:bg-nv-hover">
                     <button
                       onClick={() => onOpenRecent(f.path)}
@@ -156,6 +158,7 @@ const LandingPageImpl: React.FC<LandingPageProps> = ({
                       <span className="text-indigo-300 group-hover:text-indigo-200 shrink-0">{f.name}</span>
                       <span className="text-zinc-500 text-[12px] truncate" dir="ltr">{f.path}</span>
                     </button>
+                    <button onClick={() => { const next = togglePin(pins, f.path); setPins(next); storePins(next); }} title={pins.includes(f.path) ? t('rpUnpin') : t('rpPin')} aria-label={`${pins.includes(f.path) ? t('rpUnpin') : t('rpPin')}: ${f.name}`} aria-pressed={pins.includes(f.path)} className={`motion-press shrink-0 size-6 inline-flex items-center justify-center rounded hover:bg-zinc-800 ${pins.includes(f.path) ? 'text-indigo-300' : 'opacity-0 group-hover:opacity-100 focus-visible:opacity-100 text-zinc-500 hover:text-zinc-100'}`}><Pin size={12} /></button>
                     {onForgetRecent && (
                       <button onClick={() => onForgetRecent(f.path)} title={t('expRecentRemove')} aria-label={`${t('expRecentRemove')}: ${f.name}`} className="motion-press shrink-0 size-6 inline-flex items-center justify-center rounded text-zinc-500 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:text-zinc-100"><X size={13} /></button>
                     )}

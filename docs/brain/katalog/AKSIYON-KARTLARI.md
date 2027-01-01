@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Her aksiyon için amaç ve izlenen kod, test, ayrıntı sayıları
-kaynak-ozeti: 3139a3f2d48c
+kaynak-ozeti: b34f1bf20815
 ---
 # Aksiyon kimlik kartları
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `3139a3f2d48c`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `b34f1bf20815`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 47 aksiyon. İzlenen kod yolu (`watches`) ve koruyan test (`enforcedBy`) sayıları; ayrıntı sayısı `parent` ile. Ajan önce bu tabloya bakıp tek notu açar.
 
@@ -46,7 +46,7 @@ kaynak-ozeti: 3139a3f2d48c
 | [[actions/security-kvkk|security-kvkk]] | IPC, dosya sistemi, token ve kişisel veriye dokunan her değişikliğin güvenlik ve KVKK kapısı | 23 | 31 | 8 |
 | [[actions/settings|settings]] | Ayarlar sistemi: yeni ayar eklemek, tema/yazı tipi/editör davranışları, kalıcılık ve gizli değerler | 18 | 14 | 2 |
 | [[actions/shortcuts|shortcuts]] | Klavye kısayolları hızlı başvurusu (Ctrl+F1), "Başlarken" listesi, ekran okuyucu duyuruları ve yüksek kontrast | 11 | 4 | 0 |
-| [[actions/smart-welcome|smart-welcome]] | Karşılama sayfasında cihaz içi alışkanlık modeline dayalı öneri ve bilgi kartları (frecency, Markov, gün saati); KVKK uy | 5 | 2 | 0 |
+| [[actions/smart-welcome|smart-welcome]] | Karşılama sayfasında cihaz içi alışkanlık modeline dayalı öneri ve bilgi kartları (frecency, Markov, gün saati); KVKK uy | 6 | 3 | 0 |
 | [[actions/source-control|source-control]] | Kaynak denetimi: fark sekmesi, dal/etiket seçici, birleştirme, stash, geçmiş; Sorunlar (hata/uyarı) sayacı ve renkleri | 4 | 7 | 0 |
 | [[actions/sqlite-viewer|sqlite-viewer]] | SQLite dosyası görüntüleyici (.db/.sqlite/.sqlite3/.db3): tablolar ve salt okunur sorgu | 4 | 4 | 0 |
 | [[actions/sync-deploy|sync-deploy]] | Senkron sunucusunu (Yjs) TLS/wss ile kendi sunucuna kurma paketi: Docker + Caddy, alan adsız sslip.io, token, sağlık izl | 4 | 5 | 0 |

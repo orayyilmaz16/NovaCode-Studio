@@ -52,6 +52,12 @@ export const EXPNAV_TEXT = {
   expRecentRemove: {
     tr: "Listeden kaldır", en: "Remove from list", de: "Aus Liste entfernen", ru: "Убрать из списка", ar: "إزالة من القائمة", es: "Quitar de la lista", fr: "Retirer de la liste", az: "Siyahıdan çıxar",
   },
+  rpPin: {
+    tr: "Listenin başına sabitle", en: "Pin to top of list", de: "Oben anheften", ru: "Закрепить вверху", ar: "تثبيت في أعلى القائمة", es: "Fijar arriba", fr: "Épingler en haut", az: "Siyahının başına sabitlə",
+  },
+  rpUnpin: {
+    tr: "Sabitlemeyi kaldır", en: "Unpin", de: "Anheften aufheben", ru: "Открепить", ar: "إلغاء التثبيت", es: "Desfijar", fr: "Désépingler", az: "Sabitləməni ləğv et",
+  },
   expRecentClear: {
     tr: "Son klasörler listesini temizle", en: "Clear recent folders list", de: "Liste zuletzt geöffneter Ordner leeren", ru: "Очистить список недавних папок", ar: "مسح قائمة المجلدات الأخيرة", es: "Borrar la lista de carpetas recientes", fr: "Vider la liste des dossiers récents", az: "Son qovluqlar siyahısını təmizlə",
   },

@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 414704564870
+kaynak-ozeti: 6a35695efcc3
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `414704564870`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `6a35695efcc3`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-408 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+409 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -296,6 +296,7 @@ kaynak-ozeti: 414704564870
 | `recent-commands.test.cjs` | Son kullanılan paleti komutları (src/services/recentCommands.ts): sıra, yineleme, sınır, bozuk depo, paletin bağlantısı. | [[actions/search-palette|search-palette]] |
 | `recent-files.test.cjs` | Son açılan dosyalar (src/services/recentFiles.ts): sıra, yineleme, sınır, listede olmayan yol, depo hatası, paletin bağlantısı. | [[actions/search-palette|search-palette]] |
 | `recent-forget.test.cjs` | Son klasörler listesini yönetme (workspace:recent-forget): tek klasörü çıkarma, tümünü temizleme, geçersiz girdi, diske dokunmama. | [[actions/explorer|explorer]] |
+| `recent-pins.test.cjs` | src/services/recentPins.ts: son projeleri sabitleme (PR9). | [[actions/smart-welcome|smart-welcome]] |
 | `recipes.test.cjs` | Toplu yeniden düzenleme tarifleri (G35): .nova/recipes doğrulama, yerleşikler, önizleme akışına uyum, güvenlik, arayüz, 8 dil. Çalıştırma: n | [[actions/search-palette|search-palette]] |
 | `release-beta.test.cjs` | Beta (ön sürüm) kanalı testi (scripts/release.mjs --channel beta): vX.Y.Z-beta.N hesabı, kararlı akışın beta etiketlerinden etkilenmemesi, | [[actions/release|release]], [[actions/versioning|versioning]] |
 | `release-draft.test.cjs` | Sürüm notu taslağı (G57): scripts/release-draft.mjs. Çalıştırma: node scripts/tests/release-draft.test.cjs | [[actions/versioning|versioning]] |
