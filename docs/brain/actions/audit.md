@@ -3,8 +3,8 @@ action: audit
 purpose: Sürekli denetim: güvenlik açıkları, performans kayıpları, hatalar, arayüz ve özellik eksikleri
 reads: [BRAIN, AUDIT, BACKLOG, security-kvkk]
 writes: [BACKLOG, DECISIONS, AGENT]
-watches: [scripts/audit-scan.mjs, scripts/release-verify.mjs]
-enforcedBy: [scripts/tests/ozellik-listesi.test.cjs, scripts/tests/lint.test.cjs, scripts/tests/coverage-report.test.cjs, scripts/tests/type-escapes.test.cjs, scripts/tests/syncserver-docsize.test.cjs, scripts/tests/sbom.test.cjs, scripts/tests/audit.test.cjs, scripts/tests/obsidian.test.cjs, scripts/tests/session-restore.test.cjs, scripts/tests/accept-review.test.cjs, scripts/tests/release-verify.test.cjs]
+watches: [scripts/doctor.mjs, scripts/audit-scan.mjs, scripts/release-verify.mjs]
+enforcedBy: [scripts/tests/doctor.test.cjs, scripts/tests/ozellik-listesi.test.cjs, scripts/tests/lint.test.cjs, scripts/tests/coverage-report.test.cjs, scripts/tests/type-escapes.test.cjs, scripts/tests/syncserver-docsize.test.cjs, scripts/tests/sbom.test.cjs, scripts/tests/audit.test.cjs, scripts/tests/obsidian.test.cjs, scripts/tests/session-restore.test.cjs, scripts/tests/accept-review.test.cjs, scripts/tests/release-verify.test.cjs]
 triggers: ["denetim", "tara", "zaafiyet", "güvenlik açığı", "performans", "bugfix", "audit"]
 type: aksiyon
 status: güncel
@@ -53,16 +53,19 @@ Yeni bildirim (GHSA-rwwr-mcmf-whxp) `plist` 3.x için yama sunmadı; bağımlıl
 - `scripts/release-verify.mjs vX.Y.Z`: Release'teki kurulum dosyalarını (`.exe .dmg .zip .AppImage .deb`) ve `sbom.cdx.json`'u indirip `gh attestation verify` ile sınar; `latest*.yml` ve `.blockmap` bilerek imzasızdır, atlanır. Etiket `^v\d+\.\d+\.\d+$` ile sınırlıdır (komut enjeksiyonu yok), dosya başına 8 dk sınır.
 - `ci-cd.yml` `verify-release` işi Release çıktıktan sonra çalışır, sürümü **engellemez**; başarısızlıkta "Yayın imzası doğrulanamadı: vX.Y.Z" başlıklı tek issue açar ya da yorum ekler. Test: `scripts/tests/release-verify.test.cjs` (saf işlevler; ağ kısmı CI'da).
 
+## `npm run doctor` (GD2, 01.01.2027)
+Geliştirme ortamı denetimi: Node sürümü (`engines`), npm, git, `node_modules` ve eksik paketler, Electron ikilisi, `dist/`, `127.0.0.1:5173` boş mu, Git'in izlediği gizli dosya adı (`.env*`, anahtar, `.pem` vb.; örnek/şablon hariç). Yalnız okur, ağa çıkmaz, **gizli dosya içeriği okunmaz/yazılmaz** (yalnız ad). Hata varsa çıkış kodu 1, yalnız uyarıda 0. Test: `doctor.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[BRAIN]] · [[docs/brain/AUDIT|AUDIT]] · [[BACKLOG]] · [[security-kvkk]]
 - **Yazar:** [[BACKLOG]] · [[DECISIONS]] · [[AGENT]]
-- **Denetleyen testler:** `ozellik-listesi.test.cjs`, `lint.test.cjs`, `coverage-report.test.cjs`, `type-escapes.test.cjs`, `syncserver-docsize.test.cjs`, `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`, `release-verify.test.cjs`
-- **İzlediği kod:** `scripts/audit-scan.mjs`, `scripts/release-verify.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `doctor.test.cjs`, `ozellik-listesi.test.cjs`, `lint.test.cjs`, `coverage-report.test.cjs`, `type-escapes.test.cjs`, `syncserver-docsize.test.cjs`, `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`, `release-verify.test.cjs`
+- **İzlediği kod:** `scripts/doctor.mjs`, `scripts/audit-scan.mjs`, `scripts/release-verify.mjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[obsidian]] (test ×1) · [[wiki]] (test ×1)
 - **Açık işler:** [[20270101-063212-p1-turu-99b2|01.01.2027 · p1-turu]]: GV1 gizlilik panosu (ağ isteği ana bilgisayar günlüğü, kapsam sınırı açık yazılmalı); DL2… · [[20261231-145525-proje-e2-e4-80df|31.12.2026 · proje-e2-e4]]: kapsam alt süreç başlatıp ortamı temizleyen testleri görmüyor (sync-server %0 görünür). · [[20261231-143715-proje-dalga-5-40f3|31.12.2026 · proje-dalga-5]]: F2 açılış kapısı için ≥ 20 sürümlük veri birikmeli.
-- **Son devir notları:** [[20261231-205942-ozellik-listesi-7902|31.12.2026 · ozellik-listesi]]
+- **Son devir notları:** [[20270101-073745-gd2-doctor-d7bf|01.01.2027 · gd2-doctor]] · [[20261231-205942-ozellik-listesi-7902|31.12.2026 · ozellik-listesi]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#30.12.2026 — performans Performans turu ölçülmüş işler yapıldı, kazancı küçük olanlar yapılmadı|30.12.2026 — [performans  Performans turu: ölçülmüş işl…]] · [[DECISIONS#30.12.2026 — güvenlik harden-runner (izleme kipi) ve Trivy imaj taraması eklendi|30.12.2026 — [güvenlik  harden-runner (izleme kipi) ve …]] · [[DECISIONS#29.12.2026 — güvenlik CI/CD güvenlik sertleştirmesi zizmor, Scorecard, npm audit signatures (yeni araçlar)|29.12.2026 — [güvenlik  CI/CD güvenlik sertleştirmesi: …]] · [[DECISIONS#29.12.2026 — performans Bellek denetimi kapısı eklendi; ana süreç paketleme ve arama iş parçacığı ölçümle elendi|29.12.2026 — [performans  Bellek denetimi kapısı eklend…]] · [[DECISIONS#29.12.2026 — sürüm auto-release changelog.d'yi de izler; performans denemeleri koda eklenmedi|29.12.2026 — [sürüm  auto-release changelog.d'yi de izl…]]
 - **Son sürümler (tahmini):** [[v1.37.1]] · [[v1.37.0]] · [[v1.33.1]]
 - **Harita:** [[MAP]]

@@ -22,7 +22,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 ---
 
 ## ED. Editör çekirdeği
-- [ ] **ED1** (P2) **Yapışkan kaydırma (sticky scroll) ayarları:** başlık/işlev satırlarının üstte sabit kalması için açma/kapama, satır sayısı ve tema. *S · d* · KVKK: yok
+- [x] **ED1** (P2) **Yapışkan kaydırma (sticky scroll) ayarları:** başlık/işlev satırlarının üstte sabit kalması için açma/kapama, satır sayısı ve tema. *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: yapışkan kaydırma ayarı (settingsSchema) · KVKK: yok
 - [ ] **ED2** (P2) **Dosyada akıllı katlama:** "tümünü katla/aç", seviye ile katlama, yorum bloklarını katlama, katlama durumunu dosya başına hatırlama (yalnız yerelde). *M · d* · KVKK: yok (yol bilgisi yerelde)
 - [x] **ED3** (P1) **Kaydederken eylemler:** satır sonu boşlukları, son satır sonu, import sıralama gibi seçilebilir kaydet eylemleri; proje `.editorconfig` ile uyumlu. *S · d* — **Bitti 01.01.2027:** .editorconfig (trim/son satır sonu) kaydetmede ayarın önüne geçer; indent/eol sonraki dilim · KVKK: yok
 - [ ] **ED4** (P3) **Çok imleç komutları:** sütun seçimi, "bir sonraki eşleşmeyi ekle" göstergesi, imleç geçmişi (geri/ileri). *M · d* · KVKK: yok
@@ -173,7 +173,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 ## ER. Erişilebilirlik ve çoklu dil
 - [ ] **ER1** (P2) **Klavyeyle tam kullanım denetimi:** tüm panellerin odak sırası ve görünür odak halkası taraması (a11y-audit'e senaryo). *M · d* · KVKK: yok
 - [x] **ER2** (P1) **Ekran okuyucu etiketleri taraması:** düğme/simge adları, canlı bölge duyuruları (gerçek ekran okuyucu denemesi gerekir). *M · d* — **Bitti 01.01.2027:** denetimde zaten vardı: canlı bölge duyuruları (announcer); etiket taraması gerçek ekran okuyucu denemesi ister · KVKK: yok
-- [ ] **ER3** (P2) **Hareketi azalt desteği:** `prefers-reduced-motion` ile tüm `motion-*` geçişleri kısaltma/kapatma. *S · d* · KVKK: yok
+- [x] **ER3** (P2) **Hareketi azalt desteği:** `prefers-reduced-motion` ile tüm `motion-*` geçişleri kısaltma/kapatma. *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: prefers-reduced-motion desteği · KVKK: yok
 - [ ] **ER4** (P3) **Sağdan sola (Arapça) düzen denetimi:** panel yerleşimi, imleç, terminal; ekran görüntüsü testleri. *M · o* · KVKK: yok
 - [ ] **ER5** (P3) **Çeviri kalitesi:** 8 dilde ana akış metinlerini anadili konuşanlarla gözden geçirme, sözlük terimi tutarlılığı. *M · d* · KVKK: yok
 - [ ] **ER6** (P3) **Tarih/sayı biçimleri:** dile göre yerel biçim ("1.250 ₺", GG.AA.YYYY) tutarlılığı. *S · d* · KVKK: yok
@@ -217,7 +217,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **BS6** (P3) **"Ne yeni" sayfası iyileştirmesi:** sürüm notlarını kullanıcı diliyle özetleme, görsel örnekler. *S · d* · KVKK: yok
 
 ## TP. Topluluk, büyüme ve geri bildirim (rakam uydurulmaz)
-- [ ] **TP1** (P2) **Uygulama içi geri bildirim düğmesi:** GitHub Issue şablonunu önceden doldurup tarayıcıda açar (otomatik gönderim yok, kullanıcı gözden geçirir). *S · d* · KVKK: kullanıcı göndermeden veri gitmez
+- [x] **TP1** (P2) **Uygulama içi geri bildirim düğmesi:** GitHub Issue şablonunu önceden doldurup tarayıcıda açar (otomatik gönderim yok, kullanıcı gözden geçirir). *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: "Sorun bildir" (GitHub issue, kullanıcı gözden geçirir) · KVKK: kullanıcı göndermeden veri gitmez
 - [ ] **TP2** (P2) **Katkı rehberi iyileştirmesi:** "iyi ilk issue" etiketleri, geliştirme ortamı tek komut, katkıcı için hızlı başlangıç videosu/GIF. *S · d* · KVKK: yok
 - [ ] **TP3** (P3) **Tartışmalar (Discussions) kategorileri:** fikir, soru, gösteri; yol haritası bağlantısı (ROADMAP.md). *S · d* · KVKK: yok
 - [ ] **TP4** (P3) **Blog/duyuru taslakları:** her minör sürüm için kısa Türkçe+İngilizce duyuru (rakam/referans uydurmadan). *S · d* · KVKK: yok
@@ -227,7 +227,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 
 ## GD. Geliştirici deneyimi (repo ve katkıcı)
 - [ ] **GD1** (P2) **Test paketi hızlandırma:** yavaş testlerin ağırlık tablosuyla bölünmesi (test-weights var), yük altı kırılganlık raporu. *M · d* · KVKK: yok
-- [ ] **GD2** (P2) **`npm run doctor`:** Node sürümü, bağımlılık, ikili dosya, port ve `.env` yokluğu kontrolü (gizli değer yazmaz). *S · d* · KVKK: yok
+- [x] **GD2** (P2) **`npm run doctor`:** Node sürümü, bağımlılık, ikili dosya, port ve `.env` yokluğu kontrolü (gizli değer yazmaz). *S · d* — **Bitti 01.01.2027:** `npm run doctor` (scripts/doctor.mjs, 5 denetim) · KVKK: yok
 - [ ] **GD3** (P3) **Storybook benzeri bileşen galerisi (dev):** panel durumları için izole sayfa, görsel regresyon taban görüntüleri. *L · o* · KVKK: yok
 - [ ] **GD4** (P3) **Tip kaçışı ve lint tabanlarını azaltma kampanyası:** dosya dokunuldukça (E1, E2 tabanları). *M · d* · KVKK: yok
 - [ ] **GD5** (P3) **Mimari karar kayıtları (ADR) şablonu ve dizin sayfası** (DECISIONS arşivi var; şablon yok). *S · d* · KVKK: yok

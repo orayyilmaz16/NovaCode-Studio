@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: npm betikleri ve scripts/ dosyalarının amacı ve sahibi aksiyon
-kaynak-ozeti: 7c035eb61472
+kaynak-ozeti: c47b3b1e89c4
 ---
 # Betikler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `7c035eb61472`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `c47b3b1e89c4`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-## npm betikleri (81)
+## npm betikleri (82)
 | Komut | Çalıştırır |
 |---|---|
 | `npm run a11y:audit` | `node scripts/a11y-audit.cjs` |
@@ -32,6 +32,7 @@ kaynak-ozeti: 7c035eb61472
 | `npm run docs:check` | `node scripts/top-docs.mjs lint` |
 | `npm run docs:secrets` | `node scripts/doc-secrets.mjs` |
 | `npm run docs:sync` | `node scripts/top-docs.mjs sync` |
+| `npm run doctor` | `node scripts/doctor.mjs` |
 | `npm run durum:add` | `node scripts/durum-add.mjs` |
 | `npm run durum:dogrula` | `node scripts/open-items.mjs` |
 | `npm run e2e:live` | `node scripts/e2e-live.cjs` |
@@ -92,7 +93,7 @@ kaynak-ozeti: 7c035eb61472
 | `npm run version:check` | `node scripts/check-version.mjs` |
 | `npm run watch:owner` | `node scripts/watch-owner-check.mjs` |
 
-## scripts/ dosyaları (99)
+## scripts/ dosyaları (100)
 | Dosya | Amaç (ilk yorum satırı) | Sahibi aksiyon (`watches`) |
 |---|---|---|
 | `scripts/a11y-audit.cjs` | Erişilebilirlik denetimi: GERÇEK Electron'u (derlenmiş dist/, ayrı profil, geçici klasör) 8 dilde açar, ana ekranları gezer ve | [[actions/qa-automation|qa-automation]] |
@@ -129,6 +130,7 @@ kaynak-ozeti: 7c035eb61472
 | `scripts/doc-secrets.mjs` | Belge gizli bilgi taraması: belgelere (README, SECURITY, docs/, durum.d/, changelog.d/, release-notes/) yanlışlıkla yazılmış | [[actions/security-kvkk|security-kvkk]] |
 | `scripts/doc-sync.mjs` | Belge otomasyonu: her istemde hatırlatır, her tur sonunda "kod değişti ama beyin güncellenmedi" durumunu yakalar, | [[actions/doc-sync|doc-sync]] |
 | `scripts/docker-docs.mjs` | Docker belgesi: docs/brain/DOCKER.md dosyasını Dockerfile ve compose dosyalarından üretir (elle yazılmaz). | — |
+| `scripts/doctor.mjs` | Geliştirme ortamı denetimi (GD2): Node sürümü, bağımlılıklar, Electron ikilisi, Git, boş port, izlenen gizli dosya. | [[actions/audit|audit]] |
 | `scripts/draft-notes.mjs` | Devir/karar notu TASLAĞI: değişen dosya yollarından üretilir, onaylanmadan commit'e girmez. | [[actions/doc-sync|doc-sync]] |
 | `scripts/durum-add.mjs` | AGENT.md Durum notu ekler: durum.d/<zaman>-<ad>-<4hane>.md (AGENT.md'ye elle yazılmaz; blok `npm run docs:sync` ile güncellenir). | — |
 | `scripts/e2e-live.cjs` | Gerçek uygulamayla uçtan uca sınama: gerçek ana süreç + gerçek preload, derlenmiş arayüz (dist/), Chrome DevTools Protokolü ile sürülür. | [[actions/qa-automation|qa-automation]] |

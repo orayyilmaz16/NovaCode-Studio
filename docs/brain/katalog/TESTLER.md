@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 90914c72262c
+kaynak-ozeti: 79b4193037a6
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `90914c72262c`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `79b4193037a6`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-396 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+397 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -126,6 +126,7 @@ kaynak-ozeti: 90914c72262c
 | `doc-secrets.test.cjs` | Belge gizli bilgi taraması (scripts/doc-secrets.mjs). Sahte anahtarlar ÇALIŞMA ANINDA kurulur (gitleaks kaynakta gerçek kalıp görmesin). | [[actions/security-kvkk|security-kvkk]] |
 | `docker-deps-sync.test.cjs` | Docker imajı bağımlılık kilidi: server/deploy/package.json sürümleri kök package.json ile aynı kalmalı, imaj digest'e sabitlenmiş olmalı, .d | [[actions/sync-deploy|sync-deploy]] |
 | `docsync.test.cjs` | doc-sync README kapısı testi (scripts/doc-sync.mjs check): CHANGELOG'a [feat]/[breaking]/[security] maddesi eklenince README.md de beklenir; | [[actions/doc-sync|doc-sync]] |
+| `doctor.test.cjs` | scripts/doctor.mjs: saf denetim işlevleri ve gizli değer sızdırmama (GD2). | [[actions/audit|audit]] |
 | `draft-notes.test.cjs` | Devir/karar notu taslağı (scripts/draft-notes.mjs): alan eşlemesi, taslak içeriği (yalnız yol; içerik uydurma yok), yer tutucu denetimi, | [[actions/obsidian|obsidian]] |
 | `e2e-live.test.cjs` | npm run e2e:live (scripts/e2e-live.cjs): kendisi koşmaz (Electron gerekir); güvenlik ve düzen özellikleri kaynak üzerinden kilitlenir. | [[actions/qa-automation|qa-automation]] |
 | `editor-dispose.test.cjs` | Monaco addCommand/addAction kayıtları editörle birlikte bırakılmalı: aksi halde her sekme global CommandsRegistry'de ayrık DOM tutar (30.12. | [[actions/performance|performance]] |

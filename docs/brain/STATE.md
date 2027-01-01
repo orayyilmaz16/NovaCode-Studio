@@ -41,6 +41,7 @@
 | `bugun` | `node scripts/bugun.mjs` |
 | `lint` | `biome lint` |
 | `coverage` | `node scripts/coverage-report.mjs` |
+| `doctor` | `node scripts/doctor.mjs` |
 | `durum:add` | `node scripts/durum-add.mjs` |
 | `durum:dogrula` | `node scripts/open-items.mjs` |
 | `changelog:add` | `node scripts/changelog-add.mjs` |
@@ -103,8 +104,8 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | Bileşenler | 193 | 30300 | `SettingsPage.tsx` 1198, `FileTree.tsx` 1153, `GitPanel.tsx` 1125 |
 | Servisler | 278 | 21644 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 370 |
 | i18n | 53 | 12980 | `uiText.ts` 1075, `uiTextAgentWin.ts` 902, `uiTextAiPreview.ts` 830 |
-| Betikler | 98 | 15239 | `e2e-live.cjs` 2662, `vault.mjs` 1628, `health-monitor.mjs` 679 |
-| Testler | 398 | 32199 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
+| Betikler | 99 | 15299 | `e2e-live.cjs` 2662, `vault.mjs` 1628, `health-monitor.mjs` 679 |
+| Testler | 399 | 32217 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
 | Sunucu | 2 | 587 | `sync-server.mjs` 451, `analytics-server.mjs` 136 |
 
 ## IPC kanalları

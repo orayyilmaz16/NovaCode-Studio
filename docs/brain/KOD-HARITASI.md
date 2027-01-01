@@ -6,7 +6,7 @@ type: harita
 
 > `scripts/vault.mjs` üretir (aksiyon ön yazısındaki `watches` ve `enforcedBy`'dan); **elle düzenleme**. Bir kod dosyasını ya da klasörü değiştirince hangi aksiyon notunu (ve hangi testi) gözden geçireceğini söyler. Bağlam: [[MAP]].
 
-669 izlenen yol, 47 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
+670 izlenen yol, 47 aksiyon. Klasör yolu (`/` ile biten) altındaki her dosyayı kapsar.
 
 | Kod yolu | Aksiyon | Denetleyen test |
 |---|---|---|
@@ -100,7 +100,7 @@ type: harita
 | `electron/workspace/wsl.cjs` | [[remote-ssh]] | `ssh-search.test.cjs`, `ssh.test.cjs`, `ssh-sftp.test.cjs`, `ssh-tunnel.test.cjs`, `ssh-transfer.test.cjs`, `ssh-reconnect.test.cjs`, `ssh-flow.test.cjs`, `ssh-xfer-ui.test.cjs` |
 | `electron/workspace/zip.cjs` | [[explorer]] | `recent-forget.test.cjs`, `file-tree-utils.test.cjs`, `explorer-smart.test.cjs`, `tree-visibility.test.cjs`, `fs-handlers.test.cjs`, `file-ops.test.cjs`, `panel-layout.test.cjs`, `file-undo.test.cjs`, `bulk-rename.test.cjs`, `zip.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs` |
 | `scripts/a11y-audit.cjs` | [[qa-automation]] | `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs`, `a11y-smoke.test.cjs` |
-| `scripts/audit-scan.mjs` | [[docs/brain/actions/audit|audit]] | `ozellik-listesi.test.cjs`, `lint.test.cjs`, `coverage-report.test.cjs`, `type-escapes.test.cjs`, `syncserver-docsize.test.cjs`, `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`, `release-verify.test.cjs` |
+| `scripts/audit-scan.mjs` | [[docs/brain/actions/audit|audit]] | `doctor.test.cjs`, `ozellik-listesi.test.cjs`, `lint.test.cjs`, `coverage-report.test.cjs`, `type-escapes.test.cjs`, `syncserver-docsize.test.cjs`, `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`, `release-verify.test.cjs` |
 | `scripts/auto-commit-lib.mjs` | [[autopilot]] | `autopilot.test.cjs`, `autocommit.test.cjs`, `autocommit-subject.test.cjs`, `autofix.test.cjs`, `triage.test.cjs`, `pr-summary.test.cjs` |
 | `scripts/auto-commit.mjs` | [[autopilot]] | `autopilot.test.cjs`, `autocommit.test.cjs`, `autocommit-subject.test.cjs`, `autofix.test.cjs`, `triage.test.cjs`, `pr-summary.test.cjs` |
 | `scripts/autopilot-lib.mjs` | [[qa-agile]] | `autopilot.test.cjs`, `repo-meta.test.cjs` |
@@ -118,6 +118,7 @@ type: harita
 | `scripts/ci-trend.mjs` | [[ci-cd]] | `workflow-hygiene.test.cjs`, `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs`, `ci-report.test.cjs`, `render-diff.test.cjs`, `rollback-hint.test.cjs`, `release-environment.test.cjs`, `rollout-yml.test.cjs` |
 | `scripts/doc-secrets.mjs` | [[security-kvkk]] | `local-data.test.cjs`, `storage-keys.test.cjs`, `local-store.test.cjs`, `agent-guard.test.cjs`, `main-csp.test.cjs`, `agent-egress-consent.test.cjs`, `install-scripts.test.cjs`, `pre-push-secrets.test.cjs`, `trust-coverage.test.cjs`, `ipc-input-report.test.cjs`, `fuzz-security.test.cjs`, `workspace-roots.test.cjs`, `ext-sandbox.test.cjs`, `ext-sandbox-host.test.cjs`, `data-flow-summary.test.cjs`, `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs` |
 | `scripts/doc-sync.mjs` | [[doc-sync]] | `docsync.test.cjs`, `open-items.test.cjs`, `error-loop.test.cjs`, `setup-signing.test.cjs` |
+| `scripts/doctor.mjs` | [[docs/brain/actions/audit|audit]] | `doctor.test.cjs`, `ozellik-listesi.test.cjs`, `lint.test.cjs`, `coverage-report.test.cjs`, `type-escapes.test.cjs`, `syncserver-docsize.test.cjs`, `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`, `release-verify.test.cjs` |
 | `scripts/draft-notes.mjs` | [[doc-sync]] | `docsync.test.cjs`, `open-items.test.cjs`, `error-loop.test.cjs`, `setup-signing.test.cjs` |
 | `scripts/e2e-live.cjs` | [[qa-automation]] | `e2e-live.test.cjs`, `a11y-audit.test.cjs`, `triage.test.cjs`, `crashlog.test.cjs`, `a11y-smoke.test.cjs` |
 | `scripts/egress-scan.mjs` | [[security-kvkk]] | `local-data.test.cjs`, `storage-keys.test.cjs`, `local-store.test.cjs`, `agent-guard.test.cjs`, `main-csp.test.cjs`, `agent-egress-consent.test.cjs`, `install-scripts.test.cjs`, `pre-push-secrets.test.cjs`, `trust-coverage.test.cjs`, `ipc-input-report.test.cjs`, `fuzz-security.test.cjs`, `workspace-roots.test.cjs`, `ext-sandbox.test.cjs`, `ext-sandbox-host.test.cjs`, `data-flow-summary.test.cjs`, `external-url.test.cjs`, `electron-hardening.test.cjs`, `ipc-guard.test.cjs`, `ipc-contract.test.cjs`, `netguard.test.cjs`, `paths.test.cjs`, `secrets.test.cjs`, `trust.test.cjs`, `trust-dialog.test.cjs`, `preload.test.cjs`, `electron-misc.test.cjs`, `egress.test.cjs`, `doc-secrets.test.cjs` |
@@ -144,7 +145,7 @@ type: harita
 | `scripts/pre-push.mjs` | [[obsidian]] | `proje-yol-haritasi.test.cjs`, `kasa-araclar.test.cjs`, `belge-tutarlilik.test.cjs`, `brain-explorer-v2.test.cjs`, `kasa-stil.test.cjs`, `katalog.test.cjs`, `kasa-sema.test.cjs`, `base-views.test.cjs`, `canvas-budget.test.cjs`, `graph-views.test.cjs`, `dir-hygiene.test.cjs`, `kasa-yol-haritasi.test.cjs`, `brain-notes.test.cjs`, `brain-explorer.test.cjs`, `doc-audit.test.cjs`, `karar.test.cjs`, `backlog-stats.test.cjs`, `brain-budget.test.cjs`, `obsidian.test.cjs`, `vault.test.cjs`, `draft-notes.test.cjs`, `vault-hook.test.cjs`, `check-links.test.cjs`, `kasa-bekci.test.cjs`, `watch-coverage.test.cjs`, `canvas.test.cjs`, `not-dogrula.test.cjs`, `pre-push.test.cjs`, `kasa-split.test.cjs` |
 | `scripts/project-sync.mjs` | [[qa-agile]] | `autopilot.test.cjs`, `repo-meta.test.cjs` |
 | `scripts/release-draft.mjs` | [[versioning]] | `release-draft.test.cjs`, `release.test.cjs`, `changelog-fragments.test.cjs`, `release-beta.test.cjs`, `update-channel.test.cjs`, `release-notes-tr-en.test.cjs` |
-| `scripts/release-verify.mjs` | [[docs/brain/actions/audit|audit]] | `ozellik-listesi.test.cjs`, `lint.test.cjs`, `coverage-report.test.cjs`, `type-escapes.test.cjs`, `syncserver-docsize.test.cjs`, `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`, `release-verify.test.cjs` |
+| `scripts/release-verify.mjs` | [[docs/brain/actions/audit|audit]] | `doctor.test.cjs`, `ozellik-listesi.test.cjs`, `lint.test.cjs`, `coverage-report.test.cjs`, `type-escapes.test.cjs`, `syncserver-docsize.test.cjs`, `sbom.test.cjs`, `audit.test.cjs`, `obsidian.test.cjs`, `session-restore.test.cjs`, `accept-review.test.cjs`, `release-verify.test.cjs` |
 | `scripts/release.mjs` | [[release]] · [[versioning]] | `release.test.cjs`, `release-beta.test.cjs`, `release-draft.test.cjs`, `changelog-fragments.test.cjs`, `update-channel.test.cjs`, `release-notes-tr-en.test.cjs` |
 | `scripts/render-bench.mjs` | [[performance]] | `editor-dispose.test.cjs`, `memory-soak.test.cjs`, `i18n-split.test.cjs`, `app-helpers.test.cjs`, `perf.test.cjs`, `render-bench.test.cjs`, `panel-sizes.test.cjs`, `app-size.test.cjs`, `shortcut-handler.test.cjs`, `virtual-tree.test.cjs`, `pty-release.test.cjs` |
 | `scripts/rollback-hint.sh` | [[ci-cd]] | `workflow-hygiene.test.cjs`, `repo-meta.test.cjs`, `deps.test.cjs`, `ci-timing.test.cjs`, `merge-weights.test.cjs`, `changelog-gate.test.cjs`, `ci-trend.test.cjs`, `size-report.test.cjs`, `shard-budget.test.cjs`, `ci-report.test.cjs`, `render-diff.test.cjs`, `rollback-hint.test.cjs`, `release-environment.test.cjs`, `rollout-yml.test.cjs` |
@@ -801,6 +802,7 @@ Yeni test eklerken hangi aksiyonun `enforcedBy` listesine yazılacağını göst
 | `doc-secrets.test.cjs` | [[security-kvkk]] |
 | `docker-deps-sync.test.cjs` | [[sync-deploy]] |
 | `docsync.test.cjs` | [[doc-sync]] |
+| `doctor.test.cjs` | [[docs/brain/actions/audit|audit]] |
 | `draft-notes.test.cjs` | [[obsidian]] |
 | `e2e-live.test.cjs` | [[qa-automation]] |
 | `editor-dispose.test.cjs` | [[performance]] |
