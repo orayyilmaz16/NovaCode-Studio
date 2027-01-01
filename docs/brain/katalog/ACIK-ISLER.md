@@ -1,17 +1,16 @@
 ---
 type: katalog
 purpose: Devir notlarındaki açık işler: tarih, alan, metin, otomatik doğrulama var mı
-kaynak-ozeti: 6dcfa8039965
+kaynak-ozeti: 4294de4650a5
 ---
 # Açık işler
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `6dcfa8039965`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `4294de4650a5`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 38 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
 
 | Tarih | Not | Alan | Açık iş | Doğrulama |
 |---|---|---|---|---|
-| 28.12.2026 | guncelleme-ekrani | updates | editör kapanıp yeniden açılana kadarki kurulum aralığı hâlâ pencere göstermiyor (ayrı yardımcı pencere kararı bekliyor); ekran görsel olarak… | yok |
 | 28.12.2026 | kurulum-penceresi | updates | paketli uygulamayla gerçek NSIS kurulumunda ve gerçek Linux/macOS'ta denenmedi (yeni beta ile denenmeli, onay ister). | yok |
 | 28.12.2026 | guncelleme-gercek-deneme | updates | paketli uygulamayla gerçek NSIS kurulumu ve kurulum aralığı penceresinin gerçek kurulumda davranışı kullanıcının beta güncellemesiyle denene… | yok |
 | 28.12.2026 | beta2-bulgulari | updates | düzeltme yeni bir betayla (beta.3) kullanıcıda doğrulanacak; indirme hızı gerçek ağda ölçülmedi. | yok |
@@ -49,3 +48,4 @@ kaynak-ozeti: 6dcfa8039965
 | 31.12.2026 | closeflow-e2e | qa-automation | I11 ajan penceresi gezintisi (Ollama gerekir). | yok |
 | 31.12.2026 | editorconfig | editor-tools | ED3 indent/eol kapsamı. | yok |
 | 01.01.2027 | p1-turu | audit | GV1 gizlilik panosu (ağ isteği ana bilgisayar günlüğü, kapsam sınırı açık yazılmalı); DL2b biçimlendirici seçimi; sıradaki P2 maddeleri. | yok |
+| 01.01.2027 | or1-tasarim | collab-invite | OR1 için kurucu kararları (davet üretimi, varsayılan rol/süre, belirteç geçişi) bekleniyor, kod yazılmadı. | yok |

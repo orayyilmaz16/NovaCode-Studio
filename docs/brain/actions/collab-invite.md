@@ -42,9 +42,11 @@ Gezgin satırında, o dosyada olan katılımcıların renkli noktaları (en çok
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[sync-deploy]] · [[settings]] · [[i18n]] · [[editor-tools]] · [[remote-ssh]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
+- **Ayrıntı notları:** [[ortak-oturum-guvenlik-tasarimi]]
 - **Denetleyen testler:** `collab-talk.test.cjs`, `collab-invite.test.cjs`, `collab-peers.test.cjs`, `viewers-extra.test.cjs`
 - **İzlediği kod:** `src/services/collabTalk.ts`, `src/components/CollabTalkPanel.tsx`, `src/services/collabRoom.ts`, `src/components/SettingsPage.tsx`, `src/i18n/uiTextCollabInvite.ts`, `src/services/useCollabToken.ts`, `src/services/useTreeSync.ts`, `src/services/collabPeers.ts`, `src/components/CollabPeerList.tsx`, `src/services/collabPresence.ts`, `src/components/PresenceBadge.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[data-viewers]] (test ×1) · [[sqlite-viewer]] (test ×1) · [[i18n]] (kod ×1) · [[settings]] (kod ×1)
+- **Açık işler:** [[20270101-110222-or1-tasarim-1ebb|01.01.2027 · or1-tasarim]]: OR1 için kurucu kararları (davet üretimi, varsayılan rol/süre, belirteç geçişi) bekleniyo…
 - **İlgili kararlar (tahmini):** [[karar-2026-12#26.12.2026 — performans Eşzamanlama sunucusunda oda başına belge boyutu sınırı|26.12.2026 — [performans  Eşzamanlama sunucusunda oda b…]] · [[karar-2026-12#10.12.2026 (Ortak düzenleme oturum akışı, ad doğrulama; token ödünleşimi daraldı)|10.12.2026 (Ortak düzenleme: oturum akışı, ad doğrulama…]] · [[karar-2026-12#10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etiketi)|10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etik…]] · [[karar-2026-12#10.12.2026 (Ortak düzenleme GitHub girişi ister)|10.12.2026 (Ortak düzenleme GitHub girişi ister)]]
 - **Son sürümler (tahmini):** [[v1.43.0]] · [[v1.37.0]] · [[v1.35.0]]
 - **Harita:** [[MAP]]

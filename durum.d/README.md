@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20270101-110222-or1-tasarim-1ebb|01.01.2027 · or1-tasarim]] → [[collab-invite]]
 - [[20270101-103909-tr3-gorev-env-3104|01.01.2027 · tr3-gorev-env]] → [[terminal]]
 - [[20270101-102157-gt1-dal-ipucu-1b5b|01.01.2027 · gt1-dal-ipucu]] → [[source-control]]
 - [[20270101-101027-ek1-guven-ozeti-5fff|01.01.2027 · ek1-guven-ozeti]] → [[extensions]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261228-105350-beta2-bulgulari-0c60|28.12.2026 · beta2-bulgulari]] → [[updates]]
 - [[20261228-102004-guncelleme-gercek-deneme-2cb4|28.12.2026 · guncelleme-gercek-deneme]] → [[updates]]
 - [[20261228-093225-kurulum-penceresi-15be|28.12.2026 · kurulum-penceresi]] → [[updates]]
-- [[20261228-085722-guncelleme-ekrani-622d|28.12.2026 · guncelleme-ekrani]] → [[updates]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
