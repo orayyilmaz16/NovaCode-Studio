@@ -121,3 +121,5 @@ Ajan bir turda dosya değiştirdiyse Git panelindeki kod inceleme bölümünde "
 - **Silinen dalı geri getirme ipucu:** dal silince bildirimde son commit kodu görünür; o commit'ten yeni dal açarak geri getirirsin.
 
 - **Git kancaları:** Git panelindeki Git kancaları bölümü depodaki kancaları salt okunur listeler; içerik gösterilmez, çalıştırılmaz.
+
+- **PR dosyaları:** Git panelinde PR ayrıntısı, değişen dosyaları ve +/- sayılarını da listeler (salt okunur).

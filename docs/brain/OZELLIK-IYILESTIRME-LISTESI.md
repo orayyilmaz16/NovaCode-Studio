@@ -80,7 +80,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [x] **GT7** (P1) **Push/pull durumu:** ileri/geri sayısı ve "güvenli push" kontrolü (ana dala doğrudan itme uyarısı). *S · d* — **Bitti 01.01.2027:** ana dala doğrudan push öncesi onay eklendi (ileri/geri sayısı zaten vardı) · KVKK: yok
 - [x] **GT8** (P3) **Git kancaları (hooks) görünümü:** depodaki kancaları listeleme, açma/kapatma (yalnız görüntüleme ve etkinlik; çalıştırma değişmez). *S · d* — **Bitti 01.01.2027:** yalnız görüntüleme (liste); açma/kapatma bilerek yok · KVKK: yok
 - [ ] **GT9** (P2) **Alt modül (submodule) ve LFS desteği görünürlüğü:** durum, güncelleme, uyarılar. *M · o* · KVKK: yok
-- [ ] **GT10** (P2) **GitHub PR inceleme görünümü:** PR dosya listesi, satır yorumları, CI durumu, inceleme istek/onay (J4 ile bağlı). *L · o* · KVKK: GitHub ile mevcut oturum; veri GitHub'dan gelir, yerel önbellek kısa ömürlü
+- [x] **GT10** (P2) **GitHub PR inceleme görünümü:** PR dosya listesi, satır yorumları, CI durumu, inceleme istek/onay (J4 ile bağlı). *L · o* · KVKK: GitHub ile mevcut oturum; veri GitHub'dan gelir, yerel önbellek kısa ömürlü — **Bitti 01.01.2027:** kısmen: PR değişen dosya listesi eklendi (ad, +/-); PR listesi, kontroller ve yorumlar zaten vardı. Satır yorumu yazma ve inceleme onayı GitHub'a yazma eylemi olduğu için yapılmadı (kurucu kararı gerekir)
 - [ ] **GT11** (P3) **Issue listesi ve branş oluşturma:** issue'dan dal adı üretme (`123-kisa-ad`), PR gövdesine otomatik bağlama. *M · d* · KVKK: yok
 - [ ] **GT12** (P3) **Etiket (tag) ve sürüm notu taslağı:** commit'lerden Türkçe+İngilizce sürüm notu taslağı. *M · d* · KVKK: yok
 
@@ -90,7 +90,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [x] **TR3** (P2) **Çalıştırma yapılandırmaları (launch configs):** adlandırılmış çalıştırma kayıtları, ortam değişkeni seçimi (gizli değer göstermeme). *M · o* — **Bitti 01.01.2027:** adlandırılmış görevler zaten vardı; `env` alanı eklendi (güvenli değer, gizli adlar reddedilir) · KVKK: ortam değişkenleri yerelde; gizliler maskelenir
 - [ ] **TR4** (P3) **Çoklu görev paneli:** arka plan görevleri listesi, durdur/yeniden başlat, çıktıya git. *M · d* · KVKK: yok
 - [ ] **TR5** (P3) **Terminal profilleri:** kabuk, başlangıç komutu, renk, çalışma dizini; bölünmüş düzen kaydı (var olan kayda ek). *M · d* · KVKK: yok
-- [ ] **TR6** (P2) **Bağlantı noktası (port) paneli eylemleri:** süreci sonlandır, tarayıcıda aç, yönlendir (onaylı). *S · o* · KVKK: yok
+- [x] **TR6** (P2) **Bağlantı noktası (port) paneli eylemleri:** süreci sonlandır, tarayıcıda aç, yönlendir (onaylı). *S · o* · KVKK: yok — **Bitti 01.01.2027:** denetimde zaten vardı: port panelinde onaylı sonlandırma, tarayıcıda aç, önizleme, kopyala; yönlendirme (forward) uzak bağlantı gerektirdiğinden yok
 - [x] **TR7** (P3) **Çıktıda bağlantı tanıma:** dosya:satır ve URL tıklama; güvenli açma kuralları korunur. *S · d* · KVKK: yok — **Bitti 01.01.2027:** denetimde zaten vardı: terminal çıktısında bağlantı sağlayıcı (PtyView, güvenli açma kuralları)
 - [ ] **TR8** (P3) **Hızlı komut paleti ("görevler"):** `package.json` betikleri, Makefile hedefleri, `just` görevleri otomatik listelenir. *M · d* · KVKK: yok
 - [ ] **TR9** (P3) **WSL ve konteyner terminali kolaylığı:** dağıtım seçimi, geliştirme konteynerinde terminal. *M · o* · KVKK: yok
@@ -183,7 +183,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **PF1** (P2) **Açılış süresi bütçesi (F2 ile):** soğuk/sıcak açılış ölçümü, geriye gidiş uyarısı. *M · d* · KVKK: yok (yerel ölçüm)
 - [x] **PF2** (P2) **Bellek kullanımı göstergesi:** pencere/ajan/dil sunucusu bazında, "çok bellek kullanan" uyarısı. *M · d* — **Bitti 01.01.2027:** Ayarlar > Hakkında bellek kartı (süreç türüne göre); eklenti/dil sunucusu ayrımı yok · KVKK: yok
 - [ ] **PF3** (P3) **Arka plan işlerinin öncelik düşürmesi:** odak dışıyken dizinleme/izleyici sakinleştirme. *M · o* · KVKK: yok
-- [ ] **PF4** (P2) **Çökme sonrası kurtarma:** kaydedilmemiş sekme kopyası (yerel), "geri yükle" ekranı (H2 ile). *M · o* · KVKK: içerik yerelde geçici, geri yüklenince silinir
+- [x] **PF4** (P2) **Çökme sonrası kurtarma:** kaydedilmemiş sekme kopyası (yerel), "geri yükle" ekranı (H2 ile). *M · o* · KVKK: içerik yerelde geçici, geri yüklenince silinir — **Bitti 01.01.2027:** denetimde zaten vardı: kaydedilmemiş sekme taslakları yerelde saklanır ve açılışta geri yüklenir (session.ts)
 - [ ] **PF5** (P3) **Disk kullanımı paneli:** önbellek, yerel geçmiş, ajan çalışma ağaçları boyutu ve temizleme. *S · d* · KVKK: yok
 - [x] **PF6** (P3) **Güç tasarrufu modu (pilde):** animasyon ve yoklamayı azaltma. *S · d* — **Bitti 01.01.2027:** animasyon/geçiş kapatma (auto/açık/kapalı); yoklamayı azaltma yok · KVKK: yok
 - [ ] **PF7** (P3) **Büyük dosya modu (H4 ile)** için eşik ayarı ve bilgi çubuğu. *M · d* · KVKK: yok

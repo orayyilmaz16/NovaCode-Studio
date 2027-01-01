@@ -50,7 +50,7 @@ export interface ReadFileFailure {
 }
 
 export interface GithubPull { number: number; title: string; author: string; draft: boolean; head: string; base: string; sha: string; updated: string; url: string }
-export interface GithubPrDetail { number: number; title: string; body: string; mergeable: string; additions: number; deletions: number; changedFiles: number; checks: { state: 'success' | 'failure' | 'pending' | 'none'; items: { name: string; status: string; conclusion: string }[] }; comments: { author: string; at: string; text: string }[] }
+export interface GithubPrDetail { number: number; title: string; body: string; mergeable: string; additions: number; deletions: number; changedFiles: number; checks: { state: 'success' | 'failure' | 'pending' | 'none'; items: { name: string; status: string; conclusion: string }[] }; comments: { author: string; at: string; text: string }[]; files?: { name: string; status: string; additions: number; deletions: number }[] }
 
 export interface FileItem {
   id: string;

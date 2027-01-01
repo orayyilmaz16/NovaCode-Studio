@@ -552,11 +552,12 @@ function register({ getWindow, getWindows, runGit, isValidPath }) {
     try {
       const pr = await api(`${base}/pulls/${number}`);
       const sha = pr && pr.head && /^[0-9a-f]{7,64}$/i.test(String(pr.head.sha)) ? pr.head.sha : '';
-      const [checks, comments] = await Promise.all([
+      const [checks, comments, files] = await Promise.all([
         sha ? api(`${base}/commits/${sha}/check-runs?per_page=${prFmt.CAP.checks}`).catch(() => null) : null,
-        api(`${base}/issues/${number}/comments?per_page=${prFmt.CAP.comments}`).catch(() => [])
+        api(`${base}/issues/${number}/comments?per_page=${prFmt.CAP.comments}`).catch(() => []),
+        api(`${base}/pulls/${number}/files?per_page=${prFmt.CAP.files}`).catch(() => [])
       ]);
-      return { success: true, detail: prFmt.normalizeDetail(pr, checks, comments) };
+      return { success: true, detail: prFmt.normalizeDetail(pr, checks, comments, files) };
     } catch (err) { return { success: false, error: 'api-failed', detail: String(err.message).slice(0, 200) }; }
   });
 
