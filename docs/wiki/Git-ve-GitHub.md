@@ -115,3 +115,5 @@ Yerel değişiklik ve kurulu yerel model varken Git panelinde "Değişiklikleri 
 Ajan bir turda dosya değiştirdiyse Git panelindeki kod inceleme bölümünde "Ajanın değişikliklerini incele" çıkar. Yalnız ajanın dokunduğu dosyaları aynı salt okunur yerel model incelemesiyle gözden geçirir; bulguyu "Düzelt" ile ajana geri verebilirsin. Kendiliğinden başlamaz.
 
 - **Ana dala push onayı:** ana dala (main/master ya da deponun varsayılan dalı) doğrudan gönderirken kaç commit gideceğini gösteren bir onay çıkar; diğer dallarda sormaz.
+
+- **Commit öncesi gizli bilgi uyarısı:** eklenen satırlarda anahtar/token/parola kalıbı bulunursa commit öncesi dosya, satır ve kural adı listelenir ve onay istenir (değer gösterilmez, her şey yerelde). Kesin koruma değildir; yine de commit edebilirsin.

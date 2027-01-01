@@ -409,6 +409,17 @@ function register({ runGit, github, isValidPath }) {
     return { success: true, ...require('./diff-text.cjs').filterDiff(r.stdout, SECRET_FILE) };
   }));
 
+  // ---- Commit öncesi gizli bilgi taraması (GV3): sahnelenmiş eklenen satırlar, yerel; yanıtta DEĞER yok (yalnız dosya/satır/kural) ----
+  ipcMain.handle('git:secretScan', guard(async (repoPath, opts) => {
+    // opts.all: sahne boşken "hepsini commit et" yolu için izlenen dosyaların çalışma ağacı farkı (yeni, izlenmeyen dosyalar kapsam dışı)
+    const base = ['diff', '--no-color', '--no-ext-diff', '--no-textconv', '--unified=0'];
+    const all = typeof opts === 'object' && opts !== null && opts.all === true; // yalnız boolean bayrak kabul edilir
+    const r = await runGit(all ? [...base, 'HEAD'] : [...base, '--cached'], repoPath, { raw: true });
+    if (!r.success) return bad('diff-failed');
+    const findings = require('../security/secret-scan.cjs').scanDiff(r.stdout);
+    return { success: true, findings };
+  }));
+
   // ---- Fark: bir dosyanın iki sürümü (arayüz Monaco DiffEditor'da gösterir) ----
   // staged: HEAD ↔ index · unstaged: index ↔ çalışma ağacı · commit: üst ↔ commit. Metin dışı/çok büyük dosya içerik taşımaz.
   const MAX_DIFF = 2 * 1024 * 1024;

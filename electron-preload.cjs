@@ -480,6 +480,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   gitInit: (repoPath) => ipcRenderer.invoke('git:init', repoPath),
   gitDiffFile: (repoPath, opts) => ipcRenderer.invoke('git:diffFile', repoPath, opts),
   gitDiffText: (repoPath) => ipcRenderer.invoke('git:diffText', String(repoPath)),
+  gitSecretScan: (repoPath, opts) => ipcRenderer.invoke('git:secretScan', String(repoPath), opts && opts.all === true ? { all: true } : undefined),
   gitCommitAll: (repoPath, message) => ipcRenderer.invoke('git:commitAll', repoPath, message),
   gitPublishBranch: (repoPath) => ipcRenderer.invoke('git:publishBranch', repoPath),
   gitRevert: (repoPath, hash, opts) => ipcRenderer.invoke('git:revert', repoPath, hash, opts),

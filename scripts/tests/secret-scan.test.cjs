@@ -1,25 +1,31 @@
-// Gizli değer sezgisi (src/services/secretScan.ts): anahtar/parola/belirteç/özel anahtar/.env izi. Test değerleri parçalı yazılır (sır tarayıcılarına takılmasın).
-// Çalıştırma: node scripts/tests/secret-scan.test.cjs
-const path = require('path');
-let fails = 0;
-const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : (extra || '')); };
+// electron/security/secret-scan.cjs + commit öncesi uyarı (GV3). Sahte anahtarlar parça parça kurulur (depo taramalarında sahte bulgu çıkmasın).
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { scanDiff } = require('../../electron/security/secret-scan.cjs');
+let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; console.log('ok   ' + m); };
 const root = path.join(__dirname, '..', '..');
-(async () => {
-  const { createServer } = await import('vite');
-  const vite = await createServer({ root, configFile: false, logLevel: 'silent', server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
-  try {
-    const S = await vite.ssrLoadModule('/src/services/secretScan.ts');
-    const x = (n) => 'A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6'.slice(0, n);
-    ok(S.detectSecret('-----BEGIN ' + 'RSA PRIVATE KEY-----\nabc') === 'private-key', 'özel anahtar bloğu');
-    ok(S.detectSecret('token: ' + 'gh' + 'p_' + x(30)) !== null && S.detectSecret('gh' + 'p_' + x(30)) === 'token', 'GitHub belirteci');
-    ok(S.detectSecret('anahtar ' + 'sk' + '-' + x(24)) === 'token' && S.detectSecret('AK' + 'IA' + 'ABCDEFGHIJKLMNOP') === 'token', 'sk- ve AWS anahtarı');
-    ok(S.detectSecret('eyJ' + 'hbGciOiJIUzI1NiJ9.eyJzdWIiOiIx.abcdefgh12') === 'jwt', 'JWT');
-    ok(S.detectSecret('pass' + 'word = ' + 'hunter2hunter2') === 'assignment' && S.detectSecret('api_' + 'key: "' + x(12) + '"') === 'assignment', 'parola/anahtar ataması');
-    ok(S.detectSecret('DB_HOST=localhost123\nDB_PASS=abcdefgh12') === 'env-file', 'birden çok AD=değer satırı (.env)');
-    ok(S.detectSecret('PORT=8080-long') === null, 'tek AD=değer satırı yetmez');
-    ok(S.detectSecret('Kodu incele ve hataları bul') === null && S.detectSecret('') === null && S.detectSecret(undefined) === null, 'düz metin/boş: bulgu yok');
-    ok(S.detectSecret('password değişkenini nasıl saklarım?') === null && S.detectSecret('token ne demek') === null, 'kelime geçmesi yeterli değil, değer atanmış olmalı');
-    ok(S.hasSecret('pass' + 'word=' + 'abcdefghij') === true && S.hasSecret('merhaba') === false, 'hasSecret');
-  } finally { await vite.close(); }
-  console.log(fails ? `\n${fails} hata` : '\nsecret-scan testleri geçti');
-})();
+const hdr = (f, start = 1) => `diff --git a/${f} b/${f}\n--- a/${f}\n+++ b/${f}\n@@ -0,0 +${start},9 @@\n`;
+const aws = 'AK' + 'IA' + 'ABCDEFGHIJKLMNOP';
+const ghp = 'gh' + 'p_' + 'a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6q7R8';
+const pk = '-----BEGIN ' + 'RSA PRIVATE KEY-----';
+let r = scanDiff(hdr('a.js', 10) + `+const x = 1;\n+const k = "${aws}";\n`);
+ok(r.length === 1 && r[0].file === 'a.js' && r[0].line === 11 && r[0].rule === 'aws-access-key', 'AWS anahtarı: dosya, doğru satır numarası, kural adı');
+ok(!JSON.stringify(r).includes(aws), 'sonuç gizli DEĞERİ içermez');
+ok(scanDiff(hdr('t.ts') + `+token = "${ghp}"\n`)[0].rule === 'github-token', 'GitHub token');
+ok(scanDiff(hdr('k.pem') + `+${pk}\n`)[0].rule === 'private-key', 'özel anahtar başlığı');
+ok(scanDiff(hdr('c.env') + '+API_KEY="abcdEFGH1234ijklMNOP5678"\n')[0].rule === 'generic-secret', 'genel atama (uzun değer)');
+ok(scanDiff(hdr('c.env') + '+API_KEY="<YOUR_API_KEY_HERE>"\n+password = "${DB_PASSWORD_VALUE}"\n+token = "process.env.TOKEN_VALUE"\n').length === 0, 'yer tutucu/ortam değişkeni başvurusu bulgu değildir');
+ok(scanDiff(hdr('a.js') + `-const k = "${aws}";\n context\n`).length === 0, 'silinen ve bağlam satırları taranmaz');
+ok(scanDiff(hdr('package-lock.json') + `+"integrity": "${aws}"\n`).length === 0, 'kilit dosyaları/ikili türler atlanır');
+ok(scanDiff('').length === 0 && scanDiff(hdr('a.js') + '+console.log(1)\n').length === 0, 'temiz diff bulgusuz');
+const many = hdr('m.js') + Array.from({ length: 80 }, () => `+k="${aws}"`).join('\n') + '\n';
+ok(scanDiff(many).length === 50, 'bulgu sayısı 50 ile sınırlı');
+const multi = hdr('a.js', 1) + `+${'x'}\n` + `@@ -5,0 +20,1 @@\n+s="${aws}"\n`;
+ok(scanDiff(multi)[0].line === 20, 'çoklu parça (hunk) satır numarası');
+const git = fs.readFileSync(path.join(root, 'electron/git/git.cjs'), 'utf8');
+ok(/git:secretScan/.test(git) && /'--cached'/.test(git) && !/findings,\s*text|value/.test(/git:secretScan[\s\S]*?\}\)\);/.exec(git)[0]), 'IPC: sahnelenmiş fark taranır, yanıtta değer yok');
+const panel = fs.readFileSync(path.join(root, 'src/components/GitPanel.tsx'), 'utf8');
+ok(/gitSecretScan\?\.\(repo/.test(panel) && /scmSecretWarn/.test(panel) && /catch \{ \/\* tarama başarısızsa commit engellenmez \*\/ \}/.test(panel), 'panel: commit öncesi onay; tarama hatası commit\'i engellemez');
+ok(!/fetch\(|https?:\/\//.test(fs.readFileSync(path.join(root, 'electron/security/secret-scan.cjs'), 'utf8').replace(/\/\/.*$/gm, '')), 'tarayıcı ağa çıkmaz');
+console.log(`secret-scan: ${n} denetim geçti`);

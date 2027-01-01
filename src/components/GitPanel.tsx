@@ -348,6 +348,14 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
   const doCommit = async (e?: React.FormEvent, after: 'none' | 'push' | 'sync' = 'none') => {
     e?.preventDefault();
     if (!canCommit) return;
+    // Olası gizli bilgi taraması (GV3): yerel, yalnız dosya/satır/kural gösterilir (değer asla); kullanıcı yine de commit edebilir
+    try {
+      const sc = await api.gitSecretScan?.(repo, staged.length > 0 ? undefined : { all: true });
+      if (sc && sc.success && sc.findings.length > 0) {
+        const list = sc.findings.slice(0, 5).map((f) => `${f.file}:${f.line} (${f.rule})`).join('\n') + (sc.findings.length > 5 ? '\n…' : '');
+        if (!(await confirm(t('scmSecretWarn').replace('{n}', String(sc.findings.length)).replace('{list}', list), { danger: true }))) return;
+      }
+    } catch { /* tarama başarısızsa commit engellenmez */ }
     let ok = false;
     if (staged.length > 0) {
       ok = await run('commit', () => api.gitCommit(repo, message), t('gitCommitDone'));

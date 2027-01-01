@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Sözlük dosyası başına dil kapsamı
-kaynak-ozeti: 3794f368088f
+kaynak-ozeti: d416d6430074
 ---
 # i18n kapsama raporu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `3794f368088f`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `d416d6430074`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 53 sözlük dosyası, 8 dil (tr, en, de, ru, ar, es, fr, az). Sayı dil başına `dil: '…'` girdisidir; dillerden biri farklıysa **eksik** olabilir (kesin denetim `i18n.test.cjs`).
 
@@ -53,7 +53,7 @@ kaynak-ozeti: 3794f368088f
 | `uiTextRemote.ts` | 57 | 57 | 57 | 57 | 57 | 57 | 57 | 57 | evet |
 | `uiTextRemoteIo.ts` | 52 | 52 | 52 | 52 | 52 | 52 | 52 | 52 | evet |
 | `uiTextRemoteXfer.ts` | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | evet |
-| `uiTextScm.ts` | 260 | 260 | 260 | 260 | 260 | 260 | 260 | 260 | evet |
+| `uiTextScm.ts` | 261 | 261 | 261 | 261 | 261 | 261 | 261 | 261 | evet |
 | `uiTextShellInt.ts` | 40 | 40 | 40 | 40 | 40 | 40 | 40 | 40 | evet |
 | `uiTextTemplates.ts` | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | evet |
 | `uiTextTerm.ts` | 37 | 37 | 37 | 37 | 37 | 37 | 37 | 37 | evet |
