@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.65 | 01.01.2027 | patch | 1 new: Hex view | [v1.44.65](../../release-notes/v1.44.65.md) |
 | v1.44.64 | 01.01.2027 | patch | 1 improved: Git | [v1.44.64](../../release-notes/v1.44.64.md) |
 | v1.44.63 | 01.01.2027 | patch | 1 improved: Disk usage | [v1.44.63](../../release-notes/v1.44.63.md) |
 | v1.44.62 | 01.01.2027 | patch | 1 improved: Folding | [v1.44.62](../../release-notes/v1.44.62.md) |
