@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.51 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Metin araçları:** seçimi URL, JSON kaçışı ve Base64 olarak kodla/çöz (sağ tık ya da F1).
+
+### English
+#### New features
+- **Text tools:** encode/decode the selection as URL, JSON escape or Base64 (right-click or F1).
+
 ## 1.44.50 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe
