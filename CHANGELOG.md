@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.50 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Biçimlendirici seçimi:** Ayarlar'dan Prettier, Biome ya da Black seçilebilir; harici araçlar yalnız PATH'ten ve güvenilen klasörde çalışır.
+
+### English
+#### New features
+- **Formatter choice:** pick Prettier, Biome or Black in Settings; external tools run only from PATH and in trusted folders.
+
 ## 1.44.49 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe
