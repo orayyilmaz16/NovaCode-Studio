@@ -3,7 +3,7 @@
 > Bu dosya `scripts/brain.mjs` tarafından koddan üretilir; **elle düzenleme**. Yenilemek için `npm run brain`. Bkz. [[BRAIN]].
 
 ## Sürümler
-- Uygulama: **1.44.43**
+- Uygulama: **1.44.44**
 - Electron ^45.8.3 · React ^19.3.1 · Vite ^8.4.5 · TypeScript ~7.1.2 · Tailwind ^4.3.5
 - Monaco: `@monaco-editor/react` ^4.7.0, `monaco-editor` ^0.58.0
 - GitHub OAuth Client ID tanımlı: evet
@@ -99,13 +99,13 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 
 | Grup | Dosya | Satır | En büyük 3 |
 |---|---|---|---|
-| Ana süreç ve preload | 111 | 21106 | `git.cjs` 1034, `ai.cjs` 974, `fs-ipc.cjs` 747 |
+| Ana süreç ve preload | 111 | 21163 | `git.cjs` 1054, `ai.cjs` 974, `fs-ipc.cjs` 747 |
 | Arayüz kabuğu | 3 | 2319 | `types.ts` 1147, `App.tsx` 1122, `main.tsx` 50 |
-| Bileşenler | 193 | 30308 | `SettingsPage.tsx` 1198, `FileTree.tsx` 1153, `GitPanel.tsx` 1133 |
+| Bileşenler | 193 | 30320 | `SettingsPage.tsx` 1198, `FileTree.tsx` 1153, `GitPanel.tsx` 1145 |
 | Servisler | 278 | 21679 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 370 |
 | i18n | 53 | 12983 | `uiText.ts` 1075, `uiTextAgentWin.ts` 902, `uiTextAiPreview.ts` 830 |
 | Betikler | 99 | 15299 | `e2e-live.cjs` 2662, `vault.mjs` 1628, `health-monitor.mjs` 679 |
-| Testler | 399 | 32232 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
+| Testler | 399 | 32251 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
 | Sunucu | 2 | 587 | `sync-server.mjs` 451, `analytics-server.mjs` 136 |
 
 ## IPC kanalları
