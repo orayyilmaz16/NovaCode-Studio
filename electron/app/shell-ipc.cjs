@@ -17,6 +17,12 @@ function register({ ipcMain, BrowserWindow, crashLog, fromMain, getMainWindow, g
   ipcMain.handle('crashlog:text', (e) => (fromMain(e) ? crashLog.text() : ''));
   ipcMain.handle('crashlog:clear', (e) => { if (fromMain(e)) crashLog.clear(); return true; });
 
+  // Bellek göstergesi (PF2): yalnız ana pencere; süreç türü + MB toplamı
+  ipcMain.handle('app:memory', (e) => {
+    if (!fromMain(e)) return null;
+    try { return require('./memory-metrics.cjs').summarize(require('electron').app.getAppMetrics()); } catch { return null; }
+  });
+
   const senderWin = (e) => {
     const w = BrowserWindow.fromWebContents(e.sender);
     return w && !w.isDestroyed() && (w === getMainWindow() || w === getAgentWindow()) ? w : null;

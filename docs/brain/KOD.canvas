@@ -13,7 +13,7 @@
 		{
 			"id": "alan-src-components",
 			"type": "text",
-			"text": "## `src/components` (31)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[collab-invite]] · [[data-viewers]] · [[debugging]] · [[devcontainer]] · [[editor-tools]] · [[explorer]] · [[extensions]] · [[git-github]] · [[http-client]] · [[lsp]] · [[mcp]] · [[notebook]] · [[obsidian]] · [[preview]] · [[qa-automation]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[docs/brain/actions/shortcuts|shortcuts]] · [[smart-welcome]] · [[source-control]] · [[sqlite-viewer]] · [[templates]] · [[terminal]] · [[testing]] · [[text-buffer]] · [[ui-design]] · [[updates]]",
+			"text": "## `src/components` (32)\n\n[[agent-board]] · [[docs/brain/actions/ai-assistant|ai-assistant]] · [[collab-invite]] · [[data-viewers]] · [[debugging]] · [[devcontainer]] · [[editor-tools]] · [[explorer]] · [[extensions]] · [[git-github]] · [[http-client]] · [[lsp]] · [[mcp]] · [[monitoring]] · [[notebook]] · [[obsidian]] · [[preview]] · [[qa-automation]] · [[remote-ssh]] · [[search-palette]] · [[security-kvkk]] · [[settings]] · [[docs/brain/actions/shortcuts|shortcuts]] · [[smart-welcome]] · [[source-control]] · [[sqlite-viewer]] · [[templates]] · [[terminal]] · [[testing]] · [[text-buffer]] · [[ui-design]] · [[updates]]",
 			"x": 0,
 			"y": 0,
 			"width": 400,

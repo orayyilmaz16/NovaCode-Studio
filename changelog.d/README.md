@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20270101-100014-bellek-gostergesi-e78f|feat · Bellek göstergesi]] → [[settings]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

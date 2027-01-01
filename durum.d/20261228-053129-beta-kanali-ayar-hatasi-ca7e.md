@@ -1,1 +1,0 @@
-- 28.12.2026: Beta kanalı ayarı denetime ulaşmıyordu (loadSettings().updateChannel undefined); düzeltildi. Açık: 1.43.0 ve v1.43.1-beta.1 bu hatayı taşıyor; beta güncellemenin gerçek istemcide denenmesi için düzeltmeli kararlı 1.43.1'e geçip ardından yeni bir beta (beta.2) çıkarmak gerekir (onay ister). <!-- alan: versioning -->

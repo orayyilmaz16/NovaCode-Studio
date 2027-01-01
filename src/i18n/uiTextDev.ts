@@ -71,6 +71,15 @@ export const DEV_TEXT = {
   dbgCondPlaceholder: {
     tr: "Koşul (ör. i > 3) ya da log: mesaj {x}", en: "Condition (e.g. i > 3) or log: message {x}", de: "Bedingung (z. B. i > 3) oder log: Nachricht {x}", ru: "Условие (напр. i > 3) или log: сообщение {x}", ar: "شرط (مثل i > 3) أو log: رسالة {x}", es: "Condición (p. ej. i > 3) o log: mensaje {x}", fr: "Condition (ex. i > 3) ou log : message {x}", az: "Şərt (məs. i > 3) və ya log: mesaj {x}",
   },
+  memTitle: {
+    tr: "Bellek kullanımı", en: "Memory usage", de: "Speicherverbrauch", ru: "Использование памяти", ar: "استخدام الذاكرة", es: "Uso de memoria", fr: "Utilisation de la mémoire", az: "Yaddaş istifadəsi",
+  },
+  memTotal: {
+    tr: "Toplam: {mb} MB (süreç türüne göre, 5 sn'de bir yenilenir)", en: "Total: {mb} MB (by process type, refreshed every 5 s)", de: "Gesamt: {mb} MB (nach Prozesstyp, alle 5 s aktualisiert)", ru: "Всего: {mb} МБ (по типам процессов, обновляется каждые 5 с)", ar: "الإجمالي: {mb} ميغابايت (حسب نوع العملية، يتحدث كل 5 ثوانٍ)", es: "Total: {mb} MB (por tipo de proceso, se actualiza cada 5 s)", fr: "Total : {mb} Mo (par type de processus, actualisé toutes les 5 s)", az: "Cəmi: {mb} MB (proses növünə görə, hər 5 saniyədən bir yenilənir)",
+  },
+  memHigh: {
+    tr: "Bellek yüksek. Kullanmadığın sekmeleri ya da pencereleri kapatmak yardımcı olur.", en: "Memory use is high. Closing unused tabs or windows can help.", de: "Der Speicherverbrauch ist hoch. Das Schließen ungenutzter Tabs oder Fenster hilft.", ru: "Память используется много. Закройте неиспользуемые вкладки или окна.", ar: "استخدام الذاكرة مرتفع. قد يساعد إغلاق علامات التبويب أو النوافذ غير المستخدمة.", es: "El uso de memoria es alto. Cerrar pestañas o ventanas sin usar puede ayudar.", fr: "L'utilisation de la mémoire est élevée. Fermer les onglets ou fenêtres inutilisés peut aider.", az: "Yaddaş istifadəsi yüksəkdir. İstifadə olunmayan tabları və ya pəncərələri bağlamaq kömək edər.",
+  },
   dbgToggleBp: {
     tr: "Kesme noktası ekle/kaldır (F9)", en: "Toggle breakpoint (F9)", de: "Haltepunkt umschalten (F9)", ru: "Переключить точку останова (F9)", ar: "تبديل نقطة التوقف (F9)", es: "Alternar punto de interrupción (F9)", fr: "Basculer le point d’arrêt (F9)", az: "Dayanma nöqtəsini dəyiş (F9)",
   },

@@ -181,7 +181,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 
 ## PF. Performans ve dayanıklılık
 - [ ] **PF1** (P2) **Açılış süresi bütçesi (F2 ile):** soğuk/sıcak açılış ölçümü, geriye gidiş uyarısı. *M · d* · KVKK: yok (yerel ölçüm)
-- [ ] **PF2** (P2) **Bellek kullanımı göstergesi:** pencere/ajan/dil sunucusu bazında, "çok bellek kullanan" uyarısı. *M · d* · KVKK: yok
+- [x] **PF2** (P2) **Bellek kullanımı göstergesi:** pencere/ajan/dil sunucusu bazında, "çok bellek kullanan" uyarısı. *M · d* — **Bitti 01.01.2027:** Ayarlar > Hakkında bellek kartı (süreç türüne göre); eklenti/dil sunucusu ayrımı yok · KVKK: yok
 - [ ] **PF3** (P3) **Arka plan işlerinin öncelik düşürmesi:** odak dışıyken dizinleme/izleyici sakinleştirme. *M · o* · KVKK: yok
 - [ ] **PF4** (P2) **Çökme sonrası kurtarma:** kaydedilmemiş sekme kopyası (yerel), "geri yükle" ekranı (H2 ile). *M · o* · KVKK: içerik yerelde geçici, geri yüklenince silinir
 - [ ] **PF5** (P3) **Disk kullanımı paneli:** önbellek, yerel geçmiş, ajan çalışma ağaçları boyutu ve temizleme. *S · d* · KVKK: yok

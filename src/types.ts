@@ -590,6 +590,7 @@ export interface ElectronBridge {
   };
   openLink: (url: string) => Promise<{ success: boolean }>;
   revealInFolder: (target: string) => Promise<{ success: boolean }>;
+  memoryUsage: () => Promise<{ items: { type: string; count: number; mb: number }[]; totalMb: number; high: boolean } | null>;
   crashlog?: {
     report: (kind: 'renderer-error' | 'renderer-rejection' | 'render-boundary', info: { name?: string; message?: string; stack?: string } | string) => void;
     count: () => Promise<number>;
