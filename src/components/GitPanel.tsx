@@ -586,6 +586,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
     onStage: (x: GitFile) => void run('stage', () => api.gitStage(repo, [x.path])),
     onUnstage: (x: GitFile) => void run('unstage', () => api.gitUnstage(repo, [x.path])),
     onDiscard: (x: GitFile) => void doDiscard([x]),
+    onStash: (x: GitFile) => void run('stash', () => api.gitStashPush(repo, '', true, [x.path]), t('scmStashDone')),
     onResolve: (x: GitFile, side: 'ours' | 'theirs') => void run('resolve', () => api.gitResolve(repo, x.path, side))
   };
   const sectionBtn = 'p-0.5 rounded text-zinc-400 hover:text-zinc-100 hover:bg-zinc-700/70';

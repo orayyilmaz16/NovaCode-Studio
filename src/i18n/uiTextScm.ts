@@ -368,6 +368,9 @@ export const SCM_TEXT = {
   scmPrFileList: {
     tr: "Değişen dosyalar", en: "Changed files", de: "Geänderte Dateien", ru: "Изменённые файлы", ar: "الملفات المتغيرة", es: "Archivos modificados", fr: "Fichiers modifiés", az: "Dəyişən fayllar",
   },
+  scmStashFile: {
+    tr: "Yalnız bu dosyayı stash'e al", en: "Stash only this file", de: "Nur diese Datei stashen", ru: "Убрать в stash только этот файл", ar: "تخزين هذا الملف فقط (stash)", es: "Guardar solo este archivo en stash", fr: "Mettre seulement ce fichier en stash", az: "Yalnız bu faylı stash-ə at",
+  },
   scmBranchDeletedRestore: {
     tr: "Dal silindi. Geri getirmek için {sha} commit'inden yeni dal aç ({n}).", en: "Branch deleted. To restore it, create a new branch from commit {sha} ({n}).", de: "Branch gelöscht. Zum Wiederherstellen einen neuen Branch aus Commit {sha} erstellen ({n}).", ru: "Ветка удалена. Чтобы восстановить, создайте новую ветку из коммита {sha} ({n}).", ar: "تم حذف الفرع. لاستعادته أنشئ فرعًا جديدًا من الالتزام {sha} ({n}).", es: "Rama eliminada. Para restaurarla, crea una rama nueva desde el commit {sha} ({n}).", fr: "Branche supprimée. Pour la restaurer, crée une nouvelle branche depuis le commit {sha} ({n}).", az: "Budaq silindi. Bərpa etmək üçün {sha} commit-indən yeni budaq yarat ({n}).",
   },

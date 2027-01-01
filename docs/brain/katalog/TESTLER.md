@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 9952fad4776b
+kaynak-ozeti: 7306bf8ba820
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `9952fad4776b`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `7306bf8ba820`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-414 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+415 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -183,6 +183,7 @@ kaynak-ozeti: 9952fad4776b
 | `git-rebase-ui.test.cjs` | Etkileşimli rebase arayüz mantığı (src/services/gitRebase.ts) ve panel bağlantıları. | [[actions/git-github|git-github]] |
 | `git-rebase.test.cjs` | Etkileşimli rebase: saf modül (electron/git/rebase.cjs) + gerçek git ile IPC (git:rebaseList / git:rebaseRun). | [[actions/git-github|git-github]] |
 | `git-scope.test.cjs` | Git IPC sınıflandırması: yerel kanallar GitHub oturumu istemez, uzak (kimlik doğrulamalı) kanallar ister. | [[actions/git-github|git-github]] |
+| `git-stash-partial.test.cjs` | git:stashPush parça seçmeli (GT4): gerçek git, geçici depo; yalnız verilen dosya saklanır, yol doğrulaması çalışır. | [[actions/source-control|source-control]] |
 | `git-ui-actions.test.cjs` | Git panelindeki yeni eylemlerin (dalı yayınla, görünür merge, revert, cherry-pick) arayüz bağlantısı, hata iletileri ve 8 dil testi. | [[actions/git-github|git-github]], [[actions/source-control|source-control]] |
 | `git-whole.test.cjs` | Yeni / silinen / izlenmeyen dosyada satır seçimi + satır sonu uyarısı: saf yardımcılar ve gerçek git ile uçtan uca. | [[actions/git-github|git-github]] |
 | `git-worktree-ui.test.cjs` | Çalışma ağacı arayüzü: yardımcılar (src/services/gitWorktree.ts) ve GitPanel/GitWorktreePanel bağı. | [[actions/git-github|git-github]] |

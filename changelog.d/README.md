@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20270101-195550-tek-dosya-stash-75bb|improve · Git]] → [[git-github]] · [[source-control]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
