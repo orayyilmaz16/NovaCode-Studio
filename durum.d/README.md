@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20270101-162748-or8-metrics-75f9|01.01.2027 · or8-metrics]] → [[sync-deploy]]
 - [[20270101-161829-gr9-log-cf2d|01.01.2027 · gr9-log]] → [[editor-tools]]
 - [[20270101-160737-gt8-kancalar-2aab|01.01.2027 · gt8-kancalar]] → [[source-control]]
 - [[20270101-155644-pr9-gd7-6b6d|01.01.2027 · pr9-gd7]] → [[smart-welcome]]
