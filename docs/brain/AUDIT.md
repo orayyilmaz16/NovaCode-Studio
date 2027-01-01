@@ -129,7 +129,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): yok · gerekçeli ayrık: 5
 - Kasa ölçümü: 47 aksiyon, 144 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 406 test dosyası
 - Doğrulama tarihi (>180 gün, `verified` ya da eski işaretle; "içerik hâlâ doğru mu?"): yok
-- Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.7 KB, tipik işe başlangıç ≈ 6390 jeton; en büyükler: security-kvkk 19.7 KB (+ayrıntı 38 KB), editor-tools 18.2 KB (+ayrıntı 20 KB), settings 17.3 KB (+ayrıntı 15 KB)
+- Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.7 KB, tipik işe başlangıç ≈ 6390 jeton; en büyükler: security-kvkk 19.7 KB (+ayrıntı 38 KB), editor-tools 18.1 KB (+ayrıntı 20 KB), settings 17.3 KB (+ayrıntı 15 KB)
 - Tutarsız sayı (canlı belgelerde "N aksiyon/tuval/iş akışı" ≠ gerçek): yok
 - Yazım denetimi (el yazısı notlar): ISO tarih 0, e-posta 0, anahtar kalıbı 0
 - Ön yazı şeması: 219 not, 194 notta `status`, 0 hata
