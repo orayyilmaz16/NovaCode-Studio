@@ -24,7 +24,6 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 ## Parçalar (otomatik)
 
 - [[20270101-160737-git-kancalari-3be7|feat · Git kancaları]] → [[git-github]] · [[terminal]]
-- [[20270101-155644-son-projeleri-sabitle-9d08|improve · Son projeler]] → [[qa-agile]] · [[smart-welcome]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
