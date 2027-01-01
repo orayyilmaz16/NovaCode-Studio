@@ -64,6 +64,9 @@ Dosya kapsamı alanının üstünde **Hızlı kapsam**: **Yalnız açık sekmele
 ## TODO panosu (G66, 25.12.2026)
 Sorgu TODO araması (`TODO_QUERY`, regex) iken Arama panelinde etiket çipleri (TODO/FIXME/HACK/XXX) ve sahip kutusu (`TODO(ad)`) çıkar; süzme istemcide (`filterTodos`). Her satırda **Ajanla çöz**: `buildTodoPrompt` yalnız yer + notu ajana bırakır (kod içeriği taşınmaz). Test: `todo-board.test.cjs`.
 
+## Görev ortam değişkenleri (TR3, 01.01.2027)
+`.nova/tasks.json` görevinde isteğe bağlı `env: {AD: değer}` (en çok 20). Ad `[A-Za-z_][A-Za-z0-9_]*`, değer yalnız `[A-Za-z0-9_./:@+=,-]` (tırnak/boşluk/kabuk karakteri yok); adı key/token/secret/passw/pwd/credential/auth/cookie içeren değişken **reddedilir** (sırlar proje dosyasına yazılmaz; KVKK: kişisel veri/sır tutma). Görev çalışınca `nova:term` `env` eylemi etkin kabuğa uygun komutu (`$env:`, `set`, `export`, nu) yalnız o terminal oturumuna gönderir; güvenilmeyen klasör onayında değişken adları da gösterilir. Kapsam dışı: adlandırılmış çalıştırma kaydı arayüzü (mevcut `tasks.json` görevleri bu işi görür), değer gösterimi/maskeleme gerekmez (sır yok).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

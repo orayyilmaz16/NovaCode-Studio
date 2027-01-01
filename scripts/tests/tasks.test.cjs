@@ -42,6 +42,20 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     ok(/loadItemTasks=\{eLoadItemTasks\}/.test(app) && /runItemTask\(task, item, rootRef\.current\)/.test(app), 'App görevleri gezgine bağlar; çalıştırma runTask güven denetiminden geçer');
     ok(/loadItemTasks\?\.\(\)\.then\(setItemTasks\)/.test(tree) && /showsFor\(x, item\.type === 'folder'\)/.test(tree), 'gezgin menü açılırken görevleri yükler ve türe göre süzer');
     ok(/runTask\(\{ \.\.\.task, command \}, root\)/.test(fs.readFileSync(path.join(root, 'src/services/tasks.ts'), 'utf8')), 'öğe görevi de runTask üzerinden çalışır (güvenilmeyen klasörde komut gösterilip onay istenir)');
+    // TR3: görev ortam değişkenleri
+    const TX = await vite.ssrLoadModule('/src/services/terminalText.ts');
+    const ev = T.validateTasks({ tasks: [
+      { label: 'Ortamlı', command: 'npm test', env: { NODE_ENV: 'test', API_URL: 'http://localhost:3000' } },
+      { label: 'Gizli ad', command: 'x', env: { API_KEY: 'abc' } },
+      { label: 'Kötü değer', command: 'x', env: { A: 'a; rm -rf /' } },
+      { label: 'Kötü ad', command: 'x', env: { 'A B': '1' } },
+      { label: 'Dizi', command: 'x', env: ['a'] },
+    ] });
+    ok(ev.tasks.length === 1 && ev.tasks[0].env.NODE_ENV === 'test' && ev.invalid === 4, 'env: yalnız güvenli ad/değer kabul; gizli görünen ad, kabuk karakteri, kötü ad, dizi reddedilir', JSON.stringify(ev));
+    ok(TX.envCommand('powershell', 'NODE_ENV', 'test') === "$env:NODE_ENV='test'" && TX.envCommand('cmd', 'A', 'b') === 'set "A=b"' && TX.envCommand('gitbash', 'A', 'b') === "export A='b'" && TX.envCommand('nu', 'A', 'b') === '$env.A = "b"', 'envCommand: kabuğa uygun komut');
+    ok(TX.envCommand('powershell', 'TOKEN', 'x') === null && TX.envCommand('cmd', 'A', 'x"&calc') === null, 'envCommand: gizli ad ve güvensiz değer null');
+    const term = fs.readFileSync(path.join(root, 'src/components/Terminal.tsx'), 'utf8');
+    ok(/d\.action === 'env' && d\.vars/.test(term) && /slice\(0, 20\)/.test(term) && /envCommand\(active\?\.shell/.test(term), 'Terminal: env eylemi etkin kabuğa göre, en çok 20');
   } finally {
     await vite.close();
   }

@@ -87,7 +87,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 ## TR. Terminal ve çalıştırma
 - [ ] **TR1** (P2) **Terminal arama ve kaydırma tamponu:** çıktıda arama, tampon boyutu ayarı. *S · d* · KVKK: çıktı yerelde, kaydedilmez
 - [x] **TR2** (P1) **Komut bloğu eylemleri:** komutu yeniden çalıştır, çıktıyı kopyala, çıkış kodu rozeti (blok terminali var). *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: komut bloğunu yeniden çalıştır/kopyala/dışa aktar (terminalBlockOps) · KVKK: yok
-- [ ] **TR3** (P2) **Çalıştırma yapılandırmaları (launch configs):** adlandırılmış çalıştırma kayıtları, ortam değişkeni seçimi (gizli değer göstermeme). *M · o* · KVKK: ortam değişkenleri yerelde; gizliler maskelenir
+- [x] **TR3** (P2) **Çalıştırma yapılandırmaları (launch configs):** adlandırılmış çalıştırma kayıtları, ortam değişkeni seçimi (gizli değer göstermeme). *M · o* — **Bitti 01.01.2027:** adlandırılmış görevler zaten vardı; `env` alanı eklendi (güvenli değer, gizli adlar reddedilir) · KVKK: ortam değişkenleri yerelde; gizliler maskelenir
 - [ ] **TR4** (P3) **Çoklu görev paneli:** arka plan görevleri listesi, durdur/yeniden başlat, çıktıya git. *M · d* · KVKK: yok
 - [ ] **TR5** (P3) **Terminal profilleri:** kabuk, başlangıç komutu, renk, çalışma dizini; bölünmüş düzen kaydı (var olan kayda ek). *M · d* · KVKK: yok
 - [ ] **TR6** (P2) **Bağlantı noktası (port) paneli eylemleri:** süreci sonlandır, tarayıcıda aç, yönlendir (onaylı). *S · o* · KVKK: yok

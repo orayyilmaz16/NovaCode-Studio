@@ -162,3 +162,20 @@ export function cdCommand(shell: string, dir: string): string | null {
   if (shell === 'nu') return /["`$]/.test(dir) ? null : `cd "${dir.replace(/\\/g, '/')}"`;
   return `Set-Location -LiteralPath '${dir.replace(/['\u2018\u2019\u201a\u201b]/g, (c) => c + c)}'`;
 }
+
+/** Görev ortam değişkenleri (TR3): ad/değer doğrulaması. Gizli görünen adlar (anahtar, token, parola) görev dosyasında reddedilir: sırlar projeye yazılmaz. */
+export const ENV_NAME = /^[A-Za-z_][A-Za-z0-9_]{0,63}$/;
+export const ENV_VALUE = /^[A-Za-z0-9_./:@+=,-]{0,200}$/; // tırnak, boşluk, $ ve kabuk özel karakteri yok: tüm kabuklarda aynı güvenli anlam
+export const ENV_SECRET_NAME = /(key|token|secret|passw|pwd|credential|auth|cookie)/i;
+export const isSafeEnvEntry = (name: unknown, value: unknown): name is string =>
+  typeof name === 'string' && typeof value === 'string' && ENV_NAME.test(name) && ENV_VALUE.test(value) && !ENV_SECRET_NAME.test(name);
+
+/** Etkin kabuğa uygun "ortam değişkeni ata" komutu; geçersiz girdide null. Yalnız o terminal oturumunu etkiler. */
+export function envCommand(shell: string, name: string, value: string): string | null {
+  if (!isSafeEnvEntry(name, value)) return null;
+  if (shell === 'cmd') return `set "${name}=${value}"`;
+  if (shell === 'nu') return `$env.${name} = "${value}"`;
+  if (shell === 'gitbash' || shell === 'cygwin' || shell === 'msys2' || shell.startsWith('wsl:') || shell.startsWith('sh:')) return `export ${name}='${value}'`;
+  if (shell.startsWith('ssh:')) return ` export ${name}='${value}'`;
+  return `$env:${name}='${value}'`;
+}

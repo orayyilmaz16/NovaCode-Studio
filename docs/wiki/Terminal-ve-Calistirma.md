@@ -58,3 +58,5 @@ Test sekmesinde "Kapsam boşluklarını bul" `coverage/lcov.info` (ya da istanbu
 - **Yalnız başarısızları çalıştır:** Test panelinde başarısız test varsa (jest, vitest, node test, pytest) tek düğmeyle yalnız onlar yeniden koşar.
 
 - **Koşullu kesme noktası ve günlük noktası:** hata ayıklama panelinde kesme noktası satırındaki kalem düğmesiyle koşul (`i > 3`) ya da günlük noktası (`log: i={i}`) gir; günlük noktası durmadan konsola yazar.
+
+- **Görevlerde ortam değişkeni:** `.nova/tasks.json` görevine `"env": {"NODE_ENV": "test"}` ekleyebilirsin; yalnız güvenli değerler kabul edilir, anahtar/token/parola adları reddedilir.
