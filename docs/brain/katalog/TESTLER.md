@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 9bce95301c52
+kaynak-ozeti: 9ac09272fd19
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `9bce95301c52`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `9ac09272fd19`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-397 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+398 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -115,6 +115,7 @@ kaynak-ozeti: 9bce95301c52
 | `data-flow-summary.test.cjs` | Gizlilik "veri akışı özeti" (21.12.2026): metinler 8 dilde, her satırın açık/kapalı çifti var, bağlı ayarlar şemada ve varsayılanlar doğru. | [[actions/security-kvkk|security-kvkk]] |
 | `db-history.test.cjs` | SQLite sorgu geçmişi (src/services/dbHistory.ts): saf mantık, yalnız bellek. | [[actions/sqlite-viewer|sqlite-viewer]] |
 | `debug-ai.test.cjs` | Hata ayıklama/test yapay zekâ açıklaması, izleme yardımcıları, bölüm durumu ve ai:explain işleyicisi testi. | [[actions/debugging|debugging]] |
+| `debug-bp.test.cjs` | electron/dev/debug-bp.cjs: koşullu kesme noktası ve günlük noktası (HD1). | [[actions/debugging|debugging]] |
 | `debug.test.cjs` | Hata ayıklayıcı testleri: gerçek bir Node sürecine bağlanır (V8 Inspector). Kesme noktası, değişkenler, adım adım, ifade, çıktı, güvenlik. | [[actions/debugging|debugging]] |
 | `dep-audit.test.cjs` | Bağımlılık taraması yorumu (G52): src/services/depAudit.ts (ayrıştırma, bağlam, ajan istemi), IPC onay koşulu, arayüz, 8 dil. Çalıştırma: no | [[actions/ai-assistant|ai-assistant]] |
 | `deps.test.cjs` | Bağımlılık otopilotu saf fonksiyon testleri (scripts/dep-update.mjs). Çalıştırma: node scripts/tests/deps.test.cjs | [[actions/ci-cd|ci-cd]] |

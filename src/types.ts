@@ -801,7 +801,7 @@ export interface ElectronBridge {
   debug?: {
     start: (req: { file: string; args?: string[]; stopOnEntry?: boolean }) => Promise<{ success: boolean; error?: string }>;
     stop: () => Promise<{ success: boolean }>;
-    setBreakpoints: (file: string, lines: number[]) => Promise<{ success: boolean; error?: string; breakpoints?: { line: number; verified: boolean }[] }>;
+    setBreakpoints: (file: string, lines: number[], conds?: Record<number, string>) => Promise<{ success: boolean; error?: string; breakpoints?: { line: number; verified: boolean }[] }>;
     resume: () => Promise<{ success: boolean }>;
     stepOver: () => Promise<{ success: boolean }>;
     stepInto: () => Promise<{ success: boolean }>;

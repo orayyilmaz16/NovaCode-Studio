@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import type { DebugEvent, DebugFrame } from '../types';
+import { readJson, writeJson } from './localStore';
 
 // Hata ayıklama durumu: basit bir dış depo (React dışından da okunur/yazılır). Kesme noktaları çalışma klasörüne göre yerelde saklanır.
 // Ana süreçle konuşan tek yer burasıdır; panel ve editör bağlantısı yalnız bu depoyu kullanır.
@@ -16,9 +17,11 @@ export interface DebugState {
   /** Dosya (mutlak yol) -> satırlar. */
   breakpoints: Record<string, number[]>;
   verified: Record<string, number[]>;
+  /** Dosya -> satır -> koşul ya da `log: mesaj {ifade}` günlük noktası (HD1). */
+  conditions: Record<string, Record<number, string>>;
 }
 
-const EMPTY: DebugState = { status: 'idle', file: null, frames: [], frameId: null, reason: '', location: null, lines: [], breakpoints: {}, verified: {} };
+const EMPTY: DebugState = { status: 'idle', file: null, frames: [], frameId: null, reason: '', location: null, lines: [], breakpoints: {}, verified: {}, conditions: {} };
 let state: DebugState = EMPTY;
 const listeners = new Set<() => void>();
 let root: string | null = null;
@@ -50,6 +53,17 @@ const saveBps = () => {
   } catch { /* depolama kapalı */ }
 };
 
+const CONDS_KEY = 'nova.debug.conds.v1';
+type CondMap = Record<string, Record<number, string>>;
+const isCondAll = (v: unknown): v is Record<string, CondMap> => !!v && typeof v === 'object' && !Array.isArray(v);
+const loadConds = (r: string): CondMap => readJson<Record<string, CondMap>>(CONDS_KEY, {}, isCondAll)[r] ?? {};
+const saveConds = () => {
+  if (!root) return;
+  const all = readJson<Record<string, CondMap>>(CONDS_KEY, {}, isCondAll);
+  if (Object.keys(state.conditions).length) all[root] = state.conditions; else delete all[root];
+  writeJson(CONDS_KEY, all);
+};
+
 const log = (kind: ConsoleLine['kind'], text: string) => {
   const next = [...state.lines, { id: ++lineId, kind, text }];
   set({ lines: next.length > 1000 ? next.slice(-1000) : next });
@@ -79,8 +93,9 @@ export function initDebug(rootPath: string | null) {
   if (root && state.status !== 'idle') void d?.stop();
   root = rootPath;
   const bps = rootPath ? loadBps(rootPath) : {};
-  set({ ...EMPTY, lines: [], breakpoints: bps });
-  for (const [file, lines] of Object.entries(bps)) void d?.setBreakpoints(file, lines);
+  const conds = rootPath ? loadConds(rootPath) : {};
+  set({ ...EMPTY, lines: [], breakpoints: bps, conditions: conds });
+  for (const [file, lines] of Object.entries(bps)) void d?.setBreakpoints(file, lines, conds[file]);
 }
 
 /** Hata ayıklama konsolu satırlarını temizler (oturum durumuna dokunmaz). */
@@ -90,7 +105,7 @@ export function setLocationHandler(h: ((file: string, line: number) => void) | n
 async function syncBps(file: string) {
   const d = api();
   const lines = state.breakpoints[file] ?? [];
-  const r = await d?.setBreakpoints(file, lines);
+  const r = await d?.setBreakpoints(file, lines, state.conditions[file]);
   if (r?.success && r.breakpoints) set({ verified: { ...state.verified, [file]: r.breakpoints.filter((b) => b.verified).map((b) => b.line) } });
 }
 
@@ -100,15 +115,33 @@ export function toggleBreakpoint(file: string, line: number) {
   const next = cur.includes(line) ? cur.filter((l) => l !== line) : [...cur, line].sort((a, b) => a - b);
   const bps = { ...state.breakpoints };
   if (next.length) bps[key] = next; else delete bps[key];
-  set({ breakpoints: bps });
+  const condsNext = { ...state.conditions };
+  if (condsNext[key] && !next.includes(line)) { const c = { ...condsNext[key] }; delete c[line]; if (Object.keys(c).length) condsNext[key] = c; else delete condsNext[key]; }
+  set({ breakpoints: bps, conditions: condsNext });
   saveBps();
+  saveConds();
+  void syncBps(key);
+}
+
+/** Kesme noktasına koşul ya da `log: ...` günlük metni koyar; boş metin kaldırır. Yalnız var olan kesme noktasında. */
+export function setBreakpointCondition(file: string, line: number, text: string) {
+  const key = Object.keys(state.breakpoints).find((f) => samePath(f, file)) ?? file;
+  if (!(state.breakpoints[key] ?? []).includes(line)) return;
+  const t = text.replace(/[\r\n]+/g, ' ').trim().slice(0, 500);
+  const cur = { ...(state.conditions[key] ?? {}) };
+  if (t) cur[line] = t; else delete cur[line];
+  const conds = { ...state.conditions };
+  if (Object.keys(cur).length) conds[key] = cur; else delete conds[key];
+  set({ conditions: conds });
+  saveConds();
   void syncBps(key);
 }
 
 export function clearBreakpoints() {
   const files = Object.keys(state.breakpoints);
-  set({ breakpoints: {}, verified: {} });
+  set({ breakpoints: {}, verified: {}, conditions: {} });
   saveBps();
+  saveConds();
   for (const f of files) void api()?.setBreakpoints(f, []);
 }
 

@@ -170,7 +170,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   debug: {
     start: (req) => ipcRenderer.invoke('dbg:start', req),
     stop: () => ipcRenderer.invoke('dbg:stop'),
-    setBreakpoints: (file, lines) => ipcRenderer.invoke('dbg:setBreakpoints', { file, lines }),
+    setBreakpoints: (file, lines, conds) => ipcRenderer.invoke('dbg:setBreakpoints', { file, lines, conds: conds && typeof conds === 'object' ? conds : undefined }),
     resume: () => ipcRenderer.invoke('dbg:resume'),
     stepOver: () => ipcRenderer.invoke('dbg:stepOver'),
     stepInto: () => ipcRenderer.invoke('dbg:stepInto'),

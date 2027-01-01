@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20270101-094409-kosullu-kesme-noktasi-9afb|feat · Hata ayıklama]] → [[debugging]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

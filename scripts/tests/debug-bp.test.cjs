@@ -1,0 +1,30 @@
+// electron/dev/debug-bp.cjs: koşullu kesme noktası ve günlük noktası (HD1).
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const { toCondition, MAX_LEN } = require('../../electron/dev/debug-bp.cjs');
+let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; console.log('ok   ' + m); };
+const root = path.join(__dirname, '..', '..');
+ok(toCondition('i > 3') === 'i > 3', 'düz metin koşul olarak geçer');
+ok(toCondition('') === undefined && toCondition('   ') === undefined && toCondition(5) === undefined && toCondition(null) === undefined, 'boş/geçersiz girdi koşul yok sayılır');
+ok(!/[\r\n]/.test(toCondition('a\nb\r\nc')), 'satır sonları boşluğa çevrilir');
+ok(toCondition('x'.repeat(2000)).length === MAX_LEN, 'koşul uzunluğu sınırlı');
+// günlük noktası gerçekten çalıştırılıp denenir
+const run = (text, ctx) => { const logs = []; const r = vm.runInNewContext(toCondition(text), { ...ctx, console: { log: (s) => logs.push(s) } }); return { r, logs }; };
+let o = run('log: i={i}, ad={name}', { i: 4, name: 'Ada' });
+ok(o.r === false && o.logs[0] === 'i=4, ad=Ada', 'günlük noktası: ifadeler değerlendirilir, durmaz (false döner)');
+o = run('log: `tehlikeli` ${1+1} \\ son', {});
+ok(o.logs[0] === '`tehlikeli` $2 \\ son', 'şablon dizgesi kaçışlıdır: ters tırnak, $ ve ters bölü düz metin; yalnız {ifade} değerlendirilir');
+ok(o.r === false && o.logs.length === 1, 'kaçışlı mesaj tek günlük satırı yazar');
+o = run('log: yalnız metin', {});
+ok(o.logs[0] === 'yalnız metin', 'ifadesiz günlük mesajı');
+ok(run('log: {a}{b}{c}{d}{e}{f}{g}{h}{i}{j}{k}', { a: 1, b: 2, c: 3, d: 4, e: 5, f: 6, g: 7, h: 8, i: 9, j: 0, k: 'X' }).logs[0].endsWith('{k}'), 'en çok 10 ifade değerlendirilir (fazlası düz metin)');
+const dbg = fs.readFileSync(path.join(root, 'electron/dev/debug.cjs'), 'utf8');
+ok(/toCondition\(\(conds\.get\(file\)/.test(dbg) && /\.\.\.\(condition \? \{ condition \} : \{\}\)/.test(dbg), 'ana süreç koşulu Debugger.setBreakpointByUrl\'e verir');
+ok(/lines\.includes\(ln\)/.test(dbg) && /typeof v === 'string'/.test(dbg) && /slice\(0, 500\)/.test(dbg), 'IPC: yalnız geçerli satır, dize değer, 500 karakter');
+const store = fs.readFileSync(path.join(root, 'src/services/debugStore.ts'), 'utf8');
+ok(/export function setBreakpointCondition/.test(store) && /nova\.debug\.conds\.v1/.test(store), 'depo: koşul ayarlama ve yerel saklama');
+const keys = JSON.parse(fs.readFileSync(path.join(root, 'scripts/storage-keys.json'), 'utf8'));
+ok(keys['nova.debug.conds.v1']?.tur === 'icerik', 'koşul kaydı içerik sınıfında (yerel, KVKK)');
+console.log(`debug-bp: ${n} denetim geçti`);

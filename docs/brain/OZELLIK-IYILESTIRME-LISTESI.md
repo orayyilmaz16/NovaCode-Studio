@@ -96,7 +96,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **TR9** (P3) **WSL ve konteyner terminali kolaylığı:** dağıtım seçimi, geliştirme konteynerinde terminal. *M · o* · KVKK: yok
 
 ## HD. Hata ayıklama ve test
-- [ ] **HD1** (P2) **Koşullu ve günlük (logpoint) kesme noktaları:** koşul, vuruş sayısı, günlük mesajı. *M · o* · KVKK: yok
+- [x] **HD1** (P2) **Koşullu ve günlük (logpoint) kesme noktaları:** koşul, vuruş sayısı, günlük mesajı. *M · o* — **Bitti 01.01.2027:** koşul ve günlük noktası (panelde kalem düğmesi); vuruş sayısı ve kenarlık sağ tık menüsü sonraki dilim · KVKK: yok
 - [ ] **HD2** (P2) **İzleme (watch) ve değişken görünümü iyileştirmesi:** büyük nesne sayfalama, ifade geçmişi. *M · d* · KVKK: yok
 - [x] **HD3** (P1) **Test sonucu bağlantıları:** başarısız testten tek tıkla koda git, tekrar çalıştır, yalnız başarısızları çalıştır. *S · d* — **Bitti 01.01.2027:** yalnız başarısızları çalıştır düğmesi (komutu ana süreç kurar, adlar temizlenir); koda git zaten vardı · KVKK: yok
 - [ ] **HD4** (P2) **Test gezgini:** test ağacı, dosya/dizin bazlı koşu, süre ve geçmiş eğilimi (yerel). *L · o* · KVKK: yok
