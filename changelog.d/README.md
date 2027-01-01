@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20270101-200729-hex-gorunumu-e5a9|feat · Hex görünümü]] → [[search-palette]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

@@ -459,6 +459,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   statItem: (target) => ipcRenderer.invoke('fs:statItem', target),
   importFiles: (targetDir) => ipcRenderer.invoke('fs:importFiles', targetDir),
   statMany: (paths) => ipcRenderer.invoke('fs:statMany', paths),
+  readBytes: (filePath, offset, length) => ipcRenderer.invoke('fs:readBytes', filePath, offset, length),
   readChunk: (filePath, offset, length, opts) => ipcRenderer.invoke('fs:readChunk', filePath, offset, length, opts),
   zipItems: (paths) => ipcRenderer.invoke('fs:zipItems', paths),
   unzip: (zipPath) => ipcRenderer.invoke('fs:unzip', zipPath),

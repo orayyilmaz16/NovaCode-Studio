@@ -960,6 +960,7 @@ export interface ElectronBridge {
   renameItem: (oldPath: string, newPath: string) => Promise<{ success: boolean; error?: string }>;
   copyItem: (srcPath: string, destPath: string) => Promise<{ success: boolean; error?: string }>;
   /** Büyük dosya salt okunur parça okuma (en çok 256 KB, satır sınırına hizalı; `skipPartial`: konumu sonraki satır başına çek). */
+  readBytes: (filePath: string, offset: number, length: number) => Promise<{ success: true; size: number; start: number; b64: string } | { success: false; error: string }>;
   readChunk: (filePath: string, offset: number, length: number, opts?: { skipPartial?: boolean }) => Promise<{ success: true; text: string; start: number; end: number; size: number } | { success: false; error: string }>;
   statMany: (paths: string[]) => Promise<{ success: boolean; error?: string; stats?: Record<string, [number, number]> }>;
   zipItems: (paths: string[]) => Promise<{ success: boolean; error?: string; path?: string; count?: number; skipped?: number }>;

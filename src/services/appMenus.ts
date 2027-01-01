@@ -5,6 +5,7 @@ import { wikiPath } from './helpLinks';
 import '../i18n/uiTextHelp'; // yardım metinleri (menü ve palet etiketi)
 import '../i18n/uiTextAi'; // yapay zekâ editör eylemleri (palet)
 import '../i18n/uiTextBrain'; // proje beyni gezgini (palet etiketi)
+import '../i18n/uiTextDev'; // hex görünümü (palet etiketi)
 import { announce } from './announcer';
 import { toggleReveal } from './envMask';
 import { applyLayout, deleteLayout, loadLayouts, saveCurrentLayout } from './namedLayouts';
@@ -27,7 +28,7 @@ export interface MenuActions {
   findTodos(): void; pickSidebarForce(tab: string): void; toggleAI(): void; splitRight(): void; splitDown(): void; focusOtherGroup(): void; closeSplitView(): void;
   zoomBy(d: number): void; openThemePicker(): void; toggleThemeMode(): void; cycleTab(d: number): void;
   handleRunCode(): void; openTaskPicker(): void; runTestsInPanel(): void; startDebugActive(): void; openSettingsAt(tab: string): void;
-  openTimeline(): void; openSnippets(): void; openBrain(): void; openGitBranch(): void; openProblems(): void; openAi(): void; toggleAgent(): void; openKeybindings(): void;
+  openTimeline(): void; openSnippets(): void; openBrain(): void; openHex(): void; openGitBranch(): void; openProblems(): void; openAi(): void; toggleAgent(): void; openKeybindings(): void;
   newTerminal(): void; clearTerminal(): void; runActiveFile(): void; openDocs(path: string): void; checkUpdatesNow(): void;
 }
 type Setter<V> = (v: V | ((p: V) => V)) => void;
@@ -204,6 +205,7 @@ export function buildPaletteCommands(c: MenuContext): PaletteCommand[] {
   { id: 'timeline', label: t('cmdTimeline'), run: L.openTimeline },
   { id: 'snippets', label: t('cmdSnippets'), run: L.openSnippets },
   { id: 'brain', label: t('cmdBrain'), run: L.openBrain },
+  { id: 'hexView', label: t('hexTitle'), run: L.openHex },
   { id: 'find', label: t('cmdFind'), shortcut: 'Ctrl+F', run: () => runEditorAction('actions.find') },
   { id: 'replace', label: t('cmdReplace'), shortcut: 'Ctrl+H', run: () => runEditorAction('editor.action.startFindReplace') },
   { id: 'format', label: t('cmdFormat'), run: () => runEditorAction('editor.action.formatDocument') },

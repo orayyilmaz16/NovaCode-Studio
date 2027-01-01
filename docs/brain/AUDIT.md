@@ -75,7 +75,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 | düşük | PERF-SYNC-FS | `electron/workspace/ext-sandbox.cjs:271,286,417…(+1)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (4×) |
 | düşük | PERF-SYNC-FS | `electron/workspace/ext-signature.cjs:117,147,155…(+1)` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (4×) |
 | düşük | PERF-SYNC-FS | `electron/workspace/ext.cjs:251,252,267` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (3×) |
-| düşük | PERF-SYNC-FS | `electron/workspace/fs-ipc.cjs:209,678` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
+| düşük | PERF-SYNC-FS | `electron/workspace/fs-ipc.cjs:210,689` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/workspace/recipes.cjs:57,63` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
 | düşük | PERF-SYNC-FS | `electron/workspace/sqlite.cjs:86` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) |
 | düşük | PERF-SYNC-FS | `electron/workspace/workspace-settings.cjs:63,84` | Ana süreçte senkron fs/süreç çağrısı (IPC işleyicisinde olay döngüsünü bloklar) (2×) |
@@ -128,19 +128,19 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 4 not): `ROADMAP.md` (2), `docs/brain/OZELLIK-IYILESTIRME-LISTESI.md` (3), `CODE_OF_CONDUCT.md` (4), `docs/brain/details/yeni-dil-ekleme-rehberi.md` (4)
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): yok · gerekçeli ayrık: 5
-- Kasa ölçümü: 47 aksiyon, 147 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 415 test dosyası
+- Kasa ölçümü: 47 aksiyon, 147 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 416 test dosyası
 - Doğrulama tarihi (>180 gün, `verified` ya da eski işaretle; "içerik hâlâ doğru mu?"): yok
 - Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.7 KB, tipik işe başlangıç ≈ 6394 jeton; en büyükler: security-kvkk 19.7 KB (+ayrıntı 38 KB), settings 17.3 KB (+ayrıntı 15 KB), editor-tools 17.2 KB (+ayrıntı 23 KB)
 - Tutarsız sayı (canlı belgelerde "N aksiyon/tuval/iş akışı" ≠ gerçek): yok
 - Yazım denetimi (el yazısı notlar): ISO tarih 0, e-posta 0, anahtar kalıbı 0
 - Ön yazı şeması: 222 not, 197 notta `status`, 0 hata
-- Grafik bütçesi: 532/600 not; en çok bağlı 10 notun kenar payı %36 (uyarı eşiği %45); en büyük merkezler: MAP.md (482), SURUM-HARITASI.md (229), VERSIONS.md (191), actions/security-kvkk.md (110)
+- Grafik bütçesi: 534/600 not; en çok bağlı 10 notun kenar payı %36 (uyarı eşiği %45); en büyük merkezler: MAP.md (482), SURUM-HARITASI.md (230), VERSIONS.md (192), actions/security-kvkk.md (110)
 - Bağlantı üçgeni (aksiyon → ayrıntı → test → karar; bilgi): kararda anılmayan 5/47 (collab-invite, http-client, preview, sync-deploy, wiki), ayrıntısı olmayan 22/47, testsiz 0/47
 - Dizin hijyeni (hiçbir notun bağlamadığı tuval/Base/ek: yok; yalnız .gitkeep taşıyan klasör: `docs/brain/ekler`)
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/415
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/416
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/components/SettingsPage.tsx` 1207, `src/types.ts` 1157, `src/components/FileTree.tsx` 1154, `src/components/GitPanel.tsx` 1152, `src/App.tsx` 1124, `src/components/AIAssistant.tsx` 1111
+- En büyük kaynak dosyalar: `src/components/SettingsPage.tsx` 1207, `src/types.ts` 1158, `src/components/FileTree.tsx` 1154, `src/components/GitPanel.tsx` 1152, `src/App.tsx` 1125, `src/components/AIAssistant.tsx` 1111
 - Üretim paketi (dist varsa): toplam JS 11540 KB; en büyük: xterm-BXnN4agy.js 322 KB, index-d8Wgr5uD.js 317 KB, babel-CzenBvJ4.js 312 KB, babel-BChUdTLU.js 311 KB

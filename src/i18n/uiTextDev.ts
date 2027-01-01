@@ -98,6 +98,24 @@ export const DEV_TEXT = {
   diskNote: {
     tr: "Yalnız bu cihazda ölçülür, yol gösterilmez, hiçbir şey silinmez. Yerel geçmişi temizlemek için Ayarlar'daki “Yerel verilerim” bölümünü kullan.", en: "Measured on this device only; no paths are shown and nothing is deleted. To clear local history use the local data section in Settings.", de: "Nur auf diesem Gerät gemessen; keine Pfade, nichts wird gelöscht. Den lokalen Verlauf leerst du im Bereich lokale Daten in den Einstellungen.", ru: "Измеряется только на этом устройстве; пути не показываются, ничего не удаляется. Локальную историю очищайте в разделе локальных данных в настройках.", ar: "يُقاس على هذا الجهاز فقط؛ لا تُعرض مسارات ولا يُحذف شيء. لمسح السجل المحلي استخدم قسم البيانات المحلية في الإعدادات.", es: "Se mide solo en este dispositivo; no se muestran rutas ni se borra nada. Para limpiar el historial local usa la sección de datos locales en Ajustes.", fr: "Mesuré uniquement sur cet appareil ; aucun chemin affiché, rien n'est supprimé. Pour vider l'historique local, utilise la section des données locales dans les réglages.", az: "Yalnız bu cihazda ölçülür, yol göstərilmir, heç nə silinmir. Yerli tarixçəni təmizləmək üçün Ayarlardakı yerli məlumat bölməsindən istifadə et.",
   },
+  hexTitle: {
+    tr: "Hex görünümü", en: "Hex view", de: "Hex-Ansicht", ru: "Шестнадцатеричный вид", ar: "عرض سداسي عشري", es: "Vista hexadecimal", fr: "Vue hexadécimale", az: "Hex görünüşü",
+  },
+  hexNote: {
+    tr: "Etkin dosyanın ham baytları. Salt okunur; dosya yalnız bu cihazda okunur, hiçbir şey gönderilmez.", en: "Raw bytes of the active file. Read-only; the file is read on this device only and nothing is sent.", de: "Rohe Bytes der aktiven Datei. Schreibgeschützt; die Datei wird nur auf diesem Gerät gelesen, nichts wird gesendet.", ru: "Необработанные байты активного файла. Только чтение; файл читается только на этом устройстве, ничего не отправляется.", ar: "البايتات الخام للملف النشط. للقراءة فقط؛ يُقرأ الملف على هذا الجهاز فقط ولا يُرسل شيء.", es: "Bytes sin procesar del archivo activo. Solo lectura; el archivo se lee solo en este dispositivo y no se envía nada.", fr: "Octets bruts du fichier actif. Lecture seule ; le fichier est lu uniquement sur cet appareil, rien n'est envoyé.", az: "Aktiv faylın xam baytları. Yalnız oxunur; fayl yalnız bu cihazda oxunur, heç nə göndərilmir.",
+  },
+  hexFail: {
+    tr: "Bu dosya okunamadı (açık, çalışma alanı içinde bir yerel dosya olmalı).", en: "This file could not be read (it must be an open local file inside the workspace).", de: "Diese Datei konnte nicht gelesen werden (muss eine geöffnete lokale Datei im Arbeitsbereich sein).", ru: "Не удалось прочитать файл (нужен открытый локальный файл в рабочей области).", ar: "تعذّرت قراءة هذا الملف (يجب أن يكون ملفًا محليًا مفتوحًا داخل مساحة العمل).", es: "No se pudo leer este archivo (debe ser un archivo local abierto dentro del espacio de trabajo).", fr: "Impossible de lire ce fichier (il doit être un fichier local ouvert dans l'espace de travail).", az: "Bu fayl oxuna bilmədi (iş sahəsindəki açıq yerli fayl olmalıdır).",
+  },
+  hexPrev: {
+    tr: "Önceki", en: "Previous", de: "Zurück", ru: "Назад", ar: "السابق", es: "Anterior", fr: "Précédent", az: "Əvvəlki",
+  },
+  hexNext: {
+    tr: "Sonraki", en: "Next", de: "Weiter", ru: "Далее", ar: "التالي", es: "Siguiente", fr: "Suivant", az: "Növbəti",
+  },
+  hexClose: {
+    tr: "Kapat", en: "Close", de: "Schließen", ru: "Закрыть", ar: "إغلاق", es: "Cerrar", fr: "Fermer", az: "Bağla",
+  },
   memTitle: {
     tr: "Bellek kullanımı", en: "Memory usage", de: "Speicherverbrauch", ru: "Использование памяти", ar: "استخدام الذاكرة", es: "Uso de memoria", fr: "Utilisation de la mémoire", az: "Yaddaş istifadəsi",
   },
