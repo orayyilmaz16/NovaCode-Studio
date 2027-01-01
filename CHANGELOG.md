@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.45 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Hata ayıklama:** kesme noktalarına koşul (i > 3) ve günlük noktası (log: i={i}) eklenebilir; günlük noktası durmadan konsola yazar.
+
+### English
+#### New features
+- **Debugging:** breakpoints now support conditions (i > 3) and logpoints (log: i={i}); a logpoint prints to the console without pausing.
+
 ## 1.44.44 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe
