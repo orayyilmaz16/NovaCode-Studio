@@ -80,12 +80,12 @@ export const BranchPicker: React.FC<Props> = ({ repo, mode: initialMode, current
     listRef.current?.querySelector<HTMLElement>(`[data-row="${idx}"]`)?.scrollIntoView({ block: 'nearest' });
   }, [sel, selectable]);
 
-  const finish = async (fn: () => Promise<GitResult>, okText: string) => {
+  const finish = async (fn: () => Promise<GitResult>, okText: string | ((res: GitResult) => string)) => {
     if (!api || busy) return;
     setBusy(true);
     try {
       const res = await fn();
-      onResult(res.success ? { ok: true, text: okText } : { ok: false, text: explainGit(res) });
+      onResult(res.success ? { ok: true, text: typeof okText === 'function' ? okText(res) : okText } : { ok: false, text: explainGit(res) });
     } catch (err) {
       onResult({ ok: false, text: String(err) });
     } finally {
@@ -111,7 +111,11 @@ export const BranchPicker: React.FC<Props> = ({ repo, mode: initialMode, current
         const res = await api.gitDeleteBranch(repo, name, false);
         if (!res.success && res.stderr === 'not-merged' && (await confirm(t('scmNotMerged'), { danger: true }))) return api.gitDeleteBranch(repo, name, true);
         return res;
-      }, t('scmBranchDeleted'));
+      }, (res) => {
+        // git "Deleted branch x (was abc1234)." der: geri getirme ipucu için son commit kısa kodu (yalnız yerel çıktıdan)
+        const sha = /\(was ([0-9a-f]{7,40})\)/.exec(res.stdout ?? '')?.[1];
+        return sha ? t('scmBranchDeletedRestore').replace('{n}', name).replace('{sha}', sha) : t('scmBranchDeleted');
+      });
     }
   };
 

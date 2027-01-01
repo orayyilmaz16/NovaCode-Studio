@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20270101-102156-silinen-dal-ipucu-ed03|improve · Silinen dal]] → [[git-github]] · [[source-control]] · [[http-client]]
 - [[20270101-101026-eklenti-guven-ozeti-0c12|improve · Eklenti güven özeti]] → [[extensions]] · [[preview]]
 
 Bağlam: [[MAP]]

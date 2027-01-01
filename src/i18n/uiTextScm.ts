@@ -350,6 +350,9 @@ export const SCM_TEXT = {
   scmDiscardAllConfirm: {
     tr: "Tüm değişiklikler geri alınamaz şekilde atılsın mı?", en: "Discard ALL changes? This cannot be undone.", de: "ALLE Änderungen verwerfen? Das kann nicht rückgängig gemacht werden.", ru: "Отменить ВСЕ изменения? Это нельзя вернуть.", ar: "تجاهل كل التغييرات؟ لا يمكن التراجع.", es: "¿Descartar TODOS los cambios? No se puede deshacer.", fr: "Annuler TOUS les changements ? Irréversible.", az: "BÜTÜN dəyişikliklər atılsın? Geri qaytarıla bilməz.",
   },
+  scmBranchDeletedRestore: {
+    tr: "Dal silindi. Geri getirmek için {sha} commit'inden yeni dal aç ({n}).", en: "Branch deleted. To restore it, create a new branch from commit {sha} ({n}).", de: "Branch gelöscht. Zum Wiederherstellen einen neuen Branch aus Commit {sha} erstellen ({n}).", ru: "Ветка удалена. Чтобы восстановить, создайте новую ветку из коммита {sha} ({n}).", ar: "تم حذف الفرع. لاستعادته أنشئ فرعًا جديدًا من الالتزام {sha} ({n}).", es: "Rama eliminada. Para restaurarla, crea una rama nueva desde el commit {sha} ({n}).", fr: "Branche supprimée. Pour la restaurer, crée une nouvelle branche depuis le commit {sha} ({n}).", az: "Budaq silindi. Bərpa etmək üçün {sha} commit-indən yeni budaq yarat ({n}).",
+  },
   scmBranchDeleted: {
     tr: "Dal silindi", en: "Branch deleted", de: "Branch gelöscht", ru: "Ветка удалена", ar: "تم حذف الفرع", es: "Rama eliminada", fr: "Branche supprimée", az: "Budaq silindi",
   },

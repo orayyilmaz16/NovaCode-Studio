@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: e2cfb565b044
+kaynak-ozeti: 0b29ef787169
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `e2cfb565b044`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `0b29ef787169`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-399 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+400 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -64,6 +64,7 @@ kaynak-ozeti: e2cfb565b044
 | `brain-explorer-v2.test.cjs` | Proje beyni gezgini v2 (Dalga 8): tam metin arama (E1), geri bağlantılar (E2), son/sabit (E3), içindekiler (E9) saf yardımcıları + kaynak dü | [[actions/obsidian|obsidian]] |
 | `brain-explorer.test.cjs` | Proje beyni gezgini (src/components/BrainExplorer.tsx): salt okunur ve yerel olduğu kaynak düzeyinde sabitlenir; palet/App bağlantısı; 8 dil | [[actions/obsidian|obsidian]] |
 | `brain-notes.test.cjs` | src/services/brainNotes.ts: proje beyni gezgininin saf yardımcıları (vite ssr ile gerçek .ts). | [[actions/obsidian|obsidian]] |
+| `branch-restore-hint.test.cjs` | GT1: dal silinince geri getirme ipucu (son commit kısa kodu git çıktısından okunur). | [[actions/source-control|source-control]] |
 | `breadcrumb-menu.test.cjs` | Gezinti izi menüsü (src/services/breadcrumbPath.ts) ve BreadcrumbBar bağlantıları. | [[actions/editor-tools|editor-tools]] |
 | `bulk-rename.test.cjs` | Toplu yeniden adlandırma planı (src/services/bulkRename.ts) ve arayüz bağları (kaynak denetimi). | [[actions/explorer|explorer]] |
 | `canvas-budget.test.cjs` | Tuval bütçesi ve yeni üretilen tuvaller (iş akışı, bot PR, karar zaman çizelgesi, dış istek): boyut sınırı, gizli bilgi sızıntısı yok, ayrış | [[actions/obsidian|obsidian]] |
