@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 4690eeedd890
+kaynak-ozeti: 90914c72262c
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `4690eeedd890`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `90914c72262c`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-395 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+396 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -216,6 +216,7 @@ kaynak-ozeti: 4690eeedd890
 | `library.test.cjs` | Referans kitaplık (G25): electron/ai/library.cjs (gerçek geçici klasör), IPC güvenliği, @library bağlantısı, 8 dil. Çalıştırma: node scripts | [[actions/ai-assistant|ai-assistant]] |
 | `line-why.test.cjs` | Commit geçmişi soru-cevap (G56): src/services/lineWhy.ts + istem + kart/menü bağlantıları. Çalıştırma: node scripts/tests/line-why.test.cjs | [[actions/ai-assistant|ai-assistant]] |
 | `lint.test.cjs` | Biome lint kapısı (PROJE-YOL-HARITASI E2): hata düzeyi kural 0; React kural uyarıları scripts/lint-baseline.json tabanını aşmaz. | [[actions/audit|audit]] |
+| `local-data.test.cjs` | src/services/localData.ts: yerel veri listele/dışa aktar/temizle (GV2). | [[actions/security-kvkk|security-kvkk]] |
 | `local-store.test.cjs` | src/services/localStore.ts: istisnasız okuma/yazma (G4). Node'un yerel .ts desteğiyle doğrudan içe aktarılır. | [[actions/security-kvkk|security-kvkk]] |
 | `location-picker.test.cjs` | Konum sekmesi (Bu bilgisayar / klasör) sözleşme testi: 8 dil, ana süreç yetki kontrolleri, preload köprüsü, App/AgentApp bağlantısı, erişile | [[actions/ui-design|ui-design]] |
 | `lsp-rename.test.cjs` | Çalışma alanı yeniden adlandırma önizlemesi: electron/dev/lsp-edit.cjs (WorkspaceEdit süzgeci) + src/services/lspRename.ts (uygulama/önizlem | [[actions/editor-tools|editor-tools]] |

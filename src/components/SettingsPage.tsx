@@ -46,6 +46,7 @@ import { getCustomName, getCustomPaletteVersion, getPalette, isCustomSlot, subsc
 import { ThemeIo } from './ThemeIo';
 import { ThemeGallery } from './ThemeGallery';
 import { WorkspaceSettingsIo } from './WorkspaceSettingsIo';
+import { LocalDataPanel } from './LocalDataPanel';
 import { OllamaManager } from './OllamaManager';
 import { LibraryPanel } from './LibraryPanel';
 import { EvalPanel } from './EvalPanel';
@@ -648,6 +649,7 @@ const About: React.FC = () => {
       </div>
       {msg && <p className={`text-[12px] ${msg.ok ? 'text-emerald-400' : 'text-rose-400'}`}>{msg.text}</p>}
       <WorkspaceSettingsIo />
+      <LocalDataPanel />
       <CrashLog />
       {dialog}
     </div>
