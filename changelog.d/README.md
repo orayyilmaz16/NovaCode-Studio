@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20270101-154612-yardim-wiki-d612|improve · Yardım menüsü]] → [[docs/brain/actions/shortcuts|shortcuts]] · [[ui-design]] · [[wiki]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

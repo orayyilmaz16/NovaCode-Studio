@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.56 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Yardım menüsü:** Wiki ve Sık sorulan sorular kısayolları eklendi; Türkçe/Azerice arayüzde Türkçe, diğer dillerde İngilizce sayfa açılır.
+
+### English
+#### Improvements
+- **Help menu:** added Wiki and FAQ shortcuts; Turkish and Azerbaijani UI open Turkish pages, other languages open English pages.
+
 ## 1.44.55 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe
