@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.54 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Güç tasarrufu:** pildeyken (ya da elle açınca) animasyon ve geçişler kapanır; Ayarlar > Görünüm.
+
+### English
+#### New features
+- **Power saving:** animations and transitions turn off on battery (or when enabled manually); Settings > Appearance.
+
 ## 1.44.53 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe
