@@ -3,7 +3,7 @@ import { Plus, ChevronDown, Trash2, Maximize2, Minimize2, X, SquareTerminal, Fol
 import type { ConsoleLog } from '../types';
 import { t } from '../i18n/uiText';
 import { useSettingValue } from '../services/SettingsContext';
-import { cdCommand, commandToAnsi, parseAnsi, shortenPath, tokenizeCommand, TOKEN_COLOR } from '../services/terminalText';
+import { cdCommand, commandToAnsi, envCommand, parseAnsi, shortenPath, tokenizeCommand, TOKEN_COLOR } from '../services/terminalText';
 import { PopupMenu } from './Menu';
 import { announce } from '../services/announcer';
 import '../i18n/uiTextDev'; // gerçek terminal metinleri (gecikmeli yüklenen ek sözlük)
@@ -324,7 +324,7 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
   const runLineRef = useRef<(line: string) => Promise<void>>(async () => {});
   useEffect(() => {
     const onBridge = (e: Event) => {
-      const d = (e as CustomEvent<{ action: 'run' | 'cd' | 'new' | 'clear' | 'tab'; command?: string; dir?: string; tab?: PanelTab; stay?: boolean }>).detail;
+      const d = (e as CustomEvent<{ action: 'run' | 'cd' | 'env' | 'new' | 'clear' | 'tab'; command?: string; dir?: string; vars?: Record<string, string>; tab?: PanelTab; stay?: boolean }>).detail;
       if (!d) return;
       if (d.action === 'tab') { if (d.tab === 'problems' || d.tab === 'terminal' || d.tab === 'log' || d.tab === 'debug' || d.tab === 'tests' || d.tab === 'ports') setTab(d.tab); return; }
       // cd: etkin kabuğa uygun komut (CMD'de sürücü değiştirmek için /d gerekir). Özel karakterler (& $ ^ vb.) kabuğa uygun alıntılanır;
@@ -337,6 +337,16 @@ const TerminalImpl: React.FC<TerminalProps> = ({ logs, onClear, cwd, branch, vis
         else {
           pendingRun.current.push(cmd);
           if (visible && sessions.length === 0 && cwd) { autoOpened.current = true; void createSession(defaultShell); }
+        }
+        return;
+      }
+      if (d.action === 'env' && d.vars) {
+        // Görev ortam değişkenleri (TR3): yalnız doğrulanmış ad/değer, etkin kabuğa uygun komutla, yalnız bu oturuma
+        for (const [k, v] of Object.entries(d.vars).slice(0, 20)) {
+          const cmd = envCommand(active?.shell ?? 'powershell', k, v);
+          if (!cmd) continue;
+          if (active?.running && !pendingRun.current.length) void runLine(cmd);
+          else pendingRun.current.push(cmd);
         }
         return;
       }

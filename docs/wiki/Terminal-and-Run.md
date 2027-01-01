@@ -58,3 +58,5 @@ In the Test tab, "Find coverage gaps" reads `coverage/lcov.info` (or istanbul's 
 - **Run failed only:** when tests fail in the Test panel (jest, vitest, node test, pytest), one button re-runs just those.
 
 - **Conditional breakpoints and logpoints:** use the pencil button on a breakpoint row in the debug panel to enter a condition (`i > 3`) or a logpoint (`log: i={i}`); a logpoint prints without pausing.
+
+- **Task environment variables:** add `"env": {"NODE_ENV": "test"}` to a task in `.nova/tasks.json`; only safe values are accepted and key/token/password names are rejected.

@@ -1,6 +1,6 @@
 // Görev çalıştırıcı: çalışma klasöründeki `.nova/tasks.json` ve `package.json` scripts'i → entegre terminalde çalışır.
 // Yeni alt süreç yok: komut metin olarak terminal köprüsüyle (terminalBridge) gönderilir.
-// Şema: { "tasks": [{ "label": string, "command": string, "cwd"?: string, "explorer"?: "file" | "folder" | "any" }] }
+// Şema: { "tasks": [{ "label": string, "command": string, "cwd"?: string, "env"?: {AD: değer}, "explorer"?: "file" | "folder" | "any" }] }
 // `explorer` (eklenti noktası, bildirimsel): görev gezgin sağ tık menüsünde de çıkar; komutta ${file}, ${rel}, ${dir}, ${name} yer tutucuları
 // seçilen öğenin yolu olarak (tırnak içinde, güvenli karakterlerle) doldurulur. Kod çalıştıran eklenti yoktur: komut yine kullanıcının tanımıdır.
 // Komut kullanıcının kendi tanımıdır (terminale olduğu gibi gider); label ve cwd doğrulanır, cwd çalışma klasöründe kalır.
@@ -10,6 +10,7 @@ import { t } from '../i18n/uiText';
 import '../i18n/uiTextAi';
 import { askConfirm } from './confirmBridge';
 import { loadHistory, recordRun, storeHistory } from './taskHistory';
+import { isSafeEnvEntry } from './terminalText';
 
 export interface Task {
   label: string;
@@ -19,6 +20,8 @@ export interface Task {
   source: 'nova' | 'npm';
   /** Gezgin sağ tık menüsünde göster: dosya, klasör ya da her ikisi. */
   explorer?: 'file' | 'folder' | 'any';
+  /** Ortam değişkenleri (yalnız güvenli ad/değer; gizli görünen adlar görev dosyasında kabul edilmez). */
+  env?: Record<string, string>;
 }
 
 export const TASKS_FILE = '.nova/tasks.json';
@@ -38,6 +41,17 @@ export function isSafeCwd(v: unknown): v is string {
   return !v.split(/[\\/]+/).some((seg) => seg === '..');
 }
 
+/** env alanı: yok → undefined; geçerli → kopya; herhangi bir girdi güvensizse null (görev reddedilir). En çok 20 değişken. */
+function parseEnv(raw: unknown): Record<string, string> | undefined | null {
+  if (raw === undefined) return undefined;
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const ent = Object.entries(raw as Record<string, unknown>);
+  if (ent.length > 20) return null;
+  const out: Record<string, string> = {};
+  for (const [k, v] of ent) { if (!isSafeEnvEntry(k, v)) return null; out[k] = v as string; }
+  return out;
+}
+
 /** Ham JSON'dan geçerli görevleri süzer; geçersiz madde sayısı da döner. */
 export function validateTasks(raw: unknown): { tasks: Task[]; invalid: number } {
   const list = raw && typeof raw === 'object' && Array.isArray((raw as { tasks?: unknown }).tasks) ? (raw as { tasks: unknown[] }).tasks : null;
@@ -48,7 +62,9 @@ export function validateTasks(raw: unknown): { tasks: Task[]; invalid: number } 
     const o = it as { label?: unknown; command?: unknown; cwd?: unknown; explorer?: unknown } | null;
     if (!o || typeof o !== 'object' || !isValidLabel(o.label) || !isValidCommand(o.command) || (o.cwd !== undefined && !isSafeCwd(o.cwd))) { invalid++; continue; }
     if (o.explorer !== undefined && o.explorer !== 'file' && o.explorer !== 'folder' && o.explorer !== 'any') { invalid++; continue; }
-    tasks.push({ label: o.label.trim(), command: o.command.trim(), cwd: o.cwd as string | undefined, source: 'nova', explorer: o.explorer as Task['explorer'] });
+    const env = parseEnv((o as { env?: unknown }).env);
+    if (env === null) { invalid++; continue; }
+    tasks.push({ label: o.label.trim(), command: o.command.trim(), cwd: o.cwd as string | undefined, source: 'nova', explorer: o.explorer as Task['explorer'], ...(env ? { env } : {}) });
   }
   invalid += Math.max(0, list.length - MAX_TASKS);
   return { tasks, invalid };
@@ -128,11 +144,12 @@ export async function runTask(task: Task, root: string, opts: { stay?: boolean }
   const tr = getTrust();
   const trustedHere = tr.trusted && (tr.root === root || tr.root === ''); // web: güven kavramı yok, her zaman güvenilir
   if (!trustedHere) {
-    if (!(await askConfirm(t('taskTrust').replace('{cmd}', task.command), { danger: true }))) return false;
+    if (!(await askConfirm(t('taskTrust').replace('{cmd}', task.env ? `${task.command}  [env: ${Object.keys(task.env).join(', ')}]` : task.command), { danger: true }))) return false;
     await grantTrust(); // onay klasör güveni olarak da kaydedilir (ana süreç kararı saklar)
   }
   storeHistory(recordRun(loadHistory(), root, task, Date.now())); // son çalıştırılanlar (G74)
   await sendTerminalWhenReady({ action: 'cd', dir: task.cwd ? join(root, task.cwd) : root, stay: opts.stay });
+  if (task.env && Object.keys(task.env).length) await sendTerminalWhenReady({ action: 'env', vars: task.env, stay: opts.stay });
   await sendTerminalWhenReady({ action: 'run', command: task.command, stay: opts.stay });
   return true;
 }

@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20270101-103909-tr3-gorev-env-3104|01.01.2027 · tr3-gorev-env]] → [[terminal]]
 - [[20270101-102157-gt1-dal-ipucu-1b5b|01.01.2027 · gt1-dal-ipucu]] → [[source-control]]
 - [[20270101-101027-ek1-guven-ozeti-5fff|01.01.2027 · ek1-guven-ozeti]] → [[extensions]]
 - [[20270101-100014-pf2-bellek-5eb2|01.01.2027 · pf2-bellek]] → [[monitoring]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261231-162015-proje-dalga-6c-055f|31.12.2026 · proje-dalga-6c]] → [[ui-design]]
 - [[20261231-160836-proje-dalga-6b-f390|31.12.2026 · proje-dalga-6b]] → [[ui-design]]
 - [[20261231-153152-proje-dalga-6-hazirlik-3508|31.12.2026 · proje-dalga-6-hazirlik]] → [[security-kvkk]]
-- [[20261231-151225-proje-dalga-6a-f437|31.12.2026 · proje-dalga-6a]] → [[ui-design]]
 - [[20261231-145525-proje-e2-e4-80df|31.12.2026 · proje-e2-e4]] → [[docs/brain/actions/audit|audit]]
 - [[20261231-143715-proje-dalga-5-40f3|31.12.2026 · proje-dalga-5]] → [[docs/brain/actions/audit|audit]]
 - [[20261231-135828-proje-dalga-4-10ca|31.12.2026 · proje-dalga-4]] → [[updates]]

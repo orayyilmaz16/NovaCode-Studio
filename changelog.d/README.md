@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20270101-103909-gorev-env-c577|feat · Görev ortam değişkenleri]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
