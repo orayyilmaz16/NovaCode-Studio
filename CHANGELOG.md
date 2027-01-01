@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.49 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Ağ etkinliği:** Ayarlar > Hakkında, pencerenin bu oturumda hangi ana bilgisayarlara kaç istek gönderdiğini gösterir; yol/içerik yok, arka plan istekleri kapsam dışıdır.
+
+### English
+#### New features
+- **Network activity:** Settings > About lists which hosts the app window contacted this session and how often; no paths or content, background requests are out of scope.
+
 ## 1.44.48 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe
