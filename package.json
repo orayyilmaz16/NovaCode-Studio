@@ -44,6 +44,7 @@
     "bugun": "node scripts/bugun.mjs",
     "lint": "biome lint",
     "coverage": "node scripts/coverage-report.mjs",
+    "doctor": "node scripts/doctor.mjs",
     "durum:add": "node scripts/durum-add.mjs",
     "durum:dogrula": "node scripts/open-items.mjs",
     "changelog:add": "node scripts/changelog-add.mjs",
