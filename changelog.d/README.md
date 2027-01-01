@@ -24,7 +24,6 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 ## Parçalar (otomatik)
 
 - [[20270101-114812-metin-araclari-9336|feat · Metin araçları]]
-- [[20270101-113330-bicimlendirici-secimi-1433|feat · Biçimlendirici seçimi]] → [[settings]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

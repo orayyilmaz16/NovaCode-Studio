@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.50 | 01.01.2027 | patch | 1 new: Formatter choice | [v1.44.50](../../release-notes/v1.44.50.md) |
 | v1.44.49 | 01.01.2027 | patch | 1 new: Network activity | [v1.44.49](../../release-notes/v1.44.49.md) |
 | v1.44.48 | 01.01.2027 | patch | 1 new: Task environment variables | [v1.44.48](../../release-notes/v1.44.48.md) |
 | v1.44.47 | 01.01.2027 | patch | 2 improved: Extension trust summary | [v1.44.47](../../release-notes/v1.44.47.md) |
