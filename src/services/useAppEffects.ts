@@ -34,7 +34,8 @@ useEffect(() => {
       semi: v.formatSemi !== false,
       singleQuote: v.formatSingleQuote === true,
       trailingComma: tc === 'es5' || tc === 'none' ? tc : 'all',
-      useProjectConfig: v.formatProjectConfig !== false
+      useProjectConfig: v.formatProjectConfig !== false,
+      formatter: v.formatter === 'biome' || v.formatter === 'black' ? v.formatter : 'prettier'
     };
   });
 }, [getSettings]);

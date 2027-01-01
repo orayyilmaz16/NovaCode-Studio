@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20270101-113330-bicimlendirici-secimi-1433|feat · Biçimlendirici seçimi]] → [[settings]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

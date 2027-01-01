@@ -179,3 +179,5 @@ If the project folder has `docs/brain`, type "Project brain" in the command pale
 - **Settings search synonyms:** English/Turkish synonyms such as "font", "autosave", "prettier" and "wrap" find the right setting.
 
 - **Extension trust summary:** each installed extension card shows its source, publisher, install date and whether it runs code.
+
+- **Formatter choice:** Settings > Files > Formatter picks Prettier, Biome (JS/TS/JSON/CSS) or Black (Python). External tools must be on your PATH and the folder trusted; binaries inside the project are never run.

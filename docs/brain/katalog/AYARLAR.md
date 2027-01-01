@@ -6,7 +6,7 @@ purpose: Ayar anahtarı, tür, varsayılan, aralık ve kategori; settingsSchema.
 
 > Üretilir (`npm run brain`), **elle düzenleme**. Özet: [[STATE]]. Giriş: [[MAP]].
 
-158 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
+159 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
 
 | Kategori | Kimlik | Ad (tr) | Tür | Varsayılan | Aralık / seçenekler |
 |---|---|---|---|---|---|
@@ -67,6 +67,7 @@ purpose: Ayar anahtarı, tür, varsayılan, aralık ve kategori; settingsSchema.
 | Dosyalar ve kayıt | `trimTrailingWhitespace` | Kayıtta satır sonu boşluklarını sil | toggle | `false` |  |
 | Dosyalar ve kayıt | `insertFinalNewline` | Kayıtta sona boş satır ekle | toggle | `false` |  |
 | Dosyalar ve kayıt | `formatOnSave` | Kayıtta kodu biçimlendir | toggle | `true` |  |
+| Dosyalar ve kayıt | `formatter` | Biçimlendirici | select | `"prettier"` | prettier, biome, black |
 | Dosyalar ve kayıt | `formatProjectConfig` | Proje Prettier ayarını kullan | toggle | `true` |  |
 | Dosyalar ve kayıt | `formatPrintWidth` | Biçimlendirme satır genişliği | slider | `100` | 60–140 |
 | Dosyalar ve kayıt | `formatSemi` | Biçimlendirmede noktalı virgül | toggle | `true` |  |

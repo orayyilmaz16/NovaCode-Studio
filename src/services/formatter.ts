@@ -37,6 +37,24 @@ export async function formatWithPrettier(text: string, fileName: string, o: Form
 }
 
 /** `formatWithPrettier` ile aynı işi yapar ama başarısızlık nedenini döndürür (durum çubuğu "satır N'de sözdizimi hatası" diyebilsin). */
+/** Harici biçimlendirici (Biome/Black) bu dosya türünü yapabilir mi? Uzantı izin listesi ana süreçtekiyle aynıdır (orada yeniden doğrulanır). */
+const EXTERNAL: Record<string, string[]> = { biome: ['js', 'jsx', 'mjs', 'cjs', 'ts', 'tsx', 'json', 'jsonc', 'css'], black: ['py'] };
+export const externalExt = (tool: string | undefined, fileName: string): string | null => {
+  const ext = /\.([A-Za-z0-9]+)$/.exec(fileName)?.[1]?.toLowerCase() ?? '';
+  return tool && EXTERNAL[tool]?.includes(ext) ? ext : null;
+};
+
+/** Seçilen harici biçimlendiriciyle biçimlendirir; araç yok/güvensiz klasör/hata → { ok:false } (Prettier'a sessizce dönülmez). */
+export async function formatExternal(text: string, fileName: string, tool: string, cursor = 0): Promise<FormatOutcome> {
+  const ext = externalExt(tool, fileName);
+  const api = window.electronAPI?.formatExternal;
+  if (!ext || !api) return { ok: false, reason: 'unsupported' };
+  try {
+    const r = await api(tool, ext, text);
+    return r.ok ? { ok: true, text: r.text, cursorOffset: Math.max(0, Math.min(cursor, r.text.length)) } : { ok: false, reason: 'other' };
+  } catch { return { ok: false, reason: 'other' }; }
+}
+
 export function formatDetailed(text: string, fileName: string, o: FormatOptions = {}): Promise<FormatOutcome> {
   if (!prettierParserFor(fileName)) return Promise.resolve({ ok: false, reason: 'unsupported' });
   const w = getWorker();

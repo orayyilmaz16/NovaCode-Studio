@@ -13,7 +13,7 @@
 		{
 			"id": "preload",
 			"type": "text",
-			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **361** kanal kaydı, 10 kod alanında.",
+			"text": "## electron-preload.cjs\n\nRenderer'a yalnız adlandırılmış işlevler verir (`window.electronAPI`); her biri bir kanala gider. Toplam **362** kanal kaydı, 10 kod alanında.",
 			"x": 0,
 			"y": 0,
 			"width": 420,
@@ -83,7 +83,7 @@
 		{
 			"id": "ipc-5",
 			"type": "text",
-			"text": "## electron/dev (24 kanal)\n\nÖnekler: `dbg` 11 · `nb` 6 · `lsp` 4 · `testrun` 2\n\nİzleyen aksiyonlar: [[debugging]] · [[editor-tools]] · [[http-client]] · [[notebook]]",
+			"text": "## electron/dev (25 kanal)\n\nÖnekler: `dbg` 11 · `nb` 6 · `lsp` 4 · `testrun` 2\n\nİzleyen aksiyonlar: [[debugging]] · [[editor-tools]] · [[http-client]] · [[notebook]]",
 			"x": 660,
 			"y": 1036,
 			"width": 420,

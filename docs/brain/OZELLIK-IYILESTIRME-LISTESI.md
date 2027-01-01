@@ -107,7 +107,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 
 ## DL. Dil desteği, LSP ve biçimlendirme
 - [ ] **DL1** (P2) **Dil sunucusu yönetimi:** kurulu/önerilen dil sunucuları, açma/kapama, durum rozeti. *M · o* · KVKK: yok (indirme varsa dış ağ: açık onay)
-- [x] **DL2** (P1) **Biçimlendirici seçimi ve "kaydederken biçimlendir":** dil bazlı seçim, proje yapılandırmasını (Prettier/Biome/Black) algılama. *M · d* — **Bitti 01.01.2027:** denetimde zaten vardı: kaydederken biçimlendir, Prettier + proje yapılandırması (editorBridge); yalnız biçimlendirici SEÇİMİ yok (Biome/Black), ayrı madde olarak DL2b · KVKK: yok
+- [x] **DL2** (P1) **Biçimlendirici seçimi ve "kaydederken biçimlendir":** dil bazlı seçim, proje yapılandırmasını (Prettier/Biome/Black) algılama. *M · d* — **Bitti 01.01.2027:** denetimde zaten vardı: kaydederken biçimlendir, Prettier + proje yapılandırması (editorBridge); yalnız biçimlendirici SEÇİMİ yok (Biome/Black), ayrı madde olarak DL2b (01.01.2027 yapıldı: Biome/Black seçimi, PATH + güvenilen klasör) · KVKK: yok
 - [ ] **DL3** (P2) **Hızlı düzeltmeler ve yeniden düzenleme:** yeniden adlandır, işlev çıkar, import düzenle (LSP'ye bağlı). *M · o* · KVKK: yok
 - [ ] **DL4** (P3) **Kod parçacığı (snippet) mağazası:** yerel kitaplık + dışa/içe aktarma + değişken önizleme. *M · d* · KVKK: yok
 - [ ] **DL5** (P3) **Emmet ve JSX/Vue/Svelte ipuçları** için dil yapılandırması ve test seti. *M · d* · KVKK: yok
