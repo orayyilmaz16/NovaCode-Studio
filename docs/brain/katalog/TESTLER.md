@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: d2b21385b17b
+kaynak-ozeti: 529f5017492d
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `d2b21385b17b`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `529f5017492d`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-404 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+405 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -349,6 +349,7 @@ kaynak-ozeti: d2b21385b17b
 | `ssh-tunnel.test.cjs` | SSH port tüneli (electron/remote/ssh-tunnel.cjs): sahte ssh2 istemcisiyle uçtan uca (yerel echo sunucusu + gerçek TCP). | [[actions/remote-ssh|remote-ssh]] |
 | `ssh-xfer-ui.test.cjs` | SFTP klasör aktarımı / sürdürme / ağ dönüşü / uzak görsel arayüz testleri (src/services/sftpTransfer.ts yardımcıları + bileşen kaynak deneti | [[actions/remote-ssh|remote-ssh]] |
 | `ssh.test.cjs` | Uzak çalışma alanı (SSH) çekirdeği testleri (electron/remote/ssh-core.cjs): sanal yol, kapsama, profil doğrulama, parmak izi, depolar. | [[actions/remote-ssh|remote-ssh]] |
+| `statusbar-items.test.cjs` | Durum çubuğu öğeleri seçimi (KS7): beş öğe ayardan kapatılabilir, varsayılan hepsi açık. | [[actions/settings|settings]] |
 | `storage-keys.test.cjs` | Yerel depo anahtar kaydı (PROJE-YOL-HARITASI G4): src/ içindeki her `nova.*` depolama anahtarı scripts/storage-keys.json'da sınıflı olmalı. | [[actions/security-kvkk|security-kvkk]] |
 | `stored-number.test.cjs` | src/components/ResizeHandle.tsx saveStoredNumber/loadStoredNumber: sürüklerken yazım geciktirilir (son değer kazanır), | [[actions/ui-design|ui-design]] |
 | `struct-search.test.cjs` | Yapısal arama/değiştirme (G64): AST eşleme, üst-değişkenler, değiştirme, sözdizimi güvenliği, TS, gizli/yoksayılan dosyalar, IPC kapıları, 8 | [[actions/search-palette|search-palette]] |

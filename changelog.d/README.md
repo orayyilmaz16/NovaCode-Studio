@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20270101-122008-durum-cubugu-ogeleri-cdba|improve · Durum çubuğu]] → [[settings]] · [[editor-tools]] · [[git-github]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

@@ -167,7 +167,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **KS4** (P3) **Yüksek karşıtlık ve renk körlüğü temaları** (H8 ile). *M · d* · KVKK: yok
 - [ ] **KS5** (P3) **Sunum modu:** büyük yazı, dikkat dağıtıcıları gizleme, kısayol göstergesi. *S · d* · KVKK: yok
 - [ ] **KS6** (P3) **Kenar çubuğu ve etkinlik çubuğu düzenleme:** öğeleri sürükleyip sıralama/gizleme. *M · o* · KVKK: yok
-- [ ] **KS7** (P3) **Durum çubuğu öğeleri seçimi:** hangi bilgilerin görüneceği (imleç, dil, satır sonu, dal, bellek). *S · d* · KVKK: yok
+- [x] **KS7** (P3) **Durum çubuğu öğeleri seçimi:** hangi bilgilerin görüneceği (imleç, dil, satır sonu, dal, bellek). *S · d* — **Bitti 01.01.2027:** son commit, girinti, kodlama, satır yazarı, satır sonu ayrı ayrı kapatılır; durum bildiren öğeler hep görünür · KVKK: yok
 - [ ] **KS8** (P3) **Kısayol çakışma uyarısı ve harita içe aktarma** (H9 ile). *M · d* · KVKK: yok
 
 ## ER. Erişilebilirlik ve çoklu dil

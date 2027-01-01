@@ -183,3 +183,5 @@ If the project folder has `docs/brain`, type "Project brain" in the command pale
 - **Formatter choice:** Settings > Files > Formatter picks Prettier, Biome (JS/TS/JSON/CSS) or Black (Python). External tools must be on your PATH and the folder trusted; binaries inside the project are never run.
 
 - **Text tools:** select text and use right-click or F1 to encode/decode URL, JSON escapes and Base64; invalid input leaves the text untouched.
+
+- **Status bar items:** hide the last commit, indentation, encoding, line author and line ending items individually in Settings > Appearance.
