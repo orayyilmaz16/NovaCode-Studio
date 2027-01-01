@@ -177,7 +177,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **ER4** (P3) **Sağdan sola (Arapça) düzen denetimi:** panel yerleşimi, imleç, terminal; ekran görüntüsü testleri. *M · o* · KVKK: yok
 - [ ] **ER5** (P3) **Çeviri kalitesi:** 8 dilde ana akış metinlerini anadili konuşanlarla gözden geçirme, sözlük terimi tutarlılığı. *M · d* · KVKK: yok
 - [ ] **ER6** (P3) **Tarih/sayı biçimleri:** dile göre yerel biçim ("1.250 ₺", GG.AA.YYYY) tutarlılığı. *S · d* · KVKK: yok
-- [ ] **ER7** (P3) **Yeni dil ekleme rehberi ve şablonu** (topluluk çevirisi için). *S · d* · KVKK: yok
+- [x] **ER7** (P3) **Yeni dil ekleme rehberi ve şablonu** (topluluk çevirisi için). *S · d* — **Bitti 01.01.2027:** `details/yeni-dil-ekleme-rehberi` (dokunulacak yerler, kurucu kararı notu) · KVKK: yok
 
 ## PF. Performans ve dayanıklılık
 - [ ] **PF1** (P2) **Açılış süresi bütçesi (F2 ile):** soğuk/sıcak açılış ölçümü, geriye gidiş uyarısı. *M · d* · KVKK: yok (yerel ölçüm)
@@ -230,7 +230,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [x] **GD2** (P2) **`npm run doctor`:** Node sürümü, bağımlılık, ikili dosya, port ve `.env` yokluğu kontrolü (gizli değer yazmaz). *S · d* — **Bitti 01.01.2027:** `npm run doctor` (scripts/doctor.mjs, 5 denetim) · KVKK: yok
 - [ ] **GD3** (P3) **Storybook benzeri bileşen galerisi (dev):** panel durumları için izole sayfa, görsel regresyon taban görüntüleri. *L · o* · KVKK: yok
 - [ ] **GD4** (P3) **Tip kaçışı ve lint tabanlarını azaltma kampanyası:** dosya dokunuldukça (E1, E2 tabanları). *M · d* · KVKK: yok
-- [ ] **GD5** (P3) **Mimari karar kayıtları (ADR) şablonu ve dizin sayfası** (DECISIONS arşivi var; şablon yok). *S · d* · KVKK: yok
+- [x] **GD5** (P3) **Mimari karar kayıtları (ADR) şablonu ve dizin sayfası** (DECISIONS arşivi var; şablon yok). *S · d* — **Bitti 01.01.2027:** `details/karar-kaydi-sablonu` (biçim, ne zaman yazılır); dizin ve arşiv zaten otomatik · KVKK: yok
 - [ ] **GD6** (P3) **Modül bağımlılık grafiği denetimi:** `electron/` konu klasörleri arası yasak bağımlılık kuralları (test). *M · d* · KVKK: yok
 - [ ] **GD7** (P3) **Hata ayıklama kolaylığı:** ana süreç günlük düzeyi (`NOVA_LOG`), yerel günlük dışa aktarma (maskeli). *S · d* · KVKK: günlük yerelde, kişisel yol maskeli
 

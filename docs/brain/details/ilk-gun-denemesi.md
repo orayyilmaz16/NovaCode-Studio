@@ -34,6 +34,6 @@ Bulgular `ONBOARDING.md` ya da ilgili aksiyon notuna işlenir; tabloyu doldurduk
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[brain-maintenance]]
-- **Kardeş notlar:** [[is-yuku-6-tur]] · [[is-yuku-7-tur-devam]] · [[is-yuku-7-tur]]
+- **Kardeş notlar:** [[is-yuku-6-tur]] · [[is-yuku-7-tur-devam]] · [[is-yuku-7-tur]] · [[karar-kaydi-sablonu]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

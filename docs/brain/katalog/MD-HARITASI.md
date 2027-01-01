@@ -139,6 +139,7 @@ purpose: Her md dosyası için ad, yol ve amaç
 | `is-yuku-7-tur-devam` | `docs/brain/details/is-yuku-7-tur-devam.md` | 7. toplu iş yükünün ikinci yarısı: editörde yapay zekâ ve tüm IDE için ek özellik adayları |
 | `is-yuku-7-tur-sohbet-git-olcum` | `docs/brain/details/is-yuku-7-tur-sohbet-git-olcum.md` | 7. iş yükü listesi: 6. (sohbet), 8. (Git/işbirliği) ve 12. (ölçüm/kalite) bölümler (is-yuku-7-tur notundan taşındı) |
 | `is-yuku-7-tur` | `docs/brain/details/is-yuku-7-tur.md` | 7. toplu iş yükü (25.12.2026): yapay zekâ ve ajan odaklı kapsamlı özellik adayları + tüm IDE için ek özellikler; öncelik, efor, risk ve KVKK etkisiyle |
+| `karar-kaydi-sablonu` | `docs/brain/details/karar-kaydi-sablonu.md` | Karar kaydı (ADR) şablonu: DECISIONS.md'ye yeni karar yazarken kullanılacak biçim ve ne zaman yazılacağı (GD5, 01.01.2027) |
 | `kasa-skor-serisi` | `docs/brain/details/kasa-skor-serisi.md` | Kasa sağlık skorunun haftalık zaman serisi (hedef ≥ 95); npm run kasa:skor -- --kaydet ekler |
 | `kod-imzalama-arastirma` | `docs/brain/details/kod-imzalama-arastirma.md` | Windows kod imzalama: bugünkü durum, ücretsiz açık kaynak imza programı (SignPath Foundation) uygunluğu, kurucunun yapacakları, riskler (29.12.2026 araştırma) |
 | `kod-inceleme` | `docs/brain/details/kod-inceleme.md` | Yapay zekâ kod inceleme modu (Git paneli, 7. iş yükü G37): veri akışı, uydurma yorum süzgeci, sınırlar |
@@ -210,6 +211,7 @@ purpose: Her md dosyası için ad, yol ve amaç
 | `versioning-bulut-etiket` | `docs/brain/details/versioning-bulut-etiket.md` | Bulutta sürüm hazırlığı, etiket tamamlama, token ve PR şablonu ayrıntıları |
 | `versioning-otomatik-yayin-onay-sorulmaz-28-12-2026` | `docs/brain/details/versioning-otomatik-yayin-onay-sorulmaz-28-12-2026.md` | Otomatik yayın: onay sorulmaz (28.12.2026) (ana nottan taşındı, 30.12.2026) |
 | `yapisal-arama` | `docs/brain/details/yapisal-arama.md` | Yapısal arama/değiştirme (G64): örnekle desen (AST), üst-değişkenler, prettier ayrıştırıcıları, önizleme/uygulama güvenliği, sınırlar |
+| `yeni-dil-ekleme-rehberi` | `docs/brain/details/yeni-dil-ekleme-rehberi.md` | Arayüze yeni dil ekleme rehberi (ER7, 01.01.2027): dokunulacak yerler, testler, kurucu kararı gerektiren noktalar |
 | `DOCKER` | `docs/brain/DOCKER.md` | Docker (otomatik üretilir) |
 | `KASA-YOL-HARITASI` | `docs/brain/KASA-YOL-HARITASI.md` | Kasa, grafik ve proje beyni yol haritası |
 | `ACIK-ISLER` | `docs/brain/katalog/ACIK-ISLER.md` | Devir notlarındaki açık işler: tarih, alan, metin, otomatik doğrulama var mı |
