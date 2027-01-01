@@ -182,3 +182,5 @@ Proje klasöründe `docs/brain` varsa komut paletinde "Proje beyni" yaz: notlar�
 - **Eklenti güven özeti:** yüklü eklenti kartı kaynağı, yayıncıyı, yükleme tarihini ve kod çalıştırıp çalıştırmadığını gösterir.
 
 - **Biçimlendirici seçimi:** Ayarlar > Dosyalar > Biçimlendirici ile Prettier, Biome (JS/TS/JSON/CSS) ya da Black (Python) seçilir. Harici araçlar PATH'te kurulu olmalı ve klasör güvenilen olmalı; proje içindeki ikili dosyalar çalıştırılmaz.
+
+- **Metin araçları:** metni seçip sağ tık ya da F1 ile URL, JSON kaçışı ve Base64 kodla/çöz; hatalıysa metne dokunulmaz.

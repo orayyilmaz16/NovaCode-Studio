@@ -181,3 +181,5 @@ If the project folder has `docs/brain`, type "Project brain" in the command pale
 - **Extension trust summary:** each installed extension card shows its source, publisher, install date and whether it runs code.
 
 - **Formatter choice:** Settings > Files > Formatter picks Prettier, Biome (JS/TS/JSON/CSS) or Black (Python). External tools must be on your PATH and the folder trusted; binaries inside the project are never run.
+
+- **Text tools:** select text and use right-click or F1 to encode/decode URL, JSON escapes and Base64; invalid input leaves the text untouched.
