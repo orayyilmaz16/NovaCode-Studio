@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Her aksiyon için amaç ve izlenen kod, test, ayrıntı sayıları
-kaynak-ozeti: 28255eb95134
+kaynak-ozeti: 6c38451d746a
 ---
 # Aksiyon kimlik kartları
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `28255eb95134`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `6c38451d746a`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 47 aksiyon. İzlenen kod yolu (`watches`) ve koruyan test (`enforcedBy`) sayıları; ayrıntı sayısı `parent` ile. Ajan önce bu tabloya bakıp tek notu açar.
 
@@ -16,7 +16,7 @@ kaynak-ozeti: 28255eb95134
 | [[actions/analytics|analytics]] | Anonim, rızaya bağlı kullanım sayacı: ne sayılır, ne gönderilir, nerede toplanır, KVKK ve geri alma | 3 | 1 | 0 |
 | [[actions/audit|audit]] | Sürekli denetim: güvenlik açıkları, performans kayıpları, hatalar, arayüz ve özellik eksikleri | 3 | 12 | 0 |
 | [[actions/autopilot|autopilot]] | Sprint, proje ve kalite otomasyonu: zamanlanmış tarama, issue açma ve kapatma, proje durumu, sprint devri, mekanik düzel | 2 | 6 | 0 |
-| [[actions/brain-maintenance|brain-maintenance]] | Proje beynini (docs/brain) güncel ve tutarlı tutmak | 3 | 2 | 4 |
+| [[actions/brain-maintenance|brain-maintenance]] | Proje beynini (docs/brain) güncel ve tutarlı tutmak | 3 | 2 | 5 |
 | [[actions/ci-cd|ci-cd]] | GitHub Actions, audit, bundle bütçesi ve yayın hattı (sıradaki işler: details/ci-cd-yol-haritasi) | 16 | 15 | 13 |
 | [[actions/collab-invite|collab-invite]] | Ortak çalışma daveti: oda kimliği + sunucu adresi tek satırda paylaşılır, belirteç davete girmez | 11 | 4 | 1 |
 | [[actions/data-viewers|data-viewers]] | CSV/TSV ızgara, JSON ağaç ve görsel görüntüleyici (salt okunur); metin dosyasında araç çubuğundan geçiş, ikili görselde  | 26 | 10 | 2 |
@@ -28,7 +28,7 @@ kaynak-ozeti: 28255eb95134
 | [[actions/extensions|extensions]] | Eklenti mağazası (Open VSX): arama, yükleme, güncelleme, kaldırma; tema katkısı | 17 | 8 | 9 |
 | [[actions/git-github|git-github]] | Git paneli, GitHub hesabı bağlama, PR, eşzamanlama ve canlı takip | 57 | 29 | 8 |
 | [[actions/http-client|http-client]] | .http / .rest istemcisi (editörde "İsteği gönder"), Markdown içinde Mermaid diyagramı | 4 | 1 | 0 |
-| [[actions/i18n|i18n]] | Arayüze metin eklemek (8 dil zorunlu) | 6 | 3 | 0 |
+| [[actions/i18n|i18n]] | Arayüze metin eklemek (8 dil zorunlu) | 6 | 3 | 1 |
 | [[actions/lsp|lsp]] | Dil sunucuları (LSP): Monaco'nun yerleşik desteği olmayan diller için tamamlama, üzerine gelme, tanıma git, tanılama | 3 | 1 | 0 |
 | [[actions/mcp|mcp]] | MCP (Model Context Protocol) istemcisi: yerel/uzak sunuculara bağlanır, araçları AI ajanına verir | 24 | 15 | 3 |
 | [[actions/merge-conflicts|merge-conflicts]] | Dal ile main birleşirken sık çıkan çakışmaları dosya başına bilinen kurala göre otomatik çözmek (npm run sync:main) | 1 | 1 | 0 |

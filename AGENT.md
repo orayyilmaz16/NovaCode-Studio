@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 01.01.2027: GD5 (karar kaydı şablonu) ve ER7 (yeni dil ekleme rehberi) yazıldı; yalnız belge. Sıradaki A grubu: BS5, GD7. <!-- alan: i18n -->
 - 01.01.2027: P3 için sıra önerisi listeye yazıldı: önce A (GD5, ER7, BS5, GD7), sonra B (PR9, GT8, GR9, OR8), gerisi talep gelince. Açık: kurucu kararları OR1 (4 karar), B2, B5, B6, B9, C10. <!-- alan: audit -->
 - 01.01.2027: GZ6 bitti (saved-searches.test 10 denetim; arayüzde elle denenmedi). P3'te kalan: GR10 regex/renk aracı ve uzun kuyruk. <!-- alan: search-palette -->
 - 01.01.2027: ED5 denetlendi: satır kısayolları zaten kısayol sayfasında; ipucu kartı yapılmadı. P3'te kalan büyük adaylar GZ6 (kayıtlı aramalar) ve GR10 (regex/renk aracı); kurucu yönü bekleniyor. <!-- alan: editor-tools -->
@@ -164,5 +165,4 @@ Kurallar:
 - 01.01.2027: ED9 bitti: URL/JSON/Base64 seçim araçları (text-tools.test 8 denetim). P3 denetimi sürüyor: zaten olanlar dışında GZ6, KS7, PF6, GV6, GV9, GR10, ED5 eksik görünüyor. <!-- alan: editor-tools -->
 - 01.01.2027: DL2b bitti: Biome/Black seçimi (format-ext.cjs, 10 denetim); gerçek biome/black kurulu makinede elle denenmedi. Sıradaki: P3 maddeleri. <!-- alan: editor-tools -->
 - 01.01.2027: GV1 bitti: ağ etkinliği kartı (net-log.cjs, 11 denetim); gerçek Electron'da elle denenmedi (webRequest gözlemcisi). Sıradaki: DL2b biçimlendirici seçimi, sonra P3. <!-- alan: security-kvkk -->
-- 01.01.2027: OR1 tasarım notu yazıldı (details/ortak-oturum-guvenlik-tasarimi); Açık: OR1 için kurucu kararları (davet üretimi, varsayılan rol/süre, belirteç geçişi) bekleniyor, kod yazılmadı. <!-- alan: collab-invite -->
 <!-- durum:end -->
