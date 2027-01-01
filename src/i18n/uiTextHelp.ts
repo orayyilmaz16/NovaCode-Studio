@@ -62,6 +62,12 @@ export const HELP_TEXT = {
   shGroupHelp: {
     tr: "Yardım", en: "Help", de: "Hilfe", ru: "Справка", ar: "المساعدة", es: "Ayuda", fr: "Aide", az: "Kömək",
   },
+  mnWiki: {
+    tr: "Wiki (kullanım kılavuzu)", en: "Wiki (user guide)", de: "Wiki (Benutzerhandbuch)", ru: "Вики (руководство)", ar: "الويكي (دليل الاستخدام)", es: "Wiki (guía de uso)", fr: "Wiki (guide d'utilisation)", az: "Wiki (istifadə bələdçisi)",
+  },
+  mnFaq: {
+    tr: "Sık sorulan sorular", en: "Frequently asked questions", de: "Häufige Fragen", ru: "Частые вопросы", ar: "الأسئلة الشائعة", es: "Preguntas frecuentes", fr: "Questions fréquentes", az: "Tez-tez verilən suallar",
+  },
   shFixEsc: {
     tr: "Pencereyi, menüyü ya da paleti kapat", en: "Close the dialog, menu or palette", de: "Dialog, Menü oder Palette schließen", ru: "Закрыть окно, меню или палитру",
     ar: "إغلاق النافذة أو القائمة أو اللوحة", es: "Cerrar el cuadro, menú o paleta", fr: "Fermer la fenêtre, le menu ou la palette", az: "Pəncərəni, menyunu və ya paleti bağla",

@@ -213,7 +213,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **BS2** (P2) **Örnek proje ve görev:** "bir hata bul ve düzelt" etkileşimli örnek (yerel şablon). *M · d* · KVKK: yok
 - [x] **BS3** (P1) **Kısayol kartı (cheat sheet):** arama destekli, kişiselleştirilmiş kısayollarla. *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: kısayol kartı (ShortcutSheet) · KVKK: yok
 - [ ] **BS4** (P3) **Bağlamsal ipuçları:** kullanılmayan özellik için nazik, kapatılabilir ipucu (yerel sayaç, ağ yok). *M · d* · KVKK: yerel sayaç
-- [ ] **BS5** (P3) **Yardım menüsünden belgelere kısa yol** (wiki bağlantıları 8 dilde değil, TR+EN; dil eşlemesi). *S · d* · KVKK: yok
+- [x] **BS5** (P3) **Yardım menüsünden belgelere kısa yol** (wiki bağlantıları 8 dilde değil, TR+EN; dil eşlemesi). *S · d* — **Bitti 01.01.2027:** Yardım menüsünde Wiki ve SSS (tr/az → Türkçe, diğerleri İngilizce sayfa) · KVKK: yok
 - [ ] **BS6** (P3) **"Ne yeni" sayfası iyileştirmesi:** sürüm notlarını kullanıcı diliyle özetleme, görsel örnekler. *S · d* · KVKK: yok
 
 ## TP. Topluluk, büyüme ve geri bildirim (rakam uydurulmaz)

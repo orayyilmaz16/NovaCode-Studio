@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20270101-154612-bs5-yardim-wiki-fe2d|01.01.2027 · bs5-yardim-wiki]] → [[wiki]]
 - [[20270101-152229-gd5-er7-rehberler-c807|01.01.2027 · gd5-er7-rehberler]] → [[i18n]]
 - [[20270101-143307-p3-siralama-onerisi-6fe0|01.01.2027 · p3-siralama-onerisi]] → [[docs/brain/actions/audit|audit]]
 - [[20270101-141317-gz6-kayitli-arama-1ab5|01.01.2027 · gz6-kayitli-arama]] → [[search-palette]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261228-152128-beta-yalniz-beta-c15f|28.12.2026 · beta-yalniz-beta]] → [[updates]]
 - [[20261228-141530-yenilikler-otomatik-0d3a|28.12.2026 · yenilikler-otomatik]] → [[updates]]
 - [[20261228-140225-beta3-bulgulari-debc|28.12.2026 · beta3-bulgulari]] → [[updates]]
-- [[20261228-105350-beta2-bulgulari-0c60|28.12.2026 · beta2-bulgulari]] → [[updates]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

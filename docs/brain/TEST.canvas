@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **407** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **26**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **408** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **26**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -533,7 +533,7 @@
 		{
 			"id": "t-wiki",
 			"type": "text",
-			"text": "## wiki (2 test)\n\n[[wiki]]\n\n`wiki` · `obsidian`",
+			"text": "## wiki (3 test)\n\n[[wiki]]\n\n`help-links` · `wiki` · `obsidian`",
 			"x": 1560,
 			"y": 3016,
 			"width": 440,

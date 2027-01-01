@@ -39,3 +39,5 @@ Kısayol ön ayarları: Ayarlar → Kısayollar'da **Ön ayar** seç (Varsayıla
 ---
 🌐 [English](Shortcuts)
 <!-- vault:lang:end -->
+
+- **Yardım menüsü:** Yardım > Wiki ve Sık sorulan sorular bu wiki'yi açar (Türkçe ve Azerice arayüzde Türkçe, diğer dillerde İngilizce sayfa).
