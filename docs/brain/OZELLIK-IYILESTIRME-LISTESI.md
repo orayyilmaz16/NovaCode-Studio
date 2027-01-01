@@ -30,7 +30,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [x] **ED6** (P1) **Sekme bağlam menüsü tamamlama:** yolu kopyala, gezginde göster, sağdaki sekmeleri kapat, kaydedilmemişleri kapat, sabitle (var olanlarla tutarlı sıra). *S · d* — **Bitti 01.01.2027:** menüde "Gezginde göster" eksikti, eklendi (diğerleri vardı) · KVKK: yok
 - [ ] **ED7** (P2) **Karşılaştırma editörü:** iki dosya/panodaki metin ile karşılaştırma, satır içi/yan yana geçişi, boşluk yoksayma. *M · d* · KVKK: yok
 - [ ] **ED8** (P3) **Yerel geçmiş zaman çizelgesi iyileştirmesi:** dosya başına geri alma noktalarını etiketleme ("sürüm A'ya dön"), seçili iki nokta arası fark. *M · d* · KVKK: yok (yerel)
-- [ ] **ED9** (P3) **Metin düzenleme araçları menüsü:** büyük/küçük harf, sıralama, yinelenenleri sil, JSON/URL kodlama, satırları birleştir (seçime uygulanır). *S · d* · KVKK: yok
+- [x] **ED9** (P3) **Metin düzenleme araçları menüsü:** büyük/küçük harf, sıralama, yinelenenleri sil, JSON/URL kodlama, satırları birleştir (seçime uygulanır). *S · d* — **Bitti 01.01.2027:** harf/sıralama/yinelenen/birleştirme Monaco'da vardı; URL, JSON kaçış ve Base64 eklendi · KVKK: yok
 - [ ] **ED10** (P3) **Bölünmüş editör düzenleri:** 2x2 ızgara, sekme gruplarını kaydedip geri yükleme (adlandırılmış düzen var; ızgara eksik). *M · o* · KVKK: yok
 
 ## GZ. Gezgin ve arama

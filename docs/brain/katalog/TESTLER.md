@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 1b9584532ab2
+kaynak-ozeti: 259c3aa154fa
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `1b9584532ab2`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `259c3aa154fa`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-402 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+403 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -379,6 +379,7 @@ kaynak-ozeti: 1b9584532ab2
 | `testparse.test.cjs` | Test çıktısı ayrıştırma testleri (src/services/testParse.ts): runner özetleri, canlı test satırları, hata ayrıntısı, nihai özet. | [[actions/testing|testing]] |
 | `testrun-filter.test.cjs` | electron/dev/testrun-filter.cjs: "yalnız başarısızları çalıştır" komutu (HD3). Test adları güvenilmez girdidir: komut enjeksiyonu olmamalı. | [[actions/testing|testing]] |
 | `testrun.test.cjs` | Test çalıştırıcı testleri (electron/dev/testrun.cjs): gerçek alt süreçlerle canlı akış, güven, görev çözümü, iptal, yol kaçışı. | [[actions/testing|testing]] |
+| `text-tools.test.cjs` | src/services/textTools.ts: seçim kodlama/çözme (ED9). | [[actions/editor-tools|editor-tools]] |
 | `textbuffer.test.cjs` | Metin buffer'ı (piece table) testleri: basit metin modeline karşı rastgele (fuzz) düzenleme, atomiklik, geri alma/yineleme, satır düzenleme. | [[actions/text-buffer|text-buffer]] |
 | `theme-edit.test.cjs` | Tema canlı düzenleyici çekirdeği (src/services/themeIo.ts): renk değiştirme, ortak denetim, kontrast; arayüz bağlantıları. | [[actions/settings|settings]] |
 | `theme-io.test.cjs` | Tema dışa/içe aktarma (src/services/themeIo.ts + palettes.ts özel tema deposu + ThemeIo.tsx): doğrulama, kontrast, güvenli red, arayüz bağı. | [[actions/settings|settings]] |

@@ -666,6 +666,24 @@ export const DEV_TEXT = {
   portsColAddr: {
     tr: "Adres", en: "Address", de: "Adresse", ru: "Адрес", ar: "العنوان", es: "Dirección", fr: "Adresse", az: "Ünvan",
   },
+  tt_urlEncode: {
+    tr: "Seçimi URL olarak kodla", en: "Encode selection as URL", de: "Auswahl URL-kodieren", ru: "Кодировать выделение (URL)", ar: "ترميز التحديد كعنوان URL", es: "Codificar selección como URL", fr: "Encoder la sélection (URL)", az: "Seçimi URL kimi kodla",
+  },
+  tt_urlDecode: {
+    tr: "Seçimin URL kodunu çöz", en: "Decode URL-encoded selection", de: "URL-Kodierung der Auswahl auflösen", ru: "Декодировать выделение (URL)", ar: "فك ترميز URL للتحديد", es: "Decodificar selección URL", fr: "Décoder la sélection (URL)", az: "Seçimin URL kodunu aç",
+  },
+  tt_jsonEscape: {
+    tr: "Seçimi JSON dizesi için kaçışla", en: "Escape selection for JSON string", de: "Auswahl für JSON-String maskieren", ru: "Экранировать выделение для JSON", ar: "تهريب التحديد لسلسلة JSON", es: "Escapar selección para cadena JSON", fr: "Échapper la sélection pour JSON", az: "Seçimi JSON sətri üçün qaçır",
+  },
+  tt_jsonUnescape: {
+    tr: "Seçimin JSON kaçışını kaldır", en: "Unescape JSON selection", de: "JSON-Maskierung der Auswahl aufheben", ru: "Снять экранирование JSON", ar: "إلغاء تهريب JSON للتحديد", es: "Quitar escape JSON de la selección", fr: "Retirer l'échappement JSON", az: "Seçimin JSON qaçışını ləğv et",
+  },
+  tt_base64Encode: {
+    tr: "Seçimi Base64 olarak kodla", en: "Encode selection as Base64", de: "Auswahl Base64-kodieren", ru: "Кодировать выделение (Base64)", ar: "ترميز التحديد إلى Base64", es: "Codificar selección en Base64", fr: "Encoder la sélection en Base64", az: "Seçimi Base64 kimi kodla",
+  },
+  tt_base64Decode: {
+    tr: "Seçimin Base64 kodunu çöz", en: "Decode Base64 selection", de: "Base64-Auswahl dekodieren", ru: "Декодировать выделение (Base64)", ar: "فك ترميز Base64 للتحديد", es: "Decodificar selección Base64", fr: "Décoder la sélection Base64", az: "Seçimin Base64 kodunu aç",
+  },
   snFromSelection: {
     tr: "Seçimi snippet'e dönüştür", en: "Turn selection into snippet", de: "Auswahl in Snippet umwandeln", ru: "Преобразовать выделение в сниппет", ar: "تحويل التحديد إلى مقتطف", es: "Convertir selección en snippet", fr: "Transformer la sélection en snippet", az: "Seçimi snippet-ə çevir",
   },
