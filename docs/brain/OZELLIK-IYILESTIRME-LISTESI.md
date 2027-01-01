@@ -157,7 +157,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **GR6** (P3) **Görsel/SVG görüntüleyici:** yakınlaştırma, arka plan, SVG kaynak/önizleme geçişi, boyut optimizasyonu önerisi. *S · d* · KVKK: yok
 - [ ] **GR7** (P3) **PDF ve ikili dosya görüntüleyici:** PDF sayfa görünümü, hex görünümü (salt okuma). *M · o* · KVKK: yerel
 - [ ] **GR8** (P3) **HTTP istemcisi (`.http`) iyileştirmesi:** ortam değişkenleri, yanıt geçmişi, koleksiyon dışa aktarma; yanıtlarda gizli maskeleme. *M · o* · KVKK: istekler kullanıcı hedefine gider (kullanıcı eylemi); gizli maskelenir
-- [ ] **GR9** (P3) **Günlük (log) görüntüleyici:** büyük günlük dosyalarında süzme, seviye renklendirme, takip (tail). *M · d* · KVKK: yerel
+- [x] **GR9** (P3) **Günlük (log) görüntüleyici:** büyük günlük dosyalarında süzme, seviye renklendirme, takip (tail). *M · d* — **Bitti 01.01.2027:** yalnız renklendirme; süzgeç ve canlı izleme yok · KVKK: yerel
 - [ ] **GR10** (P3) **Regex test aracı ve renk seçici gibi küçük araçlar paleti.** *S · d* · KVKK: yok
 
 ## KS. Kişiselleştirme, tema ve ayarlar
