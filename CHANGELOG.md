@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.65 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Hex görünümü:** komut paletinden etkin dosyanın ham baytları salt okunur görüntülenir.
+
+### English
+#### New features
+- **Hex view:** the command palette shows the active file's raw bytes, read-only.
+
 ## 1.44.64 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe
