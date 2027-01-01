@@ -1,17 +1,16 @@
 ---
 type: katalog
 purpose: Devir notlarındaki açık işler: tarih, alan, metin, otomatik doğrulama var mı
-kaynak-ozeti: 6743cd65c16e
+kaynak-ozeti: 10fece29cfa8
 ---
 # Açık işler
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `6743cd65c16e`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `10fece29cfa8`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-37 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
+36 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
 
 | Tarih | Not | Alan | Açık iş | Doğrulama |
 |---|---|---|---|---|
-| 28.12.2026 | beta2-bulgulari | updates | düzeltme yeni bir betayla (beta.3) kullanıcıda doğrulanacak; indirme hızı gerçek ağda ölçülmedi. | yok |
 | 28.12.2026 | beta3-bulgulari | updates | beta.3'te Yenilikler rozeti/penceresi kullanıcıda görülmedi; rozetin çıkıp çıkmadığı ve pencerenin kendiliğinden açılması isteği kurucudan n… | yok |
 | 28.12.2026 | yenilikler-otomatik | updates | beta.4 ile gerçek beta güncellemesinde (UpdateScreen arka plan indirmesi + pencere) kullanıcıda doğrulanacak. | yok |
 | 28.12.2026 | beta-yalniz-beta | updates | ayarlardaki kanal açıklama metni (8 dil) bu davranışı henüz anlatmıyor; gerçek betada denenmedi. | yok |

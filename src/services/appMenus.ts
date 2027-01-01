@@ -1,6 +1,7 @@
 import { type MenuGroup } from '../components/MenuBar';
 import type { PaletteCommand } from '../components/CommandPalette';
-import { t } from '../i18n/uiText';
+import { getUiLang, t } from '../i18n/uiText';
+import { wikiPath } from './helpLinks';
 import '../i18n/uiTextHelp'; // yardım metinleri (menü ve palet etiketi)
 import '../i18n/uiTextAi'; // yapay zekâ editör eylemleri (palet)
 import '../i18n/uiTextBrain'; // proje beyni gezgini (palet etiketi)
@@ -165,6 +166,8 @@ export function buildAppMenus(c: MenuContext): MenuGroup[] {
     { label: t('mnShortcuts'), onClick: () => L.openSettingsAt('shortcuts') },
     { separator: true },
     { label: t('mnDocs'), onClick: () => L.openDocs('#readme') },
+    { label: t('mnWiki'), onClick: () => L.openDocs(wikiPath('home', getUiLang())) },
+    { label: t('mnFaq'), onClick: () => L.openDocs(wikiPath('faq', getUiLang())) },
     { separator: true },
     { label: t('mnCheckUpdates'), onClick: L.checkUpdatesNow },
     { label: t('wnTab'), onClick: requestWhatsNew },

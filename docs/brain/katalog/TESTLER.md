@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 9871633a1118
+kaynak-ozeti: 414704564870
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `9871633a1118`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `414704564870`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-407 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+408 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -189,6 +189,7 @@ kaynak-ozeti: 9871633a1118
 | `graph-views.test.cjs` | Grafik görünümleri (scripts/vault.mjs): süzgeç kitaplığı, göreve göre odak seti, karar arşivi süzgeçleri, renk grubu kontrastı/ayrışması. | [[actions/obsidian|obsidian]] |
 | `habits.test.cjs` | Akıllı karşılama alışkanlık modeli testi (src/services/habits.ts): frecency, Markov, gün saati, öneri, bilgi kartları, | [[actions/ai-assistant|ai-assistant]] |
 | `help-a11y.test.cjs` | Yardım ve erişilebilirlik: kısayol hızlı başvurusu, "Başlarken" listesi, ekran okuyucu duyuruları, yüksek kontrast CSS. | [[actions/shortcuts|shortcuts]], [[actions/smart-welcome|smart-welcome]], [[actions/ui-design|ui-design]] |
+| `help-links.test.cjs` | src/services/helpLinks.ts: Yardım menüsü wiki kısayolları (BS5) — tr/az Türkçe, diğer diller İngilizce sayfa; sayfalar gerçekten var. | [[actions/wiki|wiki]] |
 | `history-filter.test.cjs` | Ajan geçmişi araması (src/services/historyFilter.ts): sözcük VE, büyük/küçük harf, Türkçe İ, boş sorgu, arayüz bağı, 8 dil. | [[actions/agent-board|agent-board]] |
 | `history-source.test.cjs` | Yerel geçmiş kaynak etiketi (G68): sürümün yerine geçen değişikliği kullanıcı / ajan / silme olarak etiketler; ajan yazması anlık görüntü al | [[actions/text-buffer|text-buffer]] |
 | `history.test.cjs` | Yerel geçmiş (electron/workspace/history.cjs) ve .gitignore eşleyici (electron/git/gitignore.cjs) saf mantık testleri. | [[actions/text-buffer|text-buffer]] |

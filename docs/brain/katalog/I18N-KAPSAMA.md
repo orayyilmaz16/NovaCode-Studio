@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Sözlük dosyası başına dil kapsamı
-kaynak-ozeti: fe94d45d581b
+kaynak-ozeti: c14408a28694
 ---
 # i18n kapsama raporu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `fe94d45d581b`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `c14408a28694`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 53 sözlük dosyası, 8 dil (tr, en, de, ru, ar, es, fr, az). Sayı dil başına `dil: '…'` girdisidir; dillerden biri farklıysa **eksik** olabilir (kesin denetim `i18n.test.cjs`).
 
@@ -43,7 +43,7 @@ kaynak-ozeti: fe94d45d581b
 | `uiTextGitLines.ts` | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | evet |
 | `uiTextGitLocal.ts` | 23 | 23 | 23 | 23 | 23 | 23 | 23 | 23 | evet |
 | `uiTextHabits.ts` | 48 | 48 | 48 | 48 | 48 | 48 | 48 | 48 | evet |
-| `uiTextHelp.ts` | 53 | 53 | 53 | 53 | 53 | 53 | 53 | 53 | evet |
+| `uiTextHelp.ts` | 55 | 55 | 55 | 55 | 55 | 55 | 55 | 55 | evet |
 | `uiTextMcp.ts` | 130 | 130 | 130 | 130 | 130 | 130 | 130 | 130 | evet |
 | `uiTextMcpDetail.ts` | 85 | 85 | 85 | 85 | 85 | 85 | 85 | 85 | evet |
 | `uiTextMcpDx.ts` | 44 | 44 | 44 | 44 | 44 | 44 | 44 | 44 | evet |

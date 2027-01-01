@@ -39,3 +39,5 @@ Shortcut presets: in Settings → Shortcuts pick **Preset** (Default/VS Code, Je
 ---
 🌐 [Türkçe](Kisayollar)
 <!-- vault:lang:end -->
+
+- **Help menu:** Help > Wiki and Frequently asked questions open this wiki (Turkish pages for Turkish and Azerbaijani UI, English pages for all other languages).
