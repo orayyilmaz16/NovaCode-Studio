@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.61 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Sözdizimi:** TOML, Zig ve KDL dosyaları renklendirilir.
+
+### English
+#### Improvements
+- **Syntax:** TOML, Zig and KDL files are highlighted.
+
 ## 1.44.60 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe
