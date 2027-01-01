@@ -112,6 +112,11 @@
    "sev": "düşük"
   },
   {
+   "k": "PERF-SYNC-FS|electron/app/disk-usage.cjs",
+   "n": 3,
+   "sev": "düşük"
+  },
+  {
    "k": "PERF-SYNC-FS|electron/app/perf.cjs",
    "n": 3,
    "sev": "düşük"

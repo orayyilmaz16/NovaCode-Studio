@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: bcda4999b883
+kaynak-ozeti: 9952fad4776b
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `bcda4999b883`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `9952fad4776b`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-413 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+414 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -123,6 +123,7 @@ kaynak-ozeti: bcda4999b883
 | `devcontainer.test.cjs` | Dev Container testleri: JSONC, güvenli alt küme, komut kurma (enjeksiyon), üretim, bağlantılar, 8 dil. | [[actions/devcontainer|devcontainer]] |
 | `diagram-export.test.cjs` | Diyagram dışa aktarma (src/services/diagramExport.ts saf işlevleri) ve MermaidBlock bağı. | [[actions/preview|preview]] |
 | `dir-hygiene.test.cjs` | Dizin hijyeni (scripts/vault.mjs dirHygiene): bağlanmayan tuval/Base/ek ve yalnız .gitkeep taşıyan klasör, geçici git deposunda. | [[actions/obsidian|obsidian]] |
+| `disk-usage.test.cjs` | electron/app/disk-usage.cjs (PF5): sabit klasör listesi, yalnız etiket+bayt, sembolik bağ izlenmez, sınırlar. | [[actions/monitoring|monitoring]] |
 | `doc-audit.test.cjs` | Belge doğruluk denetimi (yalnız okur): (E1) aksiyon/ayrıntı/beyin notlarında anılan kod yolları ve `npm run` adları gerçekten var; | [[actions/obsidian|obsidian]] |
 | `doc-gen.test.cjs` | Belge yorumu üretici (G36): inlineEdit hazır talimatı + editör eylemi + kart otomatik çalıştırma. Çalıştırma: node scripts/tests/doc-gen.tes | [[actions/ai-assistant|ai-assistant]] |
 | `doc-secrets.test.cjs` | Belge gizli bilgi taraması (scripts/doc-secrets.mjs). Sahte anahtarlar ÇALIŞMA ANINDA kurulur (gitleaks kaynakta gerçek kalıp görmesin). | [[actions/security-kvkk|security-kvkk]] |

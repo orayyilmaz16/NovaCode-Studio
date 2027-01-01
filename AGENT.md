@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 01.01.2027: PF5 bitti (disk-usage.test 6 denetim); ekranda elle denenmedi. <!-- alan: monitoring -->
 - 01.01.2027: ED2 palet komutları bitti (fold-commands.test 4 denetim); AJ3, AJ7, GR1, GR2, GV5 denetimde vardı. Katlama durumunu hatırlama yok. <!-- alan: editor-tools -->
 - 01.01.2027: DL6 bitti (extra-languages.test 7 denetim); editörde elle denenmedi. <!-- alan: editor-tools -->
 - 01.01.2027: GT10 kısmen: dosya listesi eklendi (github-pr.test). PF4 ve TR6 zaten vardı. Açık: PR satır yorumu/onay yazma kurucu kararı bekliyor. <!-- alan: git-github -->
@@ -164,5 +165,4 @@ Kurallar:
 - 01.01.2027: GT8 bitti (git-hooks-list.test 4 denetim, gerçek git); arayüzde elle denenmedi. B grubunda kalan: GR9, OR8. <!-- alan: source-control -->
 - 01.01.2027: PR9 bitti (recent-pins.test 7 denetim; arayüzde elle denenmedi); GD7 zaten vardı (maskeli çökme günlüğü), NOVA_LOG gereksiz. B grubunda kalan: GT8, GR9, OR8. <!-- alan: smart-welcome -->
 - 01.01.2027: BS5 bitti (help-links.test 5 denetim); menüde elle tıklanmadı. A grubunda kalan: GD7 NOVA_LOG. <!-- alan: wiki -->
-- 01.01.2027: GD5 (karar kaydı şablonu) ve ER7 (yeni dil ekleme rehberi) yazıldı; yalnız belge. Sıradaki A grubu: BS5, GD7. <!-- alan: i18n -->
 <!-- durum:end -->

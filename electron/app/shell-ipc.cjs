@@ -23,6 +23,12 @@ function register({ ipcMain, BrowserWindow, crashLog, fromMain, getMainWindow, g
     try { return require('./memory-metrics.cjs').summarize(require('electron').app.getAppMetrics()); } catch { return null; }
   });
 
+  // Disk kullanımı (PF5): yalnız ana pencere; sabit klasör listesi, etiket + bayt (yol yok), salt okunur
+  ipcMain.handle('app:diskUsage', async (e) => {
+    if (!fromMain(e)) return null;
+    try { return require('./disk-usage.cjs').measure(require('electron').app.getPath('userData')); } catch { return null; }
+  });
+
   // Güç tasarrufu (PF6): pilde mi? Yalnız ikili durum; ana pencereye değişim olayı gider
   ipcMain.handle('app:onBattery', (e) => { if (!fromMain(e)) return false; try { return require('electron').powerMonitor.isOnBatteryPower(); } catch { return false; } });
   try {

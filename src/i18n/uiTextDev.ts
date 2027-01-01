@@ -71,6 +71,33 @@ export const DEV_TEXT = {
   dbgCondPlaceholder: {
     tr: "Koşul (ör. i > 3) ya da log: mesaj {x}", en: "Condition (e.g. i > 3) or log: message {x}", de: "Bedingung (z. B. i > 3) oder log: Nachricht {x}", ru: "Условие (напр. i > 3) или log: сообщение {x}", ar: "شرط (مثل i > 3) أو log: رسالة {x}", es: "Condición (p. ej. i > 3) o log: mensaje {x}", fr: "Condition (ex. i > 3) ou log : message {x}", az: "Şərt (məs. i > 3) və ya log: mesaj {x}",
   },
+  diskTitle: {
+    tr: "Disk kullanımı", en: "Disk usage", de: "Speichernutzung", ru: "Использование диска", ar: "استخدام القرص", es: "Uso de disco", fr: "Utilisation du disque", az: "Disk istifadəsi",
+  },
+  diskTotal: {
+    tr: "Uygulama verisi: {size}", en: "App data: {size}", de: "App-Daten: {size}", ru: "Данные приложения: {size}", ar: "بيانات التطبيق: {size}", es: "Datos de la aplicación: {size}", fr: "Données de l'application : {size}", az: "Tətbiq məlumatı: {size}",
+  },
+  diskK_history: {
+    tr: "Yerel geçmiş", en: "Local history", de: "Lokaler Verlauf", ru: "Локальная история", ar: "السجل المحلي", es: "Historial local", fr: "Historique local", az: "Yerli tarixçə",
+  },
+  diskK_extensions: {
+    tr: "Eklentiler", en: "Extensions", de: "Erweiterungen", ru: "Расширения", ar: "الإضافات", es: "Extensiones", fr: "Extensions", az: "Əlavələr",
+  },
+  diskK_v8cache: {
+    tr: "Hızlı başlangıç önbelleği", en: "Startup code cache", de: "Start-Code-Cache", ru: "Кэш кода запуска", ar: "ذاكرة الإقلاع المؤقتة", es: "Caché de arranque", fr: "Cache de démarrage", az: "Başlanğıc keşi",
+  },
+  diskK_cache: {
+    tr: "Tarayıcı önbelleği", en: "Browser cache", de: "Browser-Cache", ru: "Кэш браузера", ar: "ذاكرة المتصفح المؤقتة", es: "Caché del navegador", fr: "Cache du navigateur", az: "Brauzer keşi",
+  },
+  diskK_codeCache: {
+    tr: "Kod önbelleği", en: "Code cache", de: "Code-Cache", ru: "Кэш кода", ar: "ذاكرة الشيفرة المؤقتة", es: "Caché de código", fr: "Cache de code", az: "Kod keşi",
+  },
+  diskK_gpuCache: {
+    tr: "Grafik önbelleği", en: "Graphics cache", de: "Grafik-Cache", ru: "Графический кэш", ar: "ذاكرة الرسوميات المؤقتة", es: "Caché de gráficos", fr: "Cache graphique", az: "Qrafik keşi",
+  },
+  diskNote: {
+    tr: "Yalnız bu cihazda ölçülür, yol gösterilmez, hiçbir şey silinmez. Yerel geçmişi temizlemek için Ayarlar'daki “Yerel verilerim” bölümünü kullan.", en: "Measured on this device only; no paths are shown and nothing is deleted. To clear local history use the local data section in Settings.", de: "Nur auf diesem Gerät gemessen; keine Pfade, nichts wird gelöscht. Den lokalen Verlauf leerst du im Bereich lokale Daten in den Einstellungen.", ru: "Измеряется только на этом устройстве; пути не показываются, ничего не удаляется. Локальную историю очищайте в разделе локальных данных в настройках.", ar: "يُقاس على هذا الجهاز فقط؛ لا تُعرض مسارات ولا يُحذف شيء. لمسح السجل المحلي استخدم قسم البيانات المحلية في الإعدادات.", es: "Se mide solo en este dispositivo; no se muestran rutas ni se borra nada. Para limpiar el historial local usa la sección de datos locales en Ajustes.", fr: "Mesuré uniquement sur cet appareil ; aucun chemin affiché, rien n'est supprimé. Pour vider l'historique local, utilise la section des données locales dans les réglages.", az: "Yalnız bu cihazda ölçülür, yol göstərilmir, heç nə silinmir. Yerli tarixçəni təmizləmək üçün Ayarlardakı yerli məlumat bölməsindən istifadə et.",
+  },
   memTitle: {
     tr: "Bellek kullanımı", en: "Memory usage", de: "Speicherverbrauch", ru: "Использование памяти", ar: "استخدام الذاكرة", es: "Uso de memoria", fr: "Utilisation de la mémoire", az: "Yaddaş istifadəsi",
   },

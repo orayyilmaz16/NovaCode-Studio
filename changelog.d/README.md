@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20270101-194515-disk-kullanimi-fd67|improve · Disk kullanımı]] → [[settings]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20270101-194515-pf5-disk-ac24|01.01.2027 · pf5-disk]] → [[monitoring]]
 - [[20270101-193636-ed2-katlama-1bcc|01.01.2027 · ed2-katlama]] → [[editor-tools]]
 - [[20270101-185507-dl6-diller-d941|01.01.2027 · dl6-diller]] → [[editor-tools]]
 - [[20270101-183718-gt10-dosyalar-9558|01.01.2027 · gt10-dosyalar]] → [[git-github]]

@@ -77,3 +77,5 @@ In a shared editing room you can send short messages (shown at your cursor) and 
 - **Network activity:** Settings > About shows which hosts the app window contacted this session and how often (no paths or content; background requests are out of scope).
 
 - **Security diagnostics report:** Settings > About > Generate report gives versions, window security settings and a CSP summary as copyable text (no paths or personal data).
+
+- **Disk usage:** Settings > About shows the size of app data (local history, extensions, caches); it deletes nothing.

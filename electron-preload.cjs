@@ -225,6 +225,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   openLink: (url) => ipcRenderer.invoke('app:openLink', url),
   revealInFolder: (target) => ipcRenderer.invoke('app:reveal', target),
   memoryUsage: () => ipcRenderer.invoke('app:memory'),
+  diskUsage: () => ipcRenderer.invoke('app:diskUsage'),
   formatExternal: (tool, ext, text) => ipcRenderer.invoke('format:external', { tool, ext, text }),
   securityInfo: () => ipcRenderer.invoke('app:securityInfo'),
   netActivity: () => ipcRenderer.invoke('privacy:net'),
