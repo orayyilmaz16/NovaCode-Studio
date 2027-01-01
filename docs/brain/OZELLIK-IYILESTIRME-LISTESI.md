@@ -67,7 +67,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **AJ6** (P3) **Alt ajan paralelliği için kaynak sınırı:** eşzamanlı görev sayısı, bellek uyarısı (delegasyon ayarıyla bağlı). *M · o* · KVKK: yok
 - [ ] **AJ7** (P2) **Onay penceresi iyileştirmesi:** komutun etkisini sade dille açıklama (cmd-effects), "bu oturumda hep izin ver" yerine dar kapsamlı izin. *M · o* · KVKK: yok
 - [ ] **AJ8** (P2) **Ajan görev planı editörü:** planı adımlar olarak düzenleme, sırayı/öncelik değiştirme, adım atlama. *L · o* · KVKK: yok
-- [ ] **AJ9** (P3) **Ajan çalışma ağacı (worktree) bakımı:** eski çalışma ağaçlarını listele/temizle, disk kullanımı. *S · d* · KVKK: yok
+- [x] **AJ9** (P3) **Ajan çalışma ağacı (worktree) bakımı:** eski çalışma ağaçlarını listele/temizle, disk kullanımı. *S · d* · KVKK: yok — **Bitti 01.01.2027:** denetimde zaten vardı: ajan çalışma ağacı paneli (listele/kaldır)
 - [ ] **AJ10** (P3) **Ajan davranış testleri (değerlendirme seti):** sabit görev kümesiyle yerel modellerin başarı ölçümü (kendi makinesinde; sonuç paylaşılmaz). *L · o* · KVKK: yok
 
 ## GT. Git, GitHub ve kaynak denetimi
@@ -85,13 +85,13 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **GT12** (P3) **Etiket (tag) ve sürüm notu taslağı:** commit'lerden Türkçe+İngilizce sürüm notu taslağı. *M · d* · KVKK: yok
 
 ## TR. Terminal ve çalıştırma
-- [ ] **TR1** (P2) **Terminal arama ve kaydırma tamponu:** çıktıda arama, tampon boyutu ayarı. *S · d* · KVKK: çıktı yerelde, kaydedilmez
+- [x] **TR1** (P2) **Terminal arama ve kaydırma tamponu:** çıktıda arama, tampon boyutu ayarı. *S · d* · KVKK: çıktı yerelde, kaydedilmez — **Bitti 01.01.2027:** denetimde zaten vardı: terminal arama çubuğu ve tampon (TerminalSearchBar, terminalBuffer)
 - [x] **TR2** (P1) **Komut bloğu eylemleri:** komutu yeniden çalıştır, çıktıyı kopyala, çıkış kodu rozeti (blok terminali var). *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: komut bloğunu yeniden çalıştır/kopyala/dışa aktar (terminalBlockOps) · KVKK: yok
 - [x] **TR3** (P2) **Çalıştırma yapılandırmaları (launch configs):** adlandırılmış çalıştırma kayıtları, ortam değişkeni seçimi (gizli değer göstermeme). *M · o* — **Bitti 01.01.2027:** adlandırılmış görevler zaten vardı; `env` alanı eklendi (güvenli değer, gizli adlar reddedilir) · KVKK: ortam değişkenleri yerelde; gizliler maskelenir
 - [ ] **TR4** (P3) **Çoklu görev paneli:** arka plan görevleri listesi, durdur/yeniden başlat, çıktıya git. *M · d* · KVKK: yok
 - [ ] **TR5** (P3) **Terminal profilleri:** kabuk, başlangıç komutu, renk, çalışma dizini; bölünmüş düzen kaydı (var olan kayda ek). *M · d* · KVKK: yok
 - [ ] **TR6** (P2) **Bağlantı noktası (port) paneli eylemleri:** süreci sonlandır, tarayıcıda aç, yönlendir (onaylı). *S · o* · KVKK: yok
-- [ ] **TR7** (P3) **Çıktıda bağlantı tanıma:** dosya:satır ve URL tıklama; güvenli açma kuralları korunur. *S · d* · KVKK: yok
+- [x] **TR7** (P3) **Çıktıda bağlantı tanıma:** dosya:satır ve URL tıklama; güvenli açma kuralları korunur. *S · d* · KVKK: yok — **Bitti 01.01.2027:** denetimde zaten vardı: terminal çıktısında bağlantı sağlayıcı (PtyView, güvenli açma kuralları)
 - [ ] **TR8** (P3) **Hızlı komut paleti ("görevler"):** `package.json` betikleri, Makefile hedefleri, `just` görevleri otomatik listelenir. *M · d* · KVKK: yok
 - [ ] **TR9** (P3) **WSL ve konteyner terminali kolaylığı:** dağıtım seçimi, geliştirme konteynerinde terminal. *M · o* · KVKK: yok
 
@@ -113,7 +113,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **DL5** (P3) **Emmet ve JSX/Vue/Svelte ipuçları** için dil yapılandırması ve test seti. *M · d* · KVKK: yok
 - [ ] **DL6** (P3) **Sözdizimi renklendirme paketleri:** ek diller (TOML, KDL, Zig vb.) için hafif tanım ekleme. *S · d* · KVKK: yok
 - [ ] **DL7** (P2) **Çağrı hiyerarşisi ve tür hiyerarşisi paneli:** LSP olanaklarına bağlı (H6 ile bağlı). *L · o* · KVKK: yok
-- [ ] **DL8** (P3) **Yorum/TODO taraması:** çalışma alanı TODO/FIXME paneli, etiket yapılandırması (görev panosu var; tarama kapsamı genişler). *S · d* · KVKK: yok
+- [x] **DL8** (P3) **Yorum/TODO taraması:** çalışma alanı TODO/FIXME paneli, etiket yapılandırması (görev panosu var; tarama kapsamı genişler). *S · d* · KVKK: yok — **Bitti 01.01.2027:** denetimde zaten vardı: TODO/FIXME araması ve panosu (SearchPanel, todoSearch)
 - [ ] **DL9** (P3) **Belgelendirme ipuçları:** işlev üzerinde tür/belge kartı, bağlantılı dış belge (yalnız kullanıcı tıklayınca). *M · d* · KVKK: dış bağlantı yalnız tıklamayla
 
 ## PR. Proje ve çalışma alanı yönetimi
@@ -203,7 +203,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **DG1** (P2) **Güncelleme geçmişi ve geri dönme:** önceki sürümü indirme bağlantısı, "bu sürümde ne değişti" kartı (var), geri alma rehberi. *M · o* · KVKK: yok
 - [ ] **DG2** (P3) **Taşınabilir (portable) Windows sürümü:** kurulumsuz, veriyi yanında tutma. *M · o* · KVKK: veri klasörü kullanıcı seçer
 - [ ] **DG3** (P3) **winget/Scoop/Homebrew/Flatpak paketleri:** manifestler ve doğrulama (imza yoksa SHA-512). *M · o* · KVKK: yok
-- [ ] **DG4** (P2) **Beta kanalı rehberi ve geri bildirim düğmesi:** beta kullanıcısı için sürüm ve tanı bilgisi kopyalama (kişisel yol maskeli). *S · d* · KVKK: kopyalama kullanıcı eylemidir
+- [x] **DG4** (P2) **Beta kanalı rehberi ve geri bildirim düğmesi:** beta kullanıcısı için sürüm ve tanı bilgisi kopyalama (kişisel yol maskeli). *S · d* · KVKK: kopyalama kullanıcı eylemidir — **Bitti 01.01.2027:** denetimde zaten vardı: "Sorun bildir" (sürüm, kanal, işletim sistemi ailesi, kişisel yol yok, onaylı açılır)
 - [ ] **DG5** (P3) **Linux dağıtım sağlamlığı:** AppImage/deb/rpm deneme matrisi, Wayland/X11 notları. *M · o* · KVKK: yok
 - [ ] **DG6** (P3) **ARM64 Windows derlemesi** ve denemesi. *M · o* · KVKK: yok
 - [ ] **DG7** (P2) **Kurulum sonrası ilk açılış sihirbazı** (H10 ile): dil, tema, klasör, yerel yapay zekâ kurulumu. *M · d* · KVKK: yerel tercih

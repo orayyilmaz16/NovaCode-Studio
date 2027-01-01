@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 01.01.2027: DG4, TR7, DL8, AJ9, TR1 denetimde zaten vardı, liste işaretlendi. Kalan maddeler çoğunlukla M/L boyutlu; tek tek denetle-uygula. <!-- alan: audit -->
 - 01.01.2027: OR8 zaten vardı (token korumalı /metrics); yeni kod yok. P3 A ve B grupları bitti; C grubu talep gelince, kalanlar kurucu kararı bekliyor. <!-- alan: sync-deploy -->
 - 01.01.2027: GR9 bitti (log-language.test 8 denetim; editörde elle denenmedi). B grubunda kalan: OR8 eşitleme sunucusu sağlık sayfası. <!-- alan: editor-tools -->
 - 01.01.2027: GT8 bitti (git-hooks-list.test 4 denetim, gerçek git); arayüzde elle denenmedi. B grubunda kalan: GR9, OR8. <!-- alan: source-control -->
@@ -164,5 +165,4 @@ Kurallar:
 - 01.01.2027: P3 için sıra önerisi listeye yazıldı: önce A (GD5, ER7, BS5, GD7), sonra B (PR9, GT8, GR9, OR8), gerisi talep gelince. Açık: kurucu kararları OR1 (4 karar), B2, B5, B6, B9, C10. <!-- alan: audit -->
 - 01.01.2027: GZ6 bitti (saved-searches.test 10 denetim; arayüzde elle denenmedi). P3'te kalan: GR10 regex/renk aracı ve uzun kuyruk. <!-- alan: search-palette -->
 - 01.01.2027: ED5 denetlendi: satır kısayolları zaten kısayol sayfasında; ipucu kartı yapılmadı. P3'te kalan büyük adaylar GZ6 (kayıtlı aramalar) ve GR10 (regex/renk aracı); kurucu yönü bekleniyor. <!-- alan: editor-tools -->
-- 01.01.2027: PF6 bitti (power-saver.test 5 denetim; pilde gerçek cihazda denenmedi); GV6 zaten vardı. P3 devam: GZ6, GR10, ED5. <!-- alan: settings -->
 <!-- durum:end -->
