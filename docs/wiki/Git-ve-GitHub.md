@@ -123,3 +123,5 @@ Ajan bir turda dosya değiştirdiyse Git panelindeki kod inceleme bölümünde "
 - **Git kancaları:** Git panelindeki Git kancaları bölümü depodaki kancaları salt okunur listeler; içerik gösterilmez, çalıştırılmaz.
 
 - **PR dosyaları:** Git panelinde PR ayrıntısı, değişen dosyaları ve +/- sayılarını da listeler (salt okunur).
+
+- **Tek dosya stash:** Değişiklikler listesinde bir dosyanın yanındaki arşiv düğmesi yalnız o dosyayı stash'e alır.

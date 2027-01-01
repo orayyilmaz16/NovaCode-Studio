@@ -74,7 +74,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [x] **GT1** (P2) **Dal yönetimi paneli:** dal listesi, kaynak dalla karşılaştırma, silinen dalları geri getirme ipucu. *M · d* — **Bitti 01.01.2027:** karşılaştırma ve silme zaten vardı; silince geri getirme ipucu eklendi, ayrı panel/toplu silme yok · KVKK: yok
 - [ ] **GT2** (P2) **İnteraktif rebase yardımcısı:** commit'leri sırala/birleştir/düzenle görsel arayüzü (güvenli yedek dalla). *L · y* · KVKK: yok
 - [x] **GT3** (P1) **Commit şablonu ve kontrol listesi:** `.gitmessage`/Conventional Commits ipucu, uzun başlık uyarısı. *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: commit şablonu, uzun başlık ve boş satır uyarısı · KVKK: yok
-- [ ] **GT4** (P2) **Stash yöneticisi:** adlandırma, parça seçmeli stash, diff önizleme. *M · d* · KVKK: yok
+- [x] **GT4** (P2) **Stash yöneticisi:** adlandırma, parça seçmeli stash, diff önizleme. *M · d* · KVKK: yok — **Bitti 01.01.2027:** dosya bazlı stash eklendi; adlandırma ve fark önizleme zaten vardı; hunk düzeyi yok
 - [ ] **GT5** (P3) **Blame ve satır geçmişi iyileştirmesi:** dosya geçmişi, yeniden adlandırmaları izleme, "bu satırı kim neden değiştirdi" kartı (satır-neden var). *M · d* · KVKK: yazar adı/e-posta repo verisidir, uygulama dışarı göndermez
 - [ ] **GT6** (P2) **Çakışma çözümü:** üç yollu görünüm ve "ikisini de al" kısayolları (AI ile çözüm var; elle akış güçlendirme). *M · o* · KVKK: yok
 - [x] **GT7** (P1) **Push/pull durumu:** ileri/geri sayısı ve "güvenli push" kontrolü (ana dala doğrudan itme uyarısı). *S · d* — **Bitti 01.01.2027:** ana dala doğrudan push öncesi onay eklendi (ileri/geri sayısı zaten vardı) · KVKK: yok

@@ -123,3 +123,5 @@ After an agent run changed files, the code review panel in the Git panel shows "
 - **Git hooks:** the Git hooks section in the Git panel lists the repository hooks read-only; contents are not shown or run.
 
 - **PR files:** the PR detail in the Git panel now also lists changed files with +/- counts (read-only).
+
+- **Single-file stash:** the archive button next to a file in the changes list stashes only that file.

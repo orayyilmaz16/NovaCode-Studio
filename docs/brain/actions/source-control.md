@@ -4,7 +4,7 @@ purpose: Kaynak denetimi: fark sekmesi, dal/etiket seçici, birleştirme, stash,
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, git-github]
 writes: [CHANGELOG, DECISIONS, testing]
 watches: [src/components/GitHooksPanel.tsx, src/services/lineDiff.ts, src/services/problems.ts, src/components/DiffHunks.tsx, src/components/ProblemsPanel.tsx]
-enforcedBy: [scripts/tests/git-hooks-list.test.cjs, scripts/tests/branch-restore-hint.test.cjs, scripts/tests/push-guard.test.cjs, scripts/tests/source-control.test.cjs, scripts/tests/git.test.cjs, scripts/tests/git-branchops.test.cjs, scripts/tests/git-hunks.test.cjs, scripts/tests/git-ui-actions.test.cjs]
+enforcedBy: [scripts/tests/git-stash-partial.test.cjs, scripts/tests/git-hooks-list.test.cjs, scripts/tests/branch-restore-hint.test.cjs, scripts/tests/push-guard.test.cjs, scripts/tests/source-control.test.cjs, scripts/tests/git.test.cjs, scripts/tests/git-branchops.test.cjs, scripts/tests/git-hunks.test.cjs, scripts/tests/git-ui-actions.test.cjs]
 triggers: ["fark", "diff", "dal seçici", "branch", "merge", "birleştir", "stash", "etiket", "tag", "sorunlar", "hata sayacı", "problems"]
 type: aksiyon
 status: güncel
@@ -81,16 +81,19 @@ Dal seçicide dal silinince git'in `Deleted branch x (was abc1234)` çıktısın
 ## Git kancaları görünümü (GT8, 01.01.2027)
 Git panelinde "Git kancaları" bölümü: `git:hooks` IPC'si `git rev-parse --git-path hooks` (core.hooksPath dahil) dizinindeki **bilinen kanca adlarını** (`.sample` ve bilinmeyen ad atlanır) ad, boyut ve çalıştırılabilir bit olarak listeler. **Salt okunur**: kanca dosyası açılmaz/çalıştırılmaz, içerik ve yol arayüze dönmez; açma/kapatma yoktur (depo sahibinin kodu, repo durumunu değiştirmek kapsam dışı). Güvenilmeyen klasörde kancalar zaten çalışmaz (kısıtlı mod); bölüm bunu söyler ve güvenmeden önce içeriği kendin incele uyarısı verir. Test: `git-hooks-list.test.cjs` (gerçek git).
 
+## Parça seçmeli stash (GT4, 01.01.2027)
+Değişiklikler listesinde her dosya satırında arşiv düğmesi: yalnız o dosyayı stash'e alır (`git stash push --include-untracked -- <yol>`). `git:stashPush` dördüncü argüman `paths` alır; `safeRelPaths` ile depo dışı, `-` ile başlayan, boş ve mutlak yollar reddedilir; yol verilmezse eski davranış (hepsi). Adlandırma (yeniden adlandır) ve dosya farkı önizlemesi zaten vardı. Kapsam dışı: satır/parça (hunk) düzeyinde stash. Test: `git-stash-partial.test.cjs` (gerçek git).
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[i18n]] · [[git-github]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
 - **Kullanıcı belgesi:** [[Git-ve-GitHub]] · [[Git-and-GitHub]]
-- **Denetleyen testler:** `git-hooks-list.test.cjs`, `branch-restore-hint.test.cjs`, `push-guard.test.cjs`, `source-control.test.cjs`, `git.test.cjs`, `git-branchops.test.cjs`, `git-hunks.test.cjs`, `git-ui-actions.test.cjs`
+- **Denetleyen testler:** `git-stash-partial.test.cjs`, `git-hooks-list.test.cjs`, `branch-restore-hint.test.cjs`, `push-guard.test.cjs`, `source-control.test.cjs`, `git.test.cjs`, `git-branchops.test.cjs`, `git-hunks.test.cjs`, `git-ui-actions.test.cjs`
 - **İzlediği kod:** `src/components/GitHooksPanel.tsx`, `src/services/lineDiff.ts`, `src/services/problems.ts`, `src/components/DiffHunks.tsx`, `src/components/ProblemsPanel.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[git-github]] (kod ×1, test ×4)
-- **Son devir notları:** [[20270101-160737-gt8-kancalar-2aab|01.01.2027 · gt8-kancalar]] · [[20270101-102157-gt1-dal-ipucu-1b5b|01.01.2027 · gt1-dal-ipucu]] · [[20261231-220720-ana-dala-push-f546|31.12.2026 · ana-dala-push]]
+- **Son devir notları:** [[20270101-195551-gt4-stash-0a01|01.01.2027 · gt4-stash]] · [[20270101-160737-gt8-kancalar-2aab|01.01.2027 · gt8-kancalar]] · [[20270101-102157-gt1-dal-ipucu-1b5b|01.01.2027 · gt1-dal-ipucu]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etiketi)|10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etik…]] · [[karar-2026-12#06.12.2026 — sürüm Biçim-farkı denetimi sınırı|06.12.2026 — [sürüm  Biçim-farkı denetimi sınırı]] · [[karar-2026-12#06.12.2026 — sürüm Depo About ve etiketleri (kurucu isteği)|06.12.2026 — [sürüm  Depo About ve etiketleri (kurucu i…]] · [[karar-2026-12#04.12.2026 — ci Yalnız biçim farkı Git değişikliği sayılmaz; CI sağlamlaştırma|04.12.2026 — [ci  Yalnız biçim farkı Git değişikliği sa…]] · [[karar-2026-11#28.11.2026 (Sürüm hattı bot birleşmesi etiketi ve yayını tetiklemez)|28.11.2026 (Sürüm hattı: bot birleşmesi etiketi ve yayı…]]
 - **Son sürümler (tahmini):** [[v1.44.47]] · [[v1.40.0]] · [[v1.23.2]]
 - **Harita:** [[MAP]]

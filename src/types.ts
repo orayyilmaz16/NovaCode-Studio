@@ -1042,7 +1042,7 @@ export interface ElectronBridge {
   /** `commit.template` ayarındaki şablon metni ('#' satırları atılmış); yoksa boş. */
   gitCommitTemplate: (repoPath: string) => Promise<{ success: boolean; template?: string }>;
   gitFileLog: (repoPath: string, relPath: string, limit?: number) => Promise<{ success: boolean; stderr?: string; commits?: Array<{ hash: string; author: string; when: string; subject: string }> }>;
-  gitStashPush: (repoPath: string, message?: string, includeUntracked?: boolean) => Promise<GitResult>;
+  gitStashPush: (repoPath: string, message?: string, includeUntracked?: boolean, paths?: string[]) => Promise<GitResult>;
   gitStashApply: (repoPath: string, index: number) => Promise<GitResult>;
   gitStashPop: (repoPath: string, index: number) => Promise<GitResult>;
   gitStashDrop: (repoPath: string, index: number) => Promise<GitResult>;

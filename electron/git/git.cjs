@@ -956,11 +956,15 @@ function register({ runGit, github, isValidPath }) {
     return { success: true, commits: res.stdout.split('\n').filter(Boolean).map((l) => { const [hash, author, when, subject] = l.split('\x1f'); return { hash, author, when, subject }; }) };
   }));
 
-  ipcMain.handle('git:stashPush', guard(async (repoPath, message, includeUntracked) => {
+  ipcMain.handle('git:stashPush', guard(async (repoPath, message, includeUntracked, paths) => {
     if (message !== undefined && typeof message !== 'string') return bad('invalid-message');
+    // Parça seçmeli stash (GT4): yalnız verilen dosyalar; yol doğrulaması diğer dosya işlemleriyle aynı (depo dışı/`-` ile başlayan reddedilir)
+    let rel = null;
+    if (paths !== undefined) { rel = safeRelPaths(repoPath, paths); if (!rel) return bad('invalid-paths'); }
     const args = ['stash', 'push'];
     if (includeUntracked !== false) args.push('--include-untracked');
     if (message && message.trim()) args.push('-m', message.trim().slice(0, 200));
+    if (rel) args.push('--', ...rel);
     return runGit(args, repoPath);
   }));
   const stashDo = (act) => async (repoPath, index) => {

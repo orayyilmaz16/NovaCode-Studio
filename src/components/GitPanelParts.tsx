@@ -1,6 +1,6 @@
 import { ResizableBody } from './ResizableBody';
 import {
-  DownloadCloud, Plus, Minus, Undo2, ChevronRight, FileText
+  DownloadCloud, Plus, Minus, Undo2, ChevronRight, FileText, Archive
 } from 'lucide-react';
 import type { GitFile } from '../types';
 import { t } from '../i18n/uiText';
@@ -43,10 +43,11 @@ export interface FileRowProps {
   onStage: (f: GitFile) => void;
   onUnstage: (f: GitFile) => void;
   onDiscard: (f: GitFile) => void;
+  onStash?: (f: GitFile) => void;
   onResolve: (f: GitFile, side: 'ours' | 'theirs') => void;
 }
 
-export const FileRow: React.FC<FileRowProps> = ({ f, side, busy, onOpenDiff, onOpenFile, onStage, onUnstage, onDiscard, onResolve }) => {
+export const FileRow: React.FC<FileRowProps> = ({ f, side, busy, onOpenDiff, onOpenFile, onStage, onUnstage, onDiscard, onStash, onResolve }) => {
   const { dir, name } = splitPath(f.path);
   const letter = side === 'conflict' ? '!' : side === 'staged' ? f.index : f.untracked ? 'U' : f.worktree;
   return (
@@ -75,6 +76,11 @@ export const FileRow: React.FC<FileRowProps> = ({ f, side, busy, onOpenDiff, onO
               <DownloadCloud size={12} />
             </button>
           </>
+        )}
+        {side === 'unstaged' && onStash && (
+          <button className={iconBtn} title={t('scmStashFile')} aria-label={t('scmStashFile')} disabled={busy} onClick={() => onStash(f)}>
+            <Archive size={12} />
+          </button>
         )}
         {side === 'unstaged' && (
           <button className={iconBtn} title={t('gitDiscard')} aria-label={t('gitDiscard')} disabled={busy} onClick={() => onDiscard(f)}>
