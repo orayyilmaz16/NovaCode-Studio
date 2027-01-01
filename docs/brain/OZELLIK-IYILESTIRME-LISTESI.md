@@ -71,7 +71,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **AJ10** (P3) **Ajan davranış testleri (değerlendirme seti):** sabit görev kümesiyle yerel modellerin başarı ölçümü (kendi makinesinde; sonuç paylaşılmaz). *L · o* · KVKK: yok
 
 ## GT. Git, GitHub ve kaynak denetimi
-- [ ] **GT1** (P2) **Dal yönetimi paneli:** dal listesi, kaynak dalla karşılaştırma, silinen dalları geri getirme ipucu. *M · d* · KVKK: yok
+- [x] **GT1** (P2) **Dal yönetimi paneli:** dal listesi, kaynak dalla karşılaştırma, silinen dalları geri getirme ipucu. *M · d* — **Bitti 01.01.2027:** karşılaştırma ve silme zaten vardı; silince geri getirme ipucu eklendi, ayrı panel/toplu silme yok · KVKK: yok
 - [ ] **GT2** (P2) **İnteraktif rebase yardımcısı:** commit'leri sırala/birleştir/düzenle görsel arayüzü (güvenli yedek dalla). *L · y* · KVKK: yok
 - [x] **GT3** (P1) **Commit şablonu ve kontrol listesi:** `.gitmessage`/Conventional Commits ipucu, uzun başlık uyarısı. *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: commit şablonu, uzun başlık ve boş satır uyarısı · KVKK: yok
 - [ ] **GT4** (P2) **Stash yöneticisi:** adlandırma, parça seçmeli stash, diff önizleme. *M · d* · KVKK: yok

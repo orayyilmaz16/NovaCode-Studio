@@ -126,16 +126,16 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 3 not): `ROADMAP.md` (2), `docs/brain/OZELLIK-IYILESTIRME-LISTESI.md` (3), `CODE_OF_CONDUCT.md` (4)
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): yok · gerekçeli ayrık: 5
-- Kasa ölçümü: 47 aksiyon, 143 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 399 test dosyası
+- Kasa ölçümü: 47 aksiyon, 143 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 400 test dosyası
 - Doğrulama tarihi (>180 gün, `verified` ya da eski işaretle; "içerik hâlâ doğru mu?"): yok
 - Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.7 KB, tipik işe başlangıç ≈ 6390 jeton; en büyükler: security-kvkk 17.8 KB (+ayrıntı 38 KB), ui-design 16.9 KB (+ayrıntı 42 KB), ai-assistant 16.8 KB (+ayrıntı 139 KB)
 - Tutarsız sayı (canlı belgelerde "N aksiyon/tuval/iş akışı" ≠ gerçek): yok
 - Yazım denetimi (el yazısı notlar): ISO tarih 0, e-posta 0, anahtar kalıbı 0
 - Ön yazı şeması: 218 not, 193 notta `status`, 0 hata
-- Grafik bütçesi: 504/600 not; en çok bağlı 10 notun kenar payı %35 (uyarı eşiği %45); en büyük merkezler: MAP.md (473), SURUM-HARITASI.md (212), VERSIONS.md (174), actions/security-kvkk.md (109)
+- Grafik bütçesi: 505/600 not; en çok bağlı 10 notun kenar payı %35 (uyarı eşiği %45); en büyük merkezler: MAP.md (473), SURUM-HARITASI.md (212), VERSIONS.md (174), actions/security-kvkk.md (109)
 - Bağlantı üçgeni (aksiyon → ayrıntı → test → karar; bilgi): kararda anılmayan 5/47 (collab-invite, http-client, preview, sync-deploy, wiki), ayrıntısı olmayan 24/47, testsiz 0/47
 - Dizin hijyeni (hiçbir notun bağlamadığı tuval/Base/ek: yok; yalnız .gitkeep taşıyan klasör: `docs/brain/ekler`)
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/399
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/400
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
