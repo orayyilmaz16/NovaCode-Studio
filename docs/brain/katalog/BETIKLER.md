@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: npm betikleri ve scripts/ dosyalarının amacı ve sahibi aksiyon
-kaynak-ozeti: 85a243cb7d46
+kaynak-ozeti: 4635247deed2
 ---
 # Betikler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `85a243cb7d46`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `4635247deed2`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 ## npm betikleri (82)
 | Komut | Çalıştırır |

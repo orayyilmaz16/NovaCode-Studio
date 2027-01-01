@@ -148,7 +148,7 @@ function create(ctx) {
       cs: 'csharp', php: 'php', rb: 'ruby', lua: 'lua',
       md: 'markdown', markdown: 'markdown', py: 'python', rs: 'rust', go: 'go',
       c: 'cpp', cpp: 'cpp', h: 'cpp', hpp: 'cpp', java: 'java', sql: 'sql',
-      sh: 'shell', bash: 'shell', zsh: 'shell', ps1: 'shell', yaml: 'yaml', yml: 'yaml', http: 'http', rest: 'http', log: 'log'
+      sh: 'shell', bash: 'shell', zsh: 'shell', ps1: 'shell', yaml: 'yaml', yml: 'yaml', http: 'http', rest: 'http', log: 'log', toml: 'toml', zig: 'zig', kdl: 'kdl'
     };
     return map[ext] || 'plaintext';
   }

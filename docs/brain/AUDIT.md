@@ -82,7 +82,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Kalite ve arayüz
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| düşük | Q-ANY | `src/components/EditorArea.tsx:116,221,418…(+8)` | `any` kullanımı (strict tip güvenliği) (11×) |
+| düşük | Q-ANY | `src/components/EditorArea.tsx:117,222,419…(+8)` | `any` kullanımı (strict tip güvenliği) (11×) |
 | düşük | Q-ANY | `src/i18n/uiTextAiRest.ts:302` | `any` kullanımı (strict tip güvenliği) |
 | düşük | Q-ANY | `src/services/bookmarkEditor.ts:6` | `any` kullanımı (strict tip güvenliği) |
 | düşük | Q-ANY | `src/services/collabTalk.ts:69,120` | `any` kullanımı (strict tip güvenliği) (2×) |
@@ -127,16 +127,16 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 4 not): `ROADMAP.md` (2), `docs/brain/OZELLIK-IYILESTIRME-LISTESI.md` (3), `CODE_OF_CONDUCT.md` (4), `docs/brain/details/yeni-dil-ekleme-rehberi.md` (4)
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): yok · gerekçeli ayrık: 5
-- Kasa ölçümü: 47 aksiyon, 146 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 411 test dosyası
+- Kasa ölçümü: 47 aksiyon, 147 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 412 test dosyası
 - Doğrulama tarihi (>180 gün, `verified` ya da eski işaretle; "içerik hâlâ doğru mu?"): yok
-- Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.7 KB, tipik işe başlangıç ≈ 6394 jeton; en büyükler: security-kvkk 19.7 KB (+ayrıntı 38 KB), editor-tools 18.7 KB (+ayrıntı 20 KB), settings 17.3 KB (+ayrıntı 15 KB)
+- Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.7 KB, tipik işe başlangıç ≈ 6394 jeton; en büyükler: security-kvkk 19.7 KB (+ayrıntı 38 KB), settings 17.3 KB (+ayrıntı 15 KB), editor-tools 17.2 KB (+ayrıntı 23 KB)
 - Tutarsız sayı (canlı belgelerde "N aksiyon/tuval/iş akışı" ≠ gerçek): yok
 - Yazım denetimi (el yazısı notlar): ISO tarih 0, e-posta 0, anahtar kalıbı 0
-- Ön yazı şeması: 221 not, 196 notta `status`, 0 hata
-- Grafik bütçesi: 523/600 not; en çok bağlı 10 notun kenar payı %36 (uyarı eşiği %45); en büyük merkezler: MAP.md (480), SURUM-HARITASI.md (225), VERSIONS.md (187), actions/security-kvkk.md (110)
+- Ön yazı şeması: 222 not, 197 notta `status`, 0 hata
+- Grafik bütçesi: 526/600 not; en çok bağlı 10 notun kenar payı %36 (uyarı eşiği %45); en büyük merkezler: MAP.md (482), SURUM-HARITASI.md (226), VERSIONS.md (188), actions/security-kvkk.md (110)
 - Bağlantı üçgeni (aksiyon → ayrıntı → test → karar; bilgi): kararda anılmayan 5/47 (collab-invite, http-client, preview, sync-deploy, wiki), ayrıntısı olmayan 22/47, testsiz 0/47
 - Dizin hijyeni (hiçbir notun bağlamadığı tuval/Base/ek: yok; yalnız .gitkeep taşıyan klasör: `docs/brain/ekler`)
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/411
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/412
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 

@@ -14,6 +14,6 @@ Sekme bağlam menüsünde ve komut paletinde **Diskle karşılaştır**: sekmede
 ## Bağlantılar (otomatik)
 
 - **Üst aksiyon:** [[editor-tools]]
-- **Kardeş notlar:** [[editor-nav-4-tur]] · [[editor-tools-dorduncu-tur-24-12-2026]] · [[editor-tools-gezinti-izi-menusu-24-12-2026]] · [[editor-tools-sekme-gruplari-kaydedilmedi-ve-girinti-g]] · [[env-maske]] · [[sonraki-duzenleme]]
+- **Kardeş notlar:** [[editor-nav-4-tur]] · [[editor-tools-dorduncu-tur-24-12-2026]] · [[editor-tools-gezinti-izi-menusu-24-12-2026]] · [[editor-tools-p3-turu-01-01-2027]] · [[editor-tools-sekme-gruplari-kaydedilmedi-ve-girinti-g]] · [[env-maske]] · [[sonraki-duzenleme]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

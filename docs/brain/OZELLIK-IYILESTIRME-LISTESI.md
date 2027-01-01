@@ -111,7 +111,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **DL3** (P2) **Hızlı düzeltmeler ve yeniden düzenleme:** yeniden adlandır, işlev çıkar, import düzenle (LSP'ye bağlı). *M · o* · KVKK: yok
 - [ ] **DL4** (P3) **Kod parçacığı (snippet) mağazası:** yerel kitaplık + dışa/içe aktarma + değişken önizleme. *M · d* · KVKK: yok
 - [ ] **DL5** (P3) **Emmet ve JSX/Vue/Svelte ipuçları** için dil yapılandırması ve test seti. *M · d* · KVKK: yok
-- [ ] **DL6** (P3) **Sözdizimi renklendirme paketleri:** ek diller (TOML, KDL, Zig vb.) için hafif tanım ekleme. *S · d* · KVKK: yok
+- [x] **DL6** (P3) **Sözdizimi renklendirme paketleri:** ek diller (TOML, KDL, Zig vb.) için hafif tanım ekleme. *S · d* · KVKK: yok — **Bitti 01.01.2027:** TOML, Zig, KDL eklendi
 - [ ] **DL7** (P2) **Çağrı hiyerarşisi ve tür hiyerarşisi paneli:** LSP olanaklarına bağlı (H6 ile bağlı). *L · o* · KVKK: yok
 - [x] **DL8** (P3) **Yorum/TODO taraması:** çalışma alanı TODO/FIXME paneli, etiket yapılandırması (görev panosu var; tarama kapsamı genişler). *S · d* · KVKK: yok — **Bitti 01.01.2027:** denetimde zaten vardı: TODO/FIXME araması ve panosu (SearchPanel, todoSearch)
 - [ ] **DL9** (P3) **Belgelendirme ipuçları:** işlev üzerinde tür/belge kartı, bağlantılı dış belge (yalnız kullanıcı tıklayınca). *M · d* · KVKK: dış bağlantı yalnız tıklamayla
