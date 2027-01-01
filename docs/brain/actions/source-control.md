@@ -89,6 +89,6 @@ Dal seçicide dal silinince git'in `Deleted branch x (was abc1234)` çıktısın
 - **Komşu aksiyonlar:** [[git-github]] (kod ×1, test ×4)
 - **Son devir notları:** [[20270101-102157-gt1-dal-ipucu-1b5b|01.01.2027 · gt1-dal-ipucu]] · [[20261231-220720-ana-dala-push-f546|31.12.2026 · ana-dala-push]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etiketi)|10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etik…]] · [[karar-2026-12#06.12.2026 — sürüm Biçim-farkı denetimi sınırı|06.12.2026 — [sürüm  Biçim-farkı denetimi sınırı]] · [[karar-2026-12#06.12.2026 — sürüm Depo About ve etiketleri (kurucu isteği)|06.12.2026 — [sürüm  Depo About ve etiketleri (kurucu i…]] · [[karar-2026-12#04.12.2026 — ci Yalnız biçim farkı Git değişikliği sayılmaz; CI sağlamlaştırma|04.12.2026 — [ci  Yalnız biçim farkı Git değişikliği sa…]] · [[karar-2026-11#28.11.2026 (Sürüm hattı bot birleşmesi etiketi ve yayını tetiklemez)|28.11.2026 (Sürüm hattı: bot birleşmesi etiketi ve yayı…]]
-- **Son sürümler (tahmini):** [[v1.40.0]] · [[v1.23.2]] · [[v1.13.4]]
+- **Son sürümler (tahmini):** [[v1.44.47]] · [[v1.40.0]] · [[v1.23.2]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
