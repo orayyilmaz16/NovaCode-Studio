@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20270101-101026-eklenti-guven-ozeti-0c12|improve · Eklenti güven özeti]] → [[extensions]] · [[preview]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

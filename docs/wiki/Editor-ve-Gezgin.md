@@ -178,3 +178,5 @@ Proje klasöründe `docs/brain` varsa komut paletinde "Proje beyni" yaz: notlar�
 - **Sekme menüsü:** sağ tıkla "Gezginde göster" dosyayı işletim sisteminin dosya yöneticisinde seçili açar.
 
 - **Ayar araması eşanlamlıları:** "font", "autosave", "prettier", "wrap" gibi İngilizce/Türkçe eşanlamlı terimler doğru ayarı bulur.
+
+- **Eklenti güven özeti:** yüklü eklenti kartı kaynağı, yayıncıyı, yükleme tarihini ve kod çalıştırıp çalıştırmadığını gösterir.

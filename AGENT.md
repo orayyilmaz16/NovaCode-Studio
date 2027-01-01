@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 01.01.2027: EK1 bitti: yüklü kartta güven satırı (trustSummary). Kalan P2: GT1 dal paneli, TR3 çalıştırma yapılandırmaları, OR1 ortak oturum güvenliği. <!-- alan: extensions -->
 - 01.01.2027: PF2 bitti: bellek kartı (memory-metrics.cjs, 6 denetim); gerçek Electron'da elle denenmedi. Kalan P2: EK1, GT1, TR3, OR1. <!-- alan: monitoring -->
 - 01.01.2027: HD1 bitti: koşullu kesme noktası ve günlük noktası (debug-bp.cjs, 13 denetim); gerçek Node hata ayıklamada elle denenmedi. Kalan P2 adayları: PF2, EK1, GT1, TR3, OR1, PR2 denetimi (PR2 zaten var). <!-- alan: debugging -->
 - 01.01.2027: GV3 bitti: commit öncesi gizli bilgi taraması (secret-scan.cjs, 14 denetim; IPC git:secretScan). AJ5 zaten vardı. Sıradaki P2: PF2 bellek göstergesi, EK1 eklenti güven özeti, GZ1/GZ4/GT1/GT4 denetimi. <!-- alan: security-kvkk -->
@@ -164,5 +165,4 @@ Kurallar:
 - 01.01.2027: GV2 bitti: Yerel verilerim paneli (localData.ts, 9 denetim). Denetim: YZ2, YZ6, BS3, ER2 kodda zaten vardı; kalan gerçekten eksik P1: GZ5 (değiştir önizlemesi), DL2, BS1, GV1, TR2. <!-- alan: security-kvkk -->
 - 01.01.2027: HD3/ED3/GT7 belge notları tamamlandı (security-kvkk, ui-design, i18n, README). <!-- alan: security-kvkk -->
 - 01.01.2027: HD3 bitti: Yalnız başarısızları çalıştır (testrun-filter.cjs, 15 denetim). Gerçek pencerede jest/vitest ile denenmedi; kalan P1: GV1, GV2, BS1, BS3, ER2, DL2, YZ2, YZ6, GZ5, TR2. <!-- alan: testing -->
-- 01.01.2027: GT7 bitti: ana dala push onayı (pushGuarded, 6 denetim). Denetim: KS3 ve GT3 zaten vardı. Kalan P1 gerçekten eksik olanlar: HD3 yalnız başarısızları çalıştır, GV1 gizlilik panosu, GV2 yerel veri dışa aktar/sil, BS1 tur. <!-- alan: source-control -->
 <!-- durum:end -->

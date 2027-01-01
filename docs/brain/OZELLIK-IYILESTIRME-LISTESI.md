@@ -138,7 +138,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **OR8** (P3) **Eşitleme sunucusu sağlık sayfası:** bağlantı gecikmesi, oda sayısı (yerel yönetici görünümü). *S · d* · KVKK: yok
 
 ## EK. Eklentiler, MCP ve geliştirici API
-- [ ] **EK1** (P2) **Eklenti güven özeti:** her eklenti için izinler, imza durumu, son güncelleme, indirme kaynağı tek kartta. *S · d* · KVKK: yok
+- [x] **EK1** (P2) **Eklenti güven özeti:** her eklenti için izinler, imza durumu, son güncelleme, indirme kaynağı tek kartta. *S · d* — **Bitti 01.01.2027:** yüklü kartta tek satır (kaynak, yayıncı, tarih, kod çalıştırmaz); imza/izin onay kutusunda · KVKK: yok
 - [ ] **EK2** (P2) **Eklenti çakışma ve performans uyarısı:** başlangıç süresine etkisi ölçümü, "yavaş eklenti" ipucu. *M · o* · KVKK: yok
 - [ ] **EK3** (P3) **Eklenti ayarları arayüzü:** eklentinin şemadan ayar sayfası üretmesi. *M · o* · KVKK: yok
 - [ ] **EK4** (P2) **MCP sunucu şablonları ve test aracı:** yeni MCP sunucusu ekleme sihirbazı, araç çağrısı deneme paneli, izin özeti. *M · o* · KVKK: araç çıktısı yerelde; uzak MCP için açık onay
