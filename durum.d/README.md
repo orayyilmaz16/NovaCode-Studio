@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20270101-080547-gv3-gizli-tarama-a3d9|01.01.2027 · gv3-gizli-tarama]] → [[security-kvkk]]
 - [[20270101-075539-ks1-esanlam-0777|01.01.2027 · ks1-esanlam]] → [[settings]]
 - [[20270101-073745-gd2-doctor-d7bf|01.01.2027 · gd2-doctor]] → [[docs/brain/actions/audit|audit]]
 - [[20270101-063212-p1-turu-99b2|01.01.2027 · p1-turu]] → [[docs/brain/actions/audit|audit]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261228-073201-beta-istemcide-dogrulandi-b05f|28.12.2026 · beta-istemcide-dogrulandi]] → [[versioning]]
 - [[20261228-053129-beta-kanali-ayar-hatasi-ca7e|28.12.2026 · beta-kanali-ayar-hatasi]] → [[versioning]]
 - [[20261228-052029-beta-1-43-1-yayinda-70d9|28.12.2026 · beta-1-43-1-yayinda]] → [[versioning]]
-- [[20261227-192005-github-giris-denendi-fa6d|27.12.2026 · github-giris-denendi]] → [[git-github]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

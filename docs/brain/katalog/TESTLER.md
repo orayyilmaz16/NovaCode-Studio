@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 79b4193037a6
+kaynak-ozeti: 9bce95301c52
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `79b4193037a6`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `9bce95301c52`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 397 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
@@ -312,7 +312,7 @@ kaynak-ozeti: 79b4193037a6
 | `search-scope.test.cjs` | Proje araması dosya kapsamı (electron/workspace/search-glob.cjs + search.cjs): glob ayrıştırma, dahil/hariç, gerçek arama ve bul-değiştir ön | [[actions/search-palette|search-palette]] |
 | `search-smart.test.cjs` | Arama akıllı algoritma testleri: sorgu analizi, terim genişletme, sıralama (idf/kapsam/yakınlık/yol önceliği), öneri. | [[actions/search-palette|search-palette]] |
 | `secret-mask.test.cjs` | Sır maskeleme (src/services/secretMask.ts) ve sohbet Markdown dışa aktarma (aiClient.sessionToMarkdown). | [[actions/ai-assistant|ai-assistant]] |
-| `secret-scan.test.cjs` | Gizli değer sezgisi (src/services/secretScan.ts): anahtar/parola/belirteç/özel anahtar/.env izi. Test değerleri parçalı yazılır (sır tarayıc | [[actions/ai-assistant|ai-assistant]] |
+| `secret-scan.test.cjs` | electron/security/secret-scan.cjs + commit öncesi uyarı (GV3). Sahte anahtarlar parça parça kurulur (depo taramalarında sahte bulgu çıkmasın | [[actions/ai-assistant|ai-assistant]], [[actions/security-kvkk|security-kvkk]] |
 | `secrets.test.cjs` | Gizli değer deposu testleri (electron/security/secrets.cjs: secrets:has / secrets:get / secrets:set). | [[actions/security-kvkk|security-kvkk]] |
 | `semindex.test.cjs` | Yerel anlamsal kod dizini (G18): sahte yerel Ollama (/api/tags, /api/embed) ile kurma, artımlı güncelleme, sorgu, gizli dosya/kod metni önbe | [[actions/search-palette|search-palette]] |
 | `services.test.cjs` | Saf servis testleri (T-02): previewKind, lang, terminalText, recentFolders, session, collabRoom, problems.normPath, settings büyük dosya yar | [[actions/settings|settings]] |

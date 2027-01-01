@@ -986,6 +986,7 @@ export interface ElectronBridge {
   gitInit: (repoPath: string) => Promise<GitResult>;
   gitDiffFile: (repoPath: string, opts: GitDiffRequest) => Promise<GitDiffResult>;
   /** Çalışma ağacı farkı (sohbet @diff bağlamı): gizli dosyalar atılmış, en çok 60 KB. */
+  gitSecretScan: (repoPath: string, opts?: { all?: boolean }) => Promise<{ success: true; findings: { file: string; line: number; rule: string }[] } | { success: false; error: string }>;
   gitDiffText: (repoPath: string) => Promise<{ success: true; text: string; files: number; dropped: number; truncated: boolean } | { success: false; error: string }>;
   /** Sahne boşken tüm değişiklikleri (gizli dosyalar hariç) sahneleyip commit eder; hata olursa dizin geri alınır. */
   gitCommitAll: (repoPath: string, message: string) => Promise<GitResult>;

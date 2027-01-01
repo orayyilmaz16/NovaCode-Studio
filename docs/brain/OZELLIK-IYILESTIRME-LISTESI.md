@@ -63,7 +63,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **AJ2** (P2) **Görev şablonları:** sık işler için parametreli ajan görevi ("bağımlılık güncelle ve test et"), onay kapılarıyla. *M · o* · KVKK: yok
 - [ ] **AJ3** (P2) **Ajan izin profilleri:** "salt oku", "dosya yaz", "komut çalıştır" gibi hazır profiller, proje başına hatırlama. *M · y* · KVKK: yok (güvenlik: varsayılan en kısıtlı)
 - [ ] **AJ4** (P3) **Zamanlanmış/olay tetikli görevler:** kaydetmede, commit'te yerel kancalar (kullanıcı tanımlı, onaylı). *L · y* · KVKK: yok
-- [ ] **AJ5** (P2) **Ajan maliyet/süre göstergesi:** belirteç ve süre sayacı, durdurma eşiği. *S · d* · KVKK: yok
+- [x] **AJ5** (P2) **Ajan maliyet/süre göstergesi:** belirteç ve süre sayacı, durdurma eşiği. *S · d* — **Bitti 01.01.2027:** denetimde büyük ölçüde vardı: mesaj başına ve oturum toplam belirteç, koşu süresi (usageStats); durdurma eşiği yok · KVKK: yok
 - [ ] **AJ6** (P3) **Alt ajan paralelliği için kaynak sınırı:** eşzamanlı görev sayısı, bellek uyarısı (delegasyon ayarıyla bağlı). *M · o* · KVKK: yok
 - [ ] **AJ7** (P2) **Onay penceresi iyileştirmesi:** komutun etkisini sade dille açıklama (cmd-effects), "bu oturumda hep izin ver" yerine dar kapsamlı izin. *M · o* · KVKK: yok
 - [ ] **AJ8** (P2) **Ajan görev planı editörü:** planı adımlar olarak düzenleme, sırayı/öncelik değiştirme, adım atlama. *L · o* · KVKK: yok
@@ -191,7 +191,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 ## GV. Güvenlik, gizlilik ve KVKK özellikleri
 - [ ] **GV1** (P1) **Gizlilik panosu:** uygulamanın hangi ağ adreslerine ne zaman gittiği (yalnız yerel kayıt, kullanıcı görür), bu oturumda giden istek sayısı. *M · d* · KVKK: yerel kayıt, içerik yok, oturumla sınırlı
 - [x] **GV2** (P1) **Verilerimi dışa aktar ve sil:** yerel depo anahtarlarını (tercih/içerik) listeleme, dışa aktarma ve "hepsini temizle" (kayıt: scripts/storage-keys.json). *M · d* — **Bitti 01.01.2027:** Ayarlar > Hakkında > Yerel verilerim (özet, dışa aktar, içeriği/hepsini sil) · KVKK: KVKK m.11 hakları için yerel karşılık; silme kalıcı
-- [ ] **GV3** (P2) **Gizli bilgi tarayıcısı (çalışma alanı):** commit öncesi gizli anahtar kalıbı uyarısı (yerel, kural listesi). *M · d* · KVKK: yerel
+- [x] **GV3** (P2) **Gizli bilgi tarayıcısı (çalışma alanı):** commit öncesi gizli anahtar kalıbı uyarısı (yerel, kural listesi). *M · d* — **Bitti 01.01.2027:** commit öncesi tarama ve onay (yalnız dosya/satır/kural, değer yok); çalışma alanının tamamı değil, eklenen satırlar · KVKK: yerel
 - [ ] **GV4** (P2) **Çalışma alanı güveni iyileştirmesi:** klasör bazlı güven kaydı yönetimi, güveni geri alma, güvensiz modda neyin kapalı olduğunu özetleme. *M · o* · KVKK: yok
 - [ ] **GV5** (P2) **Bağımlılık güvenlik uyarıları:** `npm audit`/OSV sonucu gösterimi (yalnız kullanıcı isteğiyle ağ). *M · o* · KVKK: paket adları OSV'ye gider; istek anında bilgi
 - [ ] **GV6** (P3) **Dosya izinleri görünümü ve ikili dosya uyarıları** (çalıştırılabilir dosya açarken). *S · d* · KVKK: yok

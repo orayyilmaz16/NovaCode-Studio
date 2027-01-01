@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Koddaki process.env adları ve iş akışı değişkenleri (değer yok)
-kaynak-ozeti: f4c24c34190c
+kaynak-ozeti: f105ca0f7bdf
 ---
 # Ortam değişkeni envanteri
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `f4c24c34190c`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `f105ca0f7bdf`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-Kod içinde `process.env` ile okunan adlar (102) ve iş akışı değişkenleri (`vars.*`, 2). **Değer yazılmaz.**
+Kod içinde `process.env` ile okunan adlar (103) ve iş akışı değişkenleri (`vars.*`, 2). **Değer yazılmaz.**
 
 ## Kodda okunan
 | Ad | Okunduğu dosyalar |
@@ -112,6 +112,7 @@ Kod içinde `process.env` ile okunan adlar (102) ve iş akışı değişkenleri 
 | `SHELL` | `electron/terminal/pty.cjs` |
 | `SMOKE_RENDER_BUDGET_MS` | `scripts/smoke-ui.cjs` |
 | `SSH_AUTH_SOCK` | `electron/remote/ssh.cjs`, `scripts/tests/ssh-sftp.test.cjs` |
+| `TOKEN_VALUE` | `scripts/tests/secret-scan.test.cjs` |
 | `XDG_CONFIG_HOME` | `scripts/perf-report.cjs` |
 | `ZDOTDIR` | `electron/terminal/shell-integration.cjs` |
 
