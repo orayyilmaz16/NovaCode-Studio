@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-- [[20270101-080547-commit-gizli-tarama-b0ce|feat · Gizli bilgi uyarısı]] → [[git-github]] · [[docs/brain/actions/audit|audit]] · [[doc-sync]]
+_Şu an parça yok._
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

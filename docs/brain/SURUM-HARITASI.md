@@ -6,10 +6,11 @@ type: harita
 
 > `scripts/vault.mjs` üretir; **elle düzenleme**. Aksiyon eşleşmesi sürüm notunun metnine göre **tahminidir** (aksiyon tetikleyicileri); kamuya açık `release-notes/` dosyalarına dokunulmaz. Bağlam: [[MAP]].
 
-163 sürüm.
+164 sürüm.
 
 | Sürüm | Etkilenen aksiyonlar (tahmini) |
 |---|---|
+| [[v1.44.44]] | — |
 | [[v1.44.43]] | [[settings]] · [[search-palette]] |
 | [[v1.44.42]] | — |
 | [[v1.44.41]] | [[terminal]] · [[testing]] |

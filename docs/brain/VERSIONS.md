@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.44 | 01.01.2027 | patch | 1 new: Secret warning | [v1.44.44](../../release-notes/v1.44.44.md) |
 | v1.44.43 | 01.01.2027 | patch | 1 improved: Settings search | [v1.44.43](../../release-notes/v1.44.43.md) |
 | v1.44.42 | 01.01.2027 | patch | 1 new: My local data | [v1.44.42](../../release-notes/v1.44.42.md) |
 | v1.44.41 | 31.12.2026 | patch | 1 new: Test panel | [v1.44.41](../../release-notes/v1.44.41.md) |
