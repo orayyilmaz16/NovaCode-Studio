@@ -188,3 +188,5 @@ Proje klasöründe `docs/brain` varsa komut paletinde "Proje beyni" yaz: notlar�
 - **Durum çubuğu öğeleri:** Ayarlar > Görünüm'den son commit, girinti, kodlama, satır yazarı ve satır sonu öğelerini tek tek gizleyebilirsin.
 
 - **Güç tasarrufu:** Ayarlar > Görünüm > Güç tasarrufu; Otomatik seçiliyken pildeyken animasyonlar kapanır.
+
+- **Kayıtlı aramalar:** arama panelindeki yer imi düğmesiyle sorguyu, seçenekleri ve kapsamı adla kaydet; tek tıkla yeniden uygula.

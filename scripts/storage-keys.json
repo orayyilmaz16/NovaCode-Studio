@@ -258,6 +258,10 @@
   "tur": "tercih",
   "dosya": "services/scrollSync.ts"
  },
+ "nova.search.saved.v1": {
+  "tur": "icerik",
+  "dosya": "services/savedSearches.ts"
+ },
  "nova.search.history.v1": {
   "tur": "icerik",
   "dosya": "components/SearchPanel.tsx"

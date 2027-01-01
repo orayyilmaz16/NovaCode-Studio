@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { RecipePicker } from './RecipePicker';
 import { StructuralSearch } from './StructuralSearch';
+import { SavedSearchMenu } from './SavedSearchMenu';
 import { CaseSensitive, ChevronRight, Crosshair, History, ListFilter, Regex, Replace, Search as SearchIcon, Sparkles, WholeWord, X, Zap } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import { FileTypeIcon } from './FileTypeIcon';
@@ -426,6 +427,7 @@ export const SearchPanel: React.FC<Props> = ({ hasFolder, onOpenResult, dirtyPat
           <button className={tog(caseSensitive)} onClick={() => { setCase((v) => !v); setPreview(null); }} title={t('searchCase')} aria-label={t('searchCase')} aria-pressed={caseSensitive}><CaseSensitive size={14} /></button>
           {mode === 'exact' && <button className={tog(wholeWord)} onClick={() => { setWholeWord((v) => !v); setPreview(null); }} title={t('srWord')} aria-label={t('srWord')} aria-pressed={wholeWord}><WholeWord size={14} /></button>}
           {mode === 'exact' && <button className={tog(regex)} onClick={() => { setRegex((v) => !v); setPreview(null); }} title={t('searchRegex')} aria-label={t('searchRegex')} aria-pressed={regex}><Regex size={14} /></button>}
+          {mode === 'exact' && <SavedSearchMenu current={{ query, caseSensitive, regex, wholeWord, include: incRaw, exclude: exc }} onApply={(sv) => { setQuery(sv.query); setCase(sv.caseSensitive); setRegex(sv.regex); setWholeWord(sv.wholeWord); setPreset(null); setInc(sv.include); setExc(sv.exclude); setScopeOpen(!!(sv.include || sv.exclude)); setPreview(null); setNote(null); }} />}
           <button className={tog(scopeOpen || scopeOn)} onClick={() => setScopeOpen((v) => !v)} title={scopeOn ? t('srScopeOn') : t('srScopeToggle')} aria-label={t('srScopeToggle')} aria-pressed={scopeOpen} aria-expanded={scopeOpen}><ListFilter size={14} /></button>
           {mode === 'ai' && (
             <button
