@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.42 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Yerel verilerim:** Ayarlar > Hakkında'da cihazdaki yerel kayıtların özeti, dışa aktarma (varsayılan yalnız tercihler) ve silme (içerik ya da hepsi). Veri yalnız cihazda kalır.
+
+### English
+#### New features
+- **My local data:** Settings > About now shows a summary of local entries on this device, lets you export (preferences only by default) and delete them (content or everything). Data stays on the device.
+
 ## 1.44.41 - 31.12.2026
 <!-- level: patch -->
 ### Türkçe

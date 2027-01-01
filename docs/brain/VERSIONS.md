@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.42 | 01.01.2027 | patch | 1 new: My local data | [v1.44.42](../../release-notes/v1.44.42.md) |
 | v1.44.41 | 31.12.2026 | patch | 1 new: Test panel | [v1.44.41](../../release-notes/v1.44.41.md) |
 | v1.44.40 | 31.12.2026 | patch | 1 improved: Safer push | [v1.44.40](../../release-notes/v1.44.40.md) |
 | v1.44.39 | 31.12.2026 | patch | 1 improved: Tab menu | [v1.44.39](../../release-notes/v1.44.39.md) |
