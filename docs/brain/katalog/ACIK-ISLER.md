@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Devir notlarındaki açık işler: tarih, alan, metin, otomatik doğrulama var mı
-kaynak-ozeti: da6a9141c0d5
+kaynak-ozeti: 6743cd65c16e
 ---
 # Açık işler
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `da6a9141c0d5`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `6743cd65c16e`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-36 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
+37 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
 
 | Tarih | Not | Alan | Açık iş | Doğrulama |
 |---|---|---|---|---|
@@ -47,3 +47,4 @@ kaynak-ozeti: da6a9141c0d5
 | 31.12.2026 | editorconfig | editor-tools | ED3 indent/eol kapsamı. | yok |
 | 01.01.2027 | p1-turu | audit | GV1 gizlilik panosu (ağ isteği ana bilgisayar günlüğü, kapsam sınırı açık yazılmalı); DL2b biçimlendirici seçimi; sıradaki P2 maddeleri. | yok |
 | 01.01.2027 | or1-tasarim | collab-invite | OR1 için kurucu kararları (davet üretimi, varsayılan rol/süre, belirteç geçişi) bekleniyor, kod yazılmadı. | yok |
+| 01.01.2027 | p3-siralama-onerisi | audit | kurucu kararları OR1 (4 karar), B2, B5, B6, B9, C10. | yok |

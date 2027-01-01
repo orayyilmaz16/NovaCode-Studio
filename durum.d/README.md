@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20270101-143307-p3-siralama-onerisi-6fe0|01.01.2027 · p3-siralama-onerisi]] → [[docs/brain/actions/audit|audit]]
 - [[20270101-141317-gz6-kayitli-arama-1ab5|01.01.2027 · gz6-kayitli-arama]] → [[search-palette]]
 - [[20270101-131332-ed5-denetim-14d2|01.01.2027 · ed5-denetim]] → [[editor-tools]]
 - [[20270101-123307-pf6-guc-tasarrufu-bc50|01.01.2027 · pf6-guc-tasarrufu]] → [[settings]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261231-201537-proje-dalga-2-6009|31.12.2026 · proje-dalga-2]] → [[versioning]]
 - [[20261231-195103-proje-g4d-7a1e|31.12.2026 · proje-g4d]] → [[security-kvkk]]
 - [[20261231-193314-proje-g4c-bfe8|31.12.2026 · proje-g4c]] → [[security-kvkk]]
-- [[20261231-182318-proje-g4b-a8aa|31.12.2026 · proje-g4b]] → [[security-kvkk]]
 - [[20261231-181241-proje-g3b-857d|31.12.2026 · proje-g3b]] → [[monitoring]]
 - [[20261231-165856-proje-dalga-6d-69b1|31.12.2026 · proje-dalga-6d]] → [[ui-design]]
 - [[20261231-153152-proje-dalga-6-hazirlik-3508|31.12.2026 · proje-dalga-6-hazirlik]] → [[security-kvkk]]
