@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.59 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Günlük dosyaları:** .log dosyaları zaman damgası, seviye ve yığın izine göre renklenir.
+
+### English
+#### Improvements
+- **Log files:** .log files are highlighted by timestamp, level and stack trace.
+
 ## 1.44.58 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe
