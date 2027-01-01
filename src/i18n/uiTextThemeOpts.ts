@@ -394,6 +394,21 @@ export const THEME_OPTS_TEXT = {
   set_statusBarVisible: {
     tr: "Durum çubuğunu göster", en: "Show status bar", de: "Statusleiste anzeigen", ru: "Показывать строку состояния", ar: "إظهار شريط الحالة", es: "Mostrar barra de estado", fr: "Afficher la barre d’état", az: "Status panelini göstər",
   },
+  set_stShowLastCommit: {
+    tr: "Durum çubuğunda son commit", en: "Last commit in status bar", de: "Letzter Commit in der Statusleiste", ru: "Последний коммит в строке состояния", ar: "آخر commit في شريط الحالة", es: "Último commit en la barra de estado", fr: "Dernier commit dans la barre d'état", az: "Status panelində son commit",
+  },
+  set_stShowIndent: {
+    tr: "Durum çubuğunda girinti", en: "Indentation in status bar", de: "Einrückung in der Statusleiste", ru: "Отступы в строке состояния", ar: "المسافة البادئة في شريط الحالة", es: "Sangría en la barra de estado", fr: "Indentation dans la barre d'état", az: "Status panelində girinti",
+  },
+  set_stShowEncoding: {
+    tr: "Durum çubuğunda kodlama", en: "Encoding in status bar", de: "Kodierung in der Statusleiste", ru: "Кодировка в строке состояния", ar: "الترميز في شريط الحالة", es: "Codificación en la barra de estado", fr: "Encodage dans la barre d'état", az: "Status panelində kodlaşdırma",
+  },
+  set_stShowBlame: {
+    tr: "Durum çubuğunda satır yazarı", en: "Line author (blame) in status bar", de: "Zeilenautor (Blame) in der Statusleiste", ru: "Автор строки (blame) в строке состояния", ar: "مؤلف السطر (blame) في شريط الحالة", es: "Autor de línea (blame) en la barra de estado", fr: "Auteur de la ligne (blame) dans la barre d'état", az: "Status panelində sətir müəllifi (blame)",
+  },
+  set_stShowEol: {
+    tr: "Durum çubuğunda satır sonu (LF/CRLF)", en: "Line ending (LF/CRLF) in status bar", de: "Zeilenende (LF/CRLF) in der Statusleiste", ru: "Конец строки (LF/CRLF) в строке состояния", ar: "نهاية السطر (LF/CRLF) في شريط الحالة", es: "Fin de línea (LF/CRLF) en la barra de estado", fr: "Fin de ligne (LF/CRLF) dans la barre d'état", az: "Status panelində sətir sonu (LF/CRLF)",
+  },
   set_aiButtonVisible: {
     tr: "Yapay zekâ düğmesini başlıkta göster", en: "Show AI button in the title bar", de: "KI-Schaltfläche in der Titelleiste anzeigen", ru: "Показывать кнопку ИИ в заголовке", ar: "إظهار زر الذكاء الاصطناعي في شريط العنوان", es: "Mostrar el botón de IA en la barra de título", fr: "Afficher le bouton IA dans la barre de titre", az: "Başlıqda süni intellekt düyməsini göstər",
   },

@@ -3,6 +3,7 @@ import type { Dispatch } from 'react';
 import type { GithubAuthStatus } from '../types';
 import type { SetStateAction } from 'react';
 import type { SidebarTab } from '../services/panelLayout';
+import { useSettingValue } from '../services/SettingsContext';
 import { t } from '../i18n/uiText';
 import { Server, GitBranch, RefreshCcw, UserRound, GitCommitHorizontal } from 'lucide-react';
 import { LazyPanel } from './ErrorBoundary';
@@ -48,6 +49,12 @@ export interface AppStatusBarProps {
 
 /** App.tsx'ten ayrıldı (davranış aynı): sunumsal blok; durum App'te kalır. */
 export function AppStatusBar({ statusBarVisible, remoteHost, setRemoteMenu, gitStatus, setPicker, statusBarSync, syncing, changeCount, pickSidebar, trustState, openProblems, auth, noticeShown, gitNotice, setUpdateDlg, activeFile, currentRootPath, histMenu, setHistMenu, lastCommit, agoTick, setPalette, tabSize, setCompMenu, openSettingsAt }: AppStatusBarProps) {
+  // Durum çubuğu öğeleri (KS7): her biri Ayarlar > Görünüm'den kapatılabilir; varsayılan hepsi açık
+  const showLastCommit = useSettingValue('stShowLastCommit') !== false;
+  const showIndent = useSettingValue('stShowIndent') !== false;
+  const showEncoding = useSettingValue('stShowEncoding') !== false;
+  const showBlame = useSettingValue('stShowBlame') !== false;
+  const showEol = useSettingValue('stShowEol') !== false;
   return (
     <>
       {/* Durum çubuğu: yalnız anlamlı bilgiler */}
@@ -97,7 +104,7 @@ export function AppStatusBar({ statusBarVisible, remoteHost, setRemoteMenu, gitS
             {noticeShown && gitNotice && <span className={`status-item ${gitNotice.ok ? 'text-emerald-300' : 'text-rose-300'} max-w-[40vw] truncate`} title={gitNotice.text}>{gitNotice.text}</span>}
             <ProductHost onAllNotes={() => setUpdateDlg('notes')} /><UpdateIndicator onOpen={() => setUpdateDlg('update')} />
             {activeFile?.isModified && <span className="status-item text-amber-300">{t('stUnsaved')}</span>}
-            {gitStatus.isRepo && currentRootPath && (
+            {showLastCommit && gitStatus.isRepo && currentRootPath && (
               <button
                 className="status-item"
                 data-active={!!histMenu}
@@ -121,10 +128,10 @@ export function AppStatusBar({ statusBarVisible, remoteHost, setRemoteMenu, gitS
             {activeFile && (
               <>
                 {!activeFile.diff && <StatusCursor onOpen={() => setPalette(':')} />}
-                <StatusIndent fallbackSize={tabSize} />
-                <span className="status-item hidden @lg:inline-flex">UTF-8</span>
-                {!activeFile.diff && currentRootPath && activeFile.path && gitStatus.isRepo && <StatusBlame repo={currentRootPath} filePath={activeFile.path} />}
-                {!activeFile.diff && <StatusEol />}
+                {showIndent && <StatusIndent fallbackSize={tabSize} />}
+                {showEncoding && <span className="status-item hidden @lg:inline-flex">UTF-8</span>}
+                {showBlame && !activeFile.diff && currentRootPath && activeFile.path && gitStatus.isRepo && <StatusBlame repo={currentRootPath} filePath={activeFile.path} />}
+                {showEol && !activeFile.diff && <StatusEol />}
                 {!activeFile.diff && <StatusCompletion onOpenMenu={setCompMenu} />}
                 {!activeFile.diff && <StatusFormatter fileName={activeFile.name} onOpenSettings={() => openSettingsAt('formatOnSave')} />}
                 <StatusLsp fileName={activeFile.name} />

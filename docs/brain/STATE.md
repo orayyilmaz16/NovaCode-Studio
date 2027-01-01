@@ -101,21 +101,21 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 |---|---|---|---|
 | Ana süreç ve preload | 115 | 21385 | `git.cjs` 1054, `ai.cjs` 974, `fs-ipc.cjs` 747 |
 | Arayüz kabuğu | 3 | 2324 | `types.ts` 1152, `App.tsx` 1122, `main.tsx` 50 |
-| Bileşenler | 196 | 30468 | `SettingsPage.tsx` 1204, `FileTree.tsx` 1153, `GitPanel.tsx` 1145 |
+| Bileşenler | 196 | 30475 | `SettingsPage.tsx` 1204, `FileTree.tsx` 1153, `GitPanel.tsx` 1145 |
 | Servisler | 280 | 21843 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 374 |
-| i18n | 53 | 13070 | `uiText.ts` 1075, `uiTextAgentWin.ts` 902, `uiTextDev.ts` 838 |
+| i18n | 53 | 13085 | `uiText.ts` 1075, `uiTextAgentWin.ts` 902, `uiTextDev.ts` 838 |
 | Betikler | 99 | 15299 | `e2e-live.cjs` 2662, `vault.mjs` 1628, `health-monitor.mjs` 679 |
-| Testler | 406 | 32443 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
+| Testler | 407 | 32459 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
 | Sunucu | 2 | 587 | `sync-server.mjs` 451, `analytics-server.mjs` 136 |
 
 ## IPC kanalları
 358 kanal; tam liste: [[IPC-REFERANS]] (`docs/brain/katalog/IPC-REFERANS.md`, bu betikle üretilir). Görsel harita: [[IPC.canvas]].
 
 ## i18n
-- 2031 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 2036 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
-159 ayar, 13 kategori; tam tablo: [[AYARLAR]] (`docs/brain/katalog/AYARLAR.md`). Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
+164 ayar, 13 kategori; tam tablo: [[AYARLAR]] (`docs/brain/katalog/AYARLAR.md`). Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
 
 ## Depo bilgileri (GitHub About)
 - Açıklama: Yapay zekâ destekli masaüstü ve web kod editörü: Monaco, entegre terminal, Git/GitHub, MCP ve gerçek zamanlı ortak çalışma. Electron + React + TypeScript.
