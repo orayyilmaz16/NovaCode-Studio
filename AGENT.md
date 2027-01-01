@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 01.01.2027: P1 turu bitti: ED3, ED6, GT7, HD3, GV2 yapıldı; GZ5, YZ2, YZ6, TR2, DL2, ER2, BS1, BS3, KS3, GT3 kodda zaten vardı (listede işaretli). Açık: GV1 gizlilik panosu (ağ isteği ana bilgisayar günlüğü, kapsam sınırı açık yazılmalı); DL2b biçimlendirici seçimi; sıradaki P2 maddeleri. <!-- alan: audit -->
 - 01.01.2027: GV2 bitti: Yerel verilerim paneli (localData.ts, 9 denetim). Denetim: YZ2, YZ6, BS3, ER2 kodda zaten vardı; kalan gerçekten eksik P1: GZ5 (değiştir önizlemesi), DL2, BS1, GV1, TR2. <!-- alan: security-kvkk -->
 - 01.01.2027: HD3/ED3/GT7 belge notları tamamlandı (security-kvkk, ui-design, i18n, README). <!-- alan: security-kvkk -->
 - 01.01.2027: HD3 bitti: Yalnız başarısızları çalıştır (testrun-filter.cjs, 15 denetim). Gerçek pencerede jest/vitest ile denenmedi; kalan P1: GV1, GV2, BS1, BS3, ER2, DL2, YZ2, YZ6, GZ5, TR2. <!-- alan: testing -->
@@ -164,5 +165,4 @@ Kurallar:
 - 01.01.2027: Pencere kapanış akışı gerçek Electron'da sınandı (E2E_ONLY=closeflow, 17 denetim geçti); G1/G3 taşımaları kapanışta davranış değiştirmedi. Tam e2e:live 317 denetim yeşil. Açık: I11 ajan penceresi gezintisi (Ollama gerekir). <!-- alan: qa-automation -->
 - 31.12.2026: Yeni özellik ve iyileştirme listesi yazıldı: 22 kategori, 181 madde (docs/brain/OZELLIK-IYILESTIRME-LISTESI.md), test ile korunuyor. Hiçbiri uygulanmadı; seçim kullanıcı sinyali/ölçümle. Açık: yok (maddeler listede izlenir). <!-- alan: audit -->
 - 31.12.2026: Dalga 2 kurucu kararları işlendi: B1 imzasız, B3 macOS deneysel, B4 kişisel hesap, B7/A7 GitHub kanalları + noreply, B8 yok, I10 yok, J4 yalnız GitHub, O5 ROADMAP.md yayında. Açık: B2 (kurucu 5 adım), C10 (karar), B9 (resmî tarama), B5, B6 (kurucu işleri). <!-- alan: versioning -->
-- 31.12.2026: G4 dilim 4: 8 JSON yazma çağrısı writeJson/removeKey'e taşındı; yardımcı genel localStorage'a da düşer. Açık: G4 okuma tarafı ve ~35 çağrı, AYARLAR bağlama; G1 sekme durumu; G2; G3 kalan. <!-- alan: security-kvkk -->
 <!-- durum:end -->

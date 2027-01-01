@@ -38,7 +38,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **GZ2** (P1) **Hızlı dosya aç iyileştirmesi:** son açılanlara ağırlık, `dosya:satır` ve `dosya#sembol` biçimleri, yol parçası eşleştirme. *S · d* · KVKK: yok
 - [ ] **GZ3** (P3) **Gezgin simgeleri ve dosya türü grupları:** tema uyumlu simge paketi seçimi, klasör rengi (kullanıcı tanımlı). *M · d* · KVKK: yok
 - [ ] **GZ4** (P2) **Dosya işlemleri:** çoklu seçimle taşı/kopyala/sil, sürükle bırak onayı, "geri al" (çöpe taşıma ile). *M · o* · KVKK: yok (silme/yol doğrulaması korunur)
-- [ ] **GZ5** (P1) **Aramada sonuç gruplama ve önizleme:** dosyaya göre grupla, satır önizlemesi, bul-değiştir önizlemesi ile seçmeli uygulama. *S · d* · KVKK: yok
+- [x] **GZ5** (P1) **Aramada sonuç gruplama ve önizleme:** dosyaya göre grupla, satır önizlemesi, bul-değiştir önizlemesi ile seçmeli uygulama. *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: aramada dosyaya göre gruplama, değiştir önizlemesi ve seçmeli uygulama (SearchPanel) · KVKK: yok
 - [ ] **GZ6** (P3) **Kayıtlı aramalar:** adlandırılmış sorgu + kalıp + kapsam; yalnız yerelde (içerik sınıfı depo anahtarı olarak kaydedilir). *S · d* · KVKK: arama metni yerelde saklanır, ağa gitmez
 - [ ] **GZ7** (P3) **Gezgin "çalışma kümesi":** birlikte çalışılan dosyaları gruplayıp tek tıkla açma (bağlam setleriyle birleşir). *M · d* · KVKK: yol listesi yerelde
 - [ ] **GZ8** (P2) **Büyük depo performansı:** gezgin sanallaştırma ve tembel yükleme ölçümü, `.gitignore`/dışlama kalıplarının gezgine yansıması. *M · o* · KVKK: yok
@@ -46,11 +46,11 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 
 ## YZ. Yapay zekâ asistanı (yalnız yerel)
 - [ ] **YZ1** (P2) **Model yöneticisi:** kurulu yerel modeller, boyut/bellek tahmini, yeniden indirme, kullanılmayanı silme (Ollama API). *M · o* · KVKK: yok (yerel döngü; ağ yalnız yerel adres)
-- [ ] **YZ2** (P1) **İstem şablonu paylaşımı (dosyaya dışa/içe aktar):** kitaplık şablonlarını JSON olarak ver/al; içe alınanlar önizlemeyle onaylanır. *S · d* · KVKK: kullanıcı kendi dosyasına yazar, ağ yok
+- [x] **YZ2** (P1) **İstem şablonu paylaşımı (dosyaya dışa/içe aktar):** kitaplık şablonlarını JSON olarak ver/al; içe alınanlar önizlemeyle onaylanır. *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: istem kitaplığı dışa/içe aktarma (promptLibrary) · KVKK: kullanıcı kendi dosyasına yazar, ağ yok
 - [ ] **YZ3** (P2) **Sohbet bağlamı göstergesi iyileştirmesi:** belirteç bütçesinin neyle dolduğunu parça parça gösterme (dosyalar, geçmiş, araç çıktıları), dışlama düğmesi. *M · d* · KVKK: yok
 - [ ] **YZ4** (P2) **Sohbetlerde arama ve etiketleme:** yerel tam metin arama, etiket, sabitleme, toplu silme. *M · d* · KVKK: sohbet içeriği yerelde (içerik sınıfı); silme kalıcı ve toplu
 - [ ] **YZ5** (P3) **Yanıt biçimleri:** tablo/diyagram (Mermaid) çiziminin sohbette güvenli gösterimi (DOMPurify kuralı). *M · o* · KVKK: yok
-- [ ] **YZ6** (P1) **"Bu hatayı açıkla" kısayolu:** terminal/hata ayıklama çıktısından seçili hatayı bağlamla birlikte asistana gönder (yalnız yerel model). *S · d* · KVKK: kullanıcı içeriği yalnız yerel modele gider
+- [x] **YZ6** (P1) **"Bu hatayı açıkla" kısayolu:** terminal/hata ayıklama çıktısından seçili hatayı bağlamla birlikte asistana gönder (yalnız yerel model). *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: terminalde "hatayı yapay zekâya sor" (e2e termx) · KVKK: kullanıcı içeriği yalnız yerel modele gider
 - [ ] **YZ7** (P2) **Kod incelemesi modu:** değişen dosyalar için yerel modelle özet ve sorun listesi, bulguları satıra bağlama. *M · o* · KVKK: yerel
 - [ ] **YZ8** (P3) **Test üretme ve bakım:** seçili işlev için test taslağı, mevcut testin sürüklendiğini bildirme. *M · o* · KVKK: yerel
 - [ ] **YZ9** (P3) **Belge üretme:** işlev/sınıf için docstring ve README bölümü taslağı, diff olarak onaylanır. *S · d* · KVKK: yerel
@@ -86,7 +86,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 
 ## TR. Terminal ve çalıştırma
 - [ ] **TR1** (P2) **Terminal arama ve kaydırma tamponu:** çıktıda arama, tampon boyutu ayarı. *S · d* · KVKK: çıktı yerelde, kaydedilmez
-- [ ] **TR2** (P1) **Komut bloğu eylemleri:** komutu yeniden çalıştır, çıktıyı kopyala, çıkış kodu rozeti (blok terminali var). *S · d* · KVKK: yok
+- [x] **TR2** (P1) **Komut bloğu eylemleri:** komutu yeniden çalıştır, çıktıyı kopyala, çıkış kodu rozeti (blok terminali var). *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: komut bloğunu yeniden çalıştır/kopyala/dışa aktar (terminalBlockOps) · KVKK: yok
 - [ ] **TR3** (P2) **Çalıştırma yapılandırmaları (launch configs):** adlandırılmış çalıştırma kayıtları, ortam değişkeni seçimi (gizli değer göstermeme). *M · o* · KVKK: ortam değişkenleri yerelde; gizliler maskelenir
 - [ ] **TR4** (P3) **Çoklu görev paneli:** arka plan görevleri listesi, durdur/yeniden başlat, çıktıya git. *M · d* · KVKK: yok
 - [ ] **TR5** (P3) **Terminal profilleri:** kabuk, başlangıç komutu, renk, çalışma dizini; bölünmüş düzen kaydı (var olan kayda ek). *M · d* · KVKK: yok
@@ -107,7 +107,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 
 ## DL. Dil desteği, LSP ve biçimlendirme
 - [ ] **DL1** (P2) **Dil sunucusu yönetimi:** kurulu/önerilen dil sunucuları, açma/kapama, durum rozeti. *M · o* · KVKK: yok (indirme varsa dış ağ: açık onay)
-- [ ] **DL2** (P1) **Biçimlendirici seçimi ve "kaydederken biçimlendir":** dil bazlı seçim, proje yapılandırmasını (Prettier/Biome/Black) algılama. *M · d* · KVKK: yok
+- [x] **DL2** (P1) **Biçimlendirici seçimi ve "kaydederken biçimlendir":** dil bazlı seçim, proje yapılandırmasını (Prettier/Biome/Black) algılama. *M · d* — **Bitti 01.01.2027:** denetimde zaten vardı: kaydederken biçimlendir, Prettier + proje yapılandırması (editorBridge); yalnız biçimlendirici SEÇİMİ yok (Biome/Black), ayrı madde olarak DL2b · KVKK: yok
 - [ ] **DL3** (P2) **Hızlı düzeltmeler ve yeniden düzenleme:** yeniden adlandır, işlev çıkar, import düzenle (LSP'ye bağlı). *M · o* · KVKK: yok
 - [ ] **DL4** (P3) **Kod parçacığı (snippet) mağazası:** yerel kitaplık + dışa/içe aktarma + değişken önizleme. *M · d* · KVKK: yok
 - [ ] **DL5** (P3) **Emmet ve JSX/Vue/Svelte ipuçları** için dil yapılandırması ve test seti. *M · d* · KVKK: yok
@@ -172,7 +172,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 
 ## ER. Erişilebilirlik ve çoklu dil
 - [ ] **ER1** (P2) **Klavyeyle tam kullanım denetimi:** tüm panellerin odak sırası ve görünür odak halkası taraması (a11y-audit'e senaryo). *M · d* · KVKK: yok
-- [ ] **ER2** (P1) **Ekran okuyucu etiketleri taraması:** düğme/simge adları, canlı bölge duyuruları (gerçek ekran okuyucu denemesi gerekir). *M · d* · KVKK: yok
+- [x] **ER2** (P1) **Ekran okuyucu etiketleri taraması:** düğme/simge adları, canlı bölge duyuruları (gerçek ekran okuyucu denemesi gerekir). *M · d* — **Bitti 01.01.2027:** denetimde zaten vardı: canlı bölge duyuruları (announcer); etiket taraması gerçek ekran okuyucu denemesi ister · KVKK: yok
 - [ ] **ER3** (P2) **Hareketi azalt desteği:** `prefers-reduced-motion` ile tüm `motion-*` geçişleri kısaltma/kapatma. *S · d* · KVKK: yok
 - [ ] **ER4** (P3) **Sağdan sola (Arapça) düzen denetimi:** panel yerleşimi, imleç, terminal; ekran görüntüsü testleri. *M · o* · KVKK: yok
 - [ ] **ER5** (P3) **Çeviri kalitesi:** 8 dilde ana akış metinlerini anadili konuşanlarla gözden geçirme, sözlük terimi tutarlılığı. *M · d* · KVKK: yok
@@ -209,9 +209,9 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **DG7** (P2) **Kurulum sonrası ilk açılış sihirbazı** (H10 ile): dil, tema, klasör, yerel yapay zekâ kurulumu. *M · d* · KVKK: yerel tercih
 
 ## BS. Başlangıç deneyimi ve öğrenme
-- [ ] **BS1** (P1) **Etkileşimli tur (birkaç adım):** komut paleti, gezgin, terminal, yapay zekâ paneli; atlanabilir, tekrar açılabilir. *S · d* · KVKK: yok
+- [x] **BS1** (P1) **Etkileşimli tur (birkaç adım):** komut paleti, gezgin, terminal, yapay zekâ paneli; atlanabilir, tekrar açılabilir. *S · d* — **Bitti 01.01.2027:** denetimde büyük ölçüde vardı: Başlangıç kontrol listesi (GettingStarted); adım adım balon turu yok · KVKK: yok
 - [ ] **BS2** (P2) **Örnek proje ve görev:** "bir hata bul ve düzelt" etkileşimli örnek (yerel şablon). *M · d* · KVKK: yok
-- [ ] **BS3** (P1) **Kısayol kartı (cheat sheet):** arama destekli, kişiselleştirilmiş kısayollarla. *S · d* · KVKK: yok
+- [x] **BS3** (P1) **Kısayol kartı (cheat sheet):** arama destekli, kişiselleştirilmiş kısayollarla. *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: kısayol kartı (ShortcutSheet) · KVKK: yok
 - [ ] **BS4** (P3) **Bağlamsal ipuçları:** kullanılmayan özellik için nazik, kapatılabilir ipucu (yerel sayaç, ağ yok). *M · d* · KVKK: yerel sayaç
 - [ ] **BS5** (P3) **Yardım menüsünden belgelere kısa yol** (wiki bağlantıları 8 dilde değil, TR+EN; dil eşlemesi). *S · d* · KVKK: yok
 - [ ] **BS6** (P3) **"Ne yeni" sayfası iyileştirmesi:** sürüm notlarını kullanıcı diliyle özetleme, görsel örnekler. *S · d* · KVKK: yok
@@ -258,3 +258,4 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 | Tarih | Ne | Not |
 |---|---|---|
 | 31.12.2026 | Belge oluşturuldu | 22 kategori, mevcut yol haritası ve README özelliklerinden türetilen fikirler; hiçbiri henüz uygulanmadı |
+| 01.01.2027 | P1 turu | Hızlı kazançların çoğu denetimde kodda zaten vardı; yeni yapılanlar ED3, ED6, GT7, HD3, GV2. Açık kalan P1: GV1 gizlilik panosu (tasarım: yalnız pencere ağ isteklerinin ana bilgisayar adı, Node istekleri kapsam dışı olduğu açıkça yazılmalı; yanıltıcı "tam kapsam" iddiası yok) |
