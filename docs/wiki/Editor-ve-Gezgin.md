@@ -194,3 +194,5 @@ Proje klasöründe `docs/brain` varsa komut paletinde "Proje beyni" yaz: notlar�
 - **Son projeleri sabitle:** karşılama ekranında son açılan klasörün yanındaki iğneyle klasörü listenin başına sabitle.
 
 - **Günlük dosyaları:** `.log` dosyaları zaman damgası, seviye (ERROR/WARN/INFO/DEBUG) ve yığın izine göre renklenir.
+
+- **Ek diller:** `.toml`, `.zig` ve `.kdl` dosyaları renklendirilir.

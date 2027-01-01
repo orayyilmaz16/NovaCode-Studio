@@ -193,3 +193,5 @@ If the project folder has `docs/brain`, type "Project brain" in the command pale
 - **Pin recent projects:** use the pin next to a recent folder on the welcome screen to keep it at the top of the list.
 
 - **Log files:** `.log` files are highlighted by timestamp, level (ERROR/WARN/INFO/DEBUG) and stack trace lines.
+
+- **More languages:** `.toml`, `.zig` and `.kdl` files are syntax highlighted.

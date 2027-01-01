@@ -109,6 +109,7 @@ purpose: Her md dosyası için ad, yol ve amaç
 | `editor-tools-diskle-karsilastir-23-12-2026-ikinci-tur` | `docs/brain/details/editor-tools-diskle-karsilastir-23-12-2026-ikinci-tur.md` | Diskle karşılaştır (23.12.2026, ikinci tur) (ana nottan taşındı, 30.12.2026) |
 | `editor-tools-dorduncu-tur-24-12-2026` | `docs/brain/details/editor-tools-dorduncu-tur-24-12-2026.md` | Dördüncü tur (24.12.2026) (ana nottan taşındı, 30.12.2026) |
 | `editor-tools-gezinti-izi-menusu-24-12-2026` | `docs/brain/details/editor-tools-gezinti-izi-menusu-24-12-2026.md` | Gezinti izi menüsü (24.12.2026) (ana nottan taşındı, 30.12.2026) |
+| `editor-tools-p3-turu-01-01-2027` | `docs/brain/details/editor-tools-p3-turu-01-01-2027.md` | Editör araçları P1-P3 turu (01.01.2027): harici biçimlendirici, metin araçları, .log ve ek diller (ana nottan taşındı) |
 | `editor-tools-sekme-gruplari-kaydedilmedi-ve-girinti-g` | `docs/brain/details/editor-tools-sekme-gruplari-kaydedilmedi-ve-girinti-g.md` | Sekme grupları, "Kaydedilmedi" ve girinti geri alma (23.12.2026, üçüncü tur) (ana nottan taşındı, 30.12.2026) |
 | `eklenti-ajan-araclari` | `docs/brain/details/eklenti-ajan-araclari.md` | Eklenti ajan aracı kaydı (G61): agent.tool izni, contributes.tools, işçi API'si, onay/çıktı/profil kuralları, KVKK |
 | `eklenti-api-tasarimi-ikinci-tur` | `docs/brain/details/eklenti-api-tasarimi-ikinci-tur.md` | Eklenti API tasarımı: ikinci tur (24.12.2026) bellek eşikleri, yok-say, şablon, workspace.search |

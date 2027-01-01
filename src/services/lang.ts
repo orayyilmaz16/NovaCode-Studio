@@ -6,7 +6,7 @@ const MAP: Record<string, string> = {
   cs: 'csharp', php: 'php', rb: 'ruby', lua: 'lua',
   md: 'markdown', markdown: 'markdown', py: 'python', rs: 'rust', go: 'go',
   c: 'cpp', cpp: 'cpp', h: 'cpp', hpp: 'cpp', java: 'java', sql: 'sql',
-  sh: 'shell', bash: 'shell', zsh: 'shell', ps1: 'shell', yaml: 'yaml', yml: 'yaml', http: 'http', rest: 'http', log: 'log'
+  sh: 'shell', bash: 'shell', zsh: 'shell', ps1: 'shell', yaml: 'yaml', yml: 'yaml', http: 'http', rest: 'http', log: 'log', toml: 'toml', zig: 'zig', kdl: 'kdl'
 };
 
 export const languageFromName = (name: string): string => MAP[(name.split('.').pop() ?? '').toLowerCase()] ?? 'plaintext';
@@ -19,7 +19,7 @@ const LABELS: Record<string, string> = {
   kotlin: 'Kotlin', swift: 'Swift', dart: 'Dart', objective_c: 'Objective-C', r: 'R', perl: 'Perl',
   vb: 'Visual Basic', bat: 'Batch', dockerfile: 'Dockerfile', ini: 'INI', toml: 'TOML', graphql: 'GraphQL',
   scala: 'Scala', clojure: 'Clojure', coffeescript: 'CoffeeScript', handlebars: 'Handlebars', razor: 'Razor',
-  pug: 'Pug', log: 'Log', plaintext: 'Plain Text'
+  pug: 'Pug', log: 'Log', zig: 'Zig', kdl: 'KDL', plaintext: 'Plain Text'
 };
 export const languageLabel = (id: string): string =>
   LABELS[id.toLowerCase()] ?? id.charAt(0).toUpperCase() + id.slice(1);

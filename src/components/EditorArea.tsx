@@ -17,6 +17,7 @@ import { setCompletionConfig, setCompletionMonaco } from '../services/aiCompleti
 import { attachNextEdit } from '../services/nextEditMonaco';
 import { setHttpMonaco } from '../services/httpClient';
 import { setLogMonaco } from '../services/logLanguage';
+import { setExtraLanguages } from '../services/extraLanguages';
 import { comparableImages, hasViewerToggle, viewerKind } from '../services/viewerKind';
 // Yalnız ilgili sekme türü açılınca yüklenir (açılış paketinden çıkarıldı, ölçüm: docs/brain/details/performance-ilk-render.md)
 const NotebookView = lazy(() => import('./NotebookView').then((m) => ({ default: m.NotebookView })));
@@ -910,6 +911,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
               setCompletionMonaco(monaco);
               setHttpMonaco(monaco);
               setLogMonaco(monaco);
+              setExtraLanguages(monaco);
             }}
             language={activeFile.language || 'plaintext'}
             defaultValue={getInitialContent ? getInitialContent(activeFile) : activeFile.content || ''}

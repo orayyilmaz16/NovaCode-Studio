@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20270101-185507-toml-zig-kdl-24a6|improve · Sözdizimi]] → [[ui-design]]
 - [[20270101-183718-pr-dosyalari-e658|improve · Pull request]] → [[git-github]]
 
 Bağlam: [[MAP]]
