@@ -186,3 +186,5 @@ Proje klasöründe `docs/brain` varsa komut paletinde "Proje beyni" yaz: notlar�
 - **Metin araçları:** metni seçip sağ tık ya da F1 ile URL, JSON kaçışı ve Base64 kodla/çöz; hatalıysa metne dokunulmaz.
 
 - **Durum çubuğu öğeleri:** Ayarlar > Görünüm'den son commit, girinti, kodlama, satır yazarı ve satır sonu öğelerini tek tek gizleyebilirsin.
+
+- **Güç tasarrufu:** Ayarlar > Görünüm > Güç tasarrufu; Otomatik seçiliyken pildeyken animasyonlar kapanır.

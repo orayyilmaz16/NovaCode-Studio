@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20270101-123307-guc-tasarrufu-08db|feat · Güç tasarrufu]] → [[motion]] · [[settings]] · [[ui-design]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

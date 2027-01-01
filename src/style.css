@@ -1725,6 +1725,11 @@ nav.aw-card-in { animation-delay: calc(var(--stagger) * 2); }
 
 /* Yüksek kontrast: işletim sistemi ayarına otomatik uyar (uygulama ayarı yok; docs/brain/actions/ui-design.md, Erişilebilirlik).
    prefers-contrast: koyu çizgiler ve kalın odak halkası. forced-colors (Windows Yüksek Karşıtlık): sistem renkleri, zeminle çizilen öğeler görünür kalır. */
+/* Güç tasarrufu (PF6): pilde (auto) ya da elle açıkken animasyon ve geçişler kapanır; içerik ve işlev aynı kalır */
+html[data-power-save="1"] *, html[data-power-save="1"] *::before, html[data-power-save="1"] *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+
 @media (prefers-contrast: more) {
   :root { --color-nv-border: #8c8c8c; }
   :root[data-theme="light"] { --color-nv-border: #5c5c5c; }

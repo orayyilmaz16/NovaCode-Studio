@@ -6,7 +6,7 @@ purpose: Ayar anahtarı, tür, varsayılan, aralık ve kategori; settingsSchema.
 
 > Üretilir (`npm run brain`), **elle düzenleme**. Özet: [[STATE]]. Giriş: [[MAP]].
 
-164 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
+165 ayar, 13 kategori. Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].
 
 | Kategori | Kimlik | Ad (tr) | Tür | Varsayılan | Aralık / seçenekler |
 |---|---|---|---|---|---|
@@ -17,6 +17,7 @@ purpose: Ayar anahtarı, tür, varsayılan, aralık ve kategori; settingsSchema.
 | Görünüm | `uiZoom` | Arayüz yakınlaştırma | slider | `100` | 80–150 % |
 | Görünüm | `sidebarPosition` | Kenar çubuğu konumu | select | `"left"` | left, right |
 | Görünüm | `activityBarVisible` | Etkinlik çubuğunu göster | toggle | `true` |  |
+| Görünüm | `powerSaver` | Güç tasarrufu (animasyonları kapat) | select | `"auto"` | auto, on, off |
 | Görünüm | `statusBarVisible` | Durum çubuğunu göster | toggle | `true` |  |
 | Görünüm | `stShowLastCommit` | Durum çubuğunda son commit | toggle | `true` |  |
 | Görünüm | `stShowIndent` | Durum çubuğunda girinti | toggle | `true` |  |

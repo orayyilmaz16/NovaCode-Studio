@@ -23,6 +23,18 @@ function register({ ipcMain, BrowserWindow, crashLog, fromMain, getMainWindow, g
     try { return require('./memory-metrics.cjs').summarize(require('electron').app.getAppMetrics()); } catch { return null; }
   });
 
+  // Güç tasarrufu (PF6): pilde mi? Yalnız ikili durum; ana pencereye değişim olayı gider
+  ipcMain.handle('app:onBattery', (e) => { if (!fromMain(e)) return false; try { return require('electron').powerMonitor.isOnBatteryPower(); } catch { return false; } });
+  try {
+    const ready = require('electron').app.whenReady();
+    if (ready && typeof ready.then === 'function') ready.then(() => {
+    const pm = require('electron').powerMonitor;
+    const push = (v) => { const w = getMainWindow(); if (w && !w.isDestroyed()) w.webContents.send('power:battery', v); };
+    pm.on('on-battery', () => push(true));
+    pm.on('on-ac', () => push(false));
+  }).catch(() => undefined);
+  } catch { /* güç izleme yoksa uygulama yine çalışır */ }
+
   // Güvenlik tanı raporu (GV9): gerçek çalışma zamanı değerleri; yol/klasör adı yok, yalnız güvenilen klasör sayısı
   ipcMain.handle('app:securityInfo', (e) => {
     if (!fromMain(e)) return null;
