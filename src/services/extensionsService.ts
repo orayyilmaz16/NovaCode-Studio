@@ -220,3 +220,11 @@ export function useExtensions() {
     () => state
   );
 }
+
+/** Yüklü eklenti güven özeti (EK1): kaynak, yayıncı (ad alanı), yükleme tarihi GG.AA.YYYY ve kod çalıştırıp çalıştırmadığı. Ağa gitmez, yalnız kayıttaki alanlardan kurulur. */
+export function trustSummary(e: Pick<InstalledExt, 'namespace' | 'installedAt' | 'partial'>): { publisher: string; date: string; partial: boolean } {
+  const d = new Date(e.installedAt);
+  const ok = Number.isFinite(d.getTime());
+  const p = (n: number) => String(n).padStart(2, '0');
+  return { publisher: e.namespace, date: ok ? `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}` : '', partial: !!e.partial };
+}

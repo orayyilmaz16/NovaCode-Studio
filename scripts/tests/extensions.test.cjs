@@ -84,3 +84,14 @@ const theme = (extra = {}) => JSON.stringify({ colors: { 'editor.background': '#
 
   console.log(fails ? `\n${fails} test BAŞARISIZ` : '\nTüm eklenti testleri geçti');
 })().catch((e) => { console.error(e); process.exit(1); });
+
+// EK1: yüklü eklenti güven özeti
+{
+  const fs2 = require('node:fs'); const path2 = require('node:path'); const a2 = require('node:assert/strict');
+  const r2 = path2.join(__dirname, '..', '..');
+  const svc = fs2.readFileSync(path2.join(r2, 'src/services/extensionsService.ts'), 'utf8');
+  const pnl = fs2.readFileSync(path2.join(r2, 'src/components/ExtensionsPanel.tsx'), 'utf8');
+  a2.ok(/export function trustSummary/.test(svc) && /padStart\(2, '0'\)/.test(svc) && /d\.getMonth\(\) \+ 1/.test(svc), 'EK1: trustSummary GG.AA.YYYY üretir');
+  a2.ok(/data-ext-trust/.test(pnl) && /extTrustPartial/.test(pnl) && /extTrustTheme/.test(pnl), 'EK1: yüklü kartta güven satırı (kod çalıştırmaz bilgisi)');
+  console.log('ok   EK1: eklenti güven özeti');
+}

@@ -247,6 +247,15 @@ export const THEME_MORE_TEXT = {
   extErrNothing: {
     tr: "Bu eklentide desteklenen bir içerik (tema) yok.", en: "This extension has no supported content (theme).", de: "Diese Erweiterung enthält nichts Unterstütztes (Theme).", ru: "В этом расширении нет поддерживаемого содержимого (тема).", ar: "لا يحتوي هذا الامتداد على محتوى مدعوم (سمة).", es: "Esta extensión no tiene contenido compatible (tema).", fr: "Cette extension n’a aucun contenu pris en charge (thème).", az: "Bu əlavədə dəstəklənən məzmun (tema) yoxdur.",
   },
+  extTrust: {
+    tr: "Open VSX · yayıncı: {publisher} · yüklendi: {date}", en: "Open VSX · publisher: {publisher} · installed: {date}", de: "Open VSX · Herausgeber: {publisher} · installiert: {date}", ru: "Open VSX · издатель: {publisher} · установлено: {date}", ar: "Open VSX · الناشر: {publisher} · تم التثبيت: {date}", es: "Open VSX · editor: {publisher} · instalada: {date}", fr: "Open VSX · éditeur : {publisher} · installée : {date}", az: "Open VSX · naşir: {publisher} · quraşdırıldı: {date}",
+  },
+  extTrustTheme: {
+    tr: "yalnız tema, kod çalıştırmaz", en: "themes only, runs no code", de: "nur Themes, führt keinen Code aus", ru: "только темы, код не выполняется", ar: "سمات فقط، لا تشغّل أي شيفرة", es: "solo temas, no ejecuta código", fr: "thèmes uniquement, n'exécute aucun code", az: "yalnız temalar, kod icra etmir",
+  },
+  extTrustPartial: {
+    tr: "yalnız tema kısmı etkin; kod çalıştırılmaz", en: "only the theme part is active; no code runs", de: "nur der Theme-Teil ist aktiv; kein Code läuft", ru: "активна только часть с темами; код не выполняется", ar: "جزء السمات فقط مفعّل؛ لا تُشغَّل أي شيفرة", es: "solo la parte de temas está activa; no se ejecuta código", fr: "seule la partie thèmes est active ; aucun code n'est exécuté", az: "yalnız tema hissəsi aktivdir; kod icra olunmur",
+  },
   extPartial: {
     tr: "Yüklendi: tema kısmı çalışır, eklentinin kod kısmı çalışmaz.", en: "Installed: the theme part works; the extension’s code part does not run.", de: "Installiert: Der Theme-Teil funktioniert, der Code-Teil läuft nicht.", ru: "Установлено: тема работает, кодовая часть расширения не запускается.", ar: "تم التثبيت: تعمل السمة ولا يعمل جزء الشيفرة.", es: "Instalada: el tema funciona; la parte de código no se ejecuta.", fr: "Installée : le thème fonctionne, la partie code ne s’exécute pas.", az: "Quraşdırıldı: tema işləyir, kod hissəsi işləmir.",
   },

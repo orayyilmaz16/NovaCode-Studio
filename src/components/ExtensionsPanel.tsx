@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpCircle, Check, Download, ExternalLink, Loader2, Palette, Puzzle, RefreshCw, Search as SearchIcon, Star, Trash2 } from 'lucide-react';
 import { t, type TextKey } from '../i18n/uiText';
 import { useSettingValue, useSettingsActions } from '../services/SettingsContext';
-import { checkUpdates, extThemeName, installExt, uninstallExt, useExtensions, type ExtDetails, type StoreItem } from '../services/extensionsService';
+import { checkUpdates, extThemeName, installExt, trustSummary, uninstallExt, useExtensions, type ExtDetails, type StoreItem } from '../services/extensionsService';
 import { Markdown } from './Markdown';
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
 
@@ -224,6 +224,7 @@ export const ExtensionsPanel: React.FC = () => {
                       <span className="text-zinc-500 shrink-0">{e.version}</span>
                     </div>
                     <div className="text-zinc-500 truncate">{e.id}</div>
+                    {(() => { const ts = trustSummary(e); return <div className="text-zinc-500 text-[11px] leading-snug mt-0.5" data-ext-trust>{t('extTrust').replace('{publisher}', ts.publisher).replace('{date}', ts.date)} · {t(ts.partial ? 'extTrustPartial' : 'extTrustTheme')}</div>; })()}
                     <div className="text-zinc-400 flex gap-2 mt-0.5 flex-wrap">
                       {e.themes.length > 0 && <span className="flex items-center gap-1 whitespace-nowrap"><Palette size={11} />{t('extThemeCount').replace('{n}', String(e.themes.length))}</span>}
                     </div>

@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20270101-101027-ek1-guven-ozeti-5fff|01.01.2027 · ek1-guven-ozeti]] → [[extensions]]
 - [[20270101-100014-pf2-bellek-5eb2|01.01.2027 · pf2-bellek]] → [[monitoring]]
 - [[20270101-094410-hd1-kosullu-bp-182b|01.01.2027 · hd1-kosullu-bp]] → [[debugging]]
 - [[20270101-080547-gv3-gizli-tarama-a3d9|01.01.2027 · gv3-gizli-tarama]] → [[security-kvkk]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261228-093225-kurulum-penceresi-15be|28.12.2026 · kurulum-penceresi]] → [[updates]]
 - [[20261228-085722-guncelleme-ekrani-622d|28.12.2026 · guncelleme-ekrani]] → [[updates]]
 - [[20261228-080927-surum-secici-2ad7|28.12.2026 · surum-secici]] → [[updates]]
-- [[20261228-073201-beta-istemcide-dogrulandi-b05f|28.12.2026 · beta-istemcide-dogrulandi]] → [[versioning]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
