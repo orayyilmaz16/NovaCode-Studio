@@ -192,3 +192,5 @@ Proje klasöründe `docs/brain` varsa komut paletinde "Proje beyni" yaz: notlar�
 - **Kayıtlı aramalar:** arama panelindeki yer imi düğmesiyle sorguyu, seçenekleri ve kapsamı adla kaydet; tek tıkla yeniden uygula.
 
 - **Son projeleri sabitle:** karşılama ekranında son açılan klasörün yanındaki iğneyle klasörü listenin başına sabitle.
+
+- **Günlük dosyaları:** `.log` dosyaları zaman damgası, seviye (ERROR/WARN/INFO/DEBUG) ve yığın izine göre renklenir.

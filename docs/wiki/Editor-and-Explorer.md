@@ -191,3 +191,5 @@ If the project folder has `docs/brain`, type "Project brain" in the command pale
 - **Saved searches:** use the bookmark button in the search panel to save a query with its options and scope under a name and re-apply it in one click.
 
 - **Pin recent projects:** use the pin next to a recent folder on the welcome screen to keep it at the top of the list.
+
+- **Log files:** `.log` files are highlighted by timestamp, level (ERROR/WARN/INFO/DEBUG) and stack trace lines.

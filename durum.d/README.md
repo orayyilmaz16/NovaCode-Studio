@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20270101-161829-gr9-log-cf2d|01.01.2027 · gr9-log]] → [[editor-tools]]
 - [[20270101-160737-gt8-kancalar-2aab|01.01.2027 · gt8-kancalar]] → [[source-control]]
 - [[20270101-155644-pr9-gd7-6b6d|01.01.2027 · pr9-gd7]] → [[smart-welcome]]
 - [[20270101-154612-bs5-yardim-wiki-fe2d|01.01.2027 · bs5-yardim-wiki]] → [[wiki]]
@@ -70,7 +71,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261228-172407-surumler-kanala-gore-fc51|28.12.2026 · surumler-kanala-gore]] → [[updates]]
 - [[20261228-161526-kurulum-boyutu-51a8|28.12.2026 · kurulum-boyutu]] → [[updates]]
 - [[20261228-152128-beta-yalniz-beta-c15f|28.12.2026 · beta-yalniz-beta]] → [[updates]]
-- [[20261228-141530-yenilikler-otomatik-0d3a|28.12.2026 · yenilikler-otomatik]] → [[updates]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

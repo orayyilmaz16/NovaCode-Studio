@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Her aksiyon için amaç ve izlenen kod, test, ayrıntı sayıları
-kaynak-ozeti: d1280b7f9990
+kaynak-ozeti: 07ec4b05932c
 ---
 # Aksiyon kimlik kartları
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `d1280b7f9990`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `07ec4b05932c`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 47 aksiyon. İzlenen kod yolu (`watches`) ve koruyan test (`enforcedBy`) sayıları; ayrıntı sayısı `parent` ile. Ajan önce bu tabloya bakıp tek notu açar.
 
@@ -23,7 +23,7 @@ kaynak-ozeti: d1280b7f9990
 | [[actions/debugging|debugging]] | Hata ayıklayıcı (Node/JavaScript): kesme noktası, adım adım, değişkenler, çağrı yığını | 8 | 5 | 0 |
 | [[actions/devcontainer|devcontainer]] | Dev Container desteği: yapılandırma üretme ve terminali güvenli kapsayıcıda açma (Docker) | 5 | 5 | 0 |
 | [[actions/doc-sync|doc-sync]] | Her istem ve değişiklikte proje beyninin otomatik güncel tutulması (hatırlatma, denetim, değişiklik günlüğü) | 5 | 4 | 0 |
-| [[actions/editor-tools|editor-tools]] | Editör yardımcıları: yer imleri (Ctrl+Alt+K/L/J), satır sonu (LF/CRLF), sekme bağlam menüsü, girinti menüsü, satır/metin | 40 | 14 | 7 |
+| [[actions/editor-tools|editor-tools]] | Editör yardımcıları: yer imleri (Ctrl+Alt+K/L/J), satır sonu (LF/CRLF), sekme bağlam menüsü, girinti menüsü, satır/metin | 41 | 15 | 7 |
 | [[actions/explorer|explorer]] | Gezgin (dosya ağacı): görünüm seçenekleri, filtre, sürükle-bırak taşıma, bağlam menüsü, simge stilleri, güvenlik kuralla | 23 | 12 | 2 |
 | [[actions/extensions|extensions]] | Eklenti mağazası (Open VSX): arama, yükleme, güncelleme, kaldırma; tema katkısı | 17 | 8 | 9 |
 | [[actions/git-github|git-github]] | Git paneli, GitHub hesabı bağlama, PR, eşzamanlama ve canlı takip | 57 | 29 | 8 |

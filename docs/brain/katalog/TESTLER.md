@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 4ec088a7e531
+kaynak-ozeti: 1211116d5dcf
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `4ec088a7e531`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `1211116d5dcf`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-410 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+411 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -225,6 +225,7 @@ kaynak-ozeti: 4ec088a7e531
 | `local-data.test.cjs` | src/services/localData.ts: yerel veri listele/dışa aktar/temizle (GV2). | [[actions/security-kvkk|security-kvkk]] |
 | `local-store.test.cjs` | src/services/localStore.ts: istisnasız okuma/yazma (G4). Node'un yerel .ts desteğiyle doğrudan içe aktarılır. | [[actions/security-kvkk|security-kvkk]] |
 | `location-picker.test.cjs` | Konum sekmesi (Bu bilgisayar / klasör) sözleşme testi: 8 dil, ana süreç yetki kontrolleri, preload köprüsü, App/AgentApp bağlantısı, erişile | [[actions/ui-design|ui-design]] |
+| `log-language.test.cjs` | src/services/logLanguage.ts: .log renklendirme kuralları (GR9) ve dil eşlemesi. | [[actions/editor-tools|editor-tools]] |
 | `lsp-rename.test.cjs` | Çalışma alanı yeniden adlandırma önizlemesi: electron/dev/lsp-edit.cjs (WorkspaceEdit süzgeci) + src/services/lspRename.ts (uygulama/önizlem | [[actions/editor-tools|editor-tools]] |
 | `lsp.test.cjs` | Dil sunucusu köprüsü testleri: güvenlik (proje içi program çalıştırılmaz), doğrulama ve (PATH'te pyright varsa) gerçek bir sunucuyla | [[actions/lsp|lsp]] |
 | `main-csp.test.cjs` | Ana pencere CSP'si (index.html): görsel kaynağı yalnız bilinen konaklar; düz `https:` ve joker yok; temel kilitler yerinde. | [[actions/security-kvkk|security-kvkk]] |
