@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.63 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Disk kullanımı:** Ayarlar > Hakkında bölümünde uygulama verisinin boyutu görünür (salt okunur).
+
+### English
+#### Improvements
+- **Disk usage:** Settings > About shows the size of app data (read-only).
+
 ## 1.44.62 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe
