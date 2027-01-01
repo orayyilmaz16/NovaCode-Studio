@@ -925,6 +925,28 @@ function register({ runGit, github, isValidPath }) {
   }));
 
   // Dosya geçmişi: o dosyayı değiştiren commit'ler (yeniden adlandırmaları izler). Salt okunur; yol depo içinde olmalı.
+  // Git kancaları görünümü (GT8): yalnız salt okunur LİSTE (ad, boyut, çalıştırılabilir mi); kanca dosyası açılmaz/çalıştırılmaz, yol döndürülmez.
+  // Bilinen kanca adları dışındaki dosyalar (ve .sample) atlanır. Güvenilmeyen klasörde kancalar zaten çalışmaz (restricted), arayüz bunu ayrıca bildirir.
+  const KNOWN_HOOKS = new Set(['applypatch-msg', 'pre-applypatch', 'post-applypatch', 'pre-commit', 'pre-merge-commit', 'prepare-commit-msg', 'commit-msg', 'post-commit', 'pre-rebase', 'post-checkout', 'post-merge', 'pre-push', 'pre-auto-gc', 'post-rewrite', 'push-to-checkout', 'post-update', 'pre-receive', 'update', 'post-receive', 'reference-transaction', 'sendemail-validate', 'proc-receive', 'fsmonitor-watchman']);
+  ipcMain.handle('git:hooks', guard(async (repoPath) => {
+    const res = await runGit(['rev-parse', '--git-path', 'hooks'], repoPath);
+    if (!res.success) return { success: true, hooks: [] };
+    const dir = path.resolve(repoPath, res.stdout.trim().split('\n')[0] || '');
+    let names = [];
+    try { names = fs.readdirSync(dir); } catch { return { success: true, hooks: [] }; }
+    const hooks = [];
+    for (const name of names.slice(0, 200)) {
+      if (!KNOWN_HOOKS.has(name)) continue;
+      try {
+        const st = fs.lstatSync(path.join(dir, name));
+        if (!st.isFile()) continue;
+        hooks.push({ name, size: st.size, executable: process.platform === 'win32' ? true : (st.mode & 0o111) !== 0 });
+      } catch { /* okunamayan kanca atlanır */ }
+    }
+    hooks.sort((x, y) => x.name.localeCompare(y.name));
+    return { success: true, hooks };
+  }));
+
   ipcMain.handle('git:fileLog', guard(async (repoPath, relPath, limit) => {
     const rel = safeRelPaths(repoPath, [relPath]);
     if (!rel) return bad('invalid-paths');

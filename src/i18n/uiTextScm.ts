@@ -350,6 +350,21 @@ export const SCM_TEXT = {
   scmDiscardAllConfirm: {
     tr: "Tüm değişiklikler geri alınamaz şekilde atılsın mı?", en: "Discard ALL changes? This cannot be undone.", de: "ALLE Änderungen verwerfen? Das kann nicht rückgängig gemacht werden.", ru: "Отменить ВСЕ изменения? Это нельзя вернуть.", ar: "تجاهل كل التغييرات؟ لا يمكن التراجع.", es: "¿Descartar TODOS los cambios? No se puede deshacer.", fr: "Annuler TOUS les changements ? Irréversible.", az: "BÜTÜN dəyişikliklər atılsın? Geri qaytarıla bilməz.",
   },
+  scmHooksTitle: {
+    tr: "Git kancaları", en: "Git hooks", de: "Git-Hooks", ru: "Git-хуки", ar: "خطافات Git", es: "Hooks de Git", fr: "Hooks Git", az: "Git hook-ları",
+  },
+  scmHooksNone: {
+    tr: "Bu depoda etkin kanca yok.", en: "No active hooks in this repository.", de: "Keine aktiven Hooks in diesem Repository.", ru: "В этом репозитории нет активных хуков.", ar: "لا توجد خطافات نشطة في هذا المستودع.", es: "No hay hooks activos en este repositorio.", fr: "Aucun hook actif dans ce dépôt.", az: "Bu depoda aktiv hook yoxdur.",
+  },
+  scmHooksNotExec: {
+    tr: "çalıştırılabilir değil", en: "not executable", de: "nicht ausführbar", ru: "не исполняемый", ar: "غير قابل للتنفيذ", es: "no ejecutable", fr: "non exécutable", az: "icra olunan deyil",
+  },
+  scmHooksRun: {
+    tr: "Bu kancalar commit, push gibi işlemlerde çalışır. Kancalar depo sahibinin kodudur; yalnız görüntülenir, buradan değiştirilmez.", en: "These hooks run on actions such as commit and push. Hooks are the repository owner's code; they are only shown here, not editable.", de: "Diese Hooks laufen bei Aktionen wie Commit und Push. Hooks sind Code des Repository-Eigentümers; sie werden hier nur angezeigt, nicht bearbeitet.", ru: "Эти хуки запускаются при commit, push и т. п. Хуки — код владельца репозитория; здесь они только показываются, не редактируются.", ar: "تعمل هذه الخطافات عند إجراءات مثل commit وpush. الخطافات شيفرة مالك المستودع؛ تُعرض هنا فقط ولا تُعدَّل.", es: "Estos hooks se ejecutan en acciones como commit y push. Los hooks son código del propietario del repositorio; aquí solo se muestran, no se editan.", fr: "Ces hooks s'exécutent lors d'actions comme commit et push. Ce sont du code du propriétaire du dépôt ; ils sont seulement affichés ici, pas modifiables.", az: "Bu hook-lar commit, push kimi əməliyyatlarda işləyir. Hook-lar depo sahibinin kodudur; burada yalnız göstərilir, dəyişdirilmir.",
+  },
+  scmHooksBlocked: {
+    tr: "Klasör güvenilmediği için kancalar çalıştırılmaz (kısıtlı mod). Güvenmeden önce içeriklerini kendin incele.", en: "The folder is not trusted, so hooks do not run (restricted mode). Review their contents yourself before trusting it.", de: "Der Ordner ist nicht vertrauenswürdig, daher laufen Hooks nicht (eingeschränkter Modus). Prüfe den Inhalt selbst, bevor du vertraust.", ru: "Папка не доверенная, поэтому хуки не запускаются (ограниченный режим). Проверьте их содержимое сами, прежде чем доверять.", ar: "المجلد غير موثوق لذا لا تعمل الخطافات (وضع مقيّد). راجع محتواها بنفسك قبل الوثوق.", es: "La carpeta no es de confianza, así que los hooks no se ejecutan (modo restringido). Revisa su contenido tú mismo antes de confiar.", fr: "Le dossier n'est pas approuvé, donc les hooks ne s'exécutent pas (mode restreint). Vérifie leur contenu toi-même avant d'approuver.", az: "Qovluq etibarlı deyil, ona görə hook-lar işləmir (məhdud rejim). Etibar etməzdən əvvəl məzmunu özün yoxla.",
+  },
   scmBranchDeletedRestore: {
     tr: "Dal silindi. Geri getirmek için {sha} commit'inden yeni dal aç ({n}).", en: "Branch deleted. To restore it, create a new branch from commit {sha} ({n}).", de: "Branch gelöscht. Zum Wiederherstellen einen neuen Branch aus Commit {sha} erstellen ({n}).", ru: "Ветка удалена. Чтобы восстановить, создайте новую ветку из коммита {sha} ({n}).", ar: "تم حذف الفرع. لاستعادته أنشئ فرعًا جديدًا من الالتزام {sha} ({n}).", es: "Rama eliminada. Para restaurarla, crea una rama nueva desde el commit {sha} ({n}).", fr: "Branche supprimée. Pour la restaurer, crée une nouvelle branche depuis le commit {sha} ({n}).", az: "Budaq silindi. Bərpa etmək üçün {sha} commit-indən yeni budaq yarat ({n}).",
   },
