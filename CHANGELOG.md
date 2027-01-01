@@ -6,6 +6,22 @@
 
 ### en
 
+## 1.44.43 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Ayar araması:** eşanlamlılar ve çapraz dil: "font" yazı tipi ayarlarını, "autosave" otomatik kaydı, "prettier" biçimlendirmeyi bulur.
+
+#### Belgeler
+- **Geliştirici aracı:** npm run doctor ortam denetimi (Node, git, bağımlılık, Electron, port, izlenen gizli dosya adı).
+
+### English
+#### Improvements
+- **Settings search:** synonyms and cross-language terms: "font" finds typeface settings, "autosave" finds auto save, "prettier" finds formatting.
+
+#### Documentation
+- **Developer tool:** npm run doctor environment check (Node, git, dependencies, Electron, port, tracked secret file names).
+
 ## 1.44.42 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe
