@@ -158,7 +158,7 @@
   },
   {
    "k": "PERF-SYNC-FS|electron/git/git.cjs",
-   "n": 10,
+   "n": 11,
    "sev": "düşük"
   },
   {

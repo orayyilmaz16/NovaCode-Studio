@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 01.01.2027: GT8 bitti (git-hooks-list.test 4 denetim, gerçek git); arayüzde elle denenmedi. B grubunda kalan: GR9, OR8. <!-- alan: source-control -->
 - 01.01.2027: PR9 bitti (recent-pins.test 7 denetim; arayüzde elle denenmedi); GD7 zaten vardı (maskeli çökme günlüğü), NOVA_LOG gereksiz. B grubunda kalan: GT8, GR9, OR8. <!-- alan: smart-welcome -->
 - 01.01.2027: BS5 bitti (help-links.test 5 denetim); menüde elle tıklanmadı. A grubunda kalan: GD7 NOVA_LOG. <!-- alan: wiki -->
 - 01.01.2027: GD5 (karar kaydı şablonu) ve ER7 (yeni dil ekleme rehberi) yazıldı; yalnız belge. Sıradaki A grubu: BS5, GD7. <!-- alan: i18n -->
@@ -164,5 +165,4 @@ Kurallar:
 - 01.01.2027: PF6 bitti (power-saver.test 5 denetim; pilde gerçek cihazda denenmedi); GV6 zaten vardı. P3 devam: GZ6, GR10, ED5. <!-- alan: settings -->
 - 01.01.2027: KS7 bitti: durum çubuğu öğeleri ayarları (statusbar-items.test 4 denetim). P3 devam: GZ6, PF6, GV6, GR10, ED5. <!-- alan: settings -->
 - 01.01.2027: GV9 bitti: güvenlik tanı raporu (security-report.test 6 denetim); gerçek Electron'da elle denenmedi. P3 devam: GZ6, KS7, PF6, GV6, GR10, ED5. <!-- alan: security-kvkk -->
-- 01.01.2027: ED9 bitti: URL/JSON/Base64 seçim araçları (text-tools.test 8 denetim). P3 denetimi sürüyor: zaten olanlar dışında GZ6, KS7, PF6, GV6, GV9, GR10, ED5 eksik görünüyor. <!-- alan: editor-tools -->
 <!-- durum:end -->

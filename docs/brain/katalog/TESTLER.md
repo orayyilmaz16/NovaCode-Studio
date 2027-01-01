@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 6a35695efcc3
+kaynak-ozeti: 4ec088a7e531
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `6a35695efcc3`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `4ec088a7e531`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-409 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+410 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -170,6 +170,7 @@ kaynak-ozeti: 6a35695efcc3
 | `git-gutter.test.cjs` | Fark editörü satır seçimi (kenar çubuğu), sayfalı satır listesi, ortak onay penceresi, çakışma çözücü arayüzü: jsdom'suz SSR + saf mantık +  | [[actions/git-github|git-github]] |
 | `git-history-ui.test.cjs` | Git geçmişi arayüzü: pencereleme hesabı (sanallaştırma), iki sürüm seçimi, stash adı eşliği, metinler (8 dil) ve kablolama. | [[actions/git-github|git-github]] |
 | `git-history.test.cjs` | Git geçmişi: dal/etiket süzgeci, commit arama (güvenli parametreler), iki sürüm farkı, stash yeniden adlandırma/izlenmeyen fark ve bisect re | [[actions/git-github|git-github]] |
+| `git-hooks-list.test.cjs` | git:hooks (GT8): salt okunur kanca listesi — gerçek git, geçici depo; Electron ipcMain taklit edilir. | [[actions/source-control|source-control]] |
 | `git-hunks.test.cjs` | Blok (hunk) bazlı sahneleme testleri: saf mantık + gerçek git (geçici dizin); Electron ipcMain taklit edilir. | [[actions/git-github|git-github]], [[actions/source-control|source-control]] |
 | `git-lines.test.cjs` | Satır bazlı sahneleme/geri alma testleri: saf yama üretimi + gerçek git (git apply --check) ile uçtan uca. | [[actions/git-github|git-github]] |
 | `git-local-ui.test.cjs` | Yerel Git arayüz bağlantıları: oturumsuz panel, uzak eylemlerin kapalı sayılması, geçmiş sayfalama, satır seçimi ve HEAD karşılaştırma kablo | [[actions/git-github|git-github]] |

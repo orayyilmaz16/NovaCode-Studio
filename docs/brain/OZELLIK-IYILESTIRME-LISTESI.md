@@ -78,7 +78,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **GT5** (P3) **Blame ve satır geçmişi iyileştirmesi:** dosya geçmişi, yeniden adlandırmaları izleme, "bu satırı kim neden değiştirdi" kartı (satır-neden var). *M · d* · KVKK: yazar adı/e-posta repo verisidir, uygulama dışarı göndermez
 - [ ] **GT6** (P2) **Çakışma çözümü:** üç yollu görünüm ve "ikisini de al" kısayolları (AI ile çözüm var; elle akış güçlendirme). *M · o* · KVKK: yok
 - [x] **GT7** (P1) **Push/pull durumu:** ileri/geri sayısı ve "güvenli push" kontrolü (ana dala doğrudan itme uyarısı). *S · d* — **Bitti 01.01.2027:** ana dala doğrudan push öncesi onay eklendi (ileri/geri sayısı zaten vardı) · KVKK: yok
-- [ ] **GT8** (P3) **Git kancaları (hooks) görünümü:** depodaki kancaları listeleme, açma/kapatma (yalnız görüntüleme ve etkinlik; çalıştırma değişmez). *S · d* · KVKK: yok
+- [x] **GT8** (P3) **Git kancaları (hooks) görünümü:** depodaki kancaları listeleme, açma/kapatma (yalnız görüntüleme ve etkinlik; çalıştırma değişmez). *S · d* — **Bitti 01.01.2027:** yalnız görüntüleme (liste); açma/kapatma bilerek yok · KVKK: yok
 - [ ] **GT9** (P2) **Alt modül (submodule) ve LFS desteği görünürlüğü:** durum, güncelleme, uyarılar. *M · o* · KVKK: yok
 - [ ] **GT10** (P2) **GitHub PR inceleme görünümü:** PR dosya listesi, satır yorumları, CI durumu, inceleme istek/onay (J4 ile bağlı). *L · o* · KVKK: GitHub ile mevcut oturum; veri GitHub'dan gelir, yerel önbellek kısa ömürlü
 - [ ] **GT11** (P3) **Issue listesi ve branş oluşturma:** issue'dan dal adı üretme (`123-kisa-ad`), PR gövdesine otomatik bağlama. *M · d* · KVKK: yok

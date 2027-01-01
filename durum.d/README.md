@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20270101-160737-gt8-kancalar-2aab|01.01.2027 · gt8-kancalar]] → [[source-control]]
 - [[20270101-155644-pr9-gd7-6b6d|01.01.2027 · pr9-gd7]] → [[smart-welcome]]
 - [[20270101-154612-bs5-yardim-wiki-fe2d|01.01.2027 · bs5-yardim-wiki]] → [[wiki]]
 - [[20270101-152229-gd5-er7-rehberler-c807|01.01.2027 · gd5-er7-rehberler]] → [[i18n]]
@@ -40,7 +41,6 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 - [[20261231-215834-sekme-gezginde-goster-f987|31.12.2026 · sekme-gezginde-goster]] → [[editor-tools]]
 - [[20261231-214523-editorconfig-decd|31.12.2026 · editorconfig]] → [[editor-tools]]
 - [[20261231-213523-closeflow-e2e-1bd5|31.12.2026 · closeflow-e2e]] → [[qa-automation]]
-- [[20261231-205942-ozellik-listesi-7902|31.12.2026 · ozellik-listesi]] → [[docs/brain/actions/audit|audit]]
 - [[20261231-201537-proje-dalga-2-6009|31.12.2026 · proje-dalga-2]] → [[versioning]]
 - [[20261231-195103-proje-g4d-7a1e|31.12.2026 · proje-g4d]] → [[security-kvkk]]
 - [[20261231-181241-proje-g3b-857d|31.12.2026 · proje-g3b]] → [[monitoring]]

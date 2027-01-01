@@ -119,3 +119,5 @@ After an agent run changed files, the code review panel in the Git panel shows "
 - **Pre-commit secret warning:** if added lines match a key/token/password pattern, the file, line and rule name are listed before commit and you are asked to confirm (the value is never shown, everything stays local). It is not a guarantee; you can still commit.
 
 - **Deleted branch restore hint:** deleting a branch shows its last commit id; create a new branch from that commit to restore it.
+
+- **Git hooks:** the Git hooks section in the Git panel lists the repository hooks read-only; contents are not shown or run.

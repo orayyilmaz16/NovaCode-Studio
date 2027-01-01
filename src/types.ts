@@ -1031,6 +1031,7 @@ export interface ElectronBridge {
   gitStashList: (repoPath: string) => Promise<{ success: boolean; stashes: GitStash[] }>;
   gitRebaseList: (repoPath: string, count: number) => Promise<{ success: true; stderr?: string; branch: string; dirty: boolean; busy: boolean; hasUpstream: boolean; commits: { hash: string; short: string; subject: string; pushed: boolean }[] } | { success: false; stderr: string }>;
   gitRebaseRun: (repoPath: string, plan: { hash: string; action: string; message?: string }[]) => Promise<GitResult & { backup?: string }>;
+  gitHooks: (repoPath: string) => Promise<{ success: boolean; hooks: { name: string; size: number; executable: boolean }[] }>;
   gitWorktreeList: (repoPath: string) => Promise<{ success: boolean; worktrees: GitWorktree[] }>;
   gitWorktreeAdd: (repoPath: string, dir: string, branch: string, create: boolean) => Promise<GitResult>;
   gitWorktreeRemove: (repoPath: string, dir: string) => Promise<GitResult>;

@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useStat
 import { GitHistory } from './GitHistory';
 import { GitHistoryFilter } from './GitHistoryFilter';
 import { GitStashPanel } from './GitStashPanel';
+import { GitHooksPanel } from './GitHooksPanel';
 import { GitBisectPanel } from './GitBisectPanel';
 import { GitFileHistory } from './GitFileHistory';
 import { GitCompare } from './GitCompare';
@@ -943,6 +944,10 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
       {/* Çalışma ağaçları (git worktree) */}
       <Section title={t('scmWtTitle')} open={!!open.worktrees} onToggle={() => tog('worktrees')}>
         <GitWorktreePanel repo={repo} busy={isBusy} run={run} say={say} />
+      </Section>
+
+      <Section title={t('scmHooksTitle')} open={!!open.hooks} onToggle={() => tog('hooks')}>
+        {open.hooks && <GitHooksPanel repo={repo} />}
       </Section>
 
       {/* Bisect rehberi: hatayı getiren commit'i ikili aramayla bulur */}
