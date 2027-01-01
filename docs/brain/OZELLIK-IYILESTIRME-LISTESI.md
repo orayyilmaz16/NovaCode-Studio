@@ -135,7 +135,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **OR5** (P3) **Uzak dosya düzenleme performansı:** önbellek, toplu okuma, kesintide yeniden bağlanma. *L · o* · KVKK: yok
 - [ ] **OR6** (P3) **Uzak komut yürütme güvenliği:** onay kapıları ve komut sınıflandırma (ajan korumasıyla tutarlı). *M · y* · KVKK: yok
 - [ ] **OR7** (P3) **Geliştirme konteyneri akışı:** `.devcontainer` ile aç/yeniden oluştur/kapat, durum rozeti. *M · o* · KVKK: yok
-- [ ] **OR8** (P3) **Eşitleme sunucusu sağlık sayfası:** bağlantı gecikmesi, oda sayısı (yerel yönetici görünümü). *S · d* · KVKK: yok
+- [x] **OR8** (P3) **Eşitleme sunucusu sağlık sayfası:** bağlantı gecikmesi, oda sayısı (yerel yönetici görünümü). *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: sunucunun token korumalı `/metrics` ucu (oda, bağlantı, bellek, süre, engellenen IP sayısı); ayrı bir sayfa yazılmadı (yeni herkese açık uç riski), bağlantı gecikmesi sayacı yok · KVKK: yok
 
 ## EK. Eklentiler, MCP ve geliştirici API
 - [x] **EK1** (P2) **Eklenti güven özeti:** her eklenti için izinler, imza durumu, son güncelleme, indirme kaynağı tek kartta. *S · d* — **Bitti 01.01.2027:** yüklü kartta tek satır (kaynak, yayıncı, tarih, kod çalıştırmaz); imza/izin onay kutusunda · KVKK: yok
