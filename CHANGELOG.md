@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.53 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Durum çubuğu:** son commit, girinti, kodlama, satır yazarı ve satır sonu öğeleri Ayarlar'dan tek tek gizlenebilir.
+
+### English
+#### Improvements
+- **Status bar:** the last commit, indentation, encoding, line author and line ending items can be hidden individually in Settings.
+
 ## 1.44.52 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe
