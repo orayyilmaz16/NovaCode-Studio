@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.48 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Görev ortam değişkenleri:** tasks.json görevlerine env alanı eklendi; yalnız güvenli değerler, gizli adlar reddedilir.
+
+### English
+#### New features
+- **Task environment variables:** tasks.json tasks accept an env field; only safe values, secret-looking names are rejected.
+
 ## 1.44.47 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe
