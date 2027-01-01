@@ -176,3 +176,5 @@ Proje klasöründe `docs/brain` varsa komut paletinde "Proje beyni" yaz: notlar�
 - **.editorconfig:** kaydederken "satır sonu boşluklarını kırp" ve "son satır sonu ekle", projedeki `.editorconfig` dosyasına (`trim_trailing_whitespace`, `insert_final_newline`) uyar; tanımlıysa ayarın önüne geçer. Dosya yalnız yerelde okunur.
 
 - **Sekme menüsü:** sağ tıkla "Gezginde göster" dosyayı işletim sisteminin dosya yöneticisinde seçili açar.
+
+- **Ayar araması eşanlamlıları:** "font", "autosave", "prettier", "wrap" gibi İngilizce/Türkçe eşanlamlı terimler doğru ayarı bulur.

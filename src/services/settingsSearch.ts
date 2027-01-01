@@ -53,6 +53,31 @@ export function tokenize(q: string): string[] {
   return fold(q).split(/[\s,;]+/).filter(Boolean);
 }
 
+/** Eşanlamlı/çapraz dil grupları (KS1): katlanmış (küçük harf, aksansız) terimler; aynı gruptaki terim birbirinin yerine aranır ("font" ↔ "yazı tipi").
+ *  Doğrudan eşleşme her zaman önce gelir; eşanlamlı eşleşme daha düşük puanlıdır. Yalnız yerelde çalışır. */
+const SYNONYM_GROUPS: string[][] = [
+  ['font', 'yazi tipi', 'yazitipi', 'typeface', 'schrift', 'police'],
+  ['theme', 'tema', 'renk temasi', 'appearance', 'gorunum', 'dark', 'karanlik', 'light', 'aydinlik'],
+  ['size', 'boyut', 'punto', 'buyukluk'],
+  ['autosave', 'otomatik kayit', 'auto save', 'otomatik kaydet'],
+  ['format', 'bicimlendir', 'bicimlendirme', 'prettier', 'guzellestir'],
+  ['shortcut', 'kisayol', 'keybinding', 'tus atamasi', 'hotkey'],
+  ['wrap', 'satir kaydir', 'kelime kaydir', 'word wrap', 'sarma'],
+  ['indent', 'girinti', 'tab size', 'sekme boyutu'],
+  ['minimap', 'mini harita', 'harita'],
+  ['language', 'dil', 'locale', 'lokal'],
+  ['terminal', 'konsol', 'console', 'shell', 'kabuk'],
+  ['privacy', 'gizlilik', 'kvkk', 'telemetry', 'telemetri', 'analytics', 'analitik'],
+  ['update', 'guncelle', 'guncelleme', 'upgrade', 'surum'],
+  ['ai', 'yapay zeka', 'assistant', 'asistan', 'model', 'ollama'],
+  ['save', 'kaydet', 'kayit'],
+  ['zoom', 'yakinlastir', 'olcek', 'scale'],
+];
+const SYN = new Map<string, string[]>();
+for (const g of SYNONYM_GROUPS) for (const term of g) SYN.set(term, [...(SYN.get(term) ?? []), ...g.filter((x) => x !== term)]);
+/** Eşanlamlı eşleşmenin doğrudan eşleşmeden düşük kalması için çarpan. */
+const SYN_FACTOR = 0.6;
+
 const wordStart = (hay: string, tok: string) => hay.startsWith(tok) || hay.includes(` ${tok}`);
 
 /** Harfler sırayla (araya karakter girerek) geçiyorsa true: "frmt" → "format". */
@@ -63,6 +88,16 @@ function subsequence(hay: string, tok: string): boolean {
 }
 
 function scoreToken(e: Indexed, tok: string): number {
+  const direct = scoreDirect(e, tok);
+  if (direct) return direct;
+  const alts = SYN.get(tok);
+  if (!alts) return 0;
+  let best = 0;
+  for (const a of alts) best = Math.max(best, scoreDirect(e, a));
+  return Math.floor(best * SYN_FACTOR);
+}
+
+function scoreDirect(e: Indexed, tok: string): number {
   if (e.nLabel.startsWith(tok)) return 100;
   if (wordStart(e.nLabel, tok)) return 80;
   if (e.nLabel.includes(tok)) return 60;

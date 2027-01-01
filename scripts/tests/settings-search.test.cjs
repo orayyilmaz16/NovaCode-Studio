@@ -43,6 +43,15 @@ const ok = (c, m, extra) => { if (!c) { fails++; process.exitCode = 1; } console
     // Hız: 200 kayıt × 300 sorgu < 400 ms
     const big = S.buildIndex(Array.from({ length: 200 }, (_, i) => e('id' + i, 'Ayar başlığı numara ' + i, 'Açıklama metni ' + i, 'Grup ' + (i % 7), 'Kategori', i)));
     const t0 = process.hrtime.bigint();
+    // KS1: eşanlamlı ve çapraz dil araması
+    ok(ids('font')[0] === 'fontSize' && ids('font').includes('fontSize'), 'eşanlamlı: "font" → Yazı tipi boyutu', JSON.stringify(ids('font')));
+    ok(ids('autosave').includes('autoSave'), 'eşanlamlı: "autosave" → Otomatik kaydet', JSON.stringify(ids('autosave')));
+    ok(ids('prettier').includes('formatOnSave') && ids('wrap').includes('wordWrap'), 'eşanlamlı: "prettier" ve "wrap" doğru ayarı bulur');
+    ok(ids('yazı tipi')[0] === 'fontSize', 'doğrudan eşleşme eşanlamlıdan önce gelir');
+    const direct = S.searchIndex(idx, 'kaydet').find((h) => h.entry.id === 'autoSave').score;
+    const viaSyn = S.searchIndex(idx, 'autosave').find((h) => h.entry.id === 'autoSave').score;
+    ok(viaSyn < direct, 'eşanlamlı eşleşme doğrudan eşleşmeden düşük puanlı', `${viaSyn} < ${direct}`);
+    ok(ids('zzzqqq').length === 0, 'eşanlamlısı olmayan anlamsız sorgu sonuç vermez');
     for (let i = 0; i < 300; i++) S.searchIndex(big, i % 2 ? 'ayar numara' : 'aciklama 1');
     const ms = Number(process.hrtime.bigint() - t0) / 1e6;
     ok(ms < 400, `200 kayıtta 300 arama hızlı (${ms.toFixed(0)} ms)`, String(ms));

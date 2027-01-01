@@ -161,7 +161,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **GR10** (P3) **Regex test aracı ve renk seçici gibi küçük araçlar paleti.** *S · d* · KVKK: yok
 
 ## KS. Kişiselleştirme, tema ve ayarlar
-- [ ] **KS1** (P2) **Ayarlar araması iyileştirmesi:** eşanlamlı arama ("yazı tipi" ↔ "font"), değiştirilen ayarları gösterme, ayarı varsayılana döndürme. *M · d* · KVKK: yok
+- [x] **KS1** (P2) **Ayarlar araması iyileştirmesi:** eşanlamlı arama ("yazı tipi" ↔ "font"), değiştirilen ayarları gösterme, ayarı varsayılana döndürme. *M · d* — **Bitti 01.01.2027:** eşanlamlı ve çapraz dil araması (font ↔ yazı tipi); değiştirilen ayarları gösterme ve varsayılana döndürme zaten vardı (settingsModified) · KVKK: yok
 - [ ] **KS2** (P3) **Ayar profilleri:** "Çalışma", "Sunum", "Odak" profilleri arasında geçiş. *M · d* · KVKK: yok
 - [x] **KS3** (P1) **Ayarları dışa/içe aktar:** yerel JSON; gizli ve yol bilgisi hariç tutulur, içe alırken önizleme. *S · d* — **Bitti 01.01.2027:** denetimde zaten vardı: Ayarlar dışa/içe aktarma ve klasör ayarları (.nova/settings.json), gizli/yol hariç · KVKK: dışa aktarım yalnız tercih sınıfı anahtarlar; içerik sınıfı hariç
 - [ ] **KS4** (P3) **Yüksek karşıtlık ve renk körlüğü temaları** (H8 ile). *M · d* · KVKK: yok

@@ -175,3 +175,5 @@ If the project folder has `docs/brain`, type "Project brain" in the command pale
 - **.editorconfig:** trimming trailing whitespace and adding a final newline on save follow the project's `.editorconfig` (`trim_trailing_whitespace`, `insert_final_newline`); when defined it overrides the setting. The file is read locally only.
 
 - **Tab menu:** right-click "Show in file manager" opens the file selected in the OS file manager.
+
+- **Settings search synonyms:** English/Turkish synonyms such as "font", "autosave", "prettier" and "wrap" find the right setting.
