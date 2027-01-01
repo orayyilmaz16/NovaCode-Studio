@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.57 - 01.01.2027
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Son projeler:** karşılama ekranında klasörleri listenin başına sabitleyebilirsin.
+
+### English
+#### Improvements
+- **Recent projects:** you can pin folders to the top of the recent list on the welcome screen.
+
 ## 1.44.56 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe
