@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 2af9193b2d05
+kaynak-ozeti: f9a18bce5290
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `2af9193b2d05`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `f9a18bce5290`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-416 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+417 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -413,6 +413,7 @@ kaynak-ozeti: 2af9193b2d05
 | `update-helper.test.cjs` | Kurulum aralığı penceresi testleri (electron/app/update-helper.cjs): plan üretimi, girdi doğrulama ve enjeksiyon dayanıklılığı, 8 dil, | [[actions/updates|updates]] |
 | `update.test.cjs` | Güncelleme modülü testleri (electron/app/update.cjs): kanal ve durum makinesi (denetle → indir → hazır → kur), | [[actions/updates|updates]] |
 | `usage-stats.test.cjs` | Yerel kullanım istatistikleri (G77): src/services/usageStats.ts + kancalar + panel. Çalıştırma: node scripts/tests/usage-stats.test.cjs | [[actions/ai-assistant|ai-assistant]] |
+| `vault-heading-dup.test.cjs` | Kasa bloğu dışında kalmış eski "Bağlantılar (otomatik)" kopyası olmamalı: silinen notlara bağlantı tutup brain:check'i kırıyordu. | [[actions/obsidian|obsidian]] |
 | `vault-hook.test.cjs` | Kasa hook'ları (scripts/vault-hook.mjs): üretilen dosya/blok koruması, denetimin ne zaman çalışacağı, bildirimin süzülmesi, | [[actions/obsidian|obsidian]] |
 | `vault.test.cjs` | Obsidian kasa bağlantı sistemi testleri: scripts/vault-lib.mjs (bağlantı çözümü, grafik, blok) ve scripts/vault.mjs | [[actions/obsidian|obsidian]] |
 | `viewer-tools.test.cjs` | Görüntüleyici araçları testleri: CSV kopyalama/dışa aktarma, JSONPath, JPEG EXIF (GPS ayrı), renk HEX, defter Markdown/HTML, IPC girdi sınır | [[actions/data-viewers|data-viewers]] |

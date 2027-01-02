@@ -69,19 +69,6 @@ Ayrıntı: [[details/extensions-eklenti-sablon-turleri-24-12-2026|Eklenti şablo
 ## Güven özeti (EK1, 01.01.2027)
 Yüklü eklenti kartında tek satır: kaynak (Open VSX), yayıncı (ad alanı), yükleme tarihi (GG.AA.YYYY) ve "yalnız tema, kod çalıştırmaz" (kısmen desteklenenlerde "yalnız tema kısmı etkin"). `trustSummary` yalnız yerel kayıttan kurulur, ağa gitmez, yeni veri toplamaz. Eklenti sandbox'ındaki imza/izin ayrıntısı onay kutusunda kalır.
 
-## Bağlantılar (otomatik)
-
-- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[i18n]] · [[settings]]
-- **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]]
-- **Ayrıntı notları:** [[eklenti-ajan-araclari]] · [[eklenti-api-tasarimi]] · [[eklenti-imza-magaza-tasarimi]] · [[eklenti-imza-uygulama]]
-- **Denetleyen testler:** `ext-agent-tools.test.cjs`, `ext-health-summary.test.cjs`, `ext-search-modes.test.cjs`, `extensions.test.cjs`, `ext-sandbox.test.cjs`, `ext-sandbox-host.test.cjs`, `ext-signature.test.cjs`, `ext-api-tuning.test.cjs`
-- **İzlediği kod:** `electron/ai/ext-agent-tools.cjs`, `src/services/extensionsService.ts`, `electron/workspace/ext.cjs`, `src/components/ExtensionsPanel.tsx`, `src/services/extSandboxPolicy.ts`, `src/services/extSandboxHost.ts`, `src/services/extSandboxRuntime.ts`, `src/services/extSandboxStore.ts`, `src/services/useExtSandbox.ts`, `src/components/ExtSandboxUi.tsx`, `src/i18n/uiTextExtSandbox.ts`, `electron/workspace/ext-sandbox.cjs`, `electron/workspace/ext-signature.cjs`, `src/services/extSignature.ts`, `src/i18n/uiTextExtSig.ts`, `scripts/nova-ext.mjs`, `src/i18n/uiTextExtApi.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Komşu aksiyonlar:** [[security-kvkk]] (kod ×4, test ×2) · [[i18n]] (kod ×3) · [[docs/brain/actions/ai-assistant|ai-assistant]] (kod ×1)
-- **İlgili kararlar (tahmini):** [[DECISIONS#26.12.2026 — Eklenti ajan araçlarına şema katmanı (G61)|26.12.2026 — Eklenti ajan araçlarına şema katmanı (G61)]] · [[karar-2026-12#26.12.2026 — Eklenti ajan araçları (G61) `agent.tool` izni, her çağrıda onay, yalnız düz metin (yeni bağımlılık yok, veri cihazdan çıkmaz)|26.12.2026 — Eklenti ajan araçları (G61): `agent.tool` …]] · [[karar-2026-12#24.12.2026 — Eklenti imzası yerel doğrulama çekirdeği + yerel TOFU + `nova-ext` aracı; mağaza ertelendi, geliştirici modu kalır (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Eklenti imzası: yerel doğrulama çekirdeği …]] · [[karar-2026-12#24.12.2026 — Eklenti API ikinci tur bellek eşiği ayarı, "yavaş" yok-say, şablon (nova-ext init), workspace.search (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Eklenti API ikinci tur: bellek eşiği ayarı…]] · [[karar-2026-12#23.12.2026 — Eklenti dosya izleme, sağlık ölçümü ve işlem yalıtımı; gerçek OpenSSH e2e (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Eklenti dosya izleme, sağlık ölçümü ve işl…]]
-- **Son sürümler (tahmini):** [[v1.38.0]] · [[v1.37.0]]
-- **Harita:** [[MAP]]
-
-
 Eklenti ajan araçları (`agent.tool` izni, `nova.agent.registerTool`, her çağrıda onay): [[eklenti-ajan-araclari]].
 
 <!-- vault:links:start -->

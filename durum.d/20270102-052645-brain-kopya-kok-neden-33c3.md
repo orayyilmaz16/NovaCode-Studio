@@ -1,0 +1,1 @@
+- 02.01.2027: Eski devir notlarının silinince brain:check kırılması: kök neden aksiyon notlarında blok dışı eski Bağlantılar kopyasıydı; temizlendi ve test eklendi. Yeni bölümü vault:links:start işaretinden önce ekle. <!-- alan: obsidian -->

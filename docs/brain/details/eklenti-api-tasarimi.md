@@ -87,12 +87,6 @@ Yalnız yerel klasör eklentisi vardır; imza/mağaza doğrulaması yok, bu yüz
 ## 10. Geri alma ve sorun giderme
 Ayarı kapat: tüm çerçeveler kalkar, protokol işleyicisi kaldırılır, `extsb:*` reddeder. Tamamen kaldırmak için `ext-sandbox.cjs`, `extSandbox*` dosyaları ve index.html'deki `nova-ext:` silinir; başka yere bağlı değildir. Onayları temizlemek: palet → "Bu klasördeki eklenti onaylarını kaldır" ya da `userData/ext-consent.json` silinir.
 
-## Bağlantılar (otomatik)
-
-- **Üst aksiyon:** [[extensions]]
-- **Kardeş notlar:** [[eklenti-ajan-araclari]] · [[eklenti-imza-magaza-tasarimi]] · [[eklenti-imza-uygulama]] · [[extensions-dosya-izleme-saglik-olcumu-ve-islem-yali]] · [[extensions-eklenti-sablon-turleri-24-12-2026]]
-- **Harita:** [[MAP]]
-
 ## Devamı
 Taşınan bölümler: [[eklenti-api-tasarimi-ikinci-tur]].
 
