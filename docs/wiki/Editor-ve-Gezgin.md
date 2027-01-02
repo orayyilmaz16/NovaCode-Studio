@@ -202,3 +202,5 @@ Proje klasöründe `docs/brain` varsa komut paletinde "Proje beyni" yaz: notlar�
 - **Hex görünümü:** komut paletinden "Hex görünümü" etkin dosyanın ham baytlarını salt okunur gösterir.
 
 - **Markdown araçları:** Markdown dosyasında sağ tıkla "içindekiler ekle" ve seçili tablo için "tabloyu hizala" kullanılabilir.
+
+- **Katlama ve konum hatırlanır:** Bir dosyayı kapatıp yeniden açtığında imleç, kaydırma ve katlanmış bölümler bu cihazda hatırlanır.

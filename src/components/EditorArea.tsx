@@ -10,6 +10,7 @@ import { setActiveEditor, releaseActiveEditor, addFlushHandler, formatActiveDocu
 import { minimalEdit, prettierParserFor } from '../services/formatter';
 import { applyTextTool, TEXT_TOOLS } from '../services/textTools';
 import { buildToc, formatTable } from '../services/mdTools';
+import { getState as getViewState, setState as setViewState } from '../services/viewStateStore';
 import { getBindings, formatCombo } from '../services/keybindings';
 import type { GroupId } from '../services/splitLayout';
 import { isScrollSyncOn, onScrollSyncChange, registerScrollEditor, setScrollSync } from '../services/scrollSync';
@@ -918,6 +919,15 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
             defaultValue={getInitialContent ? getInitialContent(activeFile) : activeFile.content || ''}
             onMount={(ed, mon) => {
               releaseOnDispose(ed as unknown as Parameters<typeof releaseOnDispose>[0]); // addCommand/addAction kayıtları editörle birlikte bırakılır (sekme kapanınca sızıntı yok)
+              // Görünüm durumu (ED2): imleç/kaydırma/katlama dosya başına yerelde hatırlanır (yalnız file://); bu oturumda ilk görülen modelde geri yüklenir
+              { const seen = new Set<string>(); let vt = 0;
+                const uriOf = () => ed.getModel()?.uri.toString() ?? '';
+                const restore = () => { const u = uriOf(); if (!u || seen.has(u)) return; seen.add(u); const st = getViewState(u); if (st) window.setTimeout(() => { try { if (uriOf() === u) ed.restoreViewState(st as never); } catch { /* eski/bozuk kayıt: yok say */ } }, 120); };
+                const save = () => { window.clearTimeout(vt); vt = window.setTimeout(() => { const u = uriOf(); if (u) setViewState(u, ed.saveViewState()); }, 800); };
+                restore();
+                ed.onDidChangeModel(restore);
+                ed.onDidChangeCursorPosition(save); ed.onDidScrollChange(save); ed.onDidChangeHiddenAreas(save);
+                ed.onDidDispose(() => window.clearTimeout(vt)); }
               attachBookmarks(ed, mon); // yer imleri: Ctrl+Alt+K / L / J
               attachNextEdit(ed, mon); // sonraki düzenleme tahmini (G32; Ayarlar'dan açılır, model yok)
               attachEnvMask(ed); // .env değerleri maskeli (G73); aç/kapa: palet 'Gizli değerleri göster/gizle'

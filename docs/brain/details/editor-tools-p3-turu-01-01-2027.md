@@ -30,3 +30,6 @@ Seçili metin için bağlam menüsü/komut paleti: URL kodla/çöz, JSON kaçı�
 
 ## Katlama komutları (ED2, 01.01.2027)
 Komut paletine: tümünü katla/aç, yorum bloklarını katla, seviye 1-3'e katla. Hepsi Monaco'nun yerleşik eylemleridir (`editor.foldAll`, `unfoldAll`, `foldAllBlockComments`, `foldLevelN`); test kimliklerin paketteki Monaco'da gerçekten var olduğunu denetler. Kapsam dışı: katlama durumunu dosya başına hatırlama (ayrı, yerel depolama kararı). Test: `fold-commands.test.cjs`.
+
+## Görünüm durumunu hatırlama (ED2 eki, 02.01.2027)
+İmleç, kaydırma ve katlama durumu dosya başına yerelde saklanır (`nova.editor.viewstate.v1`, içerik sınıfı: anahtar dosya yolu; yalnız cihazda, ağa gitmez, "Yerel verilerim"den dışa aktarılır/silinir). Yalnız `file://` modelleri; en çok 100 dosya (en eski düşer), kayıt başına 20.000 karakter; bilinmeyen anahtarlar atılır, bozuk kayıt yok sayılır. Kaydetme 800 ms geciktirilir (imleç, kaydırma, katlama değişimi); geri yükleme bu oturumda modelin ilk görülüşünde yapılır (oturum içi durumu Monaco zaten korur). Test: `view-state.test.cjs`.
