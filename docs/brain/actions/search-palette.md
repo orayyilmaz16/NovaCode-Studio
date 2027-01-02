@@ -85,7 +85,7 @@ Palet `#` kipinde ada eklenen süzgeçler: `t:<tür>` (f/function, c/class, t/ty
 - **Komşu aksiyonlar:** [[editor-tools]] (test ×1) · [[explorer]] (test ×1) · [[docs/brain/actions/ai-assistant|ai-assistant]] (kod ×1) · [[i18n]] (kod ×1)
 - **Son devir notları:** [[20270102-095711-gz9-sembol-f3e1|02.01.2027 · gz9-sembol]] · [[20270101-141317-gz6-kayitli-arama-1ab5|01.01.2027 · gz6-kayitli-arama]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#29.12.2026 — performans Bellek denetimi kapısı eklendi; ana süreç paketleme ve arama iş parçacığı ölçümle elendi|29.12.2026 — [performans  Bellek denetimi kapısı eklend…]] · [[karar-2026-12#26.12.2026 — genel Yapısal arama/değiştirme (G64) prettier ayrıştırıcıları, örnekle desen, yeni bağımlılık yok|26.12.2026 — [genel  Yapısal arama/değiştirme (G64): pr…]] · [[karar-2026-12#24.12.2026 — git Git geçmişi arama/süzgeç, sanallaştırma, stash ve bisect (yerel, ana süreçte doğrulanmış)|24.12.2026 — [git  Git geçmişi: arama/süzgeç, sanallaşt…]] · [[karar-2026-12#23.12.2026 — arayüz Editör + gezgin üçüncü tur tür süzgeci, sekme grupları, "Kaydedilmedi" geri alınca kalkar, girinti geri alma, arama önayarları, kalıcı "yalnız değişenler" (yeni bağımlılık/IPC yok, veri cihazdan çıkmaz)|23.12.2026 — [arayüz  Editör + gezgin üçüncü tur: tür s…]] · [[karar-2026-12#23.12.2026 — test Gezinti arama dosya kapsamı, palette dosya satır, son klasörleri unutma|23.12.2026 — [test  Gezinti: arama dosya kapsamı, palet…]]
-- **Son sürümler (tahmini):** [[v1.44.55]] · [[v1.44.43]] · [[v1.32.0]]
+- **Son sürümler (tahmini):** [[v1.44.75]] · [[v1.44.55]] · [[v1.44.43]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 

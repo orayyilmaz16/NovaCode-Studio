@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.75 - 02.01.2027
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Sembol arama:** `#` kipinde `t:class`, `d:ts` gibi tür ve uzantı süzgeçleri; sonuçlarda tür simgesi.
+
+### English
+#### Improvements
+- **Symbol search:** filters like `t:class` and `d:ts` in `#` mode; results show a kind icon.
+
 ## 1.44.74 - 02.01.2027
 <!-- level: patch -->
 ### Türkçe

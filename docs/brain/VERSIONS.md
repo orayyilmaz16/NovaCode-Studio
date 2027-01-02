@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.75 | 02.01.2027 | patch | 1 improved: Symbol search | [v1.44.75](../../release-notes/v1.44.75.md) |
 | v1.44.74 | 02.01.2027 | patch | 1 new: Collaboration | [v1.44.74](../../release-notes/v1.44.74.md) |
 | v1.44.73 | 02.01.2027 | patch | 1 new: Collaboration | [v1.44.73](../../release-notes/v1.44.73.md) |
 | v1.44.72 | 02.01.2027 | patch | 1 new: Git | [v1.44.72](../../release-notes/v1.44.72.md) |
