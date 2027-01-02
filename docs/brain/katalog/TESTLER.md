@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 7732437b87c0
+kaynak-ozeti: b263dfd36ac7
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `7732437b87c0`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `b263dfd36ac7`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-421 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+422 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -210,6 +210,7 @@ kaynak-ozeti: 7732437b87c0
 | `ipc-contract.test.cjs` | IPC kanal sözleşmesi testi (statik metin taraması, modül çalıştırılmaz). | [[actions/security-kvkk|security-kvkk]] |
 | `ipc-guard.test.cjs` | IPC gönderen doğrulaması testi (electron/security/ipc-guard.cjs): ana çerçeve kabul, alt çerçeve/başka pencere/yabancı adres ret. | [[actions/security-kvkk|security-kvkk]] |
 | `ipc-input-report.test.cjs` | ipc-input-report.mjs sınıflandırıcısı (saf): argüman, doğrulama işareti ve yol doğrulayıcısı tespiti. | [[actions/security-kvkk|security-kvkk]] |
+| `issue-branch.test.cjs` | GT11: issue'dan dal adı, PR gövdesine atıf ve issue listesi normalleştirme. | [[actions/git-github|git-github]] |
 | `json-index.test.cjs` | Büyük JSON akışlı dizin testleri (electron/workspace/json-index.cjs + viewer-io.cjs): doğruluk (JSON.parse ile karşılaştırma), parça sınırı, | [[actions/data-viewers|data-viewers]] |
 | `json-stream-goto.test.cjs` | Akışlı JSON "yola git" (src/services/jsonStream.ts parseJumpPath/findChild) ve JsonStreamView bağlantıları. | [[actions/data-viewers|data-viewers]] |
 | `json-stream-search.test.cjs` | Akışlı JSON anahtar/değer araması (src/services/jsonStream.ts matchesQuery/searchStream) ve görünüm bağlantısı. | [[actions/data-viewers|data-viewers]] |

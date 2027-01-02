@@ -124,7 +124,7 @@ const section = (t) => console.log(`\n# ${t}`);
   // ---------------------------------------------------------------- kanal sözleşmesi ve bağlı değilken
   section('kanal sözleşmesi ve bağlı değilken');
   let gh = freshModule();
-  const CHANNELS = ['git:copyHash', 'github:cancel', 'github:collabProof', 'github:commitAuthor', 'github:copyCode', 'github:createPr', 'github:listRepos', 'github:login',
+  const CHANNELS = ['git:copyHash', 'github:cancel', 'github:collabProof', 'github:commitAuthor', 'github:copyCode', 'github:createPr', 'github:issueList', 'github:listRepos', 'github:login',
     'github:logout', 'github:openExternal', 'github:prDetail', 'github:prList', 'github:publishRepo', 'github:repoBrowse', 'github:repoCommit', 'github:repoFile', 'github:repoInfo', 'github:status'];
   ok(JSON.stringify(Object.keys(handlers).sort()) === JSON.stringify(CHANNELS), 'kayıtlı kanallar sabit listeyle birebir aynı');
   const st0 = await handlers['github:status']({});

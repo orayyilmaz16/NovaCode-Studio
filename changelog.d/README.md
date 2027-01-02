@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20270102-080925-issue-dal-eccc|feat · Git]] → [[source-control]] · [[git-github]] · [[qa-agile]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

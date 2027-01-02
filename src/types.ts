@@ -1071,6 +1071,7 @@ export interface ElectronBridge {
     repoCommit: (fullName: string, sha: string) => Promise<{ ok: true; files: { name: string; status: string; add: number; del: number }[] } | { ok: false; error: string }>;
     repoInfo: (repoPath: string) => Promise<GithubRepoInfo>;
     prList: (repoPath: string) => Promise<{ success: true; pulls: GithubPull[] } | { success: false; error: string; detail?: string }>;
+    issueList: (repoPath: string) => Promise<{ success: true; issues: { number: number; title: string; author: string; labels: string[]; url: string }[] } | { success: false; error: string; detail?: string }>;
     prDetail: (repoPath: string, number: number) => Promise<{ success: true; detail: GithubPrDetail } | { success: false; error: string; detail?: string }>;
     createPr: (repoPath: string, input: { title: string; body?: string; draft?: boolean }) => Promise<{ success: boolean; url?: string; number?: number; error?: string; detail?: string }>;
     publishRepo: (repoPath: string, input: { name: string; isPrivate: boolean }) => Promise<{ success: boolean; url?: string; error?: string; detail?: string }>;

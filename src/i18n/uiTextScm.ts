@@ -380,6 +380,24 @@ export const SCM_TEXT = {
   scmReleaseDraftDone: {
     tr: "Taslak panoya kopyalandı ({n} commit, son etiket: {tag}). Yayınlamadan önce gözden geçir.", en: "Draft copied to the clipboard ({n} commits, last tag: {tag}). Review it before publishing.", de: "Entwurf kopiert ({n} Commits, letzter Tag: {tag}). Vor dem Veröffentlichen prüfen.", ru: "Черновик скопирован ({n} коммитов, последний тег: {tag}). Проверьте перед публикацией.", ar: "تم نسخ المسودة ({n} إيداعًا، آخر وسم: {tag}). راجعها قبل النشر.", es: "Borrador copiado ({n} commits, última etiqueta: {tag}). Revísalo antes de publicar.", fr: "Brouillon copié ({n} commits, dernier tag : {tag}). Relis-le avant de publier.", az: "Qaralama kopyalandı ({n} commit, son etiket: {tag}). Dərc etməzdən əvvəl yoxla.",
   },
+  scmIssueTitle: {
+    tr: "Issue'lar", en: "Issues", de: "Issues", ru: "Задачи (issues)", ar: "القضايا (Issues)", es: "Issues", fr: "Tickets (issues)", az: "Issue-lar",
+  },
+  scmIssueConnect: {
+    tr: "Issue listesi için GitHub'a bağlan.", en: "Connect to GitHub to list issues.", de: "Für die Issue-Liste mit GitHub verbinden.", ru: "Подключитесь к GitHub, чтобы увидеть задачи.", ar: "اتصل بـ GitHub لعرض القضايا.", es: "Conéctate a GitHub para ver los issues.", fr: "Connecte-toi à GitHub pour lister les tickets.", az: "Issue siyahısı üçün GitHub-a qoşul.",
+  },
+  scmIssueRefresh: {
+    tr: "Yenile", en: "Refresh", de: "Aktualisieren", ru: "Обновить", ar: "تحديث", es: "Actualizar", fr: "Actualiser", az: "Yenilə",
+  },
+  scmIssueFail: {
+    tr: "Issue'lar alınamadı.", en: "Could not load issues.", de: "Issues konnten nicht geladen werden.", ru: "Не удалось загрузить задачи.", ar: "تعذّر تحميل القضايا.", es: "No se pudieron cargar los issues.", fr: "Impossible de charger les tickets.", az: "Issue-lar yüklənə bilmədi.",
+  },
+  scmIssueNone: {
+    tr: "Açık issue yok.", en: "No open issues.", de: "Keine offenen Issues.", ru: "Нет открытых задач.", ar: "لا توجد قضايا مفتوحة.", es: "No hay issues abiertos.", fr: "Aucun ticket ouvert.", az: "Açıq issue yoxdur.",
+  },
+  scmIssueBranch: {
+    tr: "Bu issue için dal aç", en: "Create a branch for this issue", de: "Branch für dieses Issue erstellen", ru: "Создать ветку для этой задачи", ar: "إنشاء فرع لهذه القضية", es: "Crear una rama para este issue", fr: "Créer une branche pour ce ticket", az: "Bu issue üçün branch yarat",
+  },
   scmBranchDeletedRestore: {
     tr: "Dal silindi. Geri getirmek için {sha} commit'inden yeni dal aç ({n}).", en: "Branch deleted. To restore it, create a new branch from commit {sha} ({n}).", de: "Branch gelöscht. Zum Wiederherstellen einen neuen Branch aus Commit {sha} erstellen ({n}).", ru: "Ветка удалена. Чтобы восстановить, создайте новую ветку из коммита {sha} ({n}).", ar: "تم حذف الفرع. لاستعادته أنشئ فرعًا جديدًا من الالتزام {sha} ({n}).", es: "Rama eliminada. Para restaurarla, crea una rama nueva desde el commit {sha} ({n}).", fr: "Branche supprimée. Pour la restaurer, crée une nouvelle branche depuis le commit {sha} ({n}).", az: "Budaq silindi. Bərpa etmək üçün {sha} commit-indən yeni budaq yarat ({n}).",
   },
