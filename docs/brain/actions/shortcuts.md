@@ -64,7 +64,7 @@ Kısayol düzenleyicide "Dışa aktar" (`novacode-keymap.json`, yalnız kullanı
 - **Komşu aksiyonlar:** [[settings]] (kod ×2, test ×1) · [[smart-welcome]] (kod ×2, test ×1) · [[ui-design]] (kod ×2, test ×1) · [[i18n]] (kod ×1)
 - **Son devir notları:** [[20270102-061859-ks8-aktar-d69a|02.01.2027 · ks8-aktar]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#23.12.2026 — arayüz Yardım ve erişilebilirlik kısayol hızlı başvurusu, Başlarken listesi, ekran okuyucu duyuruları, yüksek kontrast|23.12.2026 — [arayüz  Yardım ve erişilebilirlik: kısayo…]]
-- **Son sürümler (tahmini):** [[v1.36.0]] · [[v1.24.0]] · [[v1.5.0]]
+- **Son sürümler (tahmini):** [[v1.44.69]] · [[v1.36.0]] · [[v1.24.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 

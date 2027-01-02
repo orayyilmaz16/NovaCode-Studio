@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.69 - 02.01.2027
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Kısayollar:** kısayol haritası dosyaya aktarılabilir ve dosyadan içe alınabilir.
+
+### English
+#### Improvements
+- **Shortcuts:** the shortcut map can be exported to and imported from a file.
+
 ## 1.44.68 - 02.01.2027
 <!-- level: patch -->
 ### Türkçe
