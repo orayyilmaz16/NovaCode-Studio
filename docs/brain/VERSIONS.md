@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.78 | 02.01.2027 | patch | 1 new: Git | [v1.44.78](../../release-notes/v1.44.78.md) |
 | v1.44.77 | 02.01.2027 | patch | 1 new: Collaboration | [v1.44.77](../../release-notes/v1.44.77.md) |
 | v1.44.76 | 02.01.2027 | patch | 1 improved: Debugging | [v1.44.76](../../release-notes/v1.44.76.md) |
 | v1.44.75 | 02.01.2027 | patch | 1 improved: Symbol search | [v1.44.75](../../release-notes/v1.44.75.md) |

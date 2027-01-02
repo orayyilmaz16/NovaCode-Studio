@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.78 - 02.01.2027
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Git:** alt modül durumu ve LFS kalıpları salt okunur görünür; Git LFS kurulu değilse uyarı.
+
+### English
+#### New features
+- **Git:** read-only view of submodule status and LFS patterns; warns if Git LFS is not installed.
+
 ## 1.44.77 - 02.01.2027
 <!-- level: patch -->
 ### Türkçe
