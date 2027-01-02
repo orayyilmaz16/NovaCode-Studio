@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 02.01.2027: KS8 bitti (keymap-io.test 6 denetim); PR3 ve AJ3 proje başına ayar zaten vardı; arayüzde elle denenmedi. <!-- alan: shortcuts -->
 - 02.01.2027: ED2 eki: görünüm durumu (katlama dahil) dosya başına yerelde hatırlanır (view-state.test 10 denetim); editörde elle denenmedi, geri yükleme gecikmesi 120 ms gerçek makinede izlenmeli. <!-- alan: editor-tools -->
 - 02.01.2027: PR7 bitti (env-check.test 8 denetim); ekranda elle denenmedi. <!-- alan: monitoring -->
 - 02.01.2027: GR5 bitti (md-tools.test 8 denetim); editörde elle denenmedi. GR6 zaten vardı. <!-- alan: preview -->
@@ -164,5 +165,4 @@ Kurallar:
 - 01.01.2027: PF5 bitti (disk-usage.test 6 denetim); ekranda elle denenmedi. <!-- alan: monitoring -->
 - 01.01.2027: ED2 palet komutları bitti (fold-commands.test 4 denetim); AJ3, AJ7, GR1, GR2, GV5 denetimde vardı. Katlama durumunu hatırlama yok. <!-- alan: editor-tools -->
 - 01.01.2027: DL6 bitti (extra-languages.test 7 denetim); editörde elle denenmedi. <!-- alan: editor-tools -->
-- 01.01.2027: GT10 kısmen: dosya listesi eklendi (github-pr.test). PF4 ve TR6 zaten vardı. Açık: PR satır yorumu/onay yazma kurucu kararı bekliyor. <!-- alan: git-github -->
 <!-- durum:end -->

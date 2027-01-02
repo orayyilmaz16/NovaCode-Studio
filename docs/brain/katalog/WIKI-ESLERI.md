@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Wiki sayfa çiftleri: var mı, boyut ve başlık sayısı farkı
-kaynak-ozeti: 9463a0e9199f
+kaynak-ozeti: 98f0ddffc4e1
 ---
 # Wiki TR↔EN eşleri
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `9463a0e9199f`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `98f0ddffc4e1`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 10 sayfa çifti; 1 çiftte uyarı. Satır ve başlık sayıları TR / EN sırasıyla. "başlık farkı": başlık sayıları 2'den fazla ayrışıyor, çeviri güncel olmayabilir (sezgisel).
 
@@ -18,6 +18,6 @@ kaynak-ozeti: 9463a0e9199f
 | Terminal-ve-Calistirma | Terminal-and-Run | 63 / 63 | 12 / 12 | — |
 | Git-ve-GitHub | Git-and-GitHub | 128 / 128 | 30 / 30 | — |
 | Yapay-Zeka-Asistani | AI-Assistant | 279 / 279 | 72 / 72 | — |
-| Kisayollar | Shortcuts | 44 / 44 | 3 / 3 | — |
+| Kisayollar | Shortcuts | 46 / 46 | 3 / 3 | — |
 | Gizlilik-ve-Guvenlik | Privacy-and-Security | 84 / 84 | 12 / 12 | — |
 | SSS | FAQ | 35 / 35 | 2 / 2 | — |

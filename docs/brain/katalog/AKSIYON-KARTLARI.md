@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Her aksiyon için amaç ve izlenen kod, test, ayrıntı sayıları
-kaynak-ozeti: 7ddca4a50d6d
+kaynak-ozeti: 6ed00aa70ccc
 ---
 # Aksiyon kimlik kartları
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `7ddca4a50d6d`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `6ed00aa70ccc`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 47 aksiyon. İzlenen kod yolu (`watches`) ve koruyan test (`enforcedBy`) sayıları; ayrıntı sayısı `parent` ile. Ajan önce bu tabloya bakıp tek notu açar.
 
@@ -45,7 +45,7 @@ kaynak-ozeti: 7ddca4a50d6d
 | [[actions/search-palette|search-palette]] | Komut paleti (Ctrl+P / >), proje araması, satıra git | 23 | 20 | 6 |
 | [[actions/security-kvkk|security-kvkk]] | IPC, dosya sistemi, token ve kişisel veriye dokunan her değişikliğin güvenlik ve KVKK kapısı | 23 | 31 | 8 |
 | [[actions/settings|settings]] | Ayarlar sistemi: yeni ayar eklemek, tema/yazı tipi/editör davranışları, kalıcılık ve gizli değerler | 18 | 14 | 2 |
-| [[actions/shortcuts|shortcuts]] | Klavye kısayolları hızlı başvurusu (Ctrl+F1), "Başlarken" listesi, ekran okuyucu duyuruları ve yüksek kontrast | 11 | 4 | 0 |
+| [[actions/shortcuts|shortcuts]] | Klavye kısayolları hızlı başvurusu (Ctrl+F1), "Başlarken" listesi, ekran okuyucu duyuruları ve yüksek kontrast | 12 | 5 | 0 |
 | [[actions/smart-welcome|smart-welcome]] | Karşılama sayfasında cihaz içi alışkanlık modeline dayalı öneri ve bilgi kartları (frecency, Markov, gün saati); KVKK uy | 6 | 3 | 0 |
 | [[actions/source-control|source-control]] | Kaynak denetimi: fark sekmesi, dal/etiket seçici, birleştirme, stash, geçmiş; Sorunlar (hata/uyarı) sayacı ve renkleri | 5 | 9 | 0 |
 | [[actions/sqlite-viewer|sqlite-viewer]] | SQLite dosyası görüntüleyici (.db/.sqlite/.sqlite3/.db3): tablolar ve salt okunur sorgu | 4 | 4 | 0 |

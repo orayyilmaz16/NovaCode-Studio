@@ -41,3 +41,5 @@ Kısayol ön ayarları: Ayarlar → Kısayollar'da **Ön ayar** seç (Varsayıla
 <!-- vault:lang:end -->
 
 - **Yardım menüsü:** Yardım > Wiki ve Sık sorulan sorular bu wiki'yi açar (Türkçe ve Azerice arayüzde Türkçe, diğer dillerde İngilizce sayfa).
+
+- **Kısayol haritası:** Kısayol düzenleyicisinde haritanı dosyaya aktarabilir ya da başka bir dosyadan içe alabilirsin (geri alınabilir).

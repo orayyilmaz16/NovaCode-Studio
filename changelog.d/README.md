@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20270102-061859-kisayol-aktar-c02f|improve · Kısayollar]] → [[docs/brain/actions/shortcuts|shortcuts]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

@@ -2,9 +2,9 @@
 action: shortcuts
 purpose: Klavye kısayolları hızlı başvurusu (Ctrl+F1), "Başlarken" listesi, ekran okuyucu duyuruları ve yüksek kontrast
 reads: [BRAIN, ui-design, settings, smart-welcome, i18n, security-kvkk]
-watches: [src/services/aiLive.ts, src/services/shortcutSheet.ts, src/components/ShortcutSheet.tsx, src/services/gettingStarted.ts, src/components/GettingStarted.tsx, src/services/announcer.ts, src/components/HelpLayer.tsx, src/services/keybindings.ts, src/services/shortcutHandler.ts, src/components/KeybindingsEditor.tsx, src/i18n/uiTextHelp.ts]
+watches: [src/services/keymapIo.ts, src/services/aiLive.ts, src/services/shortcutSheet.ts, src/components/ShortcutSheet.tsx, src/services/gettingStarted.ts, src/components/GettingStarted.tsx, src/services/announcer.ts, src/components/HelpLayer.tsx, src/services/keybindings.ts, src/services/shortcutHandler.ts, src/components/KeybindingsEditor.tsx, src/i18n/uiTextHelp.ts]
 writes: [CHANGELOG, DECISIONS, AGENT]
-enforcedBy: [scripts/tests/ai-live.test.cjs, scripts/tests/keybinding-presets.test.cjs, scripts/tests/help-a11y.test.cjs, scripts/tests/keybindings.test.cjs]
+enforcedBy: [scripts/tests/keymap-io.test.cjs, scripts/tests/ai-live.test.cjs, scripts/tests/keybinding-presets.test.cjs, scripts/tests/help-a11y.test.cjs, scripts/tests/keybindings.test.cjs]
 triggers: ["kısayol", "hızlı başvuru", "başlarken", "ekran okuyucu", "aria-live", "yüksek kontrast", "forced-colors", "shortcut sheet", "getting started"]
 type: aksiyon
 status: güncel
@@ -51,14 +51,18 @@ Ayarlar sayfasında ayrı anahtar (şema yasak; ipucu rehberi tek tıkla gizleni
 ## Ön ayarlar: JetBrains ve Sublime (24.12.2026)
 Kısayol düzenleyicisine **Ön ayar** seçici eklendi: Varsayılan (VS Code), JetBrains, Sublime Text. Ön ayar yalnız bir geçersiz kılma tablosudur (`presetOverrides`); uygulanınca mevcut özel atamaların **yerine geçer**, önceki atamalar bellekte tutulur ve "Geri al" ile geri gelir (tek adım). Her ön ayar `sanitizeOverrides` ile süzülür (atanabilir, bilinen komut), sabit tuşlara (`RESERVED`) dokunmaz ve uygulandığında hiçbir birleşim iki komutta birden kalmaz (JetBrains'te Ctrl+D satır çoğaltır, çoklu seçim Alt+J'ye taşınır). Kord (Ctrl+K …) ve Vim kipi kapsam dışı (modal düzenleme kısayol tablosu değildir). Veri yalnız cihazdaki `localStorage`. Test: `keybinding-presets.test.cjs`; gerçek Electron: `E2E_ONLY=kbpreset`.
 
+## Kısayol haritası içe/dışa aktarma (KS8, 02.01.2027)
+Kısayol düzenleyicide "Dışa aktar" (`novacode-keymap.json`, yalnız kullanıcının kendi geçersiz kılmaları) ve "İçe aktar". İçe aktarmada dosya 64 KB ile sınırlı, `kind: keymap` şartı, her girdi `sanitizeOverrides` ile süzülür (bilinmeyen komut, geçersiz ya da ayrılmış tuş atılır); uygulanınca mevcut ön ayar bildirimindeki "geri al" çalışır. Çakışma uyarısı ve ön ayarlar (varsayılan, JetBrains, Sublime) zaten vardı. Veri yalnız kullanıcının seçtiği dosyaya yazılır/dosyadan okunur, ağa gitmez. Test: `keymap-io.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[BRAIN]] · [[ui-design]] · [[settings]] · [[smart-welcome]] · [[i18n]] · [[security-kvkk]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[AGENT]]
-- **Denetleyen testler:** `ai-live.test.cjs`, `keybinding-presets.test.cjs`, `help-a11y.test.cjs`, `keybindings.test.cjs`
-- **İzlediği kod:** `src/services/aiLive.ts`, `src/services/shortcutSheet.ts`, `src/components/ShortcutSheet.tsx`, `src/services/gettingStarted.ts`, `src/components/GettingStarted.tsx`, `src/services/announcer.ts`, `src/components/HelpLayer.tsx`, `src/services/keybindings.ts`, `src/services/shortcutHandler.ts`, `src/components/KeybindingsEditor.tsx`, `src/i18n/uiTextHelp.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `keymap-io.test.cjs`, `ai-live.test.cjs`, `keybinding-presets.test.cjs`, `help-a11y.test.cjs`, `keybindings.test.cjs`
+- **İzlediği kod:** `src/services/keymapIo.ts`, `src/services/aiLive.ts`, `src/services/shortcutSheet.ts`, `src/components/ShortcutSheet.tsx`, `src/services/gettingStarted.ts`, `src/components/GettingStarted.tsx`, `src/services/announcer.ts`, `src/components/HelpLayer.tsx`, `src/services/keybindings.ts`, `src/services/shortcutHandler.ts`, `src/components/KeybindingsEditor.tsx`, `src/i18n/uiTextHelp.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[settings]] (kod ×2, test ×1) · [[smart-welcome]] (kod ×2, test ×1) · [[ui-design]] (kod ×2, test ×1) · [[i18n]] (kod ×1)
+- **Son devir notları:** [[20270102-061859-ks8-aktar-d69a|02.01.2027 · ks8-aktar]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#23.12.2026 — arayüz Yardım ve erişilebilirlik kısayol hızlı başvurusu, Başlarken listesi, ekran okuyucu duyuruları, yüksek kontrast|23.12.2026 — [arayüz  Yardım ve erişilebilirlik: kısayo…]]
 - **Son sürümler (tahmini):** [[v1.36.0]] · [[v1.24.0]] · [[v1.5.0]]
 - **Harita:** [[MAP]]
