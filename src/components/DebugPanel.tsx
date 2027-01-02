@@ -6,6 +6,7 @@ import {
   clearBreakpoints, evalExpr, isDebuggable, pauseDebug, resumeDebug, selectFrame, startDebug, stepInto, stepOut, stepOver, stopDebug,
   setBreakpointCondition, toggleBreakpoint, useDebug
 } from '../services/debugStore';
+import { addToHistory, getHistory, stepHistory } from '../services/exprHistory';
 import { addWatch, buildDebugContext, hasDebugSignal, loadWatches, saveWatches, toWatchValue, type WatchValue } from '../services/debugAi';
 import { setAllSections, toggleSection, useAllSectionsOpen, useSectionOpen } from '../services/panelSections';
 import { AiExplain } from './AiExplain';
@@ -51,45 +52,58 @@ const Section: React.FC<{ id: string; title: string; count?: number; children: R
   );
 };
 
+// Sayfalı alt düğümler (HD2): 200'lük dilimler, "daha fazla" düğmesiyle devam
+const Kids: React.FC<{ reference: string; depth: number; onEmpty?: boolean }> = ({ reference, depth, onEmpty }) => {
+  const [items, setItems] = useState<DebugVar[] | null>(null);
+  const [total, setTotal] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const load = useCallback(async (offset: number) => {
+    setBusy(true);
+    const r = await window.electronAPI?.debug?.properties(reference, offset).catch(() => null);
+    setItems((cur) => (offset === 0 ? r?.props ?? [] : [...(cur ?? []), ...(r?.props ?? [])]));
+    setTotal(r?.total ?? 0);
+    setBusy(false);
+  }, [reference]);
+  useEffect(() => { void load(0); }, [load]);
+  if (items === null) return null;
+  if (items.length === 0) return onEmpty ? <div className="ps-6 text-[11px] text-zinc-500">{t('dbgEmpty')}</div> : null;
+  const rest = total - items.length;
+  return (
+    <>
+      {items.map((k) => <VarNode key={k.name} v={k} depth={depth} />)}
+      {rest > 0 && (
+        <button disabled={busy} onClick={() => void load(items.length)} className="h-5 text-[11px] text-indigo-300 hover:text-indigo-200 disabled:opacity-50" style={{ paddingInlineStart: 8 + depth * 12 }}>
+          {t('dbgMore').replace('{n}', String(rest))}
+        </button>
+      )}
+    </>
+  );
+};
+
 // Değişken ağacı: nesneler tıklanınca ana süreçten tembel yüklenir
 const VarNode: React.FC<{ v: DebugVar; depth: number }> = ({ v, depth }) => {
   const [open, setOpen] = useState(false);
-  const [kids, setKids] = useState<DebugVar[] | null>(null);
-  const toggle = async () => {
-    if (!v.ref) return;
-    if (!open && kids === null) {
-      const r = await window.electronAPI?.debug?.properties(v.ref);
-      setKids(r?.props ?? []);
-    }
-    setOpen((o) => !o);
-  };
+  const toggle = () => { if (v.ref) setOpen((o) => !o); };
   return (
     <>
       <div className="flex items-baseline gap-1.5 min-w-0 h-5 text-[12px] hover:bg-nv-hover" style={{ paddingInlineStart: 8 + depth * 12 }}>
-        <button className={`w-3 shrink-0 text-zinc-500 ${v.ref ? '' : 'invisible'}`} onClick={() => void toggle()} aria-label={v.name}><ChevronRight size={11} className={`transition-transform duration-(--dur-fast) ${open ? 'rotate-90' : ''}`} /></button>
+        <button className={`w-3 shrink-0 text-zinc-500 ${v.ref ? '' : 'invisible'}`} onClick={toggle} aria-label={v.name}><ChevronRight size={11} className={`transition-transform duration-(--dur-fast) ${open ? 'rotate-90' : ''}`} /></button>
         <span className="text-sky-300 shrink-0 font-mono">{v.name}</span>
         <span className={`truncate font-mono min-w-0 ${v.type === 'string' ? 'text-amber-200' : v.type === 'number' ? 'text-emerald-300' : 'text-zinc-300'}`} title={v.value}>{v.value}</span>
       </div>
-      {open && kids?.map((k) => <VarNode key={k.name} v={k} depth={depth + 1} />)}
+      {open && v.ref && <Kids reference={v.ref} depth={depth + 1} />}
     </>
   );
 };
 
 const ScopeNode: React.FC<{ name: string; reference: string; open0: boolean }> = ({ name, reference, open0 }) => {
   const [open, setOpen] = useState(open0);
-  const [kids, setKids] = useState<DebugVar[] | null>(null);
-  useEffect(() => {
-    if (!open || kids !== null) return;
-    let alive = true;
-    void window.electronAPI?.debug?.properties(reference).then((r) => { if (alive) setKids(r?.props ?? []); });
-    return () => { alive = false; };
-  }, [open, kids, reference]);
   return (
     <div>
       <button className="w-full flex items-center gap-1 h-5 ps-2 text-start text-[12px] text-zinc-200 hover:bg-nv-hover" onClick={() => setOpen((o) => !o)}>
         <ChevronRight size={12} className={`transition-transform duration-(--dur-fast) ${open ? 'rotate-90' : ''}`} />{name}
       </button>
-      {open && (kids === null ? null : kids.length === 0 ? <div className="ps-6 text-[11px] text-zinc-500">{t('dbgEmpty')}</div> : kids.map((k) => <VarNode key={k.name} v={k} depth={1} />))}
+      {open && <Kids reference={reference} depth={1} onEmpty />}
     </div>
   );
 };
@@ -109,6 +123,8 @@ const Scopes: React.FC<{ frameId: string }> = ({ frameId }) => {
 export const DebugPanel: React.FC<Props> = ({ rootPath, activeFile, onOpenFile }) => {
   const s = useDebug();
   const [expr, setExpr] = useState('');
+  const histIdx = useRef(0); // ifade geçmişi (HD2): idx === geçmiş uzunluğu → yeni satır
+  const histDraft = useRef('');
   const endRef = useRef<HTMLDivElement>(null);
   const api = window.electronAPI?.debug;
   const canStart = !!rootPath && !!activeFile?.path && isDebuggable(activeFile.name);
@@ -307,7 +323,18 @@ export const DebugPanel: React.FC<Props> = ({ rootPath, activeFile, onOpenFile }
           <input
             value={expr}
             onChange={(e) => setExpr(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing && expr.trim()) { void evalExpr(expr); setExpr(''); } }}
+            onKeyDown={(e) => {
+              if (e.nativeEvent.isComposing) return;
+              if (e.key === 'Enter' && expr.trim()) { void evalExpr(expr); histIdx.current = addToHistory(expr).length; histDraft.current = ''; setExpr(''); }
+              else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+                const h = getHistory();
+                if (!h.length) return;
+                e.preventDefault();
+                if (histIdx.current >= h.length) histDraft.current = expr;
+                const st = stepHistory(h, Math.min(histIdx.current, h.length), e.key === 'ArrowUp' ? -1 : 1, histDraft.current);
+                histIdx.current = st.idx; setExpr(st.text);
+              }
+            }}
             disabled={!live}
             placeholder={t('dbgEvalPlaceholder')}
             aria-label={t('dbgEvalPlaceholder')}

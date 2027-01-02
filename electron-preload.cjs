@@ -177,7 +177,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     stepOut: () => ipcRenderer.invoke('dbg:stepOut'),
     pause: () => ipcRenderer.invoke('dbg:pause'),
     scopes: (frameId) => ipcRenderer.invoke('dbg:scopes', { frameId }),
-    properties: (ref) => ipcRenderer.invoke('dbg:properties', { ref }),
+    properties: (ref, offset) => ipcRenderer.invoke('dbg:properties', { ref, offset }),
     evaluate: (expr, frameId, watch) => ipcRenderer.invoke('dbg:evaluate', { expr, frameId, watch: watch === true }),
     onEvent: (cb) => {
       const h = (_e, ev) => cb(ev);

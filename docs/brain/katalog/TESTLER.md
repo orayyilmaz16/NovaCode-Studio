@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: aa4134c8c050
+kaynak-ozeti: 78f4670424a8
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `aa4134c8c050`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `78f4670424a8`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-424 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+425 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -148,6 +148,7 @@ kaynak-ozeti: aa4134c8c050
 | `error-loop.test.cjs` | Hata döngüsü bekçisi (scripts/error-loop.mjs): başarısızlık tespiti, kararlı imza, pencere/sayaç, KVKK (komut diske yazılmaz), hook bağı. | [[actions/doc-sync|doc-sync]] |
 | `evals.test.cjs` | Ajan değerlendirme koşucusu (G76): electron/ai/evals.cjs (gerçek geçici klasör), IPC güvenliği, arayüz, 8 dil. Çalıştırma: node scripts/test | [[actions/agent-board|agent-board]] |
 | `explorer-smart.test.cjs` | Gezgin akıllı algoritma testleri: bulanık eşleşme, frecency geçmişi, öneri motoru, yerel kalıcılık. Vite SSR ile gerçek .ts yüklenir. | [[actions/explorer|explorer]] |
+| `expr-history.test.cjs` | HD2: konsol ifade geçmişi (yalnız bellek) ve sayfalı değişken ağacı bağlantıları. | [[actions/debugging|debugging]] |
 | `ext-agent-tools.test.cjs` | Eklenti ajan araçları (G61): manifest doğrulama, işçi (Worker) ucu, ana süreç kaydı/onay/çıktı, profiller, 8 dil. Çalıştırma: node scripts/t | [[actions/extensions|extensions]] |
 | `ext-api-tuning.test.cjs` | Eklenti API ikinci tur: bellek eşiği ayarı, "yavaş" yok-say listesi, eklenti şablonu (nova-ext init), workspace.search. | [[actions/extensions|extensions]] |
 | `ext-health-summary.test.cjs` | Eklenti sağlık özeti (durum komutu): çalışma süresi biçimi, izin özeti, host sayaçları ve durum satırı bağı. | [[actions/extensions|extensions]] |

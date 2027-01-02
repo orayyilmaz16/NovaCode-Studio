@@ -818,7 +818,7 @@ export interface ElectronBridge {
     stepOut: () => Promise<{ success: boolean }>;
     pause: () => Promise<{ success: boolean }>;
     scopes: (frameId: string) => Promise<{ success: boolean; scopes?: { name: string; ref: string; expanded: boolean }[] }>;
-    properties: (ref: string) => Promise<{ success: boolean; props?: DebugVar[] }>;
+    properties: (ref: string, offset?: number) => Promise<{ success: boolean; props?: DebugVar[]; total?: number; offset?: number }>;
     evaluate: (expr: string, frameId?: string | null, watch?: boolean) => Promise<{ success: boolean; value?: string; type?: string; ref?: string | null; error?: string }>;
     onEvent: (cb: (ev: DebugEvent) => void) => () => void;
   };
