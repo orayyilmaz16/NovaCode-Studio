@@ -24,7 +24,6 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 ## Parçalar (otomatik)
 
 - [[20270102-054625-ortam-kontrolu-deb8|improve · Ortam kontrolü]] → [[settings]] · [[git-github]] · [[versioning]]
-- [[20270102-053713-markdown-araclari-e395|feat · Markdown]] → [[ci-cd]] · [[sqlite-viewer]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
