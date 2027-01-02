@@ -55,7 +55,7 @@ Yapıldı (`server/invite.mjs` + `sync-server.mjs`): `NOVA_SYNC_INVITE_SECRET` v
 - **Açık işler:** [[20270102-084130-or1-sunucu-1656|02.01.2027 · or1-sunucu]]: OR1 istemci davet ekranı + nova-inv gönderme + rol rozeti; owner rolü ve atma. · [[20270101-110222-or1-tasarim-1ebb|01.01.2027 · or1-tasarim]]: OR1 için kurucu kararları (davet üretimi, varsayılan rol/süre, belirteç geçişi) bekleniyo…
 - **Son devir notları:** [[20270102-191803-or1-tamam-c5e9|02.01.2027 · or1-tamam]] · [[20270102-102238-or1-owner-atma-2c51|02.01.2027 · or1-owner-atma]] · [[20270102-091852-or1-istemci-e37b|02.01.2027 · or1-istemci]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#02.01.2027 — güvenlik güvenlik Ortak oturum (OR1) davet sunucuda `POST /invite`, varsayılan salt-okunur + 24 saat, paylaşılan belirteç geriye dönük kalır|02.01.2027 — [güvenlik  güvenlik Ortak oturum (OR1): da…]] · [[karar-2026-12#26.12.2026 — performans Eşzamanlama sunucusunda oda başına belge boyutu sınırı|26.12.2026 — [performans  Eşzamanlama sunucusunda oda b…]] · [[karar-2026-12#10.12.2026 (Ortak düzenleme oturum akışı, ad doğrulama; token ödünleşimi daraldı)|10.12.2026 (Ortak düzenleme: oturum akışı, ad doğrulama…]] · [[karar-2026-12#10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etiketi)|10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etik…]] · [[karar-2026-12#10.12.2026 (Ortak düzenleme GitHub girişi ister)|10.12.2026 (Ortak düzenleme GitHub girişi ister)]]
-- **Son sürümler (tahmini):** [[v1.44.74]] · [[v1.44.73]] · [[v1.43.0]]
+- **Son sürümler (tahmini):** [[v1.44.77]] · [[v1.44.74]] · [[v1.44.73]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 
