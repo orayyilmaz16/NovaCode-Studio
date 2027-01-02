@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.76 - 02.01.2027
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Hata ayıklama:** büyük dizi/nesneler 200'lük sayfalarla açılır; konsolda ↑/↓ ile ifade geçmişi (yalnız bellekte).
+
+### English
+#### Improvements
+- **Debugging:** large arrays/objects open in pages of 200; ↑/↓ expression history in the console (memory only).
+
 ## 1.44.75 - 02.01.2027
 <!-- level: patch -->
 ### Türkçe
