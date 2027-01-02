@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.68 - 02.01.2027
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Editör:** imleç, kaydırma ve katlama durumu dosya başına bu cihazda hatırlanır.
+
+### English
+#### Improvements
+- **Editor:** cursor, scroll and fold state are remembered per file on this device.
+
 ## 1.44.67 - 02.01.2027
 <!-- level: patch -->
 ### Türkçe
