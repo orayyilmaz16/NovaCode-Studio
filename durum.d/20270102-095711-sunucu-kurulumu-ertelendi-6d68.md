@@ -1,1 +1,0 @@
-- 02.01.2027: Açık: yok (otomatik doğrulandı 02.01.2027). <!-- alan: sync-deploy --> <!-- doğrula: dosya:server/deploy/install.sh -->

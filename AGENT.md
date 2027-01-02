@@ -155,7 +155,8 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
-- 02.01.2027: Açık: ortak çalışma sunucusunun kurulumu kurucu tarafından ertelendi (ayarlarda sunucu adresi boş). Yapılacak: Avrupa bölgesinde küçük Linux VPS kirala (yaklaşık 3-6 € + KDV/ay, x86, IPv4 dahil), server/deploy/install.sh çalıştır, sonra .env'e NOVA_SYNC_INVITE_SECRET ekleyip docker compose up -d --build; ayarlara wss adresi ve belirteci gir. KVKK: kod içeriği bu sunucuya gider, bölge ve saklama notu eklenmeli. <!-- alan: sync-deploy --> <!-- doğrula: dosya:server/deploy/install.sh -->
+- 02.01.2027: Açık: ortak çalışma sunucusunun kurulumu kurucu tarafından ertelendi (ayarlarda sunucu adresi boş). Yapılacak: Avrupa bölgesinde küçük Linux VPS kirala (yaklaşık 3-6 € + KDV/ay, x86, IPv4 dahil), server/deploy/install.sh çalıştır, sonra .env'e NOVA_SYNC_INVITE_SECRET ekleyip docker compose up -d --build; ayarlara wss adresi ve belirteci gir. KVKK: kod içeriği bu sunucuya gider, bölge ve saklama notu eklenmeli. <!-- alan: sync-deploy -->
+- 02.01.2027: Açık: OR1 owner rolü ve atma (messageAdmin), katılımcı listesinde rol rozeti (sunucu rolü awareness ile yayınlamalı). <!-- alan: collab-invite --> <!-- doğrula: içerir:server/sync-server.mjs=messageAdmin -->
 - 02.01.2027: GZ9 bitti (symbol-search.test süzgeç denetimleri); arayüzde elle denenmedi. <!-- alan: search-palette -->
 - 02.01.2027: OR1 adım 3 bitti (istemci davet üret/katıl, rol sınırı, collab-invite-doc.test 22 denetim). Gerçek sunucu+iki pencere elle denenmedi. Açık: yok (otomatik doğrulandı 02.01.2027). <!-- alan: collab-invite --> <!-- doğrula: dosya:electron/app/collab-invite.cjs -->
 - 02.01.2027: OR1 kurucu kararı alındı (öneriler). Sunucu adım 1-2 bitti (syncserver-invite.test 27 denetim). Açık: OR1 istemci davet ekranı + nova-inv gönderme + rol rozeti; owner rolü ve atma. <!-- alan: collab-invite -->
@@ -164,5 +165,4 @@ Kurallar:
 - 02.01.2027: ED3 girinti/satır sonu kapsamı tamamlandı (editorconfig.test 24 denetim); kısayol içe aktarma bildirimi düzeltildi. Editörde elle denenmedi. <!-- alan: editor-tools -->
 - 02.01.2027: KS8 bitti (keymap-io.test 6 denetim); PR3 ve AJ3 proje başına ayar zaten vardı; arayüzde elle denenmedi. <!-- alan: shortcuts -->
 - 02.01.2027: ED2 eki: görünüm durumu (katlama dahil) dosya başına yerelde hatırlanır (view-state.test 10 denetim); editörde elle denenmedi, geri yükleme gecikmesi 120 ms gerçek makinede izlenmeli. <!-- alan: editor-tools -->
-- 02.01.2027: PR7 bitti (env-check.test 8 denetim); ekranda elle denenmedi. <!-- alan: monitoring -->
 <!-- durum:end -->
