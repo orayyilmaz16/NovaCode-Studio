@@ -262,6 +262,10 @@
   "tur": "icerik",
   "dosya": "services/recentPins.ts"
  },
+ "nova.editor.viewstate.v1": {
+  "tur": "icerik",
+  "dosya": "services/viewStateStore.ts"
+ },
  "nova.search.saved.v1": {
   "tur": "icerik",
   "dosya": "services/savedSearches.ts"

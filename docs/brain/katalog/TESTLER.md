@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: f79542a7b536
+kaynak-ozeti: 62930095907f
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `f79542a7b536`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `62930095907f`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-419 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+420 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -418,6 +418,7 @@ kaynak-ozeti: f79542a7b536
 | `vault-heading-dup.test.cjs` | Kasa bloğu dışında kalmış eski "Bağlantılar (otomatik)" kopyası olmamalı: silinen notlara bağlantı tutup brain:check'i kırıyordu. | [[actions/obsidian|obsidian]] |
 | `vault-hook.test.cjs` | Kasa hook'ları (scripts/vault-hook.mjs): üretilen dosya/blok koruması, denetimin ne zaman çalışacağı, bildirimin süzülmesi, | [[actions/obsidian|obsidian]] |
 | `vault.test.cjs` | Obsidian kasa bağlantı sistemi testleri: scripts/vault-lib.mjs (bağlantı çözümü, grafik, blok) ve scripts/vault.mjs | [[actions/obsidian|obsidian]] |
+| `view-state.test.cjs` | src/services/viewStateStore.ts (ED2): görünüm durumu dosya başına yerelde, sınırlı ve doğrulanmış. | [[actions/editor-tools|editor-tools]] |
 | `viewer-tools.test.cjs` | Görüntüleyici araçları testleri: CSV kopyalama/dışa aktarma, JSONPath, JPEG EXIF (GPS ayrı), renk HEX, defter Markdown/HTML, IPC girdi sınır | [[actions/data-viewers|data-viewers]] |
 | `viewers-extra.test.cjs` | Görüntüleyici ek testleri (24.12.2026, beşinci tur): JSON akışlı model, SQLite sütun süzme (parametreli LIKE), görsel karşılaştırma, "kim ne | [[actions/collab-invite|collab-invite]], [[actions/data-viewers|data-viewers]], [[actions/sqlite-viewer|sqlite-viewer]] |
 | `viewers.test.cjs` | Görüntüleyici testleri: CSV/TSV ızgarası, JSON ağacı, görsel görüntüleyici, SQLite gezinme/şema/CSV ayırıcı/JSON kopya, defter .py dışa akta | [[actions/data-viewers|data-viewers]], [[actions/notebook|notebook]], [[actions/sqlite-viewer|sqlite-viewer]] |
