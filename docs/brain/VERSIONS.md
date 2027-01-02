@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.68 | 02.01.2027 | patch | 1 improved: Editor | [v1.44.68](../../release-notes/v1.44.68.md) |
 | v1.44.67 | 02.01.2027 | patch | 1 improved: Environment check | [v1.44.67](../../release-notes/v1.44.67.md) |
 | v1.44.66 | 02.01.2027 | patch | 1 new: Markdown | [v1.44.66](../../release-notes/v1.44.66.md) |
 | v1.44.65 | 01.01.2027 | patch | 1 new: Hex view | [v1.44.65](../../release-notes/v1.44.65.md) |
