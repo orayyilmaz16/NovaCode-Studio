@@ -3,6 +3,7 @@ import { GitHistory } from './GitHistory';
 import { GitHistoryFilter } from './GitHistoryFilter';
 import { GitStashPanel } from './GitStashPanel';
 import { GitHooksPanel } from './GitHooksPanel';
+import { draftReleaseNotes } from '../services/releaseDraft';
 import { GitBisectPanel } from './GitBisectPanel';
 import { GitFileHistory } from './GitFileHistory';
 import { GitCompare } from './GitCompare';
@@ -23,7 +24,7 @@ import {
   GitBranch, GitCommit, GitMerge, GitPullRequest, UploadCloud, DownloadCloud, RefreshCw, AlertCircle, CircleDot, ExternalLink, Plus, Minus, Undo2, RefreshCcw, Loader2, CloudUpload, ChevronDown, MoreHorizontal, Tag, Archive, Check, CopyPlus, GitCompareArrows, X
 } from 'lucide-react';
 import type { FileItem, GitCommitFile, GitCommitInfo, GitFile, GitLogFilter, GitResult, GitStash, GitStatus, GithubRepoInfo } from '../types';
-import { t } from '../i18n/uiText';
+import { getUiLang, t } from '../i18n/uiText';
 import '../i18n/uiTextScm';
 import '../i18n/uiTextGitExtras';
 import '../i18n/uiTextGitLocal';
@@ -577,7 +578,14 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
     await run(kind === 'revert' ? 'revert' : 'cherry', call, t(kind === 'revert' ? 'scmRevertDone' : 'scmCherryDone'));
     if (conflictOpen) setResolverOpen(true);
   };
-  const isBusy = !!busy;
+  const doReleaseDraft = async () => {
+    const r = await api.gitReleaseDraft?.(repo).catch(() => null);
+    const lang = getUiLang() === 'tr' || getUiLang() === 'az' ? 'tr' : 'en';
+    const txt = r && r.success ? draftReleaseNotes(r.subjects, lang) : '';
+    if (!txt) { say('err', t('scmReleaseDraftNone')); return; }
+    try { await navigator.clipboard.writeText(txt); say('ok', t('scmReleaseDraftDone').replace('{n}', String(r?.subjects.length ?? 0)).replace('{tag}', r?.tag || '—')); } catch { say('err', t('scmReleaseDraftNone')); }
+  };
+    const isBusy = !!busy;
   const tog = (k: string) => setOpen((o) => ({ ...o, [k]: !o[k] }));
   const rowProps = {
     busy: isBusy,
@@ -605,6 +613,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
     { separator: true },
     { label: t('scmNewTag'), icon: <Tag size={14} />, onClick: () => setAsk({ kind: 'tag', name: '', msg: '' }) },
     { label: t('scmDeleteTag'), icon: <Tag size={14} />, onClick: () => onPicker('deleteTag') },
+    { label: t('scmReleaseDraft'), icon: <Tag size={14} />, onClick: () => void doReleaseDraft() },
     { separator: true },
     { label: t('scmStash'), icon: <Archive size={14} />, disabled: files.length === 0, onClick: () => setAsk({ kind: 'stash', msg: '' }) },
     { separator: true },

@@ -23,6 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
+- [[20270102-075524-surum-notu-taslagi-d216|feat · Git]] → [[versioning]] · [[release]] · [[git-github]]
 - [[20270102-073811-editorconfig-girinti-d216|improve · .editorconfig]] → [[editor-tools]] · [[settings]]
 
 Bağlam: [[MAP]]

@@ -125,3 +125,5 @@ After an agent run changed files, the code review panel in the Git panel shows "
 - **PR files:** the PR detail in the Git panel now also lists changed files with +/- counts (read-only).
 
 - **Single-file stash:** the archive button next to a file in the changes list stashes only that file.
+
+- **Release notes draft:** the branch menu in the Git panel copies a grouped draft of commits since the last tag; review it before publishing.

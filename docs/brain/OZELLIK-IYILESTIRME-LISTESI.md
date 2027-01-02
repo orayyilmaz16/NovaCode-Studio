@@ -82,7 +82,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **GT9** (P2) **Alt modül (submodule) ve LFS desteği görünürlüğü:** durum, güncelleme, uyarılar. *M · o* · KVKK: yok
 - [x] **GT10** (P2) **GitHub PR inceleme görünümü:** PR dosya listesi, satır yorumları, CI durumu, inceleme istek/onay (J4 ile bağlı). *L · o* · KVKK: GitHub ile mevcut oturum; veri GitHub'dan gelir, yerel önbellek kısa ömürlü — **Bitti 01.01.2027:** kısmen: PR değişen dosya listesi eklendi (ad, +/-); PR listesi, kontroller ve yorumlar zaten vardı. Satır yorumu yazma ve inceleme onayı GitHub'a yazma eylemi olduğu için yapılmadı (kurucu kararı gerekir)
 - [ ] **GT11** (P3) **Issue listesi ve branş oluşturma:** issue'dan dal adı üretme (`123-kisa-ad`), PR gövdesine otomatik bağlama. *M · d* · KVKK: yok
-- [ ] **GT12** (P3) **Etiket (tag) ve sürüm notu taslağı:** commit'lerden Türkçe+İngilizce sürüm notu taslağı. *M · d* · KVKK: yok
+- [x] **GT12** (P3) **Etiket (tag) ve sürüm notu taslağı:** commit'lerden Türkçe+İngilizce sürüm notu taslağı. *M · d* · KVKK: yok — **Bitti 02.01.2027:** taslak panoya kopyalanır (konu metni olduğu gibi, tr/en başlıklar); otomatik çeviri ve yayınlama yok
 
 ## TR. Terminal ve çalıştırma
 - [x] **TR1** (P2) **Terminal arama ve kaydırma tamponu:** çıktıda arama, tampon boyutu ayarı. *S · d* · KVKK: çıktı yerelde, kaydedilmez — **Bitti 01.01.2027:** denetimde zaten vardı: terminal arama çubuğu ve tampon (TerminalSearchBar, terminalBuffer)

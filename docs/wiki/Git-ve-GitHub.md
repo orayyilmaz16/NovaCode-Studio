@@ -125,3 +125,5 @@ Ajan bir turda dosya değiştirdiyse Git panelindeki kod inceleme bölümünde "
 - **PR dosyaları:** Git panelinde PR ayrıntısı, değişen dosyaları ve +/- sayılarını da listeler (salt okunur).
 
 - **Tek dosya stash:** Değişiklikler listesinde bir dosyanın yanındaki arşiv düğmesi yalnız o dosyayı stash'e alır.
+
+- **Sürüm notu taslağı:** Git panelindeki dal menüsünden son etiketten beri commitlerden gruplanmış bir taslak panoya kopyalanır; yayınlamadan önce kendin gözden geçir.

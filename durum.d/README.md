@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20270102-075524-gt12-taslak-1068|02.01.2027 · gt12-taslak]] → [[git-github]]
 - [[20270102-073811-ed3-kapsam-2f75|02.01.2027 · ed3-kapsam]] → [[editor-tools]]
 - [[20270102-061859-ks8-aktar-d69a|02.01.2027 · ks8-aktar]] → [[docs/brain/actions/shortcuts|shortcuts]]
 - [[20270102-060916-ed2-katlama-hatirla-0521|02.01.2027 · ed2-katlama-hatirla]] → [[editor-tools]]
