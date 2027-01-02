@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20270102-053713-markdown-araclari-e395|feat · Markdown]] → [[ci-cd]] · [[sqlite-viewer]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

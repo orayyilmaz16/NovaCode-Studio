@@ -116,6 +116,12 @@ export const DEV_TEXT = {
   hexClose: {
     tr: "Kapat", en: "Close", de: "Schließen", ru: "Закрыть", ar: "إغلاق", es: "Cerrar", fr: "Fermer", az: "Bağla",
   },
+  mdTocInsert: {
+    tr: "Markdown: içindekiler ekle", en: "Markdown: insert table of contents", de: "Markdown: Inhaltsverzeichnis einfügen", ru: "Markdown: вставить оглавление", ar: "Markdown: إدراج جدول المحتويات", es: "Markdown: insertar tabla de contenidos", fr: "Markdown : insérer la table des matières", az: "Markdown: məzmun cədvəli əlavə et",
+  },
+  mdTableFormat: {
+    tr: "Markdown: tabloyu hizala", en: "Markdown: align table", de: "Markdown: Tabelle ausrichten", ru: "Markdown: выровнять таблицу", ar: "Markdown: محاذاة الجدول", es: "Markdown: alinear tabla", fr: "Markdown : aligner le tableau", az: "Markdown: cədvəli düzlə",
+  },
   memTitle: {
     tr: "Bellek kullanımı", en: "Memory usage", de: "Speicherverbrauch", ru: "Использование памяти", ar: "استخدام الذاكرة", es: "Uso de memoria", fr: "Utilisation de la mémoire", az: "Yaddaş istifadəsi",
   },

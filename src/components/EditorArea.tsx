@@ -9,6 +9,7 @@ import { bindLsp, setLspMonaco } from '../services/lspClient';
 import { setActiveEditor, releaseActiveEditor, addFlushHandler, formatActiveDocument } from '../services/editorBridge';
 import { minimalEdit, prettierParserFor } from '../services/formatter';
 import { applyTextTool, TEXT_TOOLS } from '../services/textTools';
+import { buildToc, formatTable } from '../services/mdTools';
 import { getBindings, formatCombo } from '../services/keybindings';
 import type { GroupId } from '../services/splitLayout';
 import { isScrollSyncOn, onScrollSyncChange, registerScrollEditor, setScrollSync } from '../services/scrollSync';
@@ -928,6 +929,9 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
               ed.addCommand(mon.KeyMod.chord(mon.KeyMod.CtrlCmd | mon.KeyCode.KeyK, mon.KeyMod.CtrlCmd | mon.KeyCode.KeyF), () => { void formatActiveDocument(); });
               // Metin araçları (ED9): seçimi kodla/çöz; yalnız komut paletinde (F1). Dönüşüm başarısızsa metne dokunulmaz
               TEXT_TOOLS.forEach((id, i) => ed.addAction({ id: `nova.textTool.${id}`, label: t(`tt_${id}`), contextMenuGroupId: '1_modification', contextMenuOrder: 90 + i, precondition: 'editorHasSelection && !editorReadonly', run: (e) => { const sel = e.getSelection(); const m = e.getModel(); if (!sel || !m || sel.isEmpty()) return; const out = applyTextTool(id, m.getValueInRange(sel)); if (out !== null) e.executeEdits('nova.textTool', [{ range: sel, text: out }]); } }));
+              // Markdown (GR5): içindekiler ekle, seçili tabloyu hizala; yalnız markdown dosyasında, salt metin dönüşümü
+              ed.addAction({ id: 'nova.mdToc', label: t('mdTocInsert'), contextMenuGroupId: '1_modification', contextMenuOrder: 99, precondition: "editorLangId == 'markdown' && !editorReadonly", run: (e) => { const m = e.getModel(); const p = e.getPosition(); if (!m || !p) return; const toc = buildToc(m.getValue()); if (toc) e.executeEdits('nova.mdToc', [{ range: { startLineNumber: p.lineNumber, startColumn: p.column, endLineNumber: p.lineNumber, endColumn: p.column }, text: toc + '\n' }]); } });
+              ed.addAction({ id: 'nova.mdTable', label: t('mdTableFormat'), contextMenuGroupId: '1_modification', contextMenuOrder: 99.5, precondition: "editorLangId == 'markdown' && editorHasSelection && !editorReadonly", run: (e) => { const sel = e.getSelection(); const m = e.getModel(); if (!sel || !m || sel.isEmpty()) return; const out = formatTable(m.getValueInRange(sel)); if (out !== null) e.executeEdits('nova.mdTable', [{ range: sel, text: out }]); } });
               // Bağlam menüsü: seçili kodu snippet taslağına çevir (Snippet penceresi açılır; kaydetmek kullanıcıya kalır)
               ed.addAction({ id: 'nova.snippetFromSelection', label: t('snFromSelection'), contextMenuGroupId: '9_cutcopypaste', contextMenuOrder: 9, precondition: 'editorHasSelection', run: (e) => { const sel = e.getSelection(); const m = e.getModel(); if (sel && m && !sel.isEmpty()) requestSnippetDraft(m.getValueInRange(sel), m.getLanguageId()); } });
               // Bağlam menüsü: seçili kod için yapay zekâ kartı (açıkla / basitleştir / performans / güvenlik); gizli dosyada kart kendisi reddeder

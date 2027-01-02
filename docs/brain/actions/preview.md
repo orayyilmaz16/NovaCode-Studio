@@ -3,8 +3,8 @@ action: preview
 purpose: HTML/SVG/Markdown önizleme, yerel sunucu önizleme, Çalıştır (F5) ve çalıştırma ayarları
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, settings, i18n]
 writes: [CHANGELOG, DECISIONS, STATE, settings]
-watches: [src/services/previewAssets.ts, src/services/previewUrl.ts, src/services/diagramExport.ts, src/services/mdExport.ts, src/components/Preview.tsx, electron/workspace/preview.cjs, src/components/Markdown.tsx, src/services/previewKind.ts, src/components/MdPreviewTools.tsx, src/services/mdOutline.ts, src/services/editorBridge.ts, src/services/mdBlocks.ts, src/components/MdCodeBlock.tsx, src/components/MdTable.tsx]
-enforcedBy: [scripts/tests/preview-assets.test.cjs, scripts/tests/preview-url.test.cjs, scripts/tests/diagram-export.test.cjs, scripts/tests/md-export.test.cjs, scripts/tests/preview-csp.test.cjs, scripts/tests/md-outline.test.cjs, scripts/tests/md-blocks.test.cjs]
+watches: [src/services/mdTools.ts, src/services/previewAssets.ts, src/services/previewUrl.ts, src/services/diagramExport.ts, src/services/mdExport.ts, src/components/Preview.tsx, electron/workspace/preview.cjs, src/components/Markdown.tsx, src/services/previewKind.ts, src/components/MdPreviewTools.tsx, src/services/mdOutline.ts, src/services/editorBridge.ts, src/services/mdBlocks.ts, src/components/MdCodeBlock.tsx, src/components/MdTable.tsx]
+enforcedBy: [scripts/tests/md-tools.test.cjs, scripts/tests/preview-assets.test.cjs, scripts/tests/preview-url.test.cjs, scripts/tests/diagram-export.test.cjs, scripts/tests/md-export.test.cjs, scripts/tests/preview-csp.test.cjs, scripts/tests/md-outline.test.cjs, scripts/tests/md-blocks.test.cjs]
 triggers: ["önizleme", "preview", "localhost", "F5", "çalıştır", "iframe", "sandbox"]
 type: aksiyon
 status: güncel
@@ -60,15 +60,19 @@ Markdown önizlemede `[^ad]` dipnotları (numaralı üst simge + "Dipnotlar" bö
 ## Diyagram dışa aktarma (24.12.2026)
 Sohbet ve Markdown önizlemesindeki Mermaid diyagramının üstüne gelince (ya da klavyeyle odaklanınca) **SVG** ve **PNG** düğmeleri çıkar. Çıktı zaten DOMPurify'dan geçmiş SVG'dir (betik/`foreignObject` yok); PNG `diagramExport.svgToPng` ile 2× ölçekte, koyu zeminle (`#181818`) tuvale çizilir (tuval kirlenmez: veri URL'si), boyut 64..8192 px aralığına sıkıştırılır. Dosya adı diyagram türünden (`diagram-flowchart.svg`). Tamamen yerel: ağ yok, veri cihazdan çıkmaz. Test: `diagram-export.test.cjs`.
 
+## Markdown araçları (GR5, 02.01.2027)
+Markdown dosyasında sağ tık/palet: "içindekiler ekle" (imleç yerine, başlıklardan GitHub biçimli bağlantılı liste; kod çiti içi atlanır, yinelenen başlığa -1 eki, en çok 4 seviye) ve seçili tabloyu hizala (GFM; hizalama işaretleri korunur, tablo değilse metne dokunulmaz). Saf metin dönüşümü (`mdTools.ts`), ağ/dosya yok. Kapsam dışı: görsel yapıştırma (çalışma alanına dosya yazar: ayrı güvenlik tasarımı) ve Mermaid önizleme. Test: `md-tools.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[settings]] · [[i18n]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[settings]]
 - **Kullanıcı belgesi:** [[Editor-ve-Gezgin]] · [[Editor-and-Explorer]]
-- **Denetleyen testler:** `preview-assets.test.cjs`, `preview-url.test.cjs`, `diagram-export.test.cjs`, `md-export.test.cjs`, `preview-csp.test.cjs`, `md-outline.test.cjs`, `md-blocks.test.cjs`
-- **İzlediği kod:** `src/services/previewAssets.ts`, `src/services/previewUrl.ts`, `src/services/diagramExport.ts`, `src/services/mdExport.ts`, `src/components/Preview.tsx`, `electron/workspace/preview.cjs`, `src/components/Markdown.tsx`, `src/services/previewKind.ts`, `src/components/MdPreviewTools.tsx`, `src/services/mdOutline.ts`, `src/services/editorBridge.ts`, `src/services/mdBlocks.ts`, `src/components/MdCodeBlock.tsx`, `src/components/MdTable.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `md-tools.test.cjs`, `preview-assets.test.cjs`, `preview-url.test.cjs`, `diagram-export.test.cjs`, `md-export.test.cjs`, `preview-csp.test.cjs`, `md-outline.test.cjs`, `md-blocks.test.cjs`
+- **İzlediği kod:** `src/services/mdTools.ts`, `src/services/previewAssets.ts`, `src/services/previewUrl.ts`, `src/services/diagramExport.ts`, `src/services/mdExport.ts`, `src/components/Preview.tsx`, `electron/workspace/preview.cjs`, `src/components/Markdown.tsx`, `src/services/previewKind.ts`, `src/components/MdPreviewTools.tsx`, `src/services/mdOutline.ts`, `src/services/editorBridge.ts`, `src/services/mdBlocks.ts`, `src/components/MdCodeBlock.tsx`, `src/components/MdTable.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[editor-tools]] (kod ×1) · [[text-buffer]] (kod ×1)
+- **Son devir notları:** [[20270102-053713-gr5-markdown-e6e8|02.01.2027 · gr5-markdown]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#26.12.2026 — ai Yeniden düzenleme tarifleri (G35) tarif yalnız alan doldurur, uygulama mevcut önizleme akışında (yeni bağımlılık yok, veri cihazdan çıkmaz)|26.12.2026 — [ai  Yeniden düzenleme tarifleri (G35): ta…]] · [[karar-2026-12#24.12.2026 — ai AI/ayar/önizleme üçüncü tur satır satır kabul, Ollama yöneticisi, çalışma alanı ayarı, tema yuvaları, uygulama içi onay (yeni bağımlılık yok)|24.12.2026 — [ai  AI/ayar/önizleme üçüncü tur: satır sa…]] · [[karar-2026-12#23.12.2026 — ai Yapay zekâ/ayarlar/önizleme ikinci tur sohbette arama, parametreli şablon, iletiden şablon, şablonu klasöre yaz, tema dışa/içe aktarma, ayar farkı, Markdown tablo/görev/kopyala, önizleme→editör kaydırma (veri cihazdan çıkmaz)|23.12.2026 — [ai  Yapay zekâ/ayarlar/önizleme ikinci tu…]] · [[karar-2026-12#23.12.2026 — ai Yapay zekâ/ayarlar/önizleme kayıtlı istem şablonları, Ayarlar "Değiştirilenler", Markdown içindekiler + eşzamanlı kaydırma (veri cihazdan çıkmaz)|23.12.2026 — [ai  Yapay zekâ/ayarlar/önizleme: kayıtlı …]] · [[karar-2026-12#23.12.2026 — güvenlik Yerel eklenti çalışma ortamı uygulandı `nova-ext ` protokolü + sandbox iframe + Worker, ayar varsayılan KAPALI|23.12.2026 — [güvenlik  Yerel eklenti çalışma ortamı uy…]]
 - **Son sürümler (tahmini):** [[v1.44.17]] · [[v1.40.0]] · [[v1.39.0]]
 - **Harita:** [[MAP]]

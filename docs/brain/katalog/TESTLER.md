@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: f9a18bce5290
+kaynak-ozeti: 9260b1b1aff6
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `f9a18bce5290`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `9260b1b1aff6`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-417 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+418 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -250,6 +250,7 @@ kaynak-ozeti: f9a18bce5290
 | `md-blocks.test.cjs` | Markdown önizleme: GFM tablo, görev listesi (salt okunur onay kutusu), kod bloğu "kopyala" düğmesi (src/services/mdBlocks.ts, Markdown.tsx, | [[actions/preview|preview]] |
 | `md-export.test.cjs` | Markdown → HTML dışa aktarma (src/services/mdExport.ts): dosya adı, sayfa sarmalayıcı (CSP, kaçış, betik yok), temizleme ayarı, arayüz bağı, | [[actions/preview|preview]] |
 | `md-outline.test.cjs` | Markdown içindekiler ve eşzamanlı kaydırma (src/services/mdOutline.ts + Markdown.tsx işaretleri + editorBridge + Preview bağı). | [[actions/preview|preview]] |
+| `md-tools.test.cjs` | src/services/mdTools.ts (GR5): içindekiler ve tablo hizalama. | [[actions/preview|preview]] |
 | `memory-metrics.test.cjs` | electron/app/memory-metrics.cjs: bellek göstergesi (PF2). | [[actions/monitoring|monitoring]] |
 | `memory-soak.test.cjs` | memory-soak.mjs saf yardımcıları: büyüme hesabı ve tavan denetimi. Tarayıcı gerektirmez. | [[actions/performance|performance]] |
 | `merge-weights.test.cjs` | scripts/merge-weights.mjs: koşu ağırlıklarının en düşüğü ve parça dengesizliği (saf işlevler + uçtan uca). | [[actions/ci-cd|ci-cd]] |

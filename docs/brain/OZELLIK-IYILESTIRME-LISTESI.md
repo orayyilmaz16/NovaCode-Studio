@@ -153,8 +153,8 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [x] **GR2** (P2) **JSON/YAML ağaç görünümü:** ara, büyük dosyada akış, yol kopyala (JSONPath). *M · d* · KVKK: yerel — **Bitti 01.01.2027:** denetimde zaten vardı: JSON ağaç ve akış görünümü (JsonTreeView, JsonStreamView)
 - [ ] **GR3** (P3) **SQLite iyileştirmesi:** sorgu geçmişi, şema diyagramı, sonucu CSV'ye aktar (salt okuma varsayılan). *M · o* · KVKK: veri tabanı yerel dosya
 - [ ] **GR4** (P3) **Not defteri (Jupyter benzeri):** hücre çıktısı grafiği, değişken denetçisi, kernel yeniden başlatma, `.ipynb` dışa aktar. *L · o* · KVKK: yerel çekirdek
-- [ ] **GR5** (P3) **Markdown geliştirmeleri:** içindekiler, tablo düzenleyici, görsel yapıştır (çalışma alanına kaydet), Mermaid önizleme. *M · d* · KVKK: yok
-- [ ] **GR6** (P3) **Görsel/SVG görüntüleyici:** yakınlaştırma, arka plan, SVG kaynak/önizleme geçişi, boyut optimizasyonu önerisi. *S · d* · KVKK: yok
+- [x] **GR5** (P3) **Markdown geliştirmeleri:** içindekiler, tablo düzenleyici, görsel yapıştır (çalışma alanına kaydet), Mermaid önizleme. *M · d* · KVKK: yok — **Bitti 02.01.2027:** içindekiler ve tablo hizalama; görsel yapıştırma ve Mermaid yok
+- [x] **GR6** (P3) **Görsel/SVG görüntüleyici:** yakınlaştırma, arka plan, SVG kaynak/önizleme geçişi, boyut optimizasyonu önerisi. *S · d* · KVKK: yok — **Bitti 02.01.2027:** denetimde zaten vardı: görsel görüntüleyici (yakınlaştırma, arka plan, SVG kaynak geçişi; ImageView)
 - [x] **GR7** (P3) **PDF ve ikili dosya görüntüleyici:** PDF sayfa görünümü, hex görünümü (salt okuma). *M · o* · KVKK: yerel — **Bitti 01.01.2027:** hex görünümü (salt okunur); PDF sayfa görünümü yapılmadı (bağımlılık gerekir)
 - [ ] **GR8** (P3) **HTTP istemcisi (`.http`) iyileştirmesi:** ortam değişkenleri, yanıt geçmişi, koleksiyon dışa aktarma; yanıtlarda gizli maskeleme. *M · o* · KVKK: istekler kullanıcı hedefine gider (kullanıcı eylemi); gizli maskelenir
 - [x] **GR9** (P3) **Günlük (log) görüntüleyici:** büyük günlük dosyalarında süzme, seviye renklendirme, takip (tail). *M · d* — **Bitti 01.01.2027:** yalnız renklendirme; süzgeç ve canlı izleme yok · KVKK: yerel

@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Her aksiyon için amaç ve izlenen kod, test, ayrıntı sayıları
-kaynak-ozeti: 5025be6c1db5
+kaynak-ozeti: 738feee8f46e
 ---
 # Aksiyon kimlik kartları
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `5025be6c1db5`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `738feee8f46e`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 47 aksiyon. İzlenen kod yolu (`watches`) ve koruyan test (`enforcedBy`) sayıları; ayrıntı sayısı `parent` ile. Ajan önce bu tabloya bakıp tek notu açar.
 
@@ -37,7 +37,7 @@ kaynak-ozeti: 5025be6c1db5
 | [[actions/notebook|notebook]] | Jupyter defteri (.ipynb) görünümü ve Jupyter gerektirmeyen yerel Python çekirdeği | 3 | 2 | 0 |
 | [[actions/obsidian|obsidian]] | Projeyi Obsidian kasası olarak açmak: kurulum adımları, hazır ayarlar, bağlantı kuralları, denetim ve güvenlik sınırları | 35 | 30 | 7 |
 | [[actions/performance|performance]] | Performans ölçümü ve sertleştirme: açılış/kapanış süresi, dosya işleme bütçesi, IPC gönderen koruması, Electron fuses, e | 21 | 11 | 11 |
-| [[actions/preview|preview]] | HTML/SVG/Markdown önizleme, yerel sunucu önizleme, Çalıştır (F5) ve çalıştırma ayarları | 14 | 7 | 0 |
+| [[actions/preview|preview]] | HTML/SVG/Markdown önizleme, yerel sunucu önizleme, Çalıştır (F5) ve çalıştırma ayarları | 15 | 8 | 0 |
 | [[actions/qa-agile|qa-agile]] | QA ve çevik süreç: iş akışı, Hazır/Bitti tanımları, test seviyeleri, sprint takvimi, GitHub Project ve etiketler | 3 | 2 | 0 |
 | [[actions/qa-automation|qa-automation]] | Otomatik arayüz/çökme kalite sistemi: duman testi ve dil/boyut matrisi (smoke:ui/matrix), yerel çökme günlüğü, bulgu önc | 7 | 5 | 6 |
 | [[actions/release|release]] | Değişiklikleri commitle, sürümü belirle, push et, CI'yı izle | 1 | 2 | 0 |

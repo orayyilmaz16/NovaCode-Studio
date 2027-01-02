@@ -199,3 +199,5 @@ If the project folder has `docs/brain`, type "Project brain" in the command pale
 - **Folding:** the command palette offers fold/unfold all, fold block comments and fold level 1-3.
 
 - **Hex view:** the "Hex view" palette command shows the active file's raw bytes, read-only.
+
+- **Markdown tools:** in a Markdown file, right-click for "insert table of contents" and, with a table selected, "align table".
