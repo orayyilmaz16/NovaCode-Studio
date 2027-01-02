@@ -123,7 +123,7 @@ jobs:
         run: npx tsc --noEmit
 
       - name: Senkron sunucusu sözdizimi
-        run: node --check server/sync-server.mjs
+        run: node --check server/sync-server.mjs && node --check server/invite.mjs
 
       - name: Proje beyni tutarlılığı (md bağlantıları, IPC, i18n)
         run: npm run brain:check

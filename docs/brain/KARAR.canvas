@@ -41,6 +41,26 @@
 			"color": "4"
 		},
 		{
+			"id": "kat-2",
+			"type": "group",
+			"label": "2027-01 · 1 karar",
+			"x": 936,
+			"y": -64,
+			"width": 468,
+			"height": 311,
+			"color": "5"
+		},
+		{
+			"id": "ay-2027-01",
+			"type": "text",
+			"text": "## 2027-01\n\n- 02.01 [güvenlik] güvenlik Ortak oturum (OR1): davet sunucuda `POST /invite`, vars…\n\nTümü: [[DECISIONS]]",
+			"x": 960,
+			"y": 0,
+			"width": 420,
+			"height": 223,
+			"color": "5"
+		},
+		{
 			"id": "nav-tuvaller",
 			"type": "text",
 			"text": "## Tuvaller\n\n[[MAP.canvas|MAP]] · [[KOD.canvas|KOD]] · [[AKIS.canvas|AKIS]] · [[SURUM.canvas|SURUM]] · [[GUVEN.canvas|GUVEN]] · [[TEST.canvas|TEST]] · [[RAPOR.canvas|RAPOR]] · [[IPC.canvas|IPC]] · [[ISAKISI.canvas|ISAKISI]] · [[BOT.canvas|BOT]] · [[VERI.canvas|VERI]]",
@@ -59,6 +79,15 @@
 			"toSide": "left",
 			"label": "sonraki ay",
 			"color": "4"
+		},
+		{
+			"id": "ay-1",
+			"fromNode": "kat-1",
+			"fromSide": "right",
+			"toNode": "kat-2",
+			"toSide": "left",
+			"label": "sonraki ay",
+			"color": "5"
 		}
 	]
 }

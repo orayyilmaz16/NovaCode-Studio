@@ -19,6 +19,7 @@
 import http from 'node:http';
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { WebSocketServer } from 'ws';
+import { MAX_TTL_MS, MIN_TTL_MS, ROLES, signInvite, verifyInvite } from './invite.mjs';
 import * as Y from 'yjs';
 import * as syncProtocol from 'y-protocols/sync';
 import * as awarenessProtocol from 'y-protocols/awareness';
@@ -53,6 +54,10 @@ const BLOCK_MS = 5 * 60_000;
 const ALLOW_QUERY_TOKEN = process.env.NOVA_SYNC_ALLOW_QUERY_TOKEN === '1';
 const TRUST_PROXY = process.env.NOVA_SYNC_TRUST_PROXY === '1';
 const ALLOWED_ORIGINS = (process.env.NOVA_SYNC_ALLOWED_ORIGINS || '').split(',').map((o) => o.trim()).filter(Boolean);
+const INVITE_SECRET = process.env.NOVA_SYNC_INVITE_SECRET || ''; // OR1: davet belgeleri (rol + süre); yoksa davet kapalı
+const REQUIRE_INVITE = process.env.NOVA_SYNC_REQUIRE_INVITE === '1' && !!INVITE_SECRET; // paylaşılan token yerine yalnız davet kabul edilir
+const INV_PREFIX = 'nova-inv.';
+const MAX_INVITE_BODY = 2048;
 const PROTOCOL = 'nova-sync';
 const AUTH_PREFIX = 'nova-auth.';
 
@@ -68,7 +73,7 @@ process.on('unhandledRejection', (e) => { stats.errors += 1; console.error('unha
 // Metrikler (yalnız sayaç/ölçü: IP, oda adı, token, içerik YOK). GET /metrics, Authorization: Bearer <token> ister.
 const startedAt = Date.now();
 const stats = { connectionsTotal: 0, messagesTotal: 0, bytesIn: 0, errors: 0,
-  rejects: { auth: 0, origin: 0, blocked: 0, limit: 0, badRequest: 0 } };
+  rejects: { auth: 0, origin: 0, blocked: 0, limit: 0, badRequest: 0, readonly: 0 } };
 
 const messageSync = 0;
 const messageAwareness = 1;
@@ -79,6 +84,12 @@ function tokenOk(provided) {
   const a = Buffer.from(provided || '');
   const b = Buffer.from(TOKEN);
   return a.length === b.length && timingSafeEqual(a, b);
+}
+
+function extractInvite(req) {
+  const protos = String(req.headers['sec-websocket-protocol'] || '').split(',').map((p) => p.trim());
+  for (const p of protos) if (p.startsWith(INV_PREFIX)) return p.slice(INV_PREFIX.length);
+  return '';
 }
 
 function originOk(origin) {
@@ -300,6 +311,12 @@ function handleMessage(conn, doc, message) {
   const decoder = decoding.createDecoder(message);
   const type = decoding.readVarUint(decoder);
   if (type === messageSync) {
+    // Salt-okunur bağlantı (OR1): Yjs step2/update (yazma) sunucuda düşer; step1 (okuma isteği) serbest
+    if (conn.role === 'r') {
+      const peek = decoding.createDecoder(message);
+      decoding.readVarUint(peek); // mesaj türü
+      if (decoding.readVarUint(peek) !== 0) { stats.rejects.readonly += 1; return; } // 0 = step1; 1 = step2, 2 = update düşer
+    }
     const enc = encoding.createEncoder();
     encoding.writeVarUint(enc, messageSync);
     syncProtocol.readSyncMessage(decoder, enc, doc, conn);
@@ -349,6 +366,27 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, hdr);
     return res.end(JSON.stringify({ session: makeSession(login), expires: Date.now() + SESSION_MS }));
   }
+  if (path === '/invite') {
+    const hdr = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
+    if (!INVITE_SECRET || !TOKEN) { res.writeHead(404, hdr); return res.end('{}'); }
+    if (req.method !== 'POST') { res.writeHead(405, hdr); return res.end('{}'); }
+    const ip = clientIp(req);
+    if (isBlocked(ip)) { stats.rejects.blocked += 1; res.writeHead(429, hdr); return res.end('{}'); }
+    const h = String(req.headers.authorization || '');
+    if (!h.startsWith('Bearer ') || !tokenOk(h.slice(7))) { recordFailure(ip); stats.rejects.auth += 1; res.writeHead(401, hdr); return res.end('{}'); }
+    let raw = '';
+    for await (const chunk of req) { raw += chunk; if (raw.length > MAX_INVITE_BODY) { res.writeHead(413, hdr); return res.end('{}'); } }
+    let b;
+    try { b = JSON.parse(raw || '{}'); } catch { res.writeHead(400, hdr); return res.end('{}'); }
+    const room = b && typeof b.room === 'string' ? b.room : '';
+    const role = b && b.role === undefined ? 'r' : b && b.role; // varsayılan salt okunur
+    const ttl = b && b.ttlSec === undefined ? 24 * 3600_000 : Number(b && b.ttlSec) * 1000; // varsayılan 24 saat
+    // eslint-disable-next-line no-control-regex
+    if (!room || room.length > MAX_ROOM_NAME || /[\u0000-\u001f]/.test(room) || !ROLES.includes(role) || !Number.isFinite(ttl) || ttl < MIN_TTL_MS || ttl > MAX_TTL_MS) { res.writeHead(400, hdr); return res.end('{}'); }
+    const exp = Date.now() + ttl;
+    res.writeHead(200, hdr);
+    return res.end(JSON.stringify({ invite: signInvite({ room, role, exp }, INVITE_SECRET), expires: exp }));
+  }
   if (path === '/metrics') {
     // Yalnız token'la (sayaçlar bile herkese açık değil); önbelleğe alınmaz
     const h = String(req.headers.authorization || '');
@@ -378,7 +416,11 @@ server.on('upgrade', async (req, socket, head) => {
     if (isBlocked(ip)) { stats.rejects.blocked += 1; return reject(socket, '429 Too Many Requests'); }
     if (!originOk(req.headers.origin)) { stats.rejects.origin += 1; return reject(socket, '403 Forbidden'); }
     const url = new URL(req.url || '/', 'http://localhost');
-    if (!tokenOk(extractToken(req, url))) {
+    // Davet (OR1): varsa imza doğrulanır (oda eşleşmesi + süre); geçersiz davet sessizce token'a düşmez, 401 verir.
+    const invRaw = extractInvite(req);
+    const inv = invRaw ? verifyInvite(invRaw, INVITE_SECRET) : null;
+    if (invRaw && !inv) { recordFailure(ip); stats.rejects.auth += 1; return reject(socket, '401 Unauthorized'); }
+    if (!inv && (REQUIRE_INVITE || !tokenOk(extractToken(req, url)))) {
       recordFailure(ip);
       stats.rejects.auth += 1;
       return reject(socket, '401 Unauthorized');
@@ -396,6 +438,7 @@ server.on('upgrade', async (req, socket, head) => {
     // eslint-disable-next-line no-control-regex
     if (!room || room.length > MAX_ROOM_NAME || /[\u0000-\u001f]/.test(room)) { stats.rejects.badRequest += 1; return reject(socket, '400 Bad Request'); }
     if (totalConns >= MAX_CONNS || (connsPerIp.get(ip) || 0) >= MAX_CONNS_PER_IP) { stats.rejects.limit += 1; return reject(socket, '503 Service Unavailable'); }
+    if (inv && inv.room !== room) { recordFailure(ip); stats.rejects.auth += 1; return reject(socket, '401 Unauthorized'); }
     if (!docs.has(room) && docs.size >= MAX_ROOMS) { stats.rejects.limit += 1; return reject(socket, '503 Service Unavailable'); }
 
     wss.handleUpgrade(req, socket, head, (conn) => {
@@ -406,6 +449,18 @@ server.on('upgrade', async (req, socket, head) => {
       connsPerIp.set(ip, (connsPerIp.get(ip) || 0) + 1);
       conn.binaryType = 'arraybuffer';
       conn.nsLogin = who;
+      conn.role = inv ? inv.role : 'rw';
+      let expTimer = null;
+      if (inv) { // bitişte bağlantıyı 1008 ile kapat (zamanlayıcı üst sınırı aşılırsa yeniden kurulur)
+        const arm = () => {
+          const left = inv.exp - Date.now();
+          if (left <= 0) return closeConn(doc, conn, 1008);
+          expTimer = setTimeout(arm, Math.min(left, 2 ** 31 - 1));
+          expTimer.unref();
+        };
+        arm();
+        conn.on('close', () => clearTimeout(expTimer));
+      }
       doc.conns.set(conn, new Set());
       conn.on('error', () => closeConn(doc, conn));
       conn.on('message', (msg) => {

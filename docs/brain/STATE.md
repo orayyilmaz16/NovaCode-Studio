@@ -105,8 +105,8 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | Servisler | 292 | 22281 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 374 |
 | i18n | 53 | 13256 | `uiText.ts` 1087, `uiTextDev.ts` 919, `uiTextAgentWin.ts` 902 |
 | Betikler | 99 | 15299 | `e2e-live.cjs` 2662, `vault.mjs` 1628, `health-monitor.mjs` 679 |
-| Testler | 424 | 32943 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
-| Sunucu | 2 | 587 | `sync-server.mjs` 451, `analytics-server.mjs` 136 |
+| Testler | 425 | 33070 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
+| Sunucu | 3 | 672 | `sync-server.mjs` 506, `analytics-server.mjs` 136, `invite.mjs` 30 |
 
 ## IPC kanalları
 365 kanal; tam liste: [[IPC-REFERANS]] (`docs/brain/katalog/IPC-REFERANS.md`, bu betikle üretilir). Görsel harita: [[IPC.canvas]].

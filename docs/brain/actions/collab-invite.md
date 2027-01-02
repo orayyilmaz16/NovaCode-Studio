@@ -3,8 +3,8 @@ action: collab-invite
 purpose: Ortak çalışma daveti: oda kimliği + sunucu adresi tek satırda paylaşılır, belirteç davete girmez
 reads: [CLAUDE, PROJECT, STATE, security-kvkk, sync-deploy, settings, i18n, editor-tools, remote-ssh]
 writes: [CHANGELOG, DECISIONS, STATE, i18n]
-watches: [src/services/collabTalk.ts, src/components/CollabTalkPanel.tsx, src/services/collabRoom.ts, src/components/SettingsPage.tsx, src/i18n/uiTextCollabInvite.ts, src/services/useCollabToken.ts, src/services/useTreeSync.ts, src/services/collabPeers.ts, src/components/CollabPeerList.tsx, src/services/collabPresence.ts, src/components/PresenceBadge.tsx]
-enforcedBy: [scripts/tests/collab-talk.test.cjs, scripts/tests/collab-invite.test.cjs, scripts/tests/collab-peers.test.cjs, scripts/tests/viewers-extra.test.cjs]
+watches: [server/invite.mjs, src/services/collabTalk.ts, src/components/CollabTalkPanel.tsx, src/services/collabRoom.ts, src/components/SettingsPage.tsx, src/i18n/uiTextCollabInvite.ts, src/services/useCollabToken.ts, src/services/useTreeSync.ts, src/services/collabPeers.ts, src/components/CollabPeerList.tsx, src/services/collabPresence.ts, src/components/PresenceBadge.tsx]
+enforcedBy: [scripts/tests/syncserver-invite.test.cjs, scripts/tests/collab-talk.test.cjs, scripts/tests/collab-invite.test.cjs, scripts/tests/collab-peers.test.cjs, scripts/tests/viewers-extra.test.cjs]
 triggers: ["davet", "invite", "ortak düzenleme", "oda", "collab", "paylaşım"]
 type: aksiyon
 status: güncel
@@ -37,17 +37,22 @@ Editör durum çubuğunda katılımcı listesi (`CollabPeerList.tsx`): her katı
 ## "Bu dosyada" rozeti (24.12.2026)
 Gezgin satırında, o dosyada olan katılımcıların renkli noktaları (en çok 3 + sayı; ipucu ve ekran okuyucu metni "Bu dosyada: ad1, ad2") ve katılımcı listesinde her satırın altında "Bu dosyada (dosya adı)" görünür. Veri yalnız mevcut awareness'tan (`collabPeers`: doğrulanmış GitHub adı + renk) gelir ve `collabPresence.ts` ile **yalnız bellekte** tutulur (`useSyncExternalStore`); awareness'a yeni alan yazılmaz, sunucuya yeni veri gitmez, diske/localStorage'a yazılmaz. **Sınır:** oda dosya başınadır; bağlı olunan odada yalnız aynı dosyadakiler görünür, başka dosyadakiler görünmez (bunun için ayrı "varlık odası" gerekir; yeni veri paylaşımı olduğundan KVKK kararı kuruculadır). Test: `viewers-extra.test.cjs`. Ayrıntı: [[data-viewers]].
 
+## Süreli ve salt-okunur davet, sunucu tarafı (OR1 adım 1-2, 02.01.2027; kurucu kararı: öneriler)
+Kurucu kararı (02.01.2027, "önerilerini yap"): davet üretimi sunucuda `POST /invite`; varsayılan rol salt-okunur + 24 saat; paylaşılan belirteç geriye dönük çalışır (kapatmak için `NOVA_SYNC_REQUIRE_INVITE=1`); dağıtım kurucuda, eski akış sürer.
+Yapıldı (`server/invite.mjs` + `sync-server.mjs`): `NOVA_SYNC_INVITE_SECRET` varsa `POST /invite` (Bearer paylaşılan belirteç; `{room, role: r|rw, ttlSec}`; 60 sn - 30 gün) HMAC-SHA256 imzalı davet döndürür; bağlantı `Sec-WebSocket-Protocol: nova-inv.<davet>` ile gelir. Sunucu upgrade'de imza, oda eşleşmesi ve süreyi doğrular (geçersiz davet belirtece düşmeden 401), `r` rolünde Yjs step2/update mesajlarını düşürür (sayaç `readonly`), süre bitince bağlantıyı 1008 ile kapatır. Davet kişi bilgisi taşımaz, saklanmaz, günlüğe yazılmaz. Test: `syncserver-invite.test.cjs` (27 denetim, sahte WebSocket istemcisi, yetki atlatma denemeleri).
+**Kalan (ayrı PR'lar):** 3) istemci: davet üretme ekranı (rol/süre seçimi) ve bağlanırken `nova-inv` gönderme, rol rozeti; 4) `owner` rolü ve atma (`messageAdmin`). `owner` bilerek henüz verilemez.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[sync-deploy]] · [[settings]] · [[i18n]] · [[editor-tools]] · [[remote-ssh]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
 - **Ayrıntı notları:** [[ortak-oturum-guvenlik-tasarimi]]
-- **Denetleyen testler:** `collab-talk.test.cjs`, `collab-invite.test.cjs`, `collab-peers.test.cjs`, `viewers-extra.test.cjs`
-- **İzlediği kod:** `src/services/collabTalk.ts`, `src/components/CollabTalkPanel.tsx`, `src/services/collabRoom.ts`, `src/components/SettingsPage.tsx`, `src/i18n/uiTextCollabInvite.ts`, `src/services/useCollabToken.ts`, `src/services/useTreeSync.ts`, `src/services/collabPeers.ts`, `src/components/CollabPeerList.tsx`, `src/services/collabPresence.ts`, `src/components/PresenceBadge.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `syncserver-invite.test.cjs`, `collab-talk.test.cjs`, `collab-invite.test.cjs`, `collab-peers.test.cjs`, `viewers-extra.test.cjs`
+- **İzlediği kod:** `server/invite.mjs`, `src/services/collabTalk.ts`, `src/components/CollabTalkPanel.tsx`, `src/services/collabRoom.ts`, `src/components/SettingsPage.tsx`, `src/i18n/uiTextCollabInvite.ts`, `src/services/useCollabToken.ts`, `src/services/useTreeSync.ts`, `src/services/collabPeers.ts`, `src/components/CollabPeerList.tsx`, `src/services/collabPresence.ts`, `src/components/PresenceBadge.tsx` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[data-viewers]] (test ×1) · [[sqlite-viewer]] (test ×1) · [[i18n]] (kod ×1) · [[settings]] (kod ×1)
-- **Açık işler:** [[20270101-110222-or1-tasarim-1ebb|01.01.2027 · or1-tasarim]]: OR1 için kurucu kararları (davet üretimi, varsayılan rol/süre, belirteç geçişi) bekleniyo…
-- **İlgili kararlar (tahmini):** [[karar-2026-12#26.12.2026 — performans Eşzamanlama sunucusunda oda başına belge boyutu sınırı|26.12.2026 — [performans  Eşzamanlama sunucusunda oda b…]] · [[karar-2026-12#10.12.2026 (Ortak düzenleme oturum akışı, ad doğrulama; token ödünleşimi daraldı)|10.12.2026 (Ortak düzenleme: oturum akışı, ad doğrulama…]] · [[karar-2026-12#10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etiketi)|10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etik…]] · [[karar-2026-12#10.12.2026 (Ortak düzenleme GitHub girişi ister)|10.12.2026 (Ortak düzenleme GitHub girişi ister)]]
+- **Açık işler:** [[20270102-084130-or1-sunucu-1656|02.01.2027 · or1-sunucu]]: OR1 istemci davet ekranı + nova-inv gönderme + rol rozeti; owner rolü ve atma. · [[20270101-110222-or1-tasarim-1ebb|01.01.2027 · or1-tasarim]]: OR1 için kurucu kararları (davet üretimi, varsayılan rol/süre, belirteç geçişi) bekleniyo…
+- **İlgili kararlar (tahmini):** [[DECISIONS#02.01.2027 — güvenlik güvenlik Ortak oturum (OR1) davet sunucuda `POST /invite`, varsayılan salt-okunur + 24 saat, paylaşılan belirteç geriye dönük kalır|02.01.2027 — [güvenlik  güvenlik Ortak oturum (OR1): da…]] · [[karar-2026-12#26.12.2026 — performans Eşzamanlama sunucusunda oda başına belge boyutu sınırı|26.12.2026 — [performans  Eşzamanlama sunucusunda oda b…]] · [[karar-2026-12#10.12.2026 (Ortak düzenleme oturum akışı, ad doğrulama; token ödünleşimi daraldı)|10.12.2026 (Ortak düzenleme: oturum akışı, ad doğrulama…]] · [[karar-2026-12#10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etiketi)|10.12.2026 (Ortak düzenlemede GitHub kullanıcı adı etik…]] · [[karar-2026-12#10.12.2026 (Ortak düzenleme GitHub girişi ister)|10.12.2026 (Ortak düzenleme GitHub girişi ister)]]
 - **Son sürümler (tahmini):** [[v1.43.0]] · [[v1.37.0]] · [[v1.35.0]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

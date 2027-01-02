@@ -52,6 +52,8 @@ Sağlık izleme: [[monitoring]]. Güvenlik denetimi: [[actions/audit|audit]].
 
 - 10.12.2026: Oturum akışı: `GET/POST /auth` (`sync-server.mjs`), ana süreç `github:collabProof` (token yalnız GitHub modundaki sunucuya, bir kez), imzalı 12 sa oturum (`NOVA_SYNC_SESSION_SECRET`), awareness ad doğrulaması (`sanitizeAwareness`). Test: `syncserver-github.test.cjs`.
 
+- **Davet (OR1, 02.01.2027):** `NOVA_SYNC_INVITE_SECRET` (openssl rand -hex 32) tanımlıysa `POST /invite` ve `nova-inv` davetleri açılır; `NOVA_SYNC_REQUIRE_INVITE=1` paylaşılan belirteci WebSocket için kapatır. `server/invite.mjs` Dockerfile ile birlikte kopyalanır. Ayrıntı: `collab-invite.md`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

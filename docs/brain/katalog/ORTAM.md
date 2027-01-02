@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Koddaki process.env adları ve iş akışı değişkenleri (değer yok)
-kaynak-ozeti: 04301d63a454
+kaynak-ozeti: 8bab1254b8f6
 ---
 # Ortam değişkeni envanteri
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `04301d63a454`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `8bab1254b8f6`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-Kod içinde `process.env` ile okunan adlar (103) ve iş akışı değişkenleri (`vars.*`, 2). **Değer yazılmaz.**
+Kod içinde `process.env` ile okunan adlar (105) ve iş akışı değişkenleri (`vars.*`, 2). **Değer yazılmaz.**
 
 ## Kodda okunan
 | Ad | Okunduğu dosyalar |
@@ -86,7 +86,9 @@ Kod içinde `process.env` ile okunan adlar (103) ve iş akışı değişkenleri 
 | `NOVA_SYNC_GITHUB_AUTH` | `server/sync-server.mjs` |
 | `NOVA_SYNC_GITHUB_USERS` | `server/sync-server.mjs` |
 | `NOVA_SYNC_HEALTH_URL` | `scripts/health-monitor.mjs` |
+| `NOVA_SYNC_INVITE_SECRET` | `server/sync-server.mjs` |
 | `NOVA_SYNC_METRICS_TOKEN` | `scripts/health-monitor.mjs` |
+| `NOVA_SYNC_REQUIRE_INVITE` | `server/sync-server.mjs` |
 | `NOVA_SYNC_SESSION_SECRET` | `server/sync-server.mjs` |
 | `NOVA_SYNC_TOKEN` | `server/sync-server.mjs` |
 | `NOVA_SYNC_TRUST_PROXY` | `server/sync-server.mjs` |
