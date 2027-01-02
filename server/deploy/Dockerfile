@@ -7,6 +7,7 @@ WORKDIR /app
 COPY server/deploy/package.json server/deploy/package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund --ignore-scripts && npm cache clean --force
 COPY server/sync-server.mjs ./sync-server.mjs
+COPY server/invite.mjs ./invite.mjs
 USER node
 EXPOSE 1234
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \

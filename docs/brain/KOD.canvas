@@ -203,7 +203,7 @@
 		{
 			"id": "alan-server",
 			"type": "text",
-			"text": "## `server` (2)\n\n[[analytics]] · [[sync-deploy]]",
+			"text": "## `server` (3)\n\n[[analytics]] · [[collab-invite]] · [[sync-deploy]]",
 			"x": 1920,
 			"y": 424,
 			"width": 400,

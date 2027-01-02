@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **422** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **27**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **423** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **27**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -123,7 +123,7 @@
 		{
 			"id": "t-collab-invite",
 			"type": "text",
-			"text": "## collab-invite (4 test)\n\n[[collab-invite]]\n\n`collab-talk` · `collab-invite` · `collab-peers` · `viewers-extra`",
+			"text": "## collab-invite (5 test)\n\n[[collab-invite]]\n\n`syncserver-invite` · `collab-talk` · `collab-invite` · `collab-peers` · `viewers-extra`",
 			"x": 520,
 			"y": 1460,
 			"width": 440,

@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: b263dfd36ac7
+kaynak-ozeti: 3b9b80307eec
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `b263dfd36ac7`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `3b9b80307eec`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-422 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+423 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -375,6 +375,7 @@ kaynak-ozeti: b263dfd36ac7
 | `sync.test.cjs` | Eşzamanlama testleri: yerel bare depo ile fetch/pull/push ve ayrışma davranışı. | [[actions/sync-deploy|sync-deploy]] |
 | `syncserver-docsize.test.cjs` | Senkron sunucusu: oda başına toplam güncelleme sınırı (NOVA_SYNC_MAX_DOC_BYTES) aşılınca bağlantı 1009 ile kapanır; sınır altında normal çal | [[actions/audit|audit]] |
 | `syncserver-github.test.cjs` | Senkron sunucusu GitHub girişi (NOVA_SYNC_GITHUB_AUTH=1): kanıtsız/geçersiz token reddedilir, sonuç özetle önbelleğe alınır, | [[actions/sync-deploy|sync-deploy]] |
+| `syncserver-invite.test.cjs` | OR1: davet belgesi (rol + süre) sunucuda zorunlu: imza, oda eşleşmesi, süre, salt-okunur yazma reddi, POST /invite, yetki atlatma denemeleri | [[actions/collab-invite|collab-invite]] |
 | `syncserver.test.cjs` | Senkron sunucusu: bozuk istek/mesaj süreci düşürmez, token alt protokolle taşınır, oran sınırı çalışır. | [[actions/sync-deploy|sync-deploy]] |
 | `task-history.test.cjs` | Görev çalıştırıcı geçmişi (G74): src/services/taskHistory.ts + TaskPicker/runTask bağlantıları. Çalıştırma: node scripts/tests/task-history. | [[actions/search-palette|search-palette]] |
 | `task-templates.test.cjs` | Hazır ajan görev şablonları (G6): src/services/taskTemplates.ts + slash/seçici bağlantıları. Çalıştırma: node scripts/tests/task-templates.t | [[actions/ai-assistant|ai-assistant]] |

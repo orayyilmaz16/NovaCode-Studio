@@ -2,11 +2,11 @@
 type: ayrinti
 parent: collab-invite
 purpose: Ortak oturum güvenliği (OR1) tasarım notu, 01.01.2027: süreli davet, salt-okunur katılımcı, atma; sunucu tarafı zorunlu, kurucu kararı bekliyor
-status: taslak
+status: güncel
 ---
 # Ortak oturum güvenliği (OR1): tasarım notu
 
-> Üst aksiyon: [[actions/collab-invite|collab-invite]]. Sunucu: [[actions/sync-deploy|sync-deploy]]. Kurallar: [[actions/security-kvkk|security-kvkk]]. **Durum: taslak, kurucu onayı bekliyor; kod yazılmadı.**
+> Üst aksiyon: [[actions/collab-invite|collab-invite]]. Sunucu: [[actions/sync-deploy|sync-deploy]]. Kurallar: [[actions/security-kvkk|security-kvkk]]. **Durum: kurucu kararı alındı (02.01.2027, öneriler); adım 1-2 (sunucu) uygulandı, 3 (istemci arayüzü) ve 4 (atma) kaldı.**
 
 ## 1. Bugünkü durum
 - Yetki tek paylaşılan belirteçle (`NOVA_SYNC_TOKEN`), isteğe bağlı GitHub girişiyle (`NOVA_SYNC_GITHUB_AUTH`) verilir. Oda adı tek ayırıcıdır; odada rol, süre ya da "sahip" kavramı yok. Belirteci bilen her bağlantı her odada yazabilir.
@@ -27,7 +27,7 @@ Salt-okunur, süre ve atma **yalnız istemcide** yapılırsa atlatılır (başka
 ## 4. KVKK
 Yeni kişisel veri yok: katılımcı adı zaten awareness'ta (GitHub modunda doğrulanmış kullanıcı adı), yalnız oturum boyunca ve sunucu belleğinde. Davet belgesi oda, rol, süre taşır; kişi bilgisi içermez, sunucuda saklanmaz (imza doğrulanır). Yönetici kullanıcı adına rıza vermez: atma yalnız erişimi keser. Günlüğe belge ya da belirteç yazılmaz; yalnız sayaçlar.
 
-## 5. Kurucu kararları (bekliyor)
+## 5. Kurucu kararları (02.01.2027: öneriler kabul edildi)
 1. Davet üretimi: sunucuda `POST /invite` mi, çevrimdışı araç mı?
 2. Varsayılan rol ve süre: salt-okunur + 24 saat uygun mu?
 3. Paylaşılan belirteç tamamen kaldırılsın mı, yoksa geçiş için bayrakla kalsın mı? (Öneri: kalsın, varsayılan kapalı olmasın.)

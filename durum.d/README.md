@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20270102-084130-or1-sunucu-1656|02.01.2027 · or1-sunucu]] → [[collab-invite]]
 - [[20270102-080925-gt11-issue-da53|02.01.2027 · gt11-issue]] → [[git-github]]
 - [[20270102-075524-gt12-taslak-1068|02.01.2027 · gt12-taslak]] → [[git-github]]
 - [[20270102-073811-ed3-kapsam-2f75|02.01.2027 · ed3-kapsam]] → [[editor-tools]]
