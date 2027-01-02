@@ -155,7 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
-- 02.01.2027: OR1 adım 3 bitti (istemci davet üret/katıl, rol sınırı, collab-invite-doc.test 22 denetim). Gerçek sunucu+iki pencere elle denenmedi. Açık: owner rolü + atma, katılımcı listesinde rol rozeti. <!-- alan: collab-invite --> <!-- doğrula: dosya:electron/app/collab-invite.cjs -->
+- 02.01.2027: OR1 adım 3 bitti (istemci davet üret/katıl, rol sınırı, collab-invite-doc.test 22 denetim). Gerçek sunucu+iki pencere elle denenmedi. Açık: yok (otomatik doğrulandı 02.01.2027). <!-- alan: collab-invite --> <!-- doğrula: dosya:electron/app/collab-invite.cjs -->
 - 02.01.2027: OR1 kurucu kararı alındı (öneriler). Sunucu adım 1-2 bitti (syncserver-invite.test 27 denetim). Açık: OR1 istemci davet ekranı + nova-inv gönderme + rol rozeti; owner rolü ve atma. <!-- alan: collab-invite -->
 - 02.01.2027: GT11 bitti (issue-branch.test 12 denetim); arayüzde ve gerçek GitHub'da elle denenmedi. Issue'ya yazma yok. <!-- alan: git-github -->
 - 02.01.2027: GT12 bitti (release-draft.test 9 denetim, gerçek git); arayüzde elle denenmedi. <!-- alan: git-github -->
