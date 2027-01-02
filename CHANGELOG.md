@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.70 - 02.01.2027
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **.editorconfig:** girinti (indent_style/size, tab_width) açılışta, satır sonu (end_of_line) kaydederken uygulanır.
+
+### English
+#### Improvements
+- **.editorconfig:** indent settings apply on open and end_of_line applies on save.
+
 ## 1.44.69 - 02.01.2027
 <!-- level: patch -->
 ### Türkçe

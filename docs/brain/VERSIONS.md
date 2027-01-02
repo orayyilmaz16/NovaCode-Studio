@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.70 | 02.01.2027 | patch | 1 improved: .editorconfig | [v1.44.70](../../release-notes/v1.44.70.md) |
 | v1.44.69 | 02.01.2027 | patch | 1 improved: Shortcuts | [v1.44.69](../../release-notes/v1.44.69.md) |
 | v1.44.68 | 02.01.2027 | patch | 1 improved: Editor | [v1.44.68](../../release-notes/v1.44.68.md) |
 | v1.44.67 | 02.01.2027 | patch | 1 improved: Environment check | [v1.44.67](../../release-notes/v1.44.67.md) |
