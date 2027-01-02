@@ -37,7 +37,7 @@ import { ArrowDownUp, TriangleAlert, X, Pin, Play, Copy, Check, Download, FileCo
 import { PopupMenu, type MenuItem } from './Menu';
 import { CollabPeerList } from './CollabPeerList';
 import { CollabTalkPanel } from './CollabTalkPanel';
-import type { CollabPeer } from '../services/collabRoom';
+import { inviteDocInfo, type CollabPeer } from '../services/collabRoom';
 import { readPeerPrefs, peerHeadIndex } from '../services/collabPeers';
 import { publishPresence } from '../services/collabPresence';
 import { attachTalk as attachCollabTalk } from '../services/collabTalk';
@@ -67,6 +67,7 @@ export interface CollabConfig {
   enabled: boolean;
   url: string;      // wss:// veya yerel ws://
   token: string;    // sunucu NOVA_SYNC_TOKEN değeri
+  invite?: string;  // süreli davet belgesi (OR1); varsa sunucu rolü/süreyi zorlar
   room: string;     // rastgele oda kimliği (yerel yol değil, bkz. services/collabRoom.ts)
   root: string;     // kök klasör yolu: yalnız göreli yolu hesaplamak için, sunucuya gitmez
 }
@@ -561,10 +562,14 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
       if (disposed) { doc.destroy(); return; }
       if (!proof || !proof.ok) { doc.destroy(); setCollabStatus(!proof ? 'error' : proof.error === 'signed-out' ? 'auth' : proof.error === 'denied' ? 'denied' : typeof navigator !== 'undefined' && !navigator.onLine ? 'offline' : 'error'); return; }
       const provider = new WebsocketProvider(collab.url, roomName, doc, {
-        protocols: room.collabProtocols(collab.token, proof.proof),
+        protocols: room.collabProtocols(collab.token, proof.proof, collab.invite ?? ''),
         connect: true
       });
       const ytext = doc.getText('monaco');
+      // Salt-okunur davet (OR1): yazma sunucuda da reddedilir; burada yalnız kullanıcıya düzenleme kapatılır (önceki ayar kapanışta geri gelir)
+      const roleInfo = collab.invite ? room.inviteDocInfo(collab.invite) : null;
+      const prevReadOnly = !!editorInstance.getRawOptions?.().readOnly;
+      if (roleInfo?.role === 'r') editorInstance.updateOptions({ readOnly: true });
       const binding = new MonacoBinding(ytext, model, new Set([editorInstance]), provider.awareness);
       provider.awareness.setLocalStateField('user', { name: collabName, c: room.collabColorIndex(doc.clientID) });
       const cursorStyle = document.createElement('style');
@@ -605,6 +610,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
       provider.on('connection-error', onConnErr);
 
       cleanup = () => {
+        if (roleInfo?.role === 'r') editorInstance.updateOptions({ readOnly: prevReadOnly });
         collabCtl.current = null;
         collabFollow.current = null;
         setCollabFollowId(null);
@@ -628,7 +634,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
     };
     // activeContent bilerek bağımlılıkta değil: her tuş vuruşunda odayı yeniden kurmamak için.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [collabOn, collabNeedsLogin, gh.ready, collabName, collabRetry, collab?.url, collab?.token, collab?.room, activeId, activePath, editorInstance]);
+  }, [collabOn, collabNeedsLogin, gh.ready, collabName, collabRetry, collab?.url, collab?.token, collab?.invite, collab?.room, activeId, activePath, editorInstance]);
 
   const liveText = () => {
     const m = editorInstance?.getModel?.();
@@ -749,7 +755,8 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
           <div className="flex items-center gap-0.5 pl-2 @md:pl-3 pr-2 shrink-0">
             {collab?.enabled && (() => {
               const action = collabStatus === 'auth' ? collabSignIn : collabStatus === 'error' || collabStatus === 'offline' ? () => setCollabRetry((x) => x + 1) : undefined;
-              const label = collabStatus === 'auth' ? t('edCollabAuth') : collabStatus === 'synced' ? t('edCollabOn') : collabStatus === 'error' ? t('edCollabErr') : collabStatus === 'denied' ? t('edCollabDenied') : collabStatus === 'offline' ? t('edCollabOffline') : collabStatus === 'connecting' ? t('edCollabConnecting') : t('edCollabOff');
+              const roInvite = collab.invite ? inviteDocInfo(collab.invite)?.role === 'r' : false;
+              const label = roInvite && collabStatus === 'synced' ? t('edCollabReadOnly') : collabStatus === 'auth' ? t('edCollabAuth') : collabStatus === 'synced' ? t('edCollabOn') : collabStatus === 'error' ? t('edCollabErr') : collabStatus === 'denied' ? t('edCollabDenied') : collabStatus === 'offline' ? t('edCollabOffline') : collabStatus === 'connecting' ? t('edCollabConnecting') : t('edCollabOff');
               const tone = collabStatus === 'synced' ? 'text-emerald-300 bg-emerald-500/10' : collabStatus === 'auth' ? 'text-amber-300 bg-amber-500/10 hover:bg-amber-500/20' : collabStatus === 'error' || collabStatus === 'denied' ? 'text-rose-300 bg-rose-500/10 hover:bg-rose-500/20' : 'text-zinc-400 bg-zinc-800';
               return (
                 <span

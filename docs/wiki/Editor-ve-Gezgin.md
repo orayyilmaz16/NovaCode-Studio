@@ -206,3 +206,5 @@ Proje klasöründe `docs/brain` varsa komut paletinde "Proje beyni" yaz: notlar�
 - **Katlama ve konum hatırlanır:** Bir dosyayı kapatıp yeniden açtığında imleç, kaydırma ve katlanmış bölümler bu cihazda hatırlanır.
 
 - **.editorconfig girinti ve satır sonu:** `indent_style`, `indent_size`, `tab_width` açılan dosyaya, `end_of_line` kaydederken uygulanır.
+
+- **Süreli davet:** Ayarlar > ortak çalışmada rol (salt okunur / düzenleyebilir) ve süre seçip davet bağlantısı oluştur. Salt-okunur katılımcı yazamaz. Sunucuda `NOVA_SYNC_INVITE_SECRET` tanımlı olmalı.

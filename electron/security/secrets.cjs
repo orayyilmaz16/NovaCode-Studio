@@ -6,7 +6,7 @@ const { app, ipcMain, safeStorage } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
-const ALLOWED = new Set(['collabToken']);
+const ALLOWED = new Set(['collabToken', 'collabInvite']);
 const MAX_LEN = 2048;
 
 const fileFor = (key) => path.join(app.getPath('userData'), `secret-${key}.bin`);
@@ -32,7 +32,7 @@ async function readSecret(key) {
 }
 
 // Renderer'a düz metin yalnız ortak düzenleme token'ı verilir; AI anahtarları ana süreçte kalır (yalnız var/yok bilgisi).
-const RENDERER_READABLE = new Set(['collabToken']);
+const RENDERER_READABLE = new Set(['collabToken', 'collabInvite']); // davet: süreli, tek oda, rol sınırlı
 
 function register() {
   ipcMain.handle('secrets:has', async (_e, key) => {

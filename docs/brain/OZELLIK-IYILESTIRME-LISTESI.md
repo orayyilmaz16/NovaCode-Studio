@@ -249,7 +249,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 ---
 
 ## Kalan P3 için sıra önerisi (01.01.2027)
-P1 ve P2 bitti (OR1 hariç: karar alındı 02.01.2027, sunucu adımları 1-2 yapıldı; istemci ekranı ve atma kaldı). P3'ün geri kalanı gerçek kullanıcı geri bildirimi olmadan sıralanmamalı; körlemesine yapılırsa kullanılmayan kod birikir. Öneri:
+P1 ve P2 bitti (OR1 hariç: karar alındı 02.01.2027, sunucu ve istemci davet ekranı yapıldı; owner rolü ve atma kaldı). P3'ün geri kalanı gerçek kullanıcı geri bildirimi olmadan sıralanmamalı; körlemesine yapılırsa kullanılmayan kod birikir. Öneri:
 - **Önce küçük ve düşük riskli (A):** GD5 (ADR şablonu), ER7 (yeni dil ekleme rehberi), BS5 (yardım menüsünden belge kısayolu), GD7 (`NOVA_LOG` günlük düzeyi). Belge/geliştirici odaklı, kullanıcı arayüzünü şişirmez.
 - **Sonra kullanıcıya dokunan, tek ekranlık (B):** PR9 (son projeleri sabitle/temizle), GT8 (git kancaları görünümü), GR9 (günlük görüntüleyici), OR8 (eşitleme sunucusu sağlık sayfası).
 - **Talep gelince (C):** geri kalanı; özellikle L boyutlular (AJ4, AJ10, HD6, OR3, OR5, GD3, WB4) ve dış bağımlılık isteyenler (DG2-DG6, GR4, GR7).
