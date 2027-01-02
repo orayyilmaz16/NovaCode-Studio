@@ -45,9 +45,18 @@ const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8');
     ok(!un.error, 'ASCII dışı sorgu da geçerli ifade üretir');
   } finally { await vite.close(); try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* */ } }
   const cp = rd('src/components/CommandPalette.tsx');
-  ok(/mode === '#'/.test(cp) && /validSymbolQuery\(q\)/.test(cp) && /searchSymbols\(q\)/.test(cp) && /onOpenAt \? onOpenAt\(s\.path, s\.line\)/.test(cp), 'palet: # kipi, doğrulama, arama, satıra aç');
+  ok(/mode === '#'/.test(cp) && /validSymbolQuery\(parseSymbolQuery\(q\)\.name\)/.test(cp) && /searchSymbols\(q\)/.test(cp) && /onOpenAt \? onOpenAt\(s\.path, s\.line\)/.test(cp), 'palet: # kipi, doğrulama, arama, satıra aç');
   ok(/id: 'symbolSearch'.*def: 'Ctrl\+T'/.test(rd('src/services/keybindings.ts')) && /case 'symbolSearch': return go\(\(\) => setPalette\('#'\)\)/.test(rd('src/services/shortcutHandler.ts')), 'Ctrl+T kısayolu bağlı');
-  const need = { 'src/i18n/uiText.ts': ['cmdSymbolSearch'], 'src/i18n/uiTextThemeOpts.ts': ['cpSymHint', 'cpHintSymbol'] };
+  // GZ9: süzgeçler (tür/uzantı) ve tür simgeleri
+  const Z = await (async () => { const { createServer: cs } = await import('vite'); const v2 = await cs({ root, configFile: false, logLevel: 'silent', server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } }); const m = await v2.ssrLoadModule('/src/services/symbolSearch.ts'); await v2.close(); return m; })();
+  const pq = Z.parseSymbolQuery;
+  ok(JSON.stringify(pq('user t:class d:ts')) === JSON.stringify({ name: 'user', kind: 'class', ext: 'ts' }) && pq('t:fn user').kind === 'function' && pq('user').kind === undefined, 'GZ9: süzgeçler sırasız ayrıştırılır');
+  ok(pq('user t:nope').name === '' && pq('user d:exe').name === '' && pq('a b').name === '' && pq('user t:class; rm').name === '', 'GZ9: bilinmeyen tür/uzantı, ikinci ad ve bozuk süzgeç geçersiz sorgu olur');
+  ok(Z.kindGroup('abstract class') === 'class' && Z.kindGroup('interface') === 'type' && Z.kindGroup('def') === 'function' && Z.kindGroup('const') === 'var' && Z.kindGroup('yok') === null, 'GZ9: tür grupları');
+  const L = [{ name: 'A', kind: 'class', path: '/a', rel: 'src/a.ts', line: 1 }, { name: 'B', kind: 'def', path: '/b', rel: 'b.py', line: 2 }, { name: 'C', kind: 'interface', path: '/c', rel: 'c.TS', line: 3 }];
+  ok(Z.filterSyms(L, { kind: 'function' }).map((x) => x.name).join() === 'B' && Z.filterSyms(L, { ext: 'ts' }).map((x) => x.name).join() === 'A,C' && Z.filterSyms(L, { kind: 'type', ext: 'ts' }).map((x) => x.name).join() === 'C' && Z.filterSyms(L, {}).length === 3, 'GZ9: tür ve uzantıya göre daraltma');
+  ok(/symIcon\(s\.kind\)/.test(cp) && /kindGroup/.test(cp), 'GZ9: palet tür simgesi kullanır');
+  const need = { 'src/i18n/uiText.ts': ['cmdSymbolSearch'], 'src/i18n/uiTextThemeOpts.ts': ['cpSymHint', 'cpSymFilter', 'cpHintSymbol'] };
   ok(Object.entries(need).every(([f, ks]) => ks.every((k) => { const tx = rd(f); const i = tx.indexOf(`  ${k}: {`); if (i < 0) return false; const b = tx.slice(i, tx.indexOf('\n  },', i)); return ['tr', 'en', 'de', 'ru', 'ar', 'es', 'fr', 'az'].every((l) => new RegExp(`\\b${l}:`).test(b)); })), 'metinler 8 dilde');
   console.log(fails ? `\n${fails} test başarısız` : '\nsymbol-search testleri geçti');
 })();

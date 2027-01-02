@@ -207,3 +207,5 @@ If the project folder has `docs/brain`, type "Project brain" in the command pale
 - **.editorconfig indent and line endings:** `indent_style`, `indent_size` and `tab_width` apply to the opened file; `end_of_line` applies on save.
 
 - **Timed invite:** in Settings > collaboration choose a role (read-only / can edit) and a lifetime to create an invite link. Read-only participants cannot write. The server needs `NOVA_SYNC_INVITE_SECRET` set.
+
+- **Symbol search filters:** when searching with `#` in the command palette, add filters such as `t:class`, `t:function`, `t:type` and `d:ts` after the name; results show a kind icon.

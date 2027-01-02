@@ -42,7 +42,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [x] **GZ6** (P3) **Kayıtlı aramalar:** adlandırılmış sorgu + kalıp + kapsam; yalnız yerelde (içerik sınıfı depo anahtarı olarak kaydedilir). *S · d* — **Bitti 01.01.2027:** arama panelinde yer imi menüsü (sorgu, bayraklar, kapsam) · KVKK: arama metni yerelde saklanır, ağa gitmez
 - [ ] **GZ7** (P3) **Gezgin "çalışma kümesi":** birlikte çalışılan dosyaları gruplayıp tek tıkla açma (bağlam setleriyle birleşir). *M · d* · KVKK: yol listesi yerelde
 - [ ] **GZ8** (P2) **Büyük depo performansı:** gezgin sanallaştırma ve tembel yükleme ölçümü, `.gitignore`/dışlama kalıplarının gezgine yansıması. *M · o* · KVKK: yok
-- [ ] **GZ9** (P3) **Sembol arama kapsamı:** çalışma alanı sembolleri için dil bazlı süzme ve tür simgeleri. *S · d* · KVKK: yok
+- [x] **GZ9** (P3) **Sembol arama kapsamı:** çalışma alanı sembolleri için dil bazlı süzme ve tür simgeleri. *S · d* · KVKK: yok — **Bitti 02.01.2027:** `#` kipinde `t:` tür ve `d:` uzantı süzgeçleri, tür simgeleri
 
 ## YZ. Yapay zekâ asistanı (yalnız yerel)
 - [ ] **YZ1** (P2) **Model yöneticisi:** kurulu yerel modeller, boyut/bellek tahmini, yeniden indirme, kullanılmayanı silme (Ollama API). *M · o* · KVKK: yok (yerel döngü; ağ yalnız yerel adres)
