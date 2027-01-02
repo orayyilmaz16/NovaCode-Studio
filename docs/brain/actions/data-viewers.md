@@ -45,21 +45,6 @@ Ayrıntı: [[details/data-viewers-besinci-tur-24-12-2026-akisli-json-gorse|Beşi
 ## Hex görünümü (GR7, 01.01.2027)
 Komut paleti > "Hex görünümü": etkin yerel dosyanın ham baytları, 4096 baytlık sayfalarla, salt okunur. `fs:readBytes` yalnız çalışma alanı içindeki ya da onaylı dosyayı okur (`readChunk` ile aynı kural), uzak (SSH) dosya reddedilir, uzunluk 4096 ile sınırlı, yazma yolu yok. İçerik yalnız bu cihazda okunur. Kapsam dışı: PDF sayfa görünümü (ayrı bağımlılık gerekir), baytları düzenleme. Test: `hex-view.test.cjs`.
 
-## Bağlantılar (otomatik)
-
-- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[STATE]] · [[security-kvkk]] · [[explorer]] · [[sqlite-viewer]] · [[notebook]] · [[i18n]] · [[performance]]
-- **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[STATE]] · [[i18n]]
-- **Ayrıntı notları:** [[cpu-profil]]
-- **Denetleyen testler:** `cpu-profile.test.cjs`, `json-stream-search.test.cjs`, `parquet-view.test.cjs`, `json-stream-goto.test.cjs`, `openapi-spec.test.cjs`, `viewers.test.cjs`, `viewer-tools.test.cjs`, `viewers-extra.test.cjs`, `json-index.test.cjs`
-- **İzlediği kod:** `src/services/cpuProfile.ts`, `src/components/CpuProfileView.tsx`, `src/services/parquetInfo.ts`, `src/components/ParquetView.tsx`, `src/services/openapiSpec.ts`, `src/components/OpenApiView.tsx`, `src/components/CsvView.tsx`, `src/components/JsonTreeView.tsx`, `src/components/ImageView.tsx`, `src/components/DataViewer.tsx`, `src/services/csvGrid.ts`, `src/services/jsonTree.ts`, `src/services/imageInfo.ts`, `src/services/viewerKind.ts`, `src/i18n/uiTextViewers.ts`, `src/services/viewerTools.ts`, `src/services/viewerClipboard.ts`, `src/i18n/uiTextViewTools.ts`, `electron/workspace/json-index.cjs`, `electron/workspace/viewer-io.cjs`, `src/components/JsonStreamView.tsx`, `src/components/ImageCompare.tsx`, `src/services/jsonStream.ts`, `src/services/imageCompare.ts`, `src/services/csvExport.ts`, `src/i18n/uiTextViewExtra.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Komşu aksiyonlar:** [[sqlite-viewer]] (test ×2) · [[i18n]] (kod ×3) · [[collab-invite]] (test ×1) · [[notebook]] (test ×1)
-- **İlgili kararlar (tahmini):** [[karar-2026-12#24.12.2026 — Görüntüleyiciler beşinci tur 64 MB akışlı JSON, SQLite sütun süzme (parametreli LIKE), görsel yan yana/üst üste karşılaştırma, CSV dosyaya aktarma, "bu dosyada" rozeti, gerçek Electron e2e (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Görüntüleyiciler beşinci tur: 64 MB akışlı…]] · [[karar-2026-12#24.12.2026 — Görüntüleyici araçları CSV kopyalama/sütun genişliği, JSON değer kopyalama + JSONPath, görsel renk seçici + EXIF (GPS gizli), defter Markdown/HTML dışa aktarma (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Görüntüleyici araçları: CSV kopyalama/sütu…]] · [[karar-2026-12#23.12.2026 — Uzak/görüntüleyiciler SFTP aktarma + otomatik yeniden bağlanma, CSV/JSON/görsel görüntüleyici, SQLite gezinme, defter .py, katılımcı listesi (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — Uzak/görüntüleyiciler: SFTP aktarma + otom…]] · [[karar-2026-12#23.12.2026 — Veri araçları SQLite CSV dışa aktarma + oturum içi sorgu geçmişi, defter hücre eylemleri, SSH son kullanım/kopyalama (veri cihazdan çıkmaz)|23.12.2026 — Veri araçları: SQLite CSV dışa aktarma + o…]] · [[karar-2026-12#17.12.2026 — SQLite görüntüleyici ayrı süreç, yeni bağımlılık yok|17.12.2026 — SQLite görüntüleyici: ayrı süreç, yeni bağ…]]
-- **Son sürümler (tahmini):** [[v1.36.0]] · [[v1.29.0]]
-- **Harita:** [[MAP]]
-
-
-- **Ayrıntı notları:** [[cpu-profil]]
-
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 

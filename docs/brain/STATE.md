@@ -105,7 +105,7 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 | Servisler | 286 | 22056 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 374 |
 | i18n | 53 | 13196 | `uiText.ts` 1087, `uiTextAgentWin.ts` 902, `uiTextDev.ts` 898 |
 | Betikler | 99 | 15299 | `e2e-live.cjs` 2662, `vault.mjs` 1628, `health-monitor.mjs` 679 |
-| Testler | 418 | 32765 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
+| Testler | 419 | 32779 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
 | Sunucu | 2 | 587 | `sync-server.mjs` 451, `analytics-server.mjs` 136 |
 
 ## IPC kanalları

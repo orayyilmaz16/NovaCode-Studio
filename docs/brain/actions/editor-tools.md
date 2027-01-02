@@ -63,18 +63,6 @@ Kaydederken `trim_trailing_whitespace` ve `insert_final_newline` için dosyadan 
 
 Ayrıntı: [[details/editor-tools-p3-turu-01-01-2027|Harici biçimlendirici (DL2b), metin araçları (ED9), .log (GR9), ek diller (DL6)]] (taşındı 01.01.2027).
 
-## Bağlantılar (otomatik)
-
-- **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[ui-design]] · [[explorer]] · [[search-palette]] · [[settings]] · [[i18n]]
-- **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
-- **Ayrıntı notları:** [[editor-nav-4-tur]] · [[env-maske]] · [[sonraki-duzenleme]]
-- **Denetleyen testler:** `next-edit.test.cjs`, `env-mask.test.cjs`, `lsp-rename.test.cjs`, `breadcrumb-menu.test.cjs`, `scroll-sync.test.cjs`, `bookmarks.test.cjs`, `pinned-tabs.test.cjs`, `editor-menus.test.cjs`, `workflow-tools.test.cjs`, `editor-explorer.test.cjs`, `editor-nav4.test.cjs`
-- **İzlediği kod:** `src/services/nextEdit.ts`, `src/services/nextEditMonaco.ts`, `src/components/NextEditPanel.tsx`, `src/services/envMask.ts`, `electron/dev/lsp-edit.cjs`, `src/services/lspRename.ts`, `src/components/RenamePreview.tsx`, `src/services/breadcrumbPath.ts`, `src/components/BreadcrumbBar.tsx`, `src/services/scrollSync.ts`, `src/services/bookmarks.ts`, `src/services/bookmarkEditor.ts`, `src/services/editorBridge.ts`, `src/components/StatusCursor.tsx`, `src/services/pinnedTabs.ts`, `src/services/useTabGroups.ts`, `src/services/tabMenu.ts`, `src/components/TabContextMenu.tsx`, `src/services/indentTools.ts`, `src/components/StatusIndent.tsx`, `src/services/textTransforms.ts`, `src/services/editorToolCommands.ts`, `src/i18n/uiTextEditor.ts`, `src/services/compareDisk.ts`, `src/i18n/uiTextWorkflow.ts`, `src/services/tabSets.ts`, `src/services/dirtyState.ts`, `src/services/indentUndo.ts`, `src/components/EditorNavHost.tsx`, `src/components/TabSetsDialog.tsx`, `src/services/changedNav.ts`, `src/services/gitScope.ts`, `src/services/recentChanged.ts`, `src/services/largeFile.ts`, `src/components/LargeFileView.tsx`, `electron/workspace/chunk-read.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
-- **Komşu aksiyonlar:** [[explorer]] (kod ×2, test ×2) · [[terminal]] (kod ×1, test ×1) · [[i18n]] (kod ×2) · [[search-palette]] (test ×1)
-- **İlgili kararlar (tahmini):** [[karar-2026-12#24.12.2026 — Küçük işler + erişilebilirlik turu ortak onay köprüsü, roving tabindex, kontrast/açık tema AA, Agent Window "hatayı yapay zekâya sor", textbuffer son satır sonu, a11y-audit genişletme (yeni bağımlılık yok, veri cihazdan çıkmaz)|24.12.2026 — Küçük işler + erişilebilirlik turu: ortak …]] · [[karar-2026-12#24.12.2026 — Yeni/silinen/izlenmeyen dosyada satır seçimi, CRLF uyarısı, kalıcı başarı mesajı (veri cihazdan çıkmaz)|24.12.2026 — Yeni/silinen/izlenmeyen dosyada satır seçi…]] · [[karar-2026-12#06.12.2026 — Meta dosyaları ve satır sonu (electron taşıması sonrası)|06.12.2026 — Meta dosyaları ve satır sonu (electron taş…]]
-- **Harita:** [[MAP]]
-
-
 Sonraki düzenleme tahmini (G32; aynı parçanın sonraki geçtiği yeri Tab ile atla/uygula, model yok): [[sonraki-duzenleme]]. Model yanıtı tutarlılık denetiminden geçer (gerçek qwen2.5-coder:0.5b denemesi: satırı yarım düzelten yanıt reddedilir; `old` kullanıcının değişikliğini içeriyorsa `new` tüm eski→yeni değişimleri içermeli).
 
 <!-- vault:links:start -->
