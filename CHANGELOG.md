@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.71 - 02.01.2027
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Git:** son etiketten beri commitlerden gruplanmış sürüm notu taslağı panoya kopyalanır.
+
+### English
+#### New features
+- **Git:** copy a grouped release notes draft built from commits since the last tag.
+
 ## 1.44.70 - 02.01.2027
 <!-- level: patch -->
 ### Türkçe
