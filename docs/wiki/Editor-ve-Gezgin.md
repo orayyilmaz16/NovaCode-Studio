@@ -200,3 +200,5 @@ Proje klasöründe `docs/brain` varsa komut paletinde "Proje beyni" yaz: notlar�
 - **Katlama:** komut paletinden tümünü katla/aç, yorum bloklarını katla ve seviye 1-3 komutları kullanılabilir.
 
 - **Hex görünümü:** komut paletinden "Hex görünümü" etkin dosyanın ham baytlarını salt okunur gösterir.
+
+- **Markdown araçları:** Markdown dosyasında sağ tıkla "içindekiler ekle" ve seçili tablo için "tabloyu hizala" kullanılabilir.

@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 02.01.2027: GR5 bitti (md-tools.test 8 denetim); editörde elle denenmedi. GR6 zaten vardı. <!-- alan: preview -->
 - 02.01.2027: Eski devir notlarının silinince brain:check kırılması: kök neden aksiyon notlarında blok dışı eski Bağlantılar kopyasıydı; temizlendi ve test eklendi. Yeni bölümü vault:links:start işaretinden önce ekle. <!-- alan: obsidian -->
 - 01.01.2027: GR7 hex görünümü bitti (hex-view.test 9 denetim); ekranda elle denenmedi. PDF yok. <!-- alan: data-viewers -->
 - 01.01.2027: GT4 bitti (git-stash-partial.test 11 denetim, gerçek git); arayüzde elle denenmedi. <!-- alan: source-control -->
@@ -164,5 +165,4 @@ Kurallar:
 - 01.01.2027: GT10 kısmen: dosya listesi eklendi (github-pr.test). PF4 ve TR6 zaten vardı. Açık: PR satır yorumu/onay yazma kurucu kararı bekliyor. <!-- alan: git-github -->
 - 01.01.2027: DG4, TR7, DL8, AJ9, TR1 denetimde zaten vardı, liste işaretlendi. Kalan maddeler çoğunlukla M/L boyutlu; tek tek denetle-uygula. <!-- alan: audit -->
 - 01.01.2027: OR8 zaten vardı (token korumalı /metrics); yeni kod yok. P3 A ve B grupları bitti; C grubu talep gelince, kalanlar kurucu kararı bekliyor. <!-- alan: sync-deploy -->
-- 01.01.2027: GR9 bitti (log-language.test 8 denetim; editörde elle denenmedi). B grubunda kalan: OR8 eşitleme sunucusu sağlık sayfası. <!-- alan: editor-tools -->
 <!-- durum:end -->

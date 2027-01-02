@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20270102-053713-gr5-markdown-e6e8|02.01.2027 · gr5-markdown]] → [[preview]]
 - [[20270102-052645-brain-kopya-kok-neden-33c3|02.01.2027 · brain-kopya-kok-neden]] → [[obsidian]]
 - [[20270101-200729-gr7-hex-09e1|01.01.2027 · gr7-hex]] → [[data-viewers]]
 - [[20270101-195551-gt4-stash-0a01|01.01.2027 · gt4-stash]] → [[source-control]]
