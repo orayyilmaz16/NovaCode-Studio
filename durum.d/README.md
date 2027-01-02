@@ -11,6 +11,7 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20270102-061859-ks8-aktar-d69a|02.01.2027 · ks8-aktar]] → [[docs/brain/actions/shortcuts|shortcuts]]
 - [[20270102-060916-ed2-katlama-hatirla-0521|02.01.2027 · ed2-katlama-hatirla]] → [[editor-tools]]
 - [[20270102-054626-pr7-ortam-f832|02.01.2027 · pr7-ortam]] → [[monitoring]]
 - [[20270102-053713-gr5-markdown-e6e8|02.01.2027 · gr5-markdown]] → [[preview]]

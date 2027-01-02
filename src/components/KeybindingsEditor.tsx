@@ -3,6 +3,7 @@ import { Pencil, RotateCcw, Search, X } from 'lucide-react';
 import { t, type TextKey } from '../i18n/uiText';
 import '../i18n/uiTextComp';
 import { useFocusTrap } from '../services/useFocusTrap';
+import { exportKeymap, parseKeymap, MAX_KEYMAP_BYTES } from '../services/keymapIo';
 import {
   COMMANDS, assign, checkAssignable, comboFromEvent, conflictsFor, findConflicts, formatCombo, getCommand, getOverrides, resolveBindings,
   resetOne, setOverrides, subscribeBindings, presetOverrides, PRESET_IDS, type KbCommand, type Overrides, type PresetId
@@ -26,6 +27,10 @@ export const KeybindingsEditor: React.FC<{ onClose?: () => void; embedded?: bool
   const [err, setErr] = useState<TextKey | null>(null);
   const [undo, setUndo] = useState<Overrides | null>(null); // ön ayar uygulanmadan önceki özel atamalar (tek adım geri alma)
   const [note, setNote] = useState(false);
+  const [ioFail, setIoFail] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const doExport = () => { const url = URL.createObjectURL(new Blob([exportKeymap(getOverrides())], { type: 'application/json' })); const a = document.createElement('a'); a.href = url; a.download = 'novacode-keymap.json'; a.click(); window.setTimeout(() => URL.revokeObjectURL(url), 1000); };
+  const doImport = async (f: File | undefined) => { if (!f) return; const txt = f.size <= MAX_KEYMAP_BYTES ? await f.text().catch(() => '') : ''; const parsed = parseKeymap(txt); if (!parsed) { setIoFail(true); return; } setIoFail(false); setUndo(getOverrides()); setOverrides(parsed); setCapturing(null); setPending(null); setErr(null); setNote(true); };
   const rootRef = useRef<HTMLDivElement>(null);
   const capRef = useRef<string | null>(null);
   capRef.current = capturing;
@@ -81,6 +86,9 @@ export const KeybindingsEditor: React.FC<{ onClose?: () => void; embedded?: bool
           <option value="">{t('kbPreset')}…</option>
           {PRESET_IDS.map((id) => <option key={id} value={id}>{t(id === 'default' ? 'kbPresetDefault' : id === 'jetbrains' ? 'kbPresetJetbrains' : 'kbPresetSublime')}</option>)}
         </select>
+        <button className="btn-ghost shrink-0" onClick={doExport} title={t('kbExport')}>{t('kbExport')}</button>
+        <button className="btn-ghost shrink-0" onClick={() => fileRef.current?.click()} title={t('kbImport')}>{t('kbImport')}</button>
+        <input ref={fileRef} type="file" accept=".json,application/json" className="hidden" aria-label={t('kbImport')} onChange={(e) => { void doImport(e.target.files?.[0]); e.target.value = ''; }} />
         {customCount > 0 && (
           <button className="btn-ghost shrink-0" onClick={() => { setOverrides({}); setCapturing(null); setPending(null); setErr(null); }}>{t('kbResetAll')}</button>
         )}
@@ -95,6 +103,7 @@ export const KeybindingsEditor: React.FC<{ onClose?: () => void; embedded?: bool
           {undo && <button className="btn-ghost h-6!" onClick={() => { setOverrides(undo); setUndo(null); setNote(false); }}>{t('kbPresetUndo')}</button>}
         </div>
       )}
+      {ioFail && <div role="alert" className={`text-[12px] text-amber-300 ${embedded ? 'mb-2' : 'px-4 pb-2'}`}>{t('kbImportFail')}</div>}
       {Object.keys(conflicts).length > 0 && (
         <div role="alert" className={`text-[12px] text-amber-300 ${embedded ? 'mb-2' : 'px-4 pb-2'}`}>{t('kbConflictsBanner')}</div>
       )}

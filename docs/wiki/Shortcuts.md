@@ -41,3 +41,5 @@ Shortcut presets: in Settings → Shortcuts pick **Preset** (Default/VS Code, Je
 <!-- vault:lang:end -->
 
 - **Help menu:** Help > Wiki and Frequently asked questions open this wiki (Turkish pages for Turkish and Azerbaijani UI, English pages for all other languages).
+
+- **Shortcut map:** in the shortcut editor you can export your map to a file or import one from a file (undoable).

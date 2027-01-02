@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 62930095907f
+kaynak-ozeti: 662b096f0ed0
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `62930095907f`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `662b096f0ed0`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-420 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+421 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -223,6 +223,7 @@ kaynak-ozeti: 62930095907f
 | `katalog.test.cjs` | Üretilen katalog belgeleri (scripts/katalog.mjs, Dalga 6): güncel, eksiksiz, deterministik, gizli bilgi yok, i18n/analitik/lisans bulguları  | [[actions/obsidian|obsidian]] |
 | `keybinding-presets.test.cjs` | Klavye ön ayarları (src/services/keybindings.ts): her ön ayar geçerli, kendi içinde çakışmasız, sabit tuşlara dokunmaz; arayüz bağı. | [[actions/shortcuts|shortcuts]] |
 | `keybindings.test.cjs` | Kısayol özelleştirme (F-04) ve bölünmüş editör mantığı (F-03) testleri: saf modüller Vite SSR yükleyicisiyle çalışır. | [[actions/settings|settings]], [[actions/shortcuts|shortcuts]] |
+| `keymap-io.test.cjs` | src/services/keymapIo.ts (KS8): kısayol haritası dışa/içe aktarma, içe aktarmada süzme. | [[actions/shortcuts|shortcuts]] |
 | `layout-menu.test.cjs` | "Düzeni özelleştir" penceresi (VS Code benzeri): statik sözleşme + 8 dil + ayar şeması. | [[actions/ui-design|ui-design]] |
 | `lessons.test.cjs` | Başarısız oturumdan ders (G9): src/services/lessons.ts, ana süreç appendLesson (gerçek geçici klasör), IPC onay koşulu, arayüz bağlantısı, 8 | [[actions/ai-assistant|ai-assistant]] |
 | `library.test.cjs` | Referans kitaplık (G25): electron/ai/library.cjs (gerçek geçici klasör), IPC güvenliği, @library bağlantısı, 8 dil. Çalıştırma: node scripts | [[actions/ai-assistant|ai-assistant]] |

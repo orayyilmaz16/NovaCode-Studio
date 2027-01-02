@@ -61,7 +61,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 ## AJ. Ajan ve otomasyon
 - [ ] **AJ1** (P2) **Ajan oturum kaydı ve yeniden oynatma:** hangi araç hangi dosyayı değiştirdi zaman çizelgesi, adım adım geri alma (kontrol noktaları üzerinde). *M · o* · KVKK: yerel, kullanıcı içeriği içerir
 - [ ] **AJ2** (P2) **Görev şablonları:** sık işler için parametreli ajan görevi ("bağımlılık güncelle ve test et"), onay kapılarıyla. *M · o* · KVKK: yok
-- [x] **AJ3** (P2) **Ajan izin profilleri:** "salt oku", "dosya yaz", "komut çalıştır" gibi hazır profiller, proje başına hatırlama. *M · y* · KVKK: yok (güvenlik: varsayılan en kısıtlı) — **Bitti 01.01.2027:** büyük ölçüde vardı: izin profilleri (tam/salt oku/klasör/test) ve otonomi varsayılanı "sor"; proje başına hatırlama yok
+- [x] **AJ3** (P2) **Ajan izin profilleri:** "salt oku", "dosya yaz", "komut çalıştır" gibi hazır profiller, proje başına hatırlama. *M · y* · KVKK: yok (güvenlik: varsayılan en kısıtlı) — **Bitti 01.01.2027:** büyük ölçüde vardı: izin profilleri (tam/salt oku/klasör/test) ve otonomi varsayılanı "sor"; proje başına hatırlama çalışma alanı ayar dosyası (.nova/settings.json, güvenilen klasör) ile yapılır; profil ayarı engelli listede değil, otonomi ve komut ayarları bilerek engelli
 - [ ] **AJ4** (P3) **Zamanlanmış/olay tetikli görevler:** kaydetmede, commit'te yerel kancalar (kullanıcı tanımlı, onaylı). *L · y* · KVKK: yok
 - [x] **AJ5** (P2) **Ajan maliyet/süre göstergesi:** belirteç ve süre sayacı, durdurma eşiği. *S · d* — **Bitti 01.01.2027:** denetimde büyük ölçüde vardı: mesaj başına ve oturum toplam belirteç, koşu süresi (usageStats); durdurma eşiği yok · KVKK: yok
 - [ ] **AJ6** (P3) **Alt ajan paralelliği için kaynak sınırı:** eşzamanlı görev sayısı, bellek uyarısı (delegasyon ayarıyla bağlı). *M · o* · KVKK: yok
@@ -119,7 +119,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 ## PR. Proje ve çalışma alanı yönetimi
 - [ ] **PR1** (P2) **Çoklu kök çalışma alanı (H1 ile):** `.code-workspace` benzeri kayıt ve kök başına ayarlar. *L · o* · KVKK: yol listesi yerelde
 - [ ] **PR2** (P2) **Proje şablonları:** Vite+React, Node API, Python paketi, Electron örneği; yerel şablon + kullanıcı şablonu. *M · d* · KVKK: yok
-- [ ] **PR3** (P3) **Proje başına ayar önerileri:** `.novacode/settings.json` ile paylaşılabilir (gizli içermez) ve güven penceresiyle birlikte uygulanır. *M · o* · KVKK: yok
+- [x] **PR3** (P3) **Proje başına ayar önerileri:** `.novacode/settings.json` ile paylaşılabilir (gizli içermez) ve güven penceresiyle birlikte uygulanır. *M · o* · KVKK: yok — **Bitti 02.01.2027:** denetimde zaten vardı: .nova/settings.json çalışma alanı ayarı (yalnız güvenilen klasör, gizli/rıza/komut ayarları süzülür; workspaceSettings)
 - [ ] **PR4** (P3) **Çalışma alanı notları ve yer imleri:** projeye özel not defteri (yerel, depoya yazılmaz seçeneği). *M · d* · KVKK: kullanıcı notu yerelde
 - [ ] **PR5** (P2) **Çalışma alanı önbelleği ve hızlı açılış:** indeks/gezgin önbelleğini diske alıp açılışta sıcak başlatma; tek komutla temizleme. *L · o* · KVKK: yerel önbellek, temizlenebilir
 - [ ] **PR6** (P3) **Bağımlılık görünümü:** `package.json`/`requirements` bağımlılık listesi, güncel sürüm ipucu (yalnız kullanıcı isteğiyle ağa çıkar), zafiyet uyarısı. *M · o* · KVKK: paket adları registry'ye gider (rıza/istek ile)
@@ -168,7 +168,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **KS5** (P3) **Sunum modu:** büyük yazı, dikkat dağıtıcıları gizleme, kısayol göstergesi. *S · d* · KVKK: yok
 - [ ] **KS6** (P3) **Kenar çubuğu ve etkinlik çubuğu düzenleme:** öğeleri sürükleyip sıralama/gizleme. *M · o* · KVKK: yok
 - [x] **KS7** (P3) **Durum çubuğu öğeleri seçimi:** hangi bilgilerin görüneceği (imleç, dil, satır sonu, dal, bellek). *S · d* — **Bitti 01.01.2027:** son commit, girinti, kodlama, satır yazarı, satır sonu ayrı ayrı kapatılır; durum bildiren öğeler hep görünür · KVKK: yok
-- [ ] **KS8** (P3) **Kısayol çakışma uyarısı ve harita içe aktarma** (H9 ile). *M · d* · KVKK: yok
+- [x] **KS8** (P3) **Kısayol çakışma uyarısı ve harita içe aktarma** (H9 ile). *M · d* · KVKK: yok — **Bitti 02.01.2027:** içe/dışa aktarma eklendi; çakışma uyarısı ve ön ayarlar zaten vardı
 
 ## ER. Erişilebilirlik ve çoklu dil
 - [ ] **ER1** (P2) **Klavyeyle tam kullanım denetimi:** tüm panellerin odak sırası ve görünür odak halkası taraması (a11y-audit'e senaryo). *M · d* · KVKK: yok
