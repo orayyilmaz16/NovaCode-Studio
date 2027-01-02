@@ -64,7 +64,7 @@ Sağlık izleme: [[monitoring]]. Güvenlik denetimi: [[actions/audit|audit]].
 - **İzlediği kod:** `server/sync-server.mjs`, `scripts/sync-load.mjs`, `server/deploy/package.json`, `server/deploy/Dockerfile` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Son devir notları:** [[20270101-162748-or8-metrics-75f9|01.01.2027 · or8-metrics]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#10.12.2026 (Ortak düzenleme oturum akışı, ad doğrulama; token ödünleşimi daraldı)|10.12.2026 (Ortak düzenleme: oturum akışı, ad doğrulama…]] · [[karar-2026-12#10.12.2026 (Ortak düzenleme GitHub girişi ister)|10.12.2026 (Ortak düzenleme GitHub girişi ister)]] · [[karar-2026-11#27.11.2026 — genel Senkron sunucusu dağıtım paketi (Docker + Caddy, sslip.io)|27.11.2026 — [genel  Senkron sunucusu dağıtım paketi (D…]] · [[karar-2026-11#27.11.2026 — kvkk Senkron sunucusu metrik ve hata izleme (`/metrics`, `status.sh`)|27.11.2026 — [kvkk  Senkron sunucusu metrik ve hata izl…]]
-- **Son sürümler (tahmini):** [[v1.44.73]] · [[v1.9.2]]
+- **Son sürümler (tahmini):** [[v1.44.74]] · [[v1.44.73]] · [[v1.9.2]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->
 
