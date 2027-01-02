@@ -24,7 +24,6 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 ## Parçalar (otomatik)
 
 - [[20270102-080925-issue-dal-eccc|feat · Git]] → [[source-control]] · [[git-github]] · [[qa-agile]]
-- [[20270102-075524-surum-notu-taslagi-d216|feat · Git]] → [[versioning]] · [[release]] · [[git-github]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
