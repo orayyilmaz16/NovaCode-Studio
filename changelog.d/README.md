@@ -24,7 +24,6 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 ## Parçalar (otomatik)
 
 - [[20270102-061859-kisayol-aktar-c02f|improve · Kısayollar]] → [[docs/brain/actions/shortcuts|shortcuts]]
-- [[20270102-060915-gorunum-durumu-8544|improve · Editör]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
