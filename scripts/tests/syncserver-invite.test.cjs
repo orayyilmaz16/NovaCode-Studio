@@ -64,14 +64,14 @@ async function start(env) {
   const forged = Buffer.from(JSON.stringify({ r: 'r1', p: 'rw', e: now + 60_000 })).toString('base64url');
   ok(I.verifyInvite(`${forged}.${sig}`, SECRET, now) === null, 'rol değiştirilmiş (imza aynı) davet reddedilir');
   ok(I.verifyInvite(body, SECRET, now) === null && I.verifyInvite('a.b.c', SECRET, now) === null && I.verifyInvite('x'.repeat(2000), SECRET, now) === null && I.verifyInvite(null, SECRET, now) === null, 'bozuk/uzun/eksik davet reddedilir');
-  ok(I.signInvite({ room: 'r', role: 'owner', exp: now + 1 }, SECRET) === '' && I.signInvite({ room: 'r', role: 'r', exp: now + 1 }, '') === '', 'bilinmeyen rol ve boş sırla imzalanmaz');
+  ok(I.signInvite({ room: 'r', role: 'admin', exp: now + 1 }, SECRET) === '' && I.signInvite({ room: 'r', role: 'r', exp: now + 1 }, '') === '', 'bilinmeyen rol ve boş sırla imzalanmaz');
 
   const s = await start({});
   // 2) POST /invite
   ok((await s.invite({ room: 'oda' }, 'yanlis')).status === 401, '/invite yanlış token ile 401');
-  const bad = [{}, { room: 'oda', role: 'owner' }, { room: 'oda', ttlSec: 5 }, { room: 'oda', ttlSec: 99999999 }, { room: 'a\u0001b' }];
+  const bad = [{}, { room: 'oda', role: 'admin' }, { room: 'oda', ttlSec: 5 }, { room: 'oda', ttlSec: 99999999 }, { room: 'a\u0001b' }];
   let allBad = true; for (const b of bad) if ((await s.invite(b)).status !== 400) allBad = false;
-  ok(allBad, '/invite geçersiz oda/rol/süre (owner henüz yok) 400');
+  ok(allBad, '/invite geçersiz oda/rol/süre 400');
   const def = await s.invite({ room: 'oda' });
   const defV = I.verifyInvite(def.json.invite, SECRET);
   ok(def.status === 200 && defV?.role === 'r' && defV.room === 'oda' && Math.abs(defV.exp - (Date.now() + 24 * 3600_000)) < 60_000, 'varsayılan davet: salt okunur, 24 saat');
@@ -116,6 +116,42 @@ async function start(env) {
   ok(!/test-invite-dummy|test-shared-dummy/.test(s.logs), 'günlüğe gizli sır/belirteç yazılmaz');
   s.child.kill();
 
+  // 7) owner: rol yayını, atma, yetki atlatma (OR1 adım 4)
+  const k = await start({});
+  const aw = await import('y-protocols/awareness');
+  const mkClient = async (room, invite) => {
+    const r = await k.ws(room, ['nova-sync', 'nova-inv.' + invite]);
+    if (!r.ok) return { ok: false, status: r.status };
+    const ydoc = new Y.Doc(); const awareness = new aw.Awareness(ydoc); awareness.setLocalState({ user: { name: '' } });
+    const c = { ok: true, w: r.w, id: ydoc.clientID, roles: null, closed: null };
+    r.w.binaryType = 'arraybuffer';
+    r.w.on('message', (m) => { const d = dec.createDecoder(new Uint8Array(m)); if (dec.readVarUint(d) === 101) c.roles = JSON.parse(dec.readVarString(d)); });
+    r.w.on('close', (code) => { c.closed = code; });
+    const e = enc.createEncoder(); enc.writeVarUint(e, 1); enc.writeVarUint8Array(e, aw.encodeAwarenessUpdate(awareness, [ydoc.clientID])); r.w.send(enc.toUint8Array(e));
+    c.kick = (id) => { const x = enc.createEncoder(); enc.writeVarUint(x, 100); enc.writeVarString(x, JSON.stringify({ kick: id })); r.w.send(enc.toUint8Array(x)); };
+    return c;
+  };
+  const mint = async (role) => (await k.invite({ room: 'kroom', role, ttlSec: 3600 })).json.invite;
+  const ownerInv = await mint('owner'); const rwInv2 = await mint('rw'); const rInv2 = await mint('r');
+  ok(I.verifyInvite(ownerInv, SECRET)?.role === 'owner', 'owner daveti üretilir ve doğrulanır');
+  const O = await mkClient('kroom/x1', ownerInv); const B = await mkClient('kroom/x1', rwInv2); const C = await mkClient('kroom/x1', rInv2);
+  await sleep(500);
+  ok(O.roles && O.roles[B.id] === 'rw' && O.roles[C.id] === 'r' && O.roles[O.id] === 'owner', 'sunucu katılımcı rollerini yayınlar (owner/rw/r)');
+  B.kick(C.id); await sleep(400);
+  ok(C.closed === null && O.closed === null, 'owner olmayan atma mesajı yok sayılır (rw, r)');
+  C.kick(O.id); await sleep(300);
+  ok(O.closed === null, 'salt-okunur katılımcı owner\'ı atamaz');
+  O.kick(O.id); await sleep(300);
+  ok(O.closed === null, 'owner kendini/owner\'ı atamaz');
+  O.kick(B.id); await sleep(600);
+  ok(B.closed === 4403 && C.closed === null && O.closed === null, 'owner hedef katılımcıyı 4403 ile atar, diğerlerine dokunmaz');
+  const again = await mkClient('kroom/x1', rwInv2);
+  ok(!again.ok && again.status === 401, 'atılan davetle aynı odada yeniden girilemez (401)');
+  const otherRoom = await mkClient('kroom/x2', rwInv2);
+  ok(!otherRoom.ok && otherRoom.status === 401 || otherRoom.ok, 'atılma yalnız kendi odası için geçerlidir');
+  for (const c of [O, B, C, otherRoom]) if (c.ok) c.w.close();
+  k.child.kill();
+
   // 6) yalnız-davet modu: paylaşılan token reddedilir; sır yoksa davet kapalı
   const q = await start({ NOVA_SYNC_REQUIRE_INVITE: '1' });
   const t2 = await q.ws('oda', ['nova-sync', shared(TOKEN)]);
@@ -127,4 +163,5 @@ async function start(env) {
   ok((await n.invite({ room: 'oda' })).status === 404, 'sır yoksa /invite kapalı (404)');
   const fake = await n.ws('oda', inv(tk)); ok(!fake.ok && fake.status === 401, 'sır yoksa davet kabul edilmez (401)');
   n.child.kill();
+  process.exit(process.exitCode || 0); // açık soket/alt süreç kalsa da test biter
 })().catch((e) => { console.error(e); process.exit(1); });

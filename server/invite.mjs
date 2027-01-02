@@ -1,8 +1,8 @@
 // Davet belgesi (OR1): HMAC-SHA256 imzalı `{r: oda, p: rol, e: bitiş(ms)}`. Sunucuda saklanmaz, imza doğrulanır.
-// Kişi bilgisi içermez. Rol: "r" (salt okunur) | "rw" (yazar). Gizli anahtar NOVA_SYNC_INVITE_SECRET (yoksa davet kapalı).
+// Kişi bilgisi içermez. Rol: "r" (salt okunur) | "rw" (yazar) | "owner" (yazar + atma). Gizli anahtar NOVA_SYNC_INVITE_SECRET (yoksa davet kapalı).
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
-export const ROLES = ['r', 'rw'];
+export const ROLES = ['r', 'rw', 'owner']; // owner: yazar + katılımcıyı atabilir (OR1 adım 4)
 export const MAX_TTL_MS = 30 * 24 * 3600_000;
 export const MIN_TTL_MS = 60_000;
 const b64 = (s) => Buffer.from(s).toString('base64url');

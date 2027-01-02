@@ -211,3 +211,5 @@ If the project folder has `docs/brain`, type "Project brain" in the command pale
 - **Symbol search filters:** when searching with `#` in the command palette, add filters such as `t:class`, `t:function`, `t:type` and `d:ts` after the name; results show a kind icon.
 
 - **Debugging:** large arrays and objects open in pages of 200 ("Show more"); in the console, ↑/↓ recalls earlier expressions (memory only, never written to disk).
+
+- **Removing people from a shared session:** someone invited with the "Admin (can remove people)" role can remove a participant from the list with two clicks. The removed person cannot rejoin that room with the same invite. The list shows role badges.

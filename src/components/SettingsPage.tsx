@@ -804,7 +804,7 @@ const InviteField: React.FC = () => {
   const [text, setText] = useState('');
   const [pending, setPending] = useState<CollabInvite | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
-  const [role, setRole] = useState<'r' | 'rw'>('r'); // varsayılan salt okunur, 24 saat (kurucu kararı 02.01.2027)
+  const [role, setRole] = useState<'r' | 'rw' | 'owner'>('r'); // varsayılan salt okunur, 24 saat (kurucu kararı 02.01.2027)
   const [ttl, setTtl] = useState(86400);
   useEffect(() => {
     let live = true;
@@ -818,7 +818,7 @@ const InviteField: React.FC = () => {
     try { await navigator.clipboard.writeText(invite); setMsg({ ok: true, text: tk('ciCopied') }); } catch { setMsg({ ok: false, text: invite }); }
   };
   const fmt = (ms: number) => { const d = new Date(ms); const p = (n: number) => String(n).padStart(2, '0'); return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`; };
-  const roleName = (r: 'r' | 'rw') => tk(r === 'r' ? 'ciRoleR' : 'ciRoleRW');
+  const roleName = (r: 'r' | 'rw' | 'owner') => tk(r === 'r' ? 'ciRoleR' : r === 'rw' ? 'ciRoleRW' : 'ciRoleOwner');
   const make = async () => {
     const room = getCollabRoomId(root ?? '');
     const res = await window.electronAPI?.collabCreateInvite?.({ server: collabUrl, room, role, ttlSec: ttl }).catch(() => null);
@@ -855,8 +855,8 @@ const InviteField: React.FC = () => {
           maxLength={1000} spellCheck={false} autoComplete="off" dir="ltr" className={`${field} w-[320px] max-w-full font-mono`} />
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <select aria-label={tk('ciRoleR')} value={role} disabled={none} onChange={(e) => setRole(e.target.value as 'r' | 'rw')} className={`${field} w-[150px]`}>
-          <option value="r">{tk('ciRoleR')}</option><option value="rw">{tk('ciRoleRW')}</option>
+        <select aria-label={tk('ciRoleR')} value={role} disabled={none} onChange={(e) => setRole(e.target.value as 'r' | 'rw' | 'owner')} className={`${field} w-[150px]`}>
+          <option value="r">{tk('ciRoleR')}</option><option value="rw">{tk('ciRoleRW')}</option><option value="owner">{tk('ciRoleOwner')}</option>
         </select>
         <select aria-label={tk('ciTtl24')} value={ttl} disabled={none} onChange={(e) => setTtl(Number(e.target.value))} className={`${field} w-[110px]`}>
           <option value={3600}>{tk('ciTtl1')}</option><option value={86400}>{tk('ciTtl24')}</option><option value={604800}>{tk('ciTtl7')}</option>

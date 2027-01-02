@@ -73,10 +73,12 @@ process.on('unhandledRejection', (e) => { stats.errors += 1; console.error('unha
 // Metrikler (yalnız sayaç/ölçü: IP, oda adı, token, içerik YOK). GET /metrics, Authorization: Bearer <token> ister.
 const startedAt = Date.now();
 const stats = { connectionsTotal: 0, messagesTotal: 0, bytesIn: 0, errors: 0,
-  rejects: { auth: 0, origin: 0, blocked: 0, limit: 0, badRequest: 0, readonly: 0 } };
+  rejects: { auth: 0, origin: 0, blocked: 0, limit: 0, badRequest: 0, readonly: 0, admin: 0, kicked: 0 } };
 
 const messageSync = 0;
 const messageAwareness = 1;
+const messageAdmin = 100; // istemci → sunucu: { kick: <awareness kimliği> } (yalnız owner)
+const messageRoles = 101; // sunucu → istemci: { <awareness kimliği>: 'r'|'rw'|'owner' } (yalnız görüntü)
 const docs = new Map();
 
 function tokenOk(provided) {
@@ -207,12 +209,40 @@ function reject(socket, status) {
   socket.destroy();
 }
 
+const ROLE_RANK = { r: 0, rw: 1, owner: 2 };
+/** Katılımcı rolleri (yalnız görüntü): awareness kimliği → rol. Aynı kimliği birden çok bağlantı iddia ederse en düşük yetki gösterilir. */
+function roleMap(doc) {
+  const out = {};
+  for (const [c, ids] of doc.conns) for (const id of ids) {
+    const r = c.role || 'rw';
+    if (!(id in out) || ROLE_RANK[r] < ROLE_RANK[out[id]]) out[id] = r;
+  }
+  return out;
+}
+function broadcastRoles(doc) {
+  const enc = encoding.createEncoder();
+  encoding.writeVarUint(enc, messageRoles);
+  encoding.writeVarString(enc, JSON.stringify(roleMap(doc)));
+  broadcast(doc, encoding.toUint8Array(enc));
+}
+
+/** Owner'ın atması (OR1 adım 4): hedef kimliği denetleyen owner OLMAYAN bağlantılar kapatılır (4403) ve davet/GitHub adı "atılanlar"a girer. */
+function kickClient(doc, by, id) {
+  for (const [c, ids] of [...doc.conns]) {
+    if (c === by || c.role === 'owner' || !ids.has(id)) continue;
+    if (c.kickKey) doc.kicked.add(c.kickKey);
+    stats.rejects.kicked += 1;
+    closeConn(doc, c, 4403);
+  }
+}
+
 function closeConn(doc, conn, code) {
   const controlled = doc.conns.get(conn);
   if (controlled) {
     doc.conns.delete(conn);
     awarenessProtocol.removeAwarenessStates(doc.awareness, Array.from(controlled), null);
     scheduleRoomCleanup(doc);
+    if (doc.conns.size > 0) broadcastRoles(doc);
   }
   try { if (code) conn.close(code); else conn.close(); } catch (e) { /* zaten kapalı */ }
 }
@@ -254,6 +284,7 @@ function getDoc(name) {
   doc = new Y.Doc();
   doc.name = name;
   doc.conns = new Map();
+  doc.kicked = new Set(); // atılan davet özeti / GitHub adı (oda ömrü kadar, bellekte): aynı kimlikle yeniden girilemez
   doc.cleanupTimer = null;
   doc.awareness = new awarenessProtocol.Awareness(doc);
   doc.awareness.setLocalState(null);
@@ -268,6 +299,7 @@ function getDoc(name) {
     encoding.writeVarUint(enc, messageAwareness);
     encoding.writeVarUint8Array(enc, awarenessProtocol.encodeAwarenessUpdate(doc.awareness, changed));
     broadcast(doc, encoding.toUint8Array(enc));
+    if (conn !== null) broadcastRoles(doc);
   });
 
   doc.bytes = 0;
@@ -321,6 +353,11 @@ function handleMessage(conn, doc, message) {
     encoding.writeVarUint(enc, messageSync);
     syncProtocol.readSyncMessage(decoder, enc, doc, conn);
     if (encoding.length(enc) > 1) send(doc, conn, encoding.toUint8Array(enc));
+  } else if (type === messageAdmin) {
+    if (conn.role !== 'owner') { stats.rejects.admin += 1; return; } // yetki sunucuda: owner olmayan yönetim mesajı düşer
+    let o = null;
+    try { o = JSON.parse(decoding.readVarString(decoder)); } catch { return; }
+    if (o && Number.isInteger(o.kick)) kickClient(doc, conn, o.kick);
   } else if (type === messageAwareness) {
     const upd = decoding.readVarUint8Array(decoder);
     awarenessProtocol.applyAwarenessUpdate(doc.awareness, GH_AUTH ? sanitizeAwareness(upd, conn.nsLogin || '') : upd, conn);
@@ -441,6 +478,10 @@ server.on('upgrade', async (req, socket, head) => {
     if (inv && inv.room !== room && !room.startsWith(inv.room + '/')) { recordFailure(ip); stats.rejects.auth += 1; return reject(socket, '401 Unauthorized'); }
     if (!docs.has(room) && docs.size >= MAX_ROOMS) { stats.rejects.limit += 1; return reject(socket, '503 Service Unavailable'); }
 
+    const kickKey = inv ? 'inv:' + createHash('sha256').update(invRaw).digest('hex') : who ? 'login:' + who : '';
+    const existing = docs.get(room);
+    if (kickKey && existing && existing.kicked.has(kickKey)) { stats.rejects.kicked += 1; return reject(socket, '401 Unauthorized'); }
+
     wss.handleUpgrade(req, socket, head, (conn) => {
       const doc = getDoc(room);
       if (!doc) return conn.close(1013);
@@ -450,6 +491,7 @@ server.on('upgrade', async (req, socket, head) => {
       conn.binaryType = 'arraybuffer';
       conn.nsLogin = who;
       conn.role = inv ? inv.role : 'rw';
+      conn.kickKey = kickKey;
       let expTimer = null;
       if (inv) { // bitişte bağlantıyı 1008 ile kapat (zamanlayıcı üst sınırı aşılırsa yeniden kurulur)
         const arm = () => {
@@ -480,6 +522,8 @@ server.on('upgrade', async (req, socket, head) => {
         if (n <= 0) connsPerIp.delete(ip); else connsPerIp.set(ip, n);
         closeConn(doc, conn);
       });
+
+      broadcastRoles(doc);
 
       // İlk senkron: istemcinin durumunu iste
       const enc = encoding.createEncoder();

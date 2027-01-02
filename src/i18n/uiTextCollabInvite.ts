@@ -67,6 +67,21 @@ export const CI_TEXT = {
   'edCollabReadOnly': {
     tr: "Salt okunur", en: "Read-only", de: "Nur lesen", ru: "Только чтение", ar: "للقراءة فقط", es: "Solo lectura", fr: "Lecture seule", az: "Yalnız oxu"
   },
+  'ciRoleOwner': {
+    tr: "Yönetici (atabilir)", en: "Admin (can remove people)", de: "Admin (darf Personen entfernen)", ru: "Администратор (может исключать)", ar: "مشرف (يمكنه إزالة المشاركين)", es: "Administrador (puede expulsar)", fr: "Admin (peut exclure)", az: "Admin (iştirakçıları çıxara bilər)"
+  },
+  'ciKick': {
+    tr: "Odadan at", en: "Remove from room", de: "Aus dem Raum entfernen", ru: "Исключить из комнаты", ar: "إزالة من الغرفة", es: "Expulsar de la sala", fr: "Exclure de la salle", az: "Otaqdan çıxar"
+  },
+  'ciKickAsk': {
+    tr: "{n} odadan atılsın mı? Aynı davetle geri giremez. Onaylamak için tekrar tıkla.", en: "Remove {n} from the room? They cannot rejoin with the same invite. Click again to confirm.", de: "{n} aus dem Raum entfernen? Mit derselben Einladung ist kein Beitritt mehr möglich. Zum Bestätigen erneut klicken.", ru: "Исключить {n} из комнаты? По тому же приглашению вернуться нельзя. Нажмите ещё раз для подтверждения.", ar: "إزالة {n} من الغرفة؟ لا يمكنه العودة بنفس الدعوة. انقر مرة أخرى للتأكيد.", es: "¿Expulsar a {n} de la sala? No podrá volver con la misma invitación. Haz clic de nuevo para confirmar.", fr: "Exclure {n} de la salle ? Il ne pourra pas revenir avec la même invitation. Clique à nouveau pour confirmer.", az: "{n} otaqdan çıxarılsın? Eyni dəvətlə qayıda bilməz. Təsdiq üçün yenidən klikləyin."
+  },
+  'ciKickSure': {
+    tr: "Emin misin?", en: "Sure?", de: "Sicher?", ru: "Точно?", ar: "متأكد؟", es: "¿Seguro?", fr: "Sûr ?", az: "Əminsən?"
+  },
+  'edCollabKicked': {
+    tr: "Odadan çıkarıldın", en: "Removed from the room", de: "Aus dem Raum entfernt", ru: "Вас исключили из комнаты", ar: "تمت إزالتك من الغرفة", es: "Te expulsaron de la sala", fr: "Tu as été exclu(e) de la salle", az: "Otaqdan çıxarıldın"
+  },
 } satisfies Record<string, Dict>;
 
 export type CiTextKey = keyof typeof CI_TEXT;

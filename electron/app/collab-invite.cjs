@@ -17,7 +17,7 @@ async function createInvite(input, token, fetchImpl = fetch) {
   const i = input && typeof input === 'object' ? input : {};
   const url = inviteEndpoint(i.server);
   const ttl = Number(i.ttlSec);
-  if (!url || !ROOM_OK.test(String(i.room || '')) || !['r', 'rw'].includes(i.role) || !Number.isInteger(ttl) || ttl < 60 || ttl > 30 * 24 * 3600) return { success: false, error: 'invalid-input' };
+  if (!url || !ROOM_OK.test(String(i.room || '')) || !['r', 'rw', 'owner'].includes(i.role) || !Number.isInteger(ttl) || ttl < 60 || ttl > 30 * 24 * 3600) return { success: false, error: 'invalid-input' };
   if (!token) return { success: false, error: 'no-token' };
   try {
     const res = await fetchImpl(url, {

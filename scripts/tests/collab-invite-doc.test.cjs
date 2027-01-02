@@ -16,7 +16,7 @@ const mk = (room, role, exp) => { const b = Buffer.from(JSON.stringify({ r: room
     const doc = mk(room, 'r', Date.now() + 3600_000);
     const info = m.inviteDocInfo(doc);
     ok(info && info.role === 'r' && info.room === room, 'davet belgesi rolü ve odayı gösterir (yalnız görüntü)');
-    ok(m.inviteDocInfo(mk(room, 'r', Date.now() - 1)) === null && m.inviteDocInfo(mk(room, 'owner', Date.now() + 9e6)) === null && m.inviteDocInfo('x.y') === null && m.inviteDocInfo(null) === null, 'süresi dolmuş, bilinmeyen rol ve bozuk belge reddedilir');
+    ok(m.inviteDocInfo(mk(room, 'r', Date.now() - 1)) === null && m.inviteDocInfo(mk(room, 'admin', Date.now() + 9e6)) === null && m.inviteDocInfo('x.y') === null && m.inviteDocInfo(null) === null, 'süresi dolmuş, bilinmeyen rol ve bozuk belge reddedilir');
     const link = m.buildCollabInvite(room, 'wss://sync.ornek.com', doc);
     ok(link.includes('&inv=') && m.buildCollabInvite(room, 'wss://sync.ornek.com', 'gecersiz') === 'nova-collab://join?v=1&room=' + room + '&server=' + encodeURIComponent('wss://sync.ornek.com'), 'bağlantıya yalnız geçerli belge eklenir');
     const p = m.parseCollabInvite(link);
@@ -27,6 +27,17 @@ const mk = (room, role, exp) => { const b = Buffer.from(JSON.stringify({ r: room
     const pr = m.collabProtocols('tok', 'nova-ghauth.x', doc);
     ok(pr[0] === 'nova-sync' && pr.includes('nova-inv.' + doc) && pr.includes('nova-ghauth.x') && m.collabProtocols('', '', 'bozuk').length === 1, 'protokole nova-inv eklenir, bozuk belge eklenmez');
     ok(m.collabRoomInvite(doc, room) === doc && m.collabRoomInvite(doc, 'baska-oda-kimligi-1') === '' && m.collabRoomInvite(mk(room, 'rw', Date.now() - 5), room) === '' && m.collabRoomInvite('', room) === '', 'saklı davet yalnız kendi odası ve süresi içinde kullanılır');
+    // OR1 adım 4: roller ve atma
+    const R = m.parseRoles('{"12":"owner","13":"rw","14":"r","x":"r","15":"admin","-3":"r","16":5}');
+    ok(R[12] === 'owner' && R[13] === 'rw' && R[14] === 'r' && Object.keys(R).length === 3, 'rol mesajında yalnız geçerli kimlik ve rol alınır');
+    ok(Object.keys(m.parseRoles('bozuk')).length === 0 && Object.keys(m.parseRoles('[1,2]')).length === 0 && Object.keys(m.parseRoles('null')).length === 0, 'bozuk rol mesajı boş döner');
+    const many = {}; for (let i = 0; i < 500; i++) many[i] = 'r';
+    ok(Object.keys(m.parseRoles(JSON.stringify(many))).length === 200, 'rol sayısı 200 ile sınırlı');
+    const kk = m.encodeKick(123456789);
+    ok(kk[0] === 100 && kk[1] === kk.length - 2 && new TextDecoder().decode(kk.slice(2)) === '{"kick":123456789}', 'atma mesajı: tür 100 + JSON');
+    ok(m.encodeKick(-1) === null && m.encodeKick(1.5) === null && m.encodeKick(NaN) === null, 'geçersiz kimlik için atma mesajı üretilmez');
+    ok(m.inviteDocInfo(mk(room, 'owner', Date.now() + 9e6))?.role === 'owner', 'owner davet belgesi gösterilir');
+    ok(m.collabPeers(new Map([[5, { user: { name: 'ali' } }]]), 1, 'Guest', {}, { 5: 'r' })[0].role === 'r', 'katılımcı satırına rol eklenir');
   } finally { await vite.close(); }
 
   const C = require(path.join(ROOT, 'electron/app/collab-invite.cjs'));
@@ -39,7 +50,7 @@ const mk = (room, role, exp) => { const b = Buffer.from(JSON.stringify({ r: room
   const r1 = await C.createInvite(good, 'BELIRTEC', fake(200, okBody));
   ok(r1.success && calls[0].url === 'https://sync.ornek.com/invite' && calls[0].init.headers.Authorization === 'Bearer BELIRTEC' && calls[0].init.redirect === 'error' && JSON.parse(calls[0].init.body).role === 'r', 'POST doğru uca, belirteç başlıkta, yönlendirme kapalı');
   ok(!JSON.stringify(r1).includes('BELIRTEC'), 'yanıtta belirteç yok');
-  for (const [bad, why] of [[{ ...good, role: 'owner' }, 'owner rolü'], [{ ...good, ttlSec: 5 }, 'çok kısa süre'], [{ ...good, ttlSec: 99999999 }, 'çok uzun süre'], [{ ...good, room: 'kisa' }, 'geçersiz oda'], [{ ...good, server: 'ws://evil.com' }, 'yerel olmayan ws']]) {
+  for (const [bad, why] of [[{ ...good, role: 'admin' }, 'bilinmeyen rol'], [{ ...good, ttlSec: 5 }, 'çok kısa süre'], [{ ...good, ttlSec: 99999999 }, 'çok uzun süre'], [{ ...good, room: 'kisa' }, 'geçersiz oda'], [{ ...good, server: 'ws://evil.com' }, 'yerel olmayan ws']]) {
     const before = calls.length; const r = await C.createInvite(bad, 'T', fake(200, okBody));
     ok(!r.success && r.error === 'invalid-input' && calls.length === before, 'geçersiz girdi ağa çıkmadan reddedilir: ' + why);
   }
