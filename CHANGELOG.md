@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.73 - 02.01.2027
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Ortak düzenleme:** sunucu süreli ve salt-okunur davet belgesi (HMAC imzalı, `POST /invite`) destekliyor; salt-okunur katılımcı yazamaz. İstemci arayüzü sonraki sürümde.
+
+### English
+#### New features
+- **Collaboration:** the sync server supports time-limited and read-only invites (HMAC-signed, `POST /invite`); read-only participants cannot write. Client UI comes next.
+
 ## 1.44.72 - 02.01.2027
 <!-- level: patch -->
 ### Türkçe
