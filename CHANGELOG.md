@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.77 - 02.01.2027
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Ortak düzenleme:** "Yönetici" rolüyle davet edilen kişi katılımcıyı odadan atabilir (sunucuda denetlenir); katılımcı listesinde rol rozetleri.
+
+### English
+#### New features
+- **Collaboration:** an invitee with the "Admin" role can remove participants (enforced on the server); role badges in the participant list.
+
 ## 1.44.76 - 02.01.2027
 <!-- level: patch -->
 ### Türkçe

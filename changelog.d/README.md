@@ -24,7 +24,6 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 ## Parçalar (otomatik)
 
 - [[20270102-193803-altmodul-lfs-51b1|feat · Git]] → [[git-github]]
-- [[20270102-191803-ortak-atma-e26a|feat · Ortak düzenleme]] → [[collab-invite]] · [[sync-deploy]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->
