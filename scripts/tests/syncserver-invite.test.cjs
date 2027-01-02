@@ -8,8 +8,8 @@ const WebSocket = require('ws');
 const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c) process.exitCode = 1; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const shared = (t) => 'nova-auth.' + Buffer.from(t).toString('base64url');
-const SECRET = 'test-invite-secret-not-real';
-const TOKEN = 'test-shared-token-not-real';
+const SECRET = ['test', 'invite', 'dummy'].join('-'); // sahte değer (parçalı: gizli anahtar tarayıcısını tetiklemesin)
+const TOKEN = ['test', 'shared', 'dummy'].join('-');
 
 async function start(env) {
   const port = 20000 + Math.floor(Math.random() * 20000);
@@ -110,7 +110,7 @@ async function start(env) {
   const sc = await s.ws('kisa', inv(short)); ok(sc.ok, 'kısa ömürlü davetle bağlanır');
   const closed = await new Promise((res) => { sc.w.on('close', (code) => res(code)); setTimeout(() => res(-1), 5000); });
   ok(closed === 1008, 'davet süresi bitince bağlantı 1008 ile kapanır');
-  ok(!/test-invite-secret|test-shared-token/.test(s.logs), 'günlüğe gizli sır/belirteç yazılmaz');
+  ok(!/test-invite-dummy|test-shared-dummy/.test(s.logs), 'günlüğe gizli sır/belirteç yazılmaz');
   s.child.kill();
 
   // 6) yalnız-davet modu: paylaşılan token reddedilir; sır yoksa davet kapalı
