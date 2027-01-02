@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.67 - 02.01.2027
+<!-- level: patch -->
+### Türkçe
+#### İyileştirmeler
+- **Ortam kontrolü:** Ayarlar > Hakkında bölümünde Node, Git ve Python sürümleri görünür; tanı kopyalanabilir.
+
+### English
+#### Improvements
+- **Environment check:** Settings > About shows Node, Git and Python versions; diagnostics can be copied.
+
 ## 1.44.66 - 02.01.2027
 <!-- level: patch -->
 ### Türkçe
