@@ -123,7 +123,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [ ] **PR4** (P3) **Çalışma alanı notları ve yer imleri:** projeye özel not defteri (yerel, depoya yazılmaz seçeneği). *M · d* · KVKK: kullanıcı notu yerelde
 - [ ] **PR5** (P2) **Çalışma alanı önbelleği ve hızlı açılış:** indeks/gezgin önbelleğini diske alıp açılışta sıcak başlatma; tek komutla temizleme. *L · o* · KVKK: yerel önbellek, temizlenebilir
 - [ ] **PR6** (P3) **Bağımlılık görünümü:** `package.json`/`requirements` bağımlılık listesi, güncel sürüm ipucu (yalnız kullanıcı isteğiyle ağa çıkar), zafiyet uyarısı. *M · o* · KVKK: paket adları registry'ye gider (rıza/istek ile)
-- [ ] **PR7** (P3) **Ortam kontrolü ("doktor"):** Node/Git/Python sürümleri, PATH, eksik araçlar için tek ekran özet ve kopyalanabilir tanı çıktısı (kişisel yol maskelenir). *S · d* · KVKK: çıktı yerelde, yollar maskelenir
+- [x] **PR7** (P3) **Ortam kontrolü ("doktor"):** Node/Git/Python sürümleri, PATH, eksik araçlar için tek ekran özet ve kopyalanabilir tanı çıktısı (kişisel yol maskelenir). *S · d* · KVKK: çıktı yerelde, yollar maskelenir — **Bitti 02.01.2027:** Node/Git/Python sürümleri ve kopyalanabilir tanı; PATH ayrıntısı ve kurulum yok
 - [ ] **PR8** (P3) **Monorepo desteği:** çalışma alanı paketleri listesi, paket bazlı görev çalıştırma. *M · o* · KVKK: yok
 - [x] **PR9** (P3) **Son projeler ekranı iyileştirmesi:** sabitle, grupla, git durumu rozeti, olmayan yolları temizle. *S · d* — **Bitti 01.01.2027:** sabitleme eklendi; yok olan yolları temizleme ve çıkarma zaten vardı; git rozeti/gruplama yok · KVKK: yol listesi yerelde, "unut" var
 

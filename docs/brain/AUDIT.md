@@ -24,7 +24,7 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 ## Performans
 | Önem | Kural | Konum | Sorun |
 |---|---|---|---|
-| orta | PERF-BIGFILE | `src/components/SettingsPage.tsx:1` | 1207 satır: bölünmeli / memo ile ayrıştırılmalı |
+| orta | PERF-BIGFILE | `src/components/SettingsPage.tsx:1` | 1209 satır: bölünmeli / memo ile ayrıştırılmalı |
 | düşük | PERF-DYN-RE | `src/components/Markdown.tsx:31` | Döngüde dinamik RegExp üretimi olabilir |
 | düşük | PERF-DYN-RE | `src/services/conflictAi.ts:26` | Döngüde dinamik RegExp üretimi olabilir |
 | düşük | PERF-DYN-RE | `src/services/symbolSearch.ts:11` | Döngüde dinamik RegExp üretimi olabilir |
@@ -128,19 +128,19 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Wiki TR↔EN kayması (çiftin biri >7 gün geride): yok
 - Az bağlı notlar (toplam bağ ≤ 4, üretilen ve toplu dizinler hariç; 4 not): `ROADMAP.md` (2), `docs/brain/OZELLIK-IYILESTIRME-LISTESI.md` (3), `CODE_OF_CONDUCT.md` (4), `docs/brain/details/yeni-dil-ekleme-rehberi.md` (4)
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): yok · gerekçeli ayrık: 5
-- Kasa ölçümü: 47 aksiyon, 147 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 418 test dosyası
+- Kasa ölçümü: 47 aksiyon, 147 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 419 test dosyası
 - Doğrulama tarihi (>180 gün, `verified` ya da eski işaretle; "içerik hâlâ doğru mu?"): yok
 - Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.5 KB, tipik işe başlangıç ≈ 6336 jeton; en büyükler: security-kvkk 19.7 KB (+ayrıntı 38 KB), settings 17.3 KB (+ayrıntı 15 KB), ai-assistant 16.8 KB (+ayrıntı 139 KB)
 - Tutarsız sayı (canlı belgelerde "N aksiyon/tuval/iş akışı" ≠ gerçek): yok
 - Yazım denetimi (el yazısı notlar): ISO tarih 0, e-posta 0, anahtar kalıbı 0
 - Ön yazı şeması: 222 not, 197 notta `status`, 0 hata
-- Grafik bütçesi: 537/600 not; en çok bağlı 10 notun kenar payı %36 (uyarı eşiği %45); en büyük merkezler: MAP.md (482), SURUM-HARITASI.md (231), VERSIONS.md (193), actions/security-kvkk.md (110)
+- Grafik bütçesi: 539/600 not; en çok bağlı 10 notun kenar payı %36 (uyarı eşiği %45); en büyük merkezler: MAP.md (482), SURUM-HARITASI.md (232), VERSIONS.md (194), actions/security-kvkk.md (110)
 - Bağlantı üçgeni (aksiyon → ayrıntı → test → karar; bilgi): kararda anılmayan 5/47 (collab-invite, http-client, preview, sync-deploy, wiki), ayrıntısı olmayan 22/47, testsiz 0/47
 - Dizin hijyeni (hiçbir notun bağlamadığı tuval/Base/ek: yok; yalnız .gitkeep taşıyan klasör: `docs/brain/ekler`)
-- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/418
+- Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/419
 - 90 günden uzun süredir dokunulmayan aksiyon/ayrıntı/wiki sayfası: yok (kod değiştiyse içerik güncel mi bak)
 - Kabul listesi yeniden inceleme (>180 gün): yok
 
 ## Ölçümler
-- En büyük kaynak dosyalar: `src/components/SettingsPage.tsx` 1207, `src/types.ts` 1158, `src/components/FileTree.tsx` 1154, `src/components/GitPanel.tsx` 1152, `src/App.tsx` 1125, `src/components/AIAssistant.tsx` 1111
+- En büyük kaynak dosyalar: `src/components/SettingsPage.tsx` 1209, `src/types.ts` 1159, `src/components/FileTree.tsx` 1154, `src/components/GitPanel.tsx` 1152, `src/App.tsx` 1125, `src/components/AIAssistant.tsx` 1111
 - Üretim paketi (dist varsa): toplam JS 11540 KB; en büyük: xterm-BXnN4agy.js 322 KB, index-d8Wgr5uD.js 317 KB, babel-CzenBvJ4.js 312 KB, babel-BChUdTLU.js 311 KB

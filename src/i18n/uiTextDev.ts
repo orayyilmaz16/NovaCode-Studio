@@ -122,6 +122,21 @@ export const DEV_TEXT = {
   mdTableFormat: {
     tr: "Markdown: tabloyu hizala", en: "Markdown: align table", de: "Markdown: Tabelle ausrichten", ru: "Markdown: выровнять таблицу", ar: "Markdown: محاذاة الجدول", es: "Markdown: alinear tabla", fr: "Markdown : aligner le tableau", az: "Markdown: cədvəli düzlə",
   },
+  envTitle: {
+    tr: "Ortam kontrolü", en: "Environment check", de: "Umgebungsprüfung", ru: "Проверка окружения", ar: "فحص البيئة", es: "Comprobación del entorno", fr: "Vérification de l'environnement", az: "Mühit yoxlaması",
+  },
+  envCopy: {
+    tr: "Tanıyı kopyala", en: "Copy diagnostics", de: "Diagnose kopieren", ru: "Копировать диагностику", ar: "نسخ التشخيص", es: "Copiar diagnóstico", fr: "Copier le diagnostic", az: "Diaqnostikanı kopyala",
+  },
+  envCopied: {
+    tr: "Kopyalandı", en: "Copied", de: "Kopiert", ru: "Скопировано", ar: "تم النسخ", es: "Copiado", fr: "Copié", az: "Kopyalandı",
+  },
+  envMissing: {
+    tr: "bulunamadı", en: "not found", de: "nicht gefunden", ru: "не найдено", ar: "غير موجود", es: "no encontrado", fr: "introuvable", az: "tapılmadı",
+  },
+  envNote: {
+    tr: "Yalnız bu cihazda ölçülür: PATH'teki Node, Git ve Python sürümleri. Kopyalanan metin yol ya da kullanıcı adı içermez.", en: "Measured on this device only: Node, Git and Python versions found on PATH. The copied text contains no paths or user names.", de: "Nur auf diesem Gerät gemessen: Node-, Git- und Python-Versionen im PATH. Der kopierte Text enthält keine Pfade oder Benutzernamen.", ru: "Измеряется только на этом устройстве: версии Node, Git и Python из PATH. Скопированный текст не содержит путей и имён пользователей.", ar: "يُقاس على هذا الجهاز فقط: إصدارات Node وGit وPython في PATH. النص المنسوخ لا يحتوي مسارات أو أسماء مستخدمين.", es: "Se mide solo en este dispositivo: versiones de Node, Git y Python en el PATH. El texto copiado no contiene rutas ni nombres de usuario.", fr: "Mesuré uniquement sur cet appareil : versions de Node, Git et Python dans le PATH. Le texte copié ne contient ni chemins ni noms d'utilisateur.", az: "Yalnız bu cihazda ölçülür: PATH-dəki Node, Git və Python versiyaları. Kopyalanan mətndə yol və ya istifadəçi adı yoxdur.",
+  },
   memTitle: {
     tr: "Bellek kullanımı", en: "Memory usage", de: "Speicherverbrauch", ru: "Использование памяти", ar: "استخدام الذاكرة", es: "Uso de memoria", fr: "Utilisation de la mémoire", az: "Yaddaş istifadəsi",
   },

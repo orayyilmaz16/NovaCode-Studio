@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 9260b1b1aff6
+kaynak-ozeti: f79542a7b536
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `9260b1b1aff6`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `f79542a7b536`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-418 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+419 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -141,6 +141,7 @@ kaynak-ozeti: 9260b1b1aff6
 | `electron-hardening.test.cjs` | Electron sertleştirme denetimi (statik, modül çalıştırılmaz): güvenlik ayarları gevşetilirse CI kırmızı olur. | [[actions/security-kvkk|security-kvkk]] |
 | `electron-layout.test.cjs` | Electron dosya düzeni testi: giriş dosyaları (main, preload) kökte, modüller electron/<konu>/ altında; paketleme listesi hepsini kapsar. | [[actions/brain-maintenance|brain-maintenance]] |
 | `electron-misc.test.cjs` | Ana süreç saf mantık testleri (T-01): electron-search (arama/değiştirme sınırları), electron-ext (JSONC, semver, VSIX/ZIP), | [[actions/security-kvkk|security-kvkk]] |
+| `env-check.test.cjs` | electron/app/env-check.cjs + src/services/envReport.ts (PR7): sabit komutlar, sürüm ayrıştırma, yolsuz rapor. | [[actions/monitoring|monitoring]] |
 | `env-mask.test.cjs` | .env değer maskesi (G73): src/services/envMask.ts — aralık hesabı, dosya adı tanıma, açma/kapama, Monaco bağlama. | [[actions/editor-tools|editor-tools]] |
 | `environments.test.cjs` | Ortam menüsü (Bu bilgisayar / Bulut / GitHub / Tünel / WSL / SSH) ve sol şerit açılır bölümleri testi. | [[actions/ai-assistant|ai-assistant]] |
 | `error-loop.test.cjs` | Hata döngüsü bekçisi (scripts/error-loop.mjs): başarısızlık tespiti, kararlı imza, pencere/sayaç, KVKK (komut diske yazılmaz), hook bağı. | [[actions/doc-sync|doc-sync]] |

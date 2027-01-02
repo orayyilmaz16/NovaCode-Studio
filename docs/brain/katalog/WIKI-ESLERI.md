@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Wiki sayfa çiftleri: var mı, boyut ve başlık sayısı farkı
-kaynak-ozeti: 825b277ccc04
+kaynak-ozeti: bc51525d9fdb
 ---
 # Wiki TR↔EN eşleri
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `825b277ccc04`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `bc51525d9fdb`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 10 sayfa çifti; 1 çiftte uyarı. Satır ve başlık sayıları TR / EN sırasıyla. "başlık farkı": başlık sayıları 2'den fazla ayrışıyor, çeviri güncel olmayabilir (sezgisel).
 
@@ -19,5 +19,5 @@ kaynak-ozeti: 825b277ccc04
 | Git-ve-GitHub | Git-and-GitHub | 128 / 128 | 30 / 30 | — |
 | Yapay-Zeka-Asistani | AI-Assistant | 279 / 279 | 72 / 72 | — |
 | Kisayollar | Shortcuts | 44 / 44 | 3 / 3 | — |
-| Gizlilik-ve-Guvenlik | Privacy-and-Security | 82 / 82 | 12 / 12 | — |
+| Gizlilik-ve-Guvenlik | Privacy-and-Security | 84 / 84 | 12 / 12 | — |
 | SSS | FAQ | 35 / 35 | 2 / 2 | — |

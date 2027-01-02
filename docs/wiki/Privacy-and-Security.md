@@ -79,3 +79,5 @@ In a shared editing room you can send short messages (shown at your cursor) and 
 - **Security diagnostics report:** Settings > About > Generate report gives versions, window security settings and a CSP summary as copyable text (no paths or personal data).
 
 - **Disk usage:** Settings > About shows the size of app data (local history, extensions, caches); it deletes nothing.
+
+- **Environment check:** Settings > About shows Node, Git and Python versions; you can copy the diagnostics (no paths included).
