@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.66 - 02.01.2027
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Markdown:** içindekiler ekleme ve tablo hizalama eylemleri eklendi.
+
+### English
+#### New features
+- **Markdown:** added insert-table-of-contents and align-table actions.
+
 ## 1.44.65 - 01.01.2027
 <!-- level: patch -->
 ### Türkçe
