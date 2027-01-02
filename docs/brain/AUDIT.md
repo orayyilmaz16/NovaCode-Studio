@@ -130,11 +130,11 @@ Bu sezgisel taramadır (regex); yanlış pozitif olabilir. Gerçek açıklar ve 
 - Komşusu olmayan aksiyon (ortak kod/test yok; sorun değil, bilgi): yok · gerekçeli ayrık: 5
 - Kasa ölçümü: 47 aksiyon, 147 ayrıntı, 12 tuval, 9 Base dosyası, 16 grafik renk grubu, 424 test dosyası
 - Doğrulama tarihi (>180 gün, `verified` ya da eski işaretle; "içerik hâlâ doğru mu?"): yok
-- Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.5 KB, tipik işe başlangıç ≈ 6344 jeton; en büyükler: security-kvkk 19.8 KB (+ayrıntı 38 KB), settings 17.3 KB (+ayrıntı 15 KB), ai-assistant 16.8 KB (+ayrıntı 139 KB)
+- Bağlam bütçesi (bilgi): sabit okuma 12 KB (BRAIN + ONBOARDING), ortanca aksiyon 12.5 KB, tipik işe başlangıç ≈ 6344 jeton; en büyükler: security-kvkk 19.8 KB (+ayrıntı 38 KB), search-palette 17.4 KB (+ayrıntı 19 KB), settings 17.3 KB (+ayrıntı 15 KB)
 - Tutarsız sayı (canlı belgelerde "N aksiyon/tuval/iş akışı" ≠ gerçek): yok
 - Yazım denetimi (el yazısı notlar): ISO tarih 0, e-posta 0, anahtar kalıbı 0
 - Ön yazı şeması: 222 not, 197 notta `status`, 0 hata
-- Grafik bütçesi: 553/600 not; en çok bağlı 10 notun kenar payı %36 (uyarı eşiği %45); en büyük merkezler: MAP.md (482), SURUM-HARITASI.md (240), VERSIONS.md (202), actions/security-kvkk.md (110)
+- Grafik bütçesi: 557/600 not; en çok bağlı 10 notun kenar payı %36 (uyarı eşiği %45); en büyük merkezler: MAP.md (483), SURUM-HARITASI.md (240), VERSIONS.md (202), actions/security-kvkk.md (110)
 - Bağlantı üçgeni (aksiyon → ayrıntı → test → karar; bilgi): kararda anılmayan 4/47 (http-client, preview, sync-deploy, wiki), ayrıntısı olmayan 22/47, testsiz 0/47
 - Dizin hijyeni (hiçbir notun bağlamadığı tuval/Base/ek: yok; yalnız .gitkeep taşıyan klasör: `docs/brain/ekler`)
 - Kural→test bağı (`enforcedBy`): 47/47 aksiyonda tanımlı; hiçbir aksiyonda anılmayan test: 0/424

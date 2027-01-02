@@ -11,6 +11,9 @@ En yeni 10 not `AGENT.md` içindeki `<!-- durum:start/end -->` bloğuna `npm run
 <!-- vault:index:start -->
 ## Notlar (otomatik)
 
+- [[20270102-102238-sunucu-kurulumu-ertelendi-057c|02.01.2027 · sunucu-kurulumu-ertelendi]] → [[sync-deploy]]
+- [[20270102-102238-or1-owner-atma-2c51|02.01.2027 · or1-owner-atma]] → [[collab-invite]]
+- [[20270102-095711-gz9-sembol-f3e1|02.01.2027 · gz9-sembol]] → [[search-palette]]
 - [[20270102-091852-or1-istemci-e37b|02.01.2027 · or1-istemci]] → [[collab-invite]]
 - [[20270102-084130-or1-sunucu-1656|02.01.2027 · or1-sunucu]] → [[collab-invite]]
 - [[20270102-080925-gt11-issue-da53|02.01.2027 · gt11-issue]] → [[git-github]]

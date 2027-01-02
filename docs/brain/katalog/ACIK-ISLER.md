@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Devir notlarındaki açık işler: tarih, alan, metin, otomatik doğrulama var mı
-kaynak-ozeti: 17874714afc2
+kaynak-ozeti: bf4386163945
 ---
 # Açık işler
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `17874714afc2`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `bf4386163945`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-36 devir notunda açık iş var (0 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
+38 devir notunda açık iş var (1 tanesinde otomatik doğrulama koşulu). Kaynak `durum.d/`; kapanış: `npm run durum:dogrula -- --kapat`. Yeni nota `--dogrula` ekle.
 
 | Tarih | Not | Alan | Açık iş | Doğrulama |
 |---|---|---|---|---|
@@ -47,3 +47,5 @@ kaynak-ozeti: 17874714afc2
 | 01.01.2027 | p3-siralama-onerisi | audit | kurucu kararları OR1 (4 karar), B2, B5, B6, B9, C10. | yok |
 | 01.01.2027 | gt10-dosyalar | git-github | PR satır yorumu/onay yazma kurucu kararı bekliyor. | yok |
 | 02.01.2027 | or1-sunucu | collab-invite | OR1 istemci davet ekranı + nova-inv gönderme + rol rozeti; owner rolü ve atma. | yok |
+| 02.01.2027 | or1-owner-atma | collab-invite | OR1 owner rolü ve atma (messageAdmin), katılımcı listesinde rol rozeti (sunucu rolü awareness ile yayınlamalı). | var |
+| 02.01.2027 | sunucu-kurulumu-ertelendi | sync-deploy | ortak çalışma sunucusunun kurulumu kurucu tarafından ertelendi (ayarlarda sunucu adresi boş). Yapılacak: Avrupa bölgesinde küçük Linux VPS k… | yok |

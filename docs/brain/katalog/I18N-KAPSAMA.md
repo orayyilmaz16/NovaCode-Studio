@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Sözlük dosyası başına dil kapsamı
-kaynak-ozeti: b3d33303fd73
+kaynak-ozeti: 3a8f86fa22ac
 ---
 # i18n kapsama raporu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `b3d33303fd73`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `3a8f86fa22ac`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 53 sözlük dosyası, 8 dil (tr, en, de, ru, ar, es, fr, az). Sayı dil başına `dil: '…'` girdisidir; dillerden biri farklıysa **eksik** olabilir (kesin denetim `i18n.test.cjs`).
 
@@ -59,7 +59,7 @@ kaynak-ozeti: b3d33303fd73
 | `uiTextTerm.ts` | 37 | 37 | 37 | 37 | 37 | 37 | 37 | 37 | evet |
 | `uiTextTheme.ts` | 184 | 184 | 184 | 184 | 184 | 184 | 184 | 184 | evet |
 | `uiTextThemeMore.ts` | 120 | 120 | 120 | 120 | 120 | 120 | 120 | 120 | evet |
-| `uiTextThemeOpts.ts` | 204 | 204 | 204 | 204 | 204 | 204 | 204 | 204 | evet |
+| `uiTextThemeOpts.ts` | 205 | 205 | 205 | 205 | 205 | 205 | 205 | 205 | evet |
 | `uiTextViewExtra.ts` | 79 | 79 | 79 | 79 | 79 | 79 | 79 | 79 | evet |
 | `uiTextViewTools.ts` | 49 | 49 | 49 | 49 | 49 | 49 | 49 | 49 | evet |
 | `uiTextViewers.ts` | 60 | 60 | 60 | 60 | 60 | 60 | 60 | 60 | evet |

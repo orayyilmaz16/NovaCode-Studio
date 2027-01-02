@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { loadRecent, orderByRecent } from '../services/recentFiles';
 import { loadRecentCommands, orderCommands, pushRecentCommand } from '../services/recentCommands';
-import { Palette, ChevronRight, Hash, Bookmark, Search as SearchIcon, Terminal, X } from 'lucide-react';
+import { Palette, ChevronRight, Hash, Bookmark, Search as SearchIcon, Terminal, X, Braces, Box, Type, ListOrdered, Package, Variable } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import { baseName } from '../services/lang';
 import { bookmarkEntries, loadBookmarks } from '../services/bookmarks';
@@ -9,7 +9,11 @@ import { FileTypeIcon } from './FileTypeIcon';
 import '../i18n/uiTextTheme'; // taşınan metinler (gecikmeli sözlük)
 import '../i18n/uiTextExplorerNav'; // "dosya:satır" metni (gecikmeli sözlük)
 import { parseFileLine } from '../services/quickOpenQuery';
-import { Sym, searchSymbols, validSymbolQuery } from '../services/symbolSearch';
+import { Sym, kindGroup, parseSymbolQuery, searchSymbols, validSymbolQuery } from '../services/symbolSearch';
+
+// Tür simgesi (GZ9): işlev { }, sınıf kutu, tür T, enum liste, modül paket, değişken
+const SYM_ICON = { function: <Braces size={13} />, class: <Box size={13} />, type: <Type size={13} />, enum: <ListOrdered size={13} />, module: <Package size={13} />, var: <Variable size={13} /> } as const;
+const symIcon = (kind: string) => { const g = kindGroup(kind); return g ? SYM_ICON[g] : <Hash size={13} />; };
 import { useFocusTrap } from '../services/useFocusTrap';
 
 export interface PaletteCommand {
@@ -86,7 +90,7 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
   // Çalışma alanı sembolleri (G63): '#' + ad; yazmayı bekler (250 ms), yeni sorgu eskisini geçersiz kılar
   const [syms, setSyms] = useState<Sym[]>([]);
   useEffect(() => {
-    if (mode !== '#' || !validSymbolQuery(q)) { setSyms([]); return; }
+    if (mode !== '#' || !validSymbolQuery(parseSymbolQuery(q).name)) { setSyms([]); return; }
     let live = true;
     const h = window.setTimeout(() => { void searchSymbols(q).then((r) => { if (live) setSyms(r); }); }, 250);
     return () => { live = false; window.clearTimeout(h); };
@@ -113,8 +117,8 @@ export const CommandPalette: React.FC<Props> = ({ initial, rootPath, commands, f
         .map(({ c }) => ({ key: c.id, icon: <Terminal size={13} />, label: c.label, right: c.shortcut, run: () => { pushRecentCommand(c.id); c.run(); } }));
     }
     if (mode === '#') {
-      if (!validSymbolQuery(q)) return [{ key: 'symhint', icon: <Hash size={13} />, label: t('cpSymHint'), run: () => undefined }];
-      return syms.map((s) => ({ key: `${s.rel}:${s.line}:${s.name}`, icon: <Hash size={13} />, label: s.name, detail: `${s.rel}:${s.line}`, right: s.kind, run: () => (onOpenAt ? onOpenAt(s.path, s.line) : onOpenFile(s.path)) }));
+      if (!validSymbolQuery(parseSymbolQuery(q).name)) return [{ key: 'symhint', icon: <Hash size={13} />, label: t('cpSymHint'), detail: t('cpSymFilter'), run: () => undefined }];
+      return syms.map((s) => ({ key: `${s.rel}:${s.line}:${s.name}`, icon: symIcon(s.kind), label: s.name, detail: `${s.rel}:${s.line}`, right: s.kind, run: () => (onOpenAt ? onOpenAt(s.path, s.line) : onOpenFile(s.path)) }));
     }
     if (mode === '*') {
       const all = bookmarkEntries(loadBookmarks());

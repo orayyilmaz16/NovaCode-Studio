@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20270102-095710-sembol-suzgec-4afa|improve · Sembol arama]] → [[search-palette]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

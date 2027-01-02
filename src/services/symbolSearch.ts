@@ -18,6 +18,37 @@ export function symbolRegex(q: string): string | null {
   return `\\b(?:${KW})\\s+${NAME}*${esc}${NAME}*`;
 }
 
+// Süzgeçler (GZ9): `ad t:<tür> d:<uzantı>` (ör. `user t:class d:ts`). Tür grupları: f(unction) c(lass) t(ype) e(num) m(odule) v(ar). Süzgeç yalnız sonucu daraltır;
+// ada giren kısım yine yalnız ad karakterleridir (ifade enjeksiyonu yok); uzantı yalnız bilinen dil uzantılarından biri olabilir.
+export type KindGroup = 'function' | 'class' | 'type' | 'enum' | 'module' | 'var';
+const GROUPS: Record<string, KindGroup> = {
+  function: 'function', fn: 'function', func: 'function', def: 'function',
+  class: 'class', 'abstract class': 'class', struct: 'class', record: 'class', object: 'class', impl: 'class',
+  interface: 'type', type: 'type', trait: 'type', protocol: 'type',
+  enum: 'enum', namespace: 'module', module: 'module', const: 'var', let: 'var', var: 'var'
+};
+const FILTER_ALIAS: Record<string, KindGroup> = { f: 'function', fn: 'function', function: 'function', c: 'class', class: 'class', t: 'type', type: 'type', e: 'enum', enum: 'enum', m: 'module', module: 'module', v: 'var', var: 'var' };
+const KNOWN_EXT = new Set(SYM_INCLUDE.slice(SYM_INCLUDE.indexOf('{') + 1, -1).split(','));
+export const kindGroup = (kind: string): KindGroup | null => GROUPS[kind.toLowerCase()] ?? null;
+
+export interface SymQuery { name: string; kind?: KindGroup; ext?: string }
+export function parseSymbolQuery(raw: string): SymQuery {
+  const out: SymQuery = { name: '' };
+  for (const tok of raw.trim().split(/\s+/)) {
+    const m = /^([td]):(\w+)$/i.exec(tok);
+    if (m && m[1].toLowerCase() === 't' && FILTER_ALIAS[m[2].toLowerCase()]) out.kind = FILTER_ALIAS[m[2].toLowerCase()];
+    else if (m && m[1].toLowerCase() === 'd' && KNOWN_EXT.has(m[2].toLowerCase())) out.ext = m[2].toLowerCase();
+    else if (!out.name) out.name = tok;
+    else return { name: '' }; // ikinci ad ya da tanınmayan süzgeç: geçersiz sorgu
+  }
+  return out;
+}
+
+/** Sonuçları tür grubu ve dosya uzantısına göre daraltır (süzgeç yoksa aynen döner). */
+export function filterSyms(list: Sym[], f: { kind?: KindGroup; ext?: string }): Sym[] {
+  return list.filter((s) => (!f.kind || kindGroup(s.kind) === f.kind) && (!f.ext || s.rel.toLowerCase().endsWith('.' + f.ext)));
+}
+
 export interface Sym { name: string; kind: string; path: string; rel: string; line: number }
 const LINE_RE = new RegExp(`\\b(${KW})\\s+(${NAME}+)`);
 
@@ -44,12 +75,14 @@ export function rankSymbols(hits: { path: string; rel: string; line: number; tex
   return out.sort((a, b) => a.s - b.s || a.name.length - b.name.length || a.rel.localeCompare(b.rel) || a.line - b.line).slice(0, Math.max(1, limit)).map(({ s: _s, ...r }) => r);
 }
 
-export async function searchSymbols(q: string): Promise<Sym[]> {
+export async function searchSymbols(raw: string): Promise<Sym[]> {
+  const sq = parseSymbolQuery(raw);
+  const q = sq.name;
   const re = symbolRegex(q);
   const api = window.electronAPI?.search;
   if (!re || !api?.text) return [];
   try {
-    const r = await api.text({ query: re, regex: true, caseSensitive: false, include: SYM_INCLUDE, id: 'symbols' });
-    return r.error ? [] : rankSymbols(r.results ?? [], q);
+    const r = await api.text({ query: re, regex: true, caseSensitive: false, include: sq.ext ? `*.${sq.ext}` : SYM_INCLUDE, id: 'symbols' });
+    return r.error ? [] : filterSyms(rankSymbols(r.results ?? [], q, sq.kind ? 200 : 50), sq).slice(0, 50);
   } catch { return []; }
 }
