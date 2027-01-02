@@ -74,6 +74,6 @@ Git paneli > Issue'lar: GitHub oturumu varsa `github:issueList` açık issue'lar
 - **Açık işler:** [[20270101-183718-gt10-dosyalar-9558|01.01.2027 · gt10-dosyalar]]: PR satır yorumu/onay yazma kurucu kararı bekliyor.
 - **Son devir notları:** [[20270102-080925-gt11-issue-da53|02.01.2027 · gt11-issue]] · [[20270102-075524-gt12-taslak-1068|02.01.2027 · gt12-taslak]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#31.12.2026 — güvenlik Dalga 3 push öncesi gizli bilgi kapısı her zaman açık, CSP görsel konakları daraltıldı|31.12.2026 — [güvenlik  Dalga 3: push öncesi gizli bilg…]] · [[DECISIONS#30.12.2026 — git `required_signatures` geri alındı (önceki kayıt düzeltmesi)|30.12.2026 — [git  `required_signatures` geri alındı (ö…]] · [[DECISIONS#30.12.2026 — ci main korumasına imzalı commit zorunluluğu (`required_signatures`) ve ertelenen CI/CD işlerinin kapanışı|30.12.2026 — [ci  main korumasına imzalı commit zorunlu…]] · [[DECISIONS#29.12.2026 — git `public/vs/language/` (kullanılmayan AMD dil hizmetleri) kaldırıldı|29.12.2026 — [git  `public/vs/language/` (kullanılmayan…]] · [[karar-2026-12#27.12.2026 — git Python hata ayıklama genişlemesi, komut etkilerinin geri alınması, yorum sayısı sınırı|27.12.2026 — [git  Python hata ayıklama genişlemesi, ko…]]
-- **Son sürümler (tahmini):** [[v1.44.71]] · [[v1.44.64]] · [[v1.44.60]]
+- **Son sürümler (tahmini):** [[v1.44.72]] · [[v1.44.71]] · [[v1.44.64]]
 - **Harita:** [[MAP]]
 <!-- vault:links:end -->

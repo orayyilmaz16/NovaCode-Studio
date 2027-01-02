@@ -4,6 +4,7 @@
 
 | Sürüm | Tarih | Tür | Özet | Notlar |
 |---|---|---|---|---|
+| v1.44.72 | 02.01.2027 | patch | 1 new: Git | [v1.44.72](../../release-notes/v1.44.72.md) |
 | v1.44.71 | 02.01.2027 | patch | 1 new: Git | [v1.44.71](../../release-notes/v1.44.71.md) |
 | v1.44.70 | 02.01.2027 | patch | 1 improved: .editorconfig | [v1.44.70](../../release-notes/v1.44.70.md) |
 | v1.44.69 | 02.01.2027 | patch | 1 improved: Shortcuts | [v1.44.69](../../release-notes/v1.44.69.md) |

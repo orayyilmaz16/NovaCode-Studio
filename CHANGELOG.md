@@ -6,6 +6,16 @@
 
 ### en
 
+## 1.44.72 - 02.01.2027
+<!-- level: patch -->
+### Türkçe
+#### Yeni özellikler
+- **Git:** açık issue'ları listele, issue'dan `123-kisa-ad` dalı aç; PR gövdesine otomatik `Refs #123` eklenir.
+
+### English
+#### New features
+- **Git:** list open issues, create a `123-short-name` branch from one; PRs automatically get `Refs #123` in the body.
+
 ## 1.44.71 - 02.01.2027
 <!-- level: patch -->
 ### Türkçe
