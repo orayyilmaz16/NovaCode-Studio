@@ -49,6 +49,7 @@ import { WorkspaceSettingsIo } from './WorkspaceSettingsIo';
 import { LocalDataPanel } from './LocalDataPanel';
 import { MemoryPanel } from './MemoryPanel';
 import { DiskPanel } from './DiskPanel';
+import { EnvPanel } from './EnvPanel';
 import { NetActivityPanel } from './NetActivityPanel';
 import { SecurityReportPanel } from './SecurityReportPanel';
 import { OllamaManager } from './OllamaManager';
@@ -657,6 +658,7 @@ const About: React.FC = () => {
       <NetActivityPanel />
       <MemoryPanel />
       <DiskPanel />
+      <EnvPanel />
       <LocalDataPanel />
       <CrashLog />
       {dialog}

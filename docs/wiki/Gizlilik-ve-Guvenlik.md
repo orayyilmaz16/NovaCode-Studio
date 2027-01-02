@@ -79,3 +79,5 @@ Ortak düzenleme odasında kısa mesaj (imlecinde görünür) gönderebilir, sat
 - **Güvenlik tanı raporu:** Ayarlar > Hakkında > Rapor oluştur; sürümleri, pencere güvenlik ayarlarını ve CSP özetini kopyalanabilir metin olarak verir (yol ve kişisel veri yok).
 
 - **Disk kullanımı:** Ayarlar > Hakkında bölümü uygulama verisinin (yerel geçmiş, eklentiler, önbellekler) boyutunu gösterir; hiçbir şey silmez.
+
+- **Ortam kontrolü:** Ayarlar > Hakkında bölümü Node, Git ve Python sürümlerini gösterir; tanıyı kopyalayabilirsin (yol içermez).

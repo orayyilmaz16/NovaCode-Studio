@@ -596,6 +596,7 @@ export interface ElectronBridge {
   onBatteryChange: (callback: (onBattery: boolean) => void) => () => void;
   netActivity: () => Promise<{ total: number; since: number; capped: boolean; hosts: { host: string; count: number; last: number }[] } | null>;
   netActivityClear: () => Promise<boolean>;
+  envCheck: () => Promise<{ items: { key: string; version: string | null }[]; platform: string; arch: string } | null>;
   diskUsage: () => Promise<{ items: { key: string; bytes: number; files: number; truncated: boolean }[]; totalBytes: number } | null>;
   memoryUsage: () => Promise<{ items: { type: string; count: number; mb: number }[]; totalMb: number; high: boolean } | null>;
   crashlog?: {

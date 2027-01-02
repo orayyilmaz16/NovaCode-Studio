@@ -99,20 +99,20 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 
 | Grup | Dosya | Satır | En büyük 3 |
 |---|---|---|---|
-| Ana süreç ve preload | 117 | 21546 | `git.cjs` 1080, `ai.cjs` 974, `fs-ipc.cjs` 758 |
-| Arayüz kabuğu | 3 | 2331 | `types.ts` 1157, `App.tsx` 1124, `main.tsx` 50 |
-| Bileşenler | 200 | 30669 | `SettingsPage.tsx` 1206, `FileTree.tsx` 1153, `GitPanel.tsx` 1151 |
-| Servisler | 287 | 22115 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 374 |
-| i18n | 53 | 13202 | `uiText.ts` 1087, `uiTextDev.ts` 904, `uiTextAgentWin.ts` 902 |
+| Ana süreç ve preload | 118 | 21589 | `git.cjs` 1080, `ai.cjs` 974, `fs-ipc.cjs` 758 |
+| Arayüz kabuğu | 3 | 2332 | `types.ts` 1158, `App.tsx` 1124, `main.tsx` 50 |
+| Bileşenler | 201 | 30702 | `SettingsPage.tsx` 1208, `FileTree.tsx` 1153, `GitPanel.tsx` 1151 |
+| Servisler | 288 | 22124 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 374 |
+| i18n | 53 | 13217 | `uiText.ts` 1087, `uiTextDev.ts` 919, `uiTextAgentWin.ts` 902 |
 | Betikler | 99 | 15299 | `e2e-live.cjs` 2662, `vault.mjs` 1628, `health-monitor.mjs` 679 |
-| Testler | 420 | 32806 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
+| Testler | 421 | 32832 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
 | Sunucu | 2 | 587 | `sync-server.mjs` 451, `analytics-server.mjs` 136 |
 
 ## IPC kanalları
-362 kanal; tam liste: [[IPC-REFERANS]] (`docs/brain/katalog/IPC-REFERANS.md`, bu betikle üretilir). Görsel harita: [[IPC.canvas]].
+363 kanal; tam liste: [[IPC-REFERANS]] (`docs/brain/katalog/IPC-REFERANS.md`, bu betikle üretilir). Görsel harita: [[IPC.canvas]].
 
 ## i18n
-- 2071 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
+- 2076 anahtar; her biri 8 dilde (tr, en, de, ru, ar, es, fr, az) dolu olmalı. Denetim: `npm run brain:check`.
 
 ## Ayarlar
 165 ayar, 13 kategori; tam tablo: [[AYARLAR]] (`docs/brain/katalog/AYARLAR.md`). Tek kaynak: `src/services/settingsSchema.json`. Ekleme kuralı: [[settings]].

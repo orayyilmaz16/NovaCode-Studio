@@ -2,9 +2,9 @@
 action: monitoring
 purpose: Sürekli sağlık, güvenlik ve performans izleme: açık, eğilim ve servis sağlığı otomatik ölçülür, loglanır, tek issue ile bildirilir
 reads: [BRAIN, AUDIT, audit, ci-cd, security-kvkk]
-watches: [electron/app/disk-usage.cjs, src/components/DiskPanel.tsx, electron/app/memory-metrics.cjs, src/components/MemoryPanel.tsx, electron/app/shell-ipc.cjs, electron/app/close-flow.cjs]
+watches: [electron/app/env-check.cjs, src/components/EnvPanel.tsx, src/services/envReport.ts, electron/app/disk-usage.cjs, src/components/DiskPanel.tsx, electron/app/memory-metrics.cjs, src/components/MemoryPanel.tsx, electron/app/shell-ipc.cjs, electron/app/close-flow.cjs]
 writes: [DECISIONS, AGENT]
-enforcedBy: [scripts/tests/disk-usage.test.cjs, scripts/tests/memory-metrics.test.cjs, scripts/tests/crashlog.test.cjs, scripts/tests/close-flow.test.cjs]
+enforcedBy: [scripts/tests/env-check.test.cjs, scripts/tests/disk-usage.test.cjs, scripts/tests/memory-metrics.test.cjs, scripts/tests/crashlog.test.cjs, scripts/tests/close-flow.test.cjs]
 triggers: ["izleme", "monitor", "sağlık", "health", "servis çalışıyor mu", "performans metrik", "zaafiyet takibi"]
 type: aksiyon
 status: güncel
@@ -73,16 +73,19 @@ Ayarlar > Hakkında'da `MemoryPanel`: ana süreç `app:memory` (yalnız ana penc
 ## Disk kullanımı (PF5, 01.01.2027)
 Ayarlar > Hakkında: uygulama veri klasörü altında SABİT bir alt klasör listesinin (yerel geçmiş, eklentiler, başlangıç/tarayıcı/kod/grafik önbellekleri) boyutu. `app:diskUsage` yalnız ana pencereden; yanıt etiket + bayt + dosya sayısı, yol ve dosya adı yok; sembolik bağ izlenmez; en çok 20000 dosya/8 derinlik (aşılırsa `+`). **Salt okunur, silme yok**; temizlik için mevcut "Yerel verilerim" bölümü anılır. Ajan çalışma ağaçları çalışma alanında durduğu için kapsam dışı (AJ9 paneli var). Test: `disk-usage.test.cjs`.
 
+## Ortam kontrolü (PR7, 02.01.2027)
+Ayarlar > Hakkında: PATH'teki Node, Git ve Python sürümleri + kopyalanabilir tanı metni. `app:envCheck` yalnız ana pencereden; SABİT komutlar (`node|git|python(3) --version`), kabuk yok, 4 sn süre ve 16 KB çıktı sınırı, çalışma dizini uygulama veri klasörü (proje klasörü değil; PATH'e düşen yerel dosya çalışmasın). Yanıt yalnız sürüm metni, yol/kullanıcı adı yok. Kapsam dışı: eksik aracı kurma, PATH ayrıntısı. Test: `env-check.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[BRAIN]] · [[docs/brain/AUDIT|AUDIT]] · [[docs/brain/actions/audit|audit]] · [[ci-cd]] · [[security-kvkk]]
 - **Yazar:** [[DECISIONS]] · [[AGENT]]
-- **Denetleyen testler:** `disk-usage.test.cjs`, `memory-metrics.test.cjs`, `crashlog.test.cjs`, `close-flow.test.cjs`
-- **İzlediği kod:** `electron/app/disk-usage.cjs`, `src/components/DiskPanel.tsx`, `electron/app/memory-metrics.cjs`, `src/components/MemoryPanel.tsx`, `electron/app/shell-ipc.cjs`, `electron/app/close-flow.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `env-check.test.cjs`, `disk-usage.test.cjs`, `memory-metrics.test.cjs`, `crashlog.test.cjs`, `close-flow.test.cjs`
+- **İzlediği kod:** `electron/app/env-check.cjs`, `src/components/EnvPanel.tsx`, `src/services/envReport.ts`, `electron/app/disk-usage.cjs`, `src/components/DiskPanel.tsx`, `electron/app/memory-metrics.cjs`, `src/components/MemoryPanel.tsx`, `electron/app/shell-ipc.cjs`, `electron/app/close-flow.cjs` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[qa-automation]] (test ×1)
 - **Açık işler:** [[20261231-181241-proje-g3b-857d|31.12.2026 · proje-g3b]]: G3 kalan kayıtlar (modül modül, mainWindow/workspaceRoot kapanışlarına bağlı).
-- **Son devir notları:** [[20270101-194515-pf5-disk-ac24|01.01.2027 · pf5-disk]] · [[20270101-100014-pf2-bellek-5eb2|01.01.2027 · pf2-bellek]]
+- **Son devir notları:** [[20270102-054626-pr7-ortam-f832|02.01.2027 · pr7-ortam]] · [[20270101-194515-pf5-disk-ac24|01.01.2027 · pf5-disk]] · [[20270101-100014-pf2-bellek-5eb2|01.01.2027 · pf2-bellek]]
 - **İlgili kararlar (tahmini):** [[DECISIONS#30.12.2026 — ci İş akışı iyileştirme B2/B3 yapılmadı, D1 yalnız izleme|30.12.2026 — [ci  İş akışı iyileştirme: B2/B3 yapılmadı…]] · [[DECISIONS#30.12.2026 — güvenlik harden-runner (izleme kipi) ve Trivy imaj taraması eklendi|30.12.2026 — [güvenlik  harden-runner (izleme kipi) ve …]] · [[karar-2026-12#23.12.2026 — test Eklenti dosya izleme, sağlık ölçümü ve işlem yalıtımı; gerçek OpenSSH e2e (yeni bağımlılık yok, veri cihazdan çıkmaz)|23.12.2026 — [test  Eklenti dosya izleme, sağlık ölçümü…]] · [[karar-2026-12#02.12.2026 — git İzleme GitHub alert'lerini de okur|02.12.2026 — [git  İzleme GitHub alert'lerini de okur]] · [[karar-2026-11#27.11.2026 (izleme kapsamı ayrıntılı değil, kimliksiz)|27.11.2026 (izleme kapsamı: ayrıntılı değil, kimliksiz)]]
 - **Son sürümler (tahmini):** [[v1.44.14]] · [[v1.34.0]] · [[v1.18.0]]
 - **Harita:** [[MAP]]

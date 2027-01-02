@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Sözlük dosyası başına dil kapsamı
-kaynak-ozeti: b71788467993
+kaynak-ozeti: c9d5b7f08fd8
 ---
 # i18n kapsama raporu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `b71788467993`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `c9d5b7f08fd8`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 53 sözlük dosyası, 8 dil (tr, en, de, ru, ar, es, fr, az). Sayı dil başına `dil: '…'` girdisidir; dillerden biri farklıysa **eksik** olabilir (kesin denetim `i18n.test.cjs`).
 
@@ -27,7 +27,7 @@ kaynak-ozeti: b71788467993
 | `uiTextCustom.ts` | 42 | 42 | 42 | 42 | 42 | 42 | 42 | 42 | evet |
 | `uiTextDataTools.ts` | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | evet |
 | `uiTextDb.ts` | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | evet |
-| `uiTextDev.ts` | 297 | 297 | 297 | 297 | 297 | 297 | 297 | 297 | evet |
+| `uiTextDev.ts` | 302 | 302 | 302 | 302 | 302 | 302 | 302 | 302 | evet |
 | `uiTextDevContainer.ts` | 17 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | evet |
 | `uiTextEdExplorer.ts` | 39 | 39 | 39 | 39 | 39 | 39 | 39 | 39 | evet |
 | `uiTextEdNav.ts` | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | evet |
