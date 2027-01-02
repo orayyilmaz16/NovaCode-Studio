@@ -371,6 +371,15 @@ export const SCM_TEXT = {
   scmStashFile: {
     tr: "Yalnız bu dosyayı stash'e al", en: "Stash only this file", de: "Nur diese Datei stashen", ru: "Убрать в stash только этот файл", ar: "تخزين هذا الملف فقط (stash)", es: "Guardar solo este archivo en stash", fr: "Mettre seulement ce fichier en stash", az: "Yalnız bu faylı stash-ə at",
   },
+  scmReleaseDraft: {
+    tr: "Sürüm notu taslağını kopyala", en: "Copy release notes draft", de: "Release-Notes-Entwurf kopieren", ru: "Копировать черновик заметок о выпуске", ar: "نسخ مسودة ملاحظات الإصدار", es: "Copiar borrador de notas de versión", fr: "Copier le brouillon des notes de version", az: "Buraxılış qeydləri qaralamasını kopyala",
+  },
+  scmReleaseDraftNone: {
+    tr: "Taslak üretilemedi (son etiketten beri commit yok ya da pano kullanılamıyor).", en: "Could not create a draft (no commits since the last tag, or the clipboard is unavailable).", de: "Entwurf nicht möglich (keine Commits seit dem letzten Tag oder Zwischenablage nicht verfügbar).", ru: "Не удалось создать черновик (нет коммитов после последнего тега или буфер обмена недоступен).", ar: "تعذّر إنشاء المسودة (لا توجد إيداعات منذ آخر وسم أو الحافظة غير متاحة).", es: "No se pudo crear el borrador (sin commits desde la última etiqueta o portapapeles no disponible).", fr: "Brouillon impossible (aucun commit depuis le dernier tag ou presse-papiers indisponible).", az: "Qaralama yaradıla bilmədi (son etiketdən sonra commit yoxdur və ya mübadilə buferi əlçatmazdır).",
+  },
+  scmReleaseDraftDone: {
+    tr: "Taslak panoya kopyalandı ({n} commit, son etiket: {tag}). Yayınlamadan önce gözden geçir.", en: "Draft copied to the clipboard ({n} commits, last tag: {tag}). Review it before publishing.", de: "Entwurf kopiert ({n} Commits, letzter Tag: {tag}). Vor dem Veröffentlichen prüfen.", ru: "Черновик скопирован ({n} коммитов, последний тег: {tag}). Проверьте перед публикацией.", ar: "تم نسخ المسودة ({n} إيداعًا، آخر وسم: {tag}). راجعها قبل النشر.", es: "Borrador copiado ({n} commits, última etiqueta: {tag}). Revísalo antes de publicar.", fr: "Brouillon copié ({n} commits, dernier tag : {tag}). Relis-le avant de publier.", az: "Qaralama kopyalandı ({n} commit, son etiket: {tag}). Dərc etməzdən əvvəl yoxla.",
+  },
   scmBranchDeletedRestore: {
     tr: "Dal silindi. Geri getirmek için {sha} commit'inden yeni dal aç ({n}).", en: "Branch deleted. To restore it, create a new branch from commit {sha} ({n}).", de: "Branch gelöscht. Zum Wiederherstellen einen neuen Branch aus Commit {sha} erstellen ({n}).", ru: "Ветка удалена. Чтобы восстановить, создайте новую ветку из коммита {sha} ({n}).", ar: "تم حذف الفرع. لاستعادته أنشئ فرعًا جديدًا من الالتزام {sha} ({n}).", es: "Rama eliminada. Para restaurarla, crea una rama nueva desde el commit {sha} ({n}).", fr: "Branche supprimée. Pour la restaurer, crée une nouvelle branche depuis le commit {sha} ({n}).", az: "Budaq silindi. Bərpa etmək üçün {sha} commit-indən yeni budaq yarat ({n}).",
   },

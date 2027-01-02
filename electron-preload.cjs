@@ -520,6 +520,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   gitStashList: (repoPath) => ipcRenderer.invoke('git:stashList', repoPath),
   gitRebaseList: (repoPath, count) => ipcRenderer.invoke('git:rebaseList', repoPath, count),
   gitRebaseRun: (repoPath, plan) => ipcRenderer.invoke('git:rebaseRun', repoPath, plan),
+  gitReleaseDraft: (repoPath) => ipcRenderer.invoke('git:releaseDraft', repoPath),
   gitHooks: (repoPath) => ipcRenderer.invoke('git:hooks', repoPath),
   gitWorktreeList: (repoPath) => ipcRenderer.invoke('git:worktreeList', repoPath),
   gitWorktreeAdd: (repoPath, dir, branch, create) => ipcRenderer.invoke('git:worktreeAdd', repoPath, dir, branch, create),

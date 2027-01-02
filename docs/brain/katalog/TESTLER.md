@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 662b096f0ed0
+kaynak-ozeti: 7732437b87c0
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `662b096f0ed0`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `7732437b87c0`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 421 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
@@ -309,7 +309,7 @@ kaynak-ozeti: 662b096f0ed0
 | `recent-pins.test.cjs` | src/services/recentPins.ts: son projeleri sabitleme (PR9). | [[actions/smart-welcome|smart-welcome]] |
 | `recipes.test.cjs` | Toplu yeniden düzenleme tarifleri (G35): .nova/recipes doğrulama, yerleşikler, önizleme akışına uyum, güvenlik, arayüz, 8 dil. Çalıştırma: n | [[actions/search-palette|search-palette]] |
 | `release-beta.test.cjs` | Beta (ön sürüm) kanalı testi (scripts/release.mjs --channel beta): vX.Y.Z-beta.N hesabı, kararlı akışın beta etiketlerinden etkilenmemesi, | [[actions/release|release]], [[actions/versioning|versioning]] |
-| `release-draft.test.cjs` | Sürüm notu taslağı (G57): scripts/release-draft.mjs. Çalıştırma: node scripts/tests/release-draft.test.cjs | [[actions/versioning|versioning]] |
+| `release-draft.test.cjs` | GT12: sürüm notu taslağı — saf biçimleyici (src/services/releaseDraft.ts) ve git:releaseDraft (gerçek git). | [[actions/git-github|git-github]], [[actions/versioning|versioning]] |
 | `release-environment.test.cjs` | ci-cd.yml release-desktop işi (B4): ön sürüm `beta`, kararlı `production` ortamına bağlanır; ifade yalnız tanımlı bağlamları kullanır. | [[actions/ci-cd|ci-cd]], [[actions/ci-cd|ci-cd]] |
 | `release-notes-tr-en.test.cjs` | Sürüm notları tutarlılığı (B7): her release-notes/vX.Y.Z.md başlıkta kendi sürümünü taşır, TR ve EN bölümü vardır ve madde sayıları eşittir. | [[actions/versioning|versioning]] |
 | `release-verify.test.cjs` | Yayın imzası doğrulama: saf işlevler (ağ yok). Ağ/gh gerektiren kısım CI'da `verify-release` işinde çalışır. | [[actions/audit|audit]] |

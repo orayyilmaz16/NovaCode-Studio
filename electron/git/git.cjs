@@ -947,6 +947,18 @@ function register({ runGit, github, isValidPath }) {
     return { success: true, hooks };
   }));
 
+  // Sürüm notu taslağı (GT12): son etiketten (yoksa ilk commit'ten) HEAD'e commit konuları; salt okunur, en çok 300 konu
+  ipcMain.handle('git:releaseDraft', guard(async (repoPath) => {
+    const tag = await runGit(['describe', '--tags', '--abbrev=0'], repoPath);
+    const last = tag.success ? tag.stdout.trim().split('\n')[0] : '';
+    if (last && !/^[A-Za-z0-9._\/+-]{1,100}$/.test(last)) return { success: true, tag: '', subjects: [] };
+    const args = ['log', '--no-merges', '-n', '300', '--pretty=format:%s'];
+    if (last) args.push(`${last}..HEAD`);
+    const res = await runGit(args, repoPath);
+    if (!res.success) return { success: true, tag: last, subjects: [] };
+    return { success: true, tag: last, subjects: res.stdout.split('\n').filter(Boolean) };
+  }));
+
   ipcMain.handle('git:fileLog', guard(async (repoPath, relPath, limit) => {
     const rel = safeRelPaths(repoPath, [relPath]);
     if (!rel) return bad('invalid-paths');
