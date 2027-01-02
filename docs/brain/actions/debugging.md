@@ -3,8 +3,8 @@ action: debugging
 purpose: Hata ayıklayıcı (Node/JavaScript): kesme noktası, adım adım, değişkenler, çağrı yığını
 reads: [CLAUDE, PROJECT, security-kvkk, i18n, settings]
 writes: [CHANGELOG, DECISIONS, testing]
-watches: [electron/dev/debug-bp.cjs, electron/dev/py-inspect.cjs, electron/dev/, src/services/debugStore.ts, src/components/DebugConsolePanel.tsx, src/components/DebugPanel.tsx, src/services/debugAi.ts, src/services/debugEditor.ts]
-enforcedBy: [scripts/tests/debug-bp.test.cjs, scripts/tests/py-inspect.test.cjs, scripts/tests/agent-debug.test.cjs, scripts/tests/debug.test.cjs, scripts/tests/debug-ai.test.cjs]
+watches: [src/services/exprHistory.ts, electron/dev/debug-bp.cjs, electron/dev/py-inspect.cjs, electron/dev/, src/services/debugStore.ts, src/components/DebugConsolePanel.tsx, src/components/DebugPanel.tsx, src/services/debugAi.ts, src/services/debugEditor.ts]
+enforcedBy: [scripts/tests/expr-history.test.cjs, scripts/tests/debug-bp.test.cjs, scripts/tests/py-inspect.test.cjs, scripts/tests/agent-debug.test.cjs, scripts/tests/debug.test.cjs, scripts/tests/debug-ai.test.cjs]
 triggers: ["debug", "hata ayıklama", "kesme noktası", "breakpoint", "F5", "inspector"]
 type: aksiyon
 status: güncel
@@ -52,16 +52,19 @@ Güvenilmeyen klasörde `dbg:start` hiç başlamaz; hata ayıklama konsoluna `tr
 ## Koşullu kesme noktası ve günlük noktası (HD1, 01.01.2027)
 Debug panelinde kesme noktası satırındaki kalem düğmesi bir metin kutusu açar: düz metin **koşul** (ör. `i > 3`, doğruysa durur), `log: i={i}` ise **günlük noktası** (durmadan `console.log` ile yazar; `{ifade}` değerlendirilir, en çok 10). Metin `debug-bp.cjs` ile CDP `condition` ifadesine çevrilir (günlük şablonu kaçışlı; en çok 500 karakter, satır sonu yok). Yalnız kullanıcının kendi hata ayıkladığı süreçte, konsoldaki ifade değerlendirmesiyle aynı yetkiyle çalışır. Yerelde `nova.debug.conds.v1` (içerik sınıfı: ifade/dosya yolu içerebilir, ağa gitmez; "Yerel verilerim"den silinir). Renkler: koşullu sarı kare, günlük mavi eşkenar dörtgen. Test: `debug-bp.test.cjs`. Kapsam dışı: vuruş sayısı koşulu, editör kenarlığında sağ tık menüsü.
 
+## Büyük nesne sayfalama ve ifade geçmişi (HD2, 02.01.2027)
+`dbg:properties` artık `offset` alır (0-100000 tamsayı, geçersizse 0) ve 200'lük dilim + `total` döner; değişken ağacı `Kids` bileşeniyle "Daha fazla göster (N kaldı)" düğmesiyle devam eder (eskiden 200'den sonrası sessizce kesiliyordu). Konsol girişinde ↑/↓ ile önceki ifadeler gezilir (`exprHistory.ts`, en çok 50 ifade, 500 karakter). **Geçmiş yalnız bellekte**: ifadeler gizli değer içerebileceği için diske yazılmaz, oturumla gider. İzleme (watch) ifadeleri zaten kalıcı ve yan etkisiz değerlendirilir (değişmedi). Testler: `debug.test.cjs` (sayfalama, gerçek Node oturumu), `expr-history.test.cjs`.
+
 <!-- vault:links:start -->
 ## Bağlantılar (otomatik)
 
 - **Okur:** [[CLAUDE]] · [[PROJECT]] · [[security-kvkk]] · [[i18n]] · [[settings]]
 - **Yazar:** [[CHANGELOG]] · [[DECISIONS]] · [[testing]]
 - **Kullanıcı belgesi:** [[Terminal-ve-Calistirma]] · [[Terminal-and-Run]]
-- **Denetleyen testler:** `debug-bp.test.cjs`, `py-inspect.test.cjs`, `agent-debug.test.cjs`, `debug.test.cjs`, `debug-ai.test.cjs`
-- **İzlediği kod:** `electron/dev/debug-bp.cjs`, `electron/dev/py-inspect.cjs`, `electron/dev/`, `src/services/debugStore.ts`, `src/components/DebugConsolePanel.tsx`, `src/components/DebugPanel.tsx`, `src/services/debugAi.ts`, `src/services/debugEditor.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
+- **Denetleyen testler:** `expr-history.test.cjs`, `debug-bp.test.cjs`, `py-inspect.test.cjs`, `agent-debug.test.cjs`, `debug.test.cjs`, `debug-ai.test.cjs`
+- **İzlediği kod:** `src/services/exprHistory.ts`, `electron/dev/debug-bp.cjs`, `electron/dev/py-inspect.cjs`, `electron/dev/`, `src/services/debugStore.ts`, `src/components/DebugConsolePanel.tsx`, `src/components/DebugPanel.tsx`, `src/services/debugAi.ts`, `src/services/debugEditor.ts` (kod notun önüne geçerse AUDIT "kasa sağlığı" uyarır)
 - **Komşu aksiyonlar:** [[editor-tools]] (kod ×1) · [[http-client]] (kod ×1) · [[notebook]] (kod ×1) · [[testing]] (kod ×1)
-- **Son devir notları:** [[20270101-094410-hd1-kosullu-bp-182b|01.01.2027 · hd1-kosullu-bp]]
+- **Son devir notları:** [[20270102-184726-hd2-sayfalama-71b6|02.01.2027 · hd2-sayfalama]] · [[20270101-094410-hd1-kosullu-bp-182b|01.01.2027 · hd1-kosullu-bp]]
 - **İlgili kararlar (tahmini):** [[karar-2026-12#27.12.2026 — git Python hata ayıklama genişlemesi, komut etkilerinin geri alınması, yorum sayısı sınırı|27.12.2026 — [git  Python hata ayıklama genişlemesi, ko…]] · [[karar-2026-12#26.12.2026 — ai Python ajan hata ayıklaması (G50) ve model destekli sonraki düzenleme (G32)|26.12.2026 — [ai  Python ajan hata ayıklaması (G50) ve …]] · [[karar-2026-12#04.12.2026 — ai Hata ayıklama YZ açıklaması yalnız yerel model|04.12.2026 — [ai  Hata ayıklama YZ açıklaması yalnız ye…]] · [[karar-2026-11#12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)|12.11.2026 (metin tamponu, hata ayıklama, PTY, LSP)]]
 - **Son sürümler (tahmini):** [[v1.44.45]] · [[v1.43.0]] · [[v1.18.0]]
 - **Harita:** [[MAP]]

@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **424** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **27**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **425** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **27**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -143,7 +143,7 @@
 		{
 			"id": "t-debugging",
 			"type": "text",
-			"text": "## debugging (5 test)\n\n[[debugging]]\n\n`debug-bp` · `py-inspect` · `agent-debug` · `debug` · `debug-ai`",
+			"text": "## debugging (6 test)\n\n[[debugging]]\n\n`expr-history` · `debug-bp` · `py-inspect` · `agent-debug` · `debug` · `debug-ai`",
 			"x": 520,
 			"y": 1932,
 			"width": 440,

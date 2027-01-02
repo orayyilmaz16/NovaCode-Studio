@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20270102-184726-hata-ayiklama-sayfa-f7e0|improve · Hata ayıklama]] → [[debugging]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

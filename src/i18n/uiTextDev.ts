@@ -209,6 +209,9 @@ export const DEV_TEXT = {
   dbgDesktopOnly: {
     tr: "Hata ayıklayıcı yalnızca masaüstü uygulamasında çalışır.", en: "The debugger works only in the desktop app.", de: "Der Debugger funktioniert nur in der Desktop-App.", ru: "Отладчик работает только в настольном приложении.", ar: "يعمل المصحّح في تطبيق سطح المكتب فقط.", es: "El depurador solo funciona en la aplicación de escritorio.", fr: "Le débogueur ne fonctionne que dans l’application de bureau.", az: "Debaqer yalnız masaüstü tətbiqində işləyir.",
   },
+  dbgMore: {
+    tr: "Daha fazla göster ({n} kaldı)", en: "Show more ({n} left)", de: "Mehr anzeigen ({n} übrig)", ru: "Показать ещё (осталось {n})", ar: "عرض المزيد (تبقّى {n})", es: "Mostrar más (quedan {n})", fr: "Afficher plus ({n} restants)", az: "Daha çox göstər ({n} qalıb)",
+  },
   dbgEmpty: {
     tr: "Değişken yok", en: "No variables", de: "Keine Variablen", ru: "Нет переменных", ar: "لا متغيّرات", es: "Sin variables", fr: "Aucune variable", az: "Dəyişən yoxdur",
   },

@@ -81,6 +81,17 @@ const nextPause = async () => { const i = events.findIndex((e) => e.type === 'pa
   const ev2 = await call('dbg:evaluate', { frameId: p.frames[0].id, expr: 'yokDegisken.x' });
   ok(ev2.success && /ReferenceError/.test(ev2.error || ''), 'hatalı ifade hata metni döner');
 
+  // --- büyük nesne sayfalama (HD2) ---
+  const big = await call('dbg:evaluate', { frameId: p.frames[0].id, expr: 'Array.from({ length: 450 }, (_, i) => i)' });
+  const pg0 = await call('dbg:properties', { ref: big.ref });
+  const pg1 = await call('dbg:properties', { ref: big.ref, offset: 200 });
+  const pg2 = await call('dbg:properties', { ref: big.ref, offset: 400 });
+  const pgBad = await call('dbg:properties', { ref: big.ref, offset: -5 });
+  const pgHuge = await call('dbg:properties', { ref: big.ref, offset: 1e12 });
+  ok(pg0.props.length === 200 && pg0.total === 451 && pg0.offset === 0, 'büyük dizi ilk sayfa: 200 öğe, toplam 451');
+  ok(pg1.props.length === 200 && pg1.props[0].name === '200' && pg2.props.length === 51 && pg2.offset === 400, 'sonraki sayfalar offset ile gelir, son sayfa kalanı verir');
+  ok(pgBad.props[0].name === '0' && pgHuge.props[0].name === '0' && pgHuge.offset === 0, 'geçersiz/aşırı offset güvenle 0\'a düşer');
+
   // --- adım adım ---
   await call('dbg:stepOver');
   p = await waitFor((e) => e.type === 'paused');

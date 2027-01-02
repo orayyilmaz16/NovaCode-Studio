@@ -210,3 +210,5 @@ Proje klasöründe `docs/brain` varsa komut paletinde "Proje beyni" yaz: notlar�
 - **Süreli davet:** Ayarlar > ortak çalışmada rol (salt okunur / düzenleyebilir) ve süre seçip davet bağlantısı oluştur. Salt-okunur katılımcı yazamaz. Sunucuda `NOVA_SYNC_INVITE_SECRET` tanımlı olmalı.
 
 - **Sembol arama süzgeçleri:** Komut paletinde `#` ile ararken adın yanına `t:class`, `t:function`, `t:type` ve `d:ts` gibi süzgeçler ekleyebilirsin; sonuçlarda tür simgesi görünür.
+
+- **Hata ayıklama:** büyük dizi ve nesneler 200'lük sayfalarla açılır ("Daha fazla göster"); konsolda ↑/↓ ile önceki ifadeler gelir (yalnız bellekte, diske yazılmaz).

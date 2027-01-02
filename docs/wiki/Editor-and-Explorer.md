@@ -209,3 +209,5 @@ If the project folder has `docs/brain`, type "Project brain" in the command pale
 - **Timed invite:** in Settings > collaboration choose a role (read-only / can edit) and a lifetime to create an invite link. Read-only participants cannot write. The server needs `NOVA_SYNC_INVITE_SECRET` set.
 
 - **Symbol search filters:** when searching with `#` in the command palette, add filters such as `t:class`, `t:function`, `t:type` and `d:ts` after the name; results show a kind icon.
+
+- **Debugging:** large arrays and objects open in pages of 200 ("Show more"); in the console, ↑/↓ recalls earlier expressions (memory only, never written to disk).

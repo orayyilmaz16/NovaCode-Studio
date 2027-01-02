@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 02.01.2027: HD2 bitti (debug.test sayfalama, expr-history.test 11 denetim); arayüzde elle denenmedi. İfade geçmişi bilerek yalnız bellekte. <!-- alan: debugging -->
 - 02.01.2027: Açık: ortak çalışma sunucusunun kurulumu kurucu tarafından ertelendi (ayarlarda sunucu adresi boş). Yapılacak: Avrupa bölgesinde küçük Linux VPS kirala (yaklaşık 3-6 € + KDV/ay, x86, IPv4 dahil), server/deploy/install.sh çalıştır, sonra .env'e NOVA_SYNC_INVITE_SECRET ekleyip docker compose up -d --build; ayarlara wss adresi ve belirteci gir. KVKK: kod içeriği bu sunucuya gider, bölge ve saklama notu eklenmeli. <!-- alan: sync-deploy -->
 - 02.01.2027: Açık: OR1 owner rolü ve atma (messageAdmin), katılımcı listesinde rol rozeti (sunucu rolü awareness ile yayınlamalı). <!-- alan: collab-invite --> <!-- doğrula: içerir:server/sync-server.mjs=messageAdmin -->
 - 02.01.2027: GZ9 bitti (symbol-search.test süzgeç denetimleri); arayüzde elle denenmedi. <!-- alan: search-palette -->
@@ -164,5 +165,4 @@ Kurallar:
 - 02.01.2027: GT12 bitti (release-draft.test 9 denetim, gerçek git); arayüzde elle denenmedi. <!-- alan: git-github -->
 - 02.01.2027: ED3 girinti/satır sonu kapsamı tamamlandı (editorconfig.test 24 denetim); kısayol içe aktarma bildirimi düzeltildi. Editörde elle denenmedi. <!-- alan: editor-tools -->
 - 02.01.2027: KS8 bitti (keymap-io.test 6 denetim); PR3 ve AJ3 proje başına ayar zaten vardı; arayüzde elle denenmedi. <!-- alan: shortcuts -->
-- 02.01.2027: ED2 eki: görünüm durumu (katlama dahil) dosya başına yerelde hatırlanır (view-state.test 10 denetim); editörde elle denenmedi, geri yükleme gecikmesi 120 ms gerçek makinede izlenmeli. <!-- alan: editor-tools -->
 <!-- durum:end -->

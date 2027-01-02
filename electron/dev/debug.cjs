@@ -235,9 +235,12 @@ function register({ getWindow, getRoot }) {
   ipcMain.handle('dbg:properties', guard(async (req) => {
     const ref = String(req && req.ref || '');
     if (!ref || ref.length > 200) return { success: false, error: 'invalid-ref' };
+    // Sayfalama (HD2): 200'lük dilimler; büyük dizi/nesnede "daha fazla" ile devam edilir (offset 0..100000)
+    const off = Number.isInteger(req && req.offset) && req.offset >= 0 && req.offset <= 100000 ? req.offset : 0;
     const r = await cdp('Runtime.getProperties', { objectId: ref, ownProperties: true, generatePreview: true });
-    const props = (r.result || []).filter((p) => p.name !== '__proto__' && p.value).slice(0, 200).map((p) => ({ name: p.name, value: preview(p.value), type: p.value.subtype || p.value.type, ref: p.value.objectId || null }));
-    return { success: true, props };
+    const all = (r.result || []).filter((p) => p.name !== '__proto__' && p.value);
+    const props = all.slice(off, off + 200).map((p) => ({ name: p.name, value: preview(p.value), type: p.value.subtype || p.value.type, ref: p.value.objectId || null }));
+    return { success: true, props, total: all.length, offset: off };
   }));
   ipcMain.handle('dbg:evaluate', guard(async (req) => {
     const expr = String(req && req.expr || '').slice(0, 2000);
