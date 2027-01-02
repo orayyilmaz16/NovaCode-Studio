@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20270102-091852-ortak-davet-istemci-d622|feat · Ortak düzenleme]] → [[collab-invite]] · [[settings]] · [[sync-deploy]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

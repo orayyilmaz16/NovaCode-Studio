@@ -267,6 +267,8 @@ app.on('render-process-gone', (_e, _wc, details) => { if (!appQuittingForLog) cr
 app.on('child-process-gone', (_e, details) => { if (!appQuittingForLog) crashLog.record('child-gone', details); });
 require('./electron/app/shell-ipc.cjs').register({ ipcMain, BrowserWindow, crashLog, fromMain, getMainWindow: () => mainWindow, getAgentWindow: () => agentWindow() }); // crashlog:* ve win:* (electron/app/shell-ipc.cjs)
 
+require('./electron/app/collab-invite.cjs').register({ ipcMain, fromMain, readSecret: secrets.readSecret }); // collab:createInvite (OR1)
+
 // Uzak çalışma alanı (SSH/SFTP): sanal yol `ssh://<ana>/<yol>`. Uzak klasör açıkken yerel çalışma klasörü boştur:
 // yerel git/LSP/arama/yapay zekâ araçları kapalı kalır (güvenli varsayılan). Ayrıntı: docs/brain/actions/remote-ssh.md
 const ssh = require('./electron/remote/ssh.cjs').create({

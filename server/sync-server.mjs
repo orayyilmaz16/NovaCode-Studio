@@ -438,7 +438,7 @@ server.on('upgrade', async (req, socket, head) => {
     // eslint-disable-next-line no-control-regex
     if (!room || room.length > MAX_ROOM_NAME || /[\u0000-\u001f]/.test(room)) { stats.rejects.badRequest += 1; return reject(socket, '400 Bad Request'); }
     if (totalConns >= MAX_CONNS || (connsPerIp.get(ip) || 0) >= MAX_CONNS_PER_IP) { stats.rejects.limit += 1; return reject(socket, '503 Service Unavailable'); }
-    if (inv && inv.room !== room) { recordFailure(ip); stats.rejects.auth += 1; return reject(socket, '401 Unauthorized'); }
+    if (inv && inv.room !== room && !room.startsWith(inv.room + '/')) { recordFailure(ip); stats.rejects.auth += 1; return reject(socket, '401 Unauthorized'); }
     if (!docs.has(room) && docs.size >= MAX_ROOMS) { stats.rejects.limit += 1; return reject(socket, '503 Service Unavailable'); }
 
     wss.handleUpgrade(req, socket, head, (conn) => {

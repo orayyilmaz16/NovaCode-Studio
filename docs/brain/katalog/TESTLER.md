@@ -1,13 +1,13 @@
 ---
 type: katalog
 purpose: Test dosyaları: amaç, koruduğu aksiyon
-kaynak-ozeti: 3b9b80307eec
+kaynak-ozeti: aa4134c8c050
 ---
 # Testler kataloğu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `3b9b80307eec`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `aa4134c8c050`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
-423 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
+424 test dosyası. Koşu süreleri her koşuda değiştiği için bu belgede yoktur (`npm test` sonunda "en yavaş" satırı).
 
 | Test | Amaç (ilk yorum satırı) | Koruduğu aksiyon (`enforcedBy`) |
 |---|---|---|
@@ -90,6 +90,7 @@ kaynak-ozeti: 3b9b80307eec
 | `cmd-effects.test.cjs` | run_command dosya etkileri → kontrol noktası (gerçek git deposu). Çalıştırma: node scripts/tests/cmd-effects.test.cjs | [[actions/agent-board|agent-board]] |
 | `code-ask.test.cjs` | Editörde seçili kod için yapay zekâ kartı (G34): src/services/codeAsk.ts, ai-prompts.cjs, ai:explain, CodeAskCard. Çalıştırma: node scripts/ | [[actions/ai-assistant|ai-assistant]] |
 | `code-review.test.cjs` | Kod inceleme modu (G37): fark numaralandırma, model çıktısı doğrulama (uydurma yorum atılır), istem, panel bağlantısı, 8 dil. | [[actions/git-github|git-github]] |
+| `collab-invite-doc.test.cjs` | OR1 adım 3: istemci davet belgesi (bağlantıya ekleme/ayrıştırma, protokol, oda eşleşmesi, süre) ve ana süreç davet üretimi. | [[actions/collab-invite|collab-invite]] |
 | `collab-invite.test.cjs` | Ortak çalışma daveti testleri: kurma/ayrıştırma gidiş-dönüşü, belirteç ve sunucu güvenliği, 8 dil. | [[actions/collab-invite|collab-invite]] |
 | `collab-peers.test.cjs` | Ortak düzenleme katılımcı listesi testleri: yerel takma ad/renk tercihi (src/services/collabPeers.ts), imleç konumu, collabRoom uygulaması. | [[actions/collab-invite|collab-invite]] |
 | `collab-talk.test.cjs` | F11 imleç sohbeti + satır yorumu: rıza kapısı (yurt dışı sunucu), geçicilik, doğrulama, kurcalama, CSS güvenliği, 8 dil. Gerçek Yjs. Çalıştı | [[actions/collab-invite|collab-invite]] |

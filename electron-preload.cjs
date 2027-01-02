@@ -185,6 +185,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
       return () => ipcRenderer.removeListener('dbg:event', h);
     }
   },
+  collabCreateInvite: (input) => ipcRenderer.invoke('collab:createInvite', input),
   secrets: {
     get: (key) => ipcRenderer.invoke('secrets:get', key),
     has: (key) => ipcRenderer.invoke('secrets:has', key),

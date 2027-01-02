@@ -6,7 +6,8 @@ import { useSettingsActions, useSettingsEffect, useSettingsGetter } from './serv
 import { useAppSettings } from './services/useAppSettings';
 import { useLastCommit } from './services/useLastCommit';
 import { useCollabToken } from './services/useCollabToken';
-import { getCollabRoomId } from './services/collabRoom';
+import { useCollabInvite } from './services/useCollabInvite';
+import { collabRoomInvite, getCollabRoomId } from './services/collabRoom';
 import { loadSettings } from './services/settings';
 import { useGithubAuth } from './services/useGithubAuth';
 import { useConsoleLogs } from './services/useConsoleLogs';
@@ -181,6 +182,7 @@ export function App() {
   const [localUrl, setLocalUrl] = useState<string | null>(null); // terminalde yakalanan yerel sunucu adresi (önizleme için)
   const autoPreviewed = useRef<Set<string>>(new Set());
   const { token: collabToken } = useCollabToken();
+  const { invite: collabInvite } = useCollabInvite();
   // Çizimde kullanılan ayarlar (her biri ayrı abonelik; bu ayarlardan biri değişince yalnız App yeniden çizilir): src/services/useAppSettings.ts
   const { collabEnabled, extSandboxOn, collabUrl, sidebarRight, tabSize, activityBarSetting, statusBarSetting, menuBarSetting, centeredLayout, quickInputCenter, layoutDensity, aiButtonVisible, treeDensity, treeIndentGuides, showOpenEditors, welcomeOnStartup, terminalShowBranch, localHistoryOn, showGitDecorations, editorThemeSetting, extThemeSetting, analyticsEnabled, updateAutoDownload } = useAppSettings();
   const activityBarVisible = activityBarSetting && !zen;
@@ -1089,7 +1091,7 @@ export function App() {
   const ePaste = useEvent((items: FileItem[], mode: 'copy' | 'cut', dir: string) => void handlePaste(items, mode, dir));
   const eDelete = useEvent((id: string) => void handleDeleteFile(id));
   const eRefresh = useEvent(() => void refreshTree());
-  const collabCfg = useMemo(() => ({ enabled: collabEnabled && collabUrlValid, url: collabUrl.trim(), token: collabToken, room: collabEnabled && currentRootPath ? getCollabRoomId(currentRootPath) : '', root: currentRootPath || '' }), [collabEnabled, collabUrlValid, collabUrl, collabToken, currentRootPath]);
+  const collabCfg = useMemo(() => ({ enabled: collabEnabled && collabUrlValid, url: collabUrl.trim(), token: collabToken, invite: collabRoomInvite(collabInvite, collabEnabled && currentRootPath ? getCollabRoomId(currentRootPath) : ''), room: collabEnabled && currentRootPath ? getCollabRoomId(currentRootPath) : '', root: currentRootPath || '' }), [collabEnabled, collabUrlValid, collabUrl, collabToken, collabInvite, currentRootPath]);
   const settingsRef = useRef<HTMLDivElement>(null);
   useFocusTrap(settingsRef, showSettings);
 

@@ -81,6 +81,9 @@ async function start(env) {
   const inv = (t) => ['nova-sync', 'nova-inv.' + t];
   const badRoom = await s.ws('baska', inv(rwInv));
   ok(!badRoom.ok && badRoom.status === 401, 'davet başka odada kullanılamaz (401)');
+  const fileRoom = await s.ws('oda/ab12cd', inv(rwInv)); ok(fileRoom.ok, 'davet oda kimliğinin dosya odalarında (oda/<özet>) geçer');
+  if (fileRoom.ok) fileRoom.w.close();
+  const prefixTrick = await s.ws('oda2/x', inv(rwInv)); ok(!prefixTrick.ok && prefixTrick.status === 401, 'davet yalnız kendi oda önekinde geçer (oda2 değil)');
   const badSig = await s.ws('oda', inv(rwInv.slice(0, -2) + 'AA'));
   ok(!badSig.ok && badSig.status === 401, 'imzası bozuk davet token\'a düşmeden 401');
   const nothing = await s.ws('oda', ['nova-sync']);

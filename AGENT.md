@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 02.01.2027: OR1 adım 3 bitti (istemci davet üret/katıl, rol sınırı, collab-invite-doc.test 22 denetim). Gerçek sunucu+iki pencere elle denenmedi. Açık: owner rolü + atma, katılımcı listesinde rol rozeti. <!-- alan: collab-invite --> <!-- doğrula: dosya:electron/app/collab-invite.cjs -->
 - 02.01.2027: OR1 kurucu kararı alındı (öneriler). Sunucu adım 1-2 bitti (syncserver-invite.test 27 denetim). Açık: OR1 istemci davet ekranı + nova-inv gönderme + rol rozeti; owner rolü ve atma. <!-- alan: collab-invite -->
 - 02.01.2027: GT11 bitti (issue-branch.test 12 denetim); arayüzde ve gerçek GitHub'da elle denenmedi. Issue'ya yazma yok. <!-- alan: git-github -->
 - 02.01.2027: GT12 bitti (release-draft.test 9 denetim, gerçek git); arayüzde elle denenmedi. <!-- alan: git-github -->
@@ -164,5 +165,4 @@ Kurallar:
 - 02.01.2027: PR7 bitti (env-check.test 8 denetim); ekranda elle denenmedi. <!-- alan: monitoring -->
 - 02.01.2027: GR5 bitti (md-tools.test 8 denetim); editörde elle denenmedi. GR6 zaten vardı. <!-- alan: preview -->
 - 02.01.2027: Eski devir notlarının silinince brain:check kırılması: kök neden aksiyon notlarında blok dışı eski Bağlantılar kopyasıydı; temizlendi ve test eklendi. Yeni bölümü vault:links:start işaretinden önce ekle. <!-- alan: obsidian -->
-- 01.01.2027: GR7 hex görünümü bitti (hex-view.test 9 denetim); ekranda elle denenmedi. PDF yok. <!-- alan: data-viewers -->
 <!-- durum:end -->

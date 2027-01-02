@@ -13,7 +13,7 @@
 		{
 			"id": "t-ozet",
 			"type": "text",
-			"text": "## Kural → test bağı\n\n**47** aksiyon, **423** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **27**.",
+			"text": "## Kural → test bağı\n\n**47** aksiyon, **424** test dosyası. Ön yazıda `enforcedBy` olan aksiyon: **47/47**. Birden çok aksiyonun paylaştığı test: **27**.",
 			"x": 0,
 			"y": 0,
 			"width": 440,
@@ -47,7 +47,7 @@
 			"x": 496,
 			"y": -64,
 			"width": 488,
-			"height": 3488,
+			"height": 3512,
 			"color": "4"
 		},
 		{
@@ -123,11 +123,11 @@
 		{
 			"id": "t-collab-invite",
 			"type": "text",
-			"text": "## collab-invite (5 test)\n\n[[collab-invite]]\n\n`syncserver-invite` · `collab-talk` · `collab-invite` · `collab-peers` · `viewers-extra`",
+			"text": "## collab-invite (6 test)\n\n[[collab-invite]]\n\n`collab-invite-doc` · `syncserver-invite` · `collab-talk` · `collab-invite` · `collab-peers` · `viewers-extra`",
 			"x": 520,
 			"y": 1460,
 			"width": 440,
-			"height": 172,
+			"height": 196,
 			"color": "4"
 		},
 		{
@@ -135,7 +135,7 @@
 			"type": "text",
 			"text": "## data-viewers (11 test)\n\n[[data-viewers]]\n\n`hex-view` · `cpu-profile` · `json-stream-search` · `parquet-view` · `json-stream-goto` · `openapi-spec` · +5",
 			"x": 520,
-			"y": 1672,
+			"y": 1696,
 			"width": 440,
 			"height": 196,
 			"color": "4"
@@ -145,7 +145,7 @@
 			"type": "text",
 			"text": "## debugging (5 test)\n\n[[debugging]]\n\n`debug-bp` · `py-inspect` · `agent-debug` · `debug` · `debug-ai`",
 			"x": 520,
-			"y": 1908,
+			"y": 1932,
 			"width": 440,
 			"height": 172,
 			"color": "4"
@@ -155,7 +155,7 @@
 			"type": "text",
 			"text": "## devcontainer (5 test)\n\n[[devcontainer]]\n\n`agent-ctr-extras` · `agent-container-kill` · `agent-nonet` · `agent-container` · `devcontainer`",
 			"x": 520,
-			"y": 2120,
+			"y": 2144,
 			"width": 440,
 			"height": 172,
 			"color": "4"
@@ -165,7 +165,7 @@
 			"type": "text",
 			"text": "## doc-sync (4 test)\n\n[[doc-sync]]\n\n`docsync` · `open-items` · `error-loop` · `setup-signing`",
 			"x": 520,
-			"y": 2332,
+			"y": 2356,
 			"width": 440,
 			"height": 172,
 			"color": "4"
@@ -175,7 +175,7 @@
 			"type": "text",
 			"text": "## editor-tools (18 test)\n\n[[editor-tools]]\n\n`view-state` · `fold-commands` · `extra-languages` · `log-language` · `text-tools` · `format-ext` · +12",
 			"x": 520,
-			"y": 2544,
+			"y": 2568,
 			"width": 440,
 			"height": 172,
 			"color": "4"
@@ -185,7 +185,7 @@
 			"type": "text",
 			"text": "## explorer (12 test)\n\n[[explorer]]\n\n`recent-forget` · `file-tree-utils` · `explorer-smart` · `tree-visibility` · `fs-handlers` · `file-ops` · +6",
 			"x": 520,
-			"y": 2756,
+			"y": 2780,
 			"width": 440,
 			"height": 196,
 			"color": "4"
@@ -195,7 +195,7 @@
 			"type": "text",
 			"text": "## extensions (8 test)\n\n[[extensions]]\n\n`ext-agent-tools` · `ext-health-summary` · `ext-search-modes` · `extensions` · `ext-sandbox` · `ext-sandbox-host` · +2",
 			"x": 520,
-			"y": 2992,
+			"y": 3016,
 			"width": 440,
 			"height": 196,
 			"color": "4"
@@ -205,7 +205,7 @@
 			"type": "text",
 			"text": "## git-github (31 test)\n\n[[git-github]]\n\n`issue-branch` · `release-draft` · `commit-split` · `conflict-ai` · `code-review` · `ai-pr` · +25",
 			"x": 520,
-			"y": 3228,
+			"y": 3252,
 			"width": 440,
 			"height": 172,
 			"color": "4"

@@ -6,7 +6,7 @@ status: güncel
 ---
 # Ortak oturum güvenliği (OR1): tasarım notu
 
-> Üst aksiyon: [[actions/collab-invite|collab-invite]]. Sunucu: [[actions/sync-deploy|sync-deploy]]. Kurallar: [[actions/security-kvkk|security-kvkk]]. **Durum: kurucu kararı alındı (02.01.2027, öneriler); adım 1-2 (sunucu) uygulandı, 3 (istemci arayüzü) ve 4 (atma) kaldı.**
+> Üst aksiyon: [[actions/collab-invite|collab-invite]]. Sunucu: [[actions/sync-deploy|sync-deploy]]. Kurallar: [[actions/security-kvkk|security-kvkk]]. **Durum: kurucu kararı alındı (02.01.2027, öneriler); adım 1-3 uygulandı (sunucu + istemci davet ekranı), 4 (atma, owner rolü) kaldı.**
 
 ## 1. Bugünkü durum
 - Yetki tek paylaşılan belirteçle (`NOVA_SYNC_TOKEN`), isteğe bağlı GitHub girişiyle (`NOVA_SYNC_GITHUB_AUTH`) verilir. Oda adı tek ayırıcıdır; odada rol, süre ya da "sahip" kavramı yok. Belirteci bilen her bağlantı her odada yazabilir.

@@ -74,6 +74,7 @@ import { McpSettings } from './McpSettings';
 const KeybindingsEditor = lazy(() => import('./KeybindingsEditor').then((m) => ({ default: m.KeybindingsEditor })));
 import { BUILTIN_THEMES, extThemeName, listExtThemes, uninstallExt, useActiveEditorTheme, useExtensions, setMonacoForExtensions } from '../services/extensionsService';
 import { saveCollabToken, useCollabToken } from '../services/useCollabToken';
+import { saveCollabInvite } from '../services/useCollabInvite';
 import { buildCollabInvite, getCollabRoomId, parseCollabInvite, regenerateCollabRoomId, setCollabRoomId, type CollabInvite } from '../services/collabRoom';
 import '../i18n/uiTextCollabInvite';
 import { grantTrust, restrictTrust, useTrust } from '../services/trustService';
@@ -803,6 +804,8 @@ const InviteField: React.FC = () => {
   const [text, setText] = useState('');
   const [pending, setPending] = useState<CollabInvite | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [role, setRole] = useState<'r' | 'rw'>('r'); // varsayılan salt okunur, 24 saat (kurucu kararı 02.01.2027)
+  const [ttl, setTtl] = useState(86400);
   useEffect(() => {
     let live = true;
     void (async () => { const r = (await window.electronAPI?.trust?.status())?.root ?? ''; if (live) setRoot(r); })();
@@ -813,6 +816,20 @@ const InviteField: React.FC = () => {
     const invite = buildCollabInvite(getCollabRoomId(root ?? ''), collabUrl);
     if (!invite) { setMsg({ ok: false, text: tk('ciNeedServer') }); return; }
     try { await navigator.clipboard.writeText(invite); setMsg({ ok: true, text: tk('ciCopied') }); } catch { setMsg({ ok: false, text: invite }); }
+  };
+  const fmt = (ms: number) => { const d = new Date(ms); const p = (n: number) => String(n).padStart(2, '0'); return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+  const roleName = (r: 'r' | 'rw') => tk(r === 'r' ? 'ciRoleR' : 'ciRoleRW');
+  const make = async () => {
+    const room = getCollabRoomId(root ?? '');
+    const res = await window.electronAPI?.collabCreateInvite?.({ server: collabUrl, room, role, ttlSec: ttl }).catch(() => null);
+    if (!res || !res.success) {
+      const e = res && !res.success ? res.error : 'failed';
+      setMsg({ ok: false, text: tk(e === 'disabled' ? 'ciMakeDisabled' : e === 'no-token' ? 'ciMakeNoToken' : e === 'unauthorized' ? 'ciMakeAuth' : e === 'invalid-input' ? 'ciNeedServer' : 'ciMakeFail') });
+      return;
+    }
+    const link = buildCollabInvite(room, collabUrl, res.invite);
+    if (!link) { setMsg({ ok: false, text: tk('ciMakeFail') }); return; }
+    try { await navigator.clipboard.writeText(link); setMsg({ ok: true, text: tk('ciMadeOk').replace('{role}', roleName(role)).replace('{date}', fmt(res.expires)) }); } catch { setMsg({ ok: false, text: tk('ciMakeFail') }); }
   };
   const check = (v: string) => {
     setText(v); setMsg(null);
@@ -825,8 +842,9 @@ const InviteField: React.FC = () => {
     if (!pending || !root) return;
     setCollabRoomId(root, pending.roomId);
     set('collabUrl', pending.server);
+    void saveCollabInvite(pending.inv ?? ''); // süreli davet varsa saklanır (şifreli), yoksa eski davet silinir
     setPending(null); setText('');
-    setMsg({ ok: true, text: tk('ciJoined') });
+    setMsg({ ok: true, text: pending.inv && pending.role && pending.exp ? tk('ciJoinedTimed').replace('{role}', roleName(pending.role)).replace('{date}', fmt(pending.exp)) : tk('ciJoined') });
   };
   return (
     <div className="flex flex-col gap-2 py-3 border-b border-nv-border/70">
@@ -834,7 +852,17 @@ const InviteField: React.FC = () => {
         <button disabled={none} onClick={() => void copy()}
           className="h-7 px-3 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[12px] transition-colors disabled:opacity-50">{tk('ciCopy')}</button>
         <input aria-label={tk('ciPaste')} placeholder={tk('ciPaste')} value={text} disabled={none} onChange={(e) => check(e.target.value)}
-          maxLength={600} spellCheck={false} autoComplete="off" dir="ltr" className={`${field} w-[320px] max-w-full font-mono`} />
+          maxLength={1000} spellCheck={false} autoComplete="off" dir="ltr" className={`${field} w-[320px] max-w-full font-mono`} />
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <select aria-label={tk('ciRoleR')} value={role} disabled={none} onChange={(e) => setRole(e.target.value as 'r' | 'rw')} className={`${field} w-[150px]`}>
+          <option value="r">{tk('ciRoleR')}</option><option value="rw">{tk('ciRoleRW')}</option>
+        </select>
+        <select aria-label={tk('ciTtl24')} value={ttl} disabled={none} onChange={(e) => setTtl(Number(e.target.value))} className={`${field} w-[110px]`}>
+          <option value={3600}>{tk('ciTtl1')}</option><option value={86400}>{tk('ciTtl24')}</option><option value={604800}>{tk('ciTtl7')}</option>
+        </select>
+        <button disabled={none} onClick={() => void make()}
+          className="h-7 px-3 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[12px] transition-colors disabled:opacity-50">{tk('ciMake')}</button>
       </div>
       {pending && (
         <div className="flex flex-wrap items-center gap-2">

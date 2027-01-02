@@ -125,7 +125,7 @@ export function collabCursorCss(states: Map<number, unknown>, selfId: number, gu
 }
 
 // Token URL yerine WebSocket alt protokolüyle gider (sunucu günlüklerine/URL'ye düşmez)
-export function collabProtocols(token: string, githubProof = ''): string[] {
+export function collabProtocols(token: string, githubProof = '', invite = ''): string[] {
   const out = ['nova-sync'];
   if (token) {
     const bytes = new TextEncoder().encode(token);
@@ -133,6 +133,7 @@ export function collabProtocols(token: string, githubProof = ''): string[] {
     bytes.forEach((b) => { bin += String.fromCharCode(b); });
     out.push(`nova-auth.${btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}`);
   }
+  if (invite && inviteDocInfo(invite)) out.push(`nova-inv.${invite}`); // süreli davet (OR1): sunucu imza/oda/süreyi doğrular
   if (githubProof) out.push(githubProof); // GitHub oturum kanıtı: ana süreçten gelir, saklanmaz
   return out;
 }
@@ -146,26 +147,49 @@ export function isValidCollabServer(url: string): boolean {
   return typeof url === 'string' && url.length <= 200 && SERVER_OK.test(url.trim());
 }
 
-export function buildCollabInvite(roomId: string, serverUrl: string): string | null {
+export function buildCollabInvite(roomId: string, serverUrl: string, inviteDoc = ''): string | null {
   const room = String(roomId || '').trim();
   const server = String(serverUrl || '').trim().replace(/\/+$/, '');
   if (!ROOM_OK.test(room) || !isValidCollabServer(server)) return null;
-  return `nova-collab://join?v=1&room=${encodeURIComponent(room)}&server=${encodeURIComponent(server)}`;
+  const inv = inviteDoc && inviteDocInfo(inviteDoc) ? `&inv=${inviteDoc}` : '';
+  return `nova-collab://join?v=1&room=${encodeURIComponent(room)}&server=${encodeURIComponent(server)}${inv}`;
 }
 
-export interface CollabInvite { roomId: string; server: string; host: string }
+/** Süreli davet belgesi (OR1): `<gövde>.<imza>`; imzayı yalnız sunucu doğrular. İstemci yalnız rol/bitişi GÖSTERİR (güvenlik kararı vermez). */
+export const INVITE_DOC_OK = /^[A-Za-z0-9_-]{10,700}\.[A-Za-z0-9_-]{20,100}$/;
+export function inviteDocInfo(doc: string, now = Date.now()): { role: 'r' | 'rw'; exp: number; room: string } | null {
+  if (typeof doc !== 'string' || !INVITE_DOC_OK.test(doc)) return null;
+  try {
+    const b64 = doc.split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
+    const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))));
+    if ((o.p !== 'r' && o.p !== 'rw') || !Number.isFinite(o.e) || o.e <= now) return null;
+    return typeof o.r === 'string' ? { role: o.p, exp: o.e, room: o.r } : null;
+  } catch { return null; }
+}
+
+export interface CollabInvite { roomId: string; server: string; host: string; inv?: string; role?: 'r' | 'rw'; exp?: number }
 
 /** Daveti doğrular; geçersizse null. Ek parametre (token, parola, kullanıcı bilgisi) içeren davet reddedilir. */
 export function parseCollabInvite(text: string): CollabInvite | null {
   const raw = String(text || '').trim();
-  if (raw.length > 600 || !raw.startsWith('nova-collab://join?')) return null;
+  if (raw.length > 1000 || !raw.startsWith('nova-collab://join?')) return null;
   let q: URLSearchParams;
   try { q = new URLSearchParams(raw.slice('nova-collab://join?'.length)); } catch { return null; }
   const keys = [...q.keys()];
-  if (keys.length !== 3 || !['v', 'room', 'server'].every((k) => keys.includes(k)) || q.get('v') !== '1') return null;
+  const hasInv = keys.includes('inv');
+  if (keys.length !== (hasInv ? 4 : 3) || !['v', 'room', 'server'].every((k) => keys.includes(k)) || q.get('v') !== '1') return null;
   const roomId = q.get('room') || '';
   const server = (q.get('server') || '').trim().replace(/\/+$/, '');
   if (!ROOM_OK.test(roomId) || !isValidCollabServer(server) || /@/.test(server)) return null;
   const host = server.replace(/^wss?:\/\//i, '').split('/')[0];
-  return { roomId, server, host };
+  if (!hasInv) return { roomId, server, host };
+  const inv = q.get('inv') || '';
+  const info = inviteDocInfo(inv);
+  return info && info.room === roomId ? { roomId, server, host, inv, role: info.role, exp: info.exp } : null; // bozuk/süresi dolmuş davet belgesi: reddedilir
+}
+
+/** Saklı davet yalnız kendi odası için ve süresi dolmadıysa kullanılır; aksi halde '' (eski/başka oda daveti 401 yedirmesin). */
+export function collabRoomInvite(invite: string, roomId: string): string {
+  const info = invite ? inviteDocInfo(invite) : null;
+  return info && roomId && info.room === roomId ? invite : '';
 }
