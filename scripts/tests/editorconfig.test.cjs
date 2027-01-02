@@ -37,5 +37,14 @@ let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; console.log('ok   ' + m)
   ok(bad.trimTrailingWhitespace === undefined, 'okuma hatası yok sayılır');
   const none = await s.resolveEditorConfig('C:/a.txt', async () => null);
   ok(Object.values(none).every((v) => v === undefined), 'yapılandırma yoksa boş');
+  const mk = (t) => ({ cfg: s.parseEditorConfig(t), rel: 'a.py' });
+  const q = s.propsFor([mk('[*]\nindent_style = space\nindent_size = 4\nend_of_line = CRLF\n[*.py]\ntab_width = 8')]);
+  ok(q.indentStyle === 'space' && q.indentSize === 4 && q.tabWidth === 8 && q.endOfLine === 'crlf', 'girinti ve satır sonu özellikleri okunur');
+  const t1 = s.propsFor([mk('[*]\nindent_style = tab\nindent_size = tab\ntab_width = 3')]);
+  ok(t1.indentSize === undefined && s.indentOptions(t1).tabSize === 3 && s.indentOptions(t1).insertSpaces === false, 'indent_size=tab → tab_width kullanılır, sekme girintisi');
+  const b = s.propsFor([mk('[*]\nindent_style = weird\nindent_size = 99\ntab_width = x\nend_of_line = mac')]);
+  ok(b.indentStyle === undefined && b.indentSize === undefined && b.tabWidth === undefined && b.endOfLine === undefined && s.indentOptions(b) === null, 'geçersiz değerler yok sayılır (1-16 dışı, bilinmeyen tür)');
+  ok(s.indentOptions({}) === null && s.indentOptions({ indentSize: 2 }).tabSize === 2, 'özellik yoksa editöre dokunulmaz');
+  ok(s.applyEol('a\r\nb\nc\rd', 'lf') === 'a\nb\nc\nd' && s.applyEol('a\nb', 'crlf') === 'a\r\nb' && s.applyEol('a\r\nb', 'cr') === 'a\rb' && s.applyEol('a\r\nb', undefined) === 'a\r\nb', 'satır sonu çevirme tutarlı, tür yoksa dokunulmaz');
   console.log(`editorconfig: ${n} denetim geçti`);
 })().catch((e) => { console.error('FAIL', e.message); process.exit(1); });

@@ -10,6 +10,7 @@ import { setActiveEditor, releaseActiveEditor, addFlushHandler, formatActiveDocu
 import { minimalEdit, prettierParserFor } from '../services/formatter';
 import { applyTextTool, TEXT_TOOLS } from '../services/textTools';
 import { buildToc, formatTable } from '../services/mdTools';
+import { indentOptions, readEditorConfigText, resolveEditorConfig } from '../services/editorConfig';
 import { getState as getViewState, setState as setViewState } from '../services/viewStateStore';
 import { getBindings, formatCombo } from '../services/keybindings';
 import type { GroupId } from '../services/splitLayout';
@@ -489,6 +490,17 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
     if (!editorInstance || !activeFile || activeFile.diff) return;
     try { return bindProblemDecorations(editorInstance); } catch { return; }
   }, [editorInstance, activeFile?.id, activeFile?.diff]);
+
+  // .editorconfig girintisi (ED3 eki): indent_style / indent_size / tab_width dosyanın modeline uygulanır (yalnız proje dosyası söylüyorsa; model içeriği değişmez)
+  useEffect(() => {
+    if (!editorInstance || !activeFile?.path || activeFile.diff) return;
+    let live = true;
+    void resolveEditorConfig(activeFile.path, readEditorConfigText).then((p) => {
+      const o = indentOptions(p);
+      if (live && o) editorInstance.getModel?.()?.updateOptions(o);
+    }).catch(() => undefined);
+    return () => { live = false; };
+  }, [editorInstance, activeFile?.path, activeFile?.diff]);
 
   // Hata ayıklama: gutter'da kesme noktası (tıkla / F9) ve durulan satır vurgusu
   useEffect(() => {

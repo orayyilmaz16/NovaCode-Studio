@@ -28,9 +28,10 @@ export const KeybindingsEditor: React.FC<{ onClose?: () => void; embedded?: bool
   const [undo, setUndo] = useState<Overrides | null>(null); // ön ayar uygulanmadan önceki özel atamalar (tek adım geri alma)
   const [note, setNote] = useState(false);
   const [ioFail, setIoFail] = useState(false);
+  const [imported, setImported] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const doExport = () => { const url = URL.createObjectURL(new Blob([exportKeymap(getOverrides())], { type: 'application/json' })); const a = document.createElement('a'); a.href = url; a.download = 'novacode-keymap.json'; a.click(); window.setTimeout(() => URL.revokeObjectURL(url), 1000); };
-  const doImport = async (f: File | undefined) => { if (!f) return; const txt = f.size <= MAX_KEYMAP_BYTES ? await f.text().catch(() => '') : ''; const parsed = parseKeymap(txt); if (!parsed) { setIoFail(true); return; } setIoFail(false); setUndo(getOverrides()); setOverrides(parsed); setCapturing(null); setPending(null); setErr(null); setNote(true); };
+  const doImport = async (f: File | undefined) => { if (!f) return; const txt = f.size <= MAX_KEYMAP_BYTES ? await f.text().catch(() => '') : ''; const parsed = parseKeymap(txt); if (!parsed) { setIoFail(true); return; } setIoFail(false); setUndo(getOverrides()); setOverrides(parsed); setCapturing(null); setPending(null); setErr(null); setImported(true); setNote(true); };
   const rootRef = useRef<HTMLDivElement>(null);
   const capRef = useRef<string | null>(null);
   capRef.current = capturing;
@@ -82,7 +83,7 @@ export const KeybindingsEditor: React.FC<{ onClose?: () => void; embedded?: bool
           />
         </label>
         <select aria-label={t('kbPreset')} title={t('kbPreset')} data-kb-preset value="" className="h-8 rounded border border-nv-border bg-nv-side text-[12.5px] text-zinc-300 px-1.5 shrink-0"
-          onChange={(e) => { const id = e.target.value as PresetId; if (!id) return; setUndo(getOverrides()); setOverrides(presetOverrides(id)); setCapturing(null); setPending(null); setErr(null); setNote(true); }}>
+          onChange={(e) => { const id = e.target.value as PresetId; if (!id) return; setUndo(getOverrides()); setOverrides(presetOverrides(id)); setCapturing(null); setPending(null); setErr(null); setImported(false); setNote(true); }}>
           <option value="">{t('kbPreset')}…</option>
           {PRESET_IDS.map((id) => <option key={id} value={id}>{t(id === 'default' ? 'kbPresetDefault' : id === 'jetbrains' ? 'kbPresetJetbrains' : 'kbPresetSublime')}</option>)}
         </select>
@@ -99,7 +100,7 @@ export const KeybindingsEditor: React.FC<{ onClose?: () => void; embedded?: bool
 
       {note && (
         <div role="status" data-kb-preset-note className={`flex items-center gap-2 text-[12px] text-zinc-400 ${embedded ? 'mb-2' : 'px-4 pb-2'}`}>
-          <span>{t('kbPresetApplied')}</span>
+          <span>{t(imported ? 'kbImported' : 'kbPresetApplied')}</span>
           {undo && <button className="btn-ghost h-6!" onClick={() => { setOverrides(undo); setUndo(null); setNote(false); }}>{t('kbPresetUndo')}</button>}
         </div>
       )}

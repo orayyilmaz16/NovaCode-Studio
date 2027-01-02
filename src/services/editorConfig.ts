@@ -5,6 +5,11 @@
 export interface EditorConfigProps {
   trimTrailingWhitespace?: boolean;
   insertFinalNewline?: boolean;
+  /** indent_style (space|tab), indent_size/tab_width (1-16) ve end_of_line (lf|crlf|cr): ED3 kapsam eki */
+  indentStyle?: 'space' | 'tab';
+  indentSize?: number;
+  tabWidth?: number;
+  endOfLine?: 'lf' | 'crlf' | 'cr';
 }
 
 interface Section { glob: string; props: Record<string, string>; }
@@ -61,10 +66,31 @@ export function propsFor(relPaths: { cfg: ParsedEditorConfig; rel: string }[]): 
   for (const { cfg, rel } of [...relPaths].reverse()) {
     for (const s of cfg.sections) if (globToRegExp(s.glob).test(rel)) Object.assign(merged, s.props);
   }
-  return { trimTrailingWhitespace: asBool(merged.trim_trailing_whitespace), insertFinalNewline: asBool(merged.insert_final_newline) };
+  const num = (v: string | undefined) => { const n = v !== undefined && /^\d{1,2}$/.test(v) ? Number(v) : NaN; return n >= 1 && n <= 16 ? n : undefined; };
+  const style = merged.indent_style === 'space' || merged.indent_style === 'tab' ? merged.indent_style : undefined;
+  const eol = merged.end_of_line === 'lf' || merged.end_of_line === 'crlf' || merged.end_of_line === 'cr' ? merged.end_of_line : undefined;
+  return {
+    trimTrailingWhitespace: asBool(merged.trim_trailing_whitespace), insertFinalNewline: asBool(merged.insert_final_newline),
+    indentStyle: style, indentSize: merged.indent_size === 'tab' ? undefined : num(merged.indent_size), tabWidth: num(merged.tab_width), endOfLine: eol
+  };
 }
 
-type Reader = (p: string) => Promise<string | null>;
+/** Editör model seçenekleri (girinti): yalnız .editorconfig bir şey söylüyorsa; `indent_size=tab` ya da eksik boyutta tab_width kullanılır. */
+export function indentOptions(p: EditorConfigProps): { insertSpaces?: boolean; tabSize?: number } | null {
+  const o: { insertSpaces?: boolean; tabSize?: number } = {};
+  if (p.indentStyle) o.insertSpaces = p.indentStyle === 'space';
+  const size = p.indentSize ?? p.tabWidth;
+  if (size) o.tabSize = size;
+  return Object.keys(o).length ? o : null;
+}
+
+const EOL_CHARS = { lf: '\n', crlf: '\r\n', cr: '\r' } as const;
+/** Tüm satır sonlarını istenen türe çevirir (tutarlı hale getirir); tür yoksa metne dokunmaz. */
+export function applyEol(text: string, eol: EditorConfigProps['endOfLine']): string {
+  return eol ? text.replace(/\r\n|\r|\n/g, EOL_CHARS[eol]) : text;
+}
+
+export type Reader = (p: string) => Promise<string | null>;
 const norm = (p: string) => p.replace(/\\/g, '/');
 
 /** Dosyadan yukarı doğru en fazla 12 klasörde .editorconfig arar (root=true'da durur). Okuma hatası yok sayılır. */
@@ -83,3 +109,9 @@ export async function resolveEditorConfig(filePath: string, read: Reader): Promi
   }
   return propsFor(found);
 }
+
+/** .editorconfig okuması: yoksa ya da okunamazsa null (ana süreç yol doğrulaması geçerli). */
+export const readEditorConfigText: Reader = async (p) => {
+  const r = await window.electronAPI?.readFile?.(p, { maxBytes: 65536, optional: true });
+  return typeof r === 'string' ? r : null;
+};

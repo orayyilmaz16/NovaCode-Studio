@@ -33,3 +33,6 @@ Komut paletine: tümünü katla/aç, yorum bloklarını katla, seviye 1-3'e katl
 
 ## Görünüm durumunu hatırlama (ED2 eki, 02.01.2027)
 İmleç, kaydırma ve katlama durumu dosya başına yerelde saklanır (`nova.editor.viewstate.v1`, içerik sınıfı: anahtar dosya yolu; yalnız cihazda, ağa gitmez, "Yerel verilerim"den dışa aktarılır/silinir). Yalnız `file://` modelleri; en çok 100 dosya (en eski düşer), kayıt başına 20.000 karakter; bilinmeyen anahtarlar atılır, bozuk kayıt yok sayılır. Kaydetme 800 ms geciktirilir (imleç, kaydırma, katlama değişimi); geri yükleme bu oturumda modelin ilk görülüşünde yapılır (oturum içi durumu Monaco zaten korur). Test: `view-state.test.cjs`.
+
+## .editorconfig girinti ve satır sonu (ED3 kapsam eki, 02.01.2027)
+`indent_style`, `indent_size` (`tab` ise `tab_width`), `tab_width` (1-16) açılan dosyanın editör modeline uygulanır (yalnız proje dosyası söylüyorsa; içerik değişmez, geçersiz değer yok sayılır). `end_of_line` (lf/crlf/cr) kaydederken metne uygulanır. Okuma yine yalnız çalışma alanı IPC'si üzerinden; dosya ağa gitmez. Test: `editorconfig.test.cjs` (24 denetim).

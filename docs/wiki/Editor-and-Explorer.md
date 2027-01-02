@@ -203,3 +203,5 @@ If the project folder has `docs/brain`, type "Project brain" in the command pale
 - **Markdown tools:** in a Markdown file, right-click for "insert table of contents" and, with a table selected, "align table".
 
 - **Folds and position are remembered:** when you reopen a file, its cursor, scroll position and folded regions are restored from this device.
+
+- **.editorconfig indent and line endings:** `indent_style`, `indent_size` and `tab_width` apply to the opened file; `end_of_line` applies on save.

@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Sözlük dosyası başına dil kapsamı
-kaynak-ozeti: 11577a5d2271
+kaynak-ozeti: 5a5eb76efa5c
 ---
 # i18n kapsama raporu
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `11577a5d2271`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `5a5eb76efa5c`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 53 sözlük dosyası, 8 dil (tr, en, de, ru, ar, es, fr, az). Sayı dil başına `dil: '…'` girdisidir; dillerden biri farklıysa **eksik** olabilir (kesin denetim `i18n.test.cjs`).
 
@@ -22,7 +22,7 @@ kaynak-ozeti: 11577a5d2271
 | `uiTextAiTools.ts` | 31 | 31 | 31 | 31 | 31 | 31 | 31 | 31 | evet |
 | `uiTextBrain.ts` | 24 | 24 | 24 | 24 | 24 | 24 | 24 | 24 | evet |
 | `uiTextCollabInvite.ts` | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | evet |
-| `uiTextComp.ts` | 131 | 131 | 131 | 131 | 131 | 131 | 131 | 131 | evet |
+| `uiTextComp.ts` | 132 | 132 | 132 | 132 | 132 | 132 | 132 | 132 | evet |
 | `uiTextConnectors.ts` | 79 | 79 | 79 | 79 | 79 | 79 | 79 | 79 | evet |
 | `uiTextCustom.ts` | 42 | 42 | 42 | 42 | 42 | 42 | 42 | 42 | evet |
 | `uiTextDataTools.ts` | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | evet |
