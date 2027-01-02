@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 02.01.2027: GT9 bitti (git-submodules.test 10 denetim, gerçek alt modül); arayüzde elle denenmedi. Başlatma/güncelleme bilerek yok. <!-- alan: git-github -->
 - 02.01.2027: OR1 tamamlandı: owner rolü, atma, rol rozeti (syncserver-invite.test 36, collab-invite-doc.test 29 denetim). Gerçek sunucu + iki pencereyle elle denenmedi. <!-- alan: collab-invite -->
 - 02.01.2027: HD2 bitti (debug.test sayfalama, expr-history.test 11 denetim); arayüzde elle denenmedi. İfade geçmişi bilerek yalnız bellekte. <!-- alan: debugging -->
 - 02.01.2027: Açık: ortak çalışma sunucusunun kurulumu kurucu tarafından ertelendi (ayarlarda sunucu adresi boş). Yapılacak: Avrupa bölgesinde küçük Linux VPS kirala (yaklaşık 3-6 € + KDV/ay, x86, IPv4 dahil), server/deploy/install.sh çalıştır, sonra .env'e NOVA_SYNC_INVITE_SECRET ekleyip docker compose up -d --build; ayarlara wss adresi ve belirteci gir. KVKK: kod içeriği bu sunucuya gider, bölge ve saklama notu eklenmeli. <!-- alan: sync-deploy -->
@@ -164,5 +165,4 @@ Kurallar:
 - 02.01.2027: OR1 kurucu kararı alındı (öneriler). Sunucu adım 1-2 bitti (syncserver-invite.test 27 denetim). Açık: OR1 istemci davet ekranı + nova-inv gönderme + rol rozeti; owner rolü ve atma. <!-- alan: collab-invite -->
 - 02.01.2027: GT11 bitti (issue-branch.test 12 denetim); arayüzde ve gerçek GitHub'da elle denenmedi. Issue'ya yazma yok. <!-- alan: git-github -->
 - 02.01.2027: GT12 bitti (release-draft.test 9 denetim, gerçek git); arayüzde elle denenmedi. <!-- alan: git-github -->
-- 02.01.2027: ED3 girinti/satır sonu kapsamı tamamlandı (editorconfig.test 24 denetim); kısayol içe aktarma bildirimi düzeltildi. Editörde elle denenmedi. <!-- alan: editor-tools -->
 <!-- durum:end -->

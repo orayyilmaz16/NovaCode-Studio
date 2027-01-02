@@ -3,6 +3,7 @@ import { GitHistory } from './GitHistory';
 import { GitHistoryFilter } from './GitHistoryFilter';
 import { GitStashPanel } from './GitStashPanel';
 import { GitHooksPanel } from './GitHooksPanel';
+import { GitSubmodulesPanel } from './GitSubmodulesPanel';
 import { draftReleaseNotes } from '../services/releaseDraft';
 import { GitBisectPanel } from './GitBisectPanel';
 import { GitFileHistory } from './GitFileHistory';
@@ -960,6 +961,10 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
       {/* Çalışma ağaçları (git worktree) */}
       <Section title={t('scmWtTitle')} open={!!open.worktrees} onToggle={() => tog('worktrees')}>
         <GitWorktreePanel repo={repo} busy={isBusy} run={run} say={say} />
+      </Section>
+
+      <Section title={t('scmSmTitle')} open={!!open.submodules} onToggle={() => tog('submodules')}>
+        {open.submodules && <GitSubmodulesPanel repo={repo} />}
       </Section>
 
       <Section title={t('scmHooksTitle')} open={!!open.hooks} onToggle={() => tog('hooks')}>
