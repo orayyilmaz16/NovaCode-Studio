@@ -128,7 +128,7 @@ YZ10 yerel kod tabanı sohbeti iyileştirmesi · AJ8 ajan görev planı editör�
 - [x] **PR9** (P3) **Son projeler ekranı iyileştirmesi:** sabitle, grupla, git durumu rozeti, olmayan yolları temizle. *S · d* — **Bitti 01.01.2027:** sabitleme eklendi; yok olan yolları temizleme ve çıkarma zaten vardı; git rozeti/gruplama yok · KVKK: yol listesi yerelde, "unut" var
 
 ## OR. Ortak düzenleme ve uzak geliştirme
-- [ ] **OR1** (P2) **Ortak oturum güvenliği ekranı:** kim bağlı, izinler (salt oku/yaz), oturumu sonlandır, oda parolası/süresi. *M · o* · KVKK: katılımcı görünen adı geçici, sunucu kendi sunucun — *Tasarım notu yazıldı 01.01.2027 (`details/ortak-oturum-guvenlik-tasarimi`), kurucu kararı bekliyor*
+- [x] **OR1** (P2) **Ortak oturum güvenliği ekranı:** kim bağlı, izinler (salt oku/yaz), oturumu sonlandır, oda parolası/süresi. *M · o* · KVKK: katılımcı görünen adı geçici, sunucu kendi sunucun — *Tasarım notu yazıldı 01.01.2027 (`details/ortak-oturum-guvenlik-tasarimi`), kurucu kararı bekliyor* — **Bitti 02.01.2027:** davet (rol+süre), salt-okunur zorlama, owner rolü, atma, rol rozeti; sunucu tarafında zorunlu
 - [ ] **OR2** (P3) **Ortak imleç ve seçim görünümü iyileştirmesi:** renk atama, ad etiketi gizleme. *S · d* · KVKK: yok
 - [ ] **OR3** (P3) **Ortak terminal/çalıştırma paylaşımı (salt izleme):** yalnız açık izinle. *L · y* · KVKK: terminal çıktısı katılımcılara gider: açık rıza şart
 - [ ] **OR4** (P2) **SSH anahtar yönetimi:** anahtar seçimi, parola cümlesi (belleğe/anahtarlığa), bilinen ana bilgisayar onayı. *M · y* · KVKK: anahtar dosya yolu yerelde; gizli yazılmaz

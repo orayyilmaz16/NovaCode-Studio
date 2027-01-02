@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Crosshair, Eye, Pencil, Users, X } from 'lucide-react';
+import { Crosshair, Eye, Pencil, UserX, Users, X } from 'lucide-react';
 import { t } from '../i18n/uiText';
 import '../i18n/uiTextRemoteIo';
 import '../i18n/uiTextViewExtra';
+import '../i18n/uiTextCollabInvite';
 import { COLLAB_COLORS, type CollabPeer } from '../services/collabRoom';
 import { MAX_ALIAS, readPeerPrefs, writePeerPref } from '../services/collabPeers';
 import { onRadioKeyDown, radioTab } from '../services/radioNav';
@@ -18,13 +19,17 @@ interface Props {
   onFollow: (id: number | null) => void;
   /** Yerel tercih değişti: imleç etiketleri/renkler yeniden çizilir. */
   onPrefs: () => void;
+  /** Owner daveti varsa: katılımcıyı at (yetkiyi sunucu denetler). */
+  canKick?: boolean;
+  onKick?: (id: number) => void;
 }
 
 /**
  * Ortak düzenleme katılımcı listesi: "imlecine git", imleç takibi, YEREL takma ad ve renk tercihi.
  * Takma ad/renk yalnız bu bilgisayarda saklanır (localStorage); sunucuya ve diğer katılımcılara gitmez (collabPeers.ts).
  */
-export function CollabPeerList({ peers, fileName, onGoto, following, onFollow, onPrefs }: Props) {
+export function CollabPeerList({ peers, fileName, onGoto, following, onFollow, onPrefs, canKick, onKick }: Props) {
+  const [kickAsk, setKickAsk] = useState<number | null>(null); // atma için ikinci tık onayı
   const [open, setOpen] = useState(false);
   const [edit, setEdit] = useState<string | null>(null); // düzenlenen katılımcının GitHub adı
   const [alias, setAlias] = useState('');
@@ -63,6 +68,10 @@ export function CollabPeerList({ peers, fileName, onGoto, following, onFollow, o
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="size-2.5 rounded-full shrink-0" style={{ background: p.color }} aria-hidden="true" />
                   <span className="min-w-0 flex-1 truncate text-[12px] text-zinc-100" dir="ltr">{p.name}{p.aliased && p.login ? <span className="text-zinc-500"> ({p.login})</span> : null}</span>
+                  {p.role && p.role !== 'rw' && <span className="shrink-0 rounded px-1 text-[10px] text-zinc-300 bg-zinc-700/70">{t(p.role === 'r' ? 'edCollabReadOnly' : 'ciRoleOwner')}</span>}
+                  {canKick && onKick && p.role !== 'owner' && (
+                    <button type="button" onClick={() => { if (kickAsk === p.id) { onKick(p.id); setKickAsk(null); } else setKickAsk(p.id); }} onBlur={() => setKickAsk((k) => (k === p.id ? null : k))} title={kickAsk === p.id ? t('ciKickAsk').replace('{n}', p.name) : t('ciKick')} aria-label={`${kickAsk === p.id ? t('ciKickAsk').replace('{n}', p.name) : t('ciKick')}`} className={`h-6 px-1 flex items-center gap-1 rounded text-[11px] ${kickAsk === p.id ? 'bg-rose-600 text-white' : 'text-zinc-400 hover:bg-white/10 hover:text-zinc-100'}`}><UserX size={13} />{kickAsk === p.id ? t('ciKickSure') : null}</button>
+                  )}
                   <button type="button" onClick={() => go(p)} title={t('rioCpGoto')} aria-label={`${t('rioCpGoto')}: ${p.name}`} className="size-6 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press"><Crosshair size={13} /></button>
                   <button type="button" onClick={() => onFollow(following === p.id ? null : p.id)} aria-pressed={following === p.id} title={following === p.id ? t('rioCpUnfollow') : t('rioCpFollow')} aria-label={`${following === p.id ? t('rioCpUnfollow') : t('rioCpFollow')}: ${p.name}`} className={`size-6 flex items-center justify-center rounded hover:bg-white/10 motion-press ${following === p.id ? 'text-indigo-300' : 'text-zinc-400 hover:text-zinc-100'}`}><Eye size={13} /></button>
                   {p.login && <button type="button" onClick={() => (edit === p.login ? setEdit(null) : startEdit(p))} aria-expanded={edit === p.login} title={t('rioCpEdit')} aria-label={`${t('rioCpEdit')}: ${p.name}`} className="size-6 flex items-center justify-center rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100 motion-press"><Pencil size={12} /></button>}

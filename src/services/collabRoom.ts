@@ -92,9 +92,10 @@ export const collabColorIndex = (clientId: number, c?: unknown): number => {
   const n = typeof c === 'number' && Number.isInteger(c) ? c : clientId;
   return ((n % COLLAB_COLORS.length) + COLLAB_COLORS.length) % COLLAB_COLORS.length;
 };
-export interface CollabPeer { id: number; name: string; color: string; /** Doğrulanmış GitHub kullanıcı adı (yerel takma ad uygulanmamış); misafirse ''. */ login: string; /** Yerel takma ad uygulandı mı. */ aliased: boolean }
+export type CollabRole = 'r' | 'rw' | 'owner';
+export interface CollabPeer { id: number; name: string; color: string; /** Doğrulanmış GitHub kullanıcı adı (yerel takma ad uygulanmamış); misafirse ''. */ login: string; /** Yerel takma ad uygulandı mı. */ aliased: boolean; /** Sunucunun bildirdiği rol (yalnız görüntü; yetkiyi sunucu verir). */ role?: CollabRole }
 /** Odadaki diğer katılımcılar (kendisi hariç): ad aynı doğrulamadan geçer (geçersizse misafir), renk imleç rengiyle aynı. En çok 50. */
-export function collabPeers(states: Map<number, unknown>, selfId: number, guest: string, prefs: PeerPrefs = {}): CollabPeer[] {
+export function collabPeers(states: Map<number, unknown>, selfId: number, guest: string, prefs: PeerPrefs = {}, roles: Record<number, CollabRole> = {}): CollabPeer[] {
   const g = guest.replace(/["\\\n]/g, '').slice(0, 20) || 'Guest';
   const out: CollabPeer[] = [];
   states.forEach((st, id) => {
@@ -102,7 +103,7 @@ export function collabPeers(states: Map<number, unknown>, selfId: number, guest:
     const u = (st as { user?: { name?: unknown; c?: unknown } } | null)?.user;
     const login = typeof u?.name === 'string' && NAME_OK.test(u.name) ? u.name : '';
     const v = login ? applyPeerPref(login, prefs, collabColorIndex(id, u?.c)) : { name: g, colorIdx: collabColorIndex(id, u?.c), aliased: false };
-    out.push({ id, name: v.name, color: COLLAB_COLORS[v.colorIdx], login, aliased: v.aliased });
+    out.push({ id, name: v.name, color: COLLAB_COLORS[v.colorIdx], login, aliased: v.aliased, role: roles[id] });
   });
   return out.sort((a, b) => a.name.localeCompare(b.name) || a.id - b.id);
 }
@@ -157,17 +158,17 @@ export function buildCollabInvite(roomId: string, serverUrl: string, inviteDoc =
 
 /** Süreli davet belgesi (OR1): `<gövde>.<imza>`; imzayı yalnız sunucu doğrular. İstemci yalnız rol/bitişi GÖSTERİR (güvenlik kararı vermez). */
 export const INVITE_DOC_OK = /^[A-Za-z0-9_-]{10,700}\.[A-Za-z0-9_-]{20,100}$/;
-export function inviteDocInfo(doc: string, now = Date.now()): { role: 'r' | 'rw'; exp: number; room: string } | null {
+export function inviteDocInfo(doc: string, now = Date.now()): { role: CollabRole; exp: number; room: string } | null {
   if (typeof doc !== 'string' || !INVITE_DOC_OK.test(doc)) return null;
   try {
     const b64 = doc.split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
     const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))));
-    if ((o.p !== 'r' && o.p !== 'rw') || !Number.isFinite(o.e) || o.e <= now) return null;
+    if ((o.p !== 'r' && o.p !== 'rw' && o.p !== 'owner') || !Number.isFinite(o.e) || o.e <= now) return null;
     return typeof o.r === 'string' ? { role: o.p, exp: o.e, room: o.r } : null;
   } catch { return null; }
 }
 
-export interface CollabInvite { roomId: string; server: string; host: string; inv?: string; role?: 'r' | 'rw'; exp?: number }
+export interface CollabInvite { roomId: string; server: string; host: string; inv?: string; role?: CollabRole; exp?: number }
 
 /** Daveti doğrular; geçersizse null. Ek parametre (token, parola, kullanıcı bilgisi) içeren davet reddedilir. */
 export function parseCollabInvite(text: string): CollabInvite | null {
@@ -192,4 +193,30 @@ export function parseCollabInvite(text: string): CollabInvite | null {
 export function collabRoomInvite(invite: string, roomId: string): string {
   const info = invite ? inviteDocInfo(invite) : null;
   return info && roomId && info.room === roomId ? invite : '';
+}
+
+/** Sunucu rol mesajı (türü 101, JSON `{ "<kimlik>": "r"|"rw"|"owner" }`): yalnız geçerli kimlik/rol çiftleri alınır, en çok 200. */
+export function parseRoles(text: string): Record<number, CollabRole> {
+  const out: Record<number, CollabRole> = {};
+  try {
+    const o = JSON.parse(text) as Record<string, unknown>;
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return out;
+    let n = 0;
+    for (const [k, v] of Object.entries(o)) {
+      if (n >= 200) break;
+      const id = Number(k);
+      if (Number.isSafeInteger(id) && id >= 0 && (v === 'r' || v === 'rw' || v === 'owner')) { out[id] = v; n += 1; }
+    }
+  } catch { /* bozuk mesaj yok sayılır */ }
+  return out;
+}
+
+/** Atma mesajı (OR1): türü 100 + JSON `{"kick":<kimlik>}` (lib0 varUint/varString biçimi). Yetkiyi sunucu denetler (yalnız owner). */
+export function encodeKick(id: number): Uint8Array<ArrayBuffer> | null {
+  if (!Number.isSafeInteger(id) || id < 0) return null;
+  const body = new TextEncoder().encode(JSON.stringify({ kick: id }));
+  if (body.length >= 128) return null; // tek baytlık uzunluk öneki
+  const out = new Uint8Array(2 + body.length);
+  out[0] = 100; out[1] = body.length; out.set(body, 2);
+  return out;
 }

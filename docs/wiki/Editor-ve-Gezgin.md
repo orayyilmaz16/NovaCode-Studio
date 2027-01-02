@@ -212,3 +212,5 @@ Proje klasöründe `docs/brain` varsa komut paletinde "Proje beyni" yaz: notlar�
 - **Sembol arama süzgeçleri:** Komut paletinde `#` ile ararken adın yanına `t:class`, `t:function`, `t:type` ve `d:ts` gibi süzgeçler ekleyebilirsin; sonuçlarda tür simgesi görünür.
 
 - **Hata ayıklama:** büyük dizi ve nesneler 200'lük sayfalarla açılır ("Daha fazla göster"); konsolda ↑/↓ ile önceki ifadeler gelir (yalnız bellekte, diske yazılmaz).
+
+- **Ortak oturumda atma:** "Yönetici (atabilir)" rolüyle davet edilen kişi, katılımcı listesinden birini iki tıkla odadan çıkarabilir. Çıkarılan aynı davetle o odaya geri giremez. Listede rol rozetleri görünür.

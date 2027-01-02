@@ -101,12 +101,12 @@ Dosya başına ayrıntı: [[KOD-HARITASI]] (kod yolu → aksiyon → denetleyen 
 |---|---|---|---|
 | Ana süreç ve preload | 119 | 21677 | `git.cjs` 1092, `ai.cjs` 974, `fs-ipc.cjs` 758 |
 | Arayüz kabuğu | 3 | 2337 | `types.ts` 1161, `App.tsx` 1126, `main.tsx` 50 |
-| Bileşenler | 202 | 30858 | `SettingsPage.tsx` 1236, `GitPanel.tsx` 1166, `FileTree.tsx` 1153 |
-| Servisler | 294 | 22392 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 374 |
-| i18n | 53 | 13301 | `uiText.ts` 1087, `uiTextDev.ts` 922, `uiTextAgentWin.ts` 902 |
+| Bileşenler | 202 | 30874 | `SettingsPage.tsx` 1236, `GitPanel.tsx` 1166, `FileTree.tsx` 1153 |
+| Servisler | 294 | 22419 | `settings.ts` 461, `extSandboxPolicy.ts` 417, `editorBridge.ts` 374 |
+| i18n | 53 | 13316 | `uiText.ts` 1087, `uiTextDev.ts` 922, `uiTextAgentWin.ts` 902 |
 | Betikler | 99 | 15299 | `e2e-live.cjs` 2662, `vault.mjs` 1628, `health-monitor.mjs` 679 |
-| Testler | 427 | 33180 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
-| Sunucu | 3 | 672 | `sync-server.mjs` 506, `analytics-server.mjs` 136, `invite.mjs` 30 |
+| Testler | 427 | 33228 | `github.test.cjs` 502, `vault.test.cjs` 499, `update.test.cjs` 486 |
+| Sunucu | 3 | 716 | `sync-server.mjs` 550, `analytics-server.mjs` 136, `invite.mjs` 30 |
 
 ## IPC kanalları
 366 kanal; tam liste: [[IPC-REFERANS]] (`docs/brain/katalog/IPC-REFERANS.md`, bu betikle üretilir). Görsel harita: [[IPC.canvas]].

@@ -597,7 +597,7 @@ export interface ElectronBridge {
   netActivity: () => Promise<{ total: number; since: number; capped: boolean; hosts: { host: string; count: number; last: number }[] } | null>;
   netActivityClear: () => Promise<boolean>;
   envCheck: () => Promise<{ items: { key: string; version: string | null }[]; platform: string; arch: string } | null>;
-  collabCreateInvite: (input: { server: string; room: string; role: 'r' | 'rw'; ttlSec: number }) => Promise<{ success: true; invite: string; expires: number } | { success: false; error: 'invalid-input' | 'no-token' | 'disabled' | 'unauthorized' | 'failed' }>;
+  collabCreateInvite: (input: { server: string; room: string; role: 'r' | 'rw' | 'owner'; ttlSec: number }) => Promise<{ success: true; invite: string; expires: number } | { success: false; error: 'invalid-input' | 'no-token' | 'disabled' | 'unauthorized' | 'failed' }>;
   diskUsage: () => Promise<{ items: { key: string; bytes: number; files: number; truncated: boolean }[]; totalBytes: number } | null>;
   memoryUsage: () => Promise<{ items: { type: string; count: number; mb: number }[]; totalMb: number; high: boolean } | null>;
   crashlog?: {

@@ -155,3 +155,5 @@ Out of scope: known, unfixed issues in third-party dependencies (please report u
 - EN: Time-limited and read-only invites are enforced on the sync server (HMAC-signed invite, room match, expiry, write messages rejected). Invites carry no personal data, are not stored, and are disabled unless `NOVA_SYNC_INVITE_SECRET` is set.
 - TR: Süreli davet belgesi şifreli yerel depoda saklanır, yalnız kendi odası ve süresi içinde gönderilir; paylaşılan belirteç davet bağlantısına girmez. Salt-okunur zorlaması sunucudadır, istemci yalnız düzenlemeyi kapatır.
 - EN: The timed invite is kept in the encrypted local store and only sent for its own room and within its lifetime; the shared token never enters the invite link. Read-only is enforced by the server; the client merely disables editing.
+- TR: Ortak oturumda owner rolü katılımcıyı atabilir; yetki sunucuda denetlenir, atılan davetle aynı odaya yeniden girilemez.
+- EN: In collaboration sessions the owner role can remove participants; this is enforced on the server and a removed invite cannot rejoin that room.

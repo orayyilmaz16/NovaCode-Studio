@@ -37,7 +37,7 @@ import { ArrowDownUp, TriangleAlert, X, Pin, Play, Copy, Check, Download, FileCo
 import { PopupMenu, type MenuItem } from './Menu';
 import { CollabPeerList } from './CollabPeerList';
 import { CollabTalkPanel } from './CollabTalkPanel';
-import { inviteDocInfo, type CollabPeer } from '../services/collabRoom';
+import { encodeKick, inviteDocInfo, parseRoles, type CollabPeer, type CollabRole } from '../services/collabRoom';
 import { readPeerPrefs, peerHeadIndex } from '../services/collabPeers';
 import { publishPresence } from '../services/collabPresence';
 import { attachTalk as attachCollabTalk } from '../services/collabTalk';
@@ -331,9 +331,9 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
     if (left - pad < list.scrollLeft) list.scrollTo({ left: Math.max(0, left - pad), behavior: 'smooth' });
     else if (right + pad > list.scrollLeft + list.clientWidth) list.scrollTo({ left: right + pad - list.clientWidth, behavior: 'smooth' });
   }, [activeFileId, openFiles.length]);
-  const [collabStatus, setCollabStatus] = useState<'off' | 'connecting' | 'synced' | 'error' | 'auth' | 'denied' | 'offline'>('off');
+  const [collabStatus, setCollabStatus] = useState<'off' | 'connecting' | 'synced' | 'error' | 'auth' | 'denied' | 'offline' | 'kicked'>('off');
   const [collabRetry, setCollabRetry] = useState(0);
-  const collabCtl = useRef<{ goto: (id: number) => boolean; repaint: () => void } | null>(null); // katılımcı listesi için: imlece git / yerel tercih değişince yeniden çiz
+  const collabCtl = useRef<{ goto: (id: number) => boolean; repaint: () => void; kick: (id: number) => void } | null>(null); // katılımcı listesi için: imlece git / yerel tercih değişince yeniden çiz
   const collabFollow = useRef<number | null>(null);
   const [collabFollowId, setCollabFollowId] = useState<number | null>(null);
   const [viewer, setViewer] = useState<{ id: string; text: string } | null>(null); // metin dosyasının (csv/json/svg) salt okunur görüntüleyici anlık görüntüsü
@@ -553,7 +553,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
     let cleanup = () => {};
     setCollabStatus('connecting');
     void (async () => {
-      const [Y, { WebsocketProvider }, { MonacoBinding }, room] = await Promise.all([import('yjs'), import('y-websocket'), import('y-monaco'), import('../services/collabRoom')]);
+      const [Y, { WebsocketProvider }, { MonacoBinding }, room, lib0dec] = await Promise.all([import('yjs'), import('y-websocket'), import('y-monaco'), import('../services/collabRoom'), import('lib0/decoding')]);
       // KVKK: oda adı mutlak yol içermez; token URL yerine WebSocket alt protokolüyle gider
       const roomName = await room.collabFileRoom(collab.room, collab.root, activePath);
       if (disposed) return;
@@ -584,19 +584,25 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
         return true;
       };
       const talk = attachCollabTalk({ Y, doc, ytext, awareness: provider.awareness, editor: editorInstance, model, url: collab.url, name: collabName, onTick: () => collabCtl.current?.repaint() }); // F11: imleç sohbeti + satır yorumu (rıza kapılı, geçici)
+      let roles: Record<number, CollabRole> = {}; // sunucunun bildirdiği roller (yalnız görüntü)
       const paintCursors = () => {
         const prefs = readPeerPrefs();
         cursorStyle.textContent = room.collabCursorCss(provider.awareness.getStates(), doc.clientID, guest, prefs, talk.repaintChats());
-        const peers = room.collabPeers(provider.awareness.getStates(), doc.clientID, guest, prefs);
+        const peers = room.collabPeers(provider.awareness.getStates(), doc.clientID, guest, prefs, roles);
         setCollabPeerList(peers);
         publishPresence(`g${groupId}`, activePath, peers); // gezgin "bu dosyada" rozeti (yalnız bellek, oturum içi)
         if (collabFollow.current !== null) { if (!provider.awareness.getStates().has(collabFollow.current)) { collabFollow.current = null; setCollabFollowId(null); } else goto(collabFollow.current); }
       };
-      collabCtl.current = { goto, repaint: paintCursors };
+      // Rol yayını (101) ve atma (100): yetkiyi sunucu verir/denetler; burada yalnız gösterilir ve istek gönderilir
+      provider.messageHandlers[101] = (_enc, decoder) => { roles = parseRoles(lib0dec.readVarString(decoder)); paintCursors(); };
+      const kick = (id: number) => { const m = encodeKick(id); if (m && provider.ws?.readyState === 1) provider.ws.send(m); };
+      const onClose = (ev: CloseEvent | null) => { if (ev?.code === 4403) { provider.shouldConnect = false; provider.disconnect(); setCollabStatus('kicked'); } };
+      provider.on('connection-close', onClose);
+      collabCtl.current = { goto, repaint: paintCursors, kick };
       provider.awareness.on('change', paintCursors);
       paintCursors();
 
-      const onStatus = ({ status }: { status: string }) => setCollabStatus(status === 'connected' ? 'synced' : 'connecting');
+      const onStatus = ({ status }: { status: string }) => setCollabStatus((cur) => (cur === 'kicked' ? cur : status === 'connected' ? 'synced' : 'connecting'));
       const onSync = (synced: boolean) => {
         if (synced) {
           // Oda boşsa (ilk bağlanan) yerel içeriği tohumla; doluysa sunucudaki içerik kullanılır.
@@ -619,6 +625,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
         provider.off('status', onStatus);
         provider.off('sync', onSync);
         provider.off('connection-error', onConnErr);
+        provider.off('connection-close', onClose);
         provider.awareness.off('change', paintCursors);
         talk.detach();
         cursorStyle.remove();
@@ -756,7 +763,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
             {collab?.enabled && (() => {
               const action = collabStatus === 'auth' ? collabSignIn : collabStatus === 'error' || collabStatus === 'offline' ? () => setCollabRetry((x) => x + 1) : undefined;
               const roInvite = collab.invite ? inviteDocInfo(collab.invite)?.role === 'r' : false;
-              const label = roInvite && collabStatus === 'synced' ? t('edCollabReadOnly') : collabStatus === 'auth' ? t('edCollabAuth') : collabStatus === 'synced' ? t('edCollabOn') : collabStatus === 'error' ? t('edCollabErr') : collabStatus === 'denied' ? t('edCollabDenied') : collabStatus === 'offline' ? t('edCollabOffline') : collabStatus === 'connecting' ? t('edCollabConnecting') : t('edCollabOff');
+              const label = collabStatus === 'kicked' ? t('edCollabKicked') : roInvite && collabStatus === 'synced' ? t('edCollabReadOnly') : collabStatus === 'auth' ? t('edCollabAuth') : collabStatus === 'synced' ? t('edCollabOn') : collabStatus === 'error' ? t('edCollabErr') : collabStatus === 'denied' ? t('edCollabDenied') : collabStatus === 'offline' ? t('edCollabOffline') : collabStatus === 'connecting' ? t('edCollabConnecting') : t('edCollabOff');
               const tone = collabStatus === 'synced' ? 'text-emerald-300 bg-emerald-500/10' : collabStatus === 'auth' ? 'text-amber-300 bg-amber-500/10 hover:bg-amber-500/20' : collabStatus === 'error' || collabStatus === 'denied' ? 'text-rose-300 bg-rose-500/10 hover:bg-rose-500/20' : 'text-zinc-400 bg-zinc-800';
               return (
                 <span
@@ -774,7 +781,7 @@ const EditorAreaImpl: React.FC<EditorAreaProps> = ({
             })()}
             {collab?.enabled && collabStatus === 'synced' && <CollabTalkPanel />}
             {collab?.enabled && collabStatus === 'synced' && collabPeerList.length > 0 && (
-              <CollabPeerList peers={collabPeerList} fileName={activeFile.name} onGoto={(id) => collabCtl.current?.goto(id) ?? false} following={collabFollowId} onFollow={(id) => { collabFollow.current = id; setCollabFollowId(id); if (id !== null) collabCtl.current?.goto(id); }} onPrefs={() => collabCtl.current?.repaint()} />
+              <CollabPeerList peers={collabPeerList} fileName={activeFile.name} canKick={!!collab?.invite && inviteDocInfo(collab.invite)?.role === 'owner'} onKick={(id) => collabCtl.current?.kick(id)} onGoto={(id) => collabCtl.current?.goto(id) ?? false} following={collabFollowId} onFollow={(id) => { collabFollow.current = id; setCollabFollowId(id); if (id !== null) collabCtl.current?.goto(id); }} onPrefs={() => collabCtl.current?.repaint()} />
             )}
             {hasViewerToggle(activeFile.name) && (!activeFile.largeView || (viewerKind(activeFile.name) === 'json' && !!activeFile.path)) && (
               <button onClick={() => setViewer(viewer?.id === activeFile.id ? null : { id: activeFile.id, text: activeFile.largeView ? '' : liveText() ?? '' })} title={t('vwOpenViewer')} aria-label={t('vwOpenViewer')} aria-pressed={viewer?.id === activeFile.id} className="icon-btn hidden @md:flex"><Table2 size={15} /></button>
