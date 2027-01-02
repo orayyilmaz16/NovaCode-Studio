@@ -1,11 +1,11 @@
 ---
 type: katalog
 purpose: Her aksiyon için amaç ve izlenen kod, test, ayrıntı sayıları
-kaynak-ozeti: e937ed5d21d6
+kaynak-ozeti: 35578dacada1
 ---
 # Aksiyon kimlik kartları
 
-> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `e937ed5d21d6`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
+> Üretilir (`npm run katalog`), **elle düzenleme**. Kaynak özeti `35578dacada1`; kod değişip belge yenilenmezse `npm run brain:check` hata verir. Girişi: [[MAP]]. İçerikte değer, anahtar ya da e-posta yok.
 
 47 aksiyon. İzlenen kod yolu (`watches`) ve koruyan test (`enforcedBy`) sayıları; ayrıntı sayısı `parent` ile. Ajan önce bu tabloya bakıp tek notu açar.
 
@@ -26,7 +26,7 @@ kaynak-ozeti: e937ed5d21d6
 | [[actions/editor-tools|editor-tools]] | Editör yardımcıları: yer imleri (Ctrl+Alt+K/L/J), satır sonu (LF/CRLF), sekme bağlam menüsü, girinti menüsü, satır/metin | 43 | 18 | 8 |
 | [[actions/explorer|explorer]] | Gezgin (dosya ağacı): görünüm seçenekleri, filtre, sürükle-bırak taşıma, bağlam menüsü, simge stilleri, güvenlik kuralla | 23 | 12 | 2 |
 | [[actions/extensions|extensions]] | Eklenti mağazası (Open VSX): arama, yükleme, güncelleme, kaldırma; tema katkısı | 17 | 8 | 9 |
-| [[actions/git-github|git-github]] | Git paneli, GitHub hesabı bağlama, PR, eşzamanlama ve canlı takip | 60 | 31 | 8 |
+| [[actions/git-github|git-github]] | Git paneli, GitHub hesabı bağlama, PR, eşzamanlama ve canlı takip | 62 | 32 | 8 |
 | [[actions/http-client|http-client]] | .http / .rest istemcisi (editörde "İsteği gönder"), Markdown içinde Mermaid diyagramı | 4 | 1 | 0 |
 | [[actions/i18n|i18n]] | Arayüze metin eklemek (8 dil zorunlu) | 6 | 3 | 1 |
 | [[actions/lsp|lsp]] | Dil sunucuları (LSP): Monaco'nun yerleşik desteği olmayan diller için tamamlama, üzerine gelme, tanıma git, tanılama | 3 | 1 | 0 |

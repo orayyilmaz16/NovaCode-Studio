@@ -11,6 +11,7 @@ const lineSel = require('./git-lines.cjs');
 const extras = require('./git-extras.cjs');
 const conflictsMod = require('./git-conflicts.cjs');
 const gparse = require('./git-parse.cjs');
+const subm = require('./git-submodules.cjs');
 const { SECRET_FILE } = require('../security/secret-files.cjs');
 const { parseNumstat } = require('../ai/ai-commit.cjs');
 
@@ -945,6 +946,20 @@ function register({ runGit, github, isValidPath }) {
     }
     hooks.sort((x, y) => x.name.localeCompare(y.name));
     return { success: true, hooks };
+  }));
+
+  // Alt modül ve LFS görünürlüğü (GT9, salt okunur): sabit komutlar, kabuk yok; .gitattributes en çok 64 KB okunur
+  ipcMain.handle('git:submodules', guard(async (repoPath) => {
+    const st = await runGit(['submodule', 'status'], repoPath);
+    const submodules = st.success ? subm.parseSubmoduleStatus(st.stdout) : [];
+    let patterns = [];
+    try {
+      const fd = fs.openSync(path.join(repoPath, '.gitattributes'), 'r');
+      try { const buf = Buffer.alloc(65536); const n = fs.readSync(fd, buf, 0, buf.length, 0); patterns = subm.parseLfsPatterns(buf.slice(0, n).toString('utf8')); } finally { fs.closeSync(fd); }
+    } catch { /* .gitattributes yok */ }
+    let installed = null;
+    if (patterns.length) { const v = await runGit(['lfs', 'version'], repoPath); installed = v.success; }
+    return { success: true, submodules, lfs: { patterns, installed } };
   }));
 
   // Sürüm notu taslağı (GT12): son etiketten (yoksa ilk commit'ten) HEAD'e commit konuları; salt okunur, en çok 300 konu

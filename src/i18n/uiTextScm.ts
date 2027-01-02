@@ -398,6 +398,33 @@ export const SCM_TEXT = {
   scmIssueBranch: {
     tr: "Bu issue için dal aç", en: "Create a branch for this issue", de: "Branch für dieses Issue erstellen", ru: "Создать ветку для этой задачи", ar: "إنشاء فرع لهذه القضية", es: "Crear una rama para este issue", fr: "Créer une branche pour ce ticket", az: "Bu issue üçün branch yarat",
   },
+  scmSmTitle: {
+    tr: "Alt modüller ve LFS", en: "Submodules and LFS", de: "Submodule und LFS", ru: "Подмодули и LFS", ar: "الوحدات الفرعية وLFS", es: "Submódulos y LFS", fr: "Sous-modules et LFS", az: "Alt modullar və LFS",
+  },
+  scmSmNone: {
+    tr: "Bu depoda alt modül ya da LFS kalıbı yok.", en: "This repository has no submodules or LFS patterns.", de: "Dieses Repository hat keine Submodule oder LFS-Muster.", ru: "В этом репозитории нет подмодулей и шаблонов LFS.", ar: "لا توجد وحدات فرعية أو أنماط LFS في هذا المستودع.", es: "Este repositorio no tiene submódulos ni patrones LFS.", fr: "Ce dépôt n'a ni sous-modules ni motifs LFS.", az: "Bu anbarda alt modul və ya LFS şablonu yoxdur.",
+  },
+  scmSmOk: {
+    tr: "güncel", en: "up to date", de: "aktuell", ru: "актуален", ar: "محدّث", es: "al día", fr: "à jour", az: "güncel",
+  },
+  scmSmUninit: {
+    tr: "başlatılmadı", en: "not initialized", de: "nicht initialisiert", ru: "не инициализирован", ar: "غير مهيأ", es: "sin inicializar", fr: "non initialisé", az: "başladılmayıb",
+  },
+  scmSmModified: {
+    tr: "farklı sürümde", en: "different commit", de: "anderer Commit", ru: "другой коммит", ar: "إيداع مختلف", es: "otro commit", fr: "autre commit", az: "fərqli commit",
+  },
+  scmSmConflict: {
+    tr: "çakışma", en: "conflict", de: "Konflikt", ru: "конфликт", ar: "تعارض", es: "conflicto", fr: "conflit", az: "konflikt",
+  },
+  scmSmHintInit: {
+    tr: "Başlatmak için terminalde: git submodule update --init", en: "To initialize, run in the terminal: git submodule update --init", de: "Zum Initialisieren im Terminal: git submodule update --init", ru: "Для инициализации выполните в терминале: git submodule update --init", ar: "للتهيئة نفّذ في الطرفية: git submodule update --init", es: "Para inicializar, ejecuta en la terminal: git submodule update --init", fr: "Pour initialiser, exécute dans le terminal : git submodule update --init", az: "Başlatmaq üçün terminalda: git submodule update --init",
+  },
+  scmLfsTitle: {
+    tr: "Git LFS kalıpları: {n}", en: "Git LFS patterns: {n}", de: "Git-LFS-Muster: {n}", ru: "Шаблонов Git LFS: {n}", ar: "أنماط Git LFS: {n}", es: "Patrones de Git LFS: {n}", fr: "Motifs Git LFS : {n}", az: "Git LFS şablonları: {n}",
+  },
+  scmLfsMissing: {
+    tr: "Git LFS bu bilgisayarda kurulu görünmüyor; büyük dosyalar yalnız işaretçi olarak inebilir.", en: "Git LFS does not seem to be installed here; large files may download only as pointers.", de: "Git LFS scheint hier nicht installiert zu sein; große Dateien werden evtl. nur als Zeiger geladen.", ru: "Git LFS, похоже, не установлен; большие файлы могут загрузиться только как указатели.", ar: "يبدو أن Git LFS غير مثبّت هنا؛ قد تُنزَّل الملفات الكبيرة كمؤشرات فقط.", es: "Git LFS no parece estar instalado; los archivos grandes podrían descargarse solo como punteros.", fr: "Git LFS ne semble pas installé ; les gros fichiers peuvent n'être téléchargés que sous forme de pointeurs.", az: "Git LFS burada quraşdırılmayıb; böyük fayllar yalnız göstərici kimi yüklənə bilər.",
+  },
   scmBranchDeletedRestore: {
     tr: "Dal silindi. Geri getirmek için {sha} commit'inden yeni dal aç ({n}).", en: "Branch deleted. To restore it, create a new branch from commit {sha} ({n}).", de: "Branch gelöscht. Zum Wiederherstellen einen neuen Branch aus Commit {sha} erstellen ({n}).", ru: "Ветка удалена. Чтобы восстановить, создайте новую ветку из коммита {sha} ({n}).", ar: "تم حذف الفرع. لاستعادته أنشئ فرعًا جديدًا من الالتزام {sha} ({n}).", es: "Rama eliminada. Para restaurarla, crea una rama nueva desde el commit {sha} ({n}).", fr: "Branche supprimée. Pour la restaurer, crée une nouvelle branche depuis le commit {sha} ({n}).", az: "Budaq silindi. Bərpa etmək üçün {sha} commit-indən yeni budaq yarat ({n}).",
   },

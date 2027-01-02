@@ -23,7 +23,7 @@ Etiketler: `feat` `fix` `perf` `improve` `security` `breaking` `docs`. Sürüm h
 <!-- vault:index:start -->
 ## Parçalar (otomatik)
 
-_Şu an parça yok._
+- [[20270102-193803-altmodul-lfs-51b1|feat · Git]] → [[git-github]]
 
 Bağlam: [[MAP]]
 <!-- vault:index:end -->

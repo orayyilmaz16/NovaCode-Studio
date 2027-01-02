@@ -129,3 +129,5 @@ Ajan bir turda dosya değiştirdiyse Git panelindeki kod inceleme bölümünde "
 - **Sürüm notu taslağı:** Git panelindeki dal menüsünden son etiketten beri commitlerden gruplanmış bir taslak panoya kopyalanır; yayınlamadan önce kendin gözden geçir.
 
 - **Issue'dan dal:** Git panelindeki Issue'lar bölümünde açık issue'lar listelenir; dal simgesiyle `123-kisa-ad` adlı dal açılır. Dal adı numarayla başlıyorsa PR gövdesine `Refs #123` eklenir.
+
+- **Alt modül ve LFS:** Git panelindeki "Alt modüller ve LFS" bölümü alt modüllerin durumunu ve `.gitattributes` içindeki LFS kalıplarını gösterir; Git LFS kurulu değilse uyarır. Yalnız okur, hiçbir şey çalıştırıp değiştirmez.

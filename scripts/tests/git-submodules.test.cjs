@@ -1,0 +1,45 @@
+// GT9: alt modül durumu ve LFS kalıpları — saf ayrıştırıcılar + git:submodules (gerçek git, gerçek alt modül).
+const Module = require('module');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { execFile, execFileSync } = require('node:child_process');
+let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; console.log('ok   ' + m); };
+(async () => {
+  const root = path.join(__dirname, '..', '..');
+  const P = require(path.join(root, 'electron/git/git-submodules.cjs'));
+  const out = [' 0123456789abcdef0123456789abcdef01234567 libs/a (v1.0-2-gabc)', '-1111111111111111111111111111111111111111 libs/b', '+2222222222222222222222222222222222222222 libs/c (heads/main)', 'U3333333333333333333333333333333333333333 libs/d', 'bozuk satır', ''].join('\n');
+  const s = P.parseSubmoduleStatus(out);
+  ok(s.length === 4 && s[0].state === 'ok' && s[0].describe === 'v1.0-2-gabc' && s[1].state === 'uninitialized' && s[2].state === 'modified' && s[3].state === 'conflict' && s[0].sha === '01234567', 'durum satırları (ok, başlatılmadı, farklı sürüm, çakışma) ayrıştırılır, bozuk satır atlanır');
+  ok(P.parseSubmoduleStatus('0123456789abcdef0123456789abcdef01234567 libs/x (v1)')[0].state === 'ok', 'trim edilmiş ilk satır (durum boşluğu yok) "güncel" sayılır');
+  ok(P.parseSubmoduleStatus('').length === 0 && P.parseSubmoduleStatus(null).length === 0 && P.parseSubmoduleStatus(Array.from({ length: 300 }, (_, i) => ' ' + 'a'.repeat(40) + ' p' + i).join('\n')).length === P.CAP, 'boş girdi ve üst sınır');
+  const L = P.parseLfsPatterns('# yorum\n*.psd filter=lfs diff=lfs merge=lfs -text\n\n*.txt text\nassets/** filter=lfs\n*.png -filter');
+  ok(L.join() === '*.psd,assets/**', 'yalnız filter=lfs kalıpları alınır');
+  ok(P.parseLfsPatterns(Array.from({ length: 100 }, (_, i) => `f${i} filter=lfs`).join('\n')).length === 30, 'LFS kalıbı en çok 30');
+
+  const handlers = {}; const orig = Module._load;
+  Module._load = function (req, ...rest) { return req === 'electron' ? { ipcMain: { handle: (nm, fn) => (handlers[nm] = fn) } } : orig.call(this, req, ...rest); };
+  const runGit = (args, cwd) => new Promise((resolve) => execFile('git', args, { cwd, windowsHide: true, maxBuffer: 1e8 }, (e, so, se) => resolve({ success: !e, stdout: so ? so.trim() : '', stderr: se ? se.trim() : '' })));
+  require(path.join(root, 'electron/git/git.cjs')).register({ runGit, github: { isConnected: () => false }, isValidPath: (p) => typeof p === 'string' && p.length > 0 && !p.includes('\0') });
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-sm-'));
+  const sub = path.join(tmp, 'sub'); const main = path.join(tmp, 'main');
+  const git = (cwd, ...a) => execFileSync('git', ['-c', 'protocol.file.allow=always', '-c', 'user.email=a@b.c', '-c', 'user.name=T', ...a], { cwd, windowsHide: true }).toString().trim();
+  fs.mkdirSync(sub); git(sub, 'init', '-q', '-b', 'main'); fs.writeFileSync(path.join(sub, 'f'), '1'); git(sub, 'add', '.'); git(sub, 'commit', '-q', '-m', 'i');
+  fs.mkdirSync(main); git(main, 'init', '-q', '-b', 'main'); fs.writeFileSync(path.join(main, 'a'), '1'); git(main, 'add', '.'); git(main, 'commit', '-q', '-m', 'i');
+  let r = await handlers['git:submodules']({}, main);
+  ok(r.success && r.submodules.length === 0 && r.lfs.patterns.length === 0 && r.lfs.installed === null, 'alt modülsüz/LFS\'siz depo boş sonuç verir');
+  git(main, 'submodule', 'add', '-q', sub.replace(/\\/g, '/'), 'libs/sub'); git(main, 'commit', '-q', '-m', 'sm');
+  r = await handlers['git:submodules']({}, main);
+  ok(r.submodules.length === 1 && r.submodules[0].path === 'libs/sub' && r.submodules[0].state === 'ok', 'eklenen alt modül "güncel" görünür');
+  fs.writeFileSync(path.join(main, 'libs', 'sub', 'f'), '2'); git(path.join(main, 'libs', 'sub'), 'commit', '-q', '-am', 'x');
+  r = await handlers['git:submodules']({}, main);
+  ok(r.submodules[0].state === 'modified', 'alt modülde yeni commit "farklı sürüm" görünür');
+  fs.writeFileSync(path.join(main, '.gitattributes'), '*.psd filter=lfs diff=lfs merge=lfs -text\n');
+  r = await handlers['git:submodules']({}, main);
+  ok(r.lfs.patterns.join() === '*.psd' && (r.lfs.installed === true || r.lfs.installed === false), 'LFS kalıbı okunur ve kurulum durumu sorulur');
+  ok((await handlers['git:submodules']({}, path.join(tmp, 'yok'))).success === true, 'depo olmayan yolda çökmez');
+  fs.rmSync(tmp, { recursive: true, force: true });
+  console.log(`git-submodules: ${n} denetim geçti`);
+  process.exit(0);
+})().catch((e) => { console.error(e); process.exit(1); });

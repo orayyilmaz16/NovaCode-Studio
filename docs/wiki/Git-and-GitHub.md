@@ -129,3 +129,5 @@ After an agent run changed files, the code review panel in the Git panel shows "
 - **Release notes draft:** the branch menu in the Git panel copies a grouped draft of commits since the last tag; review it before publishing.
 
 - **Branch from issue:** the Issues section of the Git panel lists open issues; the branch icon creates a `123-short-name` branch. If the branch starts with a number, PRs get `Refs #123` in the body.
+
+- **Submodules and LFS:** the "Submodules and LFS" section of the Git panel shows submodule status and the LFS patterns in `.gitattributes`, and warns if Git LFS is not installed. It is read-only and changes nothing.
