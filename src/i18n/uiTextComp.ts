@@ -373,6 +373,9 @@ export const COMP_TEXT = {
   kbImportFail: {
     tr: "Bu dosya geçerli bir kısayol haritası değil (en çok 64 KB, NovaCode dışa aktarımı olmalı).", en: "This file is not a valid shortcut map (max 64 KB, must be a NovaCode export).", de: "Diese Datei ist keine gültige Tastenkürzel-Zuordnung (max. 64 KB, muss ein NovaCode-Export sein).", ru: "Файл не является допустимой картой сочетаний (до 64 КБ, экспорт NovaCode).", ar: "هذا الملف ليس خريطة اختصارات صالحة (حتى 64 ك.ب، يجب أن يكون تصدير NovaCode).", es: "Este archivo no es un mapa de atajos válido (máx. 64 KB, debe ser una exportación de NovaCode).", fr: "Ce fichier n'est pas une carte de raccourcis valide (64 Ko max., export NovaCode requis).", az: "Bu fayl etibarlı qısayol xəritəsi deyil (maks. 64 KB, NovaCode ixracı olmalıdır).",
   },
+  kbImported: {
+    tr: "Kısayol haritası içe aktarıldı.", en: "Shortcut map imported.", de: "Tastenkürzel-Zuordnung importiert.", ru: "Карта сочетаний импортирована.", ar: "تم استيراد خريطة الاختصارات.", es: "Mapa de atajos importado.", fr: "Carte de raccourcis importée.", az: "Qısayol xəritəsi idxal edildi.",
+  },
   kbPreset: {
     tr: "Ön ayar", en: "Preset", de: "Voreinstellung", ru: "Набор", ar: "إعداد مسبق", es: "Preajuste", fr: "Préréglage", az: "Hazır set",
   },

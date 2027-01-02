@@ -204,3 +204,5 @@ Proje klasöründe `docs/brain` varsa komut paletinde "Proje beyni" yaz: notlar�
 - **Markdown araçları:** Markdown dosyasında sağ tıkla "içindekiler ekle" ve seçili tablo için "tabloyu hizala" kullanılabilir.
 
 - **Katlama ve konum hatırlanır:** Bir dosyayı kapatıp yeniden açtığında imleç, kaydırma ve katlanmış bölümler bu cihazda hatırlanır.
+
+- **.editorconfig girinti ve satır sonu:** `indent_style`, `indent_size`, `tab_width` açılan dosyaya, `end_of_line` kaydederken uygulanır.
