@@ -4,7 +4,7 @@ Electron + React 19 + Vite 8 + Monaco tabanlı masaüstü/web kod editörü. Dil
 
 ## Sürüm (otomatik)
 <!-- version:start -->
-Güncel sürüm: **v1.44.73** (patch, 02.01.2027) · notlar: `release-notes/v1.44.73.md` · geçmiş: `docs/brain/VERSIONS.md` · kural: `docs/brain/actions/versioning.md`. Bu blok `scripts/release.mjs` ile otomatik güncellenir, elle yazma.
+Güncel sürüm: **v1.44.74** (patch, 02.01.2027) · notlar: `release-notes/v1.44.74.md` · geçmiş: `docs/brain/VERSIONS.md` · kural: `docs/brain/actions/versioning.md`. Bu blok `scripts/release.mjs` ile otomatik güncellenir, elle yazma.
 <!-- version:end -->
 
 ## Komutlar
