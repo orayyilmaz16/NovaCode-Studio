@@ -556,6 +556,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     repoCommit: (fullName, sha) => ipcRenderer.invoke('github:repoCommit', typeof fullName === 'string' ? fullName : '', typeof sha === 'string' ? sha : ''),
     repoInfo: (repoPath) => ipcRenderer.invoke('github:repoInfo', repoPath),
     prList: (repoPath) => ipcRenderer.invoke('github:prList', repoPath),
+    issueList: (repoPath) => ipcRenderer.invoke('github:issueList', repoPath),
     prDetail: (repoPath, number) => ipcRenderer.invoke('github:prDetail', repoPath, number),
     createPr: (repoPath, input) => ipcRenderer.invoke('github:createPr', repoPath, input),
     publishRepo: (repoPath, input) => ipcRenderer.invoke('github:publishRepo', repoPath, input),

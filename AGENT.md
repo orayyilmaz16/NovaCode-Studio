@@ -155,6 +155,7 @@ Kurallar:
 
 ## Durum
 <!-- durum:start -->
+- 02.01.2027: GT11 bitti (issue-branch.test 12 denetim); arayüzde ve gerçek GitHub'da elle denenmedi. Issue'ya yazma yok. <!-- alan: git-github -->
 - 02.01.2027: GT12 bitti (release-draft.test 9 denetim, gerçek git); arayüzde elle denenmedi. <!-- alan: git-github -->
 - 02.01.2027: ED3 girinti/satır sonu kapsamı tamamlandı (editorconfig.test 24 denetim); kısayol içe aktarma bildirimi düzeltildi. Editörde elle denenmedi. <!-- alan: editor-tools -->
 - 02.01.2027: KS8 bitti (keymap-io.test 6 denetim); PR3 ve AJ3 proje başına ayar zaten vardı; arayüzde elle denenmedi. <!-- alan: shortcuts -->
@@ -164,5 +165,4 @@ Kurallar:
 - 02.01.2027: Eski devir notlarının silinince brain:check kırılması: kök neden aksiyon notlarında blok dışı eski Bağlantılar kopyasıydı; temizlendi ve test eklendi. Yeni bölümü vault:links:start işaretinden önce ekle. <!-- alan: obsidian -->
 - 01.01.2027: GR7 hex görünümü bitti (hex-view.test 9 denetim); ekranda elle denenmedi. PDF yok. <!-- alan: data-viewers -->
 - 01.01.2027: GT4 bitti (git-stash-partial.test 11 denetim, gerçek git); arayüzde elle denenmedi. <!-- alan: source-control -->
-- 01.01.2027: PF5 bitti (disk-usage.test 6 denetim); ekranda elle denenmedi. <!-- alan: monitoring -->
 <!-- durum:end -->

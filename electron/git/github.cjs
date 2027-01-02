@@ -544,6 +544,16 @@ function register({ getWindow, getWindows, runGit, isValidPath }) {
       return { success: true, pulls: prFmt.normalizePulls(raw) };
     } catch (err) { return { success: false, error: 'api-failed', detail: String(err.message).slice(0, 200) }; }
   });
+  // Açık issue listesi (GT11, salt okunur): dal adı üretmek için; belirteç renderer'a gitmez.
+  ipcMain.handle('github:issueList', async (_e, repoPath) => {
+    if (!session.token) return NOT_CONNECTED;
+    const base = await prBase(repoPath);
+    if (!base) return { success: false, error: 'no-remote' };
+    try {
+      const raw = await api(`${base}/issues?state=open&per_page=50&sort=updated&direction=desc`);
+      return { success: true, issues: prFmt.normalizeIssues(raw) };
+    } catch (err) { return { success: false, error: 'api-failed', detail: String(err.message).slice(0, 200) }; }
+  });
   ipcMain.handle('github:prDetail', async (_e, repoPath, number) => {
     if (!session.token) return NOT_CONNECTED;
     if (!Number.isInteger(number) || number < 1 || number > 1e9) return { success: false, error: 'invalid-input' };

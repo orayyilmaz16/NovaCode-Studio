@@ -33,6 +33,8 @@ import '../i18n/uiTextGitHist';
 import { lintCommitMessage } from '../services/commitType';
 import { GitWorktreePanel } from './GitWorktreePanel';
 import { GitPrPanel } from './GitPrPanel';
+import { GitIssuePanel } from './GitIssuePanel';
+import { withIssueRef } from '../services/issueBranch';
 import { GitRebasePanel } from './GitRebasePanel';
 import { useGithubAuth } from '../services/useGithubAuth';
 import { useSettingValue } from '../services/SettingsContext';
@@ -469,7 +471,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
     if (!pr.title.trim() || busy) return;
     setBusy('pr');
     try {
-      const res = await api.github.createPr(repo, pr);
+      const res = await api.github.createPr(repo, { ...pr, body: withIssueRef(pr.body, status.branch) }); // GT11: dal `123-…` ise gövdeye `Refs #123`
       if (res.success) {
         say('ok', t('prCreated'));
         setPr({ title: '', body: '', draft: false });
@@ -949,6 +951,10 @@ export const GitPanel: React.FC<GitPanelProps> = ({ status, currentRepoPath, onR
       {/* Pull request'ler (GitHub oturumu varsa, salt okunur) */}
       <Section title={t('scmPrTitle')} open={!!open.prs} onToggle={() => tog('prs')}>
         {open.prs && <GitPrPanel repo={repo} connected={auth.connected} />}
+      </Section>
+
+      <Section title={t('scmIssueTitle')} open={!!open.issues} onToggle={() => tog('issues')}>
+        {open.issues && <GitIssuePanel repo={repo} connected={auth.connected} busy={isBusy} onBranch={(name) => { if (name) void run('checkout', () => api.gitCreateBranch(repo, name), t('gitDone')); }} />}
       </Section>
 
       {/* Çalışma ağaçları (git worktree) */}

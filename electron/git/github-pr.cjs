@@ -66,4 +66,16 @@ function normalizeDetail(pr, checks, comments, files) {
   };
 }
 
-module.exports = { normalizeFiles, normalizePulls, normalizeChecks, normalizeComments, normalizeDetail, CAP };
+/** /issues yanıtı → açık issue'lar (PR'lar süzülür; yalnız numara, başlık, yazar, etiket adları, bağlantı). */
+function normalizeIssues(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw.filter((i) => i && Number.isInteger(i.number) && !i.pull_request).slice(0, CAP.prs).map((i) => ({
+    number: i.number,
+    title: str(i.title, CAP.title),
+    author: login(i.user),
+    labels: (Array.isArray(i.labels) ? i.labels : []).slice(0, 5).map((l) => str(l && l.name, 40)).filter(Boolean),
+    url: httpsUrl(i.html_url)
+  }));
+}
+
+module.exports = { normalizeIssues, normalizeFiles, normalizePulls, normalizeChecks, normalizeComments, normalizeDetail, CAP };

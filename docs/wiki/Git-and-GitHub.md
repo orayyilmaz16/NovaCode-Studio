@@ -127,3 +127,5 @@ After an agent run changed files, the code review panel in the Git panel shows "
 - **Single-file stash:** the archive button next to a file in the changes list stashes only that file.
 
 - **Release notes draft:** the branch menu in the Git panel copies a grouped draft of commits since the last tag; review it before publishing.
+
+- **Branch from issue:** the Issues section of the Git panel lists open issues; the branch icon creates a `123-short-name` branch. If the branch starts with a number, PRs get `Refs #123` in the body.
